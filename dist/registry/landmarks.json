@@ -1,0 +1,113 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "landmarks",
+  "type": "registry:style",
+  "title": "Hududlar navigatsiyasi (F6)",
+  "description": "Sahifa hududlari orasida klaviatura bilan sakraş (4.24): F6 — keyingi hudud (sarlavha → navigatsiya → asosiy mazmun → yon panel → pastki qism), Shift+F6 — oldingisi, oxiridan boşiga aylanadi. Hududga qaytilganda fokus u yerda oxirgi turgan elementga tuşadi (CRM'da: jadvaldan filtrga va qaytib aynan öşa qatorga). Pastda qisqa yorliq hudud nomini körsatadi. Hududlar — semantik teglar (header, nav, main, aside, footer, search) va nomli section/form/region.",
+  "files": [
+    {
+      "path": "foxui/landmarks.css",
+      "type": "registry:file",
+      "target": "foxui/landmarks.css",
+      "content": "@layer fx.components {\n  \n  .fx-landmarks [data-landmark-focus]:focus { outline: none; }\n  .fx-landmarks [data-landmark-focus]:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: calc(var(--fx-border-width-focus) * -1); }\n  .fx-landmarks__hint {\n    position: fixed;\n    inset-block-end: var(--fx-space-6);\n    inset-inline-start: 50%;\n    z-index: var(--fx-z-tip);\n    translate: -50% var(--fx-motion-shift-sm);\n    padding: var(--fx-space-2) var(--fx-space-4);\n    border-radius: var(--fx-radius-pill);\n    background: var(--fx-text-primary);\n    color: var(--fx-bg-page);\n    font-size: var(--fx-font-size-sm);\n    font-weight: var(--fx-font-weight-medium);\n    white-space: nowrap;\n    pointer-events: none;\n    opacity: 0;\n    transition: opacity var(--fx-motion-exit-fast) var(--fx-ease-exit), translate var(--fx-motion-exit-fast) var(--fx-ease-exit);\n  }\n  .fx-landmarks__hint[data-show] { opacity: 1; translate: -50% 0; transition-duration: var(--fx-motion-fast); transition-timing-function: var(--fx-ease-enter); }\n  .fx-landmarks__hint kbd { margin-inline-end: var(--fx-space-2); font: inherit; opacity: 0.7; }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div class=\"fx-landmarks\" data-fx-landmarks style=\"display: grid; gap: var(--fx-space-3)\">\n  <header style=\"display: flex; gap: var(--fx-space-3); align-items: center\">\n    <strong>Mijozlar bazasi</strong>\n    <search><input class=\"fx-input\" type=\"search\" placeholder=\"Mijoz qidiriş\" aria-label=\"Mijoz qidiriş\"></search>\n  </header>\n  <nav aria-label=\"Bölimlar\"><a class=\"fx-link\" href=\"#\">Arizalar</a> · <a class=\"fx-link\" href=\"#\" aria-current=\"page\">Mijozlar</a> · <a class=\"fx-link\" href=\"#\">Hisobotlar</a></nav>\n  <main>\n    <h2 class=\"fx-heading\" data-size=\"sm\">Faol mijozlar</h2>\n    <button class=\"fx-btn\" type=\"button\">Dilnoza Rahimova</button>\n    <button class=\"fx-btn\" type=\"button\">Sardor Toʻxtayev</button>\n  </main>\n  <aside aria-label=\"Tafsilot\"><button class=\"fx-btn\" data-variant=\"ghost\" type=\"button\">Izoh qöşiş</button></aside>\n  <footer><p class=\"fx-text\" data-tone=\"tertiary\">F6 — keyingi hudud, Shift+F6 — oldingisi</p></footer>\n</div>",
+    "dont": [
+      "Hududlarni div bilan yasamang — header, nav, main, aside, footer yoki role bering, aks holda F6 ularni topmaydi.",
+      "Bir sahifada bir xil nomli ikki nav qoldirmang — aria-label bilan farqlang («Asosiy», «Sahifa içida»).",
+      "F6 ni boşqa amalga boğlamang — brauzer va ekran öquvçilarda u hududlar tugmasi."
+    ],
+    "a11y": "React Aria Landmarks naqşi: F6 / Shift+F6, aylanma tartib, oxirgi fokusni eslab qoliş. Hududning öziga fokus tuşsa tabindex=-1 qöyiladi va nomi (aria-label yoki rol) öqiladi. Modal dialog oçiq bölsa işlamaydi (fokus tuzoği buzilmasin).",
+    "qisqa": "Klaviatura bilan menyu, asosiy mazmun va yon panel kabi hududlar orasida tez ötişga yordam beradi.",
+    "category": "navigation",
+    "layer": "pattern",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Köp panelli ilova: CRM, admin, poçta — siçqonçasiz işlovçi tez ötsin.",
+      "Ilova karkasi (shell) bor har sahifa — body'ga bir marta qöyiladi."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Sahifa boşidan mazmunga bitta sakraş",
+        "use": "anchor"
+      },
+      {
+        "text": "Tugmalar guruhi içida strelka bilan yuriş",
+        "use": "toolbar"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-landmarks",
+        "required": true
+      },
+      {
+        "part": "focused landmark",
+        "selector": "[data-landmark-focus]"
+      },
+      {
+        "part": "hint",
+        "selector": ".fx-landmarks__hint"
+      }
+    ],
+    "options": {},
+    "states": [
+      {
+        "name": "hint-visible",
+        "trigger": "attribute",
+        "selector": ".fx-landmarks__hint[data-show]"
+      }
+    ],
+    "accessibility": {
+      "apg": "landmarks",
+      "role": null,
+      "keyboard": [
+        {
+          "keys": "F6",
+          "action": "Keyingi hudud (oxiridan boşiga)"
+        },
+        {
+          "keys": "Shift + F6",
+          "action": "Oldingi hudud"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-page",
+      "--fx-border-color-focus",
+      "--fx-border-width-focus",
+      "--fx-ease-enter",
+      "--fx-ease-exit",
+      "--fx-font-size-sm",
+      "--fx-font-weight-medium",
+      "--fx-motion-exit-fast",
+      "--fx-motion-fast",
+      "--fx-motion-shift-sm",
+      "--fx-radius-pill",
+      "--fx-space-2",
+      "--fx-space-4",
+      "--fx-space-6",
+      "--fx-text-primary",
+      "--fx-z-tip"
+    ],
+    "since": "0.29.0",
+    "updated": "0.29.0",
+    "changes": [
+      {
+        "version": "0.29.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "new",
+            "text": "Hududlar navigatsiyasi (4.24): F6 / Shift+F6 — sarlavha, navigatsiya, asosiy mazmun, yon panel, pastki qism orasida; hududga qaytilganda fokus oxirgi turgan joyga tuşadi."
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,158 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "scrollstory",
+  "type": "registry:style",
+  "title": "Yopişqoq scroll hikoyasi",
+  "description": "Mahsulot qanday işlaşini bosqiçma-bosqiç körsatadi: çapda matn qadamlari oddiy oqimda, öngda media yopişib turadi va köriniş markazidagi qadamga mos panel blur-fade bilan almaşadi. Faol qadam töq, çap çiziqda brend bölagi ösadi; qolganlari xira. Qadamlar va panellar tartib böyiça juftlanadi (yoki step[data-panel] = panel id). Tor joyda (telefon) media tepada yopişadi, qadamlar uning ostidan ötadi. data-media=\"start\" — media çapda. Hodisa: fx-scrollstory-change. JS bölmasa — birinçi panel va töliq matn.",
+  "files": [
+    {
+      "path": "foxui/scrollstory.css",
+      "type": "registry:file",
+      "target": "foxui/scrollstory.css",
+      "content": "@layer fx.components {\n  \n  .fx-scrollstory {\n    --_top: var(--fx-space-12);\n    container-type: inline-size;\n    display: grid;\n    grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--fx-space-12) * 7)), 1fr));\n    gap: var(--fx-space-10);\n    align-items: start;\n  }\n  .fx-scrollstory__steps { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; border-inline-start: var(--fx-border-width-focus) solid var(--fx-border-color-default); }\n  .fx-scrollstory__step {\n    position: relative;\n    display: grid;\n    gap: var(--fx-space-2);\n    align-content: center;\n    min-block-size: 70vh;\n    padding-block: var(--fx-space-6);\n    padding-inline-start: var(--fx-space-6);\n    color: var(--fx-text-tertiary);\n    transition: color var(--fx-motion-base) var(--fx-ease-standard);\n  }\n  .fx-scrollstory__step:first-child { min-block-size: 50vh; align-content: start; }\n  .fx-scrollstory__step:last-child { min-block-size: 50vh; }\n  \n  .fx-scrollstory__step::before {\n    content: \"\";\n    position: absolute;\n    inset-block: 0;\n    inset-inline-start: calc(var(--fx-border-width-focus) * -1);\n    inline-size: var(--fx-border-width-focus);\n    background: var(--fx-bg-brand-solid);\n    transform-origin: top;\n    scale: 1 0;\n    transition: scale var(--fx-motion-slow) var(--fx-ease-emphasized);\n  }\n  .fx-scrollstory__step[data-active] { color: var(--fx-text-secondary); }\n  .fx-scrollstory__step[data-active]::before { scale: 1 1; }\n  .fx-scrollstory__step[data-active] .fx-scrollstory__title { color: var(--fx-text-primary); }\n  .fx-scrollstory__kicker { margin: 0; font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-semibold); letter-spacing: 0.06em; text-transform: uppercase; color: var(--fx-text-brand); }\n  .fx-scrollstory__title { margin: 0; font-size: var(--fx-font-size-xl); font-weight: var(--fx-font-weight-semibold); line-height: var(--fx-line-height-tight); color: inherit; transition: color var(--fx-motion-base) var(--fx-ease-standard); }\n  .fx-scrollstory__text { margin: 0; max-inline-size: 38ch; }\n\n  \n  .fx-scrollstory__media {\n    position: sticky;\n    inset-block-start: var(--_top);\n    display: grid;\n    aspect-ratio: 4 / 3;\n    overflow: hidden;\n    border: var(--fx-border-width-default) solid var(--fx-border-color-surface);\n    border-radius: var(--fx-radius-surface);\n    background: var(--fx-bg-subtle);\n    box-shadow: var(--fx-shadow-md);\n  }\n  .fx-scrollstory__panel {\n    grid-area: 1 / 1;\n    min-inline-size: 0;\n    opacity: 0;\n    scale: calc(1 + (1 - var(--fx-motion-scale-enter)) / 2);\n    filter: blur(calc(var(--fx-space-2) * var(--fx-knob-motion)));\n    visibility: hidden;\n    transition: opacity var(--fx-motion-slow) var(--fx-ease-standard), scale var(--fx-motion-slow) var(--fx-ease-emphasized), filter var(--fx-motion-slow) var(--fx-ease-standard), visibility var(--fx-motion-slow) var(--fx-ease-standard);\n  }\n  .fx-scrollstory__panel[data-active],\n  .fx-scrollstory:not([data-fx-ready~=\"scrollstory\"]) .fx-scrollstory__panel:first-child {\n    opacity: 1;\n    scale: 1;\n    filter: none;\n    visibility: visible;\n  }\n  \n  @container (inline-size < 42rem) {\n    .fx-scrollstory__media { grid-row: 1; inset-block-start: var(--fx-space-4); aspect-ratio: 16 / 9; z-index: 1; }\n    .fx-scrollstory__step { min-block-size: 45vh; }\n  }\n  .fx-scrollstory[data-media=\"start\"] > .fx-scrollstory__media { order: -1; }\n  @media (forced-colors: active) { .fx-scrollstory__step[data-active]::before { background: Highlight; } }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<section class=\"fx-scrollstory\" data-fx-scrollstory aria-label=\"FoxUI qanday işlaydi\">\n  <ol class=\"fx-scrollstory__steps\">\n    <li class=\"fx-scrollstory__step\"><p class=\"fx-scrollstory__kicker\">1-qadam</p><h3 class=\"fx-scrollstory__title\">Örnating</h3><p class=\"fx-scrollstory__text\">Bitta buyruq loyihangizga tokenlar, komponentlar va qoidalarni qöşadi. Heç qanday Figma fayli kerak emas.</p></li>\n    <li class=\"fx-scrollstory__step\"><p class=\"fx-scrollstory__kicker\">2-qadam</p><h3 class=\"fx-scrollstory__title\">Mavzuni tanlang</h3><p class=\"fx-scrollstory__text\">Sakkiz rang kutubxonasidan brendingizga eng yaqinini tanlang — qolgan hamma ranglar özi moslaşadi.</p></li>\n    <li class=\"fx-scrollstory__step\"><p class=\"fx-scrollstory__kicker\">3-qadam</p><h3 class=\"fx-scrollstory__title\">Komponent qöşing</h3><p class=\"fx-scrollstory__text\">Narx jadvali, CRM kartasi yoki kalendar — har biri tayyor misol, holatlar va klaviatura bilan keladi.</p></li>\n    <li class=\"fx-scrollstory__step\"><p class=\"fx-scrollstory__kicker\">4-qadam</p><h3 class=\"fx-scrollstory__title\">Yangilanişni oling</h3><p class=\"fx-scrollstory__text\">Yangi versiya taklif bölib keladi: nima özgarganini körasiz va bitta buyruq bilan olasiz.</p></li>\n  </ol>\n  <div class=\"fx-scrollstory__media\" aria-hidden=\"true\">\n    <div class=\"fx-scrollstory__panel\" style=\"display:grid;place-content:center;gap:var(--fx-space-3);padding:var(--fx-space-6);background:var(--fx-bg-overlay);color:var(--fx-bg-static-light);font-family:var(--fx-font-family-mono);font-size:var(--fx-font-size-sm)\"><span>$ npx foxui init</span><span style=\"opacity:.7\">✓ tokens.css · 212 komponent · AGENTS.md</span></div>\n    <div class=\"fx-scrollstory__panel\" style=\"display:grid;place-content:center;gap:var(--fx-space-3);padding:var(--fx-space-6);grid-template-columns:repeat(4,var(--fx-space-12))\"><span style=\"aspect-ratio:1;border-radius:var(--fx-radius-control);background:var(--fx-bg-category-blue)\"></span><span style=\"aspect-ratio:1;border-radius:var(--fx-radius-control);background:var(--fx-bg-category-green)\"></span><span style=\"aspect-ratio:1;border-radius:var(--fx-radius-control);background:var(--fx-bg-category-coral)\"></span><span style=\"aspect-ratio:1;border-radius:var(--fx-radius-control);background:var(--fx-bg-category-purple)\"></span></div>\n    <div class=\"fx-scrollstory__panel\" style=\"display:grid;place-content:center;gap:var(--fx-space-3);padding:var(--fx-space-6)\"><div class=\"fx-card\" style=\"min-inline-size:16rem\"><span class=\"fx-badge\" data-tone=\"brand\" style=\"justify-self:start\">Ommabop</span><h4 class=\"fx-card__title\">Jamoa</h4><p class=\"fx-card__text\">490 000 söm / oy</p></div></div>\n    <div class=\"fx-scrollstory__panel\" style=\"display:grid;place-content:center;gap:var(--fx-space-3);padding:var(--fx-space-6);font-family:var(--fx-font-family-mono);font-size:var(--fx-font-size-sm)\"><strong style=\"font-size:var(--fx-font-size-xl)\">0.28.0 → 0.29.0</strong><span>+ 20 effekt · 3 tuzatiş</span><span style=\"color:var(--fx-text-secondary)\">npx foxui update</span></div>\n  </div>\n</section>",
+    "dont": [
+      "Muhim ma'lumotni faqat panelga qöymang — matn qadamda ham bölsin (panel bezak yoki tasvir).",
+      "6 tadan ortiq qadam qilmang — öquvçi çarçaydi; uzun hikoya — alohida sahifa.",
+      "Ilova içida işlatmang — bu landing va hujjat sahifasi uçun."
+    ],
+    "a11y": "Qadamlar — tartibli röyxat (ol), faol qadamda aria-current=\"step\". Panellar bezak bölsa media aria-hidden; interaktiv bölsa — faol bölmagan panellar inert (fokus ularga tuşmaydi). Qadam içidagi havola yoki elementga Tab bilan kelinsa, öşa qadam faollaşadi. Scroll hodisasi tinglanmaydi (IntersectionObserver). Harakat kamaytirilsa almaşiş darhol.",
+    "qisqa": "Mahsulot qanday işlaşini qadamlarda körsatadi. Matn surilganda yonidagi namuna unga mos almaşadi.",
+    "category": "layout",
+    "layer": "pattern",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Landing: «Qanday işlaydi» — 3–5 qadam, har biriga skrinşot yoki namuna.",
+      "Hujjat yoki onboarding sahifasida jarayonni tuşuntiriş."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Foydalanuvçi bosib ötadigan qadamlar (forma)",
+        "use": "wizard"
+      },
+      {
+        "text": "Xususiyatlar röyxati (hikoyasiz)",
+        "use": "features"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-scrollstory",
+        "required": true
+      },
+      {
+        "part": "steps",
+        "selector": ".fx-scrollstory__steps",
+        "required": true
+      },
+      {
+        "part": "step",
+        "selector": ".fx-scrollstory__step",
+        "required": true
+      },
+      {
+        "part": "kicker",
+        "selector": ".fx-scrollstory__kicker"
+      },
+      {
+        "part": "title",
+        "selector": ".fx-scrollstory__title"
+      },
+      {
+        "part": "text",
+        "selector": ".fx-scrollstory__text"
+      },
+      {
+        "part": "media",
+        "selector": ".fx-scrollstory__media",
+        "required": true
+      },
+      {
+        "part": "panel",
+        "selector": ".fx-scrollstory__panel",
+        "required": true
+      }
+    ],
+    "options": {
+      "media": {
+        "attr": "data-media",
+        "default": "end",
+        "values": [
+          {
+            "value": "end",
+            "note": "media öngda"
+          },
+          {
+            "value": "start",
+            "note": "media çapda"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "active",
+        "trigger": "attribute",
+        "selector": "[data-active]"
+      }
+    ],
+    "accessibility": {
+      "role": "list",
+      "keyboard": [
+        {
+          "keys": "Tab",
+          "action": "Qadam içidagi havolaga ötsa — qadam faollaşadi"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-brand-solid",
+      "--fx-bg-subtle",
+      "--fx-border-color-default",
+      "--fx-border-color-surface",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-ease-emphasized",
+      "--fx-ease-standard",
+      "--fx-font-size-xl",
+      "--fx-font-size-xs",
+      "--fx-font-weight-semibold",
+      "--fx-knob-motion",
+      "--fx-line-height-tight",
+      "--fx-motion-base",
+      "--fx-motion-scale-enter",
+      "--fx-motion-slow",
+      "--fx-radius-surface",
+      "--fx-shadow-md",
+      "--fx-space-10",
+      "--fx-space-12",
+      "--fx-space-2",
+      "--fx-space-4",
+      "--fx-space-6",
+      "--fx-text-brand",
+      "--fx-text-primary",
+      "--fx-text-secondary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.29.0",
+    "updated": "0.29.0",
+    "changes": [
+      {
+        "version": "0.29.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "new",
+            "text": "Yopişqoq scroll hikoyasi (4.39): matn qadamlari va yopişib turuvçi media — markazdagi qadamga mos panel blur-fade bilan almaşadi; telefonda media tepada."
+          }
+        ]
+      }
+    ]
+  }
+}

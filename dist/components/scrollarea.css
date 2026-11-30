@@ -1,0 +1,48 @@
+@layer fx.components {
+  
+  .fx-scrollarea { --_fs: 0%; --_fe: 0%; --_fade: calc(var(--fx-space-8) + var(--fx-space-2)); overflow: auto; scrollbar-width: thin; overscroll-behavior: contain; mask-image: linear-gradient(to bottom, transparent 0, black var(--_fs), black calc(100% - var(--_fe)), transparent 100%); }
+  
+  
+  .fx-scrollarea[data-axis="x"] { overflow-y: hidden; mask-image: none; overscroll-behavior: auto; overscroll-behavior-x: contain; }
+  .fx-scrollarea[data-axis="x"][data-fade="auto"] { mask-image: linear-gradient(to right, transparent 0, black var(--_fs), black calc(100% - var(--_fe)), transparent 100%); }
+  .fx-scrollarea[data-fade-start] { --_fs: var(--_fade); }
+  .fx-scrollarea[data-fade-end] { --_fe: var(--_fade); }
+  
+  .fx-scrollarea:is([data-fade="none"], [data-drag]:not([data-fade])) { mask-image: none; }
+  .fx-scrollarea:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); }
+  
+  .fx-scrollarea[data-axis="x"] { scrollbar-width: thin; scrollbar-color: transparent transparent; }
+  .fx-scrollarea[data-axis="x"][data-fx-scrolling] { scrollbar-color: var(--fx-scrollbar-thumb) transparent; }
+  @supports not (scrollbar-color: auto) {
+    .fx-scrollarea[data-axis="x"]::-webkit-scrollbar { block-size: var(--fx-space-2); background: transparent; }
+    .fx-scrollarea[data-axis="x"]::-webkit-scrollbar-thumb { border-radius: var(--fx-radius-circle); background: transparent; }
+    .fx-scrollarea[data-axis="x"][data-fx-scrolling]::-webkit-scrollbar-thumb { background: var(--fx-scrollbar-thumb); }
+  }
+  
+  .fx-scrollarea[data-drag] { cursor: grab; }
+  
+  .fx-scrollarea[data-dragging] { cursor: grabbing; scroll-snap-type: none !important; user-select: none; }
+  .fx-scrollarea[data-dragging] :is(a, img, button) { pointer-events: none; }
+  
+  @supports (backdrop-filter: blur(1px)) {
+    @media not (prefers-reduced-transparency: reduce) {
+      .fx-scrollarea[data-edge="blur"]:not([data-axis="x"]) { mask-image: none; }
+      .fx-scrollarea[data-edge="blur"]:not([data-axis="x"])::before,
+      .fx-scrollarea[data-edge="blur"]:not([data-axis="x"])::after {
+        content: "";
+        display: block;
+        position: sticky;
+        z-index: var(--fx-z-raised);
+        block-size: var(--_fade);
+        pointer-events: none;
+        backdrop-filter: blur(var(--fx-space-1));
+        opacity: 0;
+        transition: opacity var(--fx-motion-fast) var(--fx-ease-standard);
+      }
+      .fx-scrollarea[data-edge="blur"]:not([data-axis="x"])::before { inset-block-start: 0; margin-block-end: calc(var(--_fade) * -1); mask-image: linear-gradient(to bottom, black 20%, transparent); }
+      .fx-scrollarea[data-edge="blur"]:not([data-axis="x"])::after { inset-block-end: 0; margin-block-start: calc(var(--_fade) * -1); mask-image: linear-gradient(to top, black 20%, transparent); }
+      .fx-scrollarea[data-edge="blur"][data-fade-start]::before,
+      .fx-scrollarea[data-edge="blur"][data-fade-end]::after { opacity: 1; }
+    }
+  }
+}

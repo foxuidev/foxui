@@ -1,0 +1,76 @@
+@layer fx.components {
+  
+  .fx-dock {
+    --_s: var(--fx-control-h-lg);
+    display: inline-flex;
+    align-items: flex-end;
+    box-sizing: border-box;
+    block-size: calc(var(--_s) + var(--fx-space-2) * 2 + var(--fx-border-width-default) * 2);
+    gap: var(--fx-space-2);
+    margin: 0;
+    padding: var(--fx-space-2);
+    list-style: none;
+    border: var(--fx-border-width-default) solid var(--fx-border-color-surface);
+    border-radius: var(--fx-radius-overlay);
+    background: color-mix(in oklab, var(--fx-bg-surface) 82%, transparent);
+    backdrop-filter: blur(var(--fx-space-3)) saturate(1.4);
+    box-shadow: var(--fx-shadow-lg);
+  }
+  .fx-dock > li:not(.fx-dock__sep) { display: contents; }
+  .fx-dock__item {
+    --_k: 1;
+    position: relative;
+    display: grid;
+    place-items: center;
+    inline-size: calc(var(--_s) * var(--_k));
+    block-size: calc(var(--_s) * var(--_k));
+    border-radius: calc(var(--fx-radius-surface) * var(--_k));
+    background: var(--fx-bg-muted);
+    color: var(--fx-text-primary);
+    text-decoration: none;
+    transition: inline-size var(--fx-motion-base) var(--fx-ease-spring), block-size var(--fx-motion-base) var(--fx-ease-spring), background var(--fx-motion-fast) var(--fx-ease-standard);
+  }
+  .fx-dock__item > svg { inline-size: calc(var(--fx-size-icon-lg) * var(--_k)); block-size: calc(var(--fx-size-icon-lg) * var(--_k)); fill: currentColor; transition: inherit; }
+  .fx-dock__item[data-color="blue"] { background: var(--fx-bg-category-blue); color: var(--fx-text-on-category); }
+  .fx-dock__item[data-color="green"] { background: var(--fx-bg-category-green); color: var(--fx-text-on-category); }
+  .fx-dock__item[data-color="yellow"] { background: var(--fx-bg-category-yellow); color: var(--fx-text-on-category); }
+  .fx-dock__item[data-color="pink"] { background: var(--fx-bg-category-pink); color: var(--fx-text-on-category); }
+  .fx-dock__item[data-color="purple"] { background: var(--fx-bg-category-purple); color: var(--fx-text-on-category); }
+  .fx-dock__item[data-color="brand"] { background: var(--fx-bg-brand-solid); color: var(--fx-text-on-brand); }
+  .fx-dock__item:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); }
+  .fx-dock__item:active { scale: var(--fx-motion-press); }
+  .fx-dock__label {
+    position: absolute;
+    inset-block-end: calc(100% + var(--fx-space-2));
+    inset-inline-start: 50%;
+    translate: -50% var(--fx-motion-shift-sm);
+    padding: var(--fx-space-1) var(--fx-space-2);
+    border-radius: var(--fx-radius-badge);
+    background: var(--fx-text-primary);
+    color: var(--fx-bg-surface);
+    font-size: var(--fx-font-size-xs);
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--fx-motion-fast) var(--fx-ease-standard), translate var(--fx-motion-fast) var(--fx-ease-standard);
+  }
+  .fx-dock__item:is(:hover, :focus-visible) .fx-dock__label { opacity: 1; translate: -50% 0; }
+  .fx-dock__item[aria-current="page"]::after { content: ""; position: absolute; inset-block-start: calc(100% + var(--fx-space-1)); inline-size: var(--fx-space-1); aspect-ratio: 1; border-radius: var(--fx-radius-circle); background: var(--fx-text-primary); }
+  .fx-dock__sep { align-self: stretch; inline-size: var(--fx-border-width-default); margin-inline: var(--fx-space-1); background: var(--fx-border-color-default); }
+  .fx-dock[data-size="sm"] { --_s: var(--fx-control-h-md); }
+  
+  @media (hover: hover) and (pointer: fine) {
+    .fx-dock li:has(> .fx-dock__item:is(:hover, :focus-visible)) > .fx-dock__item, .fx-dock > .fx-dock__item:is(:hover, :focus-visible) { --_k: 1.45; }
+    .fx-dock li:has(+ li > .fx-dock__item:is(:hover, :focus-visible)) > .fx-dock__item,
+    .fx-dock li:has(> .fx-dock__item:is(:hover, :focus-visible)) + li > .fx-dock__item { --_k: 1.2; }
+    .fx-dock li:has(+ li + li > .fx-dock__item:is(:hover, :focus-visible)) > .fx-dock__item,
+    .fx-dock li:has(> .fx-dock__item:is(:hover, :focus-visible)) + li + li > .fx-dock__item { --_k: 1.07; }
+  }
+  
+  @media (max-width: 599.98px) { .fx-dock { --_s: var(--fx-control-h-sm); max-inline-size: 100%; gap: var(--fx-space-1); overflow-x: auto; scrollbar-width: none; } .fx-dock__label { display: none; } }
+  [data-fx-motion="none"] .fx-dock__item, .fx-dock[data-magnify="off"] .fx-dock__item { --_k: 1 !important; }
+  @media (prefers-reduced-motion: reduce) { .fx-dock__item { --_k: 1 !important; } }
+  @media (forced-colors: active) { .fx-dock { border-color: CanvasText; } .fx-dock__item { border: var(--fx-border-width-default) solid CanvasText; } }
+  
+  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) { .fx-dock { background: var(--fx-bg-surface); backdrop-filter: none; } }
+}

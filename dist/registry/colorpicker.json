@@ -1,0 +1,228 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "colorpicker",
+  "type": "registry:style",
+  "title": "Rang tanlagiç",
+  "description": "Erkin rang tanlaş: töyinganlik/yorqinlik maydoni (siçqonça va klaviatura), ton çiziği, HEX va RGB maydonlari, tayyor ranglar qatori va pipetka (brauzer qöllasa). Qiymat — #rrggbb; hodisa `fx-colorpicker-change`. Faqat 6–12 ta tayyor rang kerak bölsa — `swatch`. Alfa va ğildirak (4.106): data-alpha — şaffoflik çiziği (şaxmat fon ustida), HEX 8 xonali (#1C7ED6CC), hodisada detail.alpha (0–1); data-shape=\"wheel\" — aylana: burçak — ton, markazdan masofa — töyinganlik, ostidagi çiziq — yorqinlik.",
+  "files": [
+    {
+      "path": "foxui/colorpicker.css",
+      "type": "registry:file",
+      "target": "foxui/colorpicker.css",
+      "content": "@layer fx.components {\n  \n  .fx-colorpicker { --fx-cp-hue: transparent; --fx-cp-rail: var(--fx-bg-muted); --fx-cp-color: var(--fx-bg-muted); --fx-cp-x: 0%; --fx-cp-y: 0%; display: grid; gap: var(--fx-space-3); inline-size: min(100%, var(--fx-popover-width)); }\n  .fx-colorpicker__area {\n    position: relative;\n    block-size: calc(var(--fx-popover-width) * 0.5);\n    border-radius: var(--fx-radius-control);\n    background: linear-gradient(to top, black, transparent), linear-gradient(to right, white, transparent), var(--fx-cp-hue);\n    cursor: crosshair;\n    touch-action: none;\n  }\n  .fx-colorpicker__area:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); }\n  .fx-colorpicker__thumb {\n    position: absolute;\n    inset-inline-start: var(--fx-cp-x);\n    inset-block-start: var(--fx-cp-y);\n    inline-size: var(--fx-size-checkbox);\n    block-size: var(--fx-size-checkbox);\n    translate: -50% -50%;\n    border: var(--fx-border-width-focus) solid var(--fx-bg-surface);\n    border-radius: var(--fx-radius-circle);\n    background: var(--fx-cp-color);\n    box-shadow: var(--fx-shadow-md);\n    pointer-events: none;\n  }\n  .fx-slider.fx-colorpicker__hue { --_t: var(--fx-space-3); }\n  .fx-slider.fx-colorpicker__hue::-webkit-slider-runnable-track { background: var(--fx-cp-rail); }\n  .fx-slider.fx-colorpicker__hue::-moz-range-track { background: var(--fx-cp-rail); }\n  .fx-slider.fx-colorpicker__hue::-moz-range-progress { background: transparent; }\n  .fx-colorpicker__row { display: flex; align-items: center; gap: var(--fx-space-2); }\n  .fx-colorpicker__preview { flex: none; inline-size: var(--fx-size-control-md); block-size: var(--fx-size-control-md); border: var(--fx-border-width-default) solid var(--fx-border-color-strong); border-radius: var(--fx-radius-control); background: var(--fx-cp-color); }\n  .fx-colorpicker__hex { flex: 1; min-inline-size: 0; font-variant-numeric: tabular-nums; text-transform: uppercase; }\n  .fx-colorpicker__pipette { flex: none; }\n  .fx-colorpicker__pipette[hidden] { display: none; }\n  .fx-colorpicker__rgb { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--fx-space-2); }\n  .fx-colorpicker__rgb label { display: grid; gap: calc(var(--fx-space-1) / 2); color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); }\n  .fx-colorpicker__rgb input { min-inline-size: 0; font-variant-numeric: tabular-nums; }\n  .fx-colorpicker__swatches { display: flex; flex-wrap: wrap; gap: var(--fx-space-2); }\n  .fx-colorpicker__swatch {\n    inline-size: var(--fx-size-icon-lg); block-size: var(--fx-size-icon-lg); padding: 0;\n    border: var(--fx-border-width-default) solid var(--fx-border-color-strong); border-radius: var(--fx-radius-control);\n    background: var(--fx-sw); cursor: pointer;\n    transition: scale var(--fx-motion-instant) var(--fx-ease-standard);\n  }\n  .fx-colorpicker__swatch { --fx-sw: var(--fx-bg-muted); }\n  .fx-colorpicker__swatch:hover { scale: 1.1; }\n  .fx-colorpicker__swatch:active { scale: var(--fx-motion-press); }\n  .fx-colorpicker__swatch:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); }\n  .fx-colorpicker__swatch[aria-pressed=\"true\"] { border-width: var(--fx-border-width-focus); border-color: var(--fx-text-primary); }\n  .fx-colorpicker[data-size=\"sm\"] { inline-size: min(100%, calc(var(--fx-popover-width) * 0.75)); }\n  .fx-colorpicker[data-size=\"sm\"] .fx-colorpicker__area { block-size: calc(var(--fx-popover-width) * 0.35); }\n  \n  .fx-colorpicker { --fx-cp-solid: var(--fx-bg-muted); --fx-cp-wheel: var(--fx-bg-muted); --fx-cp-dim: 0; --_chk: repeating-conic-gradient(var(--fx-bg-muted) 0 25%, var(--fx-bg-surface) 0 50%) 0 0 / var(--fx-space-2) var(--fx-space-2); }\n  .fx-slider.fx-colorpicker__alpha { --_t: var(--fx-space-3); }\n  .fx-slider.fx-colorpicker__alpha::-webkit-slider-runnable-track { background: linear-gradient(to right, transparent, var(--fx-cp-solid)), var(--_chk); }\n  .fx-slider.fx-colorpicker__alpha::-moz-range-track { background: linear-gradient(to right, transparent, var(--fx-cp-solid)), var(--_chk); }\n  .fx-slider.fx-colorpicker__alpha::-moz-range-progress { background: transparent; }\n  .fx-colorpicker[data-alpha] .fx-colorpicker__preview { background: linear-gradient(var(--fx-cp-color), var(--fx-cp-color)), var(--_chk); }\n  .fx-colorpicker[data-shape=\"wheel\"] .fx-colorpicker__area {\n    justify-self: center;\n    inline-size: calc(var(--fx-popover-width) * 0.75);\n    block-size: auto;\n    aspect-ratio: 1;\n    border-radius: var(--fx-radius-circle);\n    background:\n      linear-gradient(color-mix(in oklab, var(--fx-color-black) calc(var(--fx-cp-dim) * 100%), transparent), color-mix(in oklab, var(--fx-color-black) calc(var(--fx-cp-dim) * 100%), transparent)),\n      radial-gradient(closest-side, var(--fx-color-white), transparent),\n      var(--fx-cp-wheel);\n  }\n  .fx-colorpicker[data-shape=\"wheel\"] .fx-colorpicker__area:focus-visible { outline-offset: var(--fx-border-width-focus); }\n  .fx-colorpicker[data-shape=\"wheel\"] .fx-colorpicker__thumb { background: var(--fx-cp-solid); }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div class=\"fx-colorpicker\" data-fx-colorpicker data-value=\"#e8590c\">\n  <div class=\"fx-colorpicker__area\" aria-label=\"Töyinganlik va yorqinlik\"><span class=\"fx-colorpicker__thumb\"></span></div>\n  <input type=\"range\" class=\"fx-slider fx-colorpicker__hue\" min=\"0\" max=\"360\" aria-label=\"Rang toni\">\n  <div class=\"fx-colorpicker__row\">\n    <span class=\"fx-colorpicker__preview\" aria-hidden=\"true\"></span>\n    <input class=\"fx-input fx-colorpicker__hex\" name=\"rang\" maxlength=\"7\" aria-label=\"HEX qiymati\" spellcheck=\"false\" autocomplete=\"off\">\n    <button type=\"button\" class=\"fx-btn fx-colorpicker__pipette\" data-variant=\"outline\" data-size=\"sm\" hidden>Pipetka</button>\n  </div>\n  <div class=\"fx-colorpicker__rgb\">\n    <label>R<input class=\"fx-input\" data-size=\"sm\" type=\"number\" min=\"0\" max=\"255\" inputmode=\"numeric\"></label>\n    <label>G<input class=\"fx-input\" data-size=\"sm\" type=\"number\" min=\"0\" max=\"255\" inputmode=\"numeric\"></label>\n    <label>B<input class=\"fx-input\" data-size=\"sm\" type=\"number\" min=\"0\" max=\"255\" inputmode=\"numeric\"></label>\n  </div>\n  <div class=\"fx-colorpicker__swatches\" role=\"group\" aria-label=\"Tayyor ranglar\">\n    <button type=\"button\" class=\"fx-colorpicker__swatch\" data-color=\"#e8590c\" aria-label=\"Zarğaldoq\"></button>\n    <button type=\"button\" class=\"fx-colorpicker__swatch\" data-color=\"#2f9e44\" aria-label=\"Yaşil\"></button>\n    <button type=\"button\" class=\"fx-colorpicker__swatch\" data-color=\"#1c7ed6\" aria-label=\"Moviy\"></button>\n    <button type=\"button\" class=\"fx-colorpicker__swatch\" data-color=\"#7048e8\" aria-label=\"Binafşa\"></button>\n  </div>\n</div>\n<!-- Alfa va gʻildirak (4.106) -->\n<div class=\"fx-colorpicker\" data-fx-colorpicker data-alpha data-value=\"#1c7ed6cc\" style=\"margin-block-start:var(--fx-space-6)\">\n  <div class=\"fx-colorpicker__area\" aria-label=\"Töyinganlik va yorqinlik\"><span class=\"fx-colorpicker__thumb\"></span></div>\n  <input type=\"range\" class=\"fx-slider fx-colorpicker__hue\" min=\"0\" max=\"360\" aria-label=\"Rang toni\">\n  <input type=\"range\" class=\"fx-slider fx-colorpicker__alpha\" min=\"0\" max=\"100\" aria-label=\"Şaffoflik\">\n  <div class=\"fx-colorpicker__row\"><span class=\"fx-colorpicker__preview\" aria-hidden=\"true\"></span><input class=\"fx-input fx-colorpicker__hex\" name=\"soya_rangi\" maxlength=\"9\" aria-label=\"HEX qiymati (şaffoflik bilan)\" spellcheck=\"false\" autocomplete=\"off\"></div>\n</div>\n<div class=\"fx-colorpicker\" data-fx-colorpicker data-shape=\"wheel\" data-value=\"#2f9e44\" style=\"margin-block-start:var(--fx-space-6)\">\n  <div class=\"fx-colorpicker__area\" aria-label=\"Ton va töyinganlik ğildiragi\"><span class=\"fx-colorpicker__thumb\"></span></div>\n  <input type=\"range\" class=\"fx-slider fx-colorpicker__hue\" min=\"0\" max=\"100\" aria-label=\"Yorqinlik\">\n  <div class=\"fx-colorpicker__row\"><span class=\"fx-colorpicker__preview\" aria-hidden=\"true\"></span><input class=\"fx-input fx-colorpicker__hex\" name=\"teg_rangi\" maxlength=\"7\" aria-label=\"HEX qiymati\" spellcheck=\"false\" autocomplete=\"off\"></div>\n</div>",
+    "dont": [
+      "Brend ranglari uçun erkin tanlovni oçmang — tayyor mavzu (`data-fx-theme`) yoki `swatch` yetarli.",
+      "Rangni faqat rang bilan bildirmang: HEX matni körinib tursin.",
+      "Kontrastni tekşirmay matn rangi sifatida saqlamang."
+    ],
+    "a11y": "Maydon role=\"slider\" (aria-valuetext: töyinganlik va yorqinlik foizi), ← → ↑ ↓ (Shift — katta qadam), Home/End. Ton çiziği — native range. HEX notöğri bölsa aria-invalid. Tayyor ranglar aria-pressed bilan va aria-label nomi bilan.",
+    "qisqa": "Rangni palitradan tanlaş yoki qiymatini qölda kiritişga imkon beradi.",
+    "category": "input",
+    "layer": "compound",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Foydalanuvçi istalgan rangni tanlaşi kerak (mavzu, yorliq, diagramma rangi)."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Oldindan belgilangan bir neçta rang",
+        "use": "swatch"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-colorpicker",
+        "required": true
+      },
+      {
+        "part": "area",
+        "selector": ".fx-colorpicker__area",
+        "required": true
+      },
+      {
+        "part": "thumb",
+        "selector": ".fx-colorpicker__thumb"
+      },
+      {
+        "part": "hue",
+        "selector": ".fx-colorpicker__hue",
+        "required": true
+      },
+      {
+        "part": "preview",
+        "selector": ".fx-colorpicker__preview"
+      },
+      {
+        "part": "hex",
+        "selector": ".fx-colorpicker__hex",
+        "required": true
+      },
+      {
+        "part": "pipette",
+        "selector": ".fx-colorpicker__pipette"
+      },
+      {
+        "part": "rgb",
+        "selector": ".fx-colorpicker__rgb"
+      },
+      {
+        "part": "swatches",
+        "selector": ".fx-colorpicker__swatches"
+      },
+      {
+        "part": "swatch",
+        "selector": ".fx-colorpicker__swatch"
+      },
+      {
+        "part": "alpha",
+        "selector": ".fx-colorpicker__alpha"
+      }
+    ],
+    "options": {
+      "size": {
+        "attr": "data-size",
+        "default": "md",
+        "values": [
+          {
+            "value": "sm"
+          }
+        ]
+      },
+      "alpha": {
+        "attr": "data-alpha",
+        "default": null,
+        "values": [
+          {
+            "value": "",
+            "selector": ".fx-colorpicker__alpha",
+            "note": "şaffoflik kanali"
+          }
+        ]
+      },
+      "shape": {
+        "attr": "data-shape",
+        "default": "square",
+        "values": [
+          {
+            "value": "square"
+          },
+          {
+            "value": "wheel",
+            "note": "ton ğildiragi"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "selected-swatch",
+        "trigger": "attribute",
+        "selector": "[aria-pressed=\"true\"]"
+      },
+      {
+        "name": "invalid-hex",
+        "trigger": "attribute",
+        "selector": "[aria-invalid=\"true\"]"
+      }
+    ],
+    "accessibility": {
+      "apg": "slider",
+      "role": "slider",
+      "keyboard": [
+        {
+          "keys": "← →",
+          "action": "Töyinganlik ±1 (Shift — ±10)"
+        },
+        {
+          "keys": "↑ ↓",
+          "action": "Yorqinlik ±1 (Shift — ±10)"
+        },
+        {
+          "keys": "Home, End",
+          "action": "Töyinganlik 0 / 100"
+        },
+        {
+          "keys": "← → (ton chizigʻida)",
+          "action": "Ton ±1"
+        },
+        {
+          "keys": "Gʻildirakda ← →",
+          "action": "Ton 1° (Shift — 10°)"
+        },
+        {
+          "keys": "Gʻildirakda ↑ ↓",
+          "action": "Töyinganlik 1 % (Shift — 10 %)"
+        }
+      ],
+      "aria": [
+        "Maydon aria-valuetext bilan öqiladi."
+      ]
+    },
+    "tokens": [
+      "--fx-bg-muted",
+      "--fx-bg-surface",
+      "--fx-border-color-focus",
+      "--fx-border-color-strong",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-color-black",
+      "--fx-color-white",
+      "--fx-cp-color",
+      "--fx-cp-dim",
+      "--fx-cp-hue",
+      "--fx-cp-rail",
+      "--fx-cp-solid",
+      "--fx-cp-wheel",
+      "--fx-cp-x",
+      "--fx-cp-y",
+      "--fx-ease-standard",
+      "--fx-font-size-xs",
+      "--fx-motion-instant",
+      "--fx-motion-press",
+      "--fx-popover-width",
+      "--fx-radius-circle",
+      "--fx-radius-control",
+      "--fx-shadow-md",
+      "--fx-size-checkbox",
+      "--fx-size-control-md",
+      "--fx-size-icon-lg",
+      "--fx-space-1",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-sw",
+      "--fx-text-primary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.24.0",
+    "updated": "0.29.0",
+    "changes": [
+      {
+        "version": "0.29.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Alfa va ğildirak (4.106): data-alpha — şaffoflik çiziği va 8 xonali HEX, data-shape=\"wheel\" — ton ğildiragi."
+          }
+        ]
+      },
+      {
+        "version": "0.24.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Rang tanlagiç: maydon, ton, HEX/RGB, tayyor ranglar, pipetka"
+          }
+        ]
+      }
+    ]
+  }
+}

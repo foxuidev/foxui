@@ -1,0 +1,136 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "split",
+  "type": "registry:style",
+  "title": "Bölinadigan panellar",
+  "description": "Ikki panel (röyxat va tafsilot, kod va natija) örtasida tortiladigan ajratgiç. Siçqonça/sensor bilan tortiladi, klaviaturada ← → (ustma-ust bölsa ↑ ↓) qadamlab suradi, Enter yoki ikki marta bosiş birinçi panelni yiğadi. Qiymat foizda, istasangiz localStorage'da saqlanadi.",
+  "files": [
+    {
+      "path": "foxui/split.css",
+      "type": "registry:file",
+      "target": "foxui/split.css",
+      "content": "@layer fx.components {\n  \n  .fx-split { --_val: 50; display: grid; grid-template-columns: calc(var(--_val) * 1%) auto minmax(0, 1fr); min-block-size: 0; }\n  .fx-split[data-orientation=\"vertical\"] { grid-template-columns: minmax(0, 1fr); grid-template-rows: calc(var(--_val) * 1%) auto minmax(0, 1fr); }\n  .fx-split__pane { min-inline-size: 0; min-block-size: 0; overflow: auto; }\n  .fx-split__pane[hidden] { display: none; }\n  .fx-split__handle { position: relative; inline-size: var(--fx-border-width-default); background: var(--fx-border-color-default); cursor: col-resize; touch-action: none; transition: background-color var(--fx-motion-fast) var(--fx-ease-standard); }\n  .fx-split[data-orientation=\"vertical\"] > .fx-split__handle { inline-size: auto; block-size: var(--fx-border-width-default); cursor: row-resize; }\n  \n  .fx-split__handle::before { content: \"\"; position: absolute; inset-block: 0; inset-inline: calc(var(--fx-space-2) * -1); }\n  .fx-split[data-orientation=\"vertical\"] > .fx-split__handle::before { inset-block: calc(var(--fx-space-2) * -1); inset-inline: 0; }\n  .fx-split__handle:hover, .fx-split[data-dragging] > .fx-split__handle { background: var(--fx-bg-brand-solid); }\n  .fx-split__handle:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); background: var(--fx-bg-brand-solid); }\n  \n  .fx-split__handle::after { content: \"\"; position: absolute; inset-block-start: 50%; inset-inline-start: 50%; translate: -50% -50%; inline-size: var(--fx-space-1); block-size: var(--fx-space-6); border-radius: var(--fx-radius-circle); background: inherit; border: var(--fx-border-width-focus) solid var(--fx-bg-page); }\n  .fx-split[data-orientation=\"vertical\"] > .fx-split__handle::after { inline-size: var(--fx-space-6); block-size: var(--fx-space-1); }\n  .fx-split[data-dragging] { user-select: none; }\n  .fx-split[data-dragging] .fx-split__pane { pointer-events: none; }\n  .fx-split[data-collapsed] > .fx-split__pane:first-child { overflow: hidden; }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div class=\"fx-split\" data-fx-split style=\"block-size: 14rem; border: 1px solid var(--fx-border-color-default)\">\n  <div class=\"fx-split__pane\" id=\"sp-list\" tabindex=\"0\" role=\"region\" aria-label=\"Arizalar röyxati\">\n    <ul class=\"fx-list\" style=\"padding-inline: var(--fx-space-4)\">\n      <li class=\"fx-list__item\"><div class=\"fx-list__body\"><span class=\"fx-list__title\">Aziz Karimov</span><span class=\"fx-list__meta\">Sayt buyurtmasi</span></div></li>\n      <li class=\"fx-list__item\"><div class=\"fx-list__body\"><span class=\"fx-list__title\">Madina Yusupova</span><span class=\"fx-list__meta\">Mobil ilova</span></div></li>\n      <li class=\"fx-list__item\"><div class=\"fx-list__body\"><span class=\"fx-list__title\">Bobur Toş</span><span class=\"fx-list__meta\">Dizayn tizimi</span></div></li>\n    </ul>\n  </div>\n  <div class=\"fx-split__handle\" role=\"separator\" tabindex=\"0\" aria-label=\"Röyxat eni\" aria-controls=\"sp-list\" aria-valuenow=\"35\" aria-valuemin=\"20\" aria-valuemax=\"70\"></div>\n  <div class=\"fx-split__pane\" role=\"region\" aria-label=\"Ariza tafsiloti\" tabindex=\"0\"><div style=\"padding: var(--fx-space-4)\"><strong>Aziz Karimov</strong><p class=\"fx-hint\">Sayt buyurtmasi · 12-oktyabr</p></div></div>\n</div>",
+    "dont": [
+      "Ajratgiçni faqat siçqonça uçun qilmang — fokus oladi va klaviatura bilan suriladi (komponent şuni beradi).",
+      "Panellar çegarasini (aria-valuemin/max) olib taşlamang — kontent ezilib ketadi."
+    ],
+    "a11y": "Ajratgiç role=\"separator\" tabindex=0 + aria-valuenow/min/max (foiz) + aria-controls (birinçi panel) + aria-label; aria-orientation xulq tomonidan qöyiladi.",
+    "qisqa": "Ikki yonma-yon panelga ajratilgan joyni örtadagi tutqiçni surib özgartirişga imkon beradi.",
+    "category": "layout",
+    "layer": "compound",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Röyxat va tafsilotni yonma-yon körsatişda foydalanuvçi özi eni sozlasin (poçta, fayl menejeri, kod muharriri)."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Röyxat ustidan çiqadigan tafsilot paneli",
+        "use": "peek"
+      },
+      {
+        "text": "Qat'iy 2 ustunli maket",
+        "use": "layout"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-split",
+        "required": true
+      },
+      {
+        "part": "pane",
+        "selector": ".fx-split__pane",
+        "required": true
+      },
+      {
+        "part": "handle",
+        "selector": ".fx-split__handle",
+        "required": true
+      }
+    ],
+    "options": {
+      "orientation": {
+        "attr": "data-orientation",
+        "default": "horizontal",
+        "values": [
+          {
+            "value": "horizontal"
+          },
+          {
+            "value": "vertical",
+            "note": "Ustma-ust"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "dragging",
+        "trigger": "attribute",
+        "selector": "[data-dragging]"
+      },
+      {
+        "name": "collapsed",
+        "trigger": "attribute",
+        "selector": "[data-collapsed]"
+      }
+    ],
+    "accessibility": {
+      "apg": "windowsplitter",
+      "role": "separator",
+      "keyboard": [
+        {
+          "keys": "← →",
+          "action": "Birinçi panelni 5 % kiçraytiradi/kattalaştiradi (vertikalda ↑ ↓)"
+        },
+        {
+          "keys": "Shift + strelka",
+          "action": "Katta qadam"
+        },
+        {
+          "keys": "Home, End",
+          "action": "Eng kiçik / eng katta"
+        },
+        {
+          "keys": "Enter",
+          "action": "Birinçi panelni yiğadi yoki qaytaradi"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-brand-solid",
+      "--fx-bg-page",
+      "--fx-border-color-default",
+      "--fx-border-color-focus",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-ease-standard",
+      "--fx-motion-fast",
+      "--fx-radius-circle",
+      "--fx-space-1",
+      "--fx-space-2",
+      "--fx-space-6"
+    ],
+    "since": "0.23.0",
+    "updated": "0.23.0",
+    "changes": [
+      {
+        "version": "0.23.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Bölinadigan panellar (Window Splitter)"
+          }
+        ]
+      }
+    ]
+  }
+}

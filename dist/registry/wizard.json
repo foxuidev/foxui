@@ -1,0 +1,134 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "wizard",
+  "type": "registry:style",
+  "title": "Köp bosqiçli forma",
+  "description": "Murakkab formani qadamlarga böladi: Qadamlar, joriy panel, Orqaga/Keyingi/Yuboriş. «Keyingi» joriy qadamni tekşiradi (xato bölsa töxtaydi, qadam «xato» belgisini oladi), qadam almaşganda fokus sarlavhaga ketadi. Oxirgi panel — javoblar xulosasi, har qatorda «Özgartiriş».",
+  "files": [
+    {
+      "path": "foxui/wizard.css",
+      "type": "registry:file",
+      "target": "foxui/wizard.css",
+      "content": "@layer fx.components {\n  \n  .fx-wizard { display: grid; gap: var(--fx-space-6); }\n  .fx-wizard__panel { display: grid; gap: var(--fx-space-4); align-content: start; }\n  .fx-wizard__panel[hidden] { display: none; }\n  .fx-wizard__title { margin: 0; font-size: var(--fx-font-size-lg); font-weight: var(--fx-font-weight-semibold); color: var(--fx-text-primary); }\n  .fx-wizard__title:focus { outline: none; }\n  .fx-wizard__text { margin: 0; font-size: var(--fx-font-size-sm); color: var(--fx-text-secondary); }\n  .fx-wizard__footer { display: flex; align-items: center; justify-content: flex-end; gap: var(--fx-space-3); padding-block-start: var(--fx-space-4); border-block-start: var(--fx-border-width-default) solid var(--fx-border-color-default); }\n  .fx-wizard__footer > [data-wizard=\"prev\"] { margin-inline-end: auto; }\n  .fx-wizard__footer [hidden] { display: none; }\n  .fx-wizard__status { margin-inline-end: auto; font-size: var(--fx-font-size-xs); color: var(--fx-text-tertiary); font-variant-numeric: tabular-nums; }\n  .fx-wizard__review > dd { display: flex; align-items: baseline; justify-content: space-between; gap: var(--fx-space-4); }\n  .fx-wizard__edit { flex: none; padding: 0; border: 0; background: none; font: inherit; color: var(--fx-text-brand); text-decoration: underline; text-underline-offset: var(--fx-space-1); cursor: pointer; border-radius: var(--fx-radius-control); }\n  .fx-wizard__edit:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<form class=\"fx-wizard\" data-fx-wizard action=\"#\" style=\"inline-size:100%;max-inline-size:32rem\">\n  <ol class=\"fx-steps\" aria-label=\"Buyurtma beriş\">\n    <li class=\"fx-steps__item\" aria-current=\"step\"><span class=\"fx-steps__label\">Mijoz</span></li>\n    <li class=\"fx-steps__item\"><span class=\"fx-steps__label\">Tarif</span></li>\n    <li class=\"fx-steps__item\"><span class=\"fx-steps__label\">Tasdiq</span></li>\n  </ol>\n  <section class=\"fx-wizard__panel\">\n    <h2 class=\"fx-wizard__title\">Mijoz ma'lumotlari</h2>\n    <div class=\"fx-field\"><label class=\"fx-label\" for=\"wz-ism\" data-required>Ism</label><input class=\"fx-input\" id=\"wz-ism\" required placeholder=\"Aziz Karimov\"></div>\n    <div class=\"fx-field\"><label class=\"fx-label\" for=\"wz-tel\" data-required>Telefon</label><input class=\"fx-input\" id=\"wz-tel\" type=\"tel\" required placeholder=\"90 123 45 67\"></div>\n  </section>\n  <section class=\"fx-wizard__panel\" hidden>\n    <h2 class=\"fx-wizard__title\">Tarifni tanlang</h2>\n    <div class=\"fx-field\"><label class=\"fx-label\" for=\"wz-tarif\">Tarif</label><select class=\"fx-select\" id=\"wz-tarif\"><option>Oylik — 99 000 söm</option><option>Yillik — 990 000 söm</option></select></div>\n  </section>\n  <section class=\"fx-wizard__panel\" data-review hidden>\n    <h2 class=\"fx-wizard__title\">Javoblarni tekşiring</h2>\n    <dl class=\"fx-dl fx-wizard__review\" data-variant=\"divided\"></dl>\n  </section>\n  <div class=\"fx-wizard__footer\">\n    <button class=\"fx-btn\" data-variant=\"ghost\" type=\"button\" data-wizard=\"prev\">Orqaga</button>\n    <span class=\"fx-wizard__status\" data-wizard-status></span>\n    <button class=\"fx-btn\" type=\"button\" data-wizard=\"next\">Keyingi</button>\n    <button class=\"fx-btn\" type=\"submit\" data-wizard=\"submit\">Buyurtma beriş</button>\n  </div>\n</form>",
+    "dont": [
+      "6 tadan köp qadam qilmang — formani qisqartiring.",
+      "Har qadamda yangi sahifa yuklamang — fokus va kiritilgan ma'lumot yöqoladi.",
+      "Yakuniy xulosasiz yubormang: foydalanuvçi javoblarini bir joyda körsin."
+    ],
+    "a11y": "Qadamlar <ol> + aria-label, joriy qadam aria-current=\"step\", bajarilgani/xatosi sr-only söz bilan. Qadam almaşganda fokus panel sarlavhasiga (tabindex=-1). Enter oxirgi qadamdan oldin formani yubormaydi — «Keyingi»ga ötadi. Xato — brauzerning native xabari + qadamda «xato bor».",
+    "qisqa": "Uzun formani qadamlarga böladi va yuborişdan oldin javoblarni bir joyda körsatadi.",
+    "category": "navigation",
+    "layer": "pattern",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Forma uzun yoki mantiqan bosqiçli (buyurtma, röyxatdan ötiş, sozlaş)."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Qisqa forma (5 tagaça maydon)",
+        "use": "input"
+      },
+      {
+        "text": "Bir xil darajadagi bölimlar",
+        "use": "tabs"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-wizard",
+        "required": true
+      },
+      {
+        "part": "panel",
+        "selector": ".fx-wizard__panel",
+        "required": true
+      },
+      {
+        "part": "title",
+        "selector": ".fx-wizard__title",
+        "required": true
+      },
+      {
+        "part": "text",
+        "selector": ".fx-wizard__text"
+      },
+      {
+        "part": "footer",
+        "selector": ".fx-wizard__footer",
+        "required": true
+      },
+      {
+        "part": "status",
+        "selector": ".fx-wizard__status"
+      },
+      {
+        "part": "review",
+        "selector": ".fx-wizard__review"
+      },
+      {
+        "part": "edit",
+        "selector": ".fx-wizard__edit"
+      }
+    ],
+    "options": {},
+    "states": [
+      {
+        "name": "hidden-panel",
+        "trigger": "attribute",
+        "selector": "[hidden]"
+      }
+    ],
+    "accessibility": {
+      "keyboard": [
+        {
+          "keys": "Tab",
+          "action": "Panel içidagi maydonlar va tugmalar"
+        },
+        {
+          "keys": "Enter (maydonda)",
+          "action": "Keyingi qadamga (oxirgisida — yuboradi)"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-border-color-default",
+      "--fx-border-color-focus",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-font-size-lg",
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-font-weight-semibold",
+      "--fx-radius-control",
+      "--fx-space-1",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-space-6",
+      "--fx-text-brand",
+      "--fx-text-primary",
+      "--fx-text-secondary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.22.0",
+    "updated": "0.22.0",
+    "changes": [
+      {
+        "version": "0.22.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Köp bosqiçli forma: qadamni tekşiriş, fokus sarlavhaga, javoblar xulosasi va «Özgartiriş»"
+          }
+        ]
+      }
+    ]
+  }
+}

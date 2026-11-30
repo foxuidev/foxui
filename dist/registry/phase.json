@@ -1,0 +1,136 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "phase",
+  "type": "registry:style",
+  "title": "Bosqiç banneri (Alfa / Beta)",
+  "description": "Sayt yoki xizmat tepasidagi ingiçka qator (4.164, GOV.UK Phase banner): «BETA — Bu sayt oçiq quriladi, fikringizni yozing». Mahsulot hali rivojlanayotganini halol aytadi va fikr bildiriş havolasini doim köz oldida tutadi («build in public»). data-phase: alpha, beta (standart), preview; ixtiyoriy öng tomonda versiya yoki sana. data-variant=\"pill\" — hero ustida markazdagi ixçam tabletka.",
+  "files": [
+    {
+      "path": "foxui/phase.css",
+      "type": "registry:file",
+      "target": "foxui/phase.css",
+      "content": "@layer fx.components {\n  \n  .fx-phase {\n    display: flex;\n    flex-wrap: wrap;\n    align-items: center;\n    gap: var(--fx-space-2) var(--fx-space-3);\n    padding: var(--fx-space-2) var(--fx-space-6);\n    border-block-end: var(--fx-border-width-default) solid var(--fx-border-color-default);\n    background: var(--fx-bg-subtle);\n    color: var(--fx-text-secondary);\n    font-size: var(--fx-font-size-sm);\n  }\n  .fx-phase__tag {\n    flex: none;\n    display: inline-flex;\n    align-items: center;\n    gap: var(--fx-space-1);\n    padding: calc(var(--fx-space-1) / 2) var(--fx-space-2);\n    border-radius: var(--fx-radius-badge);\n    background: var(--fx-bg-brand-solid);\n    color: var(--fx-text-on-brand);\n    font-size: var(--fx-font-size-xs);\n    font-weight: var(--fx-font-weight-semibold);\n    letter-spacing: 0.04em;\n    text-transform: uppercase;\n  }\n  .fx-phase[data-phase=\"alpha\"] .fx-phase__tag { background: var(--fx-bg-category-coral); color: var(--fx-text-on-category); }\n  .fx-phase[data-phase=\"preview\"] .fx-phase__tag { background: var(--fx-bg-category-blue); color: var(--fx-text-on-category); }\n  .fx-phase__text { flex: 1 1 auto; min-inline-size: 0; margin: 0; }\n  .fx-phase__text a { color: var(--fx-text-primary); text-underline-offset: 0.2em; }\n  .fx-phase__text a:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-default); border-radius: var(--fx-radius-badge); }\n  .fx-phase__meta { flex: none; color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); font-variant-numeric: tabular-nums; }\n  \n  .fx-phase[data-variant=\"pill\"] {\n    display: inline-flex;\n    padding: calc(var(--fx-space-1) / 2) var(--fx-space-3) calc(var(--fx-space-1) / 2) calc(var(--fx-space-1) / 2);\n    border: var(--fx-border-width-default) solid var(--fx-border-color-default);\n    border-radius: calc(var(--fx-radius-overlay) * 3);\n    background: var(--fx-bg-surface);\n  }\n  .fx-phase[data-variant=\"pill\"] .fx-phase__tag { border-radius: calc(var(--fx-radius-overlay) * 3); }\n  @media (max-width: 599.98px) { .fx-phase { padding-inline: var(--fx-space-4); } .fx-phase__meta { display: none; } }\n  @media (forced-colors: active) { .fx-phase__tag { border: var(--fx-border-width-default) solid CanvasText; } }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div class=\"fx-phase\" data-phase=\"beta\" role=\"region\" aria-label=\"Sayt bosqiçi\">\n  <strong class=\"fx-phase__tag\">Beta</strong>\n  <p class=\"fx-phase__text\">FoxUI oçiq quriladi — har versiya qanday qurilayotgani körinib turadi. <a href=\"#\">Fikr bildiring</a></p>\n  <span class=\"fx-phase__meta\">v0.27 · 18.10.2026</span>\n</div>\n<div class=\"fx-phase\" data-phase=\"alpha\" style=\"margin-block-start:var(--fx-space-3)\"><strong class=\"fx-phase__tag\">Alfa</strong><p class=\"fx-phase__text\">Mijozlar kabineti ilk sinovda — xatolar bölişi mumkin. <a href=\"#\">Xato haqida yozing</a></p></div>\n<div style=\"display:grid;justify-items:center;margin-block-start:var(--fx-space-6)\"><div class=\"fx-phase\" data-phase=\"preview\" data-variant=\"pill\"><strong class=\"fx-phase__tag\">Yangi</strong><p class=\"fx-phase__text\">Effektlar qatlami çiqdi — <a href=\"#\">nima yangi</a></p></div></div>",
+    "dont": [
+      "Bannerni yopiladigan qilmang — bosqiç tugagunça turadi (yopiladigan e'lon — banner).",
+      "Uzun matn yozmang — bir qator: bosqiç + fikr havolasi.",
+      "Mahsulot barqaror bölgaç «Beta»ni qoldirmang — işonçni yöqotadi."
+    ],
+    "a11y": "role=\"region\" + aria-label (yoki <aside>) — sahifa tepasida, skip-link'dan keyin. Yorliq söz bilan (Alfa / Beta), rang yolğiz emas. Havola aniq nom bilan («Fikr bildiring»).",
+    "qisqa": "Xizmat hali rivojlanayotganini sayt tepasida aytadi va fikr bildirişga yöl körsatadi.",
+    "category": "feedback",
+    "layer": "molecule",
+    "implementation": "css",
+    "whenToUse": [
+      "Yangi xizmat, oçiq qurilayotgan mahsulot yoki beta funksiya — foydalanuvçi bosqiçni bilsin.",
+      "Hero ustida «Yangi: …» tabletkasi (pill)."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Vaqtinçalik e'lon (aksiya, texnik işlar)",
+        "use": "banner"
+      },
+      {
+        "text": "Holat yoki yangilik belgisi",
+        "use": "badge"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-phase",
+        "required": true
+      },
+      {
+        "part": "tag",
+        "selector": ".fx-phase__tag",
+        "required": true
+      },
+      {
+        "part": "text",
+        "selector": ".fx-phase__text",
+        "required": true
+      },
+      {
+        "part": "meta",
+        "selector": ".fx-phase__meta"
+      }
+    ],
+    "options": {
+      "phase": {
+        "attr": "data-phase",
+        "default": "beta",
+        "values": [
+          {
+            "value": "alpha",
+            "note": "ilk sinov"
+          },
+          {
+            "value": "preview",
+            "note": "oldindan köriş / yangi"
+          }
+        ]
+      },
+      "variant": {
+        "attr": "data-variant",
+        "default": "bar",
+        "values": [
+          {
+            "value": "pill",
+            "note": "markazda ixçam tabletka"
+          }
+        ]
+      }
+    },
+    "states": [],
+    "accessibility": {
+      "role": "region",
+      "keyboard": []
+    },
+    "tokens": [
+      "--fx-bg-brand-solid",
+      "--fx-bg-category-blue",
+      "--fx-bg-category-coral",
+      "--fx-bg-subtle",
+      "--fx-bg-surface",
+      "--fx-border-color-default",
+      "--fx-border-color-focus",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-font-weight-semibold",
+      "--fx-radius-badge",
+      "--fx-radius-overlay",
+      "--fx-space-1",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-space-6",
+      "--fx-text-on-brand",
+      "--fx-text-on-category",
+      "--fx-text-primary",
+      "--fx-text-secondary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.28.0",
+    "updated": "0.28.0",
+    "changes": [
+      {
+        "version": "0.28.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "new",
+            "text": "Bosqiç banneri: Alfa, Beta, Yangi — «build in public»"
+          }
+        ]
+      }
+    ]
+  }
+}

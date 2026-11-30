@@ -1,0 +1,14 @@
+@layer fx.components {
+  
+  [data-fx-magnet] {
+    --fx-magnet-x: 0px;
+    --fx-magnet-y: 0px;
+    translate: var(--fx-magnet-x) var(--fx-magnet-y);
+    transition: translate var(--fx-motion-slower) var(--fx-ease-bounce);
+  }
+  [data-fx-magnet][data-pulling] { transition: translate var(--fx-motion-fast) var(--fx-ease-standard); }
+  .fx-magnet__label { display: inline-flex; align-items: center; gap: inherit; translate: calc(var(--fx-magnet-x) * 0.4) calc(var(--fx-magnet-y) * 0.4); transition: inherit; }
+  
+  [data-fx-magnet][data-shape="orb"] { inline-size: calc(var(--fx-control-h-lg) * 2.25); block-size: calc(var(--fx-control-h-lg) * 2.25); border-radius: var(--fx-radius-circle); padding: 0; font-size: var(--fx-font-size-md); }
+  @media (forced-colors: active) { [data-fx-magnet] { translate: none; } }
+}

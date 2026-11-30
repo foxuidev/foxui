@@ -1,0 +1,93 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "currency",
+  "type": "registry:style",
+  "title": "Pul maydoni",
+  "description": "Söm miqdori: minglar böş joy bilan ajraladi (1 250 000), faqat raqam, tabular raqamlar; birlik («söm») input-group addon'ida. Formatsiz qiymat — dataset.raw. Kasr kerak bölsa data-decimals. Joylaştirişda «1,000,000», «1.000.000», «1 000 000,50» ni tuşunadi; forma yuborilganda server toza son oladi (1000000.50) — type=\"number\" kerak emas.",
+  "files": [
+    {
+      "path": "foxui/currency.css",
+      "type": "registry:file",
+      "target": "foxui/currency.css",
+      "content": "@layer fx.components {\n  \n  :is(.fx-input, .fx-input-group__control)[data-fx-currency] { font-variant-numeric: tabular-nums; }\n  :is(.fx-input, .fx-input-group__control)[data-fx-currency][data-align=\"end\"] { text-align: end; }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<label class=\"fx-field\" for=\"pul\"><span class=\"fx-label\">Narx</span>\n<div class=\"fx-input-group\"><input class=\"fx-input-group__control\" id=\"pul\" name=\"narx\" data-fx-currency data-align=\"end\" placeholder=\"0\" inputmode=\"numeric\" value=\"1250000\"><span class=\"fx-input-group__addon\">söm</span></div></label>\n<label class=\"fx-field\" for=\"pul2\"><span class=\"fx-label\">Çegirma (kasr bilan)</span>\n<div class=\"fx-input-group\"><input class=\"fx-input-group__control\" id=\"pul2\" name=\"chegirma\" data-fx-currency data-decimals=\"2\" placeholder=\"0,00\"><span class=\"fx-input-group__addon\">söm</span></div></label>",
+    "dont": [
+      "Birlikni qiymatning içiga yozmang — addon qismida.",
+      "Katta aniq summalar uçun slider emas — şu maydon."
+    ],
+    "a11y": "Oddiy input; birlik addon'ida körinadi va label'ga qöşib öqiladi (aria-describedby bilan boğlaş mumkin).",
+    "qisqa": "Pul miqdorini yoziş uçun maydon. Mingliklarni ajratadi va pul birligini yonida körsatadi.",
+    "category": "input",
+    "layer": "molecule",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Narx, summa, byudjet."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Qat'iy tuzilma (telefon, karta)",
+        "use": "mask"
+      },
+      {
+        "text": "Taxminiy diapazon",
+        "use": "slider"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "input",
+        "selector": "[data-fx-currency]",
+        "required": true
+      }
+    ],
+    "options": {
+      "align": {
+        "attr": "data-align",
+        "default": "start",
+        "values": [
+          {
+            "value": "start"
+          },
+          {
+            "value": "end"
+          }
+        ]
+      }
+    },
+    "states": [],
+    "accessibility": {
+      "apg": null,
+      "role": "textbox",
+      "keyboard": [
+        {
+          "keys": "0–9",
+          "action": "Raqam, minglar avtomatik ajraladi"
+        },
+        {
+          "keys": ", .",
+          "action": "Kasr ajratgiçi (data-decimals bölsa)"
+        }
+      ]
+    },
+    "tokens": [],
+    "since": "0.23.0",
+    "updated": "0.23.0",
+    "changes": [
+      {
+        "version": "0.23.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Pul maydoni: minglar ajratilgan, söm"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,178 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "legal",
+  "type": "registry:style",
+  "title": "Huquqiy sahifa",
+  "description": "Maxfiylik siyosati, foydalaniş şartlari, ommaviy oferta va cookie siyosati uçun sahifa şabloni (4.177): sarlavha va meta (kuçga kirgan sana, oxirgi yangilaniş, versiya), çapda yopişqoq mundarija (fx-toc — öqilayotgan bölimni belgilaydi), öngda avtomatik raqamlangan bölimlar (1., 1.1. — CSS hisoblagiç) va har bölim boşida «Qisqaça» — oddiy tilda xulosa. FoxUI bergan matn — faqat NAMUNA: .fx-legal__sample ogohlantirişi şablon yuristsiz işlatilmasligini aniq körsatadi (haqiqiy matn qöyilgaç olib taşlanadi). Çop etişda mundarija yaşirinadi.",
+  "files": [
+    {
+      "path": "foxui/legal.css",
+      "type": "registry:file",
+      "target": "foxui/legal.css",
+      "content": "@layer fx.components {\n  \n  .fx-legal { display: grid; grid-template-columns: minmax(0, calc(var(--fx-space-12) * 5)) minmax(0, 1fr); align-items: start; gap: var(--fx-space-8) var(--fx-space-12); counter-reset: fx-legal-s; }\n  .fx-legal__head { grid-column: 1 / -1; display: grid; gap: var(--fx-space-3); padding-block-end: var(--fx-space-6); border-block-end: var(--fx-border-width-default) solid var(--fx-border-color-default); }\n  .fx-legal__title { margin: 0; font-family: var(--fx-font-family-display); font-size-adjust: var(--fx-font-adjust-display); font-size: var(--fx-font-size-display-sm); font-weight: var(--fx-font-weight-semibold); line-height: var(--fx-line-height-tight); letter-spacing: -0.02em; text-wrap: balance; color: var(--fx-text-primary); }\n  .fx-legal__meta { display: flex; flex-wrap: wrap; gap: var(--fx-space-1) var(--fx-space-6); margin: 0; color: var(--fx-text-secondary); font-size: var(--fx-font-size-sm); }\n  .fx-legal__meta > div { display: flex; gap: var(--fx-space-1); }\n  .fx-legal__meta dt { color: var(--fx-text-tertiary); }\n  .fx-legal__meta dt::after { content: \":\"; }\n  .fx-legal__meta dd { margin: 0; color: var(--fx-text-primary); font-variant-numeric: tabular-nums; }\n  \n  .fx-legal__sample {\n    display: flex;\n    gap: var(--fx-space-3);\n    align-items: flex-start;\n    margin: 0;\n    padding: var(--fx-space-3) var(--fx-space-4);\n    border: var(--fx-border-width-default) dashed var(--fx-fg-warning);\n    border-radius: var(--fx-radius-control);\n    background: var(--fx-bg-warning-subtle);\n    color: var(--fx-text-primary);\n    font-size: var(--fx-font-size-sm);\n  }\n  .fx-legal__sample > strong { flex: none; padding: 0 var(--fx-space-2); border-radius: var(--fx-radius-badge); background: var(--fx-fg-warning); color: var(--fx-bg-surface); font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-semibold); text-transform: uppercase; letter-spacing: 0.04em; line-height: var(--fx-line-height-normal); }\n  .fx-legal__nav { position: sticky; inset-block-start: calc(var(--fx-size-topbar) + var(--fx-space-6)); max-block-size: calc(100dvh - var(--fx-size-topbar) - var(--fx-space-12)); overflow: auto; }\n  .fx-legal__body { display: grid; gap: var(--fx-space-8); min-inline-size: 0; max-inline-size: 72ch; color: var(--fx-text-primary); font-size: var(--fx-font-size-md); line-height: var(--fx-line-height-relaxed); }\n  .fx-legal__section { display: grid; gap: var(--fx-space-3); counter-increment: fx-legal-s; counter-reset: fx-legal-p; scroll-margin-block-start: calc(var(--fx-size-topbar) + var(--fx-space-4)); }\n  .fx-legal__h { margin: 0; font-size: var(--fx-font-size-xl); font-weight: var(--fx-font-weight-semibold); line-height: var(--fx-line-height-snug); }\n  .fx-legal__h::before { content: counter(fx-legal-s) \". \"; color: var(--fx-text-tertiary); font-variant-numeric: tabular-nums; }\n  .fx-legal__summary { margin: 0; padding: var(--fx-space-3) var(--fx-space-4); border-inline-start: var(--fx-border-width-focus) solid var(--fx-border-color-strong); border-radius: 0 var(--fx-radius-control) var(--fx-radius-control) 0; background: var(--fx-bg-subtle); color: var(--fx-text-secondary); font-size: var(--fx-font-size-sm); }\n  .fx-legal__summary::before { content: \"Qisqacha: \"; color: var(--fx-text-primary); font-weight: var(--fx-font-weight-semibold); }\n  .fx-legal__p { margin: 0; counter-increment: fx-legal-p; text-wrap: pretty; }\n  .fx-legal__p::before { content: counter(fx-legal-s) \".\" counter(fx-legal-p) \". \"; color: var(--fx-text-tertiary); font-variant-numeric: tabular-nums; }\n  .fx-legal__body :is(ul, ol) { margin: 0; padding-inline-start: var(--fx-space-6); }\n  .fx-legal__body a { color: var(--fx-text-brand); text-underline-offset: 0.2em; }\n  .fx-legal__body a:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); border-radius: var(--fx-radius-badge); }\n  .fx-legal__foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--fx-space-3); padding-block-start: var(--fx-space-6); border-block-start: var(--fx-border-width-default) solid var(--fx-border-color-default); color: var(--fx-text-secondary); font-size: var(--fx-font-size-sm); }\n  @media (max-width: 839.98px) {\n    .fx-legal { grid-template-columns: minmax(0, 1fr); }\n    .fx-legal__nav { position: static; max-block-size: none; }\n  }\n  @media print {\n    .fx-legal { display: block; }\n    .fx-legal__nav { display: none; }\n    .fx-legal__section { break-inside: avoid-page; margin-block-end: var(--fx-space-6); }\n  }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<article class=\"fx-legal\" aria-labelledby=\"lg-t\">\n  <header class=\"fx-legal__head\">\n    <p class=\"fx-legal__sample\" role=\"note\"><strong>Namuna matn</strong><span>Bu — FoxUI şablonidagi namuna. Huquqiy kuçga ega emas: öz kompaniyangiz ma'lumotlari bilan töldiring va yurist bilan tekşiring.</span></p>\n    <h1 class=\"fx-legal__title\" id=\"lg-t\">Maxfiylik siyosati</h1>\n    <dl class=\"fx-legal__meta\"><div><dt>Kuçga kirgan</dt><dd><time datetime=\"2026-11-01\">1-noyabr 2026</time></dd></div><div><dt>Oxirgi yangilaniş</dt><dd><time datetime=\"2026-10-18\">18-oktabr 2026</time></dd></div><div><dt>Versiya</dt><dd>1.2</dd></div></dl>\n  </header>\n  <nav class=\"fx-legal__nav fx-toc\" aria-label=\"Siyosat bölimlari\" data-fx-toc>\n    <p class=\"fx-toc__title\">Mundarija</p>\n    <ul class=\"fx-toc__list\">\n      <li><a class=\"fx-toc__link\" href=\"#lg-1\">Qanday ma'lumot yiğamiz</a></li>\n      <li><a class=\"fx-toc__link\" href=\"#lg-2\">Ma'lumotdan foydalaniş</a></li>\n      <li><a class=\"fx-toc__link\" href=\"#lg-3\">Saqlaş muddati</a></li>\n      <li><a class=\"fx-toc__link\" href=\"#lg-4\">Sizning huquqlaringiz</a></li>\n    </ul>\n  </nav>\n  <div class=\"fx-legal__body\">\n    <section class=\"fx-legal__section\" id=\"lg-1\" aria-labelledby=\"lg-1h\"><h2 class=\"fx-legal__h\" id=\"lg-1h\">Qanday ma'lumot yiğamiz</h2>\n      <p class=\"fx-legal__summary\">Faqat ariza va obuna uçun zarur bölgan ism, telefon va email.</p>\n      <p class=\"fx-legal__p\">«Namuna Kompaniya» MChJ (keyingi örinlarda — Kompaniya) saytdagi forma orqali yuborilgan ism, telefon raqami va elektron poçta manzilini qabul qiladi.</p>\n      <p class=\"fx-legal__p\">Saytdan foydalaniş statistikasi faqat siz cookie'larga rozilik bergan holda, anonim körinişda yiğiladi.</p>\n    </section>\n    <section class=\"fx-legal__section\" id=\"lg-2\" aria-labelledby=\"lg-2h\"><h2 class=\"fx-legal__h\" id=\"lg-2h\">Ma'lumotdan foydalaniş</h2>\n      <p class=\"fx-legal__summary\">Sizga javob beriş va obunani yuritiş uçun. Sotmaymiz.</p>\n      <p class=\"fx-legal__p\">Ma'lumotlar arizangizga javob beriş, hisob-faktura yuboriş va xizmat haqida muhim xabarlar uçun işlatiladi.</p>\n      <p class=\"fx-legal__p\">Kompaniya şaxsiy ma'lumotlarni uçinçi şaxslarga sotmaydi va qonunda belgilangan hollardan taşqari bermaydi.</p>\n    </section>\n    <section class=\"fx-legal__section\" id=\"lg-3\" aria-labelledby=\"lg-3h\"><h2 class=\"fx-legal__h\" id=\"lg-3h\">Saqlaş muddati</h2>\n      <p class=\"fx-legal__summary\">Obuna davomida va undan keyin 3 yil.</p>\n      <p class=\"fx-legal__p\">Ma'lumotlar Özbekiston Respublikasi hududidagi serverlarda saqlanadi.</p>\n    </section>\n    <section class=\"fx-legal__section\" id=\"lg-4\" aria-labelledby=\"lg-4h\"><h2 class=\"fx-legal__h\" id=\"lg-4h\">Sizning huquqlaringiz</h2>\n      <p class=\"fx-legal__summary\">Istalgan vaqtda köriş, tuzatiş yoki öçirişni söraşingiz mumkin.</p>\n      <p class=\"fx-legal__p\">Sörovni <a href=\"mailto:maxfiylik@namuna.uz\">maxfiylik@namuna.uz</a> manziliga yuboring — 10 iş kuni içida javob beriladi.</p>\n    </section>\n    <footer class=\"fx-legal__foot\"><span>Savollar: <a href=\"mailto:maxfiylik@namuna.uz\">maxfiylik@namuna.uz</a></span><a href=\"#\">Oldingi versiyalar</a></footer>\n  </div>\n</article>",
+    "dont": [
+      "Namuna matnni haqiqiy siyosat sifatida joylamang — yurist tekşirmagan şablon huquqiy kuçga ega emas, .fx-legal__sample olib taşlanmagunça sahifa «namuna».",
+      "Raqamlarni qölda yozmang — bölim qöşilsa hammasi siljiydi; CSS hisoblagiç özi raqamlaydi.",
+      "«Qisqaça»da asosiy matnga zid yoki undan kengroq va'da bermang — u faqat xulosa.",
+      "Yangilaniş sanasini yaşirmang: özgariş bölsa sana va versiya yangilanadi, eski versiya havolasi qoladi."
+    ],
+    "a11y": "<article aria-labelledby> + h1, bölimlar <section aria-labelledby> + h2 — ekran öquvçi sarlavhalar böyiça yuradi. Mundarija <nav aria-label> (fx-toc: aria-current joriy bölimga). Raqamlar ::before'da — ekran öquvçi ham öqiydi. «Namuna matn» role=\"note\", söz bilan (faqat rang emas). Sanalar <time datetime>.",
+    "qisqa": "Maxfiylik siyosati yoki foydalaniş şartlarini bölimlarga ajratadi va mundarija bilan körsatadi.",
+    "category": "layout",
+    "layer": "pattern",
+    "implementation": "css",
+    "whenToUse": [
+      "Maxfiylik siyosati, foydalaniş şartlari, ommaviy oferta, cookie siyosati sahifalari.",
+      "Uzun, raqamlangan bandli har qanday rasmiy hujjat (nizom, qoidalar)."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Oddiy maqola yoki blog matni",
+        "use": "article"
+      },
+      {
+        "text": "Cookie roziligi banneri",
+        "use": "consent"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-legal",
+        "required": true
+      },
+      {
+        "part": "head",
+        "selector": ".fx-legal__head",
+        "required": true
+      },
+      {
+        "part": "sample (namuna ogohlantirişi)",
+        "selector": ".fx-legal__sample"
+      },
+      {
+        "part": "title (h1)",
+        "selector": ".fx-legal__title",
+        "required": true
+      },
+      {
+        "part": "meta (dl: sana, versiya)",
+        "selector": ".fx-legal__meta"
+      },
+      {
+        "part": "nav (fx-toc)",
+        "selector": ".fx-legal__nav"
+      },
+      {
+        "part": "body",
+        "selector": ".fx-legal__body",
+        "required": true
+      },
+      {
+        "part": "section",
+        "selector": ".fx-legal__section",
+        "required": true
+      },
+      {
+        "part": "section heading (h2, raqamlanadi)",
+        "selector": ".fx-legal__h"
+      },
+      {
+        "part": "summary («Qisqaça»)",
+        "selector": ".fx-legal__summary"
+      },
+      {
+        "part": "paragraph (1.1. raqamlanadi)",
+        "selector": ".fx-legal__p"
+      },
+      {
+        "part": "foot",
+        "selector": ".fx-legal__foot"
+      }
+    ],
+    "options": {},
+    "states": [
+      {
+        "name": "current section (toc)",
+        "trigger": "attribute",
+        "selector": ".fx-toc__link[aria-current]"
+      },
+      {
+        "name": "print",
+        "trigger": "media",
+        "selector": "@media print"
+      }
+    ],
+    "accessibility": {
+      "apg": "landmarks",
+      "role": "article",
+      "keyboard": [
+        {
+          "keys": "Tab",
+          "action": "Mundarija havolalari, keyin matndagi havolalar"
+        },
+        {
+          "keys": "Enter (mundarijada)",
+          "action": "Bölimga ötadi"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-subtle",
+      "--fx-bg-surface",
+      "--fx-bg-warning-subtle",
+      "--fx-border-color-default",
+      "--fx-border-color-focus",
+      "--fx-border-color-strong",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-fg-warning",
+      "--fx-font-adjust-display",
+      "--fx-font-family-display",
+      "--fx-font-size-display-sm",
+      "--fx-font-size-md",
+      "--fx-font-size-sm",
+      "--fx-font-size-xl",
+      "--fx-font-size-xs",
+      "--fx-font-weight-semibold",
+      "--fx-line-height-normal",
+      "--fx-line-height-relaxed",
+      "--fx-line-height-snug",
+      "--fx-line-height-tight",
+      "--fx-radius-badge",
+      "--fx-radius-control",
+      "--fx-size-topbar",
+      "--fx-space-1",
+      "--fx-space-12",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-space-6",
+      "--fx-space-8",
+      "--fx-text-brand",
+      "--fx-text-primary",
+      "--fx-text-secondary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.29.0",
+    "updated": "0.29.0",
+    "changes": [
+      {
+        "version": "0.29.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "new",
+            "text": "Huquqiy sahifa: yopişqoq mundarija, avtomatik raqamlangan bölimlar (1., 1.1.), «Qisqaça», sana va versiya, «Namuna matn» ogohlantirişi, çop etiş (4.177)"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,332 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "rail",
+  "type": "registry:style",
+  "title": "Rels",
+  "description": "Ilovaning eng yuqori bölimlari: çap çetdagi qoronği ustun (80), yuqorida belgi, papkalar — ikonka pill'da va yorliq (≤ 2 qator), tanlangani mavzu rangidagi pill va töldirilgan ikonka; pastda dumaloq tugmalar ustma-ust. Telefonda pastki panel. Karkas bilan: data-variant=\"rail\" (S3). Kengaytma: data-tip (hover/fokusda izoh), [data-dot] (bildirişnoma nuqtasi). Telefonda bandlar köp bölsa (Fox OS 21.10): data-fx-rail data-max=\"5\" — tor ekranda köpi bilan 5 band körinadi, data-pin bandlar (masalan oxirgi CRM) doim öz joyida, qolgani «Yana» varağida; joriy sahifa varaqda bölsa «Yana» tanlangan. Mobil qoidasi: pastki panelda 5 tadan köp band qöymang.",
+  "files": [
+    {
+      "path": "foxui/rail.css",
+      "type": "registry:file",
+      "target": "foxui/rail.css",
+      "content": "@layer fx.components {\n  \n  .fx-rail {\n    display: flex;\n    flex-direction: column;\n    align-items: center;\n    gap: var(--fx-space-2);\n    inline-size: var(--fx-size-rail);\n    box-sizing: border-box;\n    padding: var(--fx-space-4) 0 var(--fx-space-3);\n    border-radius: var(--fx-radius-overlay);\n    background: var(--fx-bg-rail);\n    color: var(--fx-text-on-rail);\n    \n    overflow-y: auto;\n    overscroll-behavior: contain;\n    scrollbar-width: none;\n  }\n  .fx-rail::-webkit-scrollbar { display: none; }\n  .fx-rail > * { flex-shrink: 0; }\n  .fx-rail__mark { display: grid; place-items: center; inline-size: var(--fx-size-avatar-lg); block-size: var(--fx-size-avatar-lg); margin-block-end: var(--fx-space-2); color: var(--fx-text-on-rail-strong); text-decoration: none; }\n  \n  .fx-rail__mark > svg { inline-size: calc(var(--fx-size-icon-lg) * 1.4); block-size: calc(var(--fx-size-icon-lg) * 1.4); }\n  .fx-rail__item {\n    display: grid;\n    justify-items: center;\n    gap: var(--fx-space-1);\n    inline-size: calc(var(--fx-size-rail) - var(--fx-space-2));\n    padding-block: calc(var(--fx-space-1) / 2) var(--fx-space-1);\n    border-radius: var(--fx-radius-surface);\n    color: inherit;\n    font-size: calc(var(--fx-font-size-xs) * 0.92);\n    font-weight: var(--fx-font-weight-medium);\n    line-height: 1.27;\n    text-align: center;\n    text-decoration: none;\n  }\n  .fx-rail__label { display: -webkit-box; max-inline-size: 100%; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow-wrap: anywhere; }\n  .fx-rail__icon { position: relative; display: grid; place-items: center; inline-size: calc(var(--fx-space-12) + var(--fx-space-1)); block-size: calc(var(--fx-space-8)); border-radius: calc(var(--fx-space-8) / 2);  }\n  .fx-rail__icon > svg { inline-size: var(--fx-size-icon-md); block-size: var(--fx-size-icon-md); fill: currentColor; }\n  .fx-rail__icon > svg + svg { display: none; }\n  \n  .fx-rail__item { transition: color var(--fx-motion-fast) var(--fx-ease-standard); }\n  .fx-rail__icon { isolation: isolate; }\n  .fx-rail__icon > svg { position: relative; z-index: 1; }\n  .fx-rail__icon::before, .fx-rail__icon::after { content: \"\"; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; }\n  .fx-rail__icon::before { background: var(--fx-bg-rail-selected); opacity: 0; scale: 0.4 1; transition: scale var(--fx-motion-slow) var(--fx-ease-emphasized), opacity var(--fx-motion-fast) var(--fx-ease-standard); }\n  .fx-rail__icon::after { background: radial-gradient(circle closest-side, currentColor 0 60%, transparent 100%) center / 0 0 no-repeat, color-mix(in oklab, currentColor 60%, transparent); opacity: 0; transition: opacity var(--fx-motion-fast) var(--fx-ease-standard); }\n  .fx-rail__item:hover { color: var(--fx-text-on-rail-strong); }\n  .fx-rail__item:hover .fx-rail__icon::after { opacity: 0.13; } \n  .fx-rail__item:focus-visible .fx-rail__icon::after { opacity: 0.17; } \n  .fx-rail__item:active .fx-rail__icon::after { opacity: 0.17; animation: fx-rail-ripple var(--fx-motion-slow) var(--fx-ease-standard); }\n  @keyframes fx-rail-ripple { from { background-size: 0 0, auto; } to { background-size: 220% 220%, auto; } }\n  .fx-rail__item[aria-current] { color: var(--fx-text-on-rail-current); font-weight: var(--fx-font-weight-semibold); }\n  .fx-rail__item[aria-current] .fx-rail__icon { color: var(--fx-text-on-rail-selected); }\n  .fx-rail__item[aria-current] .fx-rail__icon::before { opacity: 1; scale: 1; }\n  @starting-style { .fx-rail__item[aria-current] .fx-rail__icon::before { opacity: 0; scale: 0.4 1; } }\n  \n  @supports selector(:navigation-source) { .fx-rail__item:navigation-source:not([aria-current]) .fx-rail__icon::before { opacity: 0.6; scale: 1; } }\n  \n  .fx-rail__item[aria-current] .fx-rail__icon > svg:has(+ svg) { display: none; }\n  .fx-rail__item[aria-current] .fx-rail__icon > svg + svg { display: block; }\n  .fx-rail__item:focus-visible { outline: none; }\n  .fx-rail__item:focus-visible .fx-rail__icon { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: calc(var(--fx-border-width-focus) * 1.5); }\n  \n  .fx-rail__item[aria-current] .fx-rail__count { background: color-mix(in oklab, var(--fx-text-on-rail-strong) 86%, transparent); backdrop-filter: blur(6px) saturate(1.4); color: var(--fx-bg-rail); box-shadow: var(--fx-shadow-sm); }\n  .fx-rail__item[aria-disabled=\"true\"] { opacity: 0.5; pointer-events: none; }\n  .fx-rail__count { z-index: 2; position: absolute; inset-block-start: calc(var(--fx-space-1) * -1); inset-inline-end: 0; min-inline-size: var(--fx-size-icon-sm); padding-inline: var(--fx-space-1); box-sizing: border-box; border-radius: var(--fx-radius-circle); background: var(--fx-bg-rail-selected); color: var(--fx-text-on-rail-selected); font-size: calc(var(--fx-font-size-xs) * 0.85); font-weight: var(--fx-font-weight-semibold); line-height: var(--fx-size-icon-sm); font-variant-numeric: tabular-nums; }\n  .fx-rail__sep { flex: none; inline-size: var(--fx-space-6); block-size: var(--fx-border-width-default); margin-block: var(--fx-space-1); background: color-mix(in oklab, var(--fx-text-on-rail) 25%, transparent); }\n  \n  .fx-rail__pins { display: flex; flex-direction: column; align-items: center; gap: var(--fx-space-2); }\n  .fx-rail__pins:empty { display: none; }\n  .fx-rail__pins > .fx-rail__item { cursor: pointer; }\n  .fx-rail__pins > .fx-rail__item[data-dragging] { opacity: 0.4; }\n  .fx-rail__pins > .fx-rail__item[data-drop-before] { outline: var(--fx-border-width-focus) solid var(--fx-text-on-rail-strong); outline-offset: calc(var(--fx-space-1) / 2); }\n  .fx-rail__ltr { display: grid; place-items: center; inline-size: var(--fx-size-icon-md); block-size: var(--fx-size-icon-md); border-radius: var(--fx-radius-badge); background: color-mix(in oklab, var(--fx-text-on-rail) 18%, transparent); font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-semibold); line-height: 1; }\n  \n  .fx-rail__foot { display: grid; justify-items: center; gap: var(--fx-space-2); margin-block-start: auto; padding-block-start: var(--fx-space-2); }\n  .fx-rail__btn { display: grid; place-items: center; inline-size: var(--fx-control-h-sm); block-size: var(--fx-control-h-sm); padding: 0; border: 0; border-radius: var(--fx-radius-circle); background: color-mix(in oklab, var(--fx-text-on-rail-strong) 10%, transparent); color: var(--fx-text-on-rail-strong); cursor: pointer; text-decoration: none; }\n  .fx-rail__btn:hover { background: color-mix(in oklab, var(--fx-text-on-rail-strong) 18%, transparent); }\n  .fx-rail__btn[aria-current=\"page\"] { background: var(--fx-bg-rail-selected); color: var(--fx-text-on-rail-selected); }\n  .fx-rail__btn:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-text-on-rail-strong); outline-offset: var(--fx-border-width-focus); }\n  .fx-rail__btn[aria-current] { background: var(--fx-bg-rail-selected); color: var(--fx-text-on-rail-selected); } \n  \n  .fx-rail__btn > svg { inline-size: calc(var(--fx-control-h-sm) * 0.55); block-size: calc(var(--fx-control-h-sm) * 0.55); fill: currentColor; }\n  @media (max-width: 839.98px) {\n    .fx-rail { border-radius: 0; }\n    \n    \n    .fx-rail { flex-direction: row; justify-content: space-around; gap: 0; box-sizing: border-box; inline-size: 100%; max-inline-size: 100vw; padding: var(--fx-space-1) var(--fx-space-2) calc(var(--fx-space-1) + env(safe-area-inset-bottom, 0px)); overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }  \n    .fx-rail::-webkit-scrollbar { display: none; }\n    .fx-rail :is(.fx-rail__mark, .fx-rail__sep, .fx-rail__foot, .fx-rail__pins) { display: none; }\n    \n    .fx-rail__item { inline-size: auto; flex: 1 1 0; min-inline-size: calc(var(--fx-space-12) + var(--fx-space-2)); }\n    .fx-rail__label { display: block; white-space: nowrap; text-overflow: ellipsis; overflow-wrap: normal; }\n  }\n  \n  .fx-rail__more { margin: 0; padding: calc(var(--fx-space-1) / 2) 0 var(--fx-space-1); border: 0; background: transparent; font: inherit; font-size: calc(var(--fx-font-size-xs) * 0.92); cursor: pointer; }\n  .fx-rail__more .fx-rail__icon > svg { fill: currentColor; }\n  .fx-rail__sheet { position: fixed; inset: auto var(--fx-space-2) calc(var(--_shell-bottom, calc(var(--fx-space-12) * 1.5)) + var(--fx-space-2)) auto; margin: 0; padding: var(--fx-space-2); min-inline-size: calc(var(--fx-space-12) * 4.5); border: var(--fx-border-width-default) solid var(--fx-border-color-surface); border-radius: var(--fx-radius-overlay); background: var(--fx-bg-surface); color: var(--fx-text-primary); box-shadow: var(--fx-shadow-lg); }\n  .fx-rail__sheet:popover-open { display: grid; gap: calc(var(--fx-space-1) / 2); }\n  .fx-rail__sheet .fx-rail__item { display: flex; align-items: center; justify-content: start; gap: var(--fx-space-3); inline-size: auto; min-inline-size: 0; padding: var(--fx-space-1) var(--fx-space-3) var(--fx-space-1) var(--fx-space-1); border-radius: var(--fx-radius-control); font-size: var(--fx-font-size-sm); text-align: start; }\n  .fx-rail__sheet .fx-rail__item:hover { background: var(--fx-bg-subtle); color: var(--fx-text-primary); }\n  .fx-rail__sheet .fx-rail__item:active { background: var(--fx-bg-muted); }\n  .fx-rail__sheet .fx-rail__icon { inline-size: var(--fx-space-10); }\n  .fx-rail__sheet .fx-rail__item[aria-current] { color: var(--fx-text-brand); }\n  .fx-rail__sheet .fx-rail__label { -webkit-line-clamp: 1; }\n  .fx-rail__sheet-k { margin: var(--fx-space-2) var(--fx-space-3) var(--fx-space-1); padding-block-start: var(--fx-space-2); border-block-start: var(--fx-border-width-default) solid var(--fx-border-color-default); color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-semibold); letter-spacing: 0.06em; text-transform: uppercase; }\n  .fx-rail__sheet-k:first-child { margin-block-start: 0; padding-block-start: 0; border: 0; }\n  .fx-rail__sheet-pins { display: grid; gap: calc(var(--fx-space-1) / 2); }\n  .fx-rail__sheet-pins .fx-rail__ltr { background: var(--fx-bg-muted); }\n  \n  .fx-rail :is(.fx-rail__item, .fx-rail__btn, .fx-rail__mark)[data-tip] { position: relative; }\n  .fx-rail :is(.fx-rail__item, .fx-rail__btn, .fx-rail__mark)[data-tip]::after { content: attr(data-tip); position: absolute; inset-inline-start: calc(100% + var(--fx-space-2)); inset-block-start: 50%; translate: 0 -50%; z-index: 2; padding: var(--fx-space-1) var(--fx-space-2); border-radius: var(--fx-radius-badge); background: var(--fx-text-primary); color: var(--fx-bg-surface); font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-medium); white-space: nowrap; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity var(--fx-motion-fast) var(--fx-ease-standard), visibility var(--fx-motion-fast); }\n  .fx-rail :is(.fx-rail__item, .fx-rail__btn, .fx-rail__mark)[data-tip]:is(:hover, :focus-visible)::after { opacity: 1; visibility: visible; transition-delay: var(--fx-duration-delay-tip); }\n  \n  .fx-rail__item[data-dot] { position: relative; }\n  .fx-rail__item[data-dot]::before { content: \"\"; position: absolute; z-index: 2; inset-block-start: calc(var(--fx-space-1) / 2); inset-inline-start: calc(50% + (var(--fx-space-12) + var(--fx-space-1)) / 2 - var(--fx-space-3) - var(--fx-size-status-dot-sm)); box-sizing: border-box; inline-size: var(--fx-size-status-dot-sm); block-size: var(--fx-size-status-dot-sm); border: var(--fx-border-width-focus) solid var(--fx-bg-rail); border-radius: var(--fx-radius-circle); background: var(--fx-bg-error-solid); }\n  @media (max-width: 839.98px) { .fx-rail :is(.fx-rail__item, .fx-rail__btn, .fx-rail__mark)[data-tip]::after { display: none; } }\n  @media (forced-colors: active) { .fx-rail__item[aria-current] .fx-rail__icon { background: Highlight; color: HighlightText; forced-color-adjust: none; } .fx-rail__icon::before, .fx-rail__icon::after { display: none; } }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<nav class=\"fx-rail\" aria-label=\"Bölimlar\">\n  <a class=\"fx-rail__mark\" href=\"#\" aria-label=\"Boş sahifa\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"6\" fill=\"currentColor\"/></svg></a>\n  <a class=\"fx-rail__item\" href=\"#\"><span class=\"fx-rail__icon\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-house\"/></svg><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-house-fill\"/></svg></span><span class=\"fx-rail__label\">Home</span></a>\n  <a class=\"fx-rail__item\" href=\"#\" aria-current=\"page\"><span class=\"fx-rail__icon\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-atom\"/></svg><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-atom-fill\"/></svg></span><span class=\"fx-rail__label\">Atom</span></a>\n  <a class=\"fx-rail__item\" href=\"#\"><span class=\"fx-rail__icon\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-address-book\"/></svg><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-address-book-fill\"/></svg><span class=\"fx-rail__count\">3</span></span><span class=\"fx-rail__label\">CRM</span></a>\n  <div class=\"fx-rail__foot\"><button class=\"fx-rail__btn\" type=\"button\" aria-label=\"Rejim\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-moon\"/></svg></button></div>\n</nav>\n<!-- Telefonda 7 band: data-fx-rail — 5 tasi koʻrinadi (CRM data-pin bilan oxirida), qolgani «Yana» varagʻida -->\n<nav class=\"fx-rail\" data-fx-rail data-max=\"5\" aria-label=\"Iş maydoni\">\n  <a class=\"fx-rail__item\" href=\"#\" aria-current=\"page\"><span class=\"fx-rail__icon\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-house\"/></svg><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-house-fill\"/></svg></span><span class=\"fx-rail__label\">Bugun</span></a>\n  <a class=\"fx-rail__item\" href=\"#\"><span class=\"fx-rail__icon\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-check-square\"/></svg><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-check-square-fill\"/></svg></span><span class=\"fx-rail__label\">Vazifa</span></a>\n  <a class=\"fx-rail__item\" href=\"#\"><span class=\"fx-rail__icon\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-robot\"/></svg><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-robot-fill\"/></svg></span><span class=\"fx-rail__label\">Agentlar</span></a>\n  <a class=\"fx-rail__item\" href=\"#\"><span class=\"fx-rail__icon\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-check-circle\"/></svg><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-check-circle-fill\"/></svg></span><span class=\"fx-rail__label\">Qarorlar</span></a>\n  <a class=\"fx-rail__item\" href=\"#\"><span class=\"fx-rail__icon\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-flag\"/></svg><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-flag-fill\"/></svg></span><span class=\"fx-rail__label\">Reja</span></a>\n  <a class=\"fx-rail__item\" href=\"#\"><span class=\"fx-rail__icon\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-book-open\"/></svg><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-book-open-fill\"/></svg></span><span class=\"fx-rail__label\">Bilim</span></a>\n  <a class=\"fx-rail__item\" href=\"#\" data-pin><span class=\"fx-rail__icon\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-address-book\"/></svg><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-address-book-fill\"/></svg></span><span class=\"fx-rail__label\">CRM</span></a>\n</nav>\n<!-- Pinlar: ajratuvchi ostida (data-fx-railpins) — sudrab tartiblash, Alt + ↑/↓ -->\n<nav class=\"fx-rail\" aria-label=\"Pinlar bilan\"><a class=\"fx-rail__item\" href=\"#\" aria-current=\"page\"><span class=\"fx-rail__icon\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-address-book\"/></svg><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-address-book-fill\"/></svg></span><span class=\"fx-rail__label\">CRM</span></a><span class=\"fx-rail__sep\" role=\"separator\"></span><div class=\"fx-rail__pins\" data-fx-railpins aria-label=\"Pinlar\"><a class=\"fx-rail__item\" href=\"#jadval\" title=\"Buyurtmalar · Jadval\"><span class=\"fx-rail__icon\"><b class=\"fx-rail__ltr\">B</b></span><span class=\"fx-rail__label\">Buyurtmalar</span></a><a class=\"fx-rail__item\" href=\"#qarz\" title=\"Qarzlar\"><span class=\"fx-rail__icon\"><b class=\"fx-rail__ltr\">Q</b></span><span class=\"fx-rail__label\">Qarzlar</span></a></div></nav>",
+    "dont": [
+      "Relsga 6 tadan köp papka qöymang — panelda guruhlang.",
+      "Bir xil boşqaruvni relsda va tepa panelda takrorlamang (WDS r190)."
+    ],
+    "a11y": "<nav aria-label>; joriy papka aria-current=\"page\"; belgi va tugmalarda aria-label; ikonkalar aria-hidden.",
+    "qisqa": "Ilovaning asosiy bölimlarini ikon va yorliq bilan körsatib, ular orasida ötişga yordam beradi.",
+    "category": "navigation",
+    "layer": "shell",
+    "implementation": "css+js",
+    "whenToUse": [
+      "3–6 ta katta bölimli ilova (Home, Atom, CRM…), har bölimning öz yon menyusi."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Bitta bölimli ilova",
+        "use": "nav"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-rail",
+        "required": true
+      },
+      {
+        "part": "mark",
+        "selector": ".fx-rail__mark"
+      },
+      {
+        "part": "item",
+        "selector": ".fx-rail__item",
+        "required": true
+      },
+      {
+        "part": "icon",
+        "selector": ".fx-rail__icon",
+        "required": true
+      },
+      {
+        "part": "label",
+        "selector": ".fx-rail__label",
+        "required": true
+      },
+      {
+        "part": "count",
+        "selector": ".fx-rail__count"
+      },
+      {
+        "part": "separator",
+        "selector": ".fx-rail__sep"
+      },
+      {
+        "part": "foot",
+        "selector": ".fx-rail__foot"
+      },
+      {
+        "part": "button",
+        "selector": ".fx-rail__btn"
+      },
+      {
+        "part": "more",
+        "selector": ".fx-rail__more"
+      },
+      {
+        "part": "sheet",
+        "selector": ".fx-rail__sheet"
+      },
+      {
+        "part": "pins",
+        "selector": ".fx-rail__pins"
+      },
+      {
+        "part": "letter",
+        "selector": ".fx-rail__ltr"
+      }
+    ],
+    "options": {},
+    "states": [
+      {
+        "name": "hover",
+        "trigger": "interaction",
+        "selector": ":hover"
+      },
+      {
+        "name": "current",
+        "trigger": "attribute",
+        "selector": "[aria-current]"
+      },
+      {
+        "name": "button-current",
+        "trigger": "attribute",
+        "selector": ".fx-rail__btn[aria-current]"
+      },
+      {
+        "name": "navigating",
+        "trigger": "interaction",
+        "selector": ":navigation-source"
+      }
+    ],
+    "accessibility": {
+      "apg": "landmarks",
+      "role": "navigation",
+      "keyboard": [
+        {
+          "keys": "Tab, Enter",
+          "action": "Papkaga ötadi"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-error-solid",
+      "--fx-bg-muted",
+      "--fx-bg-rail",
+      "--fx-bg-rail-selected",
+      "--fx-bg-subtle",
+      "--fx-bg-surface",
+      "--fx-border-color-default",
+      "--fx-border-color-focus",
+      "--fx-border-color-surface",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-control-h-sm",
+      "--fx-duration-delay-tip",
+      "--fx-ease-emphasized",
+      "--fx-ease-standard",
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-font-weight-medium",
+      "--fx-font-weight-semibold",
+      "--fx-motion-fast",
+      "--fx-motion-slow",
+      "--fx-radius-badge",
+      "--fx-radius-circle",
+      "--fx-radius-control",
+      "--fx-radius-overlay",
+      "--fx-radius-surface",
+      "--fx-shadow-lg",
+      "--fx-shadow-sm",
+      "--fx-size-avatar-lg",
+      "--fx-size-icon-lg",
+      "--fx-size-icon-md",
+      "--fx-size-icon-sm",
+      "--fx-size-rail",
+      "--fx-size-status-dot-sm",
+      "--fx-space-1",
+      "--fx-space-10",
+      "--fx-space-12",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-space-6",
+      "--fx-space-8",
+      "--fx-text-brand",
+      "--fx-text-on-rail",
+      "--fx-text-on-rail-current",
+      "--fx-text-on-rail-selected",
+      "--fx-text-on-rail-strong",
+      "--fx-text-primary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.17.0",
+    "updated": "0.96.0",
+    "changes": [
+      {
+        "version": "0.96.0",
+        "date": "2026-10-25",
+        "items": [
+          {
+            "type": "fixed",
+            "text": "Rels pastidagi ikon tugmalarda ikon 16 px edi (tugmaning 44 %) — endi ~55 % (20 px), ota qoida bilan bir xil."
+          }
+        ]
+      },
+      {
+        "version": "0.47.0",
+        "date": "2026-10-19",
+        "items": [
+          {
+            "type": "new",
+            "text": "fx-rail__btn[aria-current=\"page\"] — rels pastki tugmasi ham joriy sahifani koʻrsatadi"
+          }
+        ]
+      },
+      {
+        "version": "0.40.1",
+        "date": "2026-10-19",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Rels logosi ortidagi nur endi tor halqa — belgi çetidan deyarli çiqmaydi, soçilmaydi (Ustoz)"
+          }
+        ]
+      },
+      {
+        "version": "0.38.1",
+        "date": "2026-10-19",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Rels logosi ortidagi uç rangli nur 2 barobar ixçam — çetga kamroq çiqadi va kamroq xiralaşadi (Ustoz qarori, FoxOS orqali)"
+          }
+        ]
+      },
+      {
+        "version": "0.36.1",
+        "date": "2026-10-19",
+        "items": [
+          {
+            "type": "fixed",
+            "text": "Qoronği rejimda rels sahifa va yon paneldan bir poğona yoruğ (brend tusida) — endi ajralib turadi (FoxOS va Ustoz topdi)"
+          }
+        ]
+      },
+      {
+        "version": "0.34.0",
+        "date": "2026-10-19",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Rels: belgi ortida uç rangli nur (brend va unga qöşni ikki tus) kiçik doirada sekin aylanadi — ranglar mavzudan"
+          }
+        ]
+      },
+      {
+        "version": "0.29.1",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "fixed",
+            "text": "Rels: bölimlar köp va ekran past bölsa içkarida aylanadi — bandlar siqilmaydi, pastki tugma ustma-ust tuşmaydi"
+          }
+        ]
+      },
+      {
+        "version": "0.27.5",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "fixed",
+            "text": "Rels telefonda (pastki panel): bandlar köp bölsa panel içida yonga suriladi — sahifa endi yon tomonga siljimaydi"
+          },
+          {
+            "type": "improved",
+            "text": "Rels: pastki dumaloq tugmaning tanlangan holati (aria-current)"
+          }
+        ]
+      },
+      {
+        "version": "0.27.3",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Rels: indikator va holat qatlami ikki çekkasi töliq aylana (kapsula) — 50 % radius çözinçoq belgida ellips berardi"
+          }
+        ]
+      },
+      {
+        "version": "0.27.2",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Rels Material Design 3 böyiça: holat qatlami (hover 8 %, fokus 10 %, bosiş 10 %), bosilganda markazdan tölqin, tanlangan indikator markazdan yonga oçiladi"
+          },
+          {
+            "type": "improved",
+            "text": "Rels: bildirişnoma nuqtasi (data-dot) band elementiga köçdi — indikator va holat qatlami bilan töqnaşmaydi"
+          }
+        ]
+      },
+      {
+        "version": "0.25.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Rels: son belgisi tanlov rangida; bola loyiha rangni bitta token bilan beradi"
+          }
+        ]
+      },
+      {
+        "version": "0.23.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Rels xulqida: sahifa çetidan suzib turadi (yumaloq), hover — yozuv yorişadi va ikon ortida pill; tanlangan — pill va yozuv mavzu rangida, qalin; belgi ortida «nafas oluvçi» yoruğlik; tanlangan bandda son oq xira-şişada"
+          }
+        ]
+      },
+      {
+        "version": "0.19.1",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "fixed",
+            "text": "Rels va panel ikonkalari matn rangini oladi — qoronği relsda qora bölib körinmay qolmaydi (symbol'ga fill=\"currentColor\"; icons.json'da fill maydoni)"
+          }
+        ]
+      },
+      {
+        "version": "0.17.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Rels — ilovaning katta bölimlari uçun qoronği ustun: ikonka pill'da, tanlangan papka mavzu rangida va töldirilgan ikonka bilan; telefonda pastki panel"
+          }
+        ]
+      }
+    ]
+  }
+}

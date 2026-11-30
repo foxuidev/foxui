@@ -1,0 +1,179 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "upload",
+  "type": "registry:style",
+  "title": "Rasm yuklaş",
+  "description": "Rasmlar galereyasi: 1–5 rasm (data-max), birinçisi «Muqova», tartib sudrab yoki ← → bilan, har birida öçiriş. Brauzerda siqiş — WebP (bölmasa JPEG), uzun tomoni ≤ 1600 px (data-px), ≤ 2 MB (data-mb). Yuklaşning özi loyihaniki: fx-upload-file hodisasida siqilgan Blob keladi, natija el.fxUpload.holat(id, {progress} | {xato} | {url}) bilan qaytadi. data-name — tayyor URL'lar yaşirin maydonda JSON röyxat bölib formaga ketadi. Tanlaş — içidagi fx-dropzone (sudrab taşlaş, Ctrl+V).",
+  "files": [
+    {
+      "path": "foxui/upload.css",
+      "type": "registry:file",
+      "target": "foxui/upload.css",
+      "content": "@layer fx.components {\n  \n  .fx-upload { display: grid; gap: var(--fx-space-3); min-inline-size: 0; }\n  .fx-upload__list { display: grid; grid-template-columns: repeat(auto-fill, minmax(calc(var(--fx-space-12) * 2), 1fr)); gap: var(--fx-space-2); margin: 0; padding: 0; list-style: none; }\n  .fx-upload__list:empty { display: none; }\n  .fx-upload__item { position: relative; aspect-ratio: 1; overflow: hidden; border-radius: var(--fx-radius-surface); background: var(--fx-bg-muted); touch-action: none; }\n  .fx-upload__item[data-grabbed] { z-index: 1; box-shadow: var(--fx-shadow-md); scale: 1.04; }\n  .fx-upload__img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }\n  .fx-upload__handle { position: absolute; inset: 0; padding: 0; border: 0; border-radius: inherit; background: transparent; cursor: grab; }\n  .fx-upload__handle:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: calc(var(--fx-border-width-focus) * -1); }\n  .fx-upload__item[data-grabbed] .fx-upload__handle { cursor: grabbing; }\n  .fx-upload__cover { position: absolute; inset-block-start: var(--fx-space-1); inset-inline-start: var(--fx-space-1); display: none; padding: calc(var(--fx-space-1) / 2) var(--fx-space-2); border-radius: var(--fx-radius-badge); background: var(--fx-bg-surface); color: var(--fx-text-primary); font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-semibold); pointer-events: none; }\n  .fx-upload__item:first-child .fx-upload__cover { display: block; }\n  .fx-upload__remove { position: absolute; z-index: 1; inset-block-start: var(--fx-space-1); inset-inline-end: var(--fx-space-1); display: grid; place-items: center; inline-size: calc(var(--fx-space-6) + var(--fx-space-1)); block-size: calc(var(--fx-space-6) + var(--fx-space-1)); padding: 0; border: 0; border-radius: var(--fx-radius-circle); background: var(--fx-bg-surface); color: var(--fx-text-primary); box-shadow: var(--fx-shadow-sm); cursor: pointer; }\n  .fx-upload__remove > svg { inline-size: var(--fx-size-icon-sm); block-size: var(--fx-size-icon-sm); }\n  .fx-upload__remove:hover { background: var(--fx-bg-muted-hover); }\n  .fx-upload__remove:active { background: var(--fx-bg-pressed); }\n  .fx-upload__remove:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); }\n  \n  .fx-upload__item:is([data-state=\"siq\"], [data-state=\"yukla\"]) .fx-upload__img { opacity: 0.6; }\n  .fx-upload__bar { position: absolute; inset-inline: 0; inset-block-end: 0; display: none; block-size: var(--fx-space-1); background: var(--fx-bg-surface); }\n  .fx-upload__bar::after { content: \"\"; display: block; inline-size: calc(var(--_p, 0) * 100%); block-size: 100%; background: var(--fx-bg-brand-solid); transition: inline-size var(--fx-motion-fast) var(--fx-ease-standard); }\n  .fx-upload__item:is([data-state=\"siq\"], [data-state=\"yukla\"]) .fx-upload__bar { display: block; }\n  .fx-upload__item[data-state=\"siq\"] .fx-upload__bar::after { inline-size: 30%; animation: fx-upload-siq calc(var(--fx-duration-indeterminate) * max(var(--fx-knob-motion-loop), 0.001)) var(--fx-ease-standard) infinite alternate; }\n  @keyframes fx-upload-siq { to { translate: 230% 0; } }\n  @media (prefers-reduced-motion: reduce) { .fx-upload__item[data-state=\"siq\"] .fx-upload__bar::after { animation: none; } }\n  \n  .fx-upload__err, .fx-upload__retry { display: none; }\n  .fx-upload__item[data-state=\"xato\"] { outline: var(--fx-border-width-focus) solid var(--fx-fg-error); outline-offset: calc(var(--fx-border-width-focus) * -1); }\n  .fx-upload__item[data-state=\"xato\"] .fx-upload__img { opacity: 0.35; }\n  .fx-upload__item[data-state=\"xato\"] .fx-upload__err { position: absolute; inset-inline: var(--fx-space-2); inset-block-start: 50%; translate: 0 -100%; display: block; color: var(--fx-fg-error); font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-semibold); text-align: center; pointer-events: none; }\n  .fx-upload__item[data-state=\"xato\"] .fx-upload__retry { position: absolute; z-index: 1; inset-block-end: var(--fx-space-2); inset-inline: var(--fx-space-2); display: block; min-block-size: var(--fx-control-h-sm); padding: 0 var(--fx-space-2); border: 0; border-radius: var(--fx-radius-control); background: var(--fx-bg-surface); color: var(--fx-text-primary); font: inherit; font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-semibold); cursor: pointer; }\n  .fx-upload__item[data-state=\"xato\"] .fx-upload__retry:hover { background: var(--fx-bg-muted-hover); }\n  .fx-upload__item[data-state=\"xato\"] .fx-upload__retry:active { background: var(--fx-bg-pressed); }\n  .fx-upload__count { color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); font-variant-numeric: tabular-nums; }\n  .fx-upload__live { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div class=\"fx-upload\" data-fx-upload data-max=\"5\" data-name=\"rasmlar\">\n  <ul class=\"fx-upload__list\" aria-label=\"Rasmlar — birinçisi muqova\"></ul>\n  <label class=\"fx-dropzone\" data-variant=\"compact\" data-fx-dropzone data-paste>\n    <input type=\"file\" multiple accept=\"image/*\">\n    <span class=\"fx-dropzone__title\">Rasm qöşiş</span>\n    <span class=\"fx-dropzone__hint\">5 tagaça · birinçisi muqova · <span class=\"fx-upload__count\">0 / 5</span></span>\n  </label>\n</div>",
+    "dont": [
+      "Faylni serverga komponent içida yuklamang — imzolangan URL va ruxsat loyiha tomonida.",
+      "Muqovani alohida maydon qilmang — birinçi rasm muqova (tartib bilan özgaradi)."
+    ],
+    "a11y": "Har kafel — tugma (ushlagiç): Tab bilan fokus, ← → / ↑ ↓ tartibni bir örin siljitadi, Home/End — çetga, Delete — öçiradi. Har özgariş aria-live bilan aytiladi («2-örin», «muqova»). Öçiriş va «Qayta uriniş» — alohida tugmalar.",
+    "qisqa": "Rasmlarni yuklaş, tartibini özgartiriş va qaysi biri muqova bölişini belgilaşga yordam beradi.",
+    "category": "input",
+    "layer": "compound",
+    "implementation": "css+js",
+    "whenToUse": [
+      "E'lon, mahsulot, profil uçun bir nechta rasm — muqova va tartib muhim bölganda.",
+      "Telefondan katta rasm keladigan joy — brauzerda siqiş trafikni tejaydi."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Hujjat, PDF yoki har xil fayl",
+        "use": "dropzone"
+      },
+      {
+        "text": "Bitta oddiy fayl, siqişsiz",
+        "use": "file"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-upload",
+        "required": true
+      },
+      {
+        "part": "list",
+        "selector": ".fx-upload__list",
+        "required": true
+      },
+      {
+        "part": "item",
+        "selector": ".fx-upload__item"
+      },
+      {
+        "part": "img",
+        "selector": ".fx-upload__img"
+      },
+      {
+        "part": "handle",
+        "selector": ".fx-upload__handle"
+      },
+      {
+        "part": "cover",
+        "selector": ".fx-upload__cover"
+      },
+      {
+        "part": "remove",
+        "selector": ".fx-upload__remove"
+      },
+      {
+        "part": "bar",
+        "selector": ".fx-upload__bar"
+      },
+      {
+        "part": "err",
+        "selector": ".fx-upload__err"
+      },
+      {
+        "part": "retry",
+        "selector": ".fx-upload__retry"
+      },
+      {
+        "part": "count",
+        "selector": ".fx-upload__count"
+      },
+      {
+        "part": "live",
+        "selector": ".fx-upload__live"
+      }
+    ],
+    "options": {},
+    "states": [
+      {
+        "name": "siq",
+        "trigger": "attribute",
+        "selector": "[data-state=\"siq\"]"
+      },
+      {
+        "name": "yukla",
+        "trigger": "attribute",
+        "selector": "[data-state=\"yukla\"]"
+      },
+      {
+        "name": "xato",
+        "trigger": "attribute",
+        "selector": "[data-state=\"xato\"]"
+      },
+      {
+        "name": "tayyor",
+        "trigger": "attribute",
+        "selector": "[data-state=\"tayyor\"]"
+      },
+      {
+        "name": "full",
+        "trigger": "attribute",
+        "selector": "[data-full]"
+      },
+      {
+        "name": "grabbed",
+        "trigger": "interaction",
+        "selector": "[data-grabbed]"
+      }
+    ],
+    "accessibility": {
+      "role": null,
+      "keyboard": [
+        {
+          "keys": "← → ↑ ↓",
+          "action": "Rasmni bir örin siljitadi (birinçisi — muqova)"
+        },
+        {
+          "keys": "Home / End",
+          "action": "Boşiga / oxiriga"
+        },
+        {
+          "keys": "Delete",
+          "action": "Rasmni öçiradi"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-brand-solid",
+      "--fx-bg-muted",
+      "--fx-bg-muted-hover",
+      "--fx-bg-pressed",
+      "--fx-bg-surface",
+      "--fx-border-color-focus",
+      "--fx-border-width-focus",
+      "--fx-control-h-sm",
+      "--fx-duration-indeterminate",
+      "--fx-ease-standard",
+      "--fx-fg-error",
+      "--fx-font-size-xs",
+      "--fx-font-weight-semibold",
+      "--fx-knob-motion-loop",
+      "--fx-motion-fast",
+      "--fx-radius-badge",
+      "--fx-radius-circle",
+      "--fx-radius-control",
+      "--fx-radius-surface",
+      "--fx-shadow-md",
+      "--fx-shadow-sm",
+      "--fx-size-icon-sm",
+      "--fx-space-1",
+      "--fx-space-12",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-6",
+      "--fx-text-primary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.1.0",
+    "updated": "0.1.0",
+    "changes": []
+  }
+}

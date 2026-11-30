@@ -1,0 +1,214 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "switcher",
+  "type": "registry:style",
+  "title": "Almaştirgiç",
+  "description": "Workspace, brend yoki korxona almaştirgiçi: yon panel tepasida brend örnida turadi — belgi, nom, ikkinçi qator va chevron; bosilsa menyu oçiladi, tanlangani ✓ bilan belgilanadi va tugmaga köçadi. Yiğilgan yon menyuda faqat belgi qoladi. Kengaytma: .fx-switcher__logo[data-add] (“+ Yangi” belgisi), .fx-switcher__search (menyu içidagi qidiruv maydoni; filtrlaş ilovada).",
+  "files": [
+    {
+      "path": "foxui/switcher.css",
+      "type": "registry:file",
+      "target": "foxui/switcher.css",
+      "content": "@layer fx.components {\n  \n  .fx-switcher {\n    display: flex;\n    align-items: center;\n    gap: var(--fx-space-2);\n    box-sizing: border-box;\n    inline-size: 100%;\n    min-block-size: calc(var(--fx-space-12) + var(--fx-space-1));\n    margin: 0;\n    padding: calc(var(--fx-space-1) * 1.5) var(--fx-space-2);\n    border: 0;\n    border-radius: var(--fx-radius-nav);\n    background: none;\n    color: inherit;\n    font: inherit;\n    text-align: start;\n    white-space: nowrap;\n    cursor: pointer;\n    transition: background-color var(--fx-motion-fast) var(--fx-ease-standard), scale var(--fx-motion-instant) var(--fx-ease-standard);\n  }\n  .fx-switcher:active:not(:disabled) { scale: calc(1 - (1 - var(--fx-motion-press)) / 2); }\n  .fx-switcher:hover, .fx-switcher[aria-expanded=\"true\"] { background: var(--fx-bg-muted); }\n  .fx-switcher:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: calc(var(--fx-border-width-focus) * -1); }\n  .fx-switcher:disabled { opacity: 0.5; cursor: not-allowed; }\n  .fx-switcher__logo {\n    display: grid; place-items: center; flex: none;\n    inline-size: var(--fx-size-avatar-md); block-size: var(--fx-size-avatar-md);\n    border-radius: var(--fx-radius-surface);\n    background: var(--fx-bg-brand-solid); color: var(--fx-text-on-brand);\n    font-size: var(--fx-font-size-sm); font-weight: var(--fx-font-weight-semibold);\n  }\n  .fx-switcher__logo[data-size=\"sm\"] { inline-size: var(--fx-size-icon-lg); block-size: var(--fx-size-icon-lg); border-radius: var(--fx-radius-control); font-size: var(--fx-font-size-xs); }\n  .fx-switcher__logo:is([data-color=\"yellow\"], [data-color=\"pink\"], [data-color=\"blue\"], [data-color=\"coral\"], [data-color=\"green\"], [data-color=\"purple\"]) { color: var(--fx-text-on-category); }\n  .fx-switcher__logo[data-color=\"yellow\"] { background: var(--fx-bg-category-yellow); }\n  .fx-switcher__logo[data-color=\"pink\"] { background: var(--fx-bg-category-pink); }\n  .fx-switcher__logo[data-color=\"blue\"] { background: var(--fx-bg-category-blue); }\n  .fx-switcher__logo[data-color=\"coral\"] { background: var(--fx-bg-category-coral); }\n  .fx-switcher__logo[data-color=\"green\"] { background: var(--fx-bg-category-green); }\n  .fx-switcher__logo[data-color=\"purple\"] { background: var(--fx-bg-category-purple); }\n  .fx-switcher__logo > :is(svg, img) { inline-size: 56%; block-size: 56%; object-fit: contain; }\n  \n  .fx-switcher__logo > svg { transform-box: fill-box; transform-origin: center; transition: rotate calc(var(--fx-motion-slow) * 2.4) var(--fx-ease-emphasized); }\n  .fx-switcher:is(:hover, :focus-visible) .fx-switcher__logo > svg { rotate: 72deg; }\n  @media (prefers-reduced-motion: reduce) { .fx-switcher:is(:hover, :focus-visible) .fx-switcher__logo > svg { rotate: none; } }\n  .fx-switcher__label { display: grid; flex: 1; min-inline-size: 0; }\n  .fx-switcher__name { overflow: hidden; text-overflow: ellipsis; font-size: var(--fx-font-size-md); font-weight: var(--fx-font-weight-semibold); line-height: 1.2; }\n  .fx-switcher__sub { overflow: hidden; text-overflow: ellipsis; color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); line-height: 1.2; }\n  .fx-switcher__chev { flex: none; inline-size: var(--fx-size-icon-sm); block-size: var(--fx-size-icon-sm); color: var(--fx-text-tertiary); }\n  \n  .fx-menu__item > .fx-switcher__logo { margin-inline-end: var(--fx-space-1); }\n  \n  :is(.fx-shell[data-collapsed], .fx-nav[data-collapsed]) .fx-switcher { justify-content: center; padding-inline: 0; }\n  :is(.fx-shell[data-collapsed], .fx-nav[data-collapsed]) .fx-switcher :is(.fx-switcher__label, .fx-switcher__chev) { display: none; }\n  \n  .fx-switcher__logo[data-add] { border: var(--fx-border-width-default) dashed var(--fx-border-color-strong); background: transparent; color: var(--fx-text-tertiary); }\n  .fx-switcher__search { display: block; box-sizing: border-box; inline-size: calc(100% - var(--fx-space-4)); block-size: var(--fx-control-h-sm); margin: var(--fx-space-2); padding-inline: var(--fx-space-3); border: var(--fx-border-width-default) solid var(--fx-border-color-field); border-radius: var(--fx-radius-control); background: var(--fx-bg-field); color: var(--fx-text-primary); font: inherit; font-size: var(--fx-font-size-sm); }\n  .fx-switcher__search::placeholder { color: var(--fx-text-tertiary); }\n  .fx-switcher__search:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: calc(var(--fx-border-width-default) * -1); }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<button class=\"fx-switcher\" type=\"button\" popovertarget=\"ws\" aria-haspopup=\"menu\" aria-expanded=\"false\" data-fx-switcher>\n  <span class=\"fx-switcher__logo\" data-color=\"coral\"><svg viewBox=\"0 0 32 32\" aria-hidden=\"true\"><path d=\"M4 4l8 7h8l8-7v13c0 6-5.4 11-12 11S4 23 4 17z\" fill=\"currentColor\"/></svg></span>\n  <span class=\"fx-switcher__label\"><span class=\"fx-switcher__name\">RedFox</span><span class=\"fx-switcher__sub\">Workspace</span></span>\n  <svg class=\"fx-switcher__chev\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M5 6l3-3 3 3M5 10l3 3 3-3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>\n</button>\n<div class=\"fx-menu\" id=\"ws\" role=\"menu\" popover data-fx-menu>\n  <div class=\"fx-menu__title\" role=\"presentation\">Workspace</div>\n  <button class=\"fx-menu__item\" role=\"menuitemradio\" aria-checked=\"true\" data-value=\"redfox\"><span class=\"fx-switcher__logo\" data-size=\"sm\" data-color=\"coral\">R</span>RedFox</button>\n  <button class=\"fx-menu__item\" role=\"menuitemradio\" aria-checked=\"false\" data-value=\"webfox\"><span class=\"fx-switcher__logo\" data-size=\"sm\" data-color=\"blue\">W</span>WebFox</button>\n  <button class=\"fx-menu__item\" role=\"menuitemradio\" aria-checked=\"false\" data-value=\"nomlab\"><span class=\"fx-switcher__logo\" data-size=\"sm\" data-color=\"green\">N</span>NomLab</button>\n  <button class=\"fx-menu__item\" role=\"menuitemradio\" aria-checked=\"false\" data-value=\"foxui\"><span class=\"fx-switcher__logo\" data-size=\"sm\" data-color=\"purple\">F</span>FoxUI</button>\n  <hr class=\"fx-menu__sep\">\n  <button class=\"fx-menu__item\" role=\"menuitemradio\" aria-checked=\"false\" data-value=\"all\" data-label=\"Hammasi\" data-sub=\"4 ta workspace\"><span class=\"fx-switcher__logo\" data-size=\"sm\">∗</span>Hammasi</button>\n</div>\n<input class=\"fx-switcher__search\" type=\"search\" placeholder=\"Workspace qidiriş\" aria-label=\"Workspace qidiriş\">\n<span class=\"fx-switcher__logo\" data-add aria-hidden=\"true\">+</span>",
+    "dont": [
+      "Almaştirgiçni tepa panelga va yon panelga ikki marta qöymang — bitta joyda (WDS r193).",
+      "Rol yoki profilni şu yerga qöşmang — ular profil menyusida."
+    ],
+    "a11y": "Tugma: aria-haspopup=\"menu\", aria-expanded (xulq yangilaydi); bandlar role=\"menuitemradio\" + aria-checked; belgi aria-hidden.",
+    "qisqa": "Yon menyudan boşqa iş maydoni, brend yoki taşkilotga ötişga yordam beradi.",
+    "category": "navigation",
+    "layer": "shell",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Foydalanuvçi bir neçta workspace, brend yoki korxona orasida almaşadi va ular bir xil interfeysni ulaşadi."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Ilovaning katta bölimlari orasida ötiş",
+        "use": "rail"
+      },
+      {
+        "text": "Ikki-uçta köriniş orasida tanlaş",
+        "use": "segment"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-switcher",
+        "required": true
+      },
+      {
+        "part": "logo",
+        "selector": ".fx-switcher__logo",
+        "required": true
+      },
+      {
+        "part": "label",
+        "selector": ".fx-switcher__label"
+      },
+      {
+        "part": "name",
+        "selector": ".fx-switcher__name",
+        "required": true
+      },
+      {
+        "part": "sub",
+        "selector": ".fx-switcher__sub"
+      },
+      {
+        "part": "chevron",
+        "selector": ".fx-switcher__chev"
+      },
+      {
+        "part": "search",
+        "selector": ".fx-switcher__search"
+      }
+    ],
+    "options": {
+      "color": {
+        "attr": "data-color",
+        "selector": ".fx-switcher__logo",
+        "default": "brand",
+        "values": [
+          {
+            "value": "brand"
+          },
+          {
+            "value": "yellow"
+          },
+          {
+            "value": "pink"
+          },
+          {
+            "value": "blue"
+          },
+          {
+            "value": "coral"
+          },
+          {
+            "value": "green"
+          },
+          {
+            "value": "purple"
+          }
+        ]
+      },
+      "size": {
+        "attr": "data-size",
+        "selector": ".fx-switcher__logo",
+        "default": "md",
+        "values": [
+          {
+            "value": "md"
+          },
+          {
+            "value": "sm",
+            "note": "menyu bandida"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "hover",
+        "trigger": "interaction",
+        "selector": ":hover"
+      },
+      {
+        "name": "open",
+        "trigger": "attribute",
+        "selector": "[aria-expanded=\"true\"]"
+      },
+      {
+        "name": "disabled",
+        "trigger": "attribute",
+        "selector": ":disabled"
+      }
+    ],
+    "accessibility": {
+      "apg": "menu-button",
+      "role": "button",
+      "keyboard": [
+        {
+          "keys": "Enter, Space",
+          "action": "Menyuni oçadi"
+        },
+        {
+          "keys": "↑ ↓ Home End",
+          "action": "Bandlar böylab yuradi"
+        },
+        {
+          "keys": "Enter",
+          "action": "Tanlaydi va yopadi"
+        },
+        {
+          "keys": "Esc",
+          "action": "Yopadi"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-brand-solid",
+      "--fx-bg-category-blue",
+      "--fx-bg-category-coral",
+      "--fx-bg-category-green",
+      "--fx-bg-category-pink",
+      "--fx-bg-category-purple",
+      "--fx-bg-category-yellow",
+      "--fx-bg-field",
+      "--fx-bg-muted",
+      "--fx-border-color-field",
+      "--fx-border-color-focus",
+      "--fx-border-color-strong",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-control-h-sm",
+      "--fx-ease-emphasized",
+      "--fx-ease-standard",
+      "--fx-font-size-md",
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-font-weight-semibold",
+      "--fx-motion-fast",
+      "--fx-motion-instant",
+      "--fx-motion-press",
+      "--fx-motion-slow",
+      "--fx-radius-control",
+      "--fx-radius-nav",
+      "--fx-radius-surface",
+      "--fx-size-avatar-md",
+      "--fx-size-icon-lg",
+      "--fx-size-icon-sm",
+      "--fx-space-1",
+      "--fx-space-12",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-text-on-brand",
+      "--fx-text-on-category",
+      "--fx-text-primary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.19.0",
+    "updated": "0.19.0",
+    "changes": [
+      {
+        "version": "0.19.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Almaştirgiç — workspace, brend yoki korxona tanlaş: yon panel tepasida, menyu bilan, tanlangani ✓; şaklida, FoxUI kalibrida"
+          }
+        ]
+      }
+    ]
+  }
+}

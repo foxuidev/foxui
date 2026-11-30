@@ -1,0 +1,12 @@
+@layer fx.components {
+  
+  .fx-contextmenu { position: relative; -webkit-touch-callout: none; }
+  .fx-contextmenu:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); border-radius: var(--fx-radius-surface); }
+  .fx-contextmenu__target { position: relative; border-radius: var(--fx-radius-control); transition: background-color var(--fx-motion-fast) var(--fx-ease-standard); }
+  .fx-contextmenu__target:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: calc(var(--fx-border-width-focus) * -1); }
+  .fx-contextmenu__target[data-context-open] { background: var(--fx-bg-muted); }
+  .fx-contextmenu__target[data-context-open]::before { content: ""; position: absolute; inset-block: var(--fx-space-1); inset-inline-start: 0; inline-size: var(--fx-border-width-focus); border-radius: var(--fx-border-width-focus); background: var(--fx-border-color-strong); }
+  .fx-menu.fx-contextmenu__menu { position: fixed; inset: auto; inset-inline-start: var(--_x, 0); inset-block-start: var(--_y, 0); position-area: none; position-try-fallbacks: none; margin: 0; transform-origin: top left; }
+  .fx-contextmenu__hint { color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); }
+  @media (forced-colors: active) { .fx-contextmenu__target[data-context-open] { outline: var(--fx-border-width-focus) solid Highlight; } }
+}

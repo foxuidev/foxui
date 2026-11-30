@@ -1,0 +1,135 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "particles",
+  "type": "registry:style",
+  "title": "Zarraçalar",
+  "description": "Hero yoki CTA bloki ortidagi canvas qatlam (4.66): sekin suzuvçi nuqtalar, kursor yaqinida itariladi; data-links bilan yaqin nuqtalar ingiçka çiziq bilan boğlanadi («tarmoq», integratsiya mavzusi). Ota blok position: relative boʻlsa, butun maydonni egallaydi, bosilmaydi va matn ostida qoladi. Rang mavzudan (matn yoki brend rangi) — yorugʻ va qorongʻida oʻzi moslashadi. Koʻrinmasa chizmaydi; harakat kamaytirilganda statik kadr.",
+  "files": [
+    {
+      "path": "foxui/particles.css",
+      "type": "registry:file",
+      "target": "foxui/particles.css",
+      "content": "@layer fx.components {\n  \n  .fx-particles {\n    --_c: color-mix(in oklab, var(--fx-text-primary) 45%, transparent);\n    position: absolute;\n    inset: 0;\n    z-index: -1;\n    overflow: hidden;\n    pointer-events: none;\n    border-radius: inherit;\n    color: var(--_c);\n  }\n  .fx-particles__canvas { display: block; inline-size: 100%; block-size: 100%; }\n  .fx-particles[data-tone=\"brand\"] { --_c: var(--fx-bg-brand-solid); }\n  .fx-particles[data-tone=\"strong\"] { --_c: color-mix(in oklab, var(--fx-text-primary) 75%, transparent); }\n  .fx-particles[data-on=\"brand\"] { --_c: color-mix(in oklab, var(--fx-text-on-brand) 70%, transparent); }\n  .fx-particles[data-fade] .fx-particles__canvas { mask: radial-gradient(ellipse 75% 70% at 50% 45%, black 30%, transparent 85%); }\n  @media (forced-colors: active) { .fx-particles { display: none; } }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<section style=\"position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;align-content:center;gap:var(--fx-space-3);min-block-size:20rem;padding:var(--fx-space-8);border:var(--fx-border-width-default) solid var(--fx-border-color-default);border-radius:var(--fx-radius-surface);text-align:center\">\n  <div class=\"fx-particles\" data-fx-particles data-links data-fade aria-hidden=\"true\"></div>\n  <span class=\"fx-badge\" data-color=\"blue\">Integratsiyalar</span>\n  <h2 style=\"margin:0;font-size:var(--fx-font-size-2xl)\">CRM, Telegram va 1C — bitta oqimda</h2>\n  <p style=\"margin:0;color:var(--fx-text-secondary)\">Arizalar sayt, bot va dökondan avtomatik tuşadi.</p>\n  <a class=\"fx-btn\" data-variant=\"primary\" href=\"#\">Ulaşni boşlaş</a>\n</section>\n<section style=\"position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;min-block-size:12rem;margin-block-start:var(--fx-space-4);border-radius:var(--fx-radius-surface);padding:var(--fx-space-4);text-align:center;background:var(--fx-bg-brand-solid);color:var(--fx-text-on-brand)\">\n  <div class=\"fx-particles\" data-fx-particles data-on=\"brand\" data-count=\"60\" aria-hidden=\"true\"></div>\n  <strong style=\"font-size:var(--fx-font-size-xl)\">Obuna — 1-noyabrdan</strong>\n</section>",
+    "dont": [
+      "Zarraçani ma'lumot, jadval yoki forma ortiga qöymang — faqat bezak blokida.",
+      "Bitta sahifada bittadan ortiq harakatli fon işlatmang.",
+      "Nuqtalar sonini oşirib yubormang (≤ 120) — telefonda batareya sarflaydi."
+    ],
+    "a11y": "Bezak: aria-hidden=\"true\", pointer-events yöq. Körinmasa va tab yaşirin bölsa çizmaydi; prefers-reduced-motion va data-fx-motion=\"calm|none\" — bitta statik kadr. forced-colors'da yaşiriladi.",
+    "qisqa": "Sahifa bölimi fonida sekin suzadigan nuqtalarni körsatadi. Ular kursor yaqinida siljiydi.",
+    "category": "display",
+    "layer": "primitive",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Landing hero, «integratsiyalar» yoki CTA bloki ortida jonli, lekin tinç fon.",
+      "Brend rangli banner içida (data-on=\"brand\")."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Harakatsiz naqş yoki don",
+        "use": "bg"
+      },
+      {
+        "text": "Ikki tizim orasidagi aniq boğlaniş",
+        "use": "beam"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-particles",
+        "required": true
+      },
+      {
+        "part": "canvas",
+        "selector": ".fx-particles__canvas"
+      }
+    ],
+    "options": {
+      "tone": {
+        "attr": "data-tone",
+        "default": "subtle",
+        "values": [
+          {
+            "value": "brand"
+          },
+          {
+            "value": "strong"
+          }
+        ]
+      },
+      "on": {
+        "attr": "data-on",
+        "default": "surface",
+        "values": [
+          {
+            "value": "brand",
+            "note": "brend rangli blok içida"
+          }
+        ]
+      },
+      "links": {
+        "attr": "data-links",
+        "default": "off",
+        "values": [
+          {
+            "value": "on",
+            "note": "yaqin nuqtalar çiziq bilan",
+            "selector": ".fx-particles"
+          }
+        ]
+      },
+      "fade": {
+        "attr": "data-fade",
+        "default": "off",
+        "values": [
+          {
+            "value": "on",
+            "note": "çetlarga sönadi",
+            "selector": "[data-fade]"
+          }
+        ]
+      },
+      "count": {
+        "attr": "data-count",
+        "default": "auto",
+        "values": [
+          {
+            "value": "N",
+            "note": "nuqtalar soni (≤ 220)",
+            "selector": ".fx-particles"
+          }
+        ]
+      }
+    },
+    "states": [],
+    "accessibility": {
+      "keyboard": []
+    },
+    "tokens": [
+      "--fx-bg-brand-solid",
+      "--fx-text-on-brand",
+      "--fx-text-primary"
+    ],
+    "since": "0.29.0",
+    "updated": "0.29.0",
+    "changes": [
+      {
+        "version": "0.29.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "new",
+            "text": "Zarraçalar — hero ortidagi canvas qatlam: sekin suzuvçi nuqtalar, kursorda itariladi, data-links bilan tarmoq çiziqlari; körinmasa çizmaydi, DPR va mavzu ranglari."
+          }
+        ]
+      }
+    ]
+  }
+}

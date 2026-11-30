@@ -1,0 +1,12 @@
+@layer fx.components {
+  
+  .fx-reactbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--fx-space-1); }
+  .fx-reactbar__item { display: inline-flex; align-items: center; gap: var(--fx-space-1); min-block-size: var(--fx-space-6); padding: 0 var(--fx-space-2); border: var(--fx-border-width-default) solid var(--fx-border-color-default); border-radius: var(--fx-radius-circle); background: var(--fx-bg-surface); color: var(--fx-text-secondary); font: inherit; font-size: var(--fx-font-size-xs); font-variant-numeric: tabular-nums; cursor: pointer; transition: background-color var(--fx-motion-fast) var(--fx-ease-standard), scale var(--fx-motion-instant) var(--fx-ease-standard); }
+  .fx-reactbar__item:hover { background: var(--fx-bg-muted); }
+  .fx-reactbar__item:active { scale: var(--fx-motion-press); }
+  .fx-reactbar__item:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); }
+  .fx-reactbar__item[aria-pressed="true"] { border-color: var(--fx-border-color-focus); background: var(--fx-bg-brand-subtle); color: var(--fx-text-brand); font-weight: var(--fx-font-weight-semibold); }
+  .fx-reactbar__emoji { font-size: var(--fx-font-size-sm); line-height: 1; }
+  .fx-reactbar__count { min-inline-size: 1ch; }
+  .fx-reactbar[data-size="lg"] .fx-reactbar__item { min-block-size: var(--fx-control-h-sm); padding: 0 var(--fx-space-3); font-size: var(--fx-font-size-sm); }
+}

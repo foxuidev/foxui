@@ -1,0 +1,122 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "divider",
+  "type": "registry:style",
+  "title": "Ajratgiç",
+  "description": "Kontentni ikkiga ajratuvçi nozik çiziq. Böş yoki içida yorliq bilan («yoki»); gorizontal va vertikal; <hr> yoki role=\"separator\".",
+  "files": [
+    {
+      "path": "foxui/divider.css",
+      "type": "registry:file",
+      "target": "foxui/divider.css",
+      "content": "@layer fx.components {\n  \n  .fx-divider { display: block; margin: 0; border: 0; background: var(--fx-border-color-default); block-size: var(--fx-border-width-default); inline-size: 100%; color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); }\n  .fx-divider:not(:empty) { display: flex; align-items: center; gap: var(--fx-space-3); background: none; block-size: auto; }\n  .fx-divider:not(:empty)::before, .fx-divider:not(:empty)::after { content: \"\"; flex: 1; block-size: var(--fx-border-width-default); background: var(--fx-border-color-default); }\n  .fx-divider[data-align=\"start\"]:not(:empty)::before { flex: 0 0 var(--fx-space-6); }\n  .fx-divider[data-align=\"end\"]:not(:empty)::after { flex: 0 0 var(--fx-space-6); }\n  \n  .fx-divider[data-strength=\"strong\"] { background: var(--fx-border-color-strong); }\n  .fx-divider[data-strength=\"strong\"]:not(:empty)::before, .fx-divider[data-strength=\"strong\"]:not(:empty)::after { background: var(--fx-border-color-strong); }\n  \n  .fx-divider[data-orientation=\"vertical\"] { display: inline-block; inline-size: var(--fx-border-width-default); block-size: auto; align-self: stretch; min-block-size: var(--fx-space-4); }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<p>Hisobingiz bormi?</p>\n<hr class=\"fx-divider\">\n<div class=\"fx-divider\" role=\"separator\">yoki</div>\n<div style=\"display:flex;gap:1rem;align-items:center\"><a class=\"fx-link\" href=\"#\">Profil</a><span class=\"fx-divider\" data-orientation=\"vertical\" role=\"separator\" aria-orientation=\"vertical\"></span><a class=\"fx-link\" href=\"#\">Çiqiş</a></div>",
+    "dont": [
+      "Har elementni çiziq bilan ajratmang — oraliq (fx-stack gap) köpinça yetarli.",
+      "Dekorativ çiziqni ekran öquvçiga öqitmang: ma'no bermasa aria-hidden=\"true\"."
+    ],
+    "a11y": "Ma'no beradigan ajratgiç — <hr> yoki role=\"separator\"; vertikal bölsa aria-orientation=\"vertical\"; sof bezak bölsa aria-hidden.",
+    "qisqa": "Matn yoki amallar guruhini çiziq bilan ajratadi. Çiziq örtasiga yorliq qöyiş mumkin.",
+    "category": "layout",
+    "layer": "primitive",
+    "implementation": "css",
+    "whenToUse": [
+      "Bir sahifadagi mantiqiy bölimlarni yoki qatordagi guruhlarni vizual ajratiş.",
+      "Kiriş formasida «yoki» ajratgiçi."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Röyxat qatorlari orasidagi çiziq",
+        "use": "list"
+      },
+      {
+        "text": "Menyu bandlari guruhi",
+        "use": "menu"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-divider",
+        "required": true
+      }
+    ],
+    "options": {
+      "orientation": {
+        "attr": "data-orientation",
+        "default": "horizontal",
+        "values": [
+          {
+            "value": "horizontal"
+          },
+          {
+            "value": "vertical"
+          }
+        ]
+      },
+      "align": {
+        "attr": "data-align",
+        "default": "center",
+        "values": [
+          {
+            "value": "center"
+          },
+          {
+            "value": "start",
+            "note": "Yorliq çapda."
+          },
+          {
+            "value": "end",
+            "note": "Yorliq öngda."
+          }
+        ]
+      },
+      "strength": {
+        "attr": "data-strength",
+        "default": "default",
+        "values": [
+          {
+            "value": "default"
+          },
+          {
+            "value": "strong"
+          }
+        ]
+      }
+    },
+    "states": [],
+    "accessibility": {
+      "role": "separator",
+      "keyboard": []
+    },
+    "tokens": [
+      "--fx-border-color-default",
+      "--fx-border-color-strong",
+      "--fx-border-width-default",
+      "--fx-font-size-xs",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-space-6",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.22.0",
+    "updated": "0.22.0",
+    "changes": [
+      {
+        "version": "0.22.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Ajratgiç: gorizontal, vertikal va yorliqli («yoki»)"
+          }
+        ]
+      }
+    ]
+  }
+}

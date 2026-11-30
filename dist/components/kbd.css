@@ -1,0 +1,9 @@
+@layer fx.components {
+  
+  .fx-kbd { display: inline-grid; place-items: center; box-sizing: border-box; min-inline-size: calc(var(--fx-space-5) + var(--fx-space-1) / 2); block-size: calc(var(--fx-space-5) + var(--fx-space-1) / 2); padding: 0 calc(var(--fx-space-1) * 1.5); border: 0; border-radius: var(--fx-radius-badge); background: var(--fx-bg-muted); color: var(--fx-text-secondary); font-family: inherit; font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-medium); line-height: 1; letter-spacing: 0; white-space: nowrap; vertical-align: middle; }
+  
+  .fx-kbd-combo { display: inline-flex; align-items: center; gap: calc(var(--fx-space-1) / 2); }
+  .fx-kbd-combo__sep { color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); }
+  .fx-kbd[data-size="sm"] { min-inline-size: var(--fx-size-icon-sm); block-size: var(--fx-size-icon-sm); padding-inline: var(--fx-space-1); font-size: calc(var(--fx-font-size-xs) * 0.85); }
+  @media (forced-colors: active) { .fx-kbd { border: var(--fx-border-width-default) solid ButtonText; } }
+}

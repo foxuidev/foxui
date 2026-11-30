@@ -1,0 +1,170 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "path",
+  "type": "registry:style",
+  "title": "Bosqiç yöli",
+  "description": "CRM bitimi yoki ariza bosqiçlari chevronlar qatorida (4.140): ötilgan — ✓ belgisi, joriy — töldirilgan va qalin, keyingilari — xira, yöqotilgan — ✕. Bosqiçni bosib köriş (tafsilot, körsatma) va öngdagi tugma bilan «Bosqiçni yakunlaş» yoki boşqa bosqiçni joriy qiliş. Telefonda faqat joriy bosqiç nomi yoziladi.",
+  "files": [
+    {
+      "path": "foxui/path.css",
+      "type": "registry:file",
+      "target": "foxui/path.css",
+      "content": "@layer fx.components {\n  \n  .fx-path { display: flex; align-items: center; gap: var(--fx-space-3); min-inline-size: 0; }\n  .fx-path__stages { display: flex; flex: 1 1 auto; min-inline-size: 0; margin: 0; padding: 0; list-style: none; }\n  .fx-path__stage { --_bg: var(--fx-bg-muted); --_fg: var(--fx-text-secondary); --_tip: calc(var(--fx-control-h-sm) / 3); position: relative; display: inline-flex; flex: 1 1 0; align-items: center; justify-content: center; gap: var(--fx-space-1); min-inline-size: 0; block-size: var(--fx-control-h-sm); margin-inline-start: calc(var(--_tip) * -1 + var(--fx-space-1)); padding: 0 calc(var(--_tip) + var(--fx-space-2)); border: 0; background: var(--_bg); color: var(--_fg); font: inherit; font-size: var(--fx-font-size-sm); font-weight: var(--fx-font-weight-medium); white-space: nowrap; cursor: pointer; clip-path: polygon(0 0, calc(100% - var(--_tip)) 0, 100% 50%, calc(100% - var(--_tip)) 100%, 0 100%, var(--_tip) 50%); transition: background-color var(--fx-motion-fast) var(--fx-ease-standard), color var(--fx-motion-fast) var(--fx-ease-standard); }\n  .fx-path__stage:first-child { margin-inline-start: 0; border-start-start-radius: var(--fx-radius-control); border-end-start-radius: var(--fx-radius-control); clip-path: polygon(0 0, calc(100% - var(--_tip)) 0, 100% 50%, calc(100% - var(--_tip)) 100%, 0 100%); }\n  .fx-path__stage:last-child { border-start-end-radius: var(--fx-radius-control); border-end-end-radius: var(--fx-radius-control); clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, var(--_tip) 50%); }\n  .fx-path__stage:only-child { clip-path: none; }\n  .fx-path__label { overflow: hidden; text-overflow: ellipsis; }\n  .fx-path__stage:hover { --_bg: var(--fx-bg-subtle); --_fg: var(--fx-text-primary); }\n  .fx-path__stage[data-state=\"done\"] { --_bg: var(--fx-bg-brand-subtle); --_fg: var(--fx-text-brand); }\n  .fx-path__stage[data-state=\"done\"]::before, .fx-path__stage[data-state=\"lost\"]::before { content: \"\"; flex: none; inline-size: var(--fx-size-icon-sm); block-size: var(--fx-size-icon-sm); background: currentColor; mask: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E\") center / contain no-repeat; }\n  .fx-path__stage[aria-current=\"step\"] { --_bg: var(--fx-bg-brand-solid); --_fg: var(--fx-text-on-brand); font-weight: var(--fx-font-weight-semibold); }\n  .fx-path__stage[aria-current=\"step\"]:hover { --_bg: var(--fx-bg-brand-solid-hover); }\n  .fx-path__stage[data-state=\"lost\"] { --_bg: var(--fx-bg-error-solid); --_fg: var(--fx-text-on-error); }\n  .fx-path__stage[data-state=\"lost\"]::before { mask-image: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 4.5l7 7m0-7-7 7' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E\"); }\n  \n  .fx-path__stage[aria-selected=\"true\"]:not([aria-current=\"step\"]) { --_fg: var(--fx-text-primary); }\n  .fx-path__stage[aria-selected=\"true\"]:not([aria-current=\"step\"])::after { content: \"\"; position: absolute; inset-inline: calc(var(--_tip) + var(--fx-space-1)); inset-block-end: var(--fx-space-1); block-size: var(--fx-border-width-focus); border-radius: var(--fx-border-width-focus); background: currentColor; }\n  .fx-path__stage:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: calc(var(--fx-border-width-focus) * -2.5); }\n  .fx-path__stage:active { scale: var(--fx-motion-press); }\n  .fx-path__action { flex: none; }\n  .fx-path__status { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }\n  @media (max-width: 599.98px) {\n    .fx-path { flex-wrap: wrap; }\n    .fx-path__stage:not([aria-current=\"step\"], [aria-selected=\"true\"]) .fx-path__label { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }\n    .fx-path__stage:not([aria-current=\"step\"], [aria-selected=\"true\"]) { flex: 0 0 calc(var(--fx-control-h-sm) * 0.9); }\n    .fx-path__action { flex: 1 1 100%; }\n  }\n  @media (forced-colors: active) { .fx-path__stage { border: var(--fx-border-width-default) solid CanvasText; clip-path: none; } .fx-path__stage[aria-current=\"step\"] { forced-color-adjust: none; background: Highlight; color: HighlightText; } }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div class=\"fx-path\" data-fx-path style=\"inline-size:100%\">\n  <div class=\"fx-path__stages\" role=\"tablist\" aria-label=\"Bitim bosqiçlari\">\n    <button class=\"fx-path__stage\" type=\"button\"><span class=\"fx-path__label\">Yangi</span></button>\n    <button class=\"fx-path__stage\" type=\"button\"><span class=\"fx-path__label\">Aloqa örnatildi</span></button>\n    <button class=\"fx-path__stage\" type=\"button\" aria-current=\"step\"><span class=\"fx-path__label\">Taklif yuborildi</span></button>\n    <button class=\"fx-path__stage\" type=\"button\"><span class=\"fx-path__label\">Muzokara</span></button>\n    <button class=\"fx-path__stage\" type=\"button\"><span class=\"fx-path__label\">Yopildi</span></button>\n  </div>\n  <button class=\"fx-btn fx-path__action\" data-variant=\"primary\" data-size=\"sm\" type=\"button\">Bosqiçni yakunlaş</button>\n</div>\n<div class=\"fx-path\" data-fx-path style=\"inline-size:100%\">\n  <div class=\"fx-path__stages\" role=\"tablist\" aria-label=\"Ariza bosqiçlari\">\n    <button class=\"fx-path__stage\" type=\"button\" data-state=\"done\"><span class=\"fx-path__label\">Qabul qilindi</span></button>\n    <button class=\"fx-path__stage\" type=\"button\" data-state=\"done\"><span class=\"fx-path__label\">Körib çiqildi</span></button>\n    <button class=\"fx-path__stage\" type=\"button\" aria-current=\"step\" data-state=\"lost\"><span class=\"fx-path__label\">Rad etildi</span></button>\n  </div>\n</div>",
+    "dont": [
+      "7 dan köp bosqiç bermang — chevronlar öqilmaydi; uzun jarayon uçun steps yoki timeline.",
+      "Bosqiç holatini faqat rang bilan bermang — ✓ / ✕ belgisi va aria-description bor.",
+      "Ommaviy navigatsiya (sahifalar) uçun işlatmang — bu bitta yozuvning holati."
+    ],
+    "a11y": "Bosqiçlar role=tablist / tab; joriy bosqiç aria-current=\"step\", körilayotgani aria-selected; har bosqiçda aria-description (ötilgan, joriy, keyingi, yöqotilgan). Amal natijasi aria-live orqali e'lon qilinadi.",
+    "qisqa": "Bitim yoki ariza qaysi bosqiçda turganini körsatadi va bosqiç tafsilotini oçadi.",
+    "category": "navigation",
+    "layer": "compound",
+    "implementation": "css+js",
+    "whenToUse": [
+      "CRM bitimi, ariza, buyurtma — bitta yozuvning çiziqli bosqiçlari va keyingi qadamga ötkaziş."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Köp sahifali forma qadamlari",
+        "use": "wizard"
+      },
+      {
+        "text": "Faqat körsatiş uçun qadamlar",
+        "use": "steps"
+      },
+      {
+        "text": "Hodisalar tarixi",
+        "use": "timeline"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-path",
+        "required": true
+      },
+      {
+        "part": "stages",
+        "selector": ".fx-path__stages",
+        "required": true
+      },
+      {
+        "part": "stage",
+        "selector": ".fx-path__stage",
+        "required": true
+      },
+      {
+        "part": "label",
+        "selector": ".fx-path__label"
+      },
+      {
+        "part": "action",
+        "selector": ".fx-path__action"
+      },
+      {
+        "part": "status",
+        "selector": ".fx-path__status"
+      }
+    ],
+    "options": {
+      "state": {
+        "attr": "data-state",
+        "selector": ".fx-path__stage",
+        "default": null,
+        "values": [
+          {
+            "value": "done",
+            "note": "ötilgan (✓) — xulq joriydan oldingilarga özi qöyadi"
+          },
+          {
+            "value": "lost",
+            "note": "yöqotilgan / rad etilgan (✕)"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "current",
+        "trigger": "attribute",
+        "selector": "[aria-current=\"step\"]"
+      },
+      {
+        "name": "selected",
+        "trigger": "attribute",
+        "selector": "[aria-selected=\"true\"]"
+      },
+      {
+        "name": "hover",
+        "trigger": "interaction",
+        "selector": ":hover"
+      }
+    ],
+    "accessibility": {
+      "apg": "tabs",
+      "role": "tablist",
+      "keyboard": [
+        {
+          "keys": "← →, Home, End",
+          "action": "Bosqiçlar orasida fokus"
+        },
+        {
+          "keys": "Enter / Boʻsh joy",
+          "action": "Bosqiçni köriş (tanlaş)"
+        },
+        {
+          "keys": "Tab",
+          "action": "Amal tugmasiga ötadi"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-brand-solid",
+      "--fx-bg-brand-solid-hover",
+      "--fx-bg-brand-subtle",
+      "--fx-bg-error-solid",
+      "--fx-bg-muted",
+      "--fx-bg-subtle",
+      "--fx-border-color-focus",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-control-h-sm",
+      "--fx-ease-standard",
+      "--fx-font-size-sm",
+      "--fx-font-weight-medium",
+      "--fx-font-weight-semibold",
+      "--fx-motion-fast",
+      "--fx-motion-press",
+      "--fx-radius-control",
+      "--fx-size-icon-sm",
+      "--fx-space-1",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-text-brand",
+      "--fx-text-on-brand",
+      "--fx-text-on-error",
+      "--fx-text-primary",
+      "--fx-text-secondary"
+    ],
+    "since": "0.28.0",
+    "updated": "0.28.0",
+    "changes": [
+      {
+        "version": "0.28.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "new",
+            "text": "Bosqiç yöli: CRM bitimi bosqiçlari, «Bosqiçni yakunlaş»"
+          }
+        ]
+      }
+    ]
+  }
+}

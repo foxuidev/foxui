@@ -1,0 +1,199 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "fab",
+  "type": "registry:style",
+  "title": "FAB va speed dial",
+  "description": "Ekran burçagidagi bitta asosiy amal (4.150): telefonda «Yangi bitim», «Ariza qöşiş». Speed dial — bosilsa 3–5 amal ikon va yozuv bilan yoyiladi, asosiy tugma ✕ ga aylanadi. Kengaytirilgan (data-extended) — ikon + yozuv. Klaviatura: APG «Menu Button».",
+  "files": [
+    {
+      "path": "foxui/fab.css",
+      "type": "registry:file",
+      "target": "foxui/fab.css",
+      "content": "@layer fx.components {\n  \n  .fx-fab { --_s: calc(var(--fx-control-h-lg) + var(--fx-space-2)); position: fixed; z-index: 20; inset-block-end: calc(var(--fx-space-6) + env(safe-area-inset-bottom, 0px)); inset-inline-end: var(--fx-space-6); display: flex; flex-direction: column-reverse; align-items: flex-end; gap: var(--fx-space-3);background: none; }\n  .fx-fab[data-position=\"start\"] { inset-inline: var(--fx-space-6) auto; align-items: flex-start; }\n  .fx-fab[data-position=\"inline\"] { position: relative; inset: auto; z-index: auto; }\n  \n  @media (max-width: 839.98px) {\n    body:has(.fx-rail):not(:has(.fx-shell[data-mobile=\"top\"])) .fx-fab:not([data-position=\"inline\"]) { inset-block-end: calc(var(--fx-space-12) + var(--fx-space-4) + var(--fx-space-4) + env(safe-area-inset-bottom, 0px)); }\n  }\n  .fx-fab__btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: var(--fx-space-2); min-inline-size: var(--_s); block-size: var(--_s); padding: 0 var(--fx-space-4); border: 0; border-radius: calc(var(--_s) * 0.3 * (1 - var(--fx-knob-pill)) + var(--_s) / 2 * var(--fx-knob-pill)); background: var(--fx-bg-brand-solid); color: var(--fx-text-on-brand); box-shadow: var(--fx-shadow-lg); font: inherit; font-size: var(--fx-font-size-md); font-weight: var(--fx-font-weight-semibold); cursor: pointer; transition: background-color var(--fx-motion-fast) var(--fx-ease-standard), box-shadow var(--fx-motion-fast) var(--fx-ease-standard), scale var(--fx-motion-instant) var(--fx-ease-standard); }\n  .fx-fab__btn:hover { background: var(--fx-bg-brand-solid-hover); box-shadow: var(--fx-shadow-lg), var(--fx-shadow-md); }\n  .fx-fab__btn:active { scale: var(--fx-motion-press); }\n  .fx-fab__btn:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); }\n  .fx-fab__btn > svg { flex: none; inline-size: var(--fx-size-icon-md); block-size: var(--fx-size-icon-md); fill: none; stroke: currentColor; transition: rotate var(--fx-motion-base) var(--fx-ease-emphasized); }\n  .fx-fab__btn[aria-expanded=\"true\"] > svg { rotate: 45deg; }\n  .fx-fab:not([data-extended]) .fx-fab__btn { padding: 0; }\n  \n  .fx-fab:not([data-extended]) .fx-fab__btn > svg { inline-size: calc(var(--_s) * 0.5); block-size: calc(var(--_s) * 0.5); }\n  .fx-fab:not([data-extended]) .fx-fab__label { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }\n  .fx-fab[data-size=\"sm\"] { --_s: var(--fx-control-h-md); }\n  \n  .fx-fab[data-shape=\"circle\"] .fx-fab__btn { inline-size: var(--_s); min-inline-size: 0; padding: 0; aspect-ratio: 1; border-radius: var(--fx-radius-circle); }\n  \n  .fx-fab__actions { display: flex; flex-direction: column-reverse; align-items: inherit; gap: var(--fx-space-2); margin: 0; padding: 0; list-style: none; }\n  .fx-fab__actions[hidden] { display: none; }\n  .fx-fab__action { display: inline-flex; align-items: center; gap: var(--fx-space-3); padding: 0 var(--fx-space-4) 0 var(--fx-space-3); block-size: var(--fx-control-h-md); border: var(--fx-border-width-default) solid var(--fx-border-color-surface); border-radius: var(--fx-radius-circle); background: var(--fx-bg-surface); color: var(--fx-text-primary); box-shadow: var(--fx-shadow-md); font: inherit; font-size: var(--fx-font-size-sm); font-weight: var(--fx-font-weight-medium); white-space: nowrap; cursor: pointer; animation: fx-fab-in var(--fx-motion-base) var(--fx-ease-emphasized) both; animation-delay: calc(var(--i, 0) * var(--fx-duration-stagger) * var(--fx-knob-motion-stagger)); transition: background-color var(--fx-motion-fast) var(--fx-ease-standard); }\n  .fx-fab__action:hover { background: var(--fx-bg-subtle); }\n  .fx-fab__action:active { background: var(--fx-bg-muted); }\n  .fx-fab__action:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); }\n  .fx-fab__action > svg { inline-size: var(--fx-size-icon-md); block-size: var(--fx-size-icon-md); fill: none; stroke: currentColor; color: var(--fx-text-secondary); }\n  @keyframes fx-fab-in { from { opacity: 0; translate: 0 var(--fx-motion-shift-md); scale: 0.9; } }\n  @media (forced-colors: active) { .fx-fab__btn, .fx-fab__action { border: var(--fx-border-width-default) solid ButtonText; } }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div class=\"fx-fab\" data-fx-fab data-position=\"inline\">\n  <ul class=\"fx-fab__actions\" id=\"fab-yangi\" role=\"menu\" aria-label=\"Yangi yaratiş\" hidden>\n    <li role=\"none\"><button class=\"fx-fab__action\" type=\"button\" role=\"menuitem\" data-action=\"bitim\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 7h16v12H4zM9 7V5h6v2\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>Bitim</button></li>\n    <li role=\"none\"><button class=\"fx-fab__action\" type=\"button\" role=\"menuitem\" data-action=\"mijoz\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 20c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>Mijoz</button></li>\n    <li role=\"none\"><button class=\"fx-fab__action\" type=\"button\" role=\"menuitem\" data-action=\"vazifa\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12l4 4 10-10\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>Vazifa</button></li>\n  </ul>\n  <button class=\"fx-fab__btn\" type=\"button\" aria-haspopup=\"menu\" aria-controls=\"fab-yangi\" aria-expanded=\"false\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg><span class=\"fx-fab__label\">Yangi yaratiş</span></button>\n</div>\n<div class=\"fx-fab\" data-position=\"inline\" data-extended>\n  <button class=\"fx-fab__btn\" type=\"button\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg><span class=\"fx-fab__label\">Yangi ariza</span></button>\n</div>",
+    "dont": [
+      "Sahifada bittadan köp FAB qöymang — u eng asosiy amal.",
+      "Speed dialda 5 dan köp amal bermang va yozuvsiz ikon qoldirmang.",
+      "Kompyuterda katta jadval ustida yopib qöymasin — kompyuterda sahifa sarlavhasidagi asosiy tugma afzal.",
+      "Xavfli amal (öçiriş) uçun FAB işlatmang."
+    ],
+    "a11y": "Ikonli FAB'da yozuv ekran öquvçi uçun (.fx-fab__label yaşirin). Speed dial — aria-haspopup=\"menu\", aria-expanded, aria-controls; amallar role=menu / menuitem; Esc va taşqariga bosiş yopadi, fokus asosiy tugmaga qaytadi.",
+    "qisqa": "Ekran burçagida asosiy amalni körsatadi. Kerak bölsa, bosilganda qöşimça amallarni oçadi.",
+    "category": "action",
+    "layer": "molecule",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Telefon ilovasida ekranning bitta asosiy yaratiş amali (yangi bitim, ariza, xabar)."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Oddiy sahifa amali",
+        "use": "button"
+      },
+      {
+        "text": "Köp amallar röyxati",
+        "use": "menu"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-fab",
+        "required": true
+      },
+      {
+        "part": "button",
+        "selector": ".fx-fab__btn",
+        "required": true
+      },
+      {
+        "part": "label",
+        "selector": ".fx-fab__label"
+      },
+      {
+        "part": "actions",
+        "selector": ".fx-fab__actions"
+      },
+      {
+        "part": "action",
+        "selector": ".fx-fab__action"
+      }
+    ],
+    "options": {
+      "position": {
+        "attr": "data-position",
+        "default": "end",
+        "values": [
+          {
+            "value": "end"
+          },
+          {
+            "value": "start"
+          },
+          {
+            "value": "inline",
+            "note": "oqimda (namuna, hujjat)"
+          }
+        ]
+      },
+      "extended": {
+        "attr": "data-extended",
+        "default": null,
+        "values": [
+          {
+            "value": "true",
+            "selector": "[data-extended]",
+            "note": "ikon + yozuv"
+          }
+        ]
+      },
+      "size": {
+        "attr": "data-size",
+        "default": "md",
+        "values": [
+          {
+            "value": "sm"
+          }
+        ]
+      },
+      "shape": {
+        "attr": "data-shape",
+        "default": null,
+        "values": [
+          {
+            "value": "circle",
+            "note": "uslubdan qat'i nazar töliq doira — faqat ikonli fab (data-extended bilan emas)"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "open",
+        "trigger": "attribute",
+        "selector": "[aria-expanded=\"true\"]"
+      },
+      {
+        "name": "hover",
+        "trigger": "interaction",
+        "selector": ":hover"
+      }
+    ],
+    "accessibility": {
+      "apg": "menu-button",
+      "role": "button",
+      "keyboard": [
+        {
+          "keys": "Enter / Boʻsh joy / ↑",
+          "action": "Amallarni oçadi, birinçisiga fokus"
+        },
+        {
+          "keys": "↑ ↓, Home, End",
+          "action": "Amallar orasida yuradi"
+        },
+        {
+          "keys": "Esc",
+          "action": "Yopadi, fokus asosiy tugmaga"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-brand-solid",
+      "--fx-bg-brand-solid-hover",
+      "--fx-bg-muted",
+      "--fx-bg-subtle",
+      "--fx-bg-surface",
+      "--fx-border-color-focus",
+      "--fx-border-color-surface",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-control-h-lg",
+      "--fx-control-h-md",
+      "--fx-duration-stagger",
+      "--fx-ease-emphasized",
+      "--fx-ease-standard",
+      "--fx-font-size-md",
+      "--fx-font-size-sm",
+      "--fx-font-weight-medium",
+      "--fx-font-weight-semibold",
+      "--fx-knob-motion-stagger",
+      "--fx-knob-pill",
+      "--fx-motion-base",
+      "--fx-motion-fast",
+      "--fx-motion-instant",
+      "--fx-motion-press",
+      "--fx-motion-shift-md",
+      "--fx-radius-circle",
+      "--fx-shadow-lg",
+      "--fx-shadow-md",
+      "--fx-size-icon-md",
+      "--fx-space-12",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-space-6",
+      "--fx-text-on-brand",
+      "--fx-text-primary",
+      "--fx-text-secondary"
+    ],
+    "since": "0.28.0",
+    "updated": "0.28.0",
+    "changes": [
+      {
+        "version": "0.28.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "new",
+            "text": "FAB va speed dial"
+          }
+        ]
+      }
+    ]
+  }
+}

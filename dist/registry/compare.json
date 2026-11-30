@@ -1,0 +1,180 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "compare",
+  "type": "registry:style",
+  "title": "Oldin/keyin taqqoslaş",
+  "description": "Ikki holatni ustma-ust qöyib, ajratgiçni sudrab soliştiriş (4.77): eski va yangi dizayn, «kulrang qolip» va tayyor libos, rasm tahriri. Boşqaruv — butun maydon ustidagi körinmas haqiqiy range: siçqonça bilan sudraş, bosiş, barmoq va klaviatura (← → Home End) özidan işlaydi. Tutqiç fokusda halqa oladi, «Oldin» / «Keyin» yorliqlari burçaklarda. Içida rasm, video yoki istalgan HTML (masalan jonli komponentlar) bölişi mumkin.",
+  "files": [
+    {
+      "path": "foxui/compare.css",
+      "type": "registry:file",
+      "target": "foxui/compare.css",
+      "content": "@layer fx.components {\n  \n  .fx-compare {\n    --fx-compare-pos: 50%;\n    position: relative;\n    display: grid;\n    overflow: hidden;\n    border: var(--fx-border-width-default) solid var(--fx-border-color-surface);\n    border-radius: var(--fx-radius-surface);\n    background: var(--fx-bg-muted);\n    user-select: none;\n    touch-action: pan-y;\n  }\n  .fx-compare__before, .fx-compare__after { grid-area: 1 / 1; min-inline-size: 0; }\n  .fx-compare__before > :is(img, video), .fx-compare__after > :is(img, video) { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }\n  .fx-compare__after { clip-path: inset(0 0 0 var(--fx-compare-pos)); }\n  .fx-compare:dir(rtl) .fx-compare__after { clip-path: inset(0 var(--fx-compare-pos) 0 0); }\n  \n  .fx-compare__label {\n    position: absolute;\n    inset-block-start: var(--fx-space-3);\n    z-index: 2;\n    padding: calc(var(--fx-space-1) / 2) var(--fx-space-2);\n    border-radius: var(--fx-radius-badge);\n    background: color-mix(in oklab, var(--fx-bg-surface) 85%, transparent);\n    color: var(--fx-text-primary);\n    font-size: var(--fx-font-size-xs);\n    font-weight: var(--fx-font-weight-medium);\n    backdrop-filter: blur(calc(var(--fx-space-2) * var(--fx-knob-blur)));\n    pointer-events: none;\n  }\n  .fx-compare__label[data-side=\"before\"] { inset-inline-start: var(--fx-space-3); }\n  .fx-compare__label[data-side=\"after\"] { inset-inline-end: var(--fx-space-3); }\n  \n  .fx-compare__handle {\n    position: absolute;\n    inset-block: 0;\n    inset-inline-start: var(--fx-compare-pos);\n    z-index: 2;\n    inline-size: var(--fx-border-width-focus);\n    translate: -50% 0;\n    background: var(--fx-bg-static-light);\n    box-shadow: var(--fx-shadow-md);\n    pointer-events: none;\n  }\n  .fx-compare:dir(rtl) .fx-compare__handle { translate: 50% 0; }\n  .fx-compare__handle::after {\n    content: \"\";\n    position: absolute;\n    inset-block-start: 50%;\n    inset-inline-start: 50%;\n    inline-size: var(--fx-size-control-md);\n    block-size: var(--fx-size-control-md);\n    translate: -50% -50%;\n    border: var(--fx-border-width-default) solid var(--fx-border-color-default);\n    border-radius: var(--fx-radius-circle);\n    background: var(--fx-bg-surface);\n    box-shadow: var(--fx-shadow-md);\n    transition: scale var(--fx-motion-fast) var(--fx-ease-standard);\n  }\n  \n  .fx-compare__handle::before {\n    content: \"\";\n    position: absolute;\n    inset-block-start: 50%;\n    inset-inline-start: 50%;\n    z-index: 1;\n    inline-size: var(--fx-size-icon-md);\n    block-size: var(--fx-size-icon-md);\n    translate: -50% -50%;\n    background: var(--fx-text-secondary);\n    mask: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 7l-5 5 5 5M15 7l5 5-5 5'/%3E%3C/svg%3E\") center / contain no-repeat;\n  }\n  .fx-compare:hover .fx-compare__handle::after, .fx-compare:has(.fx-compare__range:active) .fx-compare__handle::after { scale: calc(1 + 0.08 * var(--fx-knob-motion)); }\n  .fx-compare:has(.fx-compare__range:focus-visible) .fx-compare__handle::after { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); }\n  \n  .fx-compare__range {\n    position: absolute;\n    inset: 0;\n    z-index: 3;\n    inline-size: 100%;\n    block-size: 100%;\n    margin: 0;\n    opacity: 0;\n    cursor: ew-resize;\n    appearance: none;\n  }\n  .fx-compare[data-ratio=\"video\"] { aspect-ratio: 16 / 9; }\n  .fx-compare[data-ratio=\"square\"] { aspect-ratio: 1; }\n  @media (forced-colors: active) { .fx-compare__handle { background: CanvasText; } }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div class=\"fx-compare\" data-fx-compare data-ratio=\"video\">\n  <div class=\"fx-compare__before\" style=\"display:grid;align-content:center;gap:var(--fx-space-3);padding:var(--fx-space-8) var(--fx-space-12);background:var(--fx-bg-surface)\">\n    <span class=\"fx-skeleton\" style=\"inline-size:40%;block-size:var(--fx-space-6)\"></span>\n    <span class=\"fx-skeleton\" style=\"inline-size:70%\"></span>\n    <div style=\"display:grid;grid-template-columns:repeat(3,1fr);gap:var(--fx-space-3)\"><span class=\"fx-skeleton\" style=\"block-size:calc(var(--fx-space-12) * 2)\"></span><span class=\"fx-skeleton\" style=\"block-size:calc(var(--fx-space-12) * 2)\"></span><span class=\"fx-skeleton\" style=\"block-size:calc(var(--fx-space-12) * 2)\"></span></div>\n    <span class=\"fx-skeleton\" style=\"inline-size:25%;block-size:var(--fx-size-control-sm)\"></span>\n  </div>\n  <div class=\"fx-compare__after\" style=\"display:grid;align-content:center;gap:var(--fx-space-3);padding:var(--fx-space-8) var(--fx-space-12);background:var(--fx-bg-page)\">\n    <h3 class=\"fx-heading\" data-size=\"h3\" style=\"margin:0\">Bugungi arizalar</h3>\n    <p style=\"margin:0;color:var(--fx-text-secondary)\">Keça bilan soliştirganda 12 ta köproq</p>\n    <div style=\"display:grid;grid-template-columns:repeat(3,1fr);gap:var(--fx-space-3)\"><div class=\"fx-stat\" data-color=\"purple\"><span class=\"fx-stat__label\">Yangi</span><span class=\"fx-stat__value\">48</span></div><div class=\"fx-stat\" data-color=\"blue\"><span class=\"fx-stat__label\">Jarayonda</span><span class=\"fx-stat__value\">17</span></div><div class=\"fx-stat\" data-color=\"green\"><span class=\"fx-stat__label\">Yopildi</span><span class=\"fx-stat__value\">9</span></div></div>\n    <button class=\"fx-btn\" data-variant=\"primary\" type=\"button\" tabindex=\"-1\" style=\"justify-self:start\">Ariza qöşiş</button>\n  </div>\n  <span class=\"fx-compare__label\" data-side=\"before\" aria-hidden=\"true\">Kulrang qolip</span>\n  <span class=\"fx-compare__label\" data-side=\"after\" aria-hidden=\"true\">FoxUI libosi</span>\n  <span class=\"fx-compare__handle\" aria-hidden=\"true\"></span>\n  <input class=\"fx-compare__range\" type=\"range\" min=\"0\" max=\"100\" value=\"50\" aria-label=\"Kulrang qolip va FoxUI libosini soliştiriş\" data-before=\"kulrang qolip\" data-after=\"FoxUI libosi\">\n</div>",
+    "dont": [
+      "Bir-biriga öxşamagan ikki rasmni soliştirmang — kompozitsiya bir xil bölsin.",
+      "Içidagi tugma va havolalarni bosiladigan qilib qoldirmang — range ustida turadi; namoyiş elementlariga tabindex=\"-1\".",
+      "Yorliqsiz qoldirmang — qaysi tomon «oldin» ekani yozilsin."
+    ],
+    "a11y": "Boşqaruv — haqiqiy <input type=\"range\"> (aria-label majburiy): ← → qadamlab, Home/End çetga, PageUp/PageDown katta qadam. aria-valuetext ikki tomonning uluşini söz bilan aytadi (data-before, data-after nomlari). Tutqiç va yorliqlar aria-hidden; fokus halqasi tutqiçda.",
+    "qisqa": "Suriladigan ajratgiç yordamida rasm yoki dizaynning oldingi va keyingi holatini soliştiradi.",
+    "category": "display",
+    "layer": "molecule",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Redizayn, «oldin va keyin» natija, rasm tahriri yoki filtrni körsatiş.",
+      "Landingda «kulrang qolip → tayyor libos» kabi özgarişni his ettiriş."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Bir neçta rasmni körsatiş",
+        "use": "carousel"
+      },
+      {
+        "text": "Kod özgarişlari",
+        "use": "code"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-compare",
+        "required": true
+      },
+      {
+        "part": "before",
+        "selector": ".fx-compare__before",
+        "required": true
+      },
+      {
+        "part": "after",
+        "selector": ".fx-compare__after",
+        "required": true
+      },
+      {
+        "part": "label",
+        "selector": ".fx-compare__label"
+      },
+      {
+        "part": "handle",
+        "selector": ".fx-compare__handle"
+      },
+      {
+        "part": "range (boşqaruv)",
+        "selector": ".fx-compare__range",
+        "required": true
+      }
+    ],
+    "options": {
+      "ratio": {
+        "attr": "data-ratio",
+        "default": "auto",
+        "values": [
+          {
+            "value": "video",
+            "note": "16:9"
+          },
+          {
+            "value": "square",
+            "note": "1:1"
+          }
+        ]
+      },
+      "side": {
+        "attr": "data-side",
+        "default": "before",
+        "selector": ".fx-compare__label",
+        "values": [
+          {
+            "value": "before"
+          },
+          {
+            "value": "after"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "hover",
+        "trigger": "interaction",
+        "selector": ":hover"
+      },
+      {
+        "name": "focus",
+        "trigger": "interaction",
+        "selector": ":focus-visible"
+      },
+      {
+        "name": "dragging",
+        "trigger": "interaction",
+        "selector": ":active"
+      }
+    ],
+    "accessibility": {
+      "apg": "slider",
+      "role": "slider",
+      "keyboard": [
+        {
+          "keys": "← →",
+          "action": "Ajratgiçni 1% ga siljitadi"
+        },
+        {
+          "keys": "PageUp, PageDown",
+          "action": "Katta qadam"
+        },
+        {
+          "keys": "Home, End",
+          "action": "Butunlay «oldin» yoki «keyin»"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-muted",
+      "--fx-bg-static-light",
+      "--fx-bg-surface",
+      "--fx-border-color-default",
+      "--fx-border-color-focus",
+      "--fx-border-color-surface",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-compare-pos",
+      "--fx-ease-standard",
+      "--fx-font-size-xs",
+      "--fx-font-weight-medium",
+      "--fx-knob-blur",
+      "--fx-knob-motion",
+      "--fx-motion-fast",
+      "--fx-radius-badge",
+      "--fx-radius-circle",
+      "--fx-radius-surface",
+      "--fx-shadow-md",
+      "--fx-size-control-md",
+      "--fx-size-icon-md",
+      "--fx-space-1",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-text-primary",
+      "--fx-text-secondary"
+    ],
+    "since": "0.28.0",
+    "updated": "0.28.0",
+    "changes": [
+      {
+        "version": "0.28.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "new",
+            "text": "Oldin/keyin taqqoslaş: sudraladigan ajratgiç, klaviatura bilan"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,174 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "beam",
+  "type": "registry:style",
+  "title": "Boğlovçi nur",
+  "description": "Integratsiya va ma'lumot oqimi sxemasi (4.70): tugunlar (logo yoki ikon) orasida yumşoq egri çiziq, ustidan yuguruvçi nur yönalişni körsatadi. Boğlanişlar bitta atributda: data-links=\"sayt>crm, bot>crm, crm>1c\" (`<` — teskari yönaliş). Çiziqlarni foxui.js çizadi va ölçam özgarsa qayta hisoblaydi; oxirida kiçik strelka — harakatsiz rejimda ham yönaliş körinadi. Joylaşuv: 3 ustun (manbalar · markaz · natija) yoki data-layout=\"row\".",
+  "files": [
+    {
+      "path": "foxui/beam.css",
+      "type": "registry:file",
+      "target": "foxui/beam.css",
+      "content": "@layer fx.components {\n  \n  .fx-beam { position: relative; isolation: isolate; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; justify-items: center; gap: var(--fx-space-8); padding: var(--fx-space-6); }\n  .fx-beam__col { display: grid; gap: var(--fx-space-6); justify-items: center; }\n  .fx-beam__node {\n    position: relative;\n    z-index: 1;\n    display: grid;\n    place-items: center;\n    inline-size: var(--fx-control-h-lg);\n    block-size: var(--fx-control-h-lg);\n    border: var(--fx-border-width-default) solid var(--fx-border-color-surface);\n    border-radius: var(--fx-radius-circle);\n    background: var(--fx-bg-surface);\n    box-shadow: var(--fx-shadow-sm);\n    color: var(--fx-text-primary);\n    font-size: var(--fx-font-size-xs);\n    font-weight: var(--fx-font-weight-semibold);\n  }\n  .fx-beam__node > svg { inline-size: var(--fx-size-icon-md); block-size: var(--fx-size-icon-md); fill: currentColor; }\n  .fx-beam__node[data-size=\"lg\"] { inline-size: calc(var(--fx-control-h-lg) * 1.6); block-size: calc(var(--fx-control-h-lg) * 1.6); box-shadow: var(--fx-shadow-md); }\n  .fx-beam__node[data-size=\"lg\"] > svg { inline-size: var(--fx-size-icon-lg); block-size: var(--fx-size-icon-lg); }\n  .fx-beam__label { position: absolute; inset-block-start: 100%; margin-block-start: var(--fx-space-1); color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-regular); white-space: nowrap; }\n  .fx-beam__svg { position: absolute; inset: 0; z-index: 0; inline-size: 100%; block-size: 100%; overflow: visible; pointer-events: none; }\n  .fx-beam__track { fill: none; stroke: var(--fx-border-color-strong); stroke-width: 1.5; stroke-linecap: round; }\n  .fx-beam__glow { fill: none; stroke: var(--fx-bg-brand-solid); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 0.16 1; stroke-dashoffset: 0.16; animation: fx-beam-run calc(var(--fx-duration-pulse) * 2) var(--fx-ease-standard) infinite; animation-play-state: paused; }\n  .fx-beam[data-inview] .fx-beam__glow { animation-play-state: running; }\n  .fx-beam__glow[data-reverse] { animation-direction: reverse; }\n  .fx-beam[data-tone=\"accent\"] .fx-beam__glow { stroke: var(--fx-viz-accent); }\n  .fx-beam__arrow { fill: var(--fx-border-color-strong); }\n  @keyframes fx-beam-run { to { stroke-dashoffset: -1; } }\n  .fx-beam[data-layout=\"row\"] { grid-template-columns: none; grid-auto-flow: column; justify-content: space-between; }\n  \n  :is([data-fx-motion=\"calm\"], [data-fx-motion=\"none\"]) .fx-beam__glow, .fx-beam:is([data-fx-motion=\"calm\"], [data-fx-motion=\"none\"]) .fx-beam__glow { animation: none; stroke-dasharray: none; stroke-dashoffset: 0; opacity: 0.5; }\n  @media (prefers-reduced-motion: reduce) { .fx-beam__glow { animation: none; stroke-dasharray: none; stroke-dashoffset: 0; opacity: 0.5; } }\n  @media (max-width: 599.98px) { .fx-beam { gap: var(--fx-space-4); padding: var(--fx-space-3); } }\n  @media (forced-colors: active) { .fx-beam__track, .fx-beam__glow { stroke: CanvasText; } .fx-beam__node { border-color: CanvasText; } }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div class=\"fx-beam\" data-fx-beam data-links=\"sayt>crm, bot>crm, dokon>crm, crm>1c, crm>hisobot\" role=\"img\" aria-label=\"Sayt, Telegram bot va dökon arizalari CRM'ga tuşadi; CRM 1C va hisobotlarga uzatadi\">\n  <div class=\"fx-beam__col\">\n    <span class=\"fx-beam__node\" data-node=\"sayt\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M128 24a104 104 0 1 0 104 104A104.12 104.12 0 0 0 128 24Zm87.62 96h-39.83c-1.79-36.51-15.85-62.33-27.38-77.6A88.19 88.19 0 0 1 215.62 120ZM96.23 136h63.54c-2.31 41.61-22.23 67.11-31.77 77-9.55-9.9-29.46-35.4-31.77-77Zm0-16c2.31-41.61 22.23-67.11 31.77-77 9.55 9.93 29.46 35.43 31.77 77Zm52.18 93.6c11.53-15.27 25.59-41.09 27.38-77.6h39.83a88.19 88.19 0 0 1-67.21 77.6Z\"/></svg><span class=\"fx-beam__label\">Sayt</span></span>\n    <span class=\"fx-beam__node\" data-node=\"bot\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M227.32 28.68a16 16 0 0 0-15.66-4.08h-.15L19.57 82.84a16 16 0 0 0-2.49 29.8L102 154l41.3 84.87a15.86 15.86 0 0 0 14.44 9.13q.69 0 1.38-.06a15.88 15.88 0 0 0 14-11.51l58.2-191.94v-.15a16 16 0 0 0-4-15.66ZM157.83 232l-.05.14L118 150.56l40.86-40.85a8 8 0 0 0-11.32-11.32L106.69 139.27 25.82 98.22l.14-.05L216 40Z\"/></svg><span class=\"fx-beam__label\">Telegram bot</span></span>\n    <span class=\"fx-beam__node\" data-node=\"dokon\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M232 96a7.89 7.89 0 0 0-.3-2.2l-14.35-50.2A16.07 16.07 0 0 0 202 32H54a16.07 16.07 0 0 0-15.35 11.6L24.31 93.8A7.89 7.89 0 0 0 24 96v16a40 40 0 0 0 16 32v72a8 8 0 0 0 8 8h160a8 8 0 0 0 8-8v-72a40 40 0 0 0 16-32Zm-16 16a24 24 0 0 1-48 0v-8h48Zm-128-8h64v8a24 24 0 0 1-48 0Zm-48 8v-8h48v8a24 24 0 0 1-48 0Zm160 96H56v-57.39a40.53 40.53 0 0 0 8 .79 40 40 0 0 0 32-16 40 40 0 0 0 64 0 40 40 0 0 0 32 16 40.53 40.53 0 0 0 8-.79Z\"/></svg><span class=\"fx-beam__label\">Dökon</span></span>\n  </div>\n  <span class=\"fx-beam__node\" data-node=\"crm\" data-size=\"lg\">CRM<span class=\"fx-beam__label\">Arizalar</span></span>\n  <div class=\"fx-beam__col\">\n    <span class=\"fx-beam__node\" data-node=\"1c\">1C<span class=\"fx-beam__label\">Buxgalteriya</span></span>\n    <span class=\"fx-beam__node\" data-node=\"hisobot\">PDF<span class=\"fx-beam__label\">Hisobot</span></span>\n  </div>\n</div>",
+    "dont": [
+      "Bitta sxemada 8 dan ortiq boğlaniş bermang — çiziqlar çalkaşadi.",
+      "Nur rangini ma'no uçun işlatmang (masalan, xato) — u faqat yönaliş urğusi.",
+      "Sxemani bezak deb yaşirmang: ildizga qisqa aria-label yozing — nima qayerga oqadi."
+    ],
+    "a11y": "Ildiz role=\"img\" va aria-label bilan butun oqimni bir jumlada aytadi; SVG çiziqlar aria-hidden. Nur faqat körinişda yuguradi; prefers-reduced-motion va data-fx-motion=\"calm|none\" — nur yöq, çiziq va strelka statik. forced-colors'da çiziq CanvasText.",
+    "qisqa": "Tizimlar orasidagi boğlanişlarni va ma'lumot qaysi tomonga oqayotganini körsatadi.",
+    "category": "display",
+    "layer": "molecule",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Landing sahifasidagi «integratsiyalar» bölimi: qaysi manbadan qayerga ma'lumot oqadi.",
+      "Onboarding jarayonida ulaniş holatini körsatiş (bot → CRM)."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Bosqiçma-bosqiç jarayon (qadamlar)",
+        "use": "steps"
+      },
+      {
+        "text": "Bosqiçlar böyiça miqdor oqimi",
+        "use": "chart"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-beam",
+        "required": true
+      },
+      {
+        "part": "column",
+        "selector": ".fx-beam__col"
+      },
+      {
+        "part": "node",
+        "selector": ".fx-beam__node",
+        "required": true
+      },
+      {
+        "part": "label",
+        "selector": ".fx-beam__label"
+      },
+      {
+        "part": "svg",
+        "selector": ".fx-beam__svg"
+      },
+      {
+        "part": "track",
+        "selector": ".fx-beam__track"
+      },
+      {
+        "part": "glow",
+        "selector": ".fx-beam__glow"
+      },
+      {
+        "part": "arrow",
+        "selector": ".fx-beam__arrow"
+      }
+    ],
+    "options": {
+      "links": {
+        "attr": "data-links",
+        "default": "",
+        "values": [
+          {
+            "value": "a>b, c<d",
+            "note": "boğlanişlar röyxati",
+            "selector": ".fx-beam__track"
+          }
+        ]
+      },
+      "size": {
+        "attr": "data-size",
+        "default": "md",
+        "values": [
+          {
+            "value": "lg",
+            "note": "markaziy tugun",
+            "selector": ".fx-beam__node[data-size=\"lg\"]"
+          }
+        ]
+      },
+      "tone": {
+        "attr": "data-tone",
+        "default": "brand",
+        "values": [
+          {
+            "value": "accent"
+          }
+        ]
+      },
+      "layout": {
+        "attr": "data-layout",
+        "default": "columns",
+        "values": [
+          {
+            "value": "row",
+            "note": "bitta qator"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "inview",
+        "trigger": "attribute",
+        "selector": "[data-inview]"
+      }
+    ],
+    "accessibility": {
+      "role": "img",
+      "keyboard": []
+    },
+    "tokens": [
+      "--fx-bg-brand-solid",
+      "--fx-bg-surface",
+      "--fx-border-color-strong",
+      "--fx-border-color-surface",
+      "--fx-border-width-default",
+      "--fx-control-h-lg",
+      "--fx-duration-pulse",
+      "--fx-ease-standard",
+      "--fx-font-size-xs",
+      "--fx-font-weight-regular",
+      "--fx-font-weight-semibold",
+      "--fx-radius-circle",
+      "--fx-shadow-md",
+      "--fx-shadow-sm",
+      "--fx-size-icon-lg",
+      "--fx-size-icon-md",
+      "--fx-space-1",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-space-6",
+      "--fx-space-8",
+      "--fx-text-primary",
+      "--fx-text-tertiary",
+      "--fx-viz-accent"
+    ],
+    "since": "0.29.0",
+    "updated": "0.29.0",
+    "changes": [
+      {
+        "version": "0.29.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "new",
+            "text": "Boğlovçi nur — integratsiya sxemasi: tugunlar orasida egri çiziq va yuguruvçi nur (data-links=\"sayt>crm\"), strelka bilan yönaliş; ölçam özgarsa qayta çiziladi."
+          }
+        ]
+      }
+    ]
+  }
+}

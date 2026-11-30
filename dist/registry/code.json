@@ -1,0 +1,138 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "code",
+  "type": "registry:style",
+  "title": "Kod bloki",
+  "description": "Monospace blok: fayl nomi va til sarlavhasi, nusxa tugmasi (fx-copy), qator raqamlari, ajratilgan va farq (+/−) qatorlari. Bir qatorli snippet (`$ npx …`) va matn içidagi kod ham şu yerda.",
+  "files": [
+    {
+      "path": "foxui/code.css",
+      "type": "registry:file",
+      "target": "foxui/code.css",
+      "content": "@layer fx.components {\n  \n  .fx-code { display: grid; min-inline-size: 0; overflow: hidden; border: var(--fx-border-width-default) solid var(--fx-border-color-default); border-radius: var(--fx-radius-control); background: var(--fx-bg-subtle); color: var(--fx-text-primary); font-family: var(--fx-font-family-mono); font-size-adjust: var(--fx-font-adjust-mono); font-size: var(--fx-font-size-sm); }\n  .fx-code__header { display: flex; align-items: center; justify-content: space-between; gap: var(--fx-space-3); padding: var(--fx-space-1) var(--fx-space-2) var(--fx-space-1) var(--fx-space-4); border-block-end: var(--fx-border-width-default) solid var(--fx-border-color-default); color: var(--fx-text-secondary); font-size: var(--fx-font-size-xs); }\n  .fx-code__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }\n  .fx-code__lang { color: var(--fx-text-tertiary); }\n  .fx-code__pre { margin: 0; padding: var(--fx-space-4); overflow-x: auto; line-height: 1.6; tab-size: 2; }\n  .fx-code__pre:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: calc(var(--fx-border-width-focus) * -1); }\n  .fx-code__pre > code { font: inherit; }\n  \n  .fx-code__line { display: block; }\n  .fx-code[data-lines] .fx-code__pre { counter-reset: fx-line; }\n  .fx-code[data-lines] .fx-code__line { counter-increment: fx-line; }\n  .fx-code[data-lines] .fx-code__line::before { content: counter(fx-line); display: inline-block; inline-size: var(--fx-space-6); margin-inline-end: var(--fx-space-4); text-align: end; color: var(--fx-text-tertiary); font-variant-numeric: tabular-nums; user-select: none; }\n  .fx-code__line[data-highlight] { margin-inline: calc(var(--fx-space-4) * -1); padding-inline: var(--fx-space-4); background: var(--fx-bg-brand-subtle); }\n  .fx-code__line[data-diff] { position: relative; margin-inline: calc(var(--fx-space-4) * -1); padding-inline: var(--fx-space-6) var(--fx-space-4); }\n  .fx-code__line[data-diff]::after { position: absolute; inset-inline-start: var(--fx-space-2); }\n  .fx-code__line[data-diff=\"add\"] { background: var(--fx-bg-success-subtle); }\n  .fx-code__line[data-diff=\"del\"] { background: var(--fx-bg-error-subtle); }\n  .fx-code__line[data-diff=\"add\"]::after { content: \"+\"; color: var(--fx-fg-success); }\n  .fx-code__line[data-diff=\"del\"]::after { content: \"\\2212\"; color: var(--fx-fg-error); }\n  \n  .fx-code[data-variant=\"snippet\"] { display: flex; align-items: center; justify-content: space-between; gap: var(--fx-space-2); padding-inline-end: var(--fx-space-2); }\n  .fx-code[data-variant=\"snippet\"] .fx-code__pre { flex: 1; min-inline-size: 0; padding-block: var(--fx-space-2); white-space: nowrap; }\n  .fx-code[data-variant=\"snippet\"] .fx-code__pre::before { content: \"$\"; margin-inline-end: var(--fx-space-2); color: var(--fx-text-tertiary); user-select: none; }\n  \n  .fx-code-inline { padding: calc(var(--fx-space-1) / 2) var(--fx-space-1); border-radius: var(--fx-radius-badge); background: var(--fx-bg-muted); font-family: var(--fx-font-family-mono); font-size-adjust: var(--fx-font-adjust-mono); font-size: 0.9em; overflow-wrap: anywhere; }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div class=\"fx-code\" data-lines>\n  <div class=\"fx-code__header\"><span class=\"fx-code__name\">tailwind.config.js</span><button class=\"fx-copy\" type=\"button\" data-fx-copy data-copy-target=\"#kod1\" aria-label=\"Kodni nusxalaş\"><svg data-fx-icon=\"copy\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V6a2 2 0 0 1 2-2h9\"/></svg><svg data-fx-icon=\"check\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"M5 12l5 5 9-10\"/></svg><span class=\"fx-copy__status\" role=\"status\"></span></button></div>\n  <pre class=\"fx-code__pre\" tabindex=\"0\"><code id=\"kod1\"><span class=\"fx-code__line\">export default {</span><span class=\"fx-code__line\" data-diff=\"del\">  theme: \"eski\",</span><span class=\"fx-code__line\" data-diff=\"add\">  theme: \"yangi\",</span><span class=\"fx-code__line\" data-highlight>  prefix: \"fx-\",</span><span class=\"fx-code__line\">}</span></code></pre>\n</div>\n<div class=\"fx-code\" data-variant=\"snippet\"><pre class=\"fx-code__pre\"><code>npx foxui update</code></pre></div>\n<p>Buyruq: <code class=\"fx-code-inline\">npm test</code></p>",
+    "dont": [
+      "Rangli sintaksis (highlight) uçun HEX yozmang — rol tokenlari.",
+      "Qator raqami va farq belgisini nusxaga qöşmang (CSS counter/::after — nusxada yöq)."
+    ],
+    "a11y": "Gorizontal aylantiriladigan <pre> tabindex=0 (klaviatura bilan aylantirish) va fokus halqasi. Farq qatorida + / − belgi matnda (rang yolgʻiz emas).",
+    "qisqa": "Kod parçasini öqişga qulay qilib körsatadi va undan nusxa oliş imkonini beradi.",
+    "category": "display",
+    "layer": "molecule",
+    "implementation": "css",
+    "whenToUse": [
+      "Buyruq, sozlama, kod namunasi."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Bir söz yoki identifikator matn içida",
+        "use": "kbd"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-code",
+        "required": true
+      },
+      {
+        "part": "header",
+        "selector": ".fx-code__header"
+      },
+      {
+        "part": "name",
+        "selector": ".fx-code__name"
+      },
+      {
+        "part": "lang",
+        "selector": ".fx-code__lang"
+      },
+      {
+        "part": "pre",
+        "selector": ".fx-code__pre",
+        "required": true
+      },
+      {
+        "part": "line",
+        "selector": ".fx-code__line"
+      },
+      {
+        "part": "inline",
+        "selector": ".fx-code-inline"
+      }
+    ],
+    "options": {
+      "variant": {
+        "attr": "data-variant",
+        "default": "block",
+        "values": [
+          {
+            "value": "snippet"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "focus",
+        "trigger": "interaction",
+        "selector": ".fx-code__pre:focus-visible"
+      }
+    ],
+    "accessibility": {
+      "role": "group",
+      "keyboard": [
+        {
+          "keys": "Tab, Arrow",
+          "action": "Aylantiriladigan kodni klaviatura bilan siljitadi"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-brand-subtle",
+      "--fx-bg-error-subtle",
+      "--fx-bg-muted",
+      "--fx-bg-subtle",
+      "--fx-bg-success-subtle",
+      "--fx-border-color-default",
+      "--fx-border-color-focus",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-fg-error",
+      "--fx-fg-success",
+      "--fx-font-adjust-mono",
+      "--fx-font-family-mono",
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-radius-badge",
+      "--fx-radius-control",
+      "--fx-space-1",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-space-6",
+      "--fx-text-primary",
+      "--fx-text-secondary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.22.0",
+    "updated": "0.22.0",
+    "changes": [
+      {
+        "version": "0.22.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Kod bloki: fayl nomi, qator raqamlari, ajratiş, farq (+/−), snippet, matn içidagi kod"
+          }
+        ]
+      }
+    ]
+  }
+}

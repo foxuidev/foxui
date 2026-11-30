@@ -1,0 +1,61 @@
+@layer fx.components {
+  
+  .fx-floatwin {
+    --_x: 0px;
+    --_y: 0px;
+    box-sizing: border-box;
+    position: fixed;
+    inset-block-end: var(--fx-space-6);
+    inset-inline-end: var(--fx-space-6);
+    z-index: var(--fx-z-overlay);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    inline-size: calc(var(--fx-popover-width) * 1.1);
+    block-size: calc(var(--fx-popover-width) * 0.9);
+    min-inline-size: calc(var(--fx-popover-width) * 0.7);
+    min-block-size: calc(var(--fx-control-h-md) * 3);
+    max-inline-size: calc(100vw - var(--fx-space-8));
+    max-block-size: calc(100dvh - var(--fx-space-8));
+    translate: var(--_x) var(--_y);
+    overflow: hidden;
+    resize: both;
+    border: var(--fx-border-width-default) solid var(--fx-border-color-surface);
+    border-radius: var(--fx-radius-overlay);
+    background: var(--fx-bg-surface);
+    color: var(--fx-text-primary);
+    box-shadow: var(--fx-elevation-4);
+    font-size: var(--fx-font-size-sm);
+  }
+  .fx-floatwin[hidden] { display: none; }
+  .fx-floatwin[data-placement="start"] { inset-inline: var(--fx-space-6) auto; }
+  .fx-floatwin[data-placement="top-end"] { inset-block: calc(var(--fx-size-topbar) + var(--fx-space-4)) auto; }
+  .fx-floatwin[data-placement="inline"] { position: relative; inset: auto; z-index: auto; }
+  .fx-floatwin[data-resize="none"] { resize: none; }
+  
+  @starting-style { .fx-floatwin:not([hidden]) { opacity: 0; scale: var(--fx-motion-scale-enter); } }
+  .fx-floatwin { transition: opacity var(--fx-motion-base) var(--fx-ease-enter), scale var(--fx-motion-base) var(--fx-ease-emphasized), block-size var(--fx-motion-base) var(--fx-ease-standard); }
+  .fx-floatwin[data-dragging] { transition: none; box-shadow: var(--fx-elevation-5); user-select: none; }
+  .fx-floatwin:focus-within { border-color: var(--fx-border-color-default); }
+  
+  .fx-floatwin__bar { display: flex; align-items: center; gap: var(--fx-space-1); min-block-size: var(--fx-control-h-md); padding-inline: var(--fx-space-2) var(--fx-space-1); border-block-end: var(--fx-border-width-default) solid var(--fx-border-color-default); background: var(--fx-bg-surface-container-low); cursor: grab; touch-action: none; user-select: none; }
+  .fx-floatwin[data-dragging] .fx-floatwin__bar { cursor: grabbing; }
+  .fx-floatwin__title { flex: 1; min-inline-size: 0; margin: 0; overflow: hidden; font-size: var(--fx-font-size-sm); font-weight: var(--fx-font-weight-semibold); text-overflow: ellipsis; white-space: nowrap; }
+  .fx-floatwin__grip, .fx-floatwin__btn { display: inline-grid; place-items: center; flex: none; inline-size: var(--fx-control-h-sm); block-size: var(--fx-control-h-sm); padding: 0; border: 0; border-radius: var(--fx-radius-nav); background: transparent; color: var(--fx-text-secondary); font: inherit; cursor: pointer; transition: background-color var(--fx-motion-fast) var(--fx-ease-standard); }
+  .fx-floatwin__grip { cursor: grab; }
+  .fx-floatwin__grip:hover, .fx-floatwin__btn:hover { background: var(--fx-bg-muted); color: var(--fx-text-primary); }
+  .fx-floatwin__grip:active, .fx-floatwin__btn:active { background: var(--fx-bg-pressed); }
+  .fx-floatwin__grip:focus-visible, .fx-floatwin__btn:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: calc(var(--fx-border-width-focus) * -1); }
+  .fx-floatwin__grip > svg, .fx-floatwin__btn > svg { inline-size: var(--fx-size-icon-md); block-size: var(--fx-size-icon-md); fill: none; stroke: currentColor; }
+  .fx-floatwin__body { min-block-size: 0; overflow: auto; padding: var(--fx-space-4); }
+  
+  .fx-floatwin[data-collapsed] { block-size: auto !important; min-block-size: 0; resize: none; }
+  .fx-floatwin[data-collapsed] .fx-floatwin__body { display: none; }
+  .fx-floatwin[data-collapsed] .fx-floatwin__bar { border-block-end-color: transparent; }
+  .fx-floatwin [data-floatwin="collapse"] > svg { transition: rotate var(--fx-motion-fast) var(--fx-ease-standard); }
+  .fx-floatwin[data-collapsed] [data-floatwin="collapse"] > svg { rotate: 180deg; }
+  @media (max-width: 599.98px) {
+    .fx-floatwin:not([data-placement="inline"]) { inset-inline: var(--fx-space-3); inset-block-end: var(--fx-space-3); inline-size: auto; resize: none; }
+  }
+  @media (forced-colors: active) { .fx-floatwin { border-color: CanvasText; } }
+}

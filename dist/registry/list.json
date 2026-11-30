@@ -1,0 +1,221 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "list",
+  "type": "registry:style",
+  "title": "Röyxat",
+  "description": "Qatorlar röyxati: çapda avatar yoki belgi, örtada sarlavha va meta (bitta qator, «…» bilan), öngda qiymat yoki amal. Butun qator havola bölişi mumkin. Variantlar: belgilanadigan qator (.fx-check), amalli qator, ixçam, kartali. Kengaytma: .fx-list__lead (çap slot), data-divider=none, data-focus=inset.",
+  "files": [
+    {
+      "path": "foxui/list.css",
+      "type": "registry:file",
+      "target": "foxui/list.css",
+      "content": "@layer fx.components {\n  \n  .fx-list { display: grid; grid-template-columns: minmax(0, 1fr); margin: 0; padding: 0; list-style: none; } \n  .fx-list__item { display: flex; align-items: center; gap: var(--fx-space-3); min-block-size: calc(var(--fx-control-h-md) + var(--fx-space-3)); padding-block: var(--fx-space-2); }\n  .fx-list__item + .fx-list__item { border-block-start: var(--fx-border-width-default) solid var(--fx-border-color-default); }\n  .fx-list__body { display: grid; gap: calc(var(--fx-space-1) / 2); flex: 1; min-inline-size: 0; }\n  .fx-list__title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--fx-font-size-sm); font-weight: var(--fx-font-weight-medium); color: var(--fx-text-primary); }\n  .fx-list__meta { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--fx-font-size-xs); color: var(--fx-text-tertiary); }\n  .fx-list__end { flex: none; display: flex; align-items: center; gap: var(--fx-space-2); font-size: var(--fx-font-size-sm); color: var(--fx-text-secondary); font-variant-numeric: tabular-nums; }\n  .fx-list__link { display: flex; align-items: center; gap: var(--fx-space-3); flex: 1; min-inline-size: 0; margin-inline: calc(var(--fx-space-2) * -1); padding: var(--fx-space-2); border-radius: var(--fx-radius-nav); color: inherit; text-decoration: none; }\n  .fx-list__link:hover { background: var(--fx-bg-subtle); }\n  .fx-list__link:active { background: var(--fx-bg-muted); }\n  .fx-list__link:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); }\n  .fx-list__item[aria-current=\"true\"] .fx-list__title { color: var(--fx-text-brand); }\n  \n  .fx-list__check { flex: none; }\n  .fx-list__item[data-selected] { background: var(--fx-bg-brand-subtle); }\n  .fx-list__item[data-selected] .fx-list__title::after { content: \" ✓\"; }\n  .fx-list__item:has(input:checked) { background: var(--fx-bg-brand-subtle); }\n  .fx-list__item:has(input:checked) .fx-list__title::after { content: \" ✓\"; }\n  .fx-list__end .fx-btn { opacity: 0.7; }\n  .fx-list__item:is(:hover, :focus-within) .fx-list__end .fx-btn { opacity: 1; }\n  .fx-list[data-density=\"compact\"] > .fx-list__item { min-block-size: var(--fx-control-h-md); padding-block: var(--fx-space-1); }\n  .fx-list[data-variant=\"card\"] { padding-inline: var(--fx-space-4); border: var(--fx-border-width-default) solid var(--fx-border-color-surface); border-radius: var(--fx-radius-surface); background: var(--fx-bg-surface); }\n  \n  .fx-list__lead { flex: none; display: grid; place-items: center; inline-size: var(--fx-control-h-sm); color: var(--fx-text-tertiary); }\n  .fx-list__lead > svg { inline-size: var(--fx-size-icon-md); block-size: var(--fx-size-icon-md); }\n  .fx-list[data-divider=\"none\"] > .fx-list__item + .fx-list__item { border-block-start: 0; }\n  \n  .fx-list[data-variant=\"cards\"] { gap: var(--fx-space-2); }\n  .fx-list[data-variant=\"cards\"] > .fx-list__item { box-sizing: border-box; padding: var(--fx-space-3) var(--fx-space-4); border: var(--fx-border-width-default) solid var(--fx-border-color-default); border-radius: var(--fx-radius-surface); background: var(--fx-bg-surface); transition: background-color var(--fx-motion-fast) var(--fx-ease-standard), border-color var(--fx-motion-fast) var(--fx-ease-standard), box-shadow var(--fx-motion-fast) var(--fx-ease-standard), translate var(--fx-motion-fast) var(--fx-ease-standard); }\n  .fx-list[data-variant=\"cards\"] > .fx-list__item + .fx-list__item { border-block-start: var(--fx-border-width-default) solid var(--fx-border-color-default); }\n  .fx-list[data-variant=\"cards\"] > .fx-list__item:has(> .fx-list__link) { min-block-size: 0; padding: 0; }\n  .fx-list[data-variant=\"cards\"] > .fx-list__item > .fx-list__link { margin: 0; padding: var(--fx-space-3) var(--fx-space-4); border-radius: inherit; }\n  .fx-list[data-variant=\"cards\"] > .fx-list__item > .fx-list__link:is(:hover, :active) { background: transparent; }\n  .fx-list[data-variant=\"cards\"] > .fx-list__item:has(> :is(.fx-list__link, button):hover) { border-color: var(--fx-border-color-strong); background: color-mix(in oklab, var(--fx-text-primary) 6%, var(--fx-bg-surface)); box-shadow: var(--fx-shadow-sm); translate: 0 calc(var(--fx-border-width-default) * -1); }\n  .fx-list[data-variant=\"cards\"] > .fx-list__item:has(> :is(.fx-list__link, button):focus-visible) { border-color: var(--fx-border-color-focus); }\n  .fx-list[data-variant=\"cards\"] > .fx-list__item > .fx-list__link:focus-visible { outline-offset: calc(var(--fx-border-width-focus) * -1); }\n  .fx-list[data-variant=\"cards\"] > .fx-list__item:has(> :is(.fx-list__link, button):active) { background: color-mix(in oklab, var(--fx-text-primary) 8%, var(--fx-bg-surface)); box-shadow: none; translate: 0 0; }\n  @media (prefers-reduced-motion: reduce) { .fx-list[data-variant=\"cards\"] > .fx-list__item { transition: none; translate: none !important; } }\n  .fx-list[data-focus=\"inset\"] .fx-list__link:focus-visible { outline-offset: calc(var(--fx-border-width-focus) * -1); }\n  @media (forced-colors: active) { .fx-list__item[data-selected], .fx-list__item:has(input:checked) { outline: var(--fx-border-width-default) solid Highlight; } }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<ul class=\"fx-list\">\n  <li class=\"fx-list__item\"><a class=\"fx-list__link\" href=\"#\"><span class=\"fx-avatar\" data-size=\"sm\" data-color=\"yellow\" role=\"img\" aria-label=\"Aziz\">AZ</span><span class=\"fx-list__body\"><span class=\"fx-list__title\">Aziz Karimov</span><span class=\"fx-list__meta\">Obuna · 2 kun oldin</span></span><span class=\"fx-list__end\">250 000 söm</span></a></li>\n  <li class=\"fx-list__item\"><a class=\"fx-list__link\" href=\"#\"><span class=\"fx-avatar\" data-size=\"sm\" data-color=\"blue\" role=\"img\" aria-label=\"Bobur\">BO</span><span class=\"fx-list__body\"><span class=\"fx-list__title\">Bobur Toshmatov</span><span class=\"fx-list__meta\">Savol · bugun 09:14</span></span><span class=\"fx-list__end\"><span class=\"fx-status\" data-tone=\"pending\">Kutilmoqda</span></span></a></li>\n</ul>\n<ul class=\"fx-list\" data-variant=\"card\" data-density=\"compact\">\n  <li class=\"fx-list__item\"><label class=\"fx-check fx-list__check\"><input type=\"checkbox\" aria-label=\"Aziz Karimovni tanlaş\"><span class=\"fx-check__box\"></span></label><span class=\"fx-list__body\"><span class=\"fx-list__title\">Aziz Karimov</span><span class=\"fx-list__meta\">Obuna</span></span><span class=\"fx-list__end\"><button class=\"fx-btn\" type=\"button\">Oçiş</button></span></li>\n</ul>\n<ul class=\"fx-list\" data-divider=\"none\"><li class=\"fx-list__item\"><span class=\"fx-list__lead\" aria-hidden=\"true\">★</span><div class=\"fx-list__body\"><span class=\"fx-list__title\">Sevimli</span></div></li></ul>",
+    "dont": [
+      "Qator içida bir neçta havola qilmang, agar butun qator havola bölsa."
+    ],
+    "a11y": "<ul>/<li>; butun qator havola bölsa — içida boşqa interaktiv element yöq.",
+    "qisqa": "Bandlarni qatorlarda körsatadi. Har qatorda nom, qisqa izoh va tegişli amal bölişi mumkin.",
+    "category": "data",
+    "layer": "compound",
+    "implementation": "css",
+    "whenToUse": [
+      "Bir xil turdagi yozuvlar: mijozlar, xabarlar, fayllar — köp ustun kerak bölmasa."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Ustunlar böyiça soliştiriş",
+        "use": "table"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-list",
+        "required": true
+      },
+      {
+        "part": "item",
+        "selector": ".fx-list__item",
+        "required": true
+      },
+      {
+        "part": "body",
+        "selector": ".fx-list__body"
+      },
+      {
+        "part": "title",
+        "selector": ".fx-list__title",
+        "required": true
+      },
+      {
+        "part": "meta",
+        "selector": ".fx-list__meta"
+      },
+      {
+        "part": "end",
+        "selector": ".fx-list__end"
+      },
+      {
+        "part": "link",
+        "selector": ".fx-list__link"
+      },
+      {
+        "part": "check",
+        "selector": ".fx-list__check"
+      },
+      {
+        "part": "lead",
+        "selector": ".fx-list__lead"
+      }
+    ],
+    "options": {
+      "density": {
+        "attr": "data-density",
+        "default": "default",
+        "values": [
+          {
+            "value": "compact"
+          }
+        ]
+      },
+      "variant": {
+        "attr": "data-variant",
+        "default": "default",
+        "values": [
+          {
+            "value": "card"
+          },
+          {
+            "value": "cards",
+            "note": "har band — alohida yuza (8 px oraliq, çiziqsiz); bosiladigan band hover/fokusda kötariladi, bosilganda pastga — Diqqat, Sizni kutyapti kabi röyxatlar"
+          }
+        ]
+      },
+      "divider": {
+        "attr": "data-divider",
+        "default": null,
+        "values": [
+          {
+            "value": "none"
+          }
+        ]
+      },
+      "focus": {
+        "attr": "data-focus",
+        "default": null,
+        "values": [
+          {
+            "value": "inset"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "hover",
+        "trigger": "interaction",
+        "selector": ":hover"
+      },
+      {
+        "name": "current",
+        "trigger": "attribute",
+        "selector": "[aria-current=\"true\"]"
+      },
+      {
+        "name": "selected",
+        "trigger": "attribute",
+        "selector": "[data-selected]"
+      }
+    ],
+    "accessibility": {
+      "role": "list",
+      "keyboard": [
+        {
+          "keys": "Tab, Enter",
+          "action": "Qator havolasiga ötadi"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-brand-subtle",
+      "--fx-bg-muted",
+      "--fx-bg-subtle",
+      "--fx-bg-surface",
+      "--fx-border-color-default",
+      "--fx-border-color-focus",
+      "--fx-border-color-strong",
+      "--fx-border-color-surface",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-control-h-md",
+      "--fx-control-h-sm",
+      "--fx-ease-standard",
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-font-weight-medium",
+      "--fx-motion-fast",
+      "--fx-radius-nav",
+      "--fx-radius-surface",
+      "--fx-shadow-sm",
+      "--fx-size-icon-md",
+      "--fx-space-1",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-text-brand",
+      "--fx-text-primary",
+      "--fx-text-secondary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.12.0",
+    "updated": "0.207.2",
+    "changes": [
+      {
+        "version": "0.207.2",
+        "date": "2026-11-22",
+        "items": [
+          {
+            "type": "fixed",
+            "text": "Butun band havola bölgan röyxatda (fx-list__link) tor joyda öng qism (summa, sana) ham pastga tuşadi — avval 24 px toşib, telefon butun sahifani kiçraytirardi."
+          }
+        ]
+      },
+      {
+        "version": "0.200.2",
+        "date": "2026-11-21",
+        "items": [
+          {
+            "type": "fixed",
+            "text": "Röyxat ustuni aniq: uzun qator röyxatni ota blokdan kengaytirmaydi."
+          }
+        ]
+      },
+      {
+        "version": "0.22.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Röyxat: belgilanadigan, amalli, ixçam va kartali qator"
+          }
+        ]
+      },
+      {
+        "version": "0.12.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Röyxat qatorlari — avatar/belgi, sarlavha va meta, öngda qiymat; butun qator havola"
+          }
+        ]
+      }
+    ]
+  }
+}

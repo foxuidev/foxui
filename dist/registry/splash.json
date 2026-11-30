@@ -1,0 +1,229 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "splash",
+  "type": "registry:style",
+  "title": "Splash ekran",
+  "description": "PWA yoki ilova birinçi oçilayotganda körinadigan ekran (4.200, HIG «Launch screen»): markazda belgi va ilova nomi (kirişda yumşoq paydo böladi, keyin sekin «nafas oladi»), ostida yuklaniş çiziği va holat matni («Ma'lumotlar sinxronlanmoqda…»), pastda versiya. Çiziq role=\"progressbar\": aria-valuenow va --fx-splash-value berilsa — aniq, berilmasa — noaniq. Ilova tayyor bölgaç data-state=\"done\" qöyadi — ekran sönadi va bosilmaydi. data-size: screen (standart — fixed, butun ekran, eng yuqori qatlam) yoki block (hujjat namunasi). data-tone: page yoki brand (brend rangli fon — manifest'dagi background_color bilan bir xil qiling, oq miltillaş bölmasin). Kiriş animatsiyasi (data-variant=\"intro\"): telefonning statik splash'idan uzluksiz — fon va belgi öşa joyda, belgi qismlari harakatlanadi (data-intro=\"drop\" — tepadan tuşadi, \"pop\" — paydo böladi), ekran özi sönadi (≤ 700 ms), JS'siz; data-when=\"standalone\" — faqat örnatilgan ilovada. Sessiyada bir marta: <head>'ga <script>try{sessionStorage.fxIntro?document.documentElement.setAttribute('data-fx-launched',''):sessionStorage.fxIntro=1}catch(e){}</script>. Astro ClientRouter saytida sahifa ötişida splash'ni FoxUI sahifa xulqi özi olib taşlaydi (qöşimça kod kerak emas). Bosilmaydi, aria-hidden, harakat kamaytirilsa körinmaydi.",
+  "files": [
+    {
+      "path": "foxui/splash.css",
+      "type": "registry:file",
+      "target": "foxui/splash.css",
+      "content": "@layer fx.components {\n  \n  .fx-splash {\n    --fx-splash-value: 0%;\n    position: fixed;\n    inset: 0;\n    z-index: var(--fx-z-toast);\n    display: grid;\n    grid-template-rows: 1fr auto;\n    place-items: center;\n    padding: var(--fx-space-8) var(--fx-space-6);\n    background: var(--fx-bg-page);\n    color: var(--fx-text-primary);\n    transition: opacity var(--fx-motion-slow) var(--fx-ease-exit), visibility var(--fx-motion-slow) allow-discrete;\n  }\n  .fx-splash[data-size=\"block\"] { position: relative; inset: auto; z-index: auto; min-block-size: calc(var(--fx-space-12) * 9); border: var(--fx-border-width-default) solid var(--fx-border-color-default); border-radius: var(--fx-radius-overlay); overflow: hidden; }\n  .fx-splash[data-state=\"done\"] { opacity: 0; visibility: hidden; pointer-events: none; }\n  .fx-splash__center { display: grid; justify-items: center; gap: var(--fx-space-4); text-align: center; }\n  .fx-splash__mark {\n    display: grid;\n    place-items: center;\n    inline-size: calc(var(--fx-space-12) * 2);\n    block-size: calc(var(--fx-space-12) * 2);\n    border-radius: calc(var(--fx-radius-overlay) * 1.5);\n    background: var(--fx-bg-brand-solid);\n    color: var(--fx-text-on-brand);\n    font-family: var(--fx-font-family-display);\n    font-size-adjust: var(--fx-font-adjust-display);\n    font-size: var(--fx-font-size-display-sm);\n    font-weight: var(--fx-font-weight-semibold);\n    box-shadow: var(--fx-shadow-lg);\n    animation: fx-splash-in var(--fx-motion-slower) var(--fx-ease-emphasized) both, fx-splash-breathe calc(var(--fx-duration-pulse) * 1.5 * max(var(--fx-knob-motion-loop), 0.001)) var(--fx-ease-standard) var(--fx-motion-slower) infinite;\n  }\n  .fx-splash__mark > :is(svg, img) { inline-size: 55%; block-size: 55%; }\n  .fx-splash__name { margin: 0; font-size: var(--fx-font-size-xl); font-weight: var(--fx-font-weight-semibold); letter-spacing: -0.01em; animation: fx-splash-in var(--fx-motion-slower) var(--fx-ease-emphasized) var(--fx-duration-stagger) both; }\n  .fx-splash__progress { position: relative; inline-size: calc(var(--fx-space-12) * 3.5); block-size: calc(var(--fx-space-1) * 0.75); margin-block-start: var(--fx-space-4); overflow: hidden; border-radius: var(--fx-radius-pill); background: var(--fx-bg-muted); }\n  .fx-splash__progress::before { content: \"\"; position: absolute; inset-block: 0; inset-inline-start: 0; inline-size: var(--fx-splash-value); border-radius: inherit; background: var(--fx-bg-brand-solid); transition: inline-size var(--fx-motion-base) var(--fx-ease-standard); }\n  .fx-splash__progress:not([aria-valuenow])::before { inline-size: 35%; animation: fx-splash-run calc(var(--fx-duration-indeterminate) * max(var(--fx-knob-motion-loop), 0.001)) var(--fx-ease-standard) infinite; }\n  .fx-splash__status { min-block-size: 1lh; margin: 0; color: var(--fx-text-tertiary); font-size: var(--fx-font-size-sm); }\n  .fx-splash__foot { margin: 0; color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); font-variant-numeric: tabular-nums; }\n  .fx-splash[data-tone=\"brand\"] { background: var(--fx-bg-brand-solid); color: var(--fx-text-on-brand); }\n  .fx-splash[data-tone=\"brand\"] .fx-splash__mark { background: var(--fx-bg-surface); color: var(--fx-text-primary); }\n  .fx-splash[data-tone=\"brand\"] :is(.fx-splash__status, .fx-splash__foot) { color: inherit; }\n  .fx-splash[data-tone=\"brand\"] .fx-splash__progress { background: color-mix(in oklab, currentColor 25%, transparent); }\n  .fx-splash[data-tone=\"brand\"] .fx-splash__progress::before { background: currentColor; }\n  \n  .fx-splash[data-variant=\"intro\"] { --fx-splash-logo: calc(var(--fx-space-12) * 2); grid-template-rows: 1fr; padding: 0; pointer-events: none; animation: fx-splash-out var(--fx-motion-base) var(--fx-ease-exit) var(--fx-motion-slower) forwards; }\n  .fx-splash[data-variant=\"intro\"][data-when=\"standalone\"] { display: none; }\n  @media (display-mode: standalone) { .fx-splash[data-variant=\"intro\"][data-when=\"standalone\"] { display: grid; } }\n  :root[data-fx-launched] .fx-splash[data-variant=\"intro\"][data-variant] { display: none; }\n  .fx-splash[data-variant=\"intro\"] .fx-splash__mark { inline-size: var(--fx-splash-logo); block-size: auto; border-radius: 0; background: none; box-shadow: none; color: inherit; animation: none; }\n  .fx-splash[data-variant=\"intro\"] .fx-splash__mark > svg { inline-size: 100%; block-size: auto; overflow: visible; }\n  .fx-splash [data-intro] { transform-box: fill-box; transform-origin: center; }\n  .fx-splash [data-intro=\"drop\"] { animation: fx-splash-drop var(--fx-motion-slow) var(--fx-ease-spring) var(--fx-motion-fast) both; }\n  .fx-splash [data-intro=\"pop\"] { animation: fx-splash-pop var(--fx-motion-slow) var(--fx-ease-emphasized) both; }\n  .fx-splash[data-variant=\"intro\"][data-size=\"block\"] { min-inline-size: min(100%, calc(var(--fx-space-12) * 6)); }\n  \n  .fx-splash[data-variant=\"intro\"][data-loop] { animation: none; }\n  .fx-splash[data-loop] [data-intro=\"drop\"] { animation: fx-splash-drop-loop calc(var(--fx-duration-pulse) * 1.25 * max(var(--fx-knob-motion-loop), 0.001)) var(--fx-ease-spring) infinite; }\n  .fx-splash[data-loop] [data-intro=\"pop\"] { animation: fx-splash-pop-loop calc(var(--fx-duration-pulse) * 1.25 * max(var(--fx-knob-motion-loop), 0.001)) var(--fx-ease-emphasized) infinite; }\n  @keyframes fx-splash-drop { from { translate: 0 -180%; opacity: 0; } 40% { opacity: 1; } }\n  @keyframes fx-splash-pop { from { opacity: 0; scale: 0.9; } }\n  @keyframes fx-splash-out { to { opacity: 0; visibility: hidden; } }\n  @keyframes fx-splash-drop-loop { 0%, 8% { translate: 0 -180%; opacity: 0; } 20% { opacity: 1; } 30%, 100% { translate: 0 0; opacity: 1; } }\n  @keyframes fx-splash-pop-loop { 0% { opacity: 0; scale: 0.9; } 22%, 100% { opacity: 1; scale: 1; } }\n  @keyframes fx-splash-in { from { opacity: 0; scale: var(--fx-motion-scale-enter); } }\n  @keyframes fx-splash-breathe { 50% { scale: 1.04; } }\n  @keyframes fx-splash-run { from { translate: -100% 0; } to { translate: 300% 0; } }\n  @media (prefers-reduced-motion: reduce) {\n    .fx-splash__mark { animation: none; }\n    .fx-splash[data-variant=\"intro\"]:not([data-loop]) { display: none; }\n    .fx-splash [data-intro] { animation: none; }\n    .fx-splash__progress:not([aria-valuenow])::before { animation: none; inline-size: 100%; opacity: 0.4; }\n  }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div class=\"fx-splash\" data-size=\"block\" aria-busy=\"true\" aria-label=\"FoxOS yuklanmoqda\">\n  <div class=\"fx-splash__center\">\n    <span class=\"fx-splash__mark\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 4l5 4h6l5-4v9a8 8 0 0 1-16 0z\"/><path d=\"M9.5 13h.01M14.5 13h.01\" stroke-linecap=\"round\" stroke-width=\"2.4\"/></svg></span>\n    <p class=\"fx-splash__name\">FoxOS</p>\n    <div class=\"fx-splash__progress\" role=\"progressbar\" aria-label=\"Yuklaniş\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"64\" style=\"--fx-splash-value: 64%\"></div>\n    <p class=\"fx-splash__status\" role=\"status\">Vazifalar sinxronlanmoqda…</p>\n  </div>\n  <p class=\"fx-splash__foot\">v2.4.0 · Toşkent</p>\n</div>\n<div class=\"fx-splash\" data-size=\"block\" data-tone=\"brand\" aria-busy=\"true\" aria-label=\"Mehr Klinikasi ilovasi yuklanmoqda\" style=\"margin-block-start: var(--fx-space-8)\">\n  <div class=\"fx-splash__center\">\n    <span class=\"fx-splash__mark\" aria-hidden=\"true\">M</span>\n    <p class=\"fx-splash__name\">Mehr Klinikasi</p>\n    <div class=\"fx-splash__progress\" role=\"progressbar\" aria-label=\"Yuklaniş\"></div>\n    <p class=\"fx-splash__status\" role=\"status\">Navbatlar yuklanmoqda…</p>\n  </div>\n  <p class=\"fx-splash__foot\">Şifokorga yoziliş — 24/7</p>\n</div>\n<div class=\"fx-splash\" data-variant=\"intro\" data-size=\"block\" data-loop aria-hidden=\"true\" style=\"margin-block-start: var(--fx-space-8)\">\n  <div class=\"fx-splash__center\"><span class=\"fx-splash__mark\"><svg viewBox=\"0 0 120 100\" role=\"presentation\"><path data-intro=\"pop\" d=\"M0 18a18 18 0 0 1 18-18h84a18 18 0 0 1 18 18v64a18 18 0 0 1-18 18H18A18 18 0 0 1 0 82z\" fill=\"currentColor\"/><path data-intro=\"drop\" d=\"M14 0h22v30l-11-9-11 9z\" fill=\"var(--fx-bg-category-coral)\"/></svg></span></div>\n</div>",
+    "dont": [
+      "Splashni reklama yoki «körsatiş» uçun uşlab turmang — ilova tayyor bölişi bilan data-state=\"done\".",
+      "Har oçilişda uzun animatsiya qöymang — 1–2 soniyadan oşsa, haqiqiy mazmun skeletini körsating.",
+      "Fon rangini manifest'dagi background_color'dan farqli qilmang — oq miltillaş körinadi.",
+      "Kiriş animatsiyasini 700 ms dan uzun qilmang va sahifani kutishga majbur qilmang — u faqat statik splash'ni jonlantiradi, yuklaniş ekrani emas.",
+      "Saytning CSP'sida script-src bölsa, sessiya skriptini nonce yoki hash'siz qöymang — script-src'ga skript hash'ini (sha256-…) qöşing, aks holda brauzer uni bloklaydi va animatsiya har sahifada takrorlanadi (faqat frame-ancestors bölsa — kerak emas)."
+    ],
+    "a11y": "Ildiz aria-busy=\"true\" va aria-label (nima yuklanayotgani); çiziq role=\"progressbar\" (aniq bölsa aria-valuenow); holat matni role=\"status\" — özgarganda aytiladi. Belgi bezak (aria-hidden), nom matnda. Çeksiz «nafas» va yuguruvçi çiziq --fx-knob-motion-loop'ga boğliq va harakat kamaytirilganda töxtaydi. Tayyor bölgaç visibility: hidden — ekran öquvçi va fokus uçun ham yöqoladi.",
+    "qisqa": "Ilova oçilayotganda uning nomi va belgisini körsatadi, yuklaniş haqida xabar beradi.",
+    "category": "feedback",
+    "layer": "pattern",
+    "implementation": "css",
+    "whenToUse": [
+      "PWA va mobil-veb ilovaning birinçi yuklanişi (keş, sinxron).",
+      "Kabinetga kirgandan keyin ma'lumot tayyorlanayotgan qisqa lahza."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Sahifa içidagi mazmun yuklanişi",
+        "use": "skeleton"
+      },
+      {
+        "text": "Sahifalar orasida ötiş",
+        "use": "toploader"
+      },
+      {
+        "text": "Tugma içida kutiş",
+        "use": "spinner"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-splash",
+        "required": true
+      },
+      {
+        "part": "center",
+        "selector": ".fx-splash__center",
+        "required": true
+      },
+      {
+        "part": "mark (logo)",
+        "selector": ".fx-splash__mark",
+        "required": true
+      },
+      {
+        "part": "name",
+        "selector": ".fx-splash__name"
+      },
+      {
+        "part": "progress (role=progressbar)",
+        "selector": ".fx-splash__progress"
+      },
+      {
+        "part": "status (role=status)",
+        "selector": ".fx-splash__status"
+      },
+      {
+        "part": "foot (versiya)",
+        "selector": ".fx-splash__foot"
+      },
+      {
+        "part": "intro-part",
+        "selector": "[data-intro]"
+      }
+    ],
+    "options": {
+      "size": {
+        "attr": "data-size",
+        "default": "screen",
+        "values": [
+          {
+            "value": "screen"
+          },
+          {
+            "value": "block",
+            "note": "hujjat namunasi"
+          }
+        ]
+      },
+      "tone": {
+        "attr": "data-tone",
+        "default": "page",
+        "values": [
+          {
+            "value": "page"
+          },
+          {
+            "value": "brand",
+            "note": "brend rangli fon"
+          }
+        ]
+      },
+      "variant": {
+        "attr": "data-variant",
+        "default": "loading",
+        "values": [
+          {
+            "value": "loading",
+            "note": "yuklaniş ekrani (standart)"
+          },
+          {
+            "value": "intro",
+            "note": "kiriş animatsiyasi: logo qismlari harakatlanadi, ≤ 700 ms da özi sönadi"
+          }
+        ]
+      },
+      "when": {
+        "attr": "data-when",
+        "default": "always",
+        "values": [
+          {
+            "value": "always"
+          },
+          {
+            "value": "standalone",
+            "note": "faqat örnatilgan ilovada (display-mode: standalone)"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "done (sönadi)",
+        "trigger": "attribute",
+        "selector": "[data-state=\"done\"]"
+      },
+      {
+        "name": "indeterminate",
+        "trigger": "attribute",
+        "selector": ".fx-splash__progress:not([aria-valuenow])"
+      }
+    ],
+    "accessibility": {
+      "role": "progressbar",
+      "keyboard": [
+        {
+          "keys": "—",
+          "action": "Fokuslanadigan element yöq; yuklaniş tugagaç fokus ilovaga ötadi"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-brand-solid",
+      "--fx-bg-muted",
+      "--fx-bg-page",
+      "--fx-bg-surface",
+      "--fx-border-color-default",
+      "--fx-border-width-default",
+      "--fx-duration-indeterminate",
+      "--fx-duration-pulse",
+      "--fx-duration-stagger",
+      "--fx-ease-emphasized",
+      "--fx-ease-exit",
+      "--fx-ease-spring",
+      "--fx-ease-standard",
+      "--fx-font-adjust-display",
+      "--fx-font-family-display",
+      "--fx-font-size-display-sm",
+      "--fx-font-size-sm",
+      "--fx-font-size-xl",
+      "--fx-font-size-xs",
+      "--fx-font-weight-semibold",
+      "--fx-knob-motion-loop",
+      "--fx-motion-base",
+      "--fx-motion-fast",
+      "--fx-motion-scale-enter",
+      "--fx-motion-slow",
+      "--fx-motion-slower",
+      "--fx-radius-overlay",
+      "--fx-radius-pill",
+      "--fx-shadow-lg",
+      "--fx-space-1",
+      "--fx-space-12",
+      "--fx-space-4",
+      "--fx-space-6",
+      "--fx-space-8",
+      "--fx-splash-logo",
+      "--fx-splash-value",
+      "--fx-text-on-brand",
+      "--fx-text-primary",
+      "--fx-text-tertiary",
+      "--fx-z-toast"
+    ],
+    "since": "0.29.0",
+    "updated": "0.99.12",
+    "changes": [
+      {
+        "version": "0.99.12",
+        "date": "2026-10-28",
+        "items": [
+          {
+            "type": "new",
+            "text": "Splash ekranda kiriş animatsiyasi (data-variant=\"intro\"): telefonning statik splash'idan uzluksiz — belgi qismlari harakatlanadi (data-intro=\"drop\": tepadan tuşadi, \"pop\": paydo böladi), ekran ≤ 700 ms da özi sönadi, JS'siz; data-when=\"standalone\" — faqat örnatilgan ilovada, sessiyada bir marta (head'dagi bir qatorli skript). Bosilmaydi, harakat kamaytirilsa körinmaydi (Ustoz: «har safar statik logo jonga tegdi»)."
+          }
+        ]
+      },
+      {
+        "version": "0.29.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "new",
+            "text": "Splash ekran: belgi va nom, aniq yoki noaniq yuklaniş çiziği, holat matni; data-state=\"done\" bilan sönadi (4.200)"
+          }
+        ]
+      }
+    ]
+  }
+}

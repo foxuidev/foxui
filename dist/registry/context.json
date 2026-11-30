@@ -1,0 +1,99 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "context",
+  "type": "registry:style",
+  "title": "Kontekst menyu",
+  "description": "Maydon yoki qator ustida öng tugma, sensorda uzoq bosiş yoki klaviaturada Shift+F10 / ☰ bilan menyu kursor örnida oçiladi. Menyuning özi — oddiy fx-menu; ekran çetiga siğmasa suriladi. Kontekst menyuda faqat qöşimça tezkor amallar bölsin — asosiylari sahifada ham körinsin.",
+  "files": [
+    {
+      "path": "foxui/context.css",
+      "type": "registry:file",
+      "target": "foxui/context.css",
+      "content": "@layer fx.components {\n  \n  .fx-context { -webkit-touch-callout: none; }\n  .fx-context:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: calc(var(--fx-border-width-focus) * -1); }\n  .fx-context[data-context-open] { background: var(--fx-bg-subtle); }\n  .fx-menu[data-context] { position: fixed; inset: auto; margin: 0; position-area: none; position-try-fallbacks: none; transform-origin: top left; }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "deprecated",
+    "example": "<div class=\"fx-context\" data-fx-context=\"cm\" tabindex=\"0\" role=\"group\" aria-label=\"Fayl: shartnoma.pdf. Kontekst menyu uçun Shift+F10\" style=\"padding: var(--fx-space-8); border: var(--fx-border-width-default) dashed var(--fx-border-color-strong); border-radius: var(--fx-radius-surface); text-align: center\">\n  shartnoma.pdf — öng tugma yoki Shift+F10\n</div>\n<div class=\"fx-menu\" id=\"cm\" role=\"menu\" popover data-fx-menu data-context aria-label=\"Fayl amallari\">\n  <button class=\"fx-menu__item\" role=\"menuitem\">Oçiş <span class=\"fx-menu__kbd\">Enter</span></button>\n  <button class=\"fx-menu__item\" role=\"menuitem\">Nom özgartiriş <span class=\"fx-menu__kbd\">F2</span></button>\n  <button class=\"fx-menu__item\" role=\"menuitem\">Nusxa oliş <span class=\"fx-menu__kbd\">Ctrl+C</span></button>\n  <hr class=\"fx-menu__sep\">\n  <button class=\"fx-menu__item\" role=\"menuitem\" data-tone=\"danger\">Öçiriş <span class=\"fx-menu__kbd\">Del</span></button>\n</div>",
+    "dont": [
+      "Amalni faqat kontekst menyuda qoldirmang — sensor va klaviaturasiz foydalanuvçi uni topolmaydi, tugma yoki «Yana» menyusi ham bölsin.",
+      "Brauzerning öz menyusini butun sahifada öçirmang — faqat amal beradigan maydonda."
+    ],
+    "a11y": "Maydon tabindex=0 (klaviaturada Shift+F10 / ContextMenu); menyu role=menu — fx-menu klaviaturasi. Yopilganda fokus maydonga qaytadi.",
+    "qisqa": "Öng tugma yoki uzoq bosişda kursor yonida aynan tanlangan joyga tegişli amallarni oçadi.",
+    "category": "overlay",
+    "layer": "compound",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Fayl, qator, kartaga tezkor qöşimça amallar (nom özgartiriş, nusxa, öçiriş)."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Yagona yöl bölgan muhim amal",
+        "use": "menu"
+      },
+      {
+        "text": "Tugma ostida oçiladigan amallar",
+        "use": "menu"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "area",
+        "selector": ".fx-context",
+        "required": true
+      },
+      {
+        "part": "menu",
+        "selector": ".fx-menu[data-context]",
+        "required": true
+      }
+    ],
+    "options": {},
+    "states": [
+      {
+        "name": "open",
+        "trigger": "attribute",
+        "selector": "[data-context-open]"
+      }
+    ],
+    "accessibility": {
+      "apg": "menu-button",
+      "role": "menu",
+      "keyboard": [
+        {
+          "keys": "Shift + F10, ☰",
+          "action": "Fokusdagi element uçun menyu oçadi"
+        },
+        {
+          "keys": "↑ ↓, Home, End",
+          "action": "Bandlar böylab"
+        },
+        {
+          "keys": "Esc",
+          "action": "Yopadi, fokus maydonga"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-subtle",
+      "--fx-border-color-focus",
+      "--fx-border-width-focus"
+    ],
+    "since": "0.23.0",
+    "updated": "0.23.0",
+    "changes": [
+      {
+        "version": "0.23.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Kontekst menyu: öng tugma, uzoq bosiş, Shift+F10"
+          }
+        ]
+      }
+    ]
+  }
+}

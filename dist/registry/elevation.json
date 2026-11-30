@@ -1,0 +1,217 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "elevation",
+  "type": "registry:style",
+  "title": "Elevation va yuza qatlamlari",
+  "description": "Yuza qatlamlari poydevori. Elevation 0–5 (4.7): har daraja soya (--fx-elevation-N) + yuza tusi (--fx-elevation-tint-N) juftligi — yoruğda soya, qoronğida yuza yoruğroq bölib ajraladi; soya uslub tugmalariga (blur, depth) va «Çegara» öqiga böysunadi. data-hover=\"raise\" — hover'da bir daraja kötariladi. Şişa material (4.16): fx-material thin/regular/thick — şaffof yuza, orqa fon xiralaşuvi, nozik çegara; qöllanmasa yoki şaffoflik/kontrast sozlamasida tekis yuza. Viz palitralar (4.20): ketma-ket --fx-viz-seq-1…7 (kamdan köpga, brend) va ikki qutbli --fx-viz-div-1…7 (xavf ← kontekst → ösiş), mavzu bilan almaşadi; fx-viz-scale — legenda çiziği, data-viz-step — katakni böyaş.",
+  "files": [
+    {
+      "path": "foxui/elevation.css",
+      "type": "registry:file",
+      "target": "foxui/elevation.css",
+      "content": "@layer fx.components {\n  \n  .fx-elevation {\n    --_el: var(--fx-elevation-1);\n    --_tint: var(--fx-elevation-tint-1);\n    box-shadow: var(--_el);\n    background-color: var(--_tint);\n    transition: box-shadow var(--fx-motion-base) var(--fx-ease-standard), background-color var(--fx-motion-base) var(--fx-ease-standard), translate var(--fx-motion-base) var(--fx-ease-spring);\n  }\n  .fx-elevation[data-level=\"0\"] { --_el: var(--fx-elevation-0); --_tint: var(--fx-elevation-tint-0); }\n  .fx-elevation[data-level=\"2\"] { --_el: var(--fx-elevation-2); --_tint: var(--fx-elevation-tint-2); }\n  .fx-elevation[data-level=\"3\"] { --_el: var(--fx-elevation-3); --_tint: var(--fx-elevation-tint-3); }\n  .fx-elevation[data-level=\"4\"] { --_el: var(--fx-elevation-4); --_tint: var(--fx-elevation-tint-4); }\n  .fx-elevation[data-level=\"5\"] { --_el: var(--fx-elevation-5); --_tint: var(--fx-elevation-tint-5); }\n  .fx-elevation[data-hover=\"raise\"]:is(:hover, :focus-within) { translate: 0 calc(var(--fx-motion-lift) * var(--fx-knob-motion-lift)); }\n  .fx-elevation[data-hover=\"raise\"]:is([data-level=\"0\"]):is(:hover, :focus-within) { --_el: var(--fx-elevation-1); --_tint: var(--fx-elevation-tint-1); }\n  .fx-elevation[data-hover=\"raise\"]:not([data-level]):is(:hover, :focus-within),\n  .fx-elevation[data-hover=\"raise\"][data-level=\"1\"]:is(:hover, :focus-within) { --_el: var(--fx-elevation-2); --_tint: var(--fx-elevation-tint-2); }\n  .fx-elevation[data-hover=\"raise\"][data-level=\"2\"]:is(:hover, :focus-within) { --_el: var(--fx-elevation-3); --_tint: var(--fx-elevation-tint-3); }\n  .fx-elevation[data-hover=\"raise\"][data-level=\"3\"]:is(:hover, :focus-within) { --_el: var(--fx-elevation-4); --_tint: var(--fx-elevation-tint-4); }\n  \n  :where([data-fx-scheme], [data-fx-theme]) {\n    --fx-elevation-tint-0: var(--fx-bg-surface);\n    --fx-elevation-tint-1: light-dark(var(--fx-bg-surface), color-mix(in oklab, var(--fx-bg-surface), var(--fx-text-primary) 3%));\n    --fx-elevation-tint-2: light-dark(var(--fx-bg-surface), color-mix(in oklab, var(--fx-bg-surface), var(--fx-text-primary) 5%));\n    --fx-elevation-tint-3: light-dark(var(--fx-bg-surface), color-mix(in oklab, var(--fx-bg-surface), var(--fx-text-primary) 8%));\n    --fx-elevation-tint-4: light-dark(var(--fx-bg-surface), color-mix(in oklab, var(--fx-bg-surface), var(--fx-text-primary) 11%));\n    --fx-elevation-tint-5: light-dark(var(--fx-bg-surface), color-mix(in oklab, var(--fx-bg-surface), var(--fx-text-primary) 14%));\n  }\n\n  \n  .fx-material {\n    --_a: 72%;\n    --_blur: var(--fx-space-5);\n    background-color: color-mix(in oklab, var(--fx-bg-surface) var(--_a), transparent);\n    -webkit-backdrop-filter: blur(var(--_blur)) saturate(1.6);\n    backdrop-filter: blur(var(--_blur)) saturate(1.6);\n    border: var(--fx-border-width-default) solid color-mix(in oklab, var(--fx-border-color-default) 60%, transparent);\n  }\n  .fx-material[data-material=\"thin\"] { --_a: 55%; --_blur: var(--fx-space-2); }\n  .fx-material[data-material=\"thick\"] { --_a: 86%; --_blur: var(--fx-space-8); }\n  .fx-material[data-edge=\"none\"] { border-color: transparent; }\n  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {\n    .fx-material { background-color: var(--fx-bg-surface); }\n  }\n  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {\n    .fx-material { background-color: var(--fx-bg-surface); -webkit-backdrop-filter: none; backdrop-filter: none; border-color: var(--fx-border-color-strong); }\n  }\n  [data-fx-contrast=\"more\"] .fx-material, .fx-material[data-fx-contrast=\"more\"] { background-color: var(--fx-bg-surface); -webkit-backdrop-filter: none; backdrop-filter: none; border-color: var(--fx-border-color-strong); }\n\n  \n  :root, [data-fx-theme], [data-fx-scheme] {\n    --fx-viz-seq-1: color-mix(in oklab, var(--fx-viz-brand) 10%, var(--fx-bg-surface));\n    --fx-viz-seq-2: color-mix(in oklab, var(--fx-viz-brand) 22%, var(--fx-bg-surface));\n    --fx-viz-seq-3: color-mix(in oklab, var(--fx-viz-brand) 36%, var(--fx-bg-surface));\n    --fx-viz-seq-4: color-mix(in oklab, var(--fx-viz-brand) 52%, var(--fx-bg-surface));\n    --fx-viz-seq-5: color-mix(in oklab, var(--fx-viz-brand) 68%, var(--fx-bg-surface));\n    --fx-viz-seq-6: color-mix(in oklab, var(--fx-viz-brand) 84%, var(--fx-bg-surface));\n    --fx-viz-seq-7: var(--fx-viz-brand);\n    --fx-viz-div-1: var(--fx-viz-risk);\n    --fx-viz-div-2: color-mix(in oklab, var(--fx-viz-risk) 66%, var(--fx-bg-surface));\n    --fx-viz-div-3: color-mix(in oklab, var(--fx-viz-risk) 33%, var(--fx-bg-surface));\n    --fx-viz-div-4: color-mix(in oklab, var(--fx-viz-context) 45%, var(--fx-bg-surface));\n    --fx-viz-div-5: color-mix(in oklab, var(--fx-viz-brand) 33%, var(--fx-bg-surface));\n    --fx-viz-div-6: color-mix(in oklab, var(--fx-viz-brand) 66%, var(--fx-bg-surface));\n    --fx-viz-div-7: var(--fx-viz-brand);\n  }\n  \n  .fx-viz-scale { display: grid; grid-template-columns: auto repeat(7, minmax(var(--fx-space-4), 1fr)) auto; align-items: center; gap: calc(var(--fx-space-1) / 2); font-size: var(--fx-font-size-xs); color: var(--fx-text-secondary); font-variant-numeric: tabular-nums; }\n  .fx-viz-scale > i { block-size: var(--fx-space-3); background: var(--_c); }\n  .fx-viz-scale > i:first-of-type { border-start-start-radius: var(--fx-radius-badge); border-end-start-radius: var(--fx-radius-badge); }\n  .fx-viz-scale > i:last-of-type { border-start-end-radius: var(--fx-radius-badge); border-end-end-radius: var(--fx-radius-badge); }\n  .fx-viz-scale__min { padding-inline-end: var(--fx-space-1); }\n  .fx-viz-scale__max { padding-inline-start: var(--fx-space-1); }\n  .fx-viz-scale > i:nth-of-type(1) { --_c: var(--fx-viz-seq-1); }\n  .fx-viz-scale > i:nth-of-type(2) { --_c: var(--fx-viz-seq-2); }\n  .fx-viz-scale > i:nth-of-type(3) { --_c: var(--fx-viz-seq-3); }\n  .fx-viz-scale > i:nth-of-type(4) { --_c: var(--fx-viz-seq-4); }\n  .fx-viz-scale > i:nth-of-type(5) { --_c: var(--fx-viz-seq-5); }\n  .fx-viz-scale > i:nth-of-type(6) { --_c: var(--fx-viz-seq-6); }\n  .fx-viz-scale > i:nth-of-type(7) { --_c: var(--fx-viz-seq-7); }\n  .fx-viz-scale[data-scale=\"div\"] > i:nth-of-type(1) { --_c: var(--fx-viz-div-1); }\n  .fx-viz-scale[data-scale=\"div\"] > i:nth-of-type(2) { --_c: var(--fx-viz-div-2); }\n  .fx-viz-scale[data-scale=\"div\"] > i:nth-of-type(3) { --_c: var(--fx-viz-div-3); }\n  .fx-viz-scale[data-scale=\"div\"] > i:nth-of-type(4) { --_c: var(--fx-viz-div-4); }\n  .fx-viz-scale[data-scale=\"div\"] > i:nth-of-type(5) { --_c: var(--fx-viz-div-5); }\n  .fx-viz-scale[data-scale=\"div\"] > i:nth-of-type(6) { --_c: var(--fx-viz-div-6); }\n  .fx-viz-scale[data-scale=\"div\"] > i:nth-of-type(7) { --_c: var(--fx-viz-div-7); }\n  \n  [data-viz-step] { background-color: var(--_c); }\n  [data-viz-step=\"seq-1\"] { --_c: var(--fx-viz-seq-1); }\n  [data-viz-step=\"seq-2\"] { --_c: var(--fx-viz-seq-2); }\n  [data-viz-step=\"seq-3\"] { --_c: var(--fx-viz-seq-3); }\n  [data-viz-step=\"seq-4\"] { --_c: var(--fx-viz-seq-4); }\n  [data-viz-step=\"seq-5\"] { --_c: var(--fx-viz-seq-5); }\n  [data-viz-step=\"seq-6\"] { --_c: var(--fx-viz-seq-6); }\n  [data-viz-step=\"seq-7\"] { --_c: var(--fx-viz-seq-7); }\n  [data-viz-step=\"div-1\"] { --_c: var(--fx-viz-div-1); }\n  [data-viz-step=\"div-2\"] { --_c: var(--fx-viz-div-2); }\n  [data-viz-step=\"div-3\"] { --_c: var(--fx-viz-div-3); }\n  [data-viz-step=\"div-4\"] { --_c: var(--fx-viz-div-4); }\n  [data-viz-step=\"div-5\"] { --_c: var(--fx-viz-div-5); }\n  [data-viz-step=\"div-6\"] { --_c: var(--fx-viz-div-6); }\n  [data-viz-step=\"div-7\"] { --_c: var(--fx-viz-div-7); }\n  @media (forced-colors: active) {\n    .fx-elevation, .fx-material { border: var(--fx-border-width-default) solid CanvasText; }\n  }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div class=\"fx-grid\" data-min=\"sm\" data-gap=\"4\">\n  <div class=\"fx-elevation\" data-level=\"0\" style=\"padding: var(--fx-space-4); border-radius: var(--fx-radius-surface)\">0 · Tekis panel</div>\n  <div class=\"fx-elevation\" style=\"padding: var(--fx-space-4); border-radius: var(--fx-radius-surface)\">1 · Mijoz kartasi</div>\n  <div class=\"fx-elevation\" data-level=\"2\" style=\"padding: var(--fx-space-4); border-radius: var(--fx-radius-surface)\">2 · Sudralayotgan bitim</div>\n  <div class=\"fx-elevation\" data-level=\"3\" style=\"padding: var(--fx-space-4); border-radius: var(--fx-radius-surface)\">3 · Menyu</div>\n  <div class=\"fx-elevation\" data-level=\"4\" style=\"padding: var(--fx-space-4); border-radius: var(--fx-radius-surface)\">4 · Dialog</div>\n  <div class=\"fx-elevation\" data-level=\"5\" style=\"padding: var(--fx-space-4); border-radius: var(--fx-radius-surface)\">5 · Bildirişnoma</div>\n  <a class=\"fx-elevation\" data-hover=\"raise\" href=\"#\" style=\"padding: var(--fx-space-4); border-radius: var(--fx-radius-surface); color: inherit; text-decoration: none\">Hover'da kötariladi</a>\n</div>\n<div class=\"fx-material\" data-material=\"regular\" style=\"padding: var(--fx-space-4); border-radius: var(--fx-radius-overlay); margin-block-start: var(--fx-space-4)\">Şişa panel: «Yangi buyurtma — Aziza Karimova, 340 000 söm»</div>\n<div class=\"fx-viz-scale\" data-scale=\"seq\" role=\"img\" aria-label=\"Şkala: 0 dan 120 tagaça buyurtma\" style=\"margin-block-start: var(--fx-space-4)\"><span class=\"fx-viz-scale__min\">0</span><i></i><i></i><i></i><i></i><i></i><i></i><i></i><span class=\"fx-viz-scale__max\">120</span></div>\n<div class=\"fx-viz-scale\" data-scale=\"div\" role=\"img\" aria-label=\"Şkala: −30 % dan +30 % gaça özgariş\" style=\"margin-block-start: var(--fx-space-2)\"><span class=\"fx-viz-scale__min\">−30 %</span><i></i><i></i><i></i><i></i><i></i><i></i><i></i><span class=\"fx-viz-scale__max\">+30 %</span></div>\n<table class=\"fx-table\" style=\"margin-block-start: var(--fx-space-4)\"><thead><tr><th>Filial</th><th>Du</th><th>Se</th><th>Ch</th></tr></thead><tbody><tr><td>Çilonzor</td><td data-viz-step=\"seq-2\">14</td><td data-viz-step=\"seq-4\">52</td><td data-viz-step=\"seq-3\">31</td></tr><tr><td>Yunusobod</td><td data-viz-step=\"seq-3\">33</td><td data-viz-step=\"seq-1\">6</td><td data-viz-step=\"seq-4\">48</td></tr></tbody></table>",
+    "dont": [
+      "Soyani qölda yozmang (box-shadow: 0 4px …) — darajani tanlang: soya uslub va chegara oʻqiga boʻysunadi.",
+      "Bir ekranda 3 tadan ortiq darajani yonma-yon işlatmang — ierarxiya yöqoladi.",
+      "Şişa materialni matn köp bölgan katta yuzada işlatmang — orqa fon öqişni buzadi; header, varaq, toast uçun.",
+      "Viz poğonani yagona ma'no belgisi qilmang: katak içida qiymat yoki legenda bölsin."
+    ],
+    "a11y": "Elevation bezak — ma'no bermaydi. Şişa material prefers-reduced-transparency, prefers-contrast: more va data-fx-contrast=\"more\"da tekis yuzaga tuşadi; forced-colors'da tizim çegarasi. Viz şkalasiga role=\"img\" + aria-label (oraliq söz bilan).",
+    "qisqa": "Karta yoki oynaning sahifa ustidagi qatlamini soya va fon tusi bilan ajratib körsatadi.",
+    "category": "layout",
+    "layer": "primitive",
+    "implementation": "css",
+    "whenToUse": [
+      "Yuza darajasini belgilaş: karta (1), sudralayotgan element (2), menyu (3), dialog (4), toast (5).",
+      "Yopişqoq header yoki varaq ostidan kontent ötayotgani sezilişi kerak bölganda — fx-material.",
+      "Heatmap, choropleth, foiz özgarişi jadvali — viz-seq / viz-div."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Kontent guruhi uçun yuza (çegarali)",
+        "use": "card"
+      },
+      {
+        "text": "Kategoriya (toifa) ranglari",
+        "use": "badge"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "elevation",
+        "selector": ".fx-elevation",
+        "required": true
+      },
+      {
+        "part": "material",
+        "selector": ".fx-material"
+      },
+      {
+        "part": "viz-scale",
+        "selector": ".fx-viz-scale"
+      },
+      {
+        "part": "viz-scale-min",
+        "selector": ".fx-viz-scale__min"
+      },
+      {
+        "part": "viz-scale-max",
+        "selector": ".fx-viz-scale__max"
+      },
+      {
+        "part": "viz-step",
+        "selector": "[data-viz-step]"
+      }
+    ],
+    "options": {
+      "level": {
+        "attr": "data-level",
+        "default": "1",
+        "values": [
+          {
+            "value": "0"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "3"
+          },
+          {
+            "value": "4"
+          },
+          {
+            "value": "5"
+          }
+        ]
+      },
+      "hover": {
+        "attr": "data-hover",
+        "default": "none",
+        "values": [
+          {
+            "value": "none"
+          },
+          {
+            "value": "raise",
+            "note": "hover'da +1 daraja"
+          }
+        ]
+      },
+      "material": {
+        "attr": "data-material",
+        "selector": ".fx-material",
+        "default": "regular",
+        "values": [
+          {
+            "value": "thin"
+          },
+          {
+            "value": "regular"
+          },
+          {
+            "value": "thick"
+          }
+        ]
+      },
+      "scale": {
+        "attr": "data-scale",
+        "default": "seq",
+        "values": [
+          {
+            "value": "seq",
+            "note": "ketma-ket"
+          },
+          {
+            "value": "div",
+            "note": "ikki qutbli"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "hover",
+        "trigger": "interaction",
+        "selector": ":hover, :focus-within"
+      }
+    ],
+    "accessibility": {
+      "role": "none",
+      "keyboard": []
+    },
+    "tokens": [
+      "--fx-bg-surface",
+      "--fx-border-color-default",
+      "--fx-border-color-strong",
+      "--fx-border-width-default",
+      "--fx-ease-spring",
+      "--fx-ease-standard",
+      "--fx-elevation-0",
+      "--fx-elevation-1",
+      "--fx-elevation-2",
+      "--fx-elevation-3",
+      "--fx-elevation-4",
+      "--fx-elevation-5",
+      "--fx-elevation-tint-0",
+      "--fx-elevation-tint-1",
+      "--fx-elevation-tint-2",
+      "--fx-elevation-tint-3",
+      "--fx-elevation-tint-4",
+      "--fx-elevation-tint-5",
+      "--fx-font-size-xs",
+      "--fx-knob-motion-lift",
+      "--fx-motion-base",
+      "--fx-motion-lift",
+      "--fx-radius-badge",
+      "--fx-space-1",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-space-5",
+      "--fx-space-8",
+      "--fx-text-primary",
+      "--fx-text-secondary",
+      "--fx-viz-brand",
+      "--fx-viz-context",
+      "--fx-viz-div-1",
+      "--fx-viz-div-2",
+      "--fx-viz-div-3",
+      "--fx-viz-div-4",
+      "--fx-viz-div-5",
+      "--fx-viz-div-6",
+      "--fx-viz-div-7",
+      "--fx-viz-risk",
+      "--fx-viz-seq-1",
+      "--fx-viz-seq-2",
+      "--fx-viz-seq-3",
+      "--fx-viz-seq-4",
+      "--fx-viz-seq-5",
+      "--fx-viz-seq-6",
+      "--fx-viz-seq-7"
+    ],
+    "since": "0.28.0",
+    "updated": "0.28.0",
+    "changes": [
+      {
+        "version": "0.28.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "new",
+            "text": "Elevation 0–5 (soya + qoronğida yuza tusi), şişa material (thin/regular/thick), ketma-ket va ikki qutbli viz palitralar"
+          }
+        ]
+      }
+    ]
+  }
+}

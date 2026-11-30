@@ -1,0 +1,174 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "jsonfield",
+  "type": "registry:style",
+  "title": "JSON maydoni",
+  "description": "JSON matni uçun maydon (4.90): webhook tanasi, integratsiya sozlamasi, API sörovi. Çapda qator raqamlari, monoşrift; fokusdan çiqqanda (yoki Ctrl+Shift+F, «Formatlaş» tugmasi) tekşiradi va 2 böşliq bilan formatlaydi. Xato bölsa — xato qatori raqami «!» bilan belgilanadi, qator orqasi ajratiladi, pastda «4-qator, 1-ustun: xususiyat nomi qöştirnoqda bölişi kerak» kabi özbekça matn; textarea aria-invalid va setCustomValidity oladi (forma yuborilmaydi).",
+  "files": [
+    {
+      "path": "foxui/jsonfield.css",
+      "type": "registry:file",
+      "target": "foxui/jsonfield.css",
+      "content": "@layer fx.components {\n  \n  .fx-jsonfield { display: grid; gap: var(--fx-space-1); }\n  .fx-jsonfield__box {\n    --_lh: 1.6;\n    display: grid;\n    grid-template-columns: auto minmax(0, 1fr);\n    max-block-size: calc(var(--fx-space-12) * 7);\n    overflow: hidden;\n    border: var(--fx-border-width-default) solid var(--fx-border-color-field);\n    border-radius: var(--fx-radius-field-multiline);\n    background: var(--fx-bg-field);\n    font-family: var(--fx-font-family-mono);\n    font-size-adjust: var(--fx-font-adjust-mono);\n    font-size: var(--fx-font-size-sm);\n    line-height: var(--_lh);\n    transition: border-color var(--fx-motion-fast) var(--fx-ease-standard);\n  }\n  .fx-jsonfield__box:hover { border-color: var(--fx-border-color-strong); }\n  .fx-jsonfield__box:focus-within { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: calc(var(--fx-border-width-default) * -1); }\n  .fx-jsonfield__gutter {\n    margin: 0;\n    padding: var(--fx-space-3) var(--fx-space-2) var(--fx-space-3) var(--fx-space-3);\n    overflow: hidden;\n    border-inline-end: var(--fx-border-width-default) solid var(--fx-border-color-default);\n    background: var(--fx-bg-subtle);\n    color: var(--fx-text-tertiary);\n    list-style: none;\n    text-align: end;\n    font-variant-numeric: tabular-nums;\n    user-select: none;\n  }\n  .fx-jsonfield__gutter > li { min-inline-size: 2ch; white-space: nowrap; }\n  .fx-jsonfield__gutter > li[data-error] { color: var(--fx-text-error); font-weight: var(--fx-font-weight-semibold); }\n  .fx-jsonfield__gutter > li[data-error]::before { content: \"! \"; }\n  .fx-jsonfield__input {\n    box-sizing: border-box;\n    min-block-size: calc(var(--fx-space-12) * 3);\n    margin: 0;\n    padding: var(--fx-space-3);\n    border: 0;\n    background: transparent;\n    color: var(--fx-text-primary);\n    font: inherit;\n    line-height: inherit;\n    tab-size: 2;\n    white-space: pre;\n    overflow: auto;\n    resize: vertical;\n    outline: 0;\n    field-sizing: content;\n  }\n  \n  .fx-jsonfield__input[aria-invalid=\"true\"] {\n    background: linear-gradient(to bottom, transparent calc(var(--fx-space-3) + var(--_line, 0) * 1lh), color-mix(in oklab, var(--fx-fg-error) 12%, transparent) 0 calc(var(--fx-space-3) + (var(--_line, 0) + 1) * 1lh), transparent 0) local;\n  }\n  .fx-jsonfield[data-invalid] .fx-jsonfield__box { border-color: var(--fx-border-color-error); }\n  .fx-jsonfield__error { display: flex; gap: var(--fx-space-1); color: var(--fx-text-error); font-size: var(--fx-font-size-xs); }\n  .fx-jsonfield__error:empty { display: none; }\n  .fx-jsonfield__error:not(:empty)::before { content: \"⚠\"; }\n  .fx-jsonfield__hint { color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); }\n  .fx-jsonfield__ok { color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); }\n  .fx-jsonfield[aria-disabled=\"true\"] .fx-jsonfield__box { background: var(--fx-bg-muted); color: var(--fx-text-disabled); }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div class=\"fx-field\">\n  <label class=\"fx-label\" for=\"js1\">Webhook tanasi</label>\n  <div class=\"fx-jsonfield\" data-fx-jsonfield>\n    <div class=\"fx-jsonfield__box\"><ol class=\"fx-jsonfield__gutter\" aria-hidden=\"true\"></ol><textarea class=\"fx-jsonfield__input\" id=\"js1\" name=\"webhook\" rows=\"8\">{\"hodisa\":\"bitim.yopildi\",\"mijoz\":{\"ism\":\"Aziz Karimov\",\"telefon\":\"+998901234567\",\"shahar\":\"Toshkent\"},\"summa\":12500000,\"valyuta\":\"UZS\",\"teglar\":[\"vip\",\"ulgurji\"]}</textarea></div>\n    <p class=\"fx-jsonfield__error\" aria-live=\"polite\"></p>\n    <p class=\"fx-jsonfield__hint\">Fokusdan çiqqanda formatlanadi · Ctrl+Shift+F</p>\n  </div>\n</div>\n<div class=\"fx-field\">\n  <label class=\"fx-label\" for=\"js2\">Integratsiya sozlamasi</label>\n  <div class=\"fx-jsonfield\" data-fx-jsonfield data-required>\n    <div class=\"fx-jsonfield__box\"><ol class=\"fx-jsonfield__gutter\" aria-hidden=\"true\"></ol><textarea class=\"fx-jsonfield__input\" id=\"js2\" name=\"sozlama\" rows=\"6\">{\n  \"bot\": \"@savdo_bot\",\n  \"kanal\": -1001234567890,\n  \"jim_soat\": [\"22:00\", \"08:00\"],\n}</textarea></div>\n    <p class=\"fx-jsonfield__error\" aria-live=\"polite\"></p>\n    <button type=\"button\" class=\"fx-btn\" data-size=\"sm\" data-variant=\"outline\" data-json=\"format\">Formatlaş</button>\n  </div>\n</div>",
+    "dont": [
+      "Oddiy foydalanuvçiga JSON maydonini bermang — sozlamani forma maydonlariga ajrating; JSON — dasturçi va admin uçun.",
+      "Tab tugmasini tutib qolmang (fokus tuzoği) — çekiniş formatlaş bilan qöyiladi.",
+      "Xatoni faqat qizil çegara bilan körsatmang — qator raqami va matn şart."
+    ],
+    "a11y": "Oddiy <textarea> (label bilan), qator raqamlari aria-hidden. Xato: aria-invalid=\"true\", aria-describedby → .fx-jsonfield__error (aria-live) — qator, ustun va sabab soʻz bilan.",
+    "qisqa": "JSON yoziş uçun maydon. Matnni tartiblaydi va xato bölsa, qaysi qatorda ekanini körsatadi.",
+    "category": "input",
+    "layer": "molecule",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Admin panelda webhook, integratsiya yoki ruxsatlar sozlamasi (JSON).",
+      "API sinov sahifasida sörov tanasi."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Köp qatorli oddiy matn",
+        "use": "input"
+      },
+      {
+        "text": "Faqat körsatiladigan kod",
+        "use": "code"
+      },
+      {
+        "text": "Formatlangan matn (qalin, röyxat)",
+        "use": "markdown"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-jsonfield",
+        "required": true
+      },
+      {
+        "part": "box",
+        "selector": ".fx-jsonfield__box",
+        "required": true
+      },
+      {
+        "part": "gutter",
+        "selector": ".fx-jsonfield__gutter"
+      },
+      {
+        "part": "input",
+        "selector": ".fx-jsonfield__input",
+        "required": true
+      },
+      {
+        "part": "error",
+        "selector": ".fx-jsonfield__error"
+      },
+      {
+        "part": "hint",
+        "selector": ".fx-jsonfield__hint"
+      }
+    ],
+    "options": {
+      "required": {
+        "attr": "data-required",
+        "default": null,
+        "values": [
+          {
+            "value": "",
+            "selector": ".fx-jsonfield[data-invalid]",
+            "note": "böş maydon — xato"
+          }
+        ]
+      },
+      "indent": {
+        "attr": "data-indent",
+        "default": "2",
+        "values": [
+          {
+            "value": "4",
+            "selector": ".fx-jsonfield__input",
+            "note": "çekiniş böşliqlari soni"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "focus",
+        "trigger": "interaction",
+        "selector": ":focus-within"
+      },
+      {
+        "name": "invalid",
+        "trigger": "attribute",
+        "selector": "[aria-invalid=\"true\"]"
+      },
+      {
+        "name": "disabled",
+        "trigger": "attribute",
+        "selector": "[aria-disabled=\"true\"]"
+      }
+    ],
+    "accessibility": {
+      "role": "textbox",
+      "keyboard": [
+        {
+          "keys": "Ctrl+Shift+F",
+          "action": "Tekşiradi va formatlaydi"
+        },
+        {
+          "keys": "Tab",
+          "action": "Keyingi maydonga (tuzoq yöq)"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-field",
+      "--fx-bg-muted",
+      "--fx-bg-subtle",
+      "--fx-border-color-default",
+      "--fx-border-color-error",
+      "--fx-border-color-field",
+      "--fx-border-color-focus",
+      "--fx-border-color-strong",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-ease-standard",
+      "--fx-fg-error",
+      "--fx-font-adjust-mono",
+      "--fx-font-family-mono",
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-font-weight-semibold",
+      "--fx-motion-fast",
+      "--fx-radius-field-multiline",
+      "--fx-space-1",
+      "--fx-space-12",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-text-disabled",
+      "--fx-text-error",
+      "--fx-text-primary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.29.0",
+    "updated": "0.29.0",
+    "changes": [
+      {
+        "version": "0.29.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "new",
+            "text": "JSON maydoni (4.90): qator raqamlari, fokusdan çiqqanda formatlaş (Ctrl+Shift+F), xato qatori «!» bilan va özbekça xato matni, forma tekşiruvi."
+          }
+        ]
+      }
+    ]
+  }
+}

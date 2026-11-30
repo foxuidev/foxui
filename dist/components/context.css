@@ -1,0 +1,7 @@
+@layer fx.components {
+  
+  .fx-context { -webkit-touch-callout: none; }
+  .fx-context:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: calc(var(--fx-border-width-focus) * -1); }
+  .fx-context[data-context-open] { background: var(--fx-bg-subtle); }
+  .fx-menu[data-context] { position: fixed; inset: auto; margin: 0; position-area: none; position-try-fallbacks: none; transform-origin: top left; }
+}

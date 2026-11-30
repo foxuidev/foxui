@@ -1,0 +1,23 @@
+@layer fx.components {
+  
+  [data-fx-ripple], [data-fx-ripple="always"], [data-fx-ripple="soft"] { position: relative; overflow: hidden; isolation: isolate; }
+  .fx-ripple__wave {
+    position: absolute;
+    left: var(--_x);
+    top: var(--_y);
+    z-index: -1;
+    inline-size: var(--_d);
+    block-size: var(--_d);
+    translate: -50% -50%;
+    border-radius: var(--fx-radius-circle);
+    background: radial-gradient(closest-side, color-mix(in oklab, currentColor 26%, transparent) 70%, color-mix(in oklab, currentColor 10%, transparent));
+    pointer-events: none;
+    scale: 0;
+    animation: fx-ripple-grow var(--fx-motion-slower) var(--fx-ease-enter) forwards;
+  }
+  .fx-ripple__wave[data-out] { animation: fx-ripple-grow var(--fx-motion-slower) var(--fx-ease-enter) forwards, fx-ripple-fade var(--fx-motion-slow) var(--fx-ease-exit) forwards; }
+  [data-fx-ripple="soft"] > .fx-ripple__wave { background: radial-gradient(closest-side, color-mix(in oklab, currentColor 14%, transparent) 70%, transparent); }
+  @keyframes fx-ripple-grow { from { scale: 0; } to { scale: 1; } }
+  @keyframes fx-ripple-fade { to { opacity: 0; } }
+  @media (forced-colors: active) { .fx-ripple__wave { display: none; } }
+}

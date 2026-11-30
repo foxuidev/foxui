@@ -1,0 +1,229 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "effects",
+  "type": "registry:style",
+  "title": "Effektlar (spotlight, çegara nuri, yaltiraş, yönalişli hover)",
+  "description": "Landing va «wow» sahifalar uçun ixtiyoriy effektlar qatlami: istalgan yuzaga (karta, bento katagi, narx kartasi) data-fx atributi bilan qöşiladi. «spotlight» — kursorni kuzatuvçi yumşoq nur: kartaning çegarasi va foni kursor ostida yonadi; data-fx-effects konteyner içida kursor yaqinidagi qöşni kartalar çegarasi ham yonadi. «beam» — çegara böylab aylanib yuruvçi nur, «tavsiya» yoki «yangi» urğusi uçun; data-fx-glow bilan taşqi yumşoq nur. Ranglar mavzudan (brend yoki toifa rangi) — HEX yöq. Çeksiz aylaniş faqat ekranda körinib turganda; harakat kamaytirilsa, calm yoki none rejimda — nur statik turadi. «glare» (4.54) — hover yoki klaviatura fokusida karta ustidan bitta diagonal yaltiraş ötadi (::before işlatadi — beam data-fx-glow bilan birga qöyilmaydi). «direction» (4.55) — içidagi qoplama (.fx-effects__overlay) kursor kirgan tomondan sirpanib çiqadi va çiqqan tomonga ketadi; klaviatura fokusida pastdan çiqadi, hover yöq qurilmada qoplama doim pastda körinadi.",
+  "files": [
+    {
+      "path": "foxui/effects.css",
+      "type": "registry:file",
+      "target": "foxui/effects.css",
+      "content": "@layer fx.components {\n  \n  @property --fx-spot { syntax: \"<number>\"; inherits: true; initial-value: 0; }\n  @property --fx-spot-fill { syntax: \"<number>\"; inherits: true; initial-value: 0; }\n  @property --fx-beam-angle { syntax: \"<angle>\"; inherits: false; initial-value: 0deg; }\n\n  [data-fx~=\"spotlight\"] {\n    --fx-mx: 50%;\n    --fx-my: 50%;\n    --fx-spot: 0;\n    --fx-spot-fill: 0;\n    --_c: var(--fx-bg-brand-solid);\n    --_bg: var(--fx-bg-surface);\n    --_line: var(--fx-border-color-surface);\n    --_r: calc(var(--fx-space-12) * 6);\n    border: var(--fx-border-width-default) solid transparent;\n    background:\n      radial-gradient(circle var(--_r) at var(--fx-mx) var(--fx-my), color-mix(in oklab, var(--_c) calc(var(--fx-spot-fill) * 12%), transparent), transparent) padding-box,\n      linear-gradient(var(--_bg), var(--_bg)) padding-box,\n      radial-gradient(circle calc(var(--_r) * 0.75) at var(--fx-mx) var(--fx-my), color-mix(in oklab, var(--_c) calc(var(--fx-spot) * 85%), var(--_line)), var(--_line)) border-box;\n    transition: --fx-spot var(--fx-motion-slow) var(--fx-ease-standard), --fx-spot-fill var(--fx-motion-base) var(--fx-ease-standard), translate var(--fx-motion-base) var(--fx-ease-enter), box-shadow var(--fx-motion-base) var(--fx-ease-standard), scale var(--fx-motion-instant) var(--fx-ease-standard);\n  }\n  [data-fx~=\"spotlight\"][data-lit] { --fx-spot: 1; }\n  [data-fx~=\"spotlight\"]:hover { --fx-spot-fill: 1; }\n  \n  [data-fx~=\"spotlight\"][data-fx-color=\"blue\"], [data-fx~=\"beam\"][data-fx-color=\"blue\"] { --_c: var(--fx-bg-category-blue); }\n  [data-fx~=\"spotlight\"][data-fx-color=\"purple\"], [data-fx~=\"beam\"][data-fx-color=\"purple\"] { --_c: var(--fx-bg-category-purple); }\n  [data-fx~=\"spotlight\"][data-fx-color=\"pink\"], [data-fx~=\"beam\"][data-fx-color=\"pink\"] { --_c: var(--fx-bg-category-pink); }\n  [data-fx~=\"spotlight\"][data-fx-color=\"green\"], [data-fx~=\"beam\"][data-fx-color=\"green\"] { --_c: var(--fx-bg-category-green); }\n  \n  [data-fx~=\"spotlight\"][data-variant=\"filled\"] { --_bg: var(--fx-bg-muted); }\n\n  \n  [data-fx~=\"beam\"] { --_c: var(--fx-bg-brand-solid); --_w: calc(var(--fx-border-width-default) * 1.5); position: relative; }\n  \n  [data-fx-effects] { isolation: isolate; }\n  [data-fx~=\"beam\"]::after {\n    content: \"\";\n    position: absolute;\n    inset: calc(var(--fx-border-width-default) * -1);\n    z-index: 1;\n    padding: var(--_w);\n    border-radius: inherit;\n    background: conic-gradient(from var(--fx-beam-angle), transparent 0 62%, color-mix(in oklab, var(--_c) 40%, transparent) 76%, var(--_c) 88%, var(--fx-viz-accent) 94%, transparent 99%);\n    mask: linear-gradient(black, black) content-box exclude, linear-gradient(black, black);\n    pointer-events: none;\n    animation: fx-beam-spin calc(var(--fx-duration-pulse) * 3.5) linear infinite;\n  }\n  \n  [data-fx~=\"beam\"][data-fx-glow]::before {\n    content: \"\";\n    position: absolute;\n    inset: 0;\n    z-index: -1;\n    border-radius: inherit;\n    background: conic-gradient(from var(--fx-beam-angle), transparent 0 70%, color-mix(in oklab, var(--_c) 35%, transparent) 90%, transparent);\n    filter: blur(var(--fx-space-4));\n    animation: fx-beam-spin calc(var(--fx-duration-pulse) * 3.5) linear infinite;\n  }\n  [data-fx~=\"beam\"][data-fx-speed=\"slow\"]::after, [data-fx~=\"beam\"][data-fx-speed=\"slow\"][data-fx-glow]::before { animation-duration: calc(var(--fx-duration-pulse) * 6); }\n  [data-fx~=\"beam\"][data-fx-speed=\"fast\"]::after, [data-fx~=\"beam\"][data-fx-speed=\"fast\"][data-fx-glow]::before { animation-duration: calc(var(--fx-duration-pulse) * 2); }\n  @keyframes fx-beam-spin { to { --fx-beam-angle: 360deg; } }\n\n  \n  [data-fx~=\"glare\"] { position: relative; isolation: isolate; }\n  [data-fx~=\"glare\"]::before {\n    content: \"\";\n    position: absolute;\n    inset: 0;\n    z-index: 1;\n    border-radius: inherit;\n    background: linear-gradient(115deg, transparent 40%, color-mix(in oklab, var(--fx-bg-static-light) 50%, transparent) 50%, transparent 60%) 100% 0 / 300% 100% no-repeat;\n    pointer-events: none;\n  }\n  [data-fx~=\"glare\"]:is(:focus-visible, :focus-within)::before { background-position: 0 0; transition: background-position calc(var(--fx-motion-slower) * 1.6) var(--fx-ease-standard); }\n  @media (hover: hover) and (pointer: fine) {\n    [data-fx~=\"glare\"]:hover::before { background-position: 0 0; transition: background-position calc(var(--fx-motion-slower) * 1.6) var(--fx-ease-standard); }\n  }\n\n  \n  [data-fx~=\"direction\"] { position: relative; overflow: hidden; isolation: isolate; }\n  .fx-effects__overlay {\n    --_ox: 0%;\n    --_oy: 100%;\n    position: absolute;\n    inset: 0;\n    z-index: 1;\n    display: grid;\n    align-content: end;\n    gap: var(--fx-space-1);\n    padding: var(--fx-space-5);\n    border-radius: inherit;\n    background: linear-gradient(to top, color-mix(in oklab, var(--fx-bg-overlay) 85%, transparent), color-mix(in oklab, var(--fx-bg-overlay) 45%, transparent));\n    color: var(--fx-bg-static-light);\n    translate: var(--_ox) var(--_oy);\n    transition: translate var(--fx-motion-slow) var(--fx-ease-emphasized);\n  }\n  [data-fx~=\"direction\"][data-from=\"top\"] .fx-effects__overlay { --_ox: 0%; --_oy: -100%; }\n  [data-fx~=\"direction\"][data-from=\"right\"] .fx-effects__overlay { --_ox: 100%; --_oy: 0%; }\n  [data-fx~=\"direction\"][data-from=\"bottom\"] .fx-effects__overlay { --_ox: 0%; --_oy: 100%; }\n  [data-fx~=\"direction\"][data-from=\"left\"] .fx-effects__overlay { --_ox: -100%; --_oy: 0%; }\n  [data-fx~=\"direction\"][data-snap] .fx-effects__overlay { transition: none; }\n  [data-fx~=\"direction\"]:is([data-in], :focus-within) .fx-effects__overlay { translate: 0 0; }\n  @media (hover: none) {\n    .fx-effects__overlay { translate: 0 0; inset-block-start: auto; padding-block-start: var(--fx-space-10); background: linear-gradient(to top, color-mix(in oklab, var(--fx-bg-overlay) 80%, transparent), transparent); }\n  }\n  .fx-effects__title { margin: 0; font-size: var(--fx-font-size-lg); font-weight: var(--fx-font-weight-semibold); }\n  .fx-effects__meta { margin: 0; font-size: var(--fx-font-size-sm); opacity: 0.85; }\n\n  \n  [data-fx][data-paused]::after, [data-fx][data-paused]::before { animation-play-state: paused; }\n  \n  [data-fx-motion=\"calm\"] [data-fx~=\"beam\"]::after, [data-fx-motion=\"none\"] [data-fx~=\"beam\"]::after,\n  [data-fx-motion=\"calm\"] [data-fx~=\"beam\"]::before, [data-fx-motion=\"none\"] [data-fx~=\"beam\"]::before { animation: none; --fx-beam-angle: 300deg; }\n  @media (prefers-reduced-motion: reduce) { [data-fx~=\"beam\"]::after, [data-fx~=\"beam\"]::before, [data-fx~=\"beam\"][data-fx-glow]::before { animation: none; --fx-beam-angle: 300deg; } }\n  @media (forced-colors: active) {\n    [data-fx~=\"spotlight\"] { border-color: CanvasText; background: Canvas; }\n    [data-fx~=\"beam\"]::after, [data-fx~=\"beam\"]::before, [data-fx~=\"glare\"]::before { display: none; }\n    .fx-effects__overlay { translate: 0 0; background: Canvas; color: CanvasText; }\n  }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div data-fx-effects style=\"display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:var(--fx-space-4)\">\n  <article class=\"fx-card\" data-fx=\"spotlight\">\n    <h3 class=\"fx-card__title\">Tokenlar</h3>\n    <p class=\"fx-card__text\">Rang, oraliq va şrift — bitta manbadan. Mavzu almaşsa, butun sayt bir zumda yangilanadi.</p>\n  </article>\n  <article class=\"fx-card\" data-fx=\"spotlight beam\" data-fx-glow>\n    <span class=\"fx-badge\" data-tone=\"brand\" style=\"justify-self:start\">Tavsiya</span>\n    <h3 class=\"fx-card__title\">MCP orqali AI agent</h3>\n    <p class=\"fx-card__text\">Agent komponentlarni özi topadi, qoidalarni tekşiradi va xatosiz kod yozadi.</p>\n  </article>\n  <article class=\"fx-card\" data-fx=\"spotlight\" data-fx-color=\"blue\">\n    <h3 class=\"fx-card__title\">npx foxui update</h3>\n    <p class=\"fx-card__text\">Yangi versiya taklif bölib keladi — özgarişlarni körib, bitta buyruq bilan olasiz.</p>\n  </article>\n</div>\n<div data-fx-effects style=\"display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:var(--fx-space-4);margin-block-start:var(--fx-space-6)\">\n  <a class=\"fx-card\" href=\"#\" data-fx=\"direction\" style=\"padding:0;aspect-ratio:4/3;background:linear-gradient(150deg, var(--fx-bg-category-blue), var(--fx-bg-category-purple))\"><span class=\"fx-effects__overlay\"><span class=\"fx-effects__title\">Samarqand Grand</span><span class=\"fx-effects__meta\">Mehmonxona sayti · bron qiliş</span></span></a>\n  <a class=\"fx-card\" href=\"#\" data-fx=\"direction\" style=\"padding:0;aspect-ratio:4/3;background:linear-gradient(150deg, var(--fx-bg-category-green), var(--fx-bg-category-blue))\"><span class=\"fx-effects__overlay\"><span class=\"fx-effects__title\">Tong maktabi</span><span class=\"fx-effects__meta\">LMS · 1 200 öquvçi</span></span></a>\n  <a class=\"fx-card\" href=\"#\" data-fx=\"direction\" style=\"padding:0;aspect-ratio:4/3;background:linear-gradient(150deg, var(--fx-bg-category-coral), var(--fx-bg-category-yellow))\"><span class=\"fx-effects__overlay\"><span class=\"fx-effects__title\">Zarafşon Tekstil</span><span class=\"fx-effects__meta\">ERP · ombor va savdo</span></span></a>\n</div>\n<div data-fx-effects style=\"display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:var(--fx-space-4);margin-block-start:var(--fx-space-6)\">\n  <a class=\"fx-card\" href=\"#\" data-fx=\"glare\" style=\"text-decoration:none;color:inherit\"><span class=\"fx-badge\" data-tone=\"brand\" style=\"justify-self:start\">Pro</span><h3 class=\"fx-card__title\">Yillik obuna</h3><p class=\"fx-card__text\">2 oy bepul · barça yangilanişlar va MCP</p></a>\n  <a class=\"fx-card\" href=\"#\" data-fx=\"glare spotlight\" style=\"text-decoration:none;color:inherit\"><h3 class=\"fx-card__title\">Jamoa</h3><p class=\"fx-card__text\">5 kişigaça · umumiy mavzu va tokenlar</p></a>\n</div>",
+    "dont": [
+      "Effektni ilova (CRM, jadval, forma) içida işlatmang — bu landing va marketing qatlami.",
+      "Bitta ekranda bir neçta çegara nurini qöymang — urğu bitta bölsin (eng ommabop tarif yoki asosiy CTA).",
+      "Ma'noni faqat nur bilan bermang — «Tavsiya» belgisi söz bilan ham yozilsin.",
+      "Yönalişli qoplamaga muhim amalni yaşirmang — karta butuniça havola bölsin, qoplamada faqat nom va izoh."
+    ],
+    "a11y": "Effektlar faqat bezak: matn, tartib va fokus özgarmaydi. Barmoq bilan işlatilganda spotlight öçiq (hover yöq). prefers-reduced-motion, data-fx-motion=\"calm\" va \"none\"da çegara nuri aylanmaydi; forced-colors'da tizim çegarasi qoladi. glare va direction klaviatura fokusida ham işlaydi (fokus = hover); direction qoplamasidagi matn DOM'da doim bor, hover yöq qurilmada körinib turadi; harakat kamaytirilsa qoplama sirpanmasdan paydo böladi.",
+    "qisqa": "Kursor yaqinlaşganda kartaning foni yoki çegarasini nur bilan ajratib körsatadi.",
+    "category": "display",
+    "layer": "primitive",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Landing sahifadagi xususiyatlar töri, bento va narx kartalari — «tirik» sezilsin.",
+      "Bitta urğu: eng ommabop tarif, yangi funksiya kartasi, AI kiriş nuqtasi.",
+      "Portfolio/loyiha töri: rasm ustida nom va izoh kursor tomonidan çiqadi (direction); tarif kartasiga yaltiraş (glare)."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Oddiy ma'lumot kartasi, ilova içidagi panel",
+        "use": "card"
+      },
+      {
+        "text": "Yangilik yoki holatni bildiriş",
+        "use": "badge"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "spotlight (yuza)",
+        "selector": "[data-fx~=\"spotlight\"]"
+      },
+      {
+        "part": "beam (çegara nuri)",
+        "selector": "[data-fx~=\"beam\"]"
+      },
+      {
+        "part": "glow (taşqi nur)",
+        "selector": "[data-fx-glow]"
+      },
+      {
+        "part": "glare (yaltiraş)",
+        "selector": "[data-fx~=\"glare\"]"
+      },
+      {
+        "part": "direction (yönalişli yuza)",
+        "selector": "[data-fx~=\"direction\"]"
+      },
+      {
+        "part": "overlay (qoplama)",
+        "selector": ".fx-effects__overlay"
+      },
+      {
+        "part": "overlay title",
+        "selector": ".fx-effects__title"
+      },
+      {
+        "part": "overlay meta",
+        "selector": ".fx-effects__meta"
+      }
+    ],
+    "options": {
+      "effect": {
+        "attr": "data-fx",
+        "default": "none",
+        "values": [
+          {
+            "value": "spotlight",
+            "note": "kursorni kuzatuvçi nur",
+            "selector": "[data-fx~=\"spotlight\"]"
+          },
+          {
+            "value": "beam",
+            "note": "çegara böylab aylanuvçi nur",
+            "selector": "[data-fx~=\"beam\"]"
+          },
+          {
+            "value": "glare",
+            "note": "hover/fokusda diagonal yaltiraş",
+            "selector": "[data-fx~=\"glare\"]"
+          },
+          {
+            "value": "direction",
+            "note": "qoplama kursor tomonidan çiqadi",
+            "selector": "[data-fx~=\"direction\"]"
+          }
+        ]
+      },
+      "color": {
+        "attr": "data-fx-color",
+        "default": "brand",
+        "values": [
+          {
+            "value": "blue"
+          },
+          {
+            "value": "purple"
+          },
+          {
+            "value": "pink"
+          },
+          {
+            "value": "green"
+          }
+        ]
+      },
+      "speed": {
+        "attr": "data-fx-speed",
+        "default": "normal",
+        "values": [
+          {
+            "value": "slow",
+            "note": "6 puls"
+          },
+          {
+            "value": "fast",
+            "note": "2 puls"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "lit",
+        "trigger": "attribute",
+        "selector": "[data-lit]"
+      },
+      {
+        "name": "paused",
+        "trigger": "attribute",
+        "selector": "[data-paused]"
+      },
+      {
+        "name": "hover",
+        "trigger": "interaction",
+        "selector": ":hover"
+      },
+      {
+        "name": "in",
+        "trigger": "attribute",
+        "selector": "[data-in]"
+      },
+      {
+        "name": "from",
+        "trigger": "attribute",
+        "selector": "[data-from]"
+      }
+    ],
+    "accessibility": {
+      "keyboard": []
+    },
+    "tokens": [
+      "--fx-beam-angle",
+      "--fx-bg-brand-solid",
+      "--fx-bg-category-blue",
+      "--fx-bg-category-green",
+      "--fx-bg-category-pink",
+      "--fx-bg-category-purple",
+      "--fx-bg-muted",
+      "--fx-bg-overlay",
+      "--fx-bg-static-light",
+      "--fx-bg-surface",
+      "--fx-border-color-surface",
+      "--fx-border-width-default",
+      "--fx-duration-pulse",
+      "--fx-ease-emphasized",
+      "--fx-ease-enter",
+      "--fx-ease-standard",
+      "--fx-font-size-lg",
+      "--fx-font-size-sm",
+      "--fx-font-weight-semibold",
+      "--fx-motion-base",
+      "--fx-motion-instant",
+      "--fx-motion-slow",
+      "--fx-motion-slower",
+      "--fx-mx",
+      "--fx-my",
+      "--fx-space-1",
+      "--fx-space-10",
+      "--fx-space-12",
+      "--fx-space-4",
+      "--fx-space-5",
+      "--fx-spot",
+      "--fx-spot-fill",
+      "--fx-viz-accent"
+    ],
+    "since": "0.28.0",
+    "updated": "0.29.0",
+    "changes": [
+      {
+        "version": "0.29.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Effektlar: data-fx=\"glare\" (4.54) — hover/fokusda diagonal yaltiraş, data-fx=\"direction\" (4.55) — qoplama kursor kirgan tomondan sirpanib çiqadi; reduced-motion'da beam glow ham töxtaydi."
+          }
+        ]
+      },
+      {
+        "version": "0.28.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "new",
+            "text": "Effektlar qatlami: spotlight (kursor ortidan nur, guruhda qöşni kartalar yonadi) va çegara nuri (beam)"
+          }
+        ]
+      }
+    ]
+  }
+}

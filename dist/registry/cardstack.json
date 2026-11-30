@@ -1,0 +1,165 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "cardstack",
+  "type": "registry:style",
+  "title": "Kartalar dastasi",
+  "description": "Ustma-ust turgan kartalar (4.80): oldingisi töliq, orqadagilari biroz yuqorida va kiçikroq — «yana bor» hissi. Avtomatik (data-autoplay, ms) yoki tugmalar va ← → bilan almaşadi; oldingi karta pastga sirpanib ketadi. Mijozlar fikri, yangilik va e'lonlar uçun. Avtomatik almaşiş faqat körinişda, siçqonça yoki fokus ustida töxtaydi, harakat kamaytirilganda öçadi.",
+  "files": [
+    {
+      "path": "foxui/cardstack.css",
+      "type": "registry:file",
+      "target": "foxui/cardstack.css",
+      "content": "@layer fx.components {\n  \n  .fx-cardstack { display: grid; gap: var(--fx-space-4); justify-items: center; min-inline-size: 0; }\n  .fx-cardstack__list { display: grid; inline-size: min(100%, calc(var(--fx-space-12) * 10)); margin: 0; padding: calc(var(--fx-space-6) + var(--fx-space-1)) 0 0; list-style: none; }\n  .fx-cardstack__card {\n    --_d: 3;\n    grid-area: 1 / 1;\n    display: grid;\n    align-content: start;\n    gap: var(--fx-space-3);\n    padding: var(--fx-space-6);\n    border: var(--fx-border-width-default) solid var(--fx-border-color-surface);\n    border-radius: var(--fx-radius-overlay);\n    background: var(--fx-bg-surface);\n    box-shadow: var(--fx-shadow-md);\n    transform-origin: 50% 0;\n    translate: 0 calc(var(--_d) * var(--fx-space-3) * -1);\n    scale: calc(1 - var(--_d) * 0.05);\n    opacity: calc(1 - var(--_d) * 0.22);\n    z-index: calc(10 - var(--_d));\n    transition: translate var(--fx-motion-slow) var(--fx-ease-emphasized), scale var(--fx-motion-slow) var(--fx-ease-emphasized), opacity var(--fx-motion-base) var(--fx-ease-standard);\n  }\n  .fx-cardstack__card:nth-child(1) { --_d: 0; }\n  .fx-cardstack__card:nth-child(2) { --_d: 1; }\n  .fx-cardstack__card:nth-child(3) { --_d: 2; }\n  .fx-cardstack__card[data-depth=\"0\"] { --_d: 0; }\n  .fx-cardstack__card[data-depth=\"1\"] { --_d: 1; }\n  .fx-cardstack__card[data-depth=\"2\"] { --_d: 2; }\n  .fx-cardstack__card[data-depth=\"3\"] { --_d: 3; opacity: 0; }\n  .fx-cardstack__card:not(:nth-child(-n + 3)):not([data-depth]) { opacity: 0; }\n  .fx-cardstack__card[data-leaving] { translate: 0 calc(var(--fx-space-8)); opacity: 0; z-index: 11; transition-duration: var(--fx-motion-exit-base); }\n  .fx-cardstack__quote { margin: 0; font-size: var(--fx-font-size-md); line-height: var(--fx-line-height-relaxed); }\n  .fx-cardstack__author { display: flex; align-items: center; gap: var(--fx-space-3); font-size: var(--fx-font-size-sm); }\n  .fx-cardstack__author small { display: block; color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); }\n  .fx-cardstack__nav { display: flex; align-items: center; gap: var(--fx-space-2); }\n  \n  .fx-cardstack__nav svg { fill: currentColor; }\n  .fx-cardstack__count { min-inline-size: calc(var(--fx-space-12) * 1.2); color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); font-variant-numeric: tabular-nums; text-align: center; }\n  @media (forced-colors: active) { .fx-cardstack__card { border-color: CanvasText; } }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div class=\"fx-cardstack\" data-fx-cardstack data-autoplay=\"6000\" role=\"region\" aria-roledescription=\"kartalar dastasi\" aria-label=\"Mijozlar fikri\">\n  <ul class=\"fx-cardstack__list\">\n    <li class=\"fx-cardstack__card\">\n      <blockquote class=\"fx-cardstack__quote\">«Arizalar endi bitta oynada: sayt, bot va qönğiroqlar. Menejerlar javob beriş vaqti 2 soatdan 15 daqiqaga tuşdi.»</blockquote>\n      <div class=\"fx-cardstack__author\"><span class=\"fx-avatar\" data-color=\"pink\" role=\"img\" aria-label=\"Dilnoza Rahimova\">DR</span><div><strong>Dilnoza Rahimova</strong><small>Savdo bölimi rahbari, «Mebel Uy»</small></div></div>\n    </li>\n    <li class=\"fx-cardstack__card\">\n      <blockquote class=\"fx-cardstack__quote\">«Ombor qoldiği har kuni ertalab özi hisoblanadi — Excel'dan butunlay voz keçdik.»</blockquote>\n      <div class=\"fx-cardstack__author\"><span class=\"fx-avatar\" data-color=\"green\" role=\"img\" aria-label=\"Javlon Toshmatov\">JT</span><div><strong>Javlon Toshmatov</strong><small>Boş hisobçi, «Agro Savdo»</small></div></div>\n    </li>\n    <li class=\"fx-cardstack__card\">\n      <blockquote class=\"fx-cardstack__quote\">«Bemorlar navbatni Telegram orqali oladi, qabulxonada tirbandlik yöq.»</blockquote>\n      <div class=\"fx-cardstack__author\"><span class=\"fx-avatar\" data-color=\"blue\" role=\"img\" aria-label=\"Malika Yusupova\">MY</span><div><strong>Malika Yusupova</strong><small>Klinika administratori</small></div></div>\n    </li>\n    <li class=\"fx-cardstack__card\">\n      <blockquote class=\"fx-cardstack__quote\">«Öqituvçilar davomatni telefondan belgilaydi, ota-onalar şu zahoti xabar oladi.»</blockquote>\n      <div class=\"fx-cardstack__author\"><span class=\"fx-avatar\" data-color=\"yellow\" role=\"img\" aria-label=\"Bobur Aliyev\">BA</span><div><strong>Bobur Aliyev</strong><small>Direktor, «Tong maktabi»</small></div></div>\n    </li>\n  </ul>\n  <div class=\"fx-cardstack__nav\">\n    <button class=\"fx-btn\" data-variant=\"ghost\" data-shape=\"icon\" data-stack=\"prev\" aria-label=\"Oldingi fikr\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M165.66 202.34a8 8 0 0 1-11.32 11.32l-80-80a8 8 0 0 1 0-11.32l80-80a8 8 0 0 1 11.32 11.32L91.31 128Z\"/></svg></button>\n    <span class=\"fx-cardstack__count\" aria-live=\"polite\">1 / 4</span>\n    <button class=\"fx-btn\" data-variant=\"ghost\" data-shape=\"icon\" data-stack=\"next\" aria-label=\"Keyingi fikr\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z\"/></svg></button>\n  </div>\n</div>",
+    "dont": [
+      "Muhim ma'lumotni faqat orqadagi kartalarga qoldirmang — foydalanuvçi ularni körmasligi mumkin.",
+      "Avtomatik almaşişni 5 soniyadan tez qilmang va töxtatiş imkonini olib taşlamang.",
+      "6 tadan köp karta qöymang — röyxat yoki karusel işlating."
+    ],
+    "a11y": "role=\"region\" + aria-roledescription va aria-label; orqadagi kartalar inert va aria-hidden (fokus faqat oldingisida). Hisoblagiç aria-live=\"polite\" — «2 / 4». ← → fokus içida almaştiradi; avtomatik almaşiş hover/fokusda töxtaydi, reduced-motion va data-fx-motion=\"none\" da yöq (WCAG 2.2.2).",
+    "qisqa": "Fikrlar yoki e'lonlarni ustma-ust kartalarda körsatadi. Keyingi kartaga ötiş mumkin.",
+    "category": "display",
+    "layer": "compound",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Landing sahifasidagi mijozlar fikri — bir vaqtda bittasi, «yana bor» körinib tursin.",
+      "Dashboard'dagi e'lonlar yoki maslahatlar dastasi."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Köp rasm yoki mahsulotlarni varaqlaş",
+        "use": "carousel"
+      },
+      {
+        "text": "Hamma fikrlar bir vaqtda körinsin",
+        "use": "testimonials"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-cardstack",
+        "required": true
+      },
+      {
+        "part": "list",
+        "selector": ".fx-cardstack__list",
+        "required": true
+      },
+      {
+        "part": "card",
+        "selector": ".fx-cardstack__card",
+        "required": true
+      },
+      {
+        "part": "quote",
+        "selector": ".fx-cardstack__quote"
+      },
+      {
+        "part": "author",
+        "selector": ".fx-cardstack__author"
+      },
+      {
+        "part": "nav",
+        "selector": ".fx-cardstack__nav"
+      },
+      {
+        "part": "count",
+        "selector": ".fx-cardstack__count"
+      }
+    ],
+    "options": {
+      "autoplay": {
+        "attr": "data-autoplay",
+        "default": "0",
+        "values": [
+          {
+            "value": "ms",
+            "note": "avtomatik almaşiş oraliği (≥ 2500)",
+            "selector": ".fx-cardstack__card"
+          }
+        ]
+      },
+      "depth": {
+        "attr": "data-depth",
+        "default": "0",
+        "values": [
+          {
+            "value": "1"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "3",
+            "note": "yashirin"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "leaving",
+        "trigger": "interaction",
+        "selector": "[data-leaving]"
+      }
+    ],
+    "accessibility": {
+      "apg": "carousel",
+      "role": "region",
+      "keyboard": [
+        {
+          "keys": "← →",
+          "action": "Oldingi / keyingi karta"
+        },
+        {
+          "keys": "Tab",
+          "action": "Oldingi kartadagi havolalar va tugmalar"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-surface",
+      "--fx-border-color-surface",
+      "--fx-border-width-default",
+      "--fx-ease-emphasized",
+      "--fx-ease-standard",
+      "--fx-font-size-md",
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-line-height-relaxed",
+      "--fx-motion-base",
+      "--fx-motion-exit-base",
+      "--fx-motion-slow",
+      "--fx-radius-overlay",
+      "--fx-shadow-md",
+      "--fx-space-1",
+      "--fx-space-12",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-space-6",
+      "--fx-space-8",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.29.0",
+    "updated": "0.29.0",
+    "changes": [
+      {
+        "version": "0.29.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "new",
+            "text": "Kartalar dastasi — ustma-ust kartalar avtomatik yoki ← → bilan almaşadi (mijozlar fikri); orqadagilari inert, hover/fokusda töxtaydi."
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "reactbar",
+  "type": "registry:style",
+  "title": "Reaksiyalar paneli",
+  "description": "Emoji + son tugmalari: bosilsa aria-pressed almaşadi va son ±1; bosilgani brend tusi, qalin yozuv va çegara bilan. Post, izoh, hujjat uçun. Xabarlardagi .fx-reaction körinişi, lekin mustaqil.",
+  "files": [
+    {
+      "path": "foxui/reactbar.css",
+      "type": "registry:file",
+      "target": "foxui/reactbar.css",
+      "content": "@layer fx.components {\n  \n  .fx-reactbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--fx-space-1); }\n  .fx-reactbar__item { display: inline-flex; align-items: center; gap: var(--fx-space-1); min-block-size: var(--fx-space-6); padding: 0 var(--fx-space-2); border: var(--fx-border-width-default) solid var(--fx-border-color-default); border-radius: var(--fx-radius-circle); background: var(--fx-bg-surface); color: var(--fx-text-secondary); font: inherit; font-size: var(--fx-font-size-xs); font-variant-numeric: tabular-nums; cursor: pointer; transition: background-color var(--fx-motion-fast) var(--fx-ease-standard), scale var(--fx-motion-instant) var(--fx-ease-standard); }\n  .fx-reactbar__item:hover { background: var(--fx-bg-muted); }\n  .fx-reactbar__item:active { scale: var(--fx-motion-press); }\n  .fx-reactbar__item:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); }\n  .fx-reactbar__item[aria-pressed=\"true\"] { border-color: var(--fx-border-color-focus); background: var(--fx-bg-brand-subtle); color: var(--fx-text-brand); font-weight: var(--fx-font-weight-semibold); }\n  .fx-reactbar__emoji { font-size: var(--fx-font-size-sm); line-height: 1; }\n  .fx-reactbar__count { min-inline-size: 1ch; }\n  .fx-reactbar[data-size=\"lg\"] .fx-reactbar__item { min-block-size: var(--fx-control-h-sm); padding: 0 var(--fx-space-3); font-size: var(--fx-font-size-sm); }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div class=\"fx-reactbar\" role=\"group\" aria-label=\"Reaksiyalar\" data-fx-reactbar>\n  <button class=\"fx-reactbar__item\" type=\"button\" aria-pressed=\"true\" data-label=\"Yoqdi\"><span class=\"fx-reactbar__emoji\" aria-hidden=\"true\">👍</span><span class=\"fx-reactbar__count\">12</span></button>\n  <button class=\"fx-reactbar__item\" type=\"button\" aria-pressed=\"false\" data-label=\"Tabriklayman\"><span class=\"fx-reactbar__emoji\" aria-hidden=\"true\">🎉</span><span class=\"fx-reactbar__count\">4</span></button>\n  <button class=\"fx-reactbar__item\" type=\"button\" aria-pressed=\"false\" data-label=\"Körib çiqaman\"><span class=\"fx-reactbar__emoji\" aria-hidden=\"true\">👀</span><span class=\"fx-reactbar__count\">2</span></button>\n</div>",
+    "dont": [
+      "Emoji yolğiz ma'no taşimasin: data-label (aria-label) beriladi.",
+      "Reaksiyani javob örniga işlatmang — qaror kerak bölsa izoh yozing."
+    ],
+    "a11y": "Guruh role=group; har tugma aria-pressed + aria-label «Yoqdi, 12 kişi, siz ham bosgansiz»; emoji aria-hidden.",
+    "qisqa": "Xabar yoki izohga emoji bilan munosabat bildiriş va har bir belgi sonini köriş uçun.",
+    "category": "action",
+    "layer": "molecule",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Kontentga tez, matnsiz munosabat bildiriş va umumiy sonni körsatiş kerak bölganda."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Baho beriş (1–5)",
+        "use": "rating"
+      },
+      {
+        "text": "Xabar ostidagi reaksiya",
+        "use": "message"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-reactbar",
+        "required": true
+      },
+      {
+        "part": "item",
+        "selector": ".fx-reactbar__item",
+        "required": true
+      },
+      {
+        "part": "emoji",
+        "selector": ".fx-reactbar__emoji"
+      },
+      {
+        "part": "count",
+        "selector": ".fx-reactbar__count"
+      }
+    ],
+    "options": {
+      "size": {
+        "attr": "data-size",
+        "default": "md",
+        "values": [
+          {
+            "value": "md",
+            "selector": ".fx-reactbar"
+          },
+          {
+            "value": "lg"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "pressed",
+        "trigger": "attribute",
+        "selector": "[aria-pressed=\"true\"]"
+      },
+      {
+        "name": "hover",
+        "trigger": "interaction",
+        "selector": ":hover"
+      }
+    ],
+    "accessibility": {
+      "role": "group",
+      "keyboard": [
+        {
+          "keys": "Tab",
+          "action": "Reaksiyalar orasida"
+        },
+        {
+          "keys": "Enter/Space",
+          "action": "Qöyadi/olib taşlaydi"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-brand-subtle",
+      "--fx-bg-muted",
+      "--fx-bg-surface",
+      "--fx-border-color-default",
+      "--fx-border-color-focus",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-control-h-sm",
+      "--fx-ease-standard",
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-font-weight-semibold",
+      "--fx-motion-fast",
+      "--fx-motion-instant",
+      "--fx-motion-press",
+      "--fx-radius-circle",
+      "--fx-space-1",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-6",
+      "--fx-text-brand",
+      "--fx-text-secondary"
+    ],
+    "since": "0.24.0",
+    "updated": "0.24.0",
+    "changes": [
+      {
+        "version": "0.24.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Reaksiyalar paneli"
+          }
+        ]
+      }
+    ]
+  }
+}

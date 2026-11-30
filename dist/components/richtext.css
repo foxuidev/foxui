@@ -1,0 +1,21 @@
+@layer fx.components {
+  
+  .fx-richtext { display: grid; border: var(--fx-border-width-default) solid var(--fx-border-color-field); border-radius: var(--fx-radius-surface); background: var(--fx-bg-field); overflow: hidden; }
+  .fx-richtext:focus-within { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: calc(var(--fx-border-width-default) * -1); }
+  .fx-richtext__bar { border: 0; border-block-end: var(--fx-border-width-default) solid var(--fx-border-color-default); border-radius: 0; background: var(--fx-bg-subtle); }
+  .fx-richtext__bar .fx-btn { min-inline-size: var(--fx-control-h-sm); font-weight: var(--fx-font-weight-semibold); }
+  .fx-richtext__bar .fx-btn[aria-pressed="true"] { background: var(--fx-bg-brand-subtle); color: var(--fx-text-brand); }
+  .fx-richtext__bar [data-cmd="italic"] { font-style: italic; }
+  .fx-richtext__bar [data-cmd="underline"] { text-decoration: underline; }
+  .fx-richtext__bar [data-cmd="strikeThrough"] { text-decoration: line-through; }
+  .fx-richtext__body { min-block-size: calc(var(--fx-control-h-lg) * 3); padding: var(--fx-space-4); color: var(--fx-text-primary); font-size: var(--fx-font-size-md); line-height: 1.6; outline: none; overflow-wrap: anywhere; }
+  .fx-richtext__body:empty::before { content: attr(data-placeholder); color: var(--fx-text-tertiary); pointer-events: none; }
+  .fx-richtext__body > :first-child { margin-block-start: 0; }
+  .fx-richtext__body > :last-child { margin-block-end: 0; }
+  .fx-richtext__body h2 { font-size: var(--fx-font-size-lg); font-weight: var(--fx-font-weight-semibold); margin-block: var(--fx-space-3) var(--fx-space-2); }
+  .fx-richtext__body p { margin-block: 0 var(--fx-space-2); }
+  .fx-richtext__body ul, .fx-richtext__body ol { margin-block: 0 var(--fx-space-2); padding-inline-start: var(--fx-space-6); }
+  .fx-richtext__body a { color: var(--fx-text-brand); text-decoration: underline; }
+  .fx-richtext__foot { display: flex; justify-content: space-between; gap: var(--fx-space-3); padding: var(--fx-space-2) var(--fx-space-4); border-block-start: var(--fx-border-width-default) solid var(--fx-border-color-default); color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); }
+  .fx-richtext[data-disabled] { opacity: 0.5; pointer-events: none; }
+}

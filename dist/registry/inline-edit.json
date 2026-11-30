@@ -1,0 +1,123 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "inline-edit",
+  "type": "registry:style",
+  "title": "Joyida tahrir",
+  "description": "Matn oddiy körinadi; bosilsa yoki Enter bosilsa maydonga aylanadi. Enter yoki fokus ketişi — saqlaydi (qisqa yoritiş), Esc — bekor qiladi. Sarlavha, nom, yorliq uçun.",
+  "files": [
+    {
+      "path": "foxui/inline-edit.css",
+      "type": "registry:file",
+      "target": "foxui/inline-edit.css",
+      "content": "@layer fx.components {\n  \n  .fx-inline-edit { display: inline-flex; align-items: center; max-inline-size: 100%; }\n  .fx-inline-edit__view { display: inline-flex; inline-size: max-content; align-items: center; gap: var(--fx-space-2); min-block-size: var(--fx-control-h-sm); max-inline-size: 100%; padding: 0 var(--fx-space-2); margin-inline: calc(var(--fx-space-2) * -1); border: var(--fx-border-width-default) solid transparent; border-radius: var(--fx-radius-control); background: transparent; color: inherit; font: inherit; text-align: start; cursor: text; transition: background-color var(--fx-motion-fast) var(--fx-ease-standard), border-color var(--fx-motion-fast) var(--fx-ease-standard); }\n  .fx-inline-edit__view:hover { background: var(--fx-bg-subtle); border-color: var(--fx-border-color-default); }\n  .fx-inline-edit__view:active { background: var(--fx-bg-muted); }\n  .fx-inline-edit__view:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); }\n  .fx-inline-edit__view::after { content: \"\"; flex: none; inline-size: var(--fx-size-icon-sm); block-size: var(--fx-size-icon-sm); background: var(--fx-text-tertiary); opacity: 0; mask: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M10.5 3.5l2 2M3 13l.5-2.5 7-7 2 2-7 7z' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E\") center / contain no-repeat; transition: opacity var(--fx-motion-fast) var(--fx-ease-standard); }\n  .fx-inline-edit__view:is(:hover, :focus-visible)::after { opacity: 1; }\n  .fx-inline-edit__view[data-empty] { color: var(--fx-text-tertiary); }\n  .fx-inline-edit__view[hidden], .fx-inline-edit__input[hidden] { display: none; }\n  .fx-inline-edit__input { inline-size: auto; min-inline-size: calc(var(--fx-space-12) * 3); }\n  .fx-inline-edit[data-saved] .fx-inline-edit__view { animation: fx-inline-saved var(--fx-motion-slower) var(--fx-ease-standard); }\n  @keyframes fx-inline-saved { 0% { background: var(--fx-bg-brand-subtle); } 100% { background: transparent; } }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<h3 class=\"fx-heading\" style=\"margin:0\"><span class=\"fx-inline-edit\" data-fx-inlineedit data-placeholder=\"Nom qöşing\">\n  <button type=\"button\" class=\"fx-inline-edit__view\" aria-label=\"Loyiha nomini tahrirlaş\">Çorsu Market — yangi sayt</button>\n  <input class=\"fx-input fx-inline-edit__input\" aria-label=\"Loyiha nomi\" value=\"Chorsu Market — yangi sayt\" required hidden>\n</span></h3>\n<p><span class=\"fx-inline-edit\" data-fx-inlineedit data-placeholder=\"Izoh qöşing\"><button type=\"button\" class=\"fx-inline-edit__view\" data-empty aria-label=\"Izohni tahrirlaş\">Izoh qöşing</button><input class=\"fx-input fx-inline-edit__input\" aria-label=\"Izoh\" hidden></span></p>",
+    "dont": [
+      "Majburiy maydonni böş qoldirib saqlamang — required bölsa eski qiymat qaytadi.",
+      "Köp maydonli forma uçun emas — oddiy forma."
+    ],
+    "a11y": "Köriniş — tugma (aria-label «…ni tahrirlaş»), tahrirda input aria-label bilan. Saqlanganda/Esc dan keyin fokus tugmaga qaytadi.",
+    "qisqa": "Sarlavha yoki nomni bosib, uni turgan joyida tahrirlaşga imkon beradi.",
+    "category": "input",
+    "layer": "molecule",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Sarlavha, nom yoki izohni sahifadan çiqmasdan tez özgartiriş."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Köp maydonli tahrir",
+        "use": "input"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-inline-edit",
+        "required": true
+      },
+      {
+        "part": "view",
+        "selector": ".fx-inline-edit__view",
+        "required": true
+      },
+      {
+        "part": "input",
+        "selector": ".fx-inline-edit__input",
+        "required": true
+      }
+    ],
+    "options": {},
+    "states": [
+      {
+        "name": "empty",
+        "trigger": "attribute",
+        "selector": "[data-empty]"
+      },
+      {
+        "name": "saved",
+        "trigger": "attribute",
+        "selector": "[data-saved]"
+      },
+      {
+        "name": "focus",
+        "trigger": "interaction",
+        "selector": ":focus-visible"
+      }
+    ],
+    "accessibility": {
+      "apg": null,
+      "role": "button",
+      "keyboard": [
+        {
+          "keys": "Enter, Space",
+          "action": "Tahrirni oçadi"
+        },
+        {
+          "keys": "Enter (maydonda)",
+          "action": "Saqlaydi"
+        },
+        {
+          "keys": "Esc",
+          "action": "Bekor qiladi"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-brand-subtle",
+      "--fx-bg-muted",
+      "--fx-bg-subtle",
+      "--fx-border-color-default",
+      "--fx-border-color-focus",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-control-h-sm",
+      "--fx-ease-standard",
+      "--fx-motion-fast",
+      "--fx-motion-slower",
+      "--fx-radius-control",
+      "--fx-size-icon-sm",
+      "--fx-space-12",
+      "--fx-space-2",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.23.0",
+    "updated": "0.23.0",
+    "changes": [
+      {
+        "version": "0.23.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Joyida tahrir"
+          }
+        ]
+      }
+    ]
+  }
+}

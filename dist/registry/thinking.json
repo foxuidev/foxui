@@ -1,0 +1,85 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "thinking",
+  "type": "registry:style",
+  "title": "Öylayapti (shimmer) va oqim kursori",
+  "description": "Javob hali boşlanmaganda «Öylayapti…» yozuvi (mavjud .fx-shimmer-text yaltiraşi) uçqun ikon bilan; oqim matni oxirida miltillovçi kursor ▍. Yakunda kursor olib taşlanadi.",
+  "files": [
+    {
+      "path": "foxui/thinking.css",
+      "type": "registry:file",
+      "target": "foxui/thinking.css",
+      "content": "@layer fx.components {\n  \n  .fx-thinking { display: inline-flex; align-items: center; gap: var(--fx-space-2); color: var(--fx-text-tertiary); font-size: var(--fx-font-size-sm); }\n  .fx-thinking > svg { flex: none; inline-size: var(--fx-size-icon-sm); block-size: var(--fx-size-icon-sm); fill: none; stroke: var(--fx-text-brand); stroke-width: 2; stroke-linejoin: round; animation: fx-pulse var(--fx-duration-pulse) var(--fx-ease-standard) infinite; }\n  .fx-thinking__caret { display: inline-block; inline-size: var(--fx-space-2); block-size: 1.1em; margin-inline-start: var(--fx-space-1); vertical-align: text-bottom; background: var(--fx-text-brand); animation: fx-caret-blink var(--fx-duration-pulse) steps(1, end) infinite; }\n  @keyframes fx-caret-blink { 50% { opacity: 0; } }\n  @media (prefers-reduced-motion: reduce) { .fx-thinking > svg, .fx-thinking__caret { animation: none; } }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<span class=\"fx-thinking\" role=\"status\"><svg data-fx-icon=\"spark\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z\"/></svg><span class=\"fx-shimmer-text\">Öylayapti…</span></span>\n<p>Oktabr tuşumi 1 284 500 000 söm böldi, ötgan oyga nisbatan 12,4 % ösiş<span class=\"fx-thinking__caret\" aria-hidden=\"true\"></span></p>",
+    "dont": [
+      "Yaltiraşni butun javob matniga qöymang — faqat «Öylayapti…» yorliğiga.",
+      "Kursorni javob tugagaç qoldirmang — olib taşlang.",
+      "Yaltiraş holatini yolğiz rangga tayantirmang — doim matn («Öylayapti…») yozing."
+    ],
+    "a11y": "Ildiz role=\"status\" — «Öylayapti…» bir marta e'lon qilinadi; kursor aria-hidden. Reduced-motion'da yaltiraş va miltillaş öçadi (yozuv oddiy xira matn).",
+    "qisqa": "AI javob tayyorlayotganini va matn hali yozilayotganini harakatlanuvçi belgi bilan bildiradi.",
+    "category": "feedback",
+    "layer": "primitive",
+    "implementation": "css",
+    "whenToUse": [
+      "AI javob yozilişidan oldingi kutiş.",
+      "Oqimli matn oxirida “hali yozilyapti” belgisi."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Odam yozayotganini körsatiş (uç nuqta)",
+        "use": "message"
+      },
+      {
+        "text": "Uzoq jarayon, qadamlar bilan",
+        "use": "trace"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-thinking",
+        "required": true
+      },
+      {
+        "part": "caret",
+        "selector": ".fx-thinking__caret"
+      }
+    ],
+    "options": {},
+    "states": [],
+    "accessibility": {
+      "role": "status",
+      "keyboard": []
+    },
+    "tokens": [
+      "--fx-duration-pulse",
+      "--fx-ease-standard",
+      "--fx-font-size-sm",
+      "--fx-size-icon-sm",
+      "--fx-space-1",
+      "--fx-space-2",
+      "--fx-text-brand",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.23.0",
+    "updated": "0.23.0",
+    "changes": [
+      {
+        "version": "0.23.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "«Öylayapti…» shimmer va oqim kursori"
+          }
+        ]
+      }
+    ]
+  }
+}

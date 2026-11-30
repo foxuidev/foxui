@@ -1,0 +1,288 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "avatar",
+  "type": "registry:style",
+  "title": "Avatar",
+  "description": "Kvadrat avatar: ikki harf yoki surat, 6 toifa rangi, 3 ölçam (sm 22 · md 36 · lg 56), ixtiyoriy holat nuqtasi (active — puls, waiting, stopped, idle). Yoy = ölçam × 0,28. Guruh: .fx-avatar-group (ustma-ust, kesim yuza rangida), oxirida data-more bilan «+N». Kengaytma: xs · xl · 2xl ölçam; guruh hoverda yoyiladi (data-spread), tör (data-layout=grid), data-max; “+N” — <button>; surat zanjiri (img + onerror yaşiriş → .fx-avatar__fallback initsial/ikon); .fx-avatar__badge (✓/logotip); data-editable + .fx-avatar__edit.",
+  "files": [
+    {
+      "path": "foxui/avatar.css",
+      "type": "registry:file",
+      "target": "foxui/avatar.css",
+      "content": "@layer fx.components {\n  \n  .fx-avatar {\n    --_s: var(--fx-size-avatar-md);\n    --fx-avatar-ring: var(--fx-bg-surface); \n    position: relative;\n    flex: none;\n    display: inline-grid;\n    place-items: center;\n    inline-size: var(--_s);\n    block-size: var(--_s);\n    border-radius: calc(var(--_s) * var(--fx-radius-avatar-ratio));\n    background: var(--fx-bg-category-blue);\n    color: var(--fx-text-on-category);\n    font-size: var(--fx-font-size-xs);\n    font-weight: var(--fx-font-weight-semibold);\n    line-height: 1;\n    user-select: none;\n  }\n  .fx-avatar[data-size=\"sm\"] { --_s: var(--fx-size-avatar-sm); font-size: calc(var(--fx-font-size-xs) * 0.75); }\n  .fx-avatar[data-size=\"lg\"] { --_s: var(--fx-size-avatar-lg); font-size: var(--fx-font-size-lg); }\n  \n  :is(.fx-chip, .fx-option, .fx-btn, .fx-nav__item, .fx-combobox) .fx-avatar { border-radius: calc(var(--_s) * max(var(--fx-radius-avatar-ratio), var(--fx-knob-pill) * 0.5)); }\n  .fx-avatar > img { inline-size: 100%; block-size: 100%; object-fit: cover; border-radius: inherit; }\n  .fx-avatar[data-color=\"yellow\"] { background: var(--fx-bg-category-yellow); }\n  .fx-avatar[data-color=\"pink\"] { background: var(--fx-bg-category-pink); }\n  .fx-avatar[data-color=\"blue\"] { background: var(--fx-bg-category-blue); }\n  .fx-avatar[data-color=\"coral\"] { background: var(--fx-bg-category-coral); }\n  .fx-avatar[data-color=\"green\"] { background: var(--fx-bg-category-green); }\n  .fx-avatar[data-color=\"purple\"] { background: var(--fx-bg-category-purple); }\n  \n  .fx-avatar[data-status]::after {\n    content: \"\";\n    position: absolute;\n    inset-inline-end: calc(var(--fx-border-width-focus) * -1);\n    inset-block-end: calc(var(--fx-border-width-focus) * -1);\n    inline-size: var(--fx-size-status-dot);\n    block-size: var(--fx-size-status-dot);\n    box-sizing: border-box;\n    border-radius: var(--fx-radius-circle);\n    border: var(--fx-border-width-focus) solid var(--fx-avatar-ring);\n    background: var(--fx-border-color-strong);\n  }\n  .fx-avatar[data-size=\"sm\"][data-status]::after { inline-size: var(--fx-size-status-dot-sm); block-size: var(--fx-size-status-dot-sm); }\n  .fx-avatar[data-status=\"active\"]::after { background: var(--fx-fg-success); animation: fx-pulse var(--fx-duration-pulse) var(--fx-ease-standard) infinite; }\n  .fx-avatar[data-status=\"waiting\"]::after { background: var(--fx-fg-warning); }\n  .fx-avatar[data-status=\"stopped\"]::after { background: var(--fx-fg-error); }\n  @media (prefers-reduced-motion: reduce) { .fx-avatar[data-status]::after { animation: none; } }\n  \n  .fx-avatar-group { display: inline-flex; align-items: center; }\n  .fx-avatar-group > .fx-avatar { outline: var(--fx-border-width-focus) solid var(--fx-avatar-ring); }\n  .fx-avatar-group > .fx-avatar + .fx-avatar { margin-inline-start: calc(var(--fx-space-2) * -1); }\n  .fx-avatar[data-more] { background: var(--fx-bg-muted); color: var(--fx-text-secondary); }\n  \n  .fx-avatar[data-size=\"xs\"] { --_s: var(--fx-size-icon-sm); font-size: calc(var(--fx-font-size-xs) * 0.75); letter-spacing: -0.02em; } \n  .fx-avatar[data-size=\"xs\"][data-status]::after { inline-size: calc(var(--fx-size-status-dot-sm) * 0.6); block-size: calc(var(--fx-size-status-dot-sm) * 0.6); border-width: calc(var(--fx-border-width-focus) / 2); }\n  .fx-avatar[data-size=\"xl\"] { --_s: calc(var(--fx-size-avatar-lg) * 1.5); font-size: var(--fx-font-size-xl); }\n  .fx-avatar[data-size=\"2xl\"] { --_s: calc(var(--fx-size-avatar-lg) * 2); font-size: var(--fx-font-size-display-sm); }\n  :is(.fx-avatar[data-size=\"xl\"], .fx-avatar[data-size=\"2xl\"])[data-status]::after { inline-size: var(--fx-size-icon-sm); block-size: var(--fx-size-icon-sm); }\n  \n  .fx-avatar-group > .fx-avatar + .fx-avatar { transition: margin var(--fx-motion-base) var(--fx-ease-standard); }\n  .fx-avatar-group[data-spread]:is(:hover, :focus-within) > .fx-avatar + .fx-avatar { margin-inline-start: var(--fx-space-1); }\n  .fx-avatar-group[data-layout=\"grid\"] { flex-wrap: wrap; gap: var(--fx-space-2); }\n  .fx-avatar-group[data-layout=\"grid\"] > .fx-avatar + .fx-avatar { margin-inline-start: 0; }\n  .fx-avatar-group[data-layout=\"grid\"] > .fx-avatar { outline: 0; }\n  .fx-avatar-group[data-max=\"3\"] > .fx-avatar:nth-child(n + 4):not([data-more]),\n  .fx-avatar-group[data-max=\"4\"] > .fx-avatar:nth-child(n + 5):not([data-more]),\n  .fx-avatar-group[data-max=\"5\"] > .fx-avatar:nth-child(n + 6):not([data-more]),\n  .fx-avatar-group[data-max=\"6\"] > .fx-avatar:nth-child(n + 7):not([data-more]) { display: none; }\n  \n  button.fx-avatar[data-more] { padding: 0; border: 0; font-family: inherit; cursor: pointer; transition: background-color var(--fx-motion-fast) var(--fx-ease-standard), scale var(--fx-motion-instant) var(--fx-ease-standard); }\n  button.fx-avatar[data-more]:hover { background: var(--fx-bg-subtle); color: var(--fx-text-primary); }\n  button.fx-avatar[data-more]:active { scale: var(--fx-motion-press); }\n  button.fx-avatar[data-more]:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); }\n  \n  .fx-avatar:has(> .fx-avatar__fallback) > :is(img, .fx-avatar__fallback) { grid-area: 1 / 1; }\n  .fx-avatar__fallback { display: grid; place-items: center; inline-size: 100%; block-size: 100%; }\n  .fx-avatar__fallback > svg { inline-size: 55%; block-size: 55%; }\n  \n  .fx-avatar__fallback[data-person] { place-items: end center; overflow: hidden; border-radius: inherit; color: var(--fx-color-neutral-900); }\n  .fx-avatar__fallback[data-person] > svg { inline-size: 82%; block-size: 82%; margin-block-end: -2%; }\n  \n  .fx-avatar[data-tone=\"muted\"] { background: var(--fx-bg-muted); outline: var(--fx-border-width-default) solid var(--fx-border-color-strong); outline-offset: calc(var(--fx-border-width-default) * -1); }\n  .fx-avatar[data-tone=\"muted\"] > .fx-avatar__fallback[data-person] { color: var(--fx-text-secondary); }\n  \n  .fx-avatar__badge { position: absolute; inset-block-start: calc(var(--fx-border-width-focus) * -1); inset-inline-end: calc(var(--fx-border-width-focus) * -1); display: grid; place-items: center; box-sizing: border-box; inline-size: max(var(--fx-size-status-dot), 38%); block-size: max(var(--fx-size-status-dot), 38%); border: var(--fx-border-width-focus) solid var(--fx-avatar-ring); border-radius: var(--fx-radius-circle); background: var(--fx-bg-brand-solid); color: var(--fx-text-on-brand); overflow: hidden; line-height: 1; }\n  .fx-avatar__badge > :is(svg, img) { inline-size: 70%; block-size: 70%; object-fit: cover; }\n  \n  .fx-avatar[data-editable] { cursor: pointer; overflow: hidden; }\n  .fx-avatar__edit { position: absolute; inset: 0; display: grid; place-items: center; border-radius: inherit; background: color-mix(in oklab, var(--fx-text-primary) 55%, transparent); color: var(--fx-bg-surface); font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-semibold); opacity: 0; transition: opacity var(--fx-motion-fast) var(--fx-ease-standard); }\n  .fx-avatar__edit > svg { inline-size: 40%; block-size: 40%; }\n  .fx-avatar[data-editable]:is(:hover, :focus-visible, :focus-within) > .fx-avatar__edit { opacity: 1; }\n  .fx-avatar[data-editable]:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); }\n  .fx-avatar[data-editable]:has(:focus-visible) { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); }\n  \n  @media (hover: none) { .fx-avatar[data-editable] > .fx-avatar__edit { opacity: 1; inset-block-start: auto; padding-block: calc(var(--fx-space-1) / 2); border-radius: 0; background: color-mix(in oklab, var(--fx-text-primary) 78%, transparent); } }\n  \n  @media (forced-colors: active) {\n    .fx-avatar { border: var(--fx-border-width-default) solid ButtonText; forced-color-adjust: none; background: Canvas; color: CanvasText; }\n    .fx-avatar[data-status]::after { background: Highlight; border-color: Canvas; }\n    .fx-avatar__badge { background: Highlight; color: HighlightText; }\n  }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<span class=\"fx-avatar\" data-color=\"yellow\" role=\"img\" aria-label=\"Guli\">GU</span>\n<span class=\"fx-avatar\" data-color=\"purple\" data-status=\"active\" role=\"img\" aria-label=\"Mister Fox, işlayapti\">MF</span>\n<span class=\"fx-avatar\" data-size=\"lg\" data-color=\"green\" data-status=\"waiting\" role=\"img\" aria-label=\"Tadqiqotçi, kutyapti\">TQ</span>\n<span class=\"fx-avatar\" data-size=\"sm\" data-color=\"coral\" data-status=\"stopped\" role=\"img\" aria-label=\"Bot, töxtagan\">BT</span>\n<span class=\"fx-avatar-group\" role=\"group\" aria-label=\"5 iştirokçi\"><span class=\"fx-avatar\" data-color=\"yellow\" role=\"img\" aria-label=\"Guli\">GU</span><span class=\"fx-avatar\" data-color=\"purple\" role=\"img\" aria-label=\"Mister Fox\">MF</span><span class=\"fx-avatar\" data-color=\"green\" role=\"img\" aria-label=\"Tadqiqotçi\">TQ</span><span class=\"fx-avatar\" data-more role=\"img\" aria-label=\"yana 2\">+2</span></span>\n<label class=\"fx-avatar\" data-size=\"xl\" data-color=\"green\" data-editable><span class=\"fx-avatar__fallback\" aria-hidden=\"true\">DL</span><img src=\"/yoq.jpg\" alt=\"\" onerror=\"this.hidden=true\"><span class=\"fx-avatar__edit\" aria-hidden=\"true\">Özgartiriş</span><input class=\"fx-sr-only\" type=\"file\" accept=\"image/*\" aria-label=\"Dilnoza suratini özgartiriş\"></label>\n<span class=\"fx-avatar\" data-color=\"blue\" role=\"img\" aria-label=\"Aziz, tasdiqlangan\"><span class=\"fx-avatar__fallback\">AZ</span><span class=\"fx-avatar__badge\" aria-hidden=\"true\">✓</span></span>\n<span class=\"fx-avatar-group\" data-spread data-max=\"3\" role=\"group\" aria-label=\"6 iştirokçi\"><span class=\"fx-avatar\" data-color=\"yellow\" role=\"img\" aria-label=\"Guli\">GU</span><span class=\"fx-avatar\" data-color=\"purple\" role=\"img\" aria-label=\"Mister Fox\">MF</span><span class=\"fx-avatar\" data-color=\"green\" role=\"img\" aria-label=\"Tadqiqotçi\">TQ</span><span class=\"fx-avatar\" data-color=\"pink\" role=\"img\" aria-label=\"Sardor\">SR</span><button type=\"button\" class=\"fx-avatar\" data-more aria-label=\"Yana 3 kişini körsatiş\">+3</button></span>\n<span class=\"fx-avatar\" data-color=\"blue\" role=\"img\" aria-label=\"Alisher Navoiy\"><span class=\"fx-avatar__fallback\" data-person><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-person\"/></svg></span></span>\n<span class=\"fx-avatar\" data-tone=\"muted\" role=\"img\" aria-label=\"Marie Curie, tarixiy shaxs\"><span class=\"fx-avatar__fallback\" data-person><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-person\"/></svg></span></span>",
+    "dont": [
+      "Holatni faqat nuqta rangi bilan bildirmang — aria-label yoki yonidagi matnda holat söz bilan bölsin.",
+      "Avatarga öz rangingizni bermang — faqat data-color (6 toifa rangi).",
+      "Kulrang avatar va gradient qilmang."
+    ],
+    "a11y": "role=\"img\" + aria-label (ism va holat). Puls prefers-reduced-motion'da töxtaydi. Rangli fonda matn — --fx-text-on-category.",
+    "qisqa": "Odamni surati yoki ismining boş harflari bilan tanitadi. Yonida joriy holati ham körinişi mumkin.",
+    "category": "display",
+    "layer": "molecule",
+    "implementation": "css",
+    "whenToUse": [
+      "Odam yoki agentni ikki harf yoki surat bilan körsatiş."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Logotip",
+        "use": "img"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-avatar",
+        "required": true
+      },
+      {
+        "part": "group",
+        "selector": ".fx-avatar-group"
+      },
+      {
+        "part": "more",
+        "selector": ".fx-avatar[data-more]"
+      },
+      {
+        "part": "fallback",
+        "selector": ".fx-avatar__fallback"
+      },
+      {
+        "part": "badge",
+        "selector": ".fx-avatar__badge"
+      },
+      {
+        "part": "edit",
+        "selector": ".fx-avatar__edit"
+      }
+    ],
+    "options": {
+      "color": {
+        "attr": "data-color",
+        "default": "blue",
+        "values": [
+          {
+            "value": "yellow"
+          },
+          {
+            "value": "pink"
+          },
+          {
+            "value": "blue"
+          },
+          {
+            "value": "coral"
+          },
+          {
+            "value": "green"
+          },
+          {
+            "value": "purple"
+          }
+        ]
+      },
+      "size": {
+        "attr": "data-size",
+        "default": "md",
+        "values": [
+          {
+            "value": "sm"
+          },
+          {
+            "value": "md"
+          },
+          {
+            "value": "lg"
+          },
+          {
+            "value": "xs"
+          },
+          {
+            "value": "xl"
+          },
+          {
+            "value": "2xl"
+          }
+        ]
+      },
+      "status": {
+        "attr": "data-status",
+        "default": null,
+        "values": [
+          {
+            "value": "active"
+          },
+          {
+            "value": "waiting"
+          },
+          {
+            "value": "stopped"
+          },
+          {
+            "value": "idle",
+            "note": "Alohida rangsiz — umumiy [data-status] nuqtasi (xira).",
+            "selector": "[data-status]"
+          }
+        ]
+      },
+      "spread": {
+        "attr": "data-spread",
+        "default": null,
+        "values": [
+          {
+            "value": "true",
+            "selector": ".fx-avatar-group[data-spread]"
+          }
+        ]
+      },
+      "layout": {
+        "attr": "data-layout",
+        "default": null,
+        "values": [
+          {
+            "value": "grid"
+          }
+        ]
+      },
+      "max": {
+        "attr": "data-max",
+        "default": null,
+        "values": [
+          {
+            "value": "3"
+          },
+          {
+            "value": "4"
+          },
+          {
+            "value": "5"
+          },
+          {
+            "value": "6"
+          }
+        ]
+      },
+      "editable": {
+        "attr": "data-editable",
+        "default": null,
+        "values": [
+          {
+            "value": "true",
+            "selector": "[data-editable]"
+          }
+        ]
+      }
+    },
+    "states": [],
+    "cssProperties": [
+      {
+        "name": "--fx-avatar-ring",
+        "type": "<color>",
+        "note": "Holat nuqtasi halqasi — avatar turgan yuza"
+      }
+    ],
+    "accessibility": {
+      "role": "img",
+      "keyboard": [],
+      "aria": [
+        "aria-label: ism va holat."
+      ]
+    },
+    "tokens": [
+      "--fx-bg-brand-solid",
+      "--fx-bg-category-blue",
+      "--fx-bg-category-coral",
+      "--fx-bg-category-green",
+      "--fx-bg-category-pink",
+      "--fx-bg-category-purple",
+      "--fx-bg-category-yellow",
+      "--fx-bg-muted",
+      "--fx-bg-subtle",
+      "--fx-bg-surface",
+      "--fx-border-color-focus",
+      "--fx-border-color-strong",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-color-neutral-900",
+      "--fx-duration-pulse",
+      "--fx-ease-standard",
+      "--fx-fg-error",
+      "--fx-fg-success",
+      "--fx-fg-warning",
+      "--fx-font-size-display-sm",
+      "--fx-font-size-lg",
+      "--fx-font-size-xl",
+      "--fx-font-size-xs",
+      "--fx-font-weight-semibold",
+      "--fx-knob-pill",
+      "--fx-motion-base",
+      "--fx-motion-fast",
+      "--fx-motion-instant",
+      "--fx-motion-press",
+      "--fx-radius-avatar-ratio",
+      "--fx-radius-circle",
+      "--fx-size-avatar-lg",
+      "--fx-size-avatar-md",
+      "--fx-size-avatar-sm",
+      "--fx-size-icon-sm",
+      "--fx-size-status-dot",
+      "--fx-size-status-dot-sm",
+      "--fx-space-1",
+      "--fx-space-2",
+      "--fx-text-on-brand",
+      "--fx-text-on-category",
+      "--fx-text-primary",
+      "--fx-text-secondary"
+    ],
+    "since": "0.2.0",
+    "updated": "0.206.1",
+    "changes": [
+      {
+        "version": "0.206.1",
+        "date": "2026-11-22",
+        "items": [
+          {
+            "type": "fixed",
+            "text": "Tahrirlanadigan avatar sensorli ekranda: «Özgartiriş» endi pastki tasmada, boş harflar ustiga tuşmaydi."
+          }
+        ]
+      },
+      {
+        "version": "0.59.2",
+        "date": "2026-10-20",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Avatar: chip, röyxat bandi, tugma, nav bandi va combobox içida Aylana uslubida töliq doira (kapsulaga hamohang); boşqa uslublarda kvadrat qoladi"
+          }
+        ]
+      },
+      {
+        "version": "0.8.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Avatar guruhi — ustma-ust, oxirida «+N»"
+          }
+        ]
+      },
+      {
+        "version": "0.2.0",
+        "date": "2026-10-16",
+        "items": [
+          {
+            "type": "new",
+            "text": "Avatar — kvadrat, 3 ölçam, 6 rang, holat nuqtasi (active puls · waiting · stopped · idle)"
+          }
+        ]
+      }
+    ]
+  }
+}

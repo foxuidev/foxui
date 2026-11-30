@@ -1,0 +1,36 @@
+@layer fx.components {
+  
+  [data-fx-tilt] {
+    --fx-tilt-x: 0deg;
+    --fx-tilt-y: 0deg;
+    --fx-tilt-gx: 50%;
+    --fx-tilt-gy: 50%;
+    --_lift: 0;
+    --_persp: calc(var(--fx-space-12) * 20);
+    transform: perspective(var(--_persp)) rotateX(var(--fx-tilt-x)) rotateY(var(--fx-tilt-y));
+    transform-style: preserve-3d;
+    transition: transform var(--fx-motion-slower) var(--fx-ease-spring), box-shadow var(--fx-motion-base) var(--fx-ease-standard);
+    will-change: transform;
+  }
+  [data-fx-tilt][data-tilting] { --_lift: 1; transition: transform var(--fx-motion-fast) var(--fx-ease-standard), box-shadow var(--fx-motion-base) var(--fx-ease-standard); box-shadow: var(--fx-shadow-lg); }
+  
+  [data-fx-tilt] [data-depth] { transform: translateZ(calc(var(--fx-space-4) * var(--_lift))); transition: transform var(--fx-motion-slow) var(--fx-ease-spring); }
+  [data-fx-tilt] [data-depth="2"] { transform: translateZ(calc(var(--fx-space-8) * var(--_lift))); }
+  [data-fx-tilt] [data-depth="3"] { transform: translateZ(calc(var(--fx-space-12) * var(--_lift))); }
+  
+  [data-fx-tilt="glare"] { position: relative; isolation: isolate; }
+  [data-fx-tilt="glare"]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+    background: radial-gradient(circle at var(--fx-tilt-gx) var(--fx-tilt-gy), color-mix(in oklab, var(--fx-bg-static-light) 55%, transparent), transparent 60%);
+    mix-blend-mode: soft-light;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--fx-motion-base) var(--fx-ease-standard);
+  }
+  [data-fx-tilt="glare"][data-tilting]::after { opacity: 1; }
+  @media (forced-colors: active) { [data-fx-tilt] { transform: none; } [data-fx-tilt="glare"]::after { display: none; } }
+}

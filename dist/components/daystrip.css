@@ -1,0 +1,48 @@
+@layer fx.components {
+  
+  .fx-daystrip { display: grid; gap: var(--fx-space-2); inline-size: 100%; max-inline-size: calc(var(--fx-popover-width) * 1.75); color: var(--fx-text-primary); }
+  .fx-daystrip__head { display: flex; align-items: center; gap: var(--fx-space-2); }
+  .fx-daystrip__title { flex: 1; margin: 0; font-size: var(--fx-font-size-sm); font-weight: var(--fx-font-weight-semibold); }
+  .fx-daystrip__nav { display: grid; place-items: center; inline-size: var(--fx-control-h-sm); block-size: var(--fx-control-h-sm); padding: 0; border: 0; border-radius: var(--fx-radius-control); background: transparent; color: var(--fx-text-secondary); cursor: pointer; transition: background-color var(--fx-motion-fast) var(--fx-ease-standard), scale var(--fx-motion-instant) var(--fx-ease-standard); }
+  .fx-daystrip__nav:hover:not(:disabled) { background: var(--fx-bg-muted); color: var(--fx-text-primary); }
+  .fx-daystrip__nav:active:not(:disabled) { scale: var(--fx-motion-press); }
+  .fx-daystrip__nav:disabled { color: var(--fx-text-disabled); cursor: not-allowed; }
+  .fx-daystrip__nav > svg { inline-size: var(--fx-size-icon-md); block-size: var(--fx-size-icon-md); }
+  .fx-daystrip__days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--fx-space-1); }
+  .fx-daystrip__day {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: calc(var(--fx-space-1) / 2);
+    min-inline-size: 0;
+    padding: var(--fx-space-2) var(--fx-space-1);
+    border: var(--fx-border-width-default) solid var(--fx-border-color-default);
+    border-radius: var(--fx-radius-control);
+    background: var(--fx-bg-surface);
+    color: var(--fx-text-primary);
+    font: inherit;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    transition: background-color var(--fx-motion-fast) var(--fx-ease-standard), border-color var(--fx-motion-fast) var(--fx-ease-standard), scale var(--fx-motion-instant) var(--fx-ease-standard);
+  }
+  .fx-daystrip__day:hover:not([aria-checked="true"], [aria-disabled="true"]) { background: var(--fx-bg-muted); }
+  .fx-daystrip__day:active:not([aria-checked="true"], [aria-disabled="true"]) { background: var(--fx-bg-pressed); }
+  .fx-daystrip__day:active:not([aria-disabled="true"]) { scale: var(--fx-motion-press); }
+  .fx-daystrip__day:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-default); }
+  .fx-daystrip__dow { color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); }
+  .fx-daystrip__num { font-size: var(--fx-font-size-lg); font-weight: var(--fx-font-weight-semibold); line-height: var(--fx-line-height-tight); }
+  .fx-daystrip__sub { min-block-size: 1lh; color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); }
+  .fx-daystrip__day[data-today] { border-color: var(--fx-border-color-strong); border-width: var(--fx-border-width-focus); }
+  .fx-daystrip__day[data-today] .fx-daystrip__sub { color: var(--fx-text-brand); font-weight: var(--fx-font-weight-medium); }
+  
+  .fx-daystrip__day[data-mark]::after { content: ""; position: absolute; inset-block-start: var(--fx-space-1); inset-inline-end: var(--fx-space-1); inline-size: var(--fx-size-status-dot-sm); block-size: var(--fx-size-status-dot-sm); border-radius: var(--fx-radius-circle); background: var(--fx-fg-warning); }
+  .fx-daystrip__day[aria-checked="true"] { border-color: transparent; background: var(--fx-bg-brand-solid); color: var(--fx-text-on-brand); }
+  .fx-daystrip__day[aria-checked="true"] :is(.fx-daystrip__dow, .fx-daystrip__sub) { color: var(--fx-text-on-brand); }
+  .fx-daystrip__day[aria-checked="true"][data-mark]::after { background: var(--fx-text-on-brand); }
+  .fx-daystrip__day[aria-disabled="true"] { background: transparent; color: var(--fx-text-disabled); cursor: not-allowed; }
+  .fx-daystrip__day[aria-disabled="true"] .fx-daystrip__num { text-decoration: line-through; }
+  .fx-daystrip[data-size="sm"] .fx-daystrip__day { padding-block: var(--fx-space-1); }
+  .fx-daystrip[data-size="sm"] .fx-daystrip__num { font-size: var(--fx-font-size-md); }
+  .fx-daystrip[data-size="sm"] .fx-daystrip__sub { display: none; }
+  @media (forced-colors: active) { .fx-daystrip__day[aria-checked="true"] { forced-color-adjust: none; background: Highlight; color: HighlightText; } }
+}

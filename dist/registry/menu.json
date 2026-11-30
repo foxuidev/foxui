@@ -1,0 +1,238 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "menu",
+  "type": "registry:style",
+  "title": "Menyu",
+  "description": "Tugma ostida oçiladigan amallar röyxati: bandlar, guruh sarlavhasi, ajratgiç, tugmalar maslahati, xavfli band, belgilanadigan bandlar. Native popover + foxui.js (klaviatura). Içki menyu (→ bilan oçiladi) va menyu içida qidiruv ham bor. Moslaşuvçi (4.26): data-fx-adaptive — telefonda (< 640 px) pastki varaqqa aylanadi.",
+  "files": [
+    {
+      "path": "foxui/menu.css",
+      "type": "registry:file",
+      "target": "foxui/menu.css",
+      "content": "@layer fx.components {\n  \n  .fx-menu {\n    min-inline-size: calc(var(--fx-popover-width) * 0.6);\n    max-inline-size: min(100vw - var(--fx-space-8), var(--fx-popover-width));\n    margin: 0;\n    padding: var(--fx-space-1);\n    border: var(--fx-border-width-default) solid var(--fx-border-color-surface);\n    border-radius: var(--fx-radius-overlay);\n    background: var(--fx-bg-surface);\n    color: var(--fx-text-primary);\n    box-shadow: var(--fx-shadow-lg);\n    font-size: var(--fx-font-size-sm);\n    overflow: visible; \n  }\n  .fx-menu:popover-open { display: grid; gap: var(--fx-space-1); }\n  \n  .fx-menu { opacity: 0; scale: var(--fx-motion-scale-enter); translate: 0 calc(var(--fx-motion-shift-sm) * -1); transition: opacity var(--fx-motion-exit-fast) var(--fx-ease-exit), scale var(--fx-motion-exit-fast) var(--fx-ease-exit), translate var(--fx-motion-exit-fast) var(--fx-ease-exit), display var(--fx-motion-exit-fast) allow-discrete, overlay var(--fx-motion-exit-fast) allow-discrete; }\n  .fx-menu:popover-open { opacity: 1; scale: 1; translate: 0 0; transition-duration: var(--fx-motion-base); transition-timing-function: var(--fx-ease-enter); }\n  @starting-style { .fx-menu:popover-open { opacity: 0; scale: var(--fx-motion-scale-enter); translate: 0 calc(var(--fx-motion-shift-sm) * -1); } }\n  .fx-menu { transform-origin: top left; }\n  @supports (position-area: block-end) {\n    .fx-menu { inset: auto; position-area: block-end span-inline-end; position-try-fallbacks: flip-block, flip-inline; margin-block: var(--fx-space-1); }\n  }\n  \n  .fx-menu__form { display: contents; }\n  .fx-menu__item {\n    display: flex;\n    align-items: center;\n    gap: var(--fx-space-2);\n    min-block-size: calc(var(--fx-control-h-sm) - var(--fx-space-1));\n    padding-inline: var(--fx-space-3);\n    border: 0;\n    border-radius: var(--fx-radius-nav);\n    background: transparent;\n    color: inherit;\n    font: inherit;\n    text-align: start;\n    text-decoration: none;\n    cursor: pointer;\n  }\n  .fx-menu__item:hover, .fx-menu__item:focus-visible { background: var(--fx-bg-muted); outline: none; }\n  .fx-menu__item:active { background: var(--fx-bg-pressed); }\n  .fx-menu__item > svg { flex: none; inline-size: var(--fx-size-icon-sm); block-size: var(--fx-size-icon-sm); color: var(--fx-text-tertiary); }\n  .fx-menu__item[data-tone=\"danger\"] { color: var(--fx-text-error); }\n  .fx-menu__item[aria-disabled=\"true\"] { color: var(--fx-text-disabled); cursor: not-allowed; }\n  .fx-menu__item[aria-disabled=\"true\"]:hover { background: transparent; }\n  \n  .fx-menu__item[aria-checked]::after { content: \"\"; margin-inline-start: auto; inline-size: var(--fx-size-icon-sm); block-size: var(--fx-size-icon-sm); background: var(--fx-text-brand); mask: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5 6.5 11.5 12.5 4.5' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E\") center / contain no-repeat; opacity: 0; }\n  .fx-menu__item[aria-checked=\"true\"]::after { opacity: 1; }\n  .fx-menu__kbd { margin-inline-start: auto; color: var(--fx-text-tertiary); font-family: var(--fx-font-family-mono); font-size-adjust: var(--fx-font-adjust-mono); font-size: var(--fx-font-size-xs); }\n  .fx-menu__title { padding: var(--fx-space-2) var(--fx-space-3) var(--fx-space-1); color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-medium); }\n  .fx-menu__sep { block-size: var(--fx-border-width-default); margin: var(--fx-space-1) calc(var(--fx-space-1) * -1); border: 0; background: var(--fx-border-color-default); }\n  \n  .fx-menu__subwrap { position: relative; display: grid; }\n  .fx-menu__subwrap > .fx-menu__item[aria-haspopup=\"menu\"]::after { content: \"\"; margin-inline-start: auto; inline-size: var(--fx-size-icon-sm); block-size: var(--fx-size-icon-sm); background: var(--fx-text-tertiary); mask: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M6 3.5 10.5 8 6 12.5' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E\") center / contain no-repeat; }\n  .fx-menu__subwrap > .fx-menu__item[aria-expanded=\"true\"] { background: var(--fx-bg-muted); }\n  .fx-menu__sub { position: absolute; inset-block-start: calc(var(--fx-space-1) * -2); inset-inline-start: calc(100% + var(--fx-space-1)); z-index: 1; display: grid; gap: var(--fx-space-1); min-inline-size: calc(var(--fx-popover-width) * 0.6); padding: var(--fx-space-1); border: var(--fx-border-width-default) solid var(--fx-border-color-surface); border-radius: var(--fx-radius-overlay); background: var(--fx-bg-surface); box-shadow: var(--fx-shadow-lg); }\n  .fx-menu__sub[hidden] { display: none; }\n  .fx-menu__sub[data-flip] { inset-inline-start: auto; inset-inline-end: calc(100% + var(--fx-space-1)); }\n  \n  .fx-menu__search { box-sizing: border-box; inline-size: 100%; block-size: calc(var(--fx-control-h-sm) - var(--fx-space-1)); padding-inline: var(--fx-space-3); border: 0; border-block-end: var(--fx-border-width-default) solid var(--fx-border-color-default); border-radius: 0; background: transparent; color: inherit; font: inherit; }\n  .fx-menu__search:focus { outline: none; border-block-end-color: var(--fx-border-color-focus); }\n  .fx-menu__search::placeholder { color: var(--fx-text-tertiary); }\n  .fx-menu__empty { padding: var(--fx-space-4) var(--fx-space-3); color: var(--fx-text-tertiary); text-align: center; }\n  .fx-menu__empty[hidden], .fx-menu__item[hidden], .fx-menu__title[hidden], .fx-menu__sep[hidden], .fx-menu__subwrap[hidden] { display: none; }\n}\n@layer fx.components {\n  \n  @media (max-width: 599.98px) {\n    .fx-menu[data-fx-adaptive] { position: fixed; inset: auto 0 0 0; box-sizing: border-box; inline-size: 100%; max-inline-size: 100%; min-inline-size: 0; max-block-size: 85dvh; margin: 0; padding-block-end: calc(var(--fx-space-4) + env(safe-area-inset-bottom, 0px)); border-radius: var(--fx-radius-overlay) var(--fx-radius-overlay) 0 0; overflow: auto; position-area: none; position-try-fallbacks: none; translate: 0 100%; scale: 1; transform-origin: bottom center; }\n    .fx-menu[data-fx-adaptive]:popover-open { translate: 0 0; transition-timing-function: var(--fx-ease-sheet); transition-duration: var(--fx-motion-slow); }\n    @starting-style { .fx-menu[data-fx-adaptive]:popover-open { translate: 0 100%; } }\n    .fx-menu[data-fx-adaptive]::backdrop { background: color-mix(in oklab, var(--fx-bg-overlay) 40%, transparent); }\n    .fx-menu[data-fx-adaptive]::before { content: \"\"; display: block; inline-size: var(--fx-space-8); block-size: var(--fx-space-1); margin: 0 auto var(--fx-space-3); border-radius: var(--fx-radius-circle); background: var(--fx-border-color-strong); position: static; rotate: none; border: 0; }\n    .fx-menu[data-fx-adaptive] .fx-menu__item { min-block-size: var(--fx-size-touch-target); }\n  }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<button class=\"fx-btn\" popovertarget=\"m1\" aria-haspopup=\"menu\">Amallar</button>\n<div class=\"fx-menu\" id=\"m1\" role=\"menu\" popover data-fx-menu>\n  <button class=\"fx-menu__item\" role=\"menuitem\">Tahrirlaş <span class=\"fx-menu__kbd\">E</span></button>\n  <button class=\"fx-menu__item\" role=\"menuitem\">Nusxa oliş <span class=\"fx-menu__kbd\">Ctrl+D</span></button>\n  <hr class=\"fx-menu__sep\">\n  <div class=\"fx-menu__title\" role=\"presentation\">Köriniş</div>\n  <button class=\"fx-menu__item\" role=\"menuitemcheckbox\" aria-checked=\"true\">Ixçam</button>\n  <hr class=\"fx-menu__sep\">\n  <button class=\"fx-menu__item\" role=\"menuitem\" data-tone=\"danger\">Öçiriş</button>\n</div>\n<button class=\"fx-btn\" popovertarget=\"m2\" aria-haspopup=\"menu\">Içki menyu + qidiruv</button>\n<div class=\"fx-menu\" id=\"m2\" role=\"menu\" popover data-fx-menu>\n  <input class=\"fx-menu__search\" type=\"search\" placeholder=\"Amalni qidiring\" aria-label=\"Menyuda qidiriş\" autocomplete=\"off\">\n  <button class=\"fx-menu__item\" role=\"menuitem\">Oçiş</button>\n  <div class=\"fx-menu__subwrap\">\n    <button class=\"fx-menu__item\" role=\"menuitem\" aria-haspopup=\"menu\" aria-expanded=\"false\">Papkaga köçiriş</button>\n    <div class=\"fx-menu__sub\" role=\"menu\" hidden>\n      <button class=\"fx-menu__item\" role=\"menuitem\">Mijozlar</button>\n      <button class=\"fx-menu__item\" role=\"menuitem\">Arxiv</button>\n    </div>\n  </div>\n  <button class=\"fx-menu__item\" role=\"menuitem\">Nusxa oliş</button>\n  <p class=\"fx-menu__empty\" hidden>Heç narsa topilmadi</p>\n</div>\n<!-- Moslashuvchi (4.26): telefonda pastki varaq -->\n<button class=\"fx-btn\" popovertarget=\"m-adapt\" aria-haspopup=\"menu\">Amallar</button>\n<div class=\"fx-menu\" id=\"m-adapt\" role=\"menu\" popover data-fx-menu data-fx-adaptive>\n  <button class=\"fx-menu__item\" role=\"menuitem\">Tahrirlaş</button>\n  <button class=\"fx-menu__item\" role=\"menuitem\">Nusxa oliş</button>\n  <button class=\"fx-menu__item\" role=\"menuitem\" data-tone=\"danger\">Öçiriş</button>\n</div>",
+    "dont": [
+      "Menyuga forma yoki uzun matn qöymang — popover yoki dialog.",
+      "Bitta bandli menyu qilmang — oddiy tugma.",
+      "Içki menyuni ikki bosqiçdan çuqur qilmang — murakkab tanlov uçun dialog yoki buyruqlar oynasi.",
+      "Qidiruvni 7 tagaça bandli menyuga qöymang — keraksiz."
+    ],
+    "a11y": "Trigger: aria-haspopup=\"menu\"; bandlar role=\"menuitem\" / menuitemcheckbox / menuitemradio. Klaviatura foxui.js'da. Içki menyu: ota band aria-haspopup=\"menu\" + aria-expanded. Qidiruv: input menyu içida, ↓ bandlarga ötadi.",
+    "qisqa": "Tugma bosilganda şu joyda bajariş mumkin bölgan amallar röyxatini oçadi.",
+    "category": "overlay",
+    "layer": "compound",
+    "implementation": "js",
+    "whenToUse": [
+      "Qator amallari, «Yana» tugmasi, foydalanuvçi menyusi."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Sahifa navigatsiyasi",
+        "use": "nav"
+      },
+      {
+        "text": "Forma maydonida qiymat tanlaş",
+        "use": "select"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-menu",
+        "required": true
+      },
+      {
+        "part": "item",
+        "selector": ".fx-menu__item",
+        "required": true
+      },
+      {
+        "part": "kbd",
+        "selector": ".fx-menu__kbd"
+      },
+      {
+        "part": "title",
+        "selector": ".fx-menu__title"
+      },
+      {
+        "part": "separator",
+        "selector": ".fx-menu__sep"
+      },
+      {
+        "part": "submenu wrapper",
+        "selector": ".fx-menu__subwrap"
+      },
+      {
+        "part": "submenu",
+        "selector": ".fx-menu__sub"
+      },
+      {
+        "part": "search",
+        "selector": ".fx-menu__search"
+      },
+      {
+        "part": "empty",
+        "selector": ".fx-menu__empty"
+      }
+    ],
+    "options": {
+      "adaptive": {
+        "attr": "data-fx-adaptive",
+        "default": null,
+        "values": [
+          {
+            "value": "true",
+            "selector": "[data-fx-adaptive]",
+            "note": "telefonda pastki varaq"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "open",
+        "trigger": "attribute",
+        "selector": ":popover-open"
+      },
+      {
+        "name": "checked",
+        "trigger": "attribute",
+        "selector": "[aria-checked=\"true\"]"
+      },
+      {
+        "name": "disabled",
+        "trigger": "attribute",
+        "selector": "[aria-disabled=\"true\"]"
+      }
+    ],
+    "accessibility": {
+      "apg": "menu-button",
+      "role": "menu",
+      "keyboard": [
+        {
+          "keys": "Enter, Space, ↓",
+          "action": "Trigger: oçadi, birinçi bandga fokus"
+        },
+        {
+          "keys": "↑ ↓",
+          "action": "Bandlar böylab"
+        },
+        {
+          "keys": "Home, End",
+          "action": "Birinçi / oxirgi band"
+        },
+        {
+          "keys": "Harf",
+          "action": "Şu harfdan boşlanadigan bandga"
+        },
+        {
+          "keys": "Esc",
+          "action": "Yopadi, fokus triggerga"
+        },
+        {
+          "keys": "→, Enter, Space",
+          "action": "Içki menyuni oçadi, birinçi bandga fokus"
+        },
+        {
+          "keys": "←, Esc",
+          "action": "Içki menyuni yopadi, fokus ota bandga"
+        },
+        {
+          "keys": "↓ (qidiruvdan)",
+          "action": "Birinçi bandga"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-muted",
+      "--fx-bg-overlay",
+      "--fx-bg-pressed",
+      "--fx-bg-surface",
+      "--fx-border-color-default",
+      "--fx-border-color-focus",
+      "--fx-border-color-strong",
+      "--fx-border-color-surface",
+      "--fx-border-width-default",
+      "--fx-control-h-sm",
+      "--fx-ease-enter",
+      "--fx-ease-exit",
+      "--fx-ease-sheet",
+      "--fx-font-adjust-mono",
+      "--fx-font-family-mono",
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-font-weight-medium",
+      "--fx-motion-base",
+      "--fx-motion-exit-fast",
+      "--fx-motion-scale-enter",
+      "--fx-motion-shift-sm",
+      "--fx-motion-slow",
+      "--fx-popover-width",
+      "--fx-radius-circle",
+      "--fx-radius-nav",
+      "--fx-radius-overlay",
+      "--fx-shadow-lg",
+      "--fx-size-icon-sm",
+      "--fx-size-touch-target",
+      "--fx-space-1",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-space-8",
+      "--fx-text-brand",
+      "--fx-text-disabled",
+      "--fx-text-error",
+      "--fx-text-primary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.11.0",
+    "updated": "0.28.0",
+    "changes": [
+      {
+        "version": "0.28.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Moslaşuvçi: data-fx-adaptive — telefonda pastki varaq, bandlar barmoq ölçamida"
+          }
+        ]
+      },
+      {
+        "version": "0.23.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Içki menyu va menyu içida qidiruv"
+          }
+        ]
+      },
+      {
+        "version": "0.17.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "fixed",
+            "text": "Menyu oçilganda birinçi bandga fokus endi keçikmaydi"
+          }
+        ]
+      },
+      {
+        "version": "0.11.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Menyu — native popover; klaviatura: ↑ ↓ Home End, harf böyiça, Esc; belgilanadigan bandlar, guruh, ajratgiç, xavfli band"
+          }
+        ]
+      }
+    ]
+  }
+}

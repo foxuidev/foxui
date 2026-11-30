@@ -1,0 +1,263 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tabs",
+  "type": "registry:style",
+  "title": "Tablar",
+  "description": "Bir sahifa içidagi bölimlar, har tabning öz paneli. Variantlar: tagi çizilgan (standart), pill, enclosed; tik (data-orientation); ikonli va sonli tab; yopiladigan tab; siğmasa siljitiş tugmalari. Klaviatura foxui.js'da (data-fx-tabs). Dangasa panel (24.10): panelda data-src — faqat oçilganda yuklanadi, yuklaş paytida skelet (300 ms qoidasi), siçqonça/fokusda oldindan yuklaş, keş, xatoda «Qayta uriniş»; tablist'da data-url=\"tab\" — holat ?tab= da.",
+  "files": [
+    {
+      "path": "foxui/tabs.css",
+      "type": "registry:file",
+      "target": "foxui/tabs.css",
+      "content": "@layer fx.components {\n  \n  .fx-tabs { display: flex; gap: var(--fx-space-6); overflow-x: auto; scrollbar-width: none; border-block-end: var(--fx-border-width-default) solid var(--fx-border-color-default); }\n  \n  a.fx-tabs__tab { text-decoration: none; }\n  .fx-tabs__tab {\n    position: relative;\n    display: inline-flex;\n    align-items: center;\n    gap: var(--fx-space-2);\n    flex: none;\n    padding-block: var(--fx-space-3);\n    border: 0;\n    background: transparent;\n    color: var(--fx-text-secondary);\n    font: inherit;\n    font-size: var(--fx-font-size-sm);\n    font-weight: var(--fx-font-weight-medium);\n    white-space: nowrap;\n    text-decoration: none;\n    cursor: pointer;\n  }\n  .fx-tabs__tab::after { content: \"\"; position: absolute; inset: auto 0 calc(var(--fx-border-width-default) * -1); block-size: var(--fx-border-width-focus); border-radius: var(--fx-border-width-focus); background: transparent; transition: background-color var(--fx-motion-fast) var(--fx-ease-standard); }\n  .fx-tabs__tab:hover { color: var(--fx-text-primary); }\n  .fx-tabs__tab:is([aria-selected=\"true\"], [aria-current=\"page\"]) { color: var(--fx-text-primary); }\n  .fx-tabs__tab:is([aria-selected=\"true\"], [aria-current=\"page\"])::after { background: var(--fx-bg-brand-solid); }\n  .fx-tabs__tab:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: calc(var(--fx-border-width-focus) * -1); border-radius: var(--fx-radius-badge); }\n  .fx-tabs__panel { padding-block: var(--fx-space-5); }\n  \n  .fx-tabs-bar { display: flex; align-items: center; gap: var(--fx-space-4); border-block-end: var(--fx-border-width-default) solid var(--fx-border-color-default); }\n  .fx-tabs-bar > .fx-tabs { flex: 1 1 auto; min-inline-size: 0; border-block-end: 0; }\n  .fx-tabs-bar .fx-tabs__tab { block-size: var(--fx-control-h-sm); padding-block: 0; }\n  .fx-tabs-bar__end { display: flex; flex: none; align-items: center; gap: var(--fx-space-2); }\n  .fx-tabs-bar__end > :is(.fx-btn, .fx-segment) { --_h: var(--fx-control-h-sm); block-size: var(--fx-control-h-sm); }\n  \n  .fx-tabs__panel[aria-busy=\"false\"] { animation: fx-tabs-ochil var(--fx-duration-base) var(--fx-ease-standard); }\n  @keyframes fx-tabs-ochil { from { opacity: 0; } }\n  @media (prefers-reduced-motion: reduce) { .fx-tabs__panel[aria-busy=\"false\"] { animation: none; } }\n  .fx-tabs__error { display: flex; flex-wrap: wrap; align-items: center; gap: var(--fx-space-3); color: var(--fx-text-secondary); }\n  .fx-tabs__panel:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); border-radius: var(--fx-radius-badge); }\n  \n  @supports (anchor-name: --a) and (anchor-scope: --a) {\n    .fx-tabs { position: relative; anchor-scope: --fx-tab; }\n    .fx-tabs__tab:is([aria-selected=\"true\"], [aria-current=\"page\"]) { anchor-name: --fx-tab; }\n    .fx-tabs__tab:is([aria-selected=\"true\"], [aria-current=\"page\"])::after { background: transparent; }\n    .fx-tabs:has(:is([aria-selected=\"true\"], [aria-current=\"page\"]))::after {\n      content: \"\"; position: absolute; position-anchor: --fx-tab;\n      inset-inline: anchor(left) anchor(right); inset-block: auto 0;\n      block-size: var(--fx-border-width-focus); border-radius: var(--fx-border-width-focus); background: var(--fx-bg-brand-solid);\n      transition: inset-inline var(--fx-motion-slow) var(--fx-ease-spring);\n    }\n  }\n  \n  .fx-tabs__icon { flex: none; inline-size: var(--fx-size-icon-sm); block-size: var(--fx-size-icon-sm); }\n  .fx-tabs[data-variant=\"pill\"] { gap: var(--fx-space-1); border-block-end: 0; }\n  .fx-tabs[data-variant=\"pill\"] .fx-tabs__tab { padding-inline: var(--fx-space-3); border-radius: var(--fx-radius-nav); transition: background-color var(--fx-motion-fast) var(--fx-ease-standard), color var(--fx-motion-fast) var(--fx-ease-standard); }\n  .fx-tabs[data-variant=\"pill\"] .fx-tabs__tab::after, .fx-tabs[data-variant=\"enclosed\"] .fx-tabs__tab::after { content: none; }\n  .fx-tabs[data-variant=\"pill\"]:has(:is([aria-selected=\"true\"], [aria-current=\"page\"]))::after, .fx-tabs[data-variant=\"enclosed\"]:has(:is([aria-selected=\"true\"], [aria-current=\"page\"]))::after, .fx-tabs[data-orientation=\"vertical\"][data-variant=\"pill\"]:has(:is([aria-selected=\"true\"], [aria-current=\"page\"]))::after { content: none; }\n  .fx-tabs[data-variant=\"pill\"] .fx-tabs__tab:hover { background: var(--fx-bg-subtle); }\n  .fx-tabs[data-variant=\"pill\"] .fx-tabs__tab:active { background: var(--fx-bg-muted); }\n  .fx-tabs[data-variant=\"pill\"] .fx-tabs__tab:is([aria-selected=\"true\"], [aria-current=\"page\"]) { background: var(--fx-bg-muted); }\n  .fx-tabs[data-variant=\"pill\"] .fx-tabs__tab:focus-visible, .fx-tabs[data-variant=\"enclosed\"] .fx-tabs__tab:focus-visible { outline-offset: 0; }\n  .fx-tabs[data-variant=\"enclosed\"] { gap: var(--fx-space-1); }\n  .fx-tabs[data-variant=\"enclosed\"] .fx-tabs__tab { padding-inline: var(--fx-space-4); border: var(--fx-border-width-default) solid transparent; border-block-end: 0; border-start-start-radius: var(--fx-radius-nav); border-start-end-radius: var(--fx-radius-nav); }\n  .fx-tabs[data-variant=\"enclosed\"] .fx-tabs__tab:is([aria-selected=\"true\"], [aria-current=\"page\"]) { background: var(--fx-bg-surface); border-color: var(--fx-border-color-default); margin-block-end: calc(var(--fx-border-width-default) * -1); padding-block-end: calc(var(--fx-space-3) + var(--fx-border-width-default)); }\n  \n  .fx-tabs[data-orientation=\"vertical\"] { flex-direction: column; gap: var(--fx-space-1); overflow-x: visible; overflow-y: auto; border-block-end: 0; border-inline-end: var(--fx-border-width-default) solid var(--fx-border-color-default); }\n  .fx-tabs[data-orientation=\"vertical\"] .fx-tabs__tab { padding-block: var(--fx-space-2); padding-inline: var(--fx-space-4); justify-content: flex-start; }\n  .fx-tabs[data-orientation=\"vertical\"] .fx-tabs__tab::after { inset: 0 calc(var(--fx-border-width-default) * -1) 0 auto; inline-size: var(--fx-border-width-focus); block-size: auto; }\n  @supports (anchor-name: --a) and (anchor-scope: --a) {\n    .fx-tabs[data-orientation=\"vertical\"]:has(:is([aria-selected=\"true\"], [aria-current=\"page\"]))::after { inset-inline: auto 0; inset-block: anchor(top) anchor(bottom); inline-size: var(--fx-border-width-focus); block-size: auto; transition: inset-block var(--fx-motion-slow) var(--fx-ease-spring); }\n  }\n  .fx-tabs[data-orientation=\"vertical\"][data-variant=\"pill\"] { border-inline-end: 0; }\n  .fx-tabs[data-orientation=\"vertical\"][data-variant=\"pill\"] .fx-tabs__tab { padding-inline: var(--fx-space-3); }\n  \n  .fx-tabs__item { display: inline-flex; align-items: center; flex: none; gap: var(--fx-space-1); }\n  .fx-tabs__close { display: inline-grid; place-items: center; flex: none; inline-size: var(--fx-size-icon-md); block-size: var(--fx-size-icon-md); padding: 0; border: 0; border-radius: var(--fx-radius-badge); background: transparent; color: var(--fx-text-tertiary); cursor: pointer; transition: background-color var(--fx-motion-fast) var(--fx-ease-standard), color var(--fx-motion-fast) var(--fx-ease-standard); }\n  .fx-tabs__close:hover { background: var(--fx-bg-muted); color: var(--fx-text-primary); }\n  .fx-tabs__close:active { background: var(--fx-bg-pressed); }\n  .fx-tabs__close:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); }\n  .fx-tabs__close > svg { inline-size: var(--fx-size-icon-sm); block-size: var(--fx-size-icon-sm); }\n  \n  .fx-tabs__wrap { display: flex; align-items: stretch; gap: var(--fx-space-1); min-inline-size: 0; }\n  .fx-tabs__wrap > .fx-tabs { flex: 1 1 auto; min-inline-size: 0; scroll-behavior: smooth; }\n  .fx-tabs__scroll { display: inline-grid; place-items: center; flex: none; align-self: center; inline-size: var(--fx-size-icon-lg); block-size: var(--fx-size-icon-lg); padding: 0; border: 0; border-radius: var(--fx-radius-nav); background: transparent; color: var(--fx-text-secondary); cursor: pointer; }\n  .fx-tabs__scroll:hover { background: var(--fx-bg-muted); color: var(--fx-text-primary); }\n  .fx-tabs__scroll:active { background: var(--fx-bg-pressed); }\n  .fx-tabs__scroll:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); }\n  .fx-tabs__scroll[hidden] { display: none; }\n  .fx-tabs__scroll > svg { inline-size: var(--fx-size-icon-sm); block-size: var(--fx-size-icon-sm); }\n  .fx-tabs__scroll[data-dir=\"prev\"] > svg { scale: -1 1; }\n  \n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div class=\"fx-tabs\" role=\"tablist\" aria-label=\"Mijoz\" data-fx-tabs>\n  <button class=\"fx-tabs__tab\" role=\"tab\" id=\"t1\" aria-controls=\"p1\" aria-selected=\"true\">Umumiy</button>\n  <button class=\"fx-tabs__tab\" role=\"tab\" id=\"t2\" aria-controls=\"p2\" aria-selected=\"false\">Arizalar <span class=\"fx-badge\" data-type=\"count\">3</span></button>\n  <button class=\"fx-tabs__tab\" role=\"tab\" id=\"t3\" aria-controls=\"p3\" aria-selected=\"false\">Tarix</button>\n</div>\n<div class=\"fx-tabs__panel\" role=\"tabpanel\" id=\"p1\" aria-labelledby=\"t1\" tabindex=\"0\">Ism, telefon, holat.</div>\n<div class=\"fx-tabs__panel\" role=\"tabpanel\" id=\"p2\" aria-labelledby=\"t2\" tabindex=\"0\" hidden>3 ta ariza.</div>\n<div class=\"fx-tabs__panel\" role=\"tabpanel\" id=\"p3\" aria-labelledby=\"t3\" tabindex=\"0\" hidden>Özgarişlar tarixi.</div>\n\n<!-- Variantlar: <div class=\"fx-tabs\" role=\"tablist\" data-variant=\"pill\" data-fx-tabs> · data-variant=\"enclosed\" · data-orientation=\"vertical\".\n     Ikonli tab: <button class=\"fx-tabs__tab\" role=\"tab\"><svg class=\"fx-tabs__icon\" viewBox=\"0 0 20 20\" aria-hidden=\"true\">…</svg>Nom</button>\n     Yopiladigan: <span class=\"fx-tabs__item\"><button class=\"fx-tabs__tab\" role=\"tab\">…</button><button class=\"fx-tabs__close\" data-fx-tab-close aria-label=\"Yopish\">×</button></span>\n     Siljitish: <div class=\"fx-tabs__wrap\"><button class=\"fx-tabs__scroll\" data-dir=\"prev\" aria-label=\"Oldinga\" hidden>…</button><div class=\"fx-tabs\" role=\"tablist\" data-fx-tabs>…</div><button class=\"fx-tabs__scroll\" data-dir=\"next\" aria-label=\"Keyingisi\" hidden>…</button></div> -->\n<div class=\"fx-tabs-bar\"><div class=\"fx-tabs\" role=\"tablist\" aria-label=\"Köriniş\" data-fx-tabs><button class=\"fx-tabs__tab\" role=\"tab\" id=\"tb-d\" aria-controls=\"tbp-d\" aria-selected=\"true\">Doska</button><button class=\"fx-tabs__tab\" role=\"tab\" id=\"tb-j\" aria-controls=\"tbp-j\" aria-selected=\"false\">Jadval</button></div><div class=\"fx-tabs-bar__end\"><button class=\"fx-btn\" data-variant=\"primary\" data-size=\"sm\" type=\"button\">+ Yangi buyurtma</button></div></div><div class=\"fx-tabs__panel\" role=\"tabpanel\" id=\"tbp-d\" aria-labelledby=\"tb-d\" tabindex=\"0\">Doska</div><div class=\"fx-tabs__panel\" role=\"tabpanel\" id=\"tbp-j\" aria-labelledby=\"tb-j\" tabindex=\"0\" hidden>Jadval</div>\n\n<!-- Dangasa panel: faqat faol tab kontenti sahifa bilan keladi; qolgani bosilganda (yoki siçqonça ustiga kelganda) yuklanadi.\n     HTML parcha — panelga qöyiladi; JSON — panelda «fx-tab-data» hodisasi (event.detail.data), loyiha özi çizadi. -->\n<div class=\"fx-tabs\" role=\"tablist\" aria-label=\"Mijoz kartasi\" data-fx-tabs data-url=\"tab\">\n  <button class=\"fx-tabs__tab\" role=\"tab\" id=\"mk-t1\" data-tab=\"umumiy\" aria-controls=\"mk-p1\" aria-selected=\"true\">Umumiy</button>\n  <button class=\"fx-tabs__tab\" role=\"tab\" id=\"mk-t2\" data-tab=\"arizalar\" aria-controls=\"mk-p2\" aria-selected=\"false\">Arizalar</button>\n</div>\n<div class=\"fx-tabs__panel\" role=\"tabpanel\" id=\"mk-p1\" aria-labelledby=\"mk-t1\" tabindex=\"0\">Ism, telefon, holat.</div>\n<div class=\"fx-tabs__panel\" role=\"tabpanel\" id=\"mk-p2\" aria-labelledby=\"mk-t2\" tabindex=\"0\" hidden data-src=\"/namuna/karkas/arizalar.html\">\n  <div class=\"fx-skeleton-group\" data-anim=\"shimmer\" aria-hidden=\"true\"><span class=\"fx-skeleton\"></span><span class=\"fx-skeleton\"></span><span class=\"fx-skeleton\"></span></div>\n</div>",
+    "dont": [
+      "Tablarni sahifalar orasida ötiş uçun işlatmang — nav.",
+      "6 tadan köp tab qöymang — bölimlarni qayta öylang.",
+      "Yopiş tugmasini tab içiga qöymang (tugma içida tugma) — .fx-tabs__item qobiği.",
+      "Dangasa panelni boşqa saytdan yuklamang — faqat öz manzil (xavfsizlik: HTML panelga qöyiladi)."
+    ],
+    "a11y": "role=tablist/tab/tabpanel, aria-controls ↔ aria-labelledby; faqat tanlangan tab Tab bilan fokus oladi (foxui.js). Dangasa panel yuklanayotganda aria-busy=\"true\", xato — role=alert.",
+    "qisqa": "Bir sahifadagi bölimlar orasida almaştirişga yordam beradi. Har tanlov öz mazmunini oçadi.",
+    "category": "navigation",
+    "layer": "compound",
+    "implementation": "js",
+    "whenToUse": [
+      "Bir obyektning bir neçta bölimi (umumiy, arizalar, tarix).",
+      "Tab içida son yoki ikonka kerak bölsa; oçiq hujjatlar (yopiladigan tablar)."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "2–4 köriniş, panelsiz",
+        "use": "segment"
+      },
+      {
+        "text": "Sahifalar orasida ötiş",
+        "use": "nav"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "list",
+        "selector": ".fx-tabs",
+        "required": true
+      },
+      {
+        "part": "tab",
+        "selector": ".fx-tabs__tab",
+        "required": true
+      },
+      {
+        "part": "panel",
+        "selector": ".fx-tabs__panel",
+        "required": true
+      },
+      {
+        "part": "icon",
+        "selector": ".fx-tabs__icon"
+      },
+      {
+        "part": "item (yopiladigan tab qobiği)",
+        "selector": ".fx-tabs__item"
+      },
+      {
+        "part": "close",
+        "selector": ".fx-tabs__close"
+      },
+      {
+        "part": "wrap (siljitiş qobiği)",
+        "selector": ".fx-tabs__wrap"
+      },
+      {
+        "part": "scroll",
+        "selector": ".fx-tabs__scroll"
+      },
+      {
+        "part": "bar",
+        "selector": ".fx-tabs-bar"
+      },
+      {
+        "part": "bar-end",
+        "selector": ".fx-tabs-bar__end"
+      },
+      {
+        "part": "error (dangasa panel xatosi)",
+        "selector": ".fx-tabs__error"
+      }
+    ],
+    "options": {
+      "variant": {
+        "attr": "data-variant",
+        "default": "underline",
+        "values": [
+          {
+            "value": "underline",
+            "note": "2.90 — tagi çizilgan"
+          },
+          {
+            "value": "pill",
+            "note": "2.90 — tanlangani töldirilgan"
+          },
+          {
+            "value": "enclosed",
+            "note": "2.91 — qutiçali, panelga ulanadi"
+          }
+        ]
+      },
+      "orientation": {
+        "attr": "data-orientation",
+        "default": "horizontal",
+        "values": [
+          {
+            "value": "horizontal"
+          },
+          {
+            "value": "vertical",
+            "note": "2.92 — çapda ustun, ↑ ↓"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "hover",
+        "trigger": "interaction",
+        "selector": ":hover"
+      },
+      {
+        "name": "focus",
+        "trigger": "interaction",
+        "selector": ":focus-visible"
+      },
+      {
+        "name": "selected",
+        "trigger": "attribute",
+        "selector": "[aria-selected=\"true\"]"
+      },
+      {
+        "name": "loading",
+        "trigger": "attribute",
+        "selector": "[aria-busy=\"true\"]"
+      },
+      {
+        "name": "error",
+        "trigger": "attribute",
+        "selector": "[data-state=\"error\"]"
+      }
+    ],
+    "accessibility": {
+      "apg": "tabs",
+      "role": "tablist",
+      "keyboard": [
+        {
+          "keys": "← →  (tikda ↑ ↓)",
+          "action": "Oldingi / keyingi tab (darhol oçiladi)"
+        },
+        {
+          "keys": "Home, End",
+          "action": "Birinçi / oxirgi tab"
+        },
+        {
+          "keys": "Delete",
+          "action": "Yopiladigan tabni yopadi"
+        },
+        {
+          "keys": "Tab",
+          "action": "Tanlangan tabdan panelga"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-brand-solid",
+      "--fx-bg-muted",
+      "--fx-bg-pressed",
+      "--fx-bg-subtle",
+      "--fx-bg-surface",
+      "--fx-border-color-default",
+      "--fx-border-color-focus",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-control-h-sm",
+      "--fx-duration-base",
+      "--fx-ease-spring",
+      "--fx-ease-standard",
+      "--fx-font-size-sm",
+      "--fx-font-weight-medium",
+      "--fx-motion-fast",
+      "--fx-motion-slow",
+      "--fx-radius-badge",
+      "--fx-radius-nav",
+      "--fx-size-icon-lg",
+      "--fx-size-icon-md",
+      "--fx-size-icon-sm",
+      "--fx-space-1",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-space-5",
+      "--fx-space-6",
+      "--fx-text-primary",
+      "--fx-text-secondary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.1.0",
+    "updated": "0.93.1",
+    "changes": [
+      {
+        "version": "0.93.1",
+        "date": "2026-10-24",
+        "items": [
+          {
+            "type": "fixed",
+            "text": "Dangasa panel: javob boşqa manzilga yönaltirilgan (redirect) bölsa panelga qöyilmaydi — xato va «Qayta uriniş» (Oqil). Eslatma: 0.93.0 dan skelet 300 ms keçikiş bilan çiqadi — bu standart, hamma bola loyihaga sync bilan keladi; darhol kerak bölsa data-delay=\"0\"."
+          }
+        ]
+      },
+      {
+        "version": "0.93.0",
+        "date": "2026-10-24",
+        "items": [
+          {
+            "type": "new",
+            "text": "Tablar — dangasa panel: panelda data-src (HTML parcha yoki JSON → «fx-tab-data» hodisasi), yuklaşda skelet, siçqonça yoki fokusda oldindan yuklaş, telefonda böş paytda qöşni tab, keş, xatoda «Qayta uriniş»; tablist'da data-url=\"tab\" — tanlangan tab manzilda, orqaga tugmasi ishlaydi."
+          }
+        ]
+      },
+      {
+        "version": "0.23.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "improved",
+            "text": "pill, enclosed, tik, ikonli, yopiladigan, siljitiş tugmali"
+          }
+        ]
+      },
+      {
+        "version": "0.12.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Tablar — tagi çizilgan, panelli; klaviatura ← → Home End, avtomatik faollaştiriş, roving tabindex (foxui.js)"
+          }
+        ]
+      },
+      {
+        "version": "0.1.0",
+        "date": "2026-10-11",
+        "items": [
+          {
+            "type": "new",
+            "text": "Segment tablar"
+          }
+        ]
+      }
+    ]
+  }
+}

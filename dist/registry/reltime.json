@@ -1,0 +1,173 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "reltime",
+  "type": "registry:style",
+  "title": "Nisbiy vaqt",
+  "description": "<time datetime> matni «5 daqiqa oldin», «keça», «3 soatdan keyin» körinişida özi yangilanib turadi; hoverda va fokusda töliq sana (title). Intl.RelativeTimeFormat('uz') işlatiladi, bölmasa öz zaxira matnimiz. data-format: relative, absolute, auto (7 kundan keyin sana). Vaqt zonalari kartasi (4.146): data-card — hover yoki fokusda kiçik karta: nisbiy vaqt, mahalliy (brauzer zonasi), UTC va data-zones=\"Europe/Moscow:Moskva, …\" böyiça aniq sana-vaqt va UTC siljişi (UTC+5). Xalqaro mijozlar, server loglari, hamkor bilan uçraşuv vaqti uçun. <time> fokus oladi, karta role=\"tooltip\" (aria-describedby), Esc yopadi.",
+  "files": [
+    {
+      "path": "foxui/reltime.css",
+      "type": "registry:file",
+      "target": "foxui/reltime.css",
+      "content": "@layer fx.components {\n  \n  .fx-reltime { color: inherit; font-variant-numeric: tabular-nums; text-decoration: underline dotted; text-decoration-color: var(--fx-border-color-strong); text-underline-offset: var(--fx-space-1); cursor: help; }\n  .fx-reltime[data-format=\"absolute\"] { text-decoration: none; cursor: inherit; }\n  .fx-reltime[data-tone=\"muted\"] { color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); }\n  \n  .fx-reltime[data-card] { cursor: help; }\n  .fx-reltime[data-card]:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-default); border-radius: var(--fx-radius-badge); }\n  .fx-reltime__card { position: fixed; inset: auto; margin: 0; padding: var(--fx-space-3); border: var(--fx-border-width-default) solid var(--fx-border-color-surface); border-radius: var(--fx-radius-overlay); background: var(--fx-bg-surface); color: var(--fx-text-primary); box-shadow: var(--fx-shadow-lg); font-size: var(--fx-font-size-xs); opacity: 0; transition: opacity var(--fx-motion-exit-fast) var(--fx-ease-exit), display var(--fx-motion-exit-fast) allow-discrete, overlay var(--fx-motion-exit-fast) allow-discrete; }\n  .fx-reltime__card:popover-open { display: grid; gap: var(--fx-space-2); opacity: 1; transition-duration: var(--fx-motion-fast); transition-timing-function: var(--fx-ease-enter); }\n  @starting-style { .fx-reltime__card:popover-open { opacity: 0; } }\n  .fx-reltime__rel { font-size: var(--fx-font-size-sm); font-weight: var(--fx-font-weight-semibold); }\n  .fx-reltime__grid { display: grid; grid-template-columns: auto auto auto; column-gap: var(--fx-space-3); row-gap: var(--fx-space-1); }\n  .fx-reltime__zone { color: var(--fx-text-tertiary); }\n  .fx-reltime__at { font-variant-numeric: tabular-nums; white-space: nowrap; }\n  .fx-reltime__off { color: var(--fx-text-tertiary); font-variant-numeric: tabular-nums; text-align: end; white-space: nowrap; }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<p>Oxirgi kiriş: <time class=\"fx-reltime\" data-fx-reltime datetime=\"2026-10-17T09:55:00+05:00\">17 oktyabr, 09:55</time></p>\n<p>Buyurtma yaratildi: <time class=\"fx-reltime\" data-fx-reltime data-format=\"auto\" datetime=\"2026-09-02T14:20:00+05:00\">2 sentabr, 14:20</time></p>\n<p>Tölov sanasi: <time class=\"fx-reltime\" data-fx-reltime data-format=\"absolute\" datetime=\"2026-10-25T10:00:00+05:00\">25 oktyabr, 10:00</time></p>\n<!-- Vaqt zonalari kartasi (4.146): hover / fokusda aniq vaqt -->\n<p>Tölov qabul qilindi: <time class=\"fx-reltime\" data-fx-reltime data-card data-zones=\"Europe/Moscow:Moskva, Europe/Istanbul:Istanbul, America/New_York:Nyu-York\" datetime=\"2026-10-17T15:42:00+05:00\">17 oktyabr, 15:42</time></p>",
+    "dont": [
+      "datetime atributini unutmang — maşina va xulq undan öqiydi.",
+      "Muhim muddatni (tölov) faqat nisbiy yozmang — absolute yoki auto bering."
+    ],
+    "a11y": "Semantik <time datetime>; töliq sana title'da (hover va siçqonçasiz — datetime). Matn har 30 soniyada yangilanadi, aria-live yöq (ekran öqigiç bezovta qilinmaydi).",
+    "qisqa": "Sana va vaqtni «keça» yoki «bir soat oldin» kabi körsatadi va vaqt ötişi bilan yangilaydi.",
+    "category": "display",
+    "layer": "primitive",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Faollik, izoh, bildirişnoma vaqti («3 daqiqa oldin»).",
+      "Jadvalda «oxirgi yangilaniş»."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Aniq sana muhim (şartnoma, muddat)",
+        "use": "dl"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-reltime",
+        "required": true
+      },
+      {
+        "part": "card",
+        "selector": ".fx-reltime__card"
+      },
+      {
+        "part": "relative",
+        "selector": ".fx-reltime__rel"
+      },
+      {
+        "part": "zones",
+        "selector": ".fx-reltime__grid"
+      },
+      {
+        "part": "zone",
+        "selector": ".fx-reltime__zone"
+      },
+      {
+        "part": "time",
+        "selector": ".fx-reltime__at"
+      },
+      {
+        "part": "offset",
+        "selector": ".fx-reltime__off"
+      }
+    ],
+    "options": {
+      "format": {
+        "attr": "data-format",
+        "default": "relative",
+        "values": [
+          {
+            "value": "relative"
+          },
+          {
+            "value": "auto",
+            "selector": ".fx-reltime"
+          },
+          {
+            "value": "absolute"
+          }
+        ],
+        "selector": ".fx-reltime[data-format=\"absolute\"]"
+      },
+      "tone": {
+        "attr": "data-tone",
+        "default": "default",
+        "values": [
+          {
+            "value": "default"
+          },
+          {
+            "value": "muted"
+          }
+        ]
+      },
+      "card": {
+        "attr": "data-card",
+        "default": null,
+        "values": [
+          {
+            "value": "",
+            "selector": ".fx-reltime[data-card]",
+            "note": "zonalar kartasi"
+          }
+        ]
+      }
+    },
+    "states": [],
+    "accessibility": {
+      "role": "time",
+      "keyboard": [
+        {
+          "keys": "Tab",
+          "action": "Vaqtga fokus — karta oçiladi"
+        },
+        {
+          "keys": "Esc",
+          "action": "Kartani yopadi"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-surface",
+      "--fx-border-color-focus",
+      "--fx-border-color-strong",
+      "--fx-border-color-surface",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-ease-enter",
+      "--fx-ease-exit",
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-font-weight-semibold",
+      "--fx-motion-exit-fast",
+      "--fx-motion-fast",
+      "--fx-radius-badge",
+      "--fx-radius-overlay",
+      "--fx-shadow-lg",
+      "--fx-space-1",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-text-primary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.23.0",
+    "updated": "0.29.0",
+    "changes": [
+      {
+        "version": "0.29.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Vaqt zonalari kartasi (4.146): data-card — hover / fokusda mahalliy, UTC va tanlangan zonalarda aniq vaqt."
+          }
+        ]
+      },
+      {
+        "version": "0.23.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Nisbiy vaqt: «5 daqiqa oldin» özi yangilanadi"
+          }
+        ]
+      }
+    ]
+  }
+}

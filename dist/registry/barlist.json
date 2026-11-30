@@ -1,0 +1,161 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "barlist",
+  "type": "registry:style",
+  "title": "Ustunli röyxat",
+  "description": "Har satrda nom, uluş çiziği va qiymat: eng köp trafik manbalari, şaharlar, mahsulotlar. Çiziq nom ortida (standart) yoki nom ostida ingiçka (track). Qiymat har doim matn bilan; uluş CSS özgaruvçisida (--fx-barlist-value) (#60).",
+  "files": [
+    {
+      "path": "foxui/barlist.css",
+      "type": "registry:file",
+      "target": "foxui/barlist.css",
+      "content": "@layer fx.components {\n  \n  .fx-barlist { display: grid; gap: var(--fx-space-2); margin: 0; padding: 0; list-style: none; }\n  .fx-barlist__item { --_c: var(--fx-viz-brand); --fx-barlist-value: 0%; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--fx-space-3); font-size: var(--fx-font-size-sm); }\n  .fx-barlist__item[data-role=\"ink\"] { --_c: var(--fx-viz-ink); }\n  .fx-barlist__item[data-role=\"accent\"] { --_c: var(--fx-viz-accent); }\n  .fx-barlist__item[data-role=\"risk\"] { --_c: var(--fx-viz-risk); }\n  .fx-barlist__item[data-role=\"context\"] { --_c: var(--fx-viz-context); }\n  .fx-barlist__bar { position: relative; display: flex; align-items: center; min-block-size: calc(var(--fx-control-h-sm) - var(--fx-space-1)); padding-inline: var(--fx-space-3); min-inline-size: 0; border-radius: var(--fx-radius-badge); isolation: isolate; }\n  .fx-barlist__bar::before { content: \"\"; position: absolute; inset-block: 0; inset-inline-start: 0; z-index: -1; inline-size: clamp(0%, var(--fx-barlist-value), 100%); border-radius: inherit; background: color-mix(in oklab, var(--_c) 22%, var(--fx-bg-surface)); transition: inline-size var(--fx-motion-slow) var(--fx-ease-standard); }\n  .fx-barlist__label { min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--fx-text-primary); text-decoration: none; }\n  a.fx-barlist__label:hover { text-decoration: underline; text-underline-offset: var(--fx-space-1); }\n  a.fx-barlist__label:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); border-radius: var(--fx-radius-badge); }\n  .fx-barlist__value { color: var(--fx-text-secondary); font-variant-numeric: tabular-nums; text-align: end; white-space: nowrap; }\n  \n  .fx-barlist[data-variant=\"track\"] .fx-barlist__item { grid-template-columns: minmax(0, 1fr) auto; row-gap: var(--fx-space-1); }\n  .fx-barlist[data-variant=\"track\"] .fx-barlist__bar { display: contents; }\n  .fx-barlist[data-variant=\"track\"] .fx-barlist__bar::before { content: none; }\n  .fx-barlist[data-variant=\"track\"] .fx-barlist__item::after { content: \"\"; grid-column: 1 / -1; grid-row: 2; block-size: var(--fx-space-1); border-radius: var(--fx-space-1); background: linear-gradient(var(--_c), var(--_c)) 0 0 / clamp(0%, var(--fx-barlist-value), 100%) 100% no-repeat, var(--fx-viz-track); }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<ul class=\"fx-barlist\" aria-label=\"Trafik manbalari\">\n  <li class=\"fx-barlist__item\" style=\"--fx-barlist-value: 100%\"><div class=\"fx-barlist__bar\"><a class=\"fx-barlist__label\" href=\"#\">Telegram</a></div><span class=\"fx-barlist__value\">4 820</span></li>\n  <li class=\"fx-barlist__item\" style=\"--fx-barlist-value: 64%\"><div class=\"fx-barlist__bar\"><a class=\"fx-barlist__label\" href=\"#\">Qidiruv</a></div><span class=\"fx-barlist__value\">3 090</span></li>\n  <li class=\"fx-barlist__item\" style=\"--fx-barlist-value: 38%\"><div class=\"fx-barlist__bar\"><a class=\"fx-barlist__label\" href=\"#\">Instagram</a></div><span class=\"fx-barlist__value\">1 830</span></li>\n  <li class=\"fx-barlist__item\" style=\"--fx-barlist-value: 12%\" data-role=\"context\"><div class=\"fx-barlist__bar\"><span class=\"fx-barlist__label\">Boşqa</span></div><span class=\"fx-barlist__value\">576</span></li>\n</ul>\n<ul class=\"fx-barlist\" data-variant=\"track\" aria-label=\"Viloyatlar böyiça buyurtmalar\">\n  <li class=\"fx-barlist__item\" style=\"--fx-barlist-value: 100%\"><div class=\"fx-barlist__bar\"><span class=\"fx-barlist__label\">Toşkent</span></div><span class=\"fx-barlist__value\">312</span></li>\n  <li class=\"fx-barlist__item\" style=\"--fx-barlist-value: 54%\"><div class=\"fx-barlist__bar\"><span class=\"fx-barlist__label\">Samarqand</span></div><span class=\"fx-barlist__value\">168</span></li>\n</ul>",
+    "dont": [
+      "Satrlarni qiymat böyiça kamayiş tartibida bering; 8 tadan köpini «Boşqa» qatoriga yiğing.",
+      "Qiymatni faqat çiziq bilan bermang — raqam har satrda.",
+      "Bir röyxatda 2 tadan köp rol rangini işlatmang (60/30/10)."
+    ],
+    "a11y": "Röyxat <ul> + aria-label; çiziq bezak (psevdo-element), ma'no — nom va qiymat matnida. Havola bölsa fokus halqasi.",
+    "qisqa": "Qiymatlarni tez soliştiriş uçun har satrdagi uluşni uzunligi har xil çiziqlarda körsatadi.",
+    "category": "data",
+    "layer": "molecule",
+    "implementation": "css",
+    "whenToUse": [
+      "Toifalar böyiça yetakçilarni taqqoslaş (top-N)."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Vaqt böyiça özgariş",
+        "use": "chart"
+      },
+      {
+        "text": "Aniq qiymatlar jadvali",
+        "use": "table"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-barlist",
+        "required": true
+      },
+      {
+        "part": "item",
+        "selector": ".fx-barlist__item",
+        "required": true
+      },
+      {
+        "part": "bar",
+        "selector": ".fx-barlist__bar",
+        "required": true
+      },
+      {
+        "part": "label",
+        "selector": ".fx-barlist__label",
+        "required": true
+      },
+      {
+        "part": "value",
+        "selector": ".fx-barlist__value",
+        "required": true
+      }
+    ],
+    "options": {
+      "variant": {
+        "attr": "data-variant",
+        "default": "fill",
+        "values": [
+          {
+            "value": "track"
+          }
+        ]
+      },
+      "role": {
+        "attr": "data-role",
+        "selector": ".fx-barlist__item",
+        "default": "brand",
+        "values": [
+          {
+            "value": "brand"
+          },
+          {
+            "value": "ink"
+          },
+          {
+            "value": "accent"
+          },
+          {
+            "value": "risk"
+          },
+          {
+            "value": "context"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "hover",
+        "trigger": "interaction",
+        "selector": "a:hover"
+      }
+    ],
+    "cssProperties": [
+      {
+        "name": "--fx-barlist-value",
+        "type": "<percentage>",
+        "note": "Satr uluşi (eng kattasi 100 %)"
+      }
+    ],
+    "accessibility": {
+      "role": "list",
+      "keyboard": [
+        {
+          "keys": "Tab, Enter",
+          "action": "Nom havola bölsa — ötadi"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-surface",
+      "--fx-border-color-focus",
+      "--fx-border-width-focus",
+      "--fx-control-h-sm",
+      "--fx-ease-standard",
+      "--fx-font-size-sm",
+      "--fx-motion-slow",
+      "--fx-radius-badge",
+      "--fx-space-1",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-text-primary",
+      "--fx-text-secondary",
+      "--fx-viz-accent",
+      "--fx-viz-brand",
+      "--fx-viz-context",
+      "--fx-viz-ink",
+      "--fx-viz-risk",
+      "--fx-viz-track"
+    ],
+    "since": "0.23.0",
+    "updated": "0.23.0",
+    "changes": [
+      {
+        "version": "0.23.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Ustunli röyxat (top-N)"
+          }
+        ]
+      }
+    ]
+  }
+}

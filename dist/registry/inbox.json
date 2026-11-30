@@ -1,0 +1,170 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "inbox",
+  "type": "registry:style",
+  "title": "Kiruvçilar",
+  "description": "Kiruvçi xabarlar röyxati (inbox): kun böyiça guruhlangan qatorlar — öqilmagan nuqta, ijroçi avatari, matn, vaqt. Siçqonça ustida vaqt örnini tezkor amallar (öqildi, keyinga qoldiriş, arxiv) egallaydi; sensorli qurilmada amallar doim körinadi. Klaviatura: E arxiv, H keyinga, U öqildi. Task Inbox kalibrida.",
+  "files": [
+    {
+      "path": "foxui/inbox.css",
+      "type": "registry:file",
+      "target": "foxui/inbox.css",
+      "content": "@layer fx.components {\n  \n  .fx-inbox { display: grid; gap: var(--fx-space-2); }\n  .fx-inbox__group { display: grid; }\n  .fx-inbox__day { margin: 0; padding: var(--fx-space-3) var(--fx-space-4) var(--fx-space-1); color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-medium); }\n  .fx-inbox__list { display: grid; margin: 0; padding: 0; list-style: none; }\n  .fx-inbox__item { position: relative; display: flex; align-items: flex-start; gap: var(--fx-space-3); padding: var(--fx-space-3) var(--fx-space-4); border-radius: var(--fx-radius-nav); }\n  .fx-inbox__item + .fx-inbox__item { border-block-start: var(--fx-border-width-default) solid var(--fx-border-color-default); }\n  .fx-inbox__item:hover, .fx-inbox__item:focus-within { background: var(--fx-bg-subtle); }\n  .fx-inbox__item:active { background: var(--fx-bg-muted); }\n  .fx-inbox__item[hidden], .fx-inbox__group[hidden], .fx-inbox__empty[hidden] { display: none; }\n  \n  .fx-inbox__dot { flex: none; inline-size: var(--fx-size-status-dot); block-size: var(--fx-size-status-dot); margin-block-start: var(--fx-space-2); border-radius: var(--fx-radius-circle); background: transparent; }\n  .fx-inbox__item[data-unread] .fx-inbox__dot { background: var(--fx-bg-brand-solid); }\n  .fx-inbox__body { display: grid; flex: 1; gap: calc(var(--fx-space-1) / 2); min-inline-size: 0; color: inherit; text-decoration: none; }\n  .fx-inbox__body:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); border-radius: var(--fx-radius-badge); }\n  .fx-inbox__text { font-size: var(--fx-font-size-sm); color: var(--fx-text-secondary); }\n  .fx-inbox__text strong { font-weight: var(--fx-font-weight-medium); color: var(--fx-text-primary); }\n  .fx-inbox__item[data-unread] .fx-inbox__text strong { font-weight: var(--fx-font-weight-semibold); }\n  .fx-inbox__sub { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--fx-font-size-xs); color: var(--fx-text-tertiary); }\n  .fx-inbox__aside { position: relative; flex: none; display: grid; align-items: start; justify-items: end; min-inline-size: calc(var(--fx-control-h-sm) * 3); }\n  .fx-inbox__time { grid-area: 1 / 1; padding-block-start: var(--fx-space-1); color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); font-variant-numeric: tabular-nums; white-space: nowrap; }\n  .fx-inbox__actions { grid-area: 1 / 1; display: flex; gap: calc(var(--fx-space-1) / 2); opacity: 0; pointer-events: none; transition: opacity var(--fx-motion-fast) var(--fx-ease-standard); }\n  .fx-inbox__item:is(:hover, :focus-within) .fx-inbox__time { opacity: 0; }\n  .fx-inbox__item:is(:hover, :focus-within) .fx-inbox__actions { opacity: 1; pointer-events: auto; }\n  @media (hover: none) { .fx-inbox__time { display: none; } .fx-inbox__actions { opacity: 1; pointer-events: auto; } }\n  \n  .fx-inbox__item[data-leaving] { opacity: 0; translate: var(--fx-motion-shift-md) 0; transition: opacity var(--fx-motion-exit-fast) var(--fx-ease-exit), translate var(--fx-motion-exit-fast) var(--fx-ease-exit); }\n  .fx-inbox__empty { padding: var(--fx-space-8) var(--fx-space-4); color: var(--fx-text-tertiary); font-size: var(--fx-font-size-sm); text-align: center; }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div class=\"fx-inbox\" data-fx-inbox>\n  <section class=\"fx-inbox__group\" aria-labelledby=\"ib-d1\"><h3 class=\"fx-inbox__day\" id=\"ib-d1\">Bugun</h3>\n    <ul class=\"fx-inbox__list\">\n      <li class=\"fx-inbox__item\" data-unread data-kind=\"mention\">\n        <span class=\"fx-inbox__dot\"><span class=\"fx-sr-only\">Yangi</span></span>\n        <span class=\"fx-avatar\" data-size=\"sm\" data-color=\"purple\" role=\"img\" aria-label=\"Aziz\">AZ</span>\n        <a class=\"fx-inbox__body\" href=\"#\"><span class=\"fx-inbox__text\"><strong>Aziz</strong> sizni «Tarif narxlari» vazifasida eslatdi</span><span class=\"fx-inbox__sub\">Savdo · 12 daqiqa oldin</span></a>\n        <div class=\"fx-inbox__aside\"><time class=\"fx-inbox__time\">12 daq</time><div class=\"fx-inbox__actions\">\n          <button class=\"fx-btn\" data-variant=\"ghost\" data-size=\"sm\" data-shape=\"icon\" data-inbox=\"read\" aria-label=\"Öqilgan deb belgilaş\" aria-pressed=\"false\" title=\"Öqildi (U)\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M3 8.5 6.5 12 13 4.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button>\n          <button class=\"fx-btn\" data-variant=\"ghost\" data-size=\"sm\" data-shape=\"icon\" data-inbox=\"snooze\" aria-label=\"Keyinga qoldiriş\" title=\"Keyinga (H)\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M8 3.5V8l3 2M8 14a6 6 0 1 0 0-12 6 6 0 0 0 0 12Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button>\n          <button class=\"fx-btn\" data-variant=\"ghost\" data-size=\"sm\" data-shape=\"icon\" data-inbox=\"archive\" aria-label=\"Arxivlaş\" title=\"Arxiv (E)\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M2.5 4.5h11v2h-11zM3.5 6.5v6h9v-6M6.5 9h3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button>\n        </div></div>\n      </li>\n      <li class=\"fx-inbox__item\" data-unread data-kind=\"all\">\n        <span class=\"fx-inbox__dot\"><span class=\"fx-sr-only\">Yangi</span></span>\n        <span class=\"fx-avatar\" data-size=\"sm\" data-color=\"green\" role=\"img\" aria-label=\"Madina\">MA</span>\n        <a class=\"fx-inbox__body\" href=\"#\"><span class=\"fx-inbox__text\"><strong>Madina</strong> arizani «Qabul qilindi»ga ötkazdi</span><span class=\"fx-inbox__sub\">Arizalar · #1042</span></a>\n        <div class=\"fx-inbox__aside\"><time class=\"fx-inbox__time\">1 soat</time><div class=\"fx-inbox__actions\">\n          <button class=\"fx-btn\" data-variant=\"ghost\" data-size=\"sm\" data-shape=\"icon\" data-inbox=\"read\" aria-label=\"Öqilgan deb belgilaş\" aria-pressed=\"false\" title=\"Öqildi (U)\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M3 8.5 6.5 12 13 4.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button>\n          <button class=\"fx-btn\" data-variant=\"ghost\" data-size=\"sm\" data-shape=\"icon\" data-inbox=\"snooze\" aria-label=\"Keyinga qoldiriş\" title=\"Keyinga (H)\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M8 3.5V8l3 2M8 14a6 6 0 1 0 0-12 6 6 0 0 0 0 12Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button>\n          <button class=\"fx-btn\" data-variant=\"ghost\" data-size=\"sm\" data-shape=\"icon\" data-inbox=\"archive\" aria-label=\"Arxivlaş\" title=\"Arxiv (E)\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M2.5 4.5h11v2h-11zM3.5 6.5v6h9v-6M6.5 9h3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button>\n        </div></div>\n      </li>\n    </ul></section>\n  <section class=\"fx-inbox__group\" aria-labelledby=\"ib-d2\"><h3 class=\"fx-inbox__day\" id=\"ib-d2\">Keça</h3>\n    <ul class=\"fx-inbox__list\">\n      <li class=\"fx-inbox__item\" data-kind=\"all\">\n        <span class=\"fx-inbox__dot\"></span>\n        <span class=\"fx-avatar\" data-size=\"sm\" data-color=\"coral\" role=\"img\" aria-label=\"Bobur\">BO</span>\n        <a class=\"fx-inbox__body\" href=\"#\"><span class=\"fx-inbox__text\"><strong>Bobur</strong> tölov hisobini yubordi</span><span class=\"fx-inbox__sub\">Moliya · hisob #318</span></a>\n        <div class=\"fx-inbox__aside\"><time class=\"fx-inbox__time\">Keça</time><div class=\"fx-inbox__actions\">\n          <button class=\"fx-btn\" data-variant=\"ghost\" data-size=\"sm\" data-shape=\"icon\" data-inbox=\"read\" aria-label=\"Öqilgan deb belgilaş\" aria-pressed=\"false\" title=\"Öqildi (U)\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M3 8.5 6.5 12 13 4.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button>\n          <button class=\"fx-btn\" data-variant=\"ghost\" data-size=\"sm\" data-shape=\"icon\" data-inbox=\"snooze\" aria-label=\"Keyinga qoldiriş\" title=\"Keyinga (H)\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M8 3.5V8l3 2M8 14a6 6 0 1 0 0-12 6 6 0 0 0 0 12Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button>\n          <button class=\"fx-btn\" data-variant=\"ghost\" data-size=\"sm\" data-shape=\"icon\" data-inbox=\"archive\" aria-label=\"Arxivlaş\" title=\"Arxiv (E)\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M2.5 4.5h11v2h-11zM3.5 6.5v6h9v-6M6.5 9h3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button>\n        </div></div>\n      </li>\n    </ul></section>\n  <p class=\"fx-inbox__empty\" hidden>Hammasi körib çiqildi — yangi narsa yöq.</p>\n</div>",
+    "dont": [
+      "Amallarni faqat hover'ga qoldirmang — fokus va sensorli qurilmada ham çiqadi (komponent buni özi qiladi).",
+      "Öqilmaganni faqat rang bilan bildirmang — nuqta şakli va «Yangi» matni bor."
+    ],
+    "a11y": "Har qator <li>; öqilmagan nuqtada .fx-sr-only «Yangi»; amal tugmalarida aria-label, «öqildi» tugmasi aria-pressed; kun sarlavhasi <h3>, guruh aria-labelledby. Qator yöqolganda fokus qöşni qatorga ötadi.",
+    "qisqa": "Kiruvçi xabarlarni kun böyiça guruhlaydi. Ularni öqilgan deb belgilaş yoki arxivlaş mumkin.",
+    "category": "data",
+    "layer": "compound",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Bildirişnomalar, vazifa kiruvçilari, ariza navbati — vaqt böyiça tartiblangan, har biri bilan amal qilinadigan röyxat."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Oddiy qiymatli röyxat (nom — qiymat)",
+        "use": "list"
+      },
+      {
+        "text": "Faoliyat tarixi (amal yöq)",
+        "use": "timeline"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-inbox",
+        "required": true
+      },
+      {
+        "part": "group",
+        "selector": ".fx-inbox__group"
+      },
+      {
+        "part": "day",
+        "selector": ".fx-inbox__day"
+      },
+      {
+        "part": "item",
+        "selector": ".fx-inbox__item",
+        "required": true
+      },
+      {
+        "part": "dot",
+        "selector": ".fx-inbox__dot"
+      },
+      {
+        "part": "body",
+        "selector": ".fx-inbox__body",
+        "required": true
+      },
+      {
+        "part": "text",
+        "selector": ".fx-inbox__text"
+      },
+      {
+        "part": "sub",
+        "selector": ".fx-inbox__sub"
+      },
+      {
+        "part": "time",
+        "selector": ".fx-inbox__time"
+      },
+      {
+        "part": "actions",
+        "selector": ".fx-inbox__actions"
+      },
+      {
+        "part": "empty",
+        "selector": ".fx-inbox__empty"
+      }
+    ],
+    "options": {},
+    "states": [
+      {
+        "name": "unread",
+        "trigger": "attribute",
+        "selector": "[data-unread]"
+      },
+      {
+        "name": "hover/focus",
+        "trigger": "pseudo",
+        "selector": ":hover, :focus-within"
+      }
+    ],
+    "accessibility": {
+      "role": "list",
+      "keyboard": [
+        {
+          "keys": "Tab",
+          "action": "Qator havolasi va amallari"
+        },
+        {
+          "keys": "E",
+          "action": "Fokusdagi qatorni arxivlaş"
+        },
+        {
+          "keys": "H",
+          "action": "Keyinga qoldiriş"
+        },
+        {
+          "keys": "U",
+          "action": "Öqilgan/öqilmagan"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-brand-solid",
+      "--fx-bg-muted",
+      "--fx-bg-subtle",
+      "--fx-border-color-default",
+      "--fx-border-color-focus",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-control-h-sm",
+      "--fx-ease-exit",
+      "--fx-ease-standard",
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-font-weight-medium",
+      "--fx-font-weight-semibold",
+      "--fx-motion-exit-fast",
+      "--fx-motion-fast",
+      "--fx-motion-shift-md",
+      "--fx-radius-badge",
+      "--fx-radius-circle",
+      "--fx-radius-nav",
+      "--fx-size-status-dot",
+      "--fx-space-1",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-space-8",
+      "--fx-text-primary",
+      "--fx-text-secondary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.23.0",
+    "updated": "0.23.0",
+    "changes": [
+      {
+        "version": "0.23.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Kiruvçilar: kun guruhlari, öqilmagan nuqta, hover amallari"
+          }
+        ]
+      }
+    ]
+  }
+}

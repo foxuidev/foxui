@@ -1,0 +1,181 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "audioplayer",
+  "type": "registry:style",
+  "title": "Audio pleyer",
+  "description": "Ixçam audio pleyer: ijro tugmasi, sarlavha, tölqinsimon progress (bosib yoki ← → bilan suriladi), vaqt va tezlik (1× · 1,5× · 2×). Çiziqlar balandligi `data-peaks` dan yoki sarlavhadan hosil böladi. Bir vaqtda faqat bitta pleyer yangraydi. Ovozli xabar, podkast qismi, qönğiroq yozuvi uçun.",
+  "files": [
+    {
+      "path": "foxui/audioplayer.css",
+      "type": "registry:file",
+      "target": "foxui/audioplayer.css",
+      "content": "@layer fx.components {\n  \n  .fx-audioplayer { --fx-audio-bars: 48; box-sizing: border-box; max-inline-size: 100%; min-inline-size: 0; display: flex; align-items: center; gap: var(--fx-space-3); padding: var(--fx-space-3); border: var(--fx-border-width-default) solid var(--fx-border-color-surface); border-radius: var(--fx-radius-surface); background: var(--fx-bg-surface); color: var(--fx-text-primary); }\n  .fx-audioplayer__play {\n    flex: none; display: grid; place-items: center; inline-size: var(--fx-size-control-lg); block-size: var(--fx-size-control-lg); padding: 0;\n    border: 0; border-radius: var(--fx-radius-circle); background: var(--fx-bg-brand-solid); color: var(--fx-text-on-brand); cursor: pointer;\n    transition: background var(--fx-motion-fast) var(--fx-ease-standard), scale var(--fx-motion-instant) var(--fx-ease-standard);\n  }\n  .fx-audioplayer__play:hover { background: var(--fx-bg-brand-solid-hover); }\n  .fx-audioplayer__play:active { scale: var(--fx-motion-press); }\n  .fx-audioplayer__play:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); }\n  .fx-audioplayer__play::before { content: \"\"; inline-size: 50%; block-size: 50%; background: currentColor; mask: var(--_ic) center / contain no-repeat; }\n  .fx-audioplayer__play[data-icon=\"play\"] { --_ic: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 4.5v15l12-7.5z' fill='black'/%3E%3C/svg%3E\"); }\n  .fx-audioplayer__play[data-icon=\"pause\"] { --_ic: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z' fill='black'/%3E%3C/svg%3E\"); }\n  .fx-audioplayer__body { display: grid; gap: var(--fx-space-1); flex: 1; min-inline-size: 0; }\n  .fx-audioplayer__meta { display: flex; align-items: baseline; gap: var(--fx-space-2); min-inline-size: 0; }\n  .fx-audioplayer__title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--fx-font-size-sm); font-weight: var(--fx-font-weight-medium); }\n  .fx-audioplayer__sub { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); }\n  .fx-audioplayer__wave { min-inline-size: 0; overflow: hidden; display: flex; align-items: center; gap: calc(var(--fx-space-1) / 2); block-size: var(--fx-size-control-md); cursor: pointer; touch-action: none; border-radius: var(--fx-radius-nav); }\n  .fx-audioplayer__wave:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); }\n  .fx-audioplayer__bar { flex: 1; min-inline-size: calc(var(--fx-space-1) / 2); block-size: calc(var(--_h) * 1%); border-radius: var(--fx-radius-circle); background: var(--fx-border-color-strong); transition: background var(--fx-motion-fast) var(--fx-ease-standard); }\n  .fx-audioplayer__bar[data-played] { background: var(--fx-bg-brand-solid); }\n  .fx-audioplayer__time { color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); font-variant-numeric: tabular-nums; white-space: nowrap; }\n  .fx-audioplayer__speed {\n    flex: none; min-inline-size: var(--fx-size-control-md); block-size: var(--fx-size-control-sm); padding-inline: var(--fx-space-2);\n    border: var(--fx-border-width-default) solid var(--fx-border-color-default); border-radius: var(--fx-radius-control); background: transparent; color: var(--fx-text-secondary);\n    font: inherit; font-size: var(--fx-font-size-xs); font-variant-numeric: tabular-nums; cursor: pointer;\n  }\n  .fx-audioplayer__speed:hover { background: var(--fx-bg-muted); }\n  .fx-audioplayer__speed:active { background: var(--fx-bg-pressed); }\n  .fx-audioplayer__speed:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); }\n  .fx-audioplayer[data-size=\"sm\"] { padding: var(--fx-space-2); gap: var(--fx-space-2); }\n  .fx-audioplayer[data-size=\"sm\"] .fx-audioplayer__play { inline-size: var(--fx-size-control-md); block-size: var(--fx-size-control-md); }\n  .fx-audioplayer[data-size=\"sm\"] .fx-audioplayer__wave { block-size: var(--fx-size-control-sm); }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div class=\"fx-audioplayer\" data-fx-audioplayer data-peaks=\"30,55,80,45,60,90,70,35,50,75,95,60,40,55,85,65,30,45,70,50,35,60,80,55\">\n  <audio preload=\"metadata\" src=\"https://interactive-examples.mdn.mozilla.net/media/cc0-audio/t-rex-roar.mp3\"></audio>\n  <div class=\"fx-audioplayer__meta\"><span class=\"fx-audioplayer__title\">Mijoz bilan qönğiroq</span><span class=\"fx-audioplayer__sub\">Guli · 12 oktyabr</span></div>\n</div>",
+    "dont": [
+      "Tölqinni haqiqiy ovoz tahlili deb körsatmang — u faqat progress şakli; aniq tahlil kerak bölsa `data-peaks`ni serverda hisoblab bering.",
+      "Sahifa oçilganda avtomatik yangratmang.",
+      "Uzun podkast uçun bobli (chapters) alohida mexanizm kerak — bu pleyer qisqa yozuvlar uçun."
+    ],
+    "a11y": "Tugma aria-label “Ijro etiş: <sarlavha>” (holatga qarab “Pauza”). Tölqin — role=\"slider\" (tabindex=0, aria-valuenow/max soniyada, aria-valuetext “0:12 / 1:05”), ← → ±5 s, Home/End, Space ijro. Tezlik tugmasida joriy qiymat matn bilan. Ötilgan çiziqlar rangdan taşqari balandroq emas — vaqt matni ham bor.",
+    "qisqa": "Ovozli xabar yoki podkastni tinglaş, kerakli joyiga ötiş va tezligini almaştiriş uçun.",
+    "category": "display",
+    "layer": "compound",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Qisqa audio: ovozli xabar, qönğiroq yozuvi, podkast parçasi."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Video",
+        "use": "videoplayer"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-audioplayer",
+        "required": true
+      },
+      {
+        "part": "play",
+        "selector": ".fx-audioplayer__play"
+      },
+      {
+        "part": "meta",
+        "selector": ".fx-audioplayer__meta"
+      },
+      {
+        "part": "title",
+        "selector": ".fx-audioplayer__title",
+        "required": true
+      },
+      {
+        "part": "sub",
+        "selector": ".fx-audioplayer__sub"
+      },
+      {
+        "part": "wave",
+        "selector": ".fx-audioplayer__wave"
+      },
+      {
+        "part": "bar",
+        "selector": ".fx-audioplayer__bar"
+      },
+      {
+        "part": "time",
+        "selector": ".fx-audioplayer__time"
+      },
+      {
+        "part": "speed",
+        "selector": ".fx-audioplayer__speed"
+      }
+    ],
+    "options": {
+      "size": {
+        "attr": "data-size",
+        "default": "md",
+        "values": [
+          {
+            "value": "sm"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "playing",
+        "trigger": "attribute",
+        "selector": "[data-playing]"
+      },
+      {
+        "name": "played",
+        "trigger": "attribute",
+        "selector": "[data-played]"
+      }
+    ],
+    "accessibility": {
+      "apg": "slider",
+      "role": "slider",
+      "keyboard": [
+        {
+          "keys": "Space",
+          "action": "Tölqinda: ijro / pauza"
+        },
+        {
+          "keys": "← →",
+          "action": "5 soniya orqaga / oldinga"
+        },
+        {
+          "keys": "Home, End",
+          "action": "Boşiga / oxiriga"
+        }
+      ],
+      "aria": [
+        "Tölqin aria-valuetext “0:12 / 1:05”."
+      ]
+    },
+    "tokens": [
+      "--fx-bg-brand-solid",
+      "--fx-bg-brand-solid-hover",
+      "--fx-bg-muted",
+      "--fx-bg-pressed",
+      "--fx-bg-surface",
+      "--fx-border-color-default",
+      "--fx-border-color-focus",
+      "--fx-border-color-strong",
+      "--fx-border-color-surface",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-ease-standard",
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-font-weight-medium",
+      "--fx-motion-fast",
+      "--fx-motion-instant",
+      "--fx-motion-press",
+      "--fx-radius-circle",
+      "--fx-radius-control",
+      "--fx-radius-nav",
+      "--fx-radius-surface",
+      "--fx-size-control-lg",
+      "--fx-size-control-md",
+      "--fx-size-control-sm",
+      "--fx-space-1",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-text-on-brand",
+      "--fx-text-primary",
+      "--fx-text-secondary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.24.0",
+    "updated": "0.206.1",
+    "changes": [
+      {
+        "version": "0.206.1",
+        "date": "2026-11-22",
+        "items": [
+          {
+            "type": "fixed",
+            "text": "Ovozli xabar telefonda toşmaydi: tölqin siqiladi; ijro ikoni tugmaning yarmi."
+          }
+        ]
+      },
+      {
+        "version": "0.24.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Audio pleyer: tölqinsimon progress, tezlik"
+          }
+        ]
+      }
+    ]
+  }
+}

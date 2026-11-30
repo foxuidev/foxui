@@ -1,0 +1,42 @@
+@layer fx.components {
+  
+  @property --fx-rings-value { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+  .fx-rings { display: flex; flex-wrap: wrap; align-items: center; gap: var(--fx-space-4) var(--fx-space-6); margin: 0; }
+  .fx-rings__plot { --_d: calc(var(--fx-space-12) * 3.5); --_t: calc(var(--_d) / 11); --_g: calc(var(--_t) / 3.5); position: relative; display: grid; flex: none; inline-size: var(--_d); aspect-ratio: 1; }
+  .fx-rings__ring {
+    --fx-rings-value: 0%;
+    --_c: var(--fx-viz-brand);
+    --_k: 0;
+    grid-area: 1 / 1;
+    margin: calc(var(--_k) * (var(--_t) + var(--_g)));
+    border-radius: var(--fx-radius-circle);
+    background: conic-gradient(var(--_c) clamp(0%, var(--fx-rings-value), 100%), color-mix(in oklab, var(--_c) 16%, transparent) 0);
+    mask: radial-gradient(farthest-side, transparent calc(100% - var(--_t) - 0.5px), black calc(100% - var(--_t)));
+    transition: --fx-rings-value var(--fx-motion-slower) var(--fx-ease-emphasized);
+  }
+  .fx-rings__ring:nth-child(2) { --_k: 1; }
+  .fx-rings__ring:nth-child(3) { --_k: 2; }
+  .fx-rings__ring:nth-child(4) { --_k: 3; }
+  .fx-rings__ring[data-role="ink"] { --_c: var(--fx-viz-ink); }
+  .fx-rings__ring[data-role="accent"] { --_c: var(--fx-viz-accent); }
+  .fx-rings__ring[data-role="risk"] { --_c: var(--fx-viz-risk); }
+  .fx-rings__ring[data-role="context"] { --_c: var(--fx-viz-context); }
+  .fx-rings__center { grid-area: 1 / 1; place-self: center; display: grid; justify-items: center; font-size: var(--fx-font-size-lg); font-weight: var(--fx-font-weight-semibold); font-variant-numeric: tabular-nums; line-height: 1.1; }
+  .fx-rings__center small { color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-regular); }
+  .fx-rings__legend { display: grid; gap: var(--fx-space-3); min-inline-size: 0; margin: 0; padding: 0; list-style: none; font-size: var(--fx-font-size-sm); }
+  .fx-rings__legend li { --_c: var(--fx-viz-brand); display: grid; grid-template-columns: auto 1fr; column-gap: var(--fx-space-2); align-items: baseline; }
+  .fx-rings__legend li::before { content: ""; grid-row: span 2; align-self: center; inline-size: var(--fx-space-3); aspect-ratio: 1; border: calc(var(--fx-space-1) * 0.75) solid var(--_c); border-radius: var(--fx-radius-circle); }
+  .fx-rings__legend li[data-role="ink"] { --_c: var(--fx-viz-ink); }
+  .fx-rings__legend li[data-role="accent"] { --_c: var(--fx-viz-accent); }
+  .fx-rings__legend li[data-role="risk"] { --_c: var(--fx-viz-risk); }
+  .fx-rings__legend li[data-role="context"] { --_c: var(--fx-viz-context); }
+  .fx-rings__name { color: var(--fx-text-secondary); font-size: var(--fx-font-size-xs); }
+  .fx-rings__value { font-weight: var(--fx-font-weight-semibold); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .fx-rings__value small { color: var(--fx-text-tertiary); font-weight: var(--fx-font-weight-regular); }
+  .fx-rings[data-size="sm"] .fx-rings__plot { --_d: calc(var(--fx-space-12) * 2); --_t: calc(var(--_d) / 9); }
+  .fx-rings[data-size="sm"] .fx-rings__center { font-size: var(--fx-font-size-xs); }
+  .fx-rings[data-size="sm"] .fx-rings__center small { display: none; }
+  .fx-rings[data-size="lg"] .fx-rings__plot { --_d: calc(var(--fx-space-12) * 5); }
+  .fx-rings[data-layout="stack"] { flex-direction: column; align-items: center; }
+  @media (forced-colors: active) { .fx-rings__ring { background: conic-gradient(Highlight clamp(0%, var(--fx-rings-value), 100%), GrayText 0); forced-color-adjust: none; } }
+}

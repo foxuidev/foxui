@@ -1,0 +1,31 @@
+@layer fx.components {
+  
+  .fx-path { display: flex; align-items: center; gap: var(--fx-space-3); min-inline-size: 0; }
+  .fx-path__stages { display: flex; flex: 1 1 auto; min-inline-size: 0; margin: 0; padding: 0; list-style: none; }
+  .fx-path__stage { --_bg: var(--fx-bg-muted); --_fg: var(--fx-text-secondary); --_tip: calc(var(--fx-control-h-sm) / 3); position: relative; display: inline-flex; flex: 1 1 0; align-items: center; justify-content: center; gap: var(--fx-space-1); min-inline-size: 0; block-size: var(--fx-control-h-sm); margin-inline-start: calc(var(--_tip) * -1 + var(--fx-space-1)); padding: 0 calc(var(--_tip) + var(--fx-space-2)); border: 0; background: var(--_bg); color: var(--_fg); font: inherit; font-size: var(--fx-font-size-sm); font-weight: var(--fx-font-weight-medium); white-space: nowrap; cursor: pointer; clip-path: polygon(0 0, calc(100% - var(--_tip)) 0, 100% 50%, calc(100% - var(--_tip)) 100%, 0 100%, var(--_tip) 50%); transition: background-color var(--fx-motion-fast) var(--fx-ease-standard), color var(--fx-motion-fast) var(--fx-ease-standard); }
+  .fx-path__stage:first-child { margin-inline-start: 0; border-start-start-radius: var(--fx-radius-control); border-end-start-radius: var(--fx-radius-control); clip-path: polygon(0 0, calc(100% - var(--_tip)) 0, 100% 50%, calc(100% - var(--_tip)) 100%, 0 100%); }
+  .fx-path__stage:last-child { border-start-end-radius: var(--fx-radius-control); border-end-end-radius: var(--fx-radius-control); clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, var(--_tip) 50%); }
+  .fx-path__stage:only-child { clip-path: none; }
+  .fx-path__label { overflow: hidden; text-overflow: ellipsis; }
+  .fx-path__stage:hover { --_bg: var(--fx-bg-subtle); --_fg: var(--fx-text-primary); }
+  .fx-path__stage[data-state="done"] { --_bg: var(--fx-bg-brand-subtle); --_fg: var(--fx-text-brand); }
+  .fx-path__stage[data-state="done"]::before, .fx-path__stage[data-state="lost"]::before { content: ""; flex: none; inline-size: var(--fx-size-icon-sm); block-size: var(--fx-size-icon-sm); background: currentColor; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+  .fx-path__stage[aria-current="step"] { --_bg: var(--fx-bg-brand-solid); --_fg: var(--fx-text-on-brand); font-weight: var(--fx-font-weight-semibold); }
+  .fx-path__stage[aria-current="step"]:hover { --_bg: var(--fx-bg-brand-solid-hover); }
+  .fx-path__stage[data-state="lost"] { --_bg: var(--fx-bg-error-solid); --_fg: var(--fx-text-on-error); }
+  .fx-path__stage[data-state="lost"]::before { mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 4.5l7 7m0-7-7 7' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E"); }
+  
+  .fx-path__stage[aria-selected="true"]:not([aria-current="step"]) { --_fg: var(--fx-text-primary); }
+  .fx-path__stage[aria-selected="true"]:not([aria-current="step"])::after { content: ""; position: absolute; inset-inline: calc(var(--_tip) + var(--fx-space-1)); inset-block-end: var(--fx-space-1); block-size: var(--fx-border-width-focus); border-radius: var(--fx-border-width-focus); background: currentColor; }
+  .fx-path__stage:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: calc(var(--fx-border-width-focus) * -2.5); }
+  .fx-path__stage:active { scale: var(--fx-motion-press); }
+  .fx-path__action { flex: none; }
+  .fx-path__status { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
+  @media (max-width: 599.98px) {
+    .fx-path { flex-wrap: wrap; }
+    .fx-path__stage:not([aria-current="step"], [aria-selected="true"]) .fx-path__label { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
+    .fx-path__stage:not([aria-current="step"], [aria-selected="true"]) { flex: 0 0 calc(var(--fx-control-h-sm) * 0.9); }
+    .fx-path__action { flex: 1 1 100%; }
+  }
+  @media (forced-colors: active) { .fx-path__stage { border: var(--fx-border-width-default) solid CanvasText; clip-path: none; } .fx-path__stage[aria-current="step"] { forced-color-adjust: none; background: Highlight; color: HighlightText; } }
+}

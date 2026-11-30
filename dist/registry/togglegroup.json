@@ -1,0 +1,147 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "togglegroup",
+  "type": "registry:style",
+  "title": "Toggle guruhi",
+  "description": "Yonma-yon ikonka yoki matn tugmalari: bittasi (single) yoki bir neçtasi (multi) bosiq — aria-pressed. Matn tekislaş, köriniş kabi tez tanlovlar. JS'siz variant: içida native radio/checkbox (segmentli radio guruhi).",
+  "files": [
+    {
+      "path": "foxui/togglegroup.css",
+      "type": "registry:file",
+      "target": "foxui/togglegroup.css",
+      "content": "@layer fx.components {\n  \n  .fx-togglegroup { --_h: var(--fx-control-h-md); display: inline-flex; border: var(--fx-border-width-default) solid var(--fx-border-color-default); border-radius: calc(var(--fx-knob-pill) * var(--_h) / 2 + (1 - var(--fx-knob-pill)) * var(--fx-radius-control)); background: var(--fx-bg-surface); overflow: hidden; }\n  .fx-togglegroup__item { position: relative; display: inline-grid; place-items: center; grid-auto-flow: column; gap: var(--fx-space-2); block-size: calc(var(--_h) - var(--fx-border-width-default) * 2); min-inline-size: calc(var(--_h) - var(--fx-border-width-default) * 2); padding-inline: var(--fx-space-3); margin: 0; border: 0; background: transparent; color: var(--fx-text-secondary); font: inherit; font-size: var(--fx-font-size-sm); font-weight: var(--fx-font-weight-medium); white-space: nowrap; cursor: pointer; transition: background-color var(--fx-motion-fast) var(--fx-ease-standard), color var(--fx-motion-fast) var(--fx-ease-standard), scale var(--fx-motion-instant) var(--fx-ease-standard); }\n  \n  .fx-togglegroup__item:not(:has(> svg:only-child)) { min-inline-size: calc(var(--_h) * 1.3); }\n  .fx-togglegroup__item + .fx-togglegroup__item { border-inline-start: var(--fx-border-width-default) solid var(--fx-border-color-default); }\n  .fx-togglegroup__item > svg { inline-size: var(--fx-size-icon-md); block-size: var(--fx-size-icon-md); }\n  \n  .fx-togglegroup__item > svg:only-child { inline-size: max(var(--fx-size-icon-md), calc(var(--_h) * 0.5)); block-size: max(var(--fx-size-icon-md), calc(var(--_h) * 0.5)); }\n  .fx-togglegroup__item > input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }\n  .fx-togglegroup__item:hover { background: var(--fx-bg-subtle); color: var(--fx-text-primary); }\n  .fx-togglegroup__item:is([aria-pressed=\"true\"], :has(> input:checked)) { background: var(--fx-text-primary); color: var(--fx-bg-page); }\n  .fx-togglegroup__item:active { scale: var(--fx-motion-press); }\n  .fx-togglegroup__item:is(:focus-visible, :has(> input:focus-visible)) { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: calc(var(--fx-border-width-focus) * -1); z-index: 1; }\n  .fx-togglegroup__item:is(:disabled, :has(> input:disabled)) { color: var(--fx-text-disabled); cursor: not-allowed; }\n  .fx-togglegroup[data-size=\"sm\"] { --_h: var(--fx-control-h-sm); }\n  .fx-togglegroup[data-size=\"lg\"] { --_h: var(--fx-control-h-lg); }\n  .fx-togglegroup[data-fill] { display: flex; }\n  .fx-togglegroup[data-fill] > .fx-togglegroup__item { flex: 1; }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div class=\"fx-togglegroup\" role=\"group\" aria-label=\"Matn tekislaş\" data-fx-togglegroup data-required>\n  <button type=\"button\" class=\"fx-togglegroup__item\" aria-pressed=\"true\" aria-label=\"Çapga\"><svg viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M2 4h12M2 8h8M2 12h10\"/></svg></button>\n  <button type=\"button\" class=\"fx-togglegroup__item\" aria-pressed=\"false\" aria-label=\"Markazga\"><svg viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M2 4h12M4 8h8M3 12h10\"/></svg></button>\n  <button type=\"button\" class=\"fx-togglegroup__item\" aria-pressed=\"false\" aria-label=\"Öngga\"><svg viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M2 4h12M6 8h8M4 12h10\"/></svg></button>\n</div>\n<div class=\"fx-togglegroup\" role=\"group\" aria-label=\"Matn uslubi\" data-fx-togglegroup data-mode=\"multi\" data-size=\"sm\">\n  <button type=\"button\" class=\"fx-togglegroup__item\" aria-pressed=\"true\">Qalin</button>\n  <button type=\"button\" class=\"fx-togglegroup__item\" aria-pressed=\"false\">Qiya</button>\n  <button type=\"button\" class=\"fx-togglegroup__item\" aria-pressed=\"false\">Tagiga çiziq</button>\n</div>\n<div class=\"fx-togglegroup\" role=\"radiogroup\" aria-label=\"Tölov davri\">\n  <label class=\"fx-togglegroup__item\"><input type=\"radio\" name=\"davr\" value=\"oy\" checked>Oylik</label>\n  <label class=\"fx-togglegroup__item\"><input type=\"radio\" name=\"davr\" value=\"yil\">Yillik</label>\n</div>",
+    "dont": [
+      "Faqat ikonka bölsa aria-label şart — ikonkaning özi nom emas.",
+      "Sahifa/bölim almaştiriş uçun toggle guruhi emas — tabs yoki segment."
+    ],
+    "a11y": "Tugmalar aria-pressed (single/multi); guruh role=\"group\" + aria-label. Native variantda radio/checkbox brauzerning özida.",
+    "qisqa": "Matnni tekislaş yoki körinişni tanlaşda qaysi tugmalar yoqilganini körsatadi.",
+    "category": "selection",
+    "layer": "molecule",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Köriniş yoki format variantlari: tekislaş, ölçam, matn uslubi.",
+      "Bitta (single) yoki bir neçta (multi) qöşimça variantning tez tanlovi."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Bir neçtadan bittasi, matnli, panel almaştiradi",
+        "use": "segment"
+      },
+      {
+        "text": "Haqiqiy bölimlar",
+        "use": "tabs"
+      },
+      {
+        "text": "Filtr chiplari",
+        "use": "chip"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-togglegroup",
+        "required": true
+      },
+      {
+        "part": "item",
+        "selector": ".fx-togglegroup__item",
+        "required": true
+      }
+    ],
+    "options": {
+      "size": {
+        "attr": "data-size",
+        "default": "md",
+        "values": [
+          {
+            "value": "sm"
+          },
+          {
+            "value": "md"
+          },
+          {
+            "value": "lg"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "pressed",
+        "trigger": "attribute",
+        "selector": "[aria-pressed=\"true\"]"
+      },
+      {
+        "name": "focus",
+        "trigger": "interaction",
+        "selector": ":focus-visible"
+      },
+      {
+        "name": "disabled",
+        "trigger": "attribute",
+        "selector": ":disabled"
+      }
+    ],
+    "accessibility": {
+      "apg": "button",
+      "role": "group",
+      "keyboard": [
+        {
+          "keys": "← → ↑ ↓",
+          "action": "Keyingi/oldingi tugma"
+        },
+        {
+          "keys": "Space, Enter",
+          "action": "Bosiq holatni almaştiradi"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-page",
+      "--fx-bg-subtle",
+      "--fx-bg-surface",
+      "--fx-border-color-default",
+      "--fx-border-color-focus",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-control-h-lg",
+      "--fx-control-h-md",
+      "--fx-control-h-sm",
+      "--fx-ease-standard",
+      "--fx-font-size-sm",
+      "--fx-font-weight-medium",
+      "--fx-knob-pill",
+      "--fx-motion-fast",
+      "--fx-motion-instant",
+      "--fx-motion-press",
+      "--fx-radius-control",
+      "--fx-size-icon-md",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-text-disabled",
+      "--fx-text-primary",
+      "--fx-text-secondary"
+    ],
+    "since": "0.23.0",
+    "updated": "0.23.0",
+    "changes": [
+      {
+        "version": "0.23.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Toggle guruhi: single/multi va segmentli radio"
+          }
+        ]
+      }
+    ]
+  }
+}

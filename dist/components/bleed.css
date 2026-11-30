@@ -1,0 +1,26 @@
+@layer fx.components {
+  
+  .fx-bleed { --_bi: var(--fx-space-5); --_bb: var(--_bi); margin-inline: calc(var(--_bi) * -1); min-inline-size: 0; }
+  
+  .fx-bleed[data-space="3"] { --_bi: var(--fx-space-3); --_bb: var(--fx-space-3); }
+  .fx-bleed[data-space="4"] { --_bi: var(--fx-space-4); --_bb: var(--fx-space-4); }
+  .fx-bleed[data-space="6"] { --_bi: var(--fx-space-6); --_bb: var(--fx-space-6); }
+  .fx-bleed[data-space="8"] { --_bi: var(--fx-space-8); --_bb: var(--fx-space-8); }
+  
+  .fx-card[data-density="compact"] > .fx-bleed:not([data-space]) { --_bi: var(--fx-space-4); --_bb: var(--fx-space-3); }
+  .fx-container > .fx-bleed:not([data-space]) { --_bi: var(--fx-space-4); }
+  @media (min-width: 840px) { .fx-container:not([data-pad="none"]) > .fx-bleed:not([data-space]) { --_bi: var(--fx-space-6); } }
+  
+  .fx-bleed[data-side="top"] { margin-block-start: calc(var(--_bb) * -1); overflow: clip; border-start-start-radius: calc(var(--fx-radius-surface) - var(--fx-border-width-default)); border-start-end-radius: calc(var(--fx-radius-surface) - var(--fx-border-width-default)); }
+  .fx-bleed[data-side="bottom"] { margin-block-end: calc(var(--_bb) * -1); overflow: clip; border-end-start-radius: calc(var(--fx-radius-surface) - var(--fx-border-width-default)); border-end-end-radius: calc(var(--fx-radius-surface) - var(--fx-border-width-default)); }
+  .fx-bleed[data-side="all"] { margin-block: calc(var(--_bb) * -1); overflow: clip; border-radius: calc(var(--fx-radius-surface) - var(--fx-border-width-default)); }
+  .fx-bleed[data-side="start"] { margin-inline: calc(var(--_bi) * -1) 0; }
+  .fx-bleed[data-side="end"] { margin-inline: 0 calc(var(--_bi) * -1); }
+  
+  .fx-bleed[data-side="viewport"] { margin-inline: calc(50% - 50vw); }
+  
+  .fx-bleed > :is(img, video, svg, picture) { display: block; inline-size: 100%; block-size: auto; }
+  .fx-bleed > .fx-table :is(th, td):first-child { padding-inline-start: var(--_bi); }
+  .fx-bleed > .fx-table :is(th, td):last-child { padding-inline-end: var(--_bi); }
+  .fx-bleed > .fx-divider, .fx-bleed > hr { margin-inline: 0; }
+}

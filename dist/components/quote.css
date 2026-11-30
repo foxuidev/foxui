@@ -1,0 +1,27 @@
+@layer fx.components {
+  
+  .fx-quote { display: grid; gap: var(--fx-space-3); margin: 0; padding-inline-start: var(--fx-space-4); border-inline-start: var(--fx-border-width-focus) solid var(--fx-border-color-strong); }
+  .fx-quote > blockquote { margin: 0; color: var(--fx-text-primary); font-size: var(--fx-font-size-md); line-height: 1.6; text-wrap: pretty; }
+  .fx-quote > figcaption { display: flex; align-items: center; gap: var(--fx-space-2); color: var(--fx-text-secondary); font-size: var(--fx-font-size-sm); }
+  .fx-quote cite { font-style: normal; font-weight: var(--fx-font-weight-medium); color: var(--fx-text-primary); }
+  
+  .fx-quote[data-size="lg"] { padding-inline-start: 0; border-inline-start: 0; gap: var(--fx-space-4); }
+  .fx-quote[data-size="lg"] > blockquote { font-family: var(--fx-font-family-display); font-size-adjust: var(--fx-font-adjust-display); font-size: var(--fx-font-size-xl); line-height: 1.4; }
+  
+  .fx-quote[data-variant="aside"] { gap: var(--fx-space-2); padding: var(--fx-space-4); border: var(--fx-border-width-default) solid var(--fx-border-color-surface); border-inline-start: var(--fx-border-width-focus) solid var(--fx-text-brand); border-radius: var(--fx-radius-surface); background: var(--fx-bg-surface); transition: opacity var(--fx-duration-fast) var(--fx-ease-standard); }
+  .fx-quote[data-variant="aside"][data-state="out"] { opacity: 0; }
+  .fx-quote[data-variant="aside"] > blockquote { font-size: var(--fx-font-size-sm); line-height: var(--fx-line-height-normal); }
+  .fx-quote[data-variant="aside"] > blockquote p { margin: 0; }
+  .fx-quote__nom { color: var(--fx-text-brand); font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-semibold); letter-spacing: 0.04em; text-transform: uppercase; }
+  .fx-quote > .fx-quote__nom { order: -1; }
+  .fx-quote__next { justify-self: start; }
+  
+  .fx-quote[data-variant="aside"] { position: relative; overflow: hidden; }
+  .fx-quote[data-variant="aside"]::after { content: ""; position: absolute; inset: auto 0 0 0; block-size: var(--fx-border-width-focus); background: var(--fx-text-brand); transform: scaleX(0); transform-origin: left center; pointer-events: none; }
+  .fx-quote[data-yuryapti]::after { animation: fx-quote-chiziq var(--_quote-dur, 6s) linear forwards; }
+  .fx-quote[data-toxtagan]::after { animation-play-state: paused; }
+  @keyframes fx-quote-chiziq { to { transform: scaleX(1); } }
+  .fx-quote__pause { justify-self: start; }
+  .fx-quote__pause[aria-pressed="true"] .fx-quote__i-pauza, .fx-quote__pause:not([aria-pressed="true"]) .fx-quote__i-davom { display: none; }
+  @media (prefers-reduced-motion: reduce) { .fx-quote[data-variant="aside"] { transition: none; } .fx-quote[data-variant="aside"]::after { display: none; } }
+}

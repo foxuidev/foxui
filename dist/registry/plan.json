@@ -1,0 +1,170 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "plan",
+  "type": "registry:style",
+  "title": "Reja / vazifalar navbati",
+  "description": "Agent rejasi: sarlavha, progress «3/7» va qadamlar. Holatlar: bajarildi (✓), joriy (halqa pulsatsiyasi, aria-current=\"step\"), kutmoqda (böş halqa), ötkazib yuborildi (çiziq). <details> bölsa yiğiladi.",
+  "files": [
+    {
+      "path": "foxui/plan.css",
+      "type": "registry:file",
+      "target": "foxui/plan.css",
+      "content": "@layer fx.components {\n  \n  .fx-plan { border: var(--fx-border-width-default) solid var(--fx-border-color-default); border-radius: var(--fx-radius-overlay); background: var(--fx-bg-surface); font-size: var(--fx-font-size-sm); }\n  .fx-plan__head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--fx-space-1) var(--fx-space-3); padding: var(--fx-space-3) var(--fx-space-4); list-style: none; }\n  details.fx-plan > .fx-plan__head { cursor: pointer; border-radius: inherit; user-select: none; }\n  details.fx-plan > .fx-plan__head::-webkit-details-marker { display: none; }\n  details.fx-plan > .fx-plan__head:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: calc(var(--fx-border-width-focus) * -1); }\n  .fx-plan__title { color: var(--fx-text-primary); font-weight: var(--fx-font-weight-semibold); }\n  .fx-plan__count { color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); font-variant-numeric: tabular-nums; }\n  .fx-plan__bar { grid-column: 1 / -1; appearance: none; inline-size: 100%; block-size: calc(var(--fx-space-1) * 1.5); border: 0; border-radius: var(--fx-radius-circle); background: var(--fx-bg-muted); overflow: hidden; }\n  .fx-plan__bar::-webkit-progress-bar { background: var(--fx-bg-muted); }\n  .fx-plan__bar::-webkit-progress-value { border-radius: var(--fx-radius-circle); background: var(--fx-bg-brand-solid); transition: inline-size var(--fx-motion-slow) var(--fx-ease-standard); }\n  .fx-plan__bar::-moz-progress-bar { border-radius: var(--fx-radius-circle); background: var(--fx-bg-brand-solid); }\n  .fx-plan__list { display: grid; gap: var(--fx-space-1); margin: 0; padding: 0 var(--fx-space-4) var(--fx-space-3); list-style: none; }\n  .fx-plan__item { display: grid; grid-template-columns: var(--fx-size-icon-md) minmax(0, 1fr); align-items: start; gap: var(--fx-space-3); padding-block: var(--fx-space-1); color: var(--fx-text-primary); line-height: 1.5; }\n  .fx-plan__item::before { content: \"\"; box-sizing: border-box; inline-size: var(--fx-size-icon-md); block-size: var(--fx-size-icon-md); margin-block-start: calc(var(--fx-space-1) / 2); border: var(--fx-border-width-focus) solid var(--fx-text-tertiary); border-radius: var(--fx-radius-circle); }\n  .fx-plan__item[data-state=\"active\"]::before { border-color: var(--fx-text-brand); animation: fx-pulse var(--fx-duration-pulse) var(--fx-ease-standard) infinite; }\n  .fx-plan__item[data-state=\"done\"] { color: var(--fx-text-secondary); }\n  .fx-plan__item[data-state=\"done\"]::before { border: 0; background: var(--fx-fg-success); mask: center / contain no-repeat url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 3a9 9 0 100 18 9 9 0 000-18zm-1.2 12.4l-3.3-3.3 1.1-1.1 2.2 2.2 4.6-4.6 1.1 1.1-5.7 5.7z'/%3E%3C/svg%3E\"); }\n  .fx-plan__item[data-state=\"skipped\"] { color: var(--fx-text-tertiary); text-decoration: line-through; }\n  .fx-plan__item[data-state=\"skipped\"]::before { border-style: dashed; }\n  .fx-plan__item[data-state=\"pending\"] { color: var(--fx-text-secondary); }\n  .fx-plan__item[data-state=\"active\"] { font-weight: var(--fx-font-weight-medium); }\n  .fx-plan__chev { inline-size: var(--fx-size-icon-sm); block-size: var(--fx-size-icon-sm); fill: none; stroke: var(--fx-text-tertiary); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: rotate var(--fx-motion-base) var(--fx-ease-standard); }\n  details.fx-plan[open] .fx-plan__chev { rotate: 90deg; }\n  @media (prefers-reduced-motion: reduce) { .fx-plan__item[data-state=\"active\"]::before { animation: none; } }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<details class=\"fx-plan\" open>\n  <summary class=\"fx-plan__head\"><span class=\"fx-plan__title\">Oktabr hisoboti rejasi</span><span class=\"fx-plan__count\">3/6 <svg data-fx-icon=\"chev\" class=\"fx-plan__chev\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M9 6l6 6-6 6\"/></svg></span><progress class=\"fx-plan__bar\" max=\"6\" value=\"3\" aria-label=\"Reja bajarilişi\"></progress></summary>\n  <ol class=\"fx-plan__list\">\n    <li class=\"fx-plan__item\" data-state=\"done\"><span><span class=\"fx-sr-only\">Bajarildi: </span>Mijozlar jadvalini öqiş</span></li>\n    <li class=\"fx-plan__item\" data-state=\"done\"><span><span class=\"fx-sr-only\">Bajarildi: </span>Nofaol yozuvlarni topiş</span></li>\n    <li class=\"fx-plan__item\" data-state=\"done\"><span><span class=\"fx-sr-only\">Bajarildi: </span>Ruxsat söraş</span></li>\n    <li class=\"fx-plan__item\" data-state=\"active\" aria-current=\"step\"><span><span class=\"fx-sr-only\">Hozir bajarilmoqda: </span>Arxivga köçiriş</span></li>\n    <li class=\"fx-plan__item\" data-state=\"pending\"><span><span class=\"fx-sr-only\">Kutmoqda: </span>Hisobotni qayta hisoblaş</span></li>\n    <li class=\"fx-plan__item\" data-state=\"skipped\"><span><span class=\"fx-sr-only\">Ötkazib yuborildi: </span>Telegramga xabar yuboriş</span></li>\n  </ol>\n</details>",
+    "dont": [
+      "Holatni faqat rang/ikon bilan bermang — yaşirin söz (fx-sr-only) qöying.",
+      "Bir vaqtda bittadan köp “joriy” qadam belgilamang.",
+      "7–8 dan köp qadamni yiğilmagan holda körsatmang."
+    ],
+    "a11y": "Tartibli röyxat <ol>; joriy qadamda aria-current=\"step\"; har qadamda holat yaşirin söz bilan aytiladi. Progress — native <progress>. <details> bölsa Enter/Space bilan yiğiladi.",
+    "qisqa": "Agent rejasidagi bajarilgan, davom etayotgan va navbatdagi qadamlarni körsatadi.",
+    "category": "display",
+    "layer": "compound",
+    "implementation": "css",
+    "whenToUse": [
+      "Agent rejasi, bajarilayotgan vazifalar va navbat."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Foydalanuvçi boradigan köp bosqiçli jarayon",
+        "use": "steps"
+      },
+      {
+        "text": "Vaqt öqidagi hodisalar",
+        "use": "timeline"
+      },
+      {
+        "text": "Agent bajargan qadamlar izi",
+        "use": "trace"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-plan",
+        "required": true
+      },
+      {
+        "part": "head",
+        "selector": ".fx-plan__head"
+      },
+      {
+        "part": "title",
+        "selector": ".fx-plan__title"
+      },
+      {
+        "part": "count",
+        "selector": ".fx-plan__count"
+      },
+      {
+        "part": "bar",
+        "selector": ".fx-plan__bar"
+      },
+      {
+        "part": "list",
+        "selector": ".fx-plan__list",
+        "required": true
+      },
+      {
+        "part": "item",
+        "selector": ".fx-plan__item",
+        "required": true
+      },
+      {
+        "part": "chev",
+        "selector": ".fx-plan__chev"
+      }
+    ],
+    "options": {
+      "state": {
+        "attr": "data-state",
+        "selector": ".fx-plan__item",
+        "default": "pending",
+        "values": [
+          {
+            "value": "active",
+            "selector": "[data-state=\"active\"]"
+          },
+          {
+            "value": "done",
+            "selector": "[data-state=\"done\"]"
+          },
+          {
+            "value": "skipped",
+            "selector": "[data-state=\"skipped\"]"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "open",
+        "trigger": "attribute",
+        "selector": "[open]"
+      },
+      {
+        "name": "focus",
+        "trigger": "interaction",
+        "selector": ":focus-visible"
+      }
+    ],
+    "accessibility": {
+      "apg": "disclosure",
+      "role": null,
+      "keyboard": [
+        {
+          "keys": "Enter, Space",
+          "action": "Rejani yiğadi/oçadi (<details> bölsa)"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-brand-solid",
+      "--fx-bg-muted",
+      "--fx-bg-surface",
+      "--fx-border-color-default",
+      "--fx-border-color-focus",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-duration-pulse",
+      "--fx-ease-standard",
+      "--fx-fg-success",
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-font-weight-medium",
+      "--fx-font-weight-semibold",
+      "--fx-motion-base",
+      "--fx-motion-slow",
+      "--fx-radius-circle",
+      "--fx-radius-overlay",
+      "--fx-size-icon-md",
+      "--fx-size-icon-sm",
+      "--fx-space-1",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-text-brand",
+      "--fx-text-primary",
+      "--fx-text-secondary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.23.0",
+    "updated": "0.23.0",
+    "changes": [
+      {
+        "version": "0.23.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Reja — holatlar va progress"
+          }
+        ]
+      }
+    ]
+  }
+}

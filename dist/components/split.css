@@ -1,0 +1,20 @@
+@layer fx.components {
+  
+  .fx-split { --_val: 50; display: grid; grid-template-columns: calc(var(--_val) * 1%) auto minmax(0, 1fr); min-block-size: 0; }
+  .fx-split[data-orientation="vertical"] { grid-template-columns: minmax(0, 1fr); grid-template-rows: calc(var(--_val) * 1%) auto minmax(0, 1fr); }
+  .fx-split__pane { min-inline-size: 0; min-block-size: 0; overflow: auto; }
+  .fx-split__pane[hidden] { display: none; }
+  .fx-split__handle { position: relative; inline-size: var(--fx-border-width-default); background: var(--fx-border-color-default); cursor: col-resize; touch-action: none; transition: background-color var(--fx-motion-fast) var(--fx-ease-standard); }
+  .fx-split[data-orientation="vertical"] > .fx-split__handle { inline-size: auto; block-size: var(--fx-border-width-default); cursor: row-resize; }
+  
+  .fx-split__handle::before { content: ""; position: absolute; inset-block: 0; inset-inline: calc(var(--fx-space-2) * -1); }
+  .fx-split[data-orientation="vertical"] > .fx-split__handle::before { inset-block: calc(var(--fx-space-2) * -1); inset-inline: 0; }
+  .fx-split__handle:hover, .fx-split[data-dragging] > .fx-split__handle { background: var(--fx-bg-brand-solid); }
+  .fx-split__handle:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); background: var(--fx-bg-brand-solid); }
+  
+  .fx-split__handle::after { content: ""; position: absolute; inset-block-start: 50%; inset-inline-start: 50%; translate: -50% -50%; inline-size: var(--fx-space-1); block-size: var(--fx-space-6); border-radius: var(--fx-radius-circle); background: inherit; border: var(--fx-border-width-focus) solid var(--fx-bg-page); }
+  .fx-split[data-orientation="vertical"] > .fx-split__handle::after { inline-size: var(--fx-space-6); block-size: var(--fx-space-1); }
+  .fx-split[data-dragging] { user-select: none; }
+  .fx-split[data-dragging] .fx-split__pane { pointer-events: none; }
+  .fx-split[data-collapsed] > .fx-split__pane:first-child { overflow: hidden; }
+}

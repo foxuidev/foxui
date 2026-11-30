@@ -1,0 +1,177 @@
+@layer fx.components {
+  
+  .fx-bg {
+    --_ink: color-mix(in oklab, var(--fx-text-primary) 14%, transparent);
+    --_cell: var(--fx-space-6);
+    --_dot: calc(var(--fx-border-width-default) * 1.2);
+    --_line: var(--fx-border-width-default);
+    --_mask: radial-gradient(ellipse 70% 65% at 50% 40%, black 20%, transparent 75%);
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    border-radius: inherit;
+  }
+  .fx-bg::before { content: ""; position: absolute; inset: 0; mask: var(--_mask); }
+  .fx-bg[data-pattern="dots"]::before { background: radial-gradient(circle at center, var(--_ink) var(--_dot), transparent calc(var(--_dot) + var(--fx-border-width-default))) 0 0 / var(--_cell) var(--_cell); }
+  .fx-bg[data-pattern="grid"] { --_ink: color-mix(in oklab, var(--fx-text-primary) 8%, transparent); }
+  .fx-bg[data-pattern="grid"]::before {
+    background:
+      linear-gradient(to right, var(--_ink) var(--_line), transparent var(--_line)) 0 0 / var(--_cell) var(--_cell),
+      linear-gradient(to bottom, var(--_ink) var(--_line), transparent var(--_line)) 0 0 / var(--_cell) var(--_cell);
+  }
+  .fx-bg[data-pattern="lines"]::before { background: repeating-linear-gradient(-45deg, var(--_ink) 0 var(--_line), transparent var(--_line) calc(var(--_cell) / 2)); }
+  .fx-bg[data-size="sm"] { --_cell: var(--fx-space-4); }
+  .fx-bg[data-size="lg"] { --_cell: var(--fx-space-12); }
+  .fx-bg[data-fade="top"] { --_mask: linear-gradient(to bottom, black, transparent 85%); }
+  .fx-bg[data-fade="bottom"] { --_mask: linear-gradient(to top, black, transparent 85%); }
+  .fx-bg[data-fade="none"] { --_mask: linear-gradient(black, black); }
+  .fx-bg[data-pattern][data-tone="strong"] { --_ink: color-mix(in oklab, var(--fx-text-primary) 24%, transparent); }
+  .fx-bg[data-pattern][data-tone="brand"] { --_ink: color-mix(in oklab, var(--fx-bg-brand-solid) 30%, transparent); }
+  
+  .fx-bg[data-glow]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 55% at 50% -5%, color-mix(in oklab, var(--fx-bg-brand-solid) 20%, transparent), transparent),
+      radial-gradient(ellipse 40% 45% at 15% -5%, color-mix(in oklab, var(--fx-viz-accent) 18%, transparent), transparent),
+      radial-gradient(ellipse 40% 45% at 85% -5%, color-mix(in oklab, var(--fx-bg-category-blue) 18%, transparent), transparent);
+  }
+  
+  .fx-bg[data-pattern][data-on="brand"] { --_ink: color-mix(in oklab, var(--fx-text-on-brand) 18%, transparent); }
+  @media (forced-colors: active) { .fx-bg { display: none; } }
+}
+@layer fx.components {
+  
+  .fx-bg[data-texture="noise"] {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: calc(var(--fx-space-12) * 4);
+    opacity: 1;
+  }
+  .fx-bg[data-texture="noise"][data-tone="strong"] {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .26 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .fx-bg[data-fx] { --_dur: calc(var(--fx-duration-pulse) * 10); }
+  .fx-bg[data-fx]::before, .fx-bg[data-fx]::after, .fx-bg__meteor { animation-play-state: paused; }
+  .fx-bg[data-fx][data-inview]::before, .fx-bg[data-fx][data-inview]::after, .fx-bg[data-inview] .fx-bg__meteor { animation-play-state: running; }
+
+  
+  .fx-bg[data-fx="aurora"]::before {
+    inset: -25%;
+    background:
+      radial-gradient(40% 35% at 25% 30%, color-mix(in oklab, var(--fx-bg-brand-solid) 55%, transparent), transparent 70%),
+      radial-gradient(35% 40% at 75% 25%, color-mix(in oklab, var(--fx-bg-category-blue) 60%, transparent), transparent 70%),
+      radial-gradient(45% 35% at 60% 70%, color-mix(in oklab, var(--fx-bg-category-pink) 50%, transparent), transparent 70%),
+      radial-gradient(30% 30% at 20% 75%, color-mix(in oklab, var(--fx-viz-accent) 55%, transparent), transparent 70%);
+    filter: blur(var(--fx-space-12));
+    opacity: 0.55;
+    animation: fx-bg-aurora var(--_dur) var(--fx-ease-standard) infinite alternate;
+  }
+  @keyframes fx-bg-aurora {
+    0% { transform: translate(0, 0) rotate(0deg) scale(1); }
+    50% { transform: translate(6%, -4%) rotate(8deg) scale(1.08); }
+    100% { transform: translate(-5%, 5%) rotate(-6deg) scale(1); }
+  }
+
+  
+  .fx-bg[data-fx="retro-grid"] { --_ink: color-mix(in oklab, var(--fx-text-primary) 15%, transparent); perspective: calc(var(--fx-space-12) * 5); mask: linear-gradient(to top, black 5%, transparent 65%); }
+  .fx-bg[data-fx="retro-grid"]::before {
+    inset: -100% -50% 0;
+    transform-origin: 50% 100%;
+    transform: rotateX(68deg);
+    mask: none;
+    background:
+      linear-gradient(to right, var(--_ink) var(--_line), transparent var(--_line)) 0 0 / calc(var(--_cell) * 2) calc(var(--_cell) * 2),
+      linear-gradient(to bottom, var(--_ink) var(--_line), transparent var(--_line)) 0 0 / calc(var(--_cell) * 2) calc(var(--_cell) * 2);
+    animation: fx-bg-retro calc(var(--fx-duration-pulse) * 2) linear infinite;
+  }
+  .fx-bg[data-fx="retro-grid"][data-tone="brand"] { --_ink: color-mix(in oklab, var(--fx-bg-brand-solid) 45%, transparent); }
+  @keyframes fx-bg-retro { to { background-position: 0 calc(var(--_cell) * 2), 0 calc(var(--_cell) * 2); } }
+
+  
+  .fx-bg[data-fx="meteors"]::before { background: radial-gradient(ellipse 80% 60% at 70% 0, color-mix(in oklab, var(--fx-text-primary) 6%, transparent), transparent); }
+  .fx-bg__meteor {
+    --_x: 50%;
+    --_y: -10%;
+    --_delay: 0s;
+    position: absolute;
+    inset-block-start: var(--_y);
+    inset-inline-start: var(--_x);
+    inline-size: calc(var(--fx-space-12) * 2.5);
+    block-size: var(--fx-border-width-default);
+    border-radius: var(--fx-radius-pill);
+    background: linear-gradient(to right, transparent, color-mix(in oklab, var(--fx-text-primary) 55%, transparent));
+    rotate: 135deg;
+    transform-origin: 100% 50%;
+    opacity: 0;
+    animation: fx-bg-meteor calc(var(--fx-duration-pulse) * 3) linear infinite;
+    animation-delay: var(--_delay);
+  }
+  .fx-bg__meteor::after { content: ""; position: absolute; inset-inline-end: 0; inset-block-start: 50%; inline-size: calc(var(--fx-border-width-focus) * 1.5); aspect-ratio: 1; translate: 25% -50%; border-radius: var(--fx-radius-circle); background: var(--fx-text-primary); }
+  .fx-bg[data-tone="brand"] .fx-bg__meteor { background: linear-gradient(to right, transparent, var(--fx-bg-brand-solid)); }
+  .fx-bg__meteor:nth-child(8n + 1) { --_x: 12%; --_y: -6%; --_delay: calc(var(--fx-duration-pulse) * 0); }
+  .fx-bg__meteor:nth-child(8n + 2) { --_x: 34%; --_y: -12%; --_delay: calc(var(--fx-duration-pulse) * 1.1); }
+  .fx-bg__meteor:nth-child(8n + 3) { --_x: 58%; --_y: -4%; --_delay: calc(var(--fx-duration-pulse) * 0.5); }
+  .fx-bg__meteor:nth-child(8n + 4) { --_x: 80%; --_y: -10%; --_delay: calc(var(--fx-duration-pulse) * 1.8); }
+  .fx-bg__meteor:nth-child(8n + 5) { --_x: 96%; --_y: 18%; --_delay: calc(var(--fx-duration-pulse) * 0.9); }
+  .fx-bg__meteor:nth-child(8n + 6) { --_x: 104%; --_y: 42%; --_delay: calc(var(--fx-duration-pulse) * 2.3); }
+  .fx-bg__meteor:nth-child(8n + 7) { --_x: 46%; --_y: -14%; --_delay: calc(var(--fx-duration-pulse) * 2.7); }
+  .fx-bg__meteor:nth-child(8n + 8) { --_x: 70%; --_y: -8%; --_delay: calc(var(--fx-duration-pulse) * 1.4); }
+  @keyframes fx-bg-meteor {
+    0% { opacity: 0; translate: 0 0; }
+    8% { opacity: 1; }
+    70% { opacity: 1; }
+    100% { opacity: 0; translate: calc(var(--fx-space-12) * -9) calc(var(--fx-space-12) * 9); }
+  }
+
+  
+  .fx-bg[data-fx="rays"]::before {
+    inset: 0 -20%;
+    transform-origin: 50% 0;
+    background:
+      conic-gradient(from 160deg at 50% -8%, transparent 0deg, color-mix(in oklab, var(--fx-bg-brand-solid) 30%, transparent) 20deg, transparent 40deg),
+      repeating-conic-gradient(from 150deg at 50% -8%, transparent 0deg 3deg, color-mix(in oklab, var(--fx-text-primary) 7%, transparent) 4deg 5deg, transparent 6deg 9deg);
+    mask: radial-gradient(ellipse 60% 90% at 50% 0, black 10%, transparent 80%);
+    filter: blur(calc(var(--fx-space-1) * 1.5));
+    animation: fx-bg-rays var(--_dur) var(--fx-ease-standard) infinite alternate;
+  }
+  @keyframes fx-bg-rays { 0% { rotate: -3deg; opacity: 0.8; } 100% { rotate: 3deg; opacity: 1; } }
+
+  
+  .fx-bg__canvas { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; mask: var(--_mask); }
+  .fx-bg[data-fx="flicker"] { --_ink: var(--fx-text-primary); }
+  .fx-bg[data-fx="flicker"][data-tone="brand"] { --_ink: var(--fx-bg-brand-solid); }
+
+  
+  .fx-bg[data-fx="ripple"]::before {
+    background: repeating-radial-gradient(circle at 50% 50%, transparent 0 calc(var(--_cell) * 1.5 - var(--_line)), var(--_ink) calc(var(--_cell) * 1.5 - var(--_line)) calc(var(--_cell) * 1.5));
+    mask: radial-gradient(circle at 50% 50%, black 15%, transparent 65%);
+  }
+  .fx-bg[data-fx="ripple"]::after {
+    content: "";
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: 50%;
+    inline-size: calc(var(--_cell) * 3);
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    border: var(--fx-border-width-focus) solid color-mix(in oklab, var(--fx-bg-brand-solid) 45%, transparent);
+    border-radius: var(--fx-radius-circle);
+    opacity: 0;
+    animation: fx-bg-ripple calc(var(--fx-duration-pulse) * 2.5) var(--fx-ease-exit) infinite;
+  }
+  @keyframes fx-bg-ripple { 0% { scale: 0.4; opacity: 0.9; } 100% { scale: 5; opacity: 0; } }
+
+  
+  :is([data-fx-motion="calm"], [data-fx-motion="none"]) .fx-bg[data-fx]::before, :is([data-fx-motion="calm"], [data-fx-motion="none"]) .fx-bg[data-fx]::after,
+  .fx-bg[data-fx]:is([data-fx-motion="calm"], [data-fx-motion="none"])::before, .fx-bg[data-fx]:is([data-fx-motion="calm"], [data-fx-motion="none"])::after { animation: none; }
+  :is([data-fx-motion="calm"], [data-fx-motion="none"]) .fx-bg__meteor, .fx-bg:is([data-fx-motion="calm"], [data-fx-motion="none"]) .fx-bg__meteor { animation: none; opacity: 0.5; }
+  .fx-bg[data-fx="ripple"]:is([data-fx-motion="calm"], [data-fx-motion="none"])::after, :is([data-fx-motion="calm"], [data-fx-motion="none"]) .fx-bg[data-fx="ripple"]::after { opacity: 0; }
+  @media (prefers-reduced-motion: reduce) {
+    .fx-bg[data-fx]::before, .fx-bg[data-fx]::after { animation: none; }
+    .fx-bg__meteor { animation: none; opacity: 0.5; }
+    .fx-bg[data-fx="ripple"]::after { opacity: 0; }
+  }
+}

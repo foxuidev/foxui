@@ -1,0 +1,216 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tree",
+  "type": "registry:style",
+  "title": "Daraxt",
+  "description": "Içma-iç röyxat (papkalar, bilim bazasi, bölimlar): papka — <details>, chevron yopiqda −90°; çapda yöl çiziği; joriy band brend tusida. Kengaytma: barg ikoni a[data-kind=file|image|code|folder], aria-busy (lazy yuklaniş spinneri), içida .fx-check, details oçiliş animatsiyasi. Sudrab köçiriş va qayta nomlaş (4.136, foxui.js → tree): data-dnd — bandni papkaga (içiga) yoki faylga (undan keyin) sudraş; klaviatura muqobili — Ctrl+X bilan oliş, boşqa papkada Ctrl+V, Esc — bekor; holat yaşirin jonli hududda söz bilan. data-rename — F2 yoki ikki marta bosiş: joyida maydon, Enter saqlaydi, Esc bekor qiladi, böş nom qabul qilinmaydi. Hodisalar fx-tree-move va fx-tree-rename (bekor qilinadi).",
+  "files": [
+    {
+      "path": "foxui/tree.css",
+      "type": "registry:file",
+      "target": "foxui/tree.css",
+      "content": "@layer fx.components {\n  \n  .fx-tree, .fx-tree ul { display: grid; gap: calc(var(--fx-space-1) / 2); margin: 0; padding: 0; list-style: none; }\n  .fx-tree ul { margin-inline-start: calc(var(--fx-space-2) + var(--fx-size-icon-sm) / 2); padding-inline-start: var(--fx-space-2); border-inline-start: var(--fx-border-width-default) solid var(--fx-border-color-default); }\n  .fx-tree__item { display: flex; align-items: center; gap: var(--fx-space-2); min-block-size: var(--fx-nav-subitem-height); padding-inline: var(--fx-space-2); border-radius: var(--fx-radius-nav); color: var(--fx-text-secondary); font-size: var(--fx-font-size-sm); text-decoration: none; cursor: pointer; list-style: none; }\n  .fx-tree__item::-webkit-details-marker { display: none; }\n  .fx-tree__item:hover { background: var(--fx-bg-muted); color: var(--fx-text-primary); }\n  .fx-tree__item:active { background: var(--fx-bg-pressed); }\n  .fx-tree__item:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: calc(var(--fx-border-width-focus) * -1); }\n  .fx-tree__item[aria-current=\"page\"] { background: var(--fx-bg-brand-subtle); color: var(--fx-text-brand); }\n  summary.fx-tree__item::before { content: \"\"; flex: none; inline-size: var(--fx-size-icon-sm); block-size: var(--fx-size-icon-sm); background: currentColor; opacity: 0.55; mask: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E\") center / contain no-repeat; rotate: -90deg; transition: rotate var(--fx-motion-fast) var(--fx-ease-standard); }\n  details[open] > summary.fx-tree__item::before { rotate: 0deg; }\n  a.fx-tree__item { padding-inline-start: calc(var(--fx-space-2) + var(--fx-size-icon-sm) + var(--fx-space-2)); }\n  \n  .fx-tree__item > .fx-check { flex: none; min-block-size: 0; }\n  .fx-tree__item[aria-busy=\"true\"]::after { content: \"\"; flex: none; box-sizing: border-box; margin-inline-start: auto; inline-size: var(--fx-size-icon-sm); block-size: var(--fx-size-icon-sm); border: var(--fx-border-width-focus) solid color-mix(in oklab, currentColor 20%, transparent); border-block-start-color: currentColor; border-radius: var(--fx-radius-circle); animation: fx-spin var(--fx-duration-spin) linear infinite; }\n  @media (prefers-reduced-motion: reduce) { .fx-tree__item[aria-busy=\"true\"]::after { animation: fx-pulse var(--fx-duration-pulse) var(--fx-ease-standard) infinite; } }\n  \n  a.fx-tree__item[data-kind] { padding-inline-start: var(--fx-space-2); }\n  a.fx-tree__item[data-kind]::before { content: \"\"; flex: none; inline-size: var(--fx-size-icon-sm); block-size: var(--fx-size-icon-sm); background: currentColor; opacity: 0.55; mask: var(--_ic) center / contain no-repeat; }\n  a.fx-tree__item[data-kind=\"file\"] { --_ic: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 1.75h5l3 3v9.5H4z M9 1.75v3h3' fill='none' stroke='black' stroke-width='1.4' stroke-linejoin='round'/%3E%3C/svg%3E\"); }\n  a.fx-tree__item[data-kind=\"image\"] { --_ic: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 3h12v10H2z M2 11l4-4 3 3 2-2 3 3' fill='none' stroke='black' stroke-width='1.4' stroke-linejoin='round'/%3E%3C/svg%3E\"); }\n  a.fx-tree__item[data-kind=\"code\"] { --_ic: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M5.5 4.5 2 8l3.5 3.5 M10.5 4.5 14 8l-3.5 3.5' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E\"); }\n  a.fx-tree__item[data-kind=\"folder\"] { --_ic: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 3.5h4.2l1.4 1.5H14v7.5H2z' fill='none' stroke='black' stroke-width='1.4' stroke-linejoin='round'/%3E%3C/svg%3E\"); }\n  @supports (interpolate-size: allow-keywords) {\n    .fx-tree { interpolate-size: allow-keywords; }\n    .fx-tree details::details-content { block-size: 0; overflow: clip; transition: block-size var(--fx-motion-base) var(--fx-ease-standard), content-visibility var(--fx-motion-base) allow-discrete; }\n    .fx-tree details[open]::details-content { block-size: auto; }\n  }\n  @media (forced-colors: active) { .fx-tree__item[aria-current=\"page\"] { background: Highlight; color: HighlightText; forced-color-adjust: none; } }\n  \n  .fx-tree__item[draggable=\"true\"] { cursor: grab; }\n  .fx-tree__item[data-dragging] { opacity: 0.45; }\n  .fx-tree__item[data-drop=\"into\"] { background: var(--fx-bg-brand-subtle); outline: var(--fx-border-width-focus) solid var(--fx-bg-brand-solid); outline-offset: calc(var(--fx-border-width-focus) * -1); }\n  .fx-tree__item[data-drop=\"after\"] { box-shadow: none; border-block-end: var(--fx-border-width-focus) solid var(--fx-bg-brand-solid); border-end-start-radius: 0; border-end-end-radius: 0; }\n  .fx-tree__item[data-cut] { outline: var(--fx-border-width-default) dashed var(--fx-border-color-strong); outline-offset: calc(var(--fx-border-width-default) * -1); color: var(--fx-text-tertiary); }\n  .fx-tree__rename { flex: 1; min-inline-size: 0; block-size: calc(var(--fx-nav-subitem-height) - var(--fx-space-1)); padding: 0 var(--fx-space-1); border: var(--fx-border-width-default) solid var(--fx-border-color-focus); border-radius: var(--fx-radius-badge); background: var(--fx-bg-field); color: var(--fx-text-primary); font: inherit; outline: 0; }\n  .fx-tree__rename[aria-invalid=\"true\"] { border-color: var(--fx-border-color-error); }\n  .fx-tree__item[data-renaming] { background: var(--fx-bg-muted); }\n  .fx-tree details[data-instant]::details-content { transition: none; } \n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<ul class=\"fx-tree\" aria-label=\"Bilimlar\">\n  <li><details open><summary class=\"fx-tree__item\">Loyihalar</summary>\n    <ul>\n      <li><a class=\"fx-tree__item\" href=\"#\" aria-current=\"page\">FoxUI action plan</a></li>\n      <li><details><summary class=\"fx-tree__item\">Server</summary><ul><li><a class=\"fx-tree__item\" href=\"#\">Caddy</a></li></ul></details></li>\n    </ul>\n  </details></li>\n  <li><a class=\"fx-tree__item\" href=\"#\">Qarorlar</a></li>\n</ul>\n<ul class=\"fx-tree\"><li><details open><summary class=\"fx-tree__item\">src</summary><ul><li><a class=\"fx-tree__item\" href=\"#\" data-kind=\"code\">main.js</a></li><li><a class=\"fx-tree__item\" href=\"#\" data-kind=\"image\">logo.png</a></li></ul></details></li></ul>\n<!-- Sudrab koʻchirish va qayta nomlash (4.136) -->\n<ul class=\"fx-tree\" id=\"tr-dnd\" data-fx-tree data-dnd data-rename aria-label=\"Loyiha fayllari — sudrang, F2 — nomlaş\">\n  <li><details open><summary class=\"fx-tree__item\">Şartnomalar</summary><ul>\n    <li><a class=\"fx-tree__item\" href=\"#\" data-kind=\"file\">Samarqand Savdo.pdf</a></li>\n    <li><a class=\"fx-tree__item\" href=\"#\" data-kind=\"file\">Tong Maktabi.pdf</a></li>\n  </ul></details></li>\n  <li><details open><summary class=\"fx-tree__item\">Hisobotlar</summary><ul>\n    <li><a class=\"fx-tree__item\" href=\"#\" data-kind=\"file\">3-chorak.xlsx</a></li>\n  </ul></details></li>\n  <li><details><summary class=\"fx-tree__item\">Arxiv</summary><ul></ul></details></li>\n  <li><a class=\"fx-tree__item\" href=\"#\" data-kind=\"image\">logo.png</a></li>\n</ul>",
+    "dont": [
+      "5 darajadan çuqur daraxt qilmang — qidiruv qöşing."
+    ],
+    "a11y": "Native details/summary + havolalar (disclosure naqşi); joriy band aria-current=\"page\".",
+    "qisqa": "Papka va bölimlarni içma-iç körsatadi. Kerakli bandni topiş uçun tarmoqlarni oçiş mumkin.",
+    "category": "navigation",
+    "layer": "compound",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Papkalar, bilim bazasi, içma-iç bölimlar."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Bir darajali menyu",
+        "use": "nav"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-tree",
+        "required": true
+      },
+      {
+        "part": "item",
+        "selector": ".fx-tree__item",
+        "required": true
+      },
+      {
+        "part": "rename",
+        "selector": ".fx-tree__rename"
+      }
+    ],
+    "options": {
+      "kind": {
+        "attr": "data-kind",
+        "default": null,
+        "values": [
+          {
+            "value": "file"
+          },
+          {
+            "value": "image"
+          },
+          {
+            "value": "code"
+          },
+          {
+            "value": "folder"
+          }
+        ]
+      },
+      "dnd": {
+        "attr": "data-dnd",
+        "default": null,
+        "values": [
+          {
+            "value": "",
+            "selector": ".fx-tree__item[data-drop=\"into\"]",
+            "note": "sudrab köçiriş + Ctrl+X / Ctrl+V"
+          }
+        ]
+      },
+      "rename": {
+        "attr": "data-rename",
+        "default": null,
+        "values": [
+          {
+            "value": "",
+            "selector": ".fx-tree__rename",
+            "note": "F2 — joyida nomlaş"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "open",
+        "trigger": "attribute",
+        "selector": "[open]"
+      },
+      {
+        "name": "current",
+        "trigger": "attribute",
+        "selector": "[aria-current=\"page\"]"
+      },
+      {
+        "name": "dragging",
+        "trigger": "attribute",
+        "selector": "[data-dragging]"
+      },
+      {
+        "name": "drop-into",
+        "trigger": "attribute",
+        "selector": "[data-drop=\"into\"]"
+      },
+      {
+        "name": "drop-after",
+        "trigger": "attribute",
+        "selector": "[data-drop=\"after\"]"
+      },
+      {
+        "name": "cut",
+        "trigger": "attribute",
+        "selector": "[data-cut]"
+      },
+      {
+        "name": "renaming",
+        "trigger": "attribute",
+        "selector": "[data-renaming]"
+      }
+    ],
+    "accessibility": {
+      "apg": "disclosure",
+      "role": "list",
+      "keyboard": [
+        {
+          "keys": "Enter, Space",
+          "action": "Papkani oçadi / yopadi"
+        },
+        {
+          "keys": "Tab",
+          "action": "Keyingi band"
+        },
+        {
+          "keys": "Ctrl+X",
+          "action": "Bandni köçiriş uçun oliş (data-dnd)"
+        },
+        {
+          "keys": "Ctrl+V",
+          "action": "Olingan bandni fokusdagi papkaga (yoki fayldan keyin) köçiriş"
+        },
+        {
+          "keys": "Esc",
+          "action": "Köçirişni yoki nomlaşni bekor qiliş"
+        },
+        {
+          "keys": "F2",
+          "action": "Qayta nomlaş (data-rename); Enter — saqlaş"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-brand-solid",
+      "--fx-bg-brand-subtle",
+      "--fx-bg-field",
+      "--fx-bg-muted",
+      "--fx-bg-pressed",
+      "--fx-border-color-default",
+      "--fx-border-color-error",
+      "--fx-border-color-focus",
+      "--fx-border-color-strong",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-duration-pulse",
+      "--fx-duration-spin",
+      "--fx-ease-standard",
+      "--fx-font-size-sm",
+      "--fx-motion-base",
+      "--fx-motion-fast",
+      "--fx-nav-subitem-height",
+      "--fx-radius-badge",
+      "--fx-radius-circle",
+      "--fx-radius-nav",
+      "--fx-size-icon-sm",
+      "--fx-space-1",
+      "--fx-space-2",
+      "--fx-text-brand",
+      "--fx-text-primary",
+      "--fx-text-secondary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.16.0",
+    "updated": "0.29.0",
+    "changes": [
+      {
+        "version": "0.29.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Sudrab köçiriş va qayta nomlaş (4.136): data-dnd (klaviaturada Ctrl+X / Ctrl+V), data-rename (F2)."
+          }
+        ]
+      },
+      {
+        "version": "0.16.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Daraxt — papkalar va bölimlar, yöl çiziği, joriy band brend tusida"
+          }
+        ]
+      }
+    ]
+  }
+}

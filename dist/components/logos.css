@@ -1,0 +1,39 @@
+@layer fx.components {
+  
+  .fx-logos { display: grid; justify-items: center; gap: var(--fx-space-6); }
+  .fx-logos__title { margin: 0; color: var(--fx-text-tertiary); font-size: var(--fx-font-size-sm); font-weight: var(--fx-font-weight-medium); text-align: center; text-wrap: balance; }
+  .fx-logos__list { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--fx-space-6) var(--fx-space-12); margin: 0; padding: 0; list-style: none; }
+  .fx-marquee .fx-logos__list { flex-wrap: nowrap; }
+  .fx-logos__item {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--fx-space-2);
+    color: var(--fx-text-tertiary);
+    font-size: var(--fx-font-size-lg);
+    font-weight: var(--fx-font-weight-semibold);
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    text-decoration: none;
+    opacity: 0.8;
+    filter: grayscale(1);
+    transition: color var(--fx-motion-base) var(--fx-ease-standard), opacity var(--fx-motion-base) var(--fx-ease-standard), filter var(--fx-motion-base) var(--fx-ease-standard);
+  }
+  .fx-logos__item > :is(svg, img) { flex: none; block-size: calc(var(--fx-size-icon-lg) * 1.2); inline-size: auto; }
+  .fx-logos__item:is(:hover, :focus-visible) { color: var(--fx-text-primary); opacity: 1; filter: none; }
+  a.fx-logos__item:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-space-1); border-radius: var(--fx-radius-badge); }
+  
+  .fx-logos[data-layout="grid"] .fx-logos__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(calc(var(--fx-popover-width) * 0.55), 1fr));
+    gap: var(--fx-border-width-default);
+    inline-size: 100%;
+    overflow: hidden;
+    border: var(--fx-border-width-default) solid var(--fx-border-color-default);
+    border-radius: var(--fx-radius-surface);
+    background: var(--fx-border-color-default);
+  }
+  .fx-logos[data-layout="grid"] .fx-logos__list > li { box-sizing: border-box; display: grid; place-items: center; text-align: center; min-block-size: calc(var(--fx-space-12) * 2); padding: var(--fx-space-4); background: var(--fx-bg-page); }
+  .fx-logos[data-layout="grid"] .fx-logos__item { white-space: normal; }
+  .fx-logos[data-tone="color"] .fx-logos__item { filter: none; opacity: 1; color: var(--fx-text-secondary); }
+  @media (forced-colors: active) { .fx-logos__item { filter: none; opacity: 1; } }
+}

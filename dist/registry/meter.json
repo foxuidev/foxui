@@ -1,0 +1,282 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "meter",
+  "type": "registry:style",
+  "title": "Ölçagiç",
+  "description": "Ma'lum diapazondagi qiymat: siğim, ball, mezon. Progress'dan farqi — jarayon emas, holat: maqsad belgisi (--fx-meter-target), zonalar (past/örta/yuqori, data-zones), şkala yorliqlari. Asosiy şakl — çiziqli (#54, WDS «Grafiklar»); bitta yirik körsatkiç kartasi uçun yarim doira (data-shape=\"gauge\", 4.115): raqam markazda, maqsad çiziği, zonalar. Baholi şkala (data-variant=\"graded\", Manbaa'dan otaga 19.10): 0–100 işonç yoki sifat bali — qizildan yaşilgaça gradient, har 10 ballda kesik, ▼ belgi, katta son va daraja sözi; <details> bölsa oçilganda qismlar röyxati, data-shape=\"tile\" — kvadrat nişon.",
+  "files": [
+    {
+      "path": "foxui/meter.css",
+      "type": "registry:file",
+      "target": "foxui/meter.css",
+      "content": "@layer fx.components {\n  \n  .fx-meter { --fx-meter-value: 0%; --fx-meter-target: -1%; --fx-meter-low: 33%; --fx-meter-high: 66%; --_h: var(--fx-space-2); display: grid; gap: var(--fx-space-2); font-size: var(--fx-font-size-sm); }\n  .fx-meter__head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--fx-space-3); }\n  .fx-meter__label { color: var(--fx-text-primary); font-weight: var(--fx-font-weight-medium); }\n  .fx-meter__value { color: var(--fx-text-secondary); font-variant-numeric: tabular-nums; }\n  .fx-meter__track { position: relative; block-size: var(--_h); border-radius: calc(var(--_h) / 2); background: var(--fx-viz-track); }\n  .fx-meter__fill { position: absolute; inset-block: 0; inset-inline-start: 0; inline-size: clamp(0%, var(--fx-meter-value), 100%); border-radius: inherit; background: var(--fx-viz-ink); transition: inline-size var(--fx-motion-base) var(--fx-ease-standard); }\n  .fx-meter[data-tone=\"success\"] .fx-meter__fill { background: var(--fx-fg-success); }\n  .fx-meter[data-tone=\"warning\"] .fx-meter__fill { background: var(--fx-fg-warning); }\n  .fx-meter[data-tone=\"error\"] .fx-meter__fill { background: var(--fx-fg-error); }\n  \n  .fx-meter__target { position: absolute; inset-block: calc(var(--fx-space-1) * -1); inset-inline-start: clamp(0%, var(--fx-meter-target), 100%); inline-size: var(--fx-border-width-focus); translate: -50% 0; border-radius: var(--fx-border-width-focus); background: var(--fx-text-primary); }\n  \n  .fx-meter[data-zones] .fx-meter__track { background: linear-gradient(90deg, var(--fx-bg-error-subtle) 0 var(--fx-meter-low), var(--fx-bg-warning-subtle) var(--fx-meter-low) var(--fx-meter-high), var(--fx-bg-success-subtle) var(--fx-meter-high) 100%); }\n  .fx-meter[data-zones=\"reverse\"] .fx-meter__track { background: linear-gradient(90deg, var(--fx-bg-success-subtle) 0 var(--fx-meter-low), var(--fx-bg-warning-subtle) var(--fx-meter-low) var(--fx-meter-high), var(--fx-bg-error-subtle) var(--fx-meter-high) 100%); }\n  .fx-meter__scale { display: flex; justify-content: space-between; color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); font-variant-numeric: tabular-nums; }\n  .fx-meter[data-size=\"sm\"] { --_h: var(--fx-space-1); }\n  .fx-meter[data-size=\"lg\"] { --_h: var(--fx-space-3); }\n}\n\n@layer fx.components {\n  \n  .fx-meter[data-shape=\"gauge\"] { --_t: calc(var(--fx-space-3) * 1.5); --_fill: var(--fx-viz-ink); justify-items: center; inline-size: 100%; max-inline-size: calc(var(--fx-control-h-lg) * 6); text-align: center; }\n  .fx-meter[data-shape=\"gauge\"] .fx-meter__track { inline-size: 100%; block-size: auto; aspect-ratio: 2 / 1; border-radius: 0; background: conic-gradient(from 270deg at 50% 100%, var(--_fill) 0 calc(clamp(0%, var(--fx-meter-value), 100%) / 2), var(--fx-viz-track) 0 50%, transparent 0); mask: radial-gradient(circle farthest-side at 50% 100%, transparent calc(100% - var(--_t)), white calc(100% - var(--_t) + 0.5px) calc(100% - 0.5px), transparent 100%); }\n  .fx-meter[data-shape=\"gauge\"][data-tone=\"success\"] { --_fill: var(--fx-fg-success); }\n  .fx-meter[data-shape=\"gauge\"][data-tone=\"warning\"] { --_fill: var(--fx-fg-warning); }\n  .fx-meter[data-shape=\"gauge\"][data-tone=\"error\"] { --_fill: var(--fx-fg-error); }\n  .fx-meter[data-shape=\"gauge\"] .fx-meter__fill { display: none; }\n  \n  .fx-meter[data-shape=\"gauge\"][data-zones] .fx-meter__track { background: conic-gradient(from 270deg at 50% 100%, var(--_fill) 0 calc(clamp(0%, var(--fx-meter-value), 100%) / 2), transparent 0), conic-gradient(from 270deg at 50% 100%, var(--fx-bg-error-subtle) 0 calc(var(--fx-meter-low) / 2), var(--fx-bg-warning-subtle) 0 calc(var(--fx-meter-high) / 2), var(--fx-bg-success-subtle) 0 50%, transparent 0); }\n  .fx-meter[data-shape=\"gauge\"][data-zones=\"reverse\"] .fx-meter__track { background: conic-gradient(from 270deg at 50% 100%, var(--_fill) 0 calc(clamp(0%, var(--fx-meter-value), 100%) / 2), transparent 0), conic-gradient(from 270deg at 50% 100%, var(--fx-bg-success-subtle) 0 calc(var(--fx-meter-low) / 2), var(--fx-bg-warning-subtle) 0 calc(var(--fx-meter-high) / 2), var(--fx-bg-error-subtle) 0 50%, transparent 0); }\n  \n  .fx-meter[data-shape=\"gauge\"] { position: relative; }\n  .fx-meter[data-shape=\"gauge\"] .fx-meter__track { position: relative; }\n  .fx-meter[data-shape=\"gauge\"] .fx-meter__target { position: absolute; inset: auto; inset-block-start: 0; inset-inline-start: 0; inline-size: 100%; aspect-ratio: 2 / 1; translate: none; border-radius: 0; background: conic-gradient(from 270deg at 50% 100%, transparent 0 calc(var(--fx-meter-target) / 2 - 0.4%), var(--fx-text-primary) 0 calc(var(--fx-meter-target) / 2 + 0.4%), transparent 0); mask: radial-gradient(circle farthest-side at 50% 100%, transparent calc(100% - var(--_t) - var(--fx-space-1)), white calc(100% - var(--_t) - var(--fx-space-1) + 0.5px) calc(100% - 0.5px), transparent 100%); pointer-events: none; }\n  .fx-meter[data-shape=\"gauge\"] .fx-meter__head { order: 2; flex-direction: column-reverse; align-items: center; gap: var(--fx-space-1); margin-block-start: calc(var(--fx-space-12) * -1); }\n  .fx-meter[data-shape=\"gauge\"] .fx-meter__value { color: var(--fx-text-primary); font-family: var(--fx-font-family-numeric); font-size-adjust: var(--fx-font-adjust-numeric); font-size: var(--fx-font-size-display-sm); font-weight: var(--fx-font-weight-medium); line-height: 1; }\n  .fx-meter[data-shape=\"gauge\"] .fx-meter__label { color: var(--fx-text-secondary); font-size: var(--fx-font-size-xs); }\n  .fx-meter[data-shape=\"gauge\"] .fx-meter__scale { order: 3; inline-size: 100%; }\n  .fx-meter[data-shape=\"gauge\"] > .fx-meter__track { order: 1; }\n  @media (forced-colors: active) { .fx-meter[data-shape=\"gauge\"] .fx-meter__track { background: conic-gradient(from 270deg at 50% 100%, Highlight 0 calc(var(--fx-meter-value) / 2), GrayText 0 50%, transparent 0); forced-color-adjust: none; } }\n}\n\n@layer fx.components {\n  \n  .fx-meter[data-variant=\"graded\"] { --_cut: var(--fx-border-width-focus); --_lv: var(--fx-text-secondary); }\n  .fx-meter[data-variant=\"graded\"][data-tone=\"error\"] { --_lv: var(--fx-text-error); }\n  .fx-meter[data-variant=\"graded\"][data-tone=\"warning\"] { --_lv: color-mix(in oklab, var(--fx-fg-warning) 70%, var(--fx-text-primary)); }\n  .fx-meter[data-variant=\"graded\"][data-tone=\"success\"] { --_lv: color-mix(in oklab, var(--fx-fg-success) 80%, var(--fx-text-primary)); }\n  .fx-meter[data-variant=\"graded\"][data-size=\"sm\"] { --_cut: var(--fx-border-width-default); }\n  .fx-meter[data-variant=\"graded\"] .fx-meter__track { background: repeating-linear-gradient(90deg, var(--fx-viz-track) 0 calc(10% - var(--_cut)), transparent calc(10% - var(--_cut)) 10%); }\n  .fx-meter[data-variant=\"graded\"] .fx-meter__fill {\n    inline-size: 100%;\n    background: linear-gradient(90deg, color-mix(in oklab, var(--fx-color-red-600) 70%, var(--fx-color-red-300)), color-mix(in oklab, var(--fx-color-amber-600) 45%, var(--fx-color-amber-300)) 35%, color-mix(in oklab, var(--fx-color-green-600) 55%, var(--fx-color-amber-300)) 65%, var(--fx-color-green-600));\n    clip-path: inset(0 calc(100% - clamp(0%, var(--fx-meter-value), 100%)) 0 0);\n    mask: repeating-linear-gradient(90deg, var(--fx-color-black) 0 calc(10% - var(--_cut)), transparent calc(10% - var(--_cut)) 10%);\n    transition: clip-path var(--fx-motion-slow) var(--fx-ease-standard);\n  }\n  .fx-meter__mark { position: absolute; inset-block-end: calc(100% + var(--fx-space-1)); inset-inline-start: clamp(0%, var(--fx-meter-value), 100%); inline-size: var(--fx-space-3); aspect-ratio: 5 / 3; translate: -50% 0; background: var(--fx-text-primary); clip-path: polygon(0 0, 100% 0, 50% 100%); }\n  .fx-meter[data-variant=\"graded\"]:has(.fx-meter__mark) .fx-meter__track { margin-block-start: var(--fx-space-3); }\n  .fx-meter__level { color: var(--_lv, var(--fx-text-secondary)); font-weight: var(--fx-font-weight-semibold); }\n  .fx-meter__score { display: flex; align-items: baseline; gap: calc(var(--fx-space-1) / 2); margin: 0; color: var(--fx-text-tertiary); font-variant-numeric: tabular-nums; }\n  .fx-meter__score b { color: var(--_lv, var(--fx-text-primary)); font-family: var(--fx-font-family-display); font-size-adjust: var(--fx-font-adjust-display); font-size: var(--fx-font-size-display-sm); font-weight: var(--fx-font-weight-bold); line-height: 1; }\n  @media (prefers-reduced-motion: reduce) { .fx-meter[data-variant=\"graded\"] .fx-meter__fill { transition: none; } }\n\n  \n  details.fx-meter > summary { display: grid; gap: var(--fx-space-2); list-style: none; cursor: pointer; border-radius: var(--fx-radius-badge); }\n  details.fx-meter > summary::-webkit-details-marker { display: none; }\n  details.fx-meter > summary:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-space-1); }\n  details.fx-meter > summary .fx-meter__label::after { content: \"\"; display: inline-block; inline-size: var(--fx-size-icon-sm); block-size: var(--fx-size-icon-sm); margin-inline-start: var(--fx-space-1); vertical-align: middle; background: var(--fx-text-tertiary); mask: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E\") center / contain no-repeat; transition: rotate var(--fx-motion-fast) var(--fx-ease-standard); }\n  details.fx-meter[open] > summary .fx-meter__label::after { rotate: 180deg; }\n  .fx-meter__parts { display: grid; gap: var(--fx-space-3); margin: var(--fx-space-2) 0 0; padding: var(--fx-space-3) 0 0; border-block-start: var(--fx-border-width-default) solid var(--fx-border-color-default); list-style: none; }\n  .fx-meter__parts > li { display: grid; gap: var(--fx-space-1); }\n  .fx-meter__parts > li > .fx-meter__head { font-size: var(--fx-font-size-sm); }\n\n  \n  .fx-meter[data-shape=\"tile\"] { --_h: var(--fx-space-1); justify-items: center; inline-size: max-content; min-inline-size: calc(var(--fx-control-h-md) * 1.8); padding: var(--fx-space-3) var(--fx-space-2); border: var(--fx-border-width-default) solid var(--fx-border-color-surface); border-radius: var(--fx-radius-surface); background: var(--fx-bg-surface); box-shadow: var(--fx-shadow-sm); color: inherit; text-align: center; text-decoration: none; }\n  a.fx-meter[data-shape=\"tile\"]:hover { border-color: var(--_lv, var(--fx-border-color-strong)); }\n  a.fx-meter[data-shape=\"tile\"]:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-space-1); }\n  .fx-meter[data-shape=\"tile\"] .fx-meter__label { color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-medium); letter-spacing: 0.06em; text-transform: uppercase; }\n  .fx-meter[data-shape=\"tile\"] .fx-meter__track { inline-size: 100%; }\n  .fx-meter[data-shape=\"tile\"] .fx-meter__level { font-size: var(--fx-font-size-xs); }\n  @media (forced-colors: active) { .fx-meter[data-variant=\"graded\"] .fx-meter__fill { background: Highlight; forced-color-adjust: none; } }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div class=\"fx-meter\" data-tone=\"success\" data-zones style=\"--fx-meter-value: 82%; --fx-meter-target: 90%\">\n  <div class=\"fx-meter__head\"><span class=\"fx-meter__label\" id=\"mt1\">Davomat</span><span class=\"fx-meter__value\">82 % · maqsad 90 %</span></div>\n  <div class=\"fx-meter__track\" role=\"meter\" aria-labelledby=\"mt1\" aria-valuenow=\"82\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuetext=\"82 foiz, maqsad 90 foiz\">\n    <div class=\"fx-meter__fill\"></div><div class=\"fx-meter__target\" aria-hidden=\"true\"></div>\n  </div>\n  <div class=\"fx-meter__scale\" aria-hidden=\"true\"><span>0</span><span>50</span><span>100</span></div>\n</div>\n<div class=\"fx-meter\" data-tone=\"warning\" data-size=\"sm\" style=\"--fx-meter-value: 91%\">\n  <div class=\"fx-meter__head\"><span class=\"fx-meter__label\" id=\"mt2\">Server diski</span><span class=\"fx-meter__value\">91 GB / 100 GB</span></div>\n  <div class=\"fx-meter__track\" role=\"meter\" aria-labelledby=\"mt2\" aria-valuenow=\"91\" aria-valuemin=\"0\" aria-valuemax=\"100\"><div class=\"fx-meter__fill\"></div></div>\n</div>\n<!-- Yarim doira (4.115) -->\n<div class=\"fx-meter\" data-shape=\"gauge\" data-zones style=\"--fx-meter-value: 74%; --fx-meter-target: 80%\">\n  <div class=\"fx-meter__head\"><span class=\"fx-meter__label\" id=\"mtg1\">Mijoz qoniqişi · maqsad 80</span><span class=\"fx-meter__value\">74</span></div>\n  <div class=\"fx-meter__track\" role=\"meter\" aria-labelledby=\"mtg1\" aria-valuenow=\"74\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuetext=\"74 ball, maqsad 80\">\n    <div class=\"fx-meter__fill\"></div><div class=\"fx-meter__target\" aria-hidden=\"true\"></div>\n  </div>\n  <div class=\"fx-meter__scale\" aria-hidden=\"true\"><span>0</span><span>100</span></div>\n</div>\n<!-- Baholi shkala (data-variant=\"graded\") — ochiladigan tarkib bilan -->\n<details class=\"fx-meter\" data-variant=\"graded\" data-size=\"lg\" data-tone=\"warning\" style=\"--fx-meter-value: 43%\">\n  <summary>\n    <span class=\"fx-meter__head\"><span class=\"fx-meter__label\" id=\"mgr1\">Işonçlilik</span><span class=\"fx-meter__level\">Örta</span></span>\n    <span class=\"fx-meter__score\"><b>43</b>/100</span>\n    <span class=\"fx-meter__track\" role=\"meter\" aria-labelledby=\"mgr1\" aria-valuenow=\"43\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuetext=\"43 ball, örta\"><span class=\"fx-meter__fill\"></span><span class=\"fx-meter__mark\" aria-hidden=\"true\"></span></span>\n  </summary>\n  <ul class=\"fx-meter__parts\">\n    <li class=\"fx-meter\" data-variant=\"graded\" data-size=\"sm\" data-tone=\"warning\" style=\"--fx-meter-value: 40%\"><span class=\"fx-meter__head\"><span class=\"fx-meter__label\" id=\"mgr2\">Kiriş · Örta</span><span class=\"fx-meter__value\">40/100</span></span><span class=\"fx-meter__track\" role=\"meter\" aria-labelledby=\"mgr2\" aria-valuenow=\"40\" aria-valuemin=\"0\" aria-valuemax=\"100\"><span class=\"fx-meter__fill\"></span></span></li>\n    <li class=\"fx-meter\" data-variant=\"graded\" data-size=\"sm\" data-tone=\"error\" style=\"--fx-meter-value: 25%\"><span class=\"fx-meter__head\"><span class=\"fx-meter__label\" id=\"mgr3\">Hayoti · Past</span><span class=\"fx-meter__value\">25/100</span></span><span class=\"fx-meter__track\" role=\"meter\" aria-labelledby=\"mgr3\" aria-valuenow=\"25\" aria-valuemin=\"0\" aria-valuemax=\"100\"><span class=\"fx-meter__fill\"></span></span></li>\n    <li class=\"fx-meter\" data-variant=\"graded\" data-size=\"sm\" data-tone=\"success\" style=\"--fx-meter-value: 88%\"><span class=\"fx-meter__head\"><span class=\"fx-meter__label\" id=\"mgr4\">Manbalar · Juda yuqori</span><span class=\"fx-meter__value\">88/100</span></span><span class=\"fx-meter__track\" role=\"meter\" aria-labelledby=\"mgr4\" aria-valuenow=\"88\" aria-valuemin=\"0\" aria-valuemax=\"100\"><span class=\"fx-meter__fill\"></span></span></li>\n  </ul>\n</details>\n<!-- Kvadrat nishon -->\n<a class=\"fx-meter\" href=\"#mgr1\" data-variant=\"graded\" data-shape=\"tile\" data-tone=\"warning\" style=\"--fx-meter-value: 43%\">\n  <span class=\"fx-meter__label\" id=\"mgr5\">Işonç</span><span class=\"fx-meter__score\"><b>43</b></span>\n  <span class=\"fx-meter__track\" role=\"meter\" aria-labelledby=\"mgr5\" aria-valuenow=\"43\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuetext=\"43 ball, örta\"><span class=\"fx-meter__fill\"></span></span>\n  <span class=\"fx-meter__level\">Örta</span>\n</a>",
+    "dont": [
+      "Jarayon (yuklaniş) uçun işlatmang — progress.",
+      "Dashboard grafiklarida yarim doira işlatmang — çiziqli; gauge faqat bitta yirik körsatkiç kartasida (siğim, NPS) va raqami bilan.",
+      "Zonalar rangiga yolğiz tayanmang — qiymat matni (82 %) yonida yoziladi.",
+      "Diapazoni yöq qiymat uçun işlatmang.",
+      "Baholi şkalani jarayon foizi uçun işlatmang — progress. Daraja rangiga yolğiz tayanmang: söz (Past · Örta · Yuqori) yonida turadi.",
+      "Ballni «sovğa» qilmang: qiymat faqat hisobdan; qism max = 0 bölsa (jarima) — çiziqsiz, faqat matn."
+    ],
+    "a11y": "role=\"meter\" + aria-valuenow/min/max + aria-labelledby; aria-valuetext'da maqsadni ham yozing; maqsad belgisi va şkala aria-hidden.",
+    "qisqa": "Ball yoki siğim belgilangan oraliqning qaysi qismida ekanini körsatadi.",
+    "category": "data",
+    "layer": "molecule",
+    "implementation": "css",
+    "whenToUse": [
+      "Qiymatning diapazondagi örni, maqsad yoki xavfli zona bilan."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Jarayon foizi",
+        "use": "progress"
+      },
+      {
+        "text": "Taqqoslaş (bir neçta toifa)",
+        "use": "barlist"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-meter",
+        "required": true
+      },
+      {
+        "part": "head",
+        "selector": ".fx-meter__head"
+      },
+      {
+        "part": "label",
+        "selector": ".fx-meter__label"
+      },
+      {
+        "part": "value",
+        "selector": ".fx-meter__value"
+      },
+      {
+        "part": "track",
+        "selector": ".fx-meter__track",
+        "required": true
+      },
+      {
+        "part": "fill",
+        "selector": ".fx-meter__fill",
+        "required": true
+      },
+      {
+        "part": "target",
+        "selector": ".fx-meter__target"
+      },
+      {
+        "part": "scale",
+        "selector": ".fx-meter__scale"
+      },
+      {
+        "part": "mark",
+        "selector": ".fx-meter__mark"
+      },
+      {
+        "part": "level",
+        "selector": ".fx-meter__level"
+      },
+      {
+        "part": "score",
+        "selector": ".fx-meter__score"
+      },
+      {
+        "part": "parts",
+        "selector": ".fx-meter__parts"
+      }
+    ],
+    "options": {
+      "tone": {
+        "attr": "data-tone",
+        "default": "ink",
+        "values": [
+          {
+            "value": "success"
+          },
+          {
+            "value": "warning"
+          },
+          {
+            "value": "error"
+          }
+        ]
+      },
+      "size": {
+        "attr": "data-size",
+        "default": "md",
+        "values": [
+          {
+            "value": "sm"
+          },
+          {
+            "value": "lg"
+          }
+        ]
+      },
+      "zones": {
+        "attr": "data-zones",
+        "default": null,
+        "values": [
+          {
+            "value": "reverse",
+            "note": "Teskari: past — yaxşi (disk, xato)"
+          }
+        ]
+      },
+      "shape": {
+        "attr": "data-shape",
+        "default": "line",
+        "values": [
+          {
+            "value": "line"
+          },
+          {
+            "value": "gauge",
+            "note": "Yarim doira; raqam markazda, .fx-meter__scale — min/max"
+          },
+          {
+            "value": "tile",
+            "note": "Kvadrat nişon: yorliq, katta son, kiçik şkala, daraja; <a> bölsa — batafsilga olib boradi"
+          }
+        ]
+      },
+      "variant": {
+        "attr": "data-variant",
+        "default": "solid",
+        "values": [
+          {
+            "value": "graded",
+            "selector": ".fx-meter[data-variant=\"graded\"]",
+            "note": "Baholi şkala 0–100: qizil→yaşil gradient, har 10 da kesik, .fx-meter__mark — ▼ belgi (Manbaa'dan, 19.10)"
+          }
+        ]
+      }
+    },
+    "states": [],
+    "cssProperties": [
+      {
+        "name": "--fx-meter-value",
+        "type": "<percentage>",
+        "note": "aria-valuenow bilan bir xil uluş"
+      },
+      {
+        "name": "--fx-meter-target",
+        "type": "<percentage>",
+        "note": "Maqsad belgisi örni"
+      },
+      {
+        "name": "--fx-meter-low",
+        "type": "<percentage>",
+        "note": "Past/örta zona çegarasi"
+      },
+      {
+        "name": "--fx-meter-high",
+        "type": "<percentage>",
+        "note": "Örta/yuqori zona çegarasi"
+      }
+    ],
+    "accessibility": {
+      "apg": "meter",
+      "role": "meter",
+      "keyboard": [],
+      "aria": [
+        "aria-valuenow/min/max, aria-valuetext."
+      ]
+    },
+    "tokens": [
+      "--fx-bg-error-subtle",
+      "--fx-bg-success-subtle",
+      "--fx-bg-surface",
+      "--fx-bg-warning-subtle",
+      "--fx-border-color-default",
+      "--fx-border-color-focus",
+      "--fx-border-color-strong",
+      "--fx-border-color-surface",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-color-amber-300",
+      "--fx-color-amber-600",
+      "--fx-color-black",
+      "--fx-color-green-600",
+      "--fx-color-red-300",
+      "--fx-color-red-600",
+      "--fx-control-h-lg",
+      "--fx-control-h-md",
+      "--fx-ease-standard",
+      "--fx-fg-error",
+      "--fx-fg-success",
+      "--fx-fg-warning",
+      "--fx-font-adjust-display",
+      "--fx-font-adjust-numeric",
+      "--fx-font-family-display",
+      "--fx-font-family-numeric",
+      "--fx-font-size-display-sm",
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-font-weight-bold",
+      "--fx-font-weight-medium",
+      "--fx-font-weight-semibold",
+      "--fx-motion-base",
+      "--fx-motion-fast",
+      "--fx-motion-slow",
+      "--fx-radius-badge",
+      "--fx-radius-surface",
+      "--fx-shadow-sm",
+      "--fx-size-icon-sm",
+      "--fx-space-1",
+      "--fx-space-12",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-text-error",
+      "--fx-text-primary",
+      "--fx-text-secondary",
+      "--fx-text-tertiary",
+      "--fx-viz-ink",
+      "--fx-viz-track"
+    ],
+    "since": "0.23.0",
+    "updated": "0.39.0",
+    "changes": [
+      {
+        "version": "0.39.0",
+        "date": "2026-10-19",
+        "items": [
+          {
+            "type": "new",
+            "text": "fx-meter data-variant=\"graded\": 0–100 işonç yoki sifat bali — qizildan yaşilgaça gradient, har 10 ballda kesik, ▼ belgi, katta son va daraja sözi. <details> bölsa oçilganda qismlar röyxati; data-shape=\"tile\" — kvadrat nişon. Manbaa'ning «Işonç çiziği (C3)» brendsiz otaga kötarildi"
+          }
+        ]
+      },
+      {
+        "version": "0.28.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Yarim doira ölçagiç (data-shape=\"gauge\"): maqsad çiziği va zonalar"
+          }
+        ]
+      },
+      {
+        "version": "0.23.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Ölçagiç: maqsad belgisi va zonalar"
+          }
+        ]
+      }
+    ]
+  }
+}

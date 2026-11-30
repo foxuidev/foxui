@@ -1,0 +1,255 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "canvas",
+  "type": "registry:style",
+  "title": "AI artefakt paneli",
+  "description": "Suhbat yonidagi AI yaratgan hujjat, kod yoki sahifa paneli (4.203). Sarlavha qatori: tur belgisi, nom va meta («2 daqiqa oldin»), versiyalar («‹ v2 / 2 ›» — har tahrir yangi versiya), Köriniş ↔ Kod yorliqlari (role=\"tab\"), nusxalaş, töliq ekran va yopiş. Tana: har versiya .fx-canvas__version — içida natija (.fx-canvas__preview) va manba (.fx-canvas__code). data-state=\"streaming\" — AI hali yozmoqda: tepada yuguruvçi çiziq va «Yozilmoqda…». Xulq (data-fx-canvas): yorliqlar ← → bilan, versiyalar va natija jonli hududda aytiladi, töliq ekrandan Esc bilan çiqiladi, yopilsa fokus oçuvçi tugmaga ([data-canvas-open=\"id\"], aria-expanded) qaytadi. Hodisalar: fx-canvas-view, fx-canvas-version, fx-canvas-close; API: el.fxCanvas.add(versiya), .open(), .close(). Suhbat bilan yonma-yon — fx-split yoki ikki ustunli grid.",
+  "files": [
+    {
+      "path": "foxui/canvas.css",
+      "type": "registry:file",
+      "target": "foxui/canvas.css",
+      "content": "@layer fx.components {\n  \n  .fx-canvas {\n    position: relative;\n    display: grid;\n    grid-template-rows: auto minmax(0, 1fr);\n    min-block-size: calc(var(--fx-space-12) * 10);\n    overflow: hidden;\n    border: var(--fx-border-width-default) solid var(--fx-border-color-surface);\n    border-radius: var(--fx-radius-overlay);\n    background: var(--fx-bg-surface);\n    box-shadow: var(--fx-shadow-md);\n    animation: fx-canvas-in var(--fx-motion-slow) var(--fx-ease-emphasized);\n  }\n  .fx-canvas[hidden] { display: none; }\n  .fx-canvas[data-expanded] { position: fixed; inset: var(--fx-space-4); z-index: var(--fx-z-modal); box-shadow: var(--fx-shadow-lg); }\n  .fx-canvas__head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--fx-space-2) var(--fx-space-3); padding: var(--fx-space-2) var(--fx-space-2) var(--fx-space-2) var(--fx-space-4); border-block-end: var(--fx-border-width-default) solid var(--fx-border-color-default); background: var(--fx-bg-subtle); }\n  .fx-canvas__type { flex: none; display: grid; place-items: center; inline-size: var(--fx-control-h-sm); block-size: var(--fx-control-h-sm); border-radius: var(--fx-radius-control); background: var(--fx-bg-category-purple); color: var(--fx-text-on-category); }\n  .fx-canvas__type > svg { inline-size: var(--fx-size-icon-sm); block-size: var(--fx-size-icon-sm); }\n  .fx-canvas__heading { display: grid; flex: 1 1 calc(var(--fx-space-12) * 3); min-inline-size: 0; }\n  .fx-canvas__title { margin: 0; overflow: hidden; color: var(--fx-text-primary); font-size: var(--fx-font-size-sm); font-weight: var(--fx-font-weight-semibold); text-overflow: ellipsis; white-space: nowrap; }\n  .fx-canvas__meta { color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); }\n  .fx-canvas__versions { display: inline-flex; align-items: center; gap: calc(var(--fx-space-1) / 2); color: var(--fx-text-secondary); font-size: var(--fx-font-size-xs); font-variant-numeric: tabular-nums; }\n  .fx-canvas__tabs { display: inline-flex; padding: calc(var(--fx-space-1) / 2); border-radius: var(--fx-radius-control); background: var(--fx-bg-muted); }\n  .fx-canvas__tab { min-block-size: calc(var(--fx-control-h-sm) - var(--fx-space-1)); padding: 0 var(--fx-space-3); border: 0; border-radius: calc(var(--fx-radius-control) - var(--fx-space-1) / 2); background: none; color: var(--fx-text-secondary); font: inherit; font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-medium); cursor: pointer; transition: background-color var(--fx-motion-fast) var(--fx-ease-standard), color var(--fx-motion-fast) var(--fx-ease-standard); }\n  .fx-canvas__tab[aria-selected=\"true\"] { background: var(--fx-bg-surface); color: var(--fx-text-primary); box-shadow: var(--fx-shadow-sm); }\n  .fx-canvas__tab:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-default); }\n  .fx-canvas__actions { display: inline-flex; gap: calc(var(--fx-space-1) / 2); }\n  .fx-canvas__btn {\n    position: relative;\n    display: grid;\n    place-items: center;\n    inline-size: var(--fx-control-h-sm);\n    block-size: var(--fx-control-h-sm);\n    padding: 0;\n    border: 0;\n    border-radius: var(--fx-radius-control);\n    background: none;\n    color: var(--fx-text-secondary);\n    cursor: pointer;\n    transition: background-color var(--fx-motion-fast) var(--fx-ease-standard), color var(--fx-motion-fast) var(--fx-ease-standard), scale var(--fx-motion-fast) var(--fx-ease-standard);\n  }\n  .fx-canvas__btn:hover:not(:disabled) { background: var(--fx-bg-muted); color: var(--fx-text-primary); }\n  .fx-canvas__btn:active:not(:disabled) { scale: var(--fx-motion-press); }\n  .fx-canvas__btn:disabled { color: var(--fx-text-disabled); cursor: default; }\n  .fx-canvas__btn:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: calc(var(--fx-border-width-focus) * -1); }\n  .fx-canvas__btn[aria-pressed=\"true\"] { background: var(--fx-bg-muted); color: var(--fx-text-primary); }\n  \n  .fx-canvas__btn > svg { inline-size: calc(var(--fx-control-h-sm) * 0.55); block-size: calc(var(--fx-control-h-sm) * 0.55); }\n  .fx-canvas__btn[data-state=\"copied\"] { color: var(--fx-fg-success); }\n  .fx-canvas__btn[data-state=\"copied\"]::after { content: \"✓\"; position: absolute; translate: var(--fx-space-2) calc(var(--fx-space-2) * -1); font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-semibold); }\n  .fx-canvas__body { position: relative; display: grid; min-block-size: 0; overflow: auto; }\n  .fx-canvas__version { display: grid; min-block-size: 0; }\n  .fx-canvas__version[hidden] { display: none; }\n  .fx-canvas__preview { padding: var(--fx-space-6); color: var(--fx-text-primary); }\n  .fx-canvas__code { margin: 0; padding: var(--fx-space-4); min-block-size: 100%; box-sizing: border-box; background: var(--fx-bg-subtle); color: var(--fx-text-primary); font-family: var(--fx-font-family-mono); font-size-adjust: var(--fx-font-adjust-mono); font-size: var(--fx-font-size-sm); line-height: var(--fx-line-height-relaxed); tab-size: 2; white-space: pre; overflow: auto; }\n  .fx-canvas__code:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: calc(var(--fx-border-width-focus) * -1); }\n  .fx-canvas[data-view=\"preview\"] .fx-canvas__code, .fx-canvas[data-view=\"code\"] .fx-canvas__preview { display: none; }\n  \n  .fx-canvas__status { display: none; align-items: center; gap: var(--fx-space-2); color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); }\n  .fx-canvas[data-state=\"streaming\"] .fx-canvas__status { display: inline-flex; }\n  .fx-canvas[data-state=\"streaming\"] .fx-canvas__meta { display: none; }\n  .fx-canvas[data-state=\"streaming\"] .fx-canvas__head::after { content: \"\"; position: absolute; inset-inline: 0; inset-block-start: 0; block-size: var(--fx-border-width-focus); background: linear-gradient(90deg, transparent, var(--fx-bg-brand-solid), transparent) 0 0 / 40% 100% no-repeat; animation: fx-canvas-stream calc(var(--fx-duration-indeterminate) * max(var(--fx-knob-motion-loop), 0.001)) linear infinite; }\n  @keyframes fx-canvas-in { from { opacity: 0; translate: var(--fx-motion-shift-lg) 0; } }\n  @keyframes fx-canvas-stream { from { background-position: -40% 0; } to { background-position: 140% 0; } }\n  @media (prefers-reduced-motion: reduce) { .fx-canvas[data-state=\"streaming\"] .fx-canvas__head::after { animation: none; background: var(--fx-bg-brand-solid); opacity: 0.4; } }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<button class=\"fx-btn\" type=\"button\" data-canvas-open=\"cv1\" aria-expanded=\"true\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M13 4v16\"/></svg> «Narx bölimi» artefakti</button>\n<aside class=\"fx-canvas\" id=\"cv1\" data-fx-canvas data-view=\"preview\" aria-labelledby=\"cv1-t\" style=\"margin-block-start: var(--fx-space-4); block-size: 26rem\">\n  <header class=\"fx-canvas__head\">\n    <span class=\"fx-canvas__type\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m8 8-4 4 4 4M16 8l4 4-4 4M14 4l-4 16\"/></svg></span>\n    <div class=\"fx-canvas__heading\"><h2 class=\"fx-canvas__title\" id=\"cv1-t\">Narx bölimi — «Tong maktabi»</h2><span class=\"fx-canvas__meta\">HTML · 2 daqiqa oldin</span><span class=\"fx-canvas__status\"><span class=\"fx-shimmer-text\">Yozilmoqda…</span></span></div>\n    <div class=\"fx-canvas__versions\" role=\"group\" aria-label=\"Versiyalar\"><button class=\"fx-canvas__btn\" type=\"button\" data-canvas=\"prev\" aria-label=\"Oldingi versiya\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m15 6-6 6 6 6\"/></svg></button><span data-canvas-label>v2 / 2</span><button class=\"fx-canvas__btn\" type=\"button\" data-canvas=\"next\" aria-label=\"Keyingi versiya\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m9 6 6 6-6 6\"/></svg></button></div>\n    <div class=\"fx-canvas__tabs\" role=\"tablist\" aria-label=\"Köriniş\"><button class=\"fx-canvas__tab\" type=\"button\" role=\"tab\" data-canvas-view=\"preview\" aria-selected=\"true\" aria-controls=\"cv1-b\">Köriniş</button><button class=\"fx-canvas__tab\" type=\"button\" role=\"tab\" data-canvas-view=\"code\" aria-selected=\"false\" aria-controls=\"cv1-b\" tabindex=\"-1\">Kod</button></div>\n    <div class=\"fx-canvas__actions\"><button class=\"fx-canvas__btn\" type=\"button\" data-canvas=\"copy\" aria-label=\"Kodni nusxalaş\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V6a2 2 0 0 1 2-2h9\"/></svg></button><button class=\"fx-canvas__btn\" type=\"button\" data-canvas=\"expand\" aria-pressed=\"false\" aria-label=\"Töliq ekran\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7\"/></svg></button><button class=\"fx-canvas__btn\" type=\"button\" data-canvas=\"close\" aria-label=\"Panelni yopiş\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 6l12 12M18 6 6 18\"/></svg></button></div>\n  </header>\n  <div class=\"fx-canvas__body\" id=\"cv1-b\" role=\"tabpanel\" aria-labelledby=\"cv1-t\">\n    <article class=\"fx-canvas__version\" data-version=\"1\" hidden><div class=\"fx-canvas__preview\"><h3>Tariflar</h3><p>Oylik: 149 000 söm</p></div><pre class=\"fx-canvas__code\" tabindex=\"0\"><code>&lt;section class=\"fx-pricing\"&gt;\n  &lt;h2&gt;Tariflar&lt;/h2&gt;\n  &lt;p&gt;Oylik: 149 000 soʻm&lt;/p&gt;\n&lt;/section&gt;</code></pre></article>\n    <article class=\"fx-canvas__version\" data-version=\"2\" data-current><div class=\"fx-canvas__preview\"><h3>Tariflar</h3><p><span class=\"fx-badge\" data-tone=\"success\">Yillik −20%</span></p><p><strong>Jamoa</strong> — 1 200 000 söm / yil, 5 örin, MCP va yangilanişlar.</p></div><pre class=\"fx-canvas__code\" tabindex=\"0\"><code>&lt;section class=\"fx-pricing\"&gt;\n  &lt;h2&gt;Tariflar&lt;/h2&gt;\n  &lt;div class=\"fx-segment\"&gt;Oylik · Yillik −20%&lt;/div&gt;\n  &lt;article data-popular&gt;\n    &lt;h3&gt;Jamoa&lt;/h3&gt;\n    &lt;p&gt;1 200 000 soʻm / yil&lt;/p&gt;\n  &lt;/article&gt;\n&lt;/section&gt;</code></pre></article>\n  </div>\n</aside>",
+    "dont": [
+      "Har kiçik javobni artefaktga çiqarmang — faqat foydalanuvçi qayta işlatadigan, tahrirlanadigan natija (hujjat, kod, jadval, sahifa).",
+      "Eski versiyani ustidan yozmang — har tahrir yangi versiya, orqaga qaytiş mumkin bölsin.",
+      "Yaratilgan HTML'ni sahifaga töğridan-töğri joylamang — natija iframe sandbox içida yoki tozalangan holda körsatilsin."
+    ],
+    "a11y": "Panel <aside aria-labelledby> (sarlavha h2). Köriniş/Kod — WAI-ARIA tabs: role=\"tablist\" > role=\"tab\" (aria-selected, roving tabindex, ← → Home End), tana role=\"tabpanel\". Ikonli tugmalar aria-label bilan, töliq ekran aria-pressed, oçuvçi tugma aria-expanded. Versiya almaşişi va nusxalaş natijasi aria-live orqali aytiladi; Esc töliq ekrandan çiqaradi; yopilganda fokus oçuvçi tugmaga qaytadi. Kod bloki tabindex=\"0\" — klaviatura bilan aylantiriladi. Streaming yuguruvçi çiziği harakat kamaytirilganda töxtaydi.",
+    "qisqa": "AI yaratgan hujjat yoki sahifani suhbat yonida oçadi. Oldingi tahrirlarni ham köriş mumkin.",
+    "category": "display",
+    "layer": "compound",
+    "implementation": "css+js",
+    "whenToUse": [
+      "AI çat yonida yaratilgan hujjat, kod, jadval yoki sahifani körsatiş va tahrirlaş.",
+      "Bir natijaning bir neçta versiyasini soliştiriş."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Suhbat içidagi qisqa kod parçasi",
+        "use": "code"
+      },
+      {
+        "text": "Vosita çaqiruvi natijasi",
+        "use": "toolcall"
+      },
+      {
+        "text": "Oddiy yon panel",
+        "use": "sheet"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-canvas",
+        "required": true
+      },
+      {
+        "part": "head",
+        "selector": ".fx-canvas__head",
+        "required": true
+      },
+      {
+        "part": "type (belgi)",
+        "selector": ".fx-canvas__type"
+      },
+      {
+        "part": "heading",
+        "selector": ".fx-canvas__heading"
+      },
+      {
+        "part": "title (h2)",
+        "selector": ".fx-canvas__title",
+        "required": true
+      },
+      {
+        "part": "meta",
+        "selector": ".fx-canvas__meta"
+      },
+      {
+        "part": "status (streaming)",
+        "selector": ".fx-canvas__status"
+      },
+      {
+        "part": "versions",
+        "selector": ".fx-canvas__versions"
+      },
+      {
+        "part": "tabs (tablist)",
+        "selector": ".fx-canvas__tabs"
+      },
+      {
+        "part": "tab",
+        "selector": ".fx-canvas__tab"
+      },
+      {
+        "part": "actions",
+        "selector": ".fx-canvas__actions"
+      },
+      {
+        "part": "btn (ikonli)",
+        "selector": ".fx-canvas__btn"
+      },
+      {
+        "part": "body (tabpanel)",
+        "selector": ".fx-canvas__body",
+        "required": true
+      },
+      {
+        "part": "version",
+        "selector": ".fx-canvas__version",
+        "required": true
+      },
+      {
+        "part": "preview",
+        "selector": ".fx-canvas__preview"
+      },
+      {
+        "part": "code",
+        "selector": ".fx-canvas__code"
+      }
+    ],
+    "options": {
+      "view": {
+        "attr": "data-view",
+        "default": "preview",
+        "values": [
+          {
+            "value": "preview"
+          },
+          {
+            "value": "code"
+          }
+        ]
+      },
+      "state": {
+        "attr": "data-state",
+        "default": "idle",
+        "values": [
+          {
+            "value": "streaming",
+            "note": "AI yozmoqda"
+          }
+        ]
+      },
+      "expanded": {
+        "attr": "data-expanded",
+        "default": "off",
+        "values": [
+          {
+            "value": "on",
+            "note": "töliq ekran",
+            "selector": "[data-expanded]"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "streaming",
+        "trigger": "attribute",
+        "selector": "[data-state=\"streaming\"]"
+      },
+      {
+        "name": "expanded",
+        "trigger": "attribute",
+        "selector": "[data-expanded]"
+      },
+      {
+        "name": "copied",
+        "trigger": "attribute",
+        "selector": "[data-state=\"copied\"]"
+      },
+      {
+        "name": "tab selected",
+        "trigger": "attribute",
+        "selector": "[aria-selected=\"true\"]"
+      }
+    ],
+    "accessibility": {
+      "apg": "tabs",
+      "role": "complementary",
+      "keyboard": [
+        {
+          "keys": "← → Home End (yorliqlarda)",
+          "action": "Köriniş ↔ Kod"
+        },
+        {
+          "keys": "Enter, Space",
+          "action": "Versiya, nusxa, töliq ekran, yopiş tugmalari"
+        },
+        {
+          "keys": "Esc (toʻliq ekranda)",
+          "action": "Oddiy holatga qaytadi"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-brand-solid",
+      "--fx-bg-category-purple",
+      "--fx-bg-muted",
+      "--fx-bg-subtle",
+      "--fx-bg-surface",
+      "--fx-border-color-default",
+      "--fx-border-color-focus",
+      "--fx-border-color-surface",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-control-h-sm",
+      "--fx-duration-indeterminate",
+      "--fx-ease-emphasized",
+      "--fx-ease-standard",
+      "--fx-fg-success",
+      "--fx-font-adjust-mono",
+      "--fx-font-family-mono",
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-font-weight-medium",
+      "--fx-font-weight-semibold",
+      "--fx-knob-motion-loop",
+      "--fx-line-height-relaxed",
+      "--fx-motion-fast",
+      "--fx-motion-press",
+      "--fx-motion-shift-lg",
+      "--fx-motion-slow",
+      "--fx-radius-control",
+      "--fx-radius-overlay",
+      "--fx-shadow-lg",
+      "--fx-shadow-md",
+      "--fx-shadow-sm",
+      "--fx-size-icon-sm",
+      "--fx-space-1",
+      "--fx-space-12",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-space-6",
+      "--fx-text-disabled",
+      "--fx-text-on-category",
+      "--fx-text-primary",
+      "--fx-text-secondary",
+      "--fx-text-tertiary",
+      "--fx-z-modal"
+    ],
+    "since": "0.29.0",
+    "updated": "0.29.0",
+    "changes": [
+      {
+        "version": "0.29.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "new",
+            "text": "AI artefakt paneli: Köriniş ↔ Kod, versiyalar, nusxalaş, töliq ekran, streaming holati (4.203)"
+          }
+        ]
+      }
+    ]
+  }
+}

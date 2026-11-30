@@ -1,0 +1,8 @@
+@layer fx.components {
+  
+  .fx-thinking { display: inline-flex; align-items: center; gap: var(--fx-space-2); color: var(--fx-text-tertiary); font-size: var(--fx-font-size-sm); }
+  .fx-thinking > svg { flex: none; inline-size: var(--fx-size-icon-sm); block-size: var(--fx-size-icon-sm); fill: none; stroke: var(--fx-text-brand); stroke-width: 2; stroke-linejoin: round; animation: fx-pulse var(--fx-duration-pulse) var(--fx-ease-standard) infinite; }
+  .fx-thinking__caret { display: inline-block; inline-size: var(--fx-space-2); block-size: 1.1em; margin-inline-start: var(--fx-space-1); vertical-align: text-bottom; background: var(--fx-text-brand); animation: fx-caret-blink var(--fx-duration-pulse) steps(1, end) infinite; }
+  @keyframes fx-caret-blink { 50% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .fx-thinking > svg, .fx-thinking__caret { animation: none; } }
+}

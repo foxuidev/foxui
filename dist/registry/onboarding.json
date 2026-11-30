@@ -1,0 +1,210 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "onboarding",
+  "type": "registry:style",
+  "title": "Onboarding oqimi",
+  "description": "Yangi foydalanuvçini kutib oliş oqimi (4.182): Xuş kelibsiz (vazifa tanlaş kartalari) → Profil → Jamoa taklifi → Tayyor. fx-wizard ustiga qurilgan naqş: çap ustunda brend, vertikal qadamlar (holati bilan) va yordam havolasi; öngda joriy qadam paneli va Orqaga / Davom etiş tugmalari. Qadam almaşganda panel yondan suriladi, yakunda ✓ belgisi prujina bilan çiqadi. Tekşiruv, fokus va qadam holatlari — wizard xulqi; telefonda bitta ustun. data-layout=\"page\" — butun ekran (çegarasiz).",
+  "files": [
+    {
+      "path": "foxui/onboarding.css",
+      "type": "registry:file",
+      "target": "foxui/onboarding.css",
+      "content": "@layer fx.components {\n  \n  .fx-onboarding.fx-wizard {\n    display: grid;\n    grid-template-columns: minmax(calc(var(--fx-popover-width) * 0.85), 1fr) minmax(0, 2fr);\n    gap: 0;\n    min-block-size: calc(var(--fx-space-12) * 11);\n    overflow: hidden;\n    border: var(--fx-border-width-default) solid var(--fx-border-color-surface);\n    border-radius: var(--fx-radius-overlay);\n    background: var(--fx-bg-surface);\n    box-shadow: var(--fx-shadow-lg);\n  }\n  .fx-onboarding[data-layout=\"page\"] { min-block-size: 100dvh; border: 0; border-radius: 0; box-shadow: none; }\n  .fx-onboarding__aside {\n    position: relative;\n    isolation: isolate;\n    display: flex;\n    flex-direction: column;\n    gap: var(--fx-space-8);\n    padding: var(--fx-space-8);\n    overflow: hidden;\n    border-inline-end: var(--fx-border-width-default) solid var(--fx-border-color-default);\n    background: var(--fx-bg-subtle);\n  }\n  .fx-onboarding__brand { display: flex; align-items: center; gap: var(--fx-space-2); margin: 0; font-weight: var(--fx-font-weight-semibold); }\n  .fx-onboarding__brand > svg { inline-size: var(--fx-size-icon-lg); block-size: var(--fx-size-icon-lg); color: var(--fx-text-brand); }\n  .fx-onboarding__aside > .fx-steps { flex: 1 1 auto; }\n  .fx-onboarding__help { margin: 0; color: var(--fx-text-secondary); font-size: var(--fx-font-size-xs); }\n  .fx-onboarding__main { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: var(--fx-space-6); min-inline-size: 0; padding: var(--fx-space-10) var(--fx-space-10) var(--fx-space-6); }\n  .fx-onboarding__main > .fx-wizard__panel { align-content: center; inline-size: 100%; max-inline-size: calc(var(--fx-dialog-width) * 1.15); }\n  .fx-onboarding__main > .fx-wizard__panel:not([hidden]) { animation: fx-onboarding-in var(--fx-motion-slow) var(--fx-ease-enter) both; }\n  .fx-onboarding .fx-wizard__title { font-family: var(--fx-font-family-display); font-size-adjust: var(--fx-font-adjust-display); font-size: var(--fx-font-size-xl); letter-spacing: -0.01em; }\n  .fx-onboarding__eyebrow { margin: 0; color: var(--fx-text-brand); font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-semibold); letter-spacing: 0.04em; text-transform: uppercase; }\n  \n  .fx-onboarding__options { display: grid; grid-template-columns: repeat(auto-fit, minmax(calc(var(--fx-popover-width) * 0.42), 1fr)); gap: var(--fx-space-3); margin: 0; padding: 0; border: 0; }\n  .fx-onboarding__option {\n    position: relative;\n    display: grid;\n    gap: var(--fx-space-1);\n    padding: var(--fx-space-4);\n    border: var(--fx-border-width-default) solid var(--fx-border-color-default);\n    border-radius: var(--fx-radius-surface);\n    background: var(--fx-bg-surface);\n    cursor: pointer;\n    transition: border-color var(--fx-motion-fast) var(--fx-ease-standard), background-color var(--fx-motion-fast) var(--fx-ease-standard), scale var(--fx-motion-instant) var(--fx-ease-standard);\n  }\n  .fx-onboarding__option:hover { border-color: var(--fx-border-color-strong); }\n  .fx-onboarding__option:active { scale: var(--fx-motion-press); }\n  .fx-onboarding__option > input { position: absolute; opacity: 0; pointer-events: none; }\n  .fx-onboarding__option:has(input:checked) { border-color: var(--fx-bg-brand-solid); background: var(--fx-bg-brand-subtle); }\n  .fx-onboarding__option:has(input:focus-visible) { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); }\n  .fx-onboarding__option-icon { display: grid; place-items: center; inline-size: var(--fx-size-control-sm); block-size: var(--fx-size-control-sm); margin-block-end: var(--fx-space-1); border-radius: var(--fx-radius-control); background: var(--fx-bg-muted); color: var(--fx-text-primary); }\n  .fx-onboarding__option-icon > svg { inline-size: var(--fx-size-icon-md); block-size: var(--fx-size-icon-md); }\n  .fx-onboarding__option-title { font-size: var(--fx-font-size-sm); font-weight: var(--fx-font-weight-semibold); }\n  .fx-onboarding__option-text { color: var(--fx-text-secondary); font-size: var(--fx-font-size-xs); }\n  \n  .fx-onboarding__art { display: grid; place-items: center; inline-size: var(--fx-size-avatar-lg); block-size: var(--fx-size-avatar-lg); border-radius: var(--fx-radius-circle); background: var(--fx-bg-success-subtle); color: var(--fx-fg-success); }\n  .fx-onboarding__art > svg { inline-size: var(--fx-size-icon-lg); block-size: var(--fx-size-icon-lg); }\n  .fx-wizard__panel:not([hidden]) > .fx-onboarding__art { animation: fx-onboarding-pop var(--fx-motion-slower) var(--fx-ease-bounce) both; }\n  @keyframes fx-onboarding-in { from { opacity: 0; translate: var(--fx-motion-shift-lg) 0; } }\n  @keyframes fx-onboarding-pop { from { scale: calc(1 - 0.6 * var(--fx-knob-motion)); opacity: 0; } }\n  .fx-onboarding__main > .fx-wizard__footer { inline-size: 100%; max-inline-size: calc(var(--fx-dialog-width) * 1.15); }\n  @media (max-width: 839.98px) {\n    .fx-onboarding.fx-wizard { grid-template-columns: minmax(0, 1fr); }\n    .fx-onboarding__aside { gap: var(--fx-space-4); padding: var(--fx-space-5); border-inline-end: 0; border-block-end: var(--fx-border-width-default) solid var(--fx-border-color-default); }\n    .fx-onboarding__aside .fx-steps__desc, .fx-onboarding__help { display: none; }\n    .fx-onboarding__main { padding: var(--fx-space-6) var(--fx-space-5) var(--fx-space-5); }\n  }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<form class=\"fx-wizard fx-onboarding\" data-fx-wizard action=\"#\" aria-label=\"Iş maydonini sozlaş\">\n  <aside class=\"fx-onboarding__aside\">\n    <div class=\"fx-bg\" data-pattern=\"dots\" data-fade=\"bottom\" aria-hidden=\"true\"></div>\n    <p class=\"fx-onboarding__brand\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"6\" fill=\"currentColor\"/></svg>Çorsu CRM</p>\n    <ol class=\"fx-steps\" data-orientation=\"vertical\" aria-label=\"Sozlaş bosqiçlari\">\n      <li class=\"fx-steps__item\" aria-current=\"step\"><span class=\"fx-steps__text\"><span class=\"fx-steps__label\">Xuş kelibsiz</span><span class=\"fx-steps__desc\">Siz kimsiz?</span></span></li>\n      <li class=\"fx-steps__item\"><span class=\"fx-steps__text\"><span class=\"fx-steps__label\">Profil</span><span class=\"fx-steps__desc\">Ism va kompaniya</span></span></li>\n      <li class=\"fx-steps__item\"><span class=\"fx-steps__text\"><span class=\"fx-steps__label\">Jamoa</span><span class=\"fx-steps__desc\">Hamkasblarni taklif qiling</span></span></li>\n      <li class=\"fx-steps__item\"><span class=\"fx-steps__text\"><span class=\"fx-steps__label\">Tayyor</span><span class=\"fx-steps__desc\">Iş maydoniga ötiş</span></span></li>\n    </ol>\n    <p class=\"fx-onboarding__help\">Yordam kerakmi? <a class=\"fx-link\" href=\"#\">Telegram orqali yozing</a></p>\n  </aside>\n  <div class=\"fx-onboarding__main\">\n    <section class=\"fx-wizard__panel\">\n      <p class=\"fx-onboarding__eyebrow\">Xuş kelibsiz</p>\n      <h2 class=\"fx-wizard__title\">Siz qaysi vazifada işlaysiz?</h2>\n      <p class=\"fx-wizard__text\">Javobingizga qarab boş sahifani moslaymiz. Keyin sozlamalardan özgartiriş mumkin.</p>\n      <fieldset class=\"fx-onboarding__options\"><legend class=\"fx-sr-only\">Vazifangiz</legend><label class=\"fx-onboarding__option\"><input type=\"radio\" name=\"ob-rol\" value=\"dizayner\" checked required><span class=\"fx-onboarding__option-icon\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z\"/></svg></span><span class=\"fx-onboarding__option-title\">Dizayner</span><span class=\"fx-onboarding__option-text\">Mavzu va uslub bilan işlayman</span></label><label class=\"fx-onboarding__option\"><input type=\"radio\" name=\"ob-rol\" value=\"dasturchi\" required><span class=\"fx-onboarding__option-icon\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 6l-6 6 6 6M16 6l6 6-6 6\"/></svg></span><span class=\"fx-onboarding__option-title\">Dasturçi</span><span class=\"fx-onboarding__option-text\">Komponentlarni kodga ulayman</span></label><label class=\"fx-onboarding__option\"><input type=\"radio\" name=\"ob-rol\" value=\"rahbar\" required><span class=\"fx-onboarding__option-icon\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6\"/></svg></span><span class=\"fx-onboarding__option-title\">Rahbar</span><span class=\"fx-onboarding__option-text\">Jamoa va litsenziyalarni boşqaraman</span></label></fieldset>\n    </section>\n    <section class=\"fx-wizard__panel\" hidden>\n      <p class=\"fx-onboarding__eyebrow\">Profil</p>\n      <h2 class=\"fx-wizard__title\">Özingiz haqingizda</h2>\n      <div class=\"fx-field\"><label class=\"fx-label\" for=\"ob-ism\" data-required>Ism</label><input class=\"fx-input\" id=\"ob-ism\" required autocomplete=\"name\" placeholder=\"Dilnoza Qodirova\"></div>\n      <div class=\"fx-field\"><label class=\"fx-label\" for=\"ob-kom\">Kompaniya</label><input class=\"fx-input\" id=\"ob-kom\" autocomplete=\"organization\" placeholder=\"Çorsu Market\"></div>\n    </section>\n    <section class=\"fx-wizard__panel\" hidden>\n      <p class=\"fx-onboarding__eyebrow\">Jamoa</p>\n      <h2 class=\"fx-wizard__title\">Hamkasblaringizni taklif qiling</h2>\n      <p class=\"fx-wizard__text\">Har qatorga bitta email. Bu qadamni ötkazib yuborişingiz mumkin.</p>\n      <div class=\"fx-field\"><label class=\"fx-label\" for=\"ob-email\">Email manzillar</label><textarea class=\"fx-textarea\" id=\"ob-email\" placeholder=\"aziz@chorsu.uz&#10;madina@chorsu.uz\"></textarea></div>\n    </section>\n    <section class=\"fx-wizard__panel\" hidden>\n      <span class=\"fx-onboarding__art\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></svg></span>\n      <h2 class=\"fx-wizard__title\">Hammasi tayyor!</h2>\n      <p class=\"fx-wizard__text\">Iş maydoningiz sozlandi. Birinçi arizani qöşib köring — 2 daqiqa vaqt oladi.</p>\n    </section>\n    <div class=\"fx-wizard__footer\">\n      <button class=\"fx-btn\" data-variant=\"ghost\" type=\"button\" data-wizard=\"prev\">Orqaga</button>\n      <span class=\"fx-wizard__status\" data-wizard-status></span>\n      <button class=\"fx-btn\" data-variant=\"primary\" type=\"button\" data-wizard=\"next\">Davom etiş</button>\n      <button class=\"fx-btn\" data-variant=\"primary\" type=\"submit\" data-wizard=\"submit\">Iş maydoniga ötiş</button>\n    </div>\n  </div>\n</form>",
+    "dont": [
+      "Onboardingni 5 qadamdan uzun qilmang — qolganini checklist'ga qoldiring.",
+      "Ixtiyoriy qadamni majburiy qilmang — «ötkazib yuboriş» mumkinligini ayting.",
+      "Birinçi qadamda karta yoki tölov söramang."
+    ],
+    "a11y": "Forma aria-label bilan; qadamlar — fx-steps (aria-current=\"step\", bajarilgan/xato holati söz bilan). Qadam almaşganda fokus panel sarlavhasiga ötadi (wizard). Tanlov kartalari — fieldset + legend içida radio, ← → bilan tanlanadi, fokus halqasi kartada. Animatsiyalar prefers-reduced-motion'da öçadi.",
+    "qisqa": "Yangi foydalanuvçini kutib oladi va profil hamda jamoani sozlaş qadamlaridan olib ötadi.",
+    "category": "layout",
+    "layer": "pattern",
+    "implementation": "css",
+    "whenToUse": [
+      "Röyxatdan ötgandan keyin birinçi sozlaş (rol, profil, jamoa).",
+      "Mahsulotni foydalanuvçiga moslaş uçun 3–5 savol."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Uzoq muddatli «boşlaş» vazifalari",
+        "use": "checklist"
+      },
+      {
+        "text": "Interfeys böylab körsatmalar",
+        "use": "tour"
+      },
+      {
+        "text": "Oddiy köp qadamli forma",
+        "use": "wizard"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root (form.fx-wizard)",
+        "selector": ".fx-onboarding",
+        "required": true
+      },
+      {
+        "part": "aside",
+        "selector": ".fx-onboarding__aside"
+      },
+      {
+        "part": "brand",
+        "selector": ".fx-onboarding__brand"
+      },
+      {
+        "part": "help",
+        "selector": ".fx-onboarding__help"
+      },
+      {
+        "part": "main",
+        "selector": ".fx-onboarding__main",
+        "required": true
+      },
+      {
+        "part": "eyebrow",
+        "selector": ".fx-onboarding__eyebrow"
+      },
+      {
+        "part": "options",
+        "selector": ".fx-onboarding__options"
+      },
+      {
+        "part": "option",
+        "selector": ".fx-onboarding__option"
+      },
+      {
+        "part": "option-icon",
+        "selector": ".fx-onboarding__option-icon"
+      },
+      {
+        "part": "option-title",
+        "selector": ".fx-onboarding__option-title"
+      },
+      {
+        "part": "option-text",
+        "selector": ".fx-onboarding__option-text"
+      },
+      {
+        "part": "art (yakun belgisi)",
+        "selector": ".fx-onboarding__art"
+      }
+    ],
+    "options": {
+      "layout": {
+        "attr": "data-layout",
+        "default": "card",
+        "values": [
+          {
+            "value": "page",
+            "note": "butun ekran"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "current step",
+        "trigger": "attribute",
+        "selector": "[aria-current=\"step\"]"
+      },
+      {
+        "name": "option checked",
+        "trigger": "attribute",
+        "selector": ":has(input:checked)"
+      }
+    ],
+    "accessibility": {
+      "apg": "radio",
+      "role": "form",
+      "keyboard": [
+        {
+          "keys": "← →",
+          "action": "Vazifa kartalari orasida"
+        },
+        {
+          "keys": "Enter",
+          "action": "Keyingi qadam (oxirida — yuboriş)"
+        },
+        {
+          "keys": "Tab",
+          "action": "Maydonlar va tugmalar orasida"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-brand-solid",
+      "--fx-bg-brand-subtle",
+      "--fx-bg-muted",
+      "--fx-bg-subtle",
+      "--fx-bg-success-subtle",
+      "--fx-bg-surface",
+      "--fx-border-color-default",
+      "--fx-border-color-focus",
+      "--fx-border-color-strong",
+      "--fx-border-color-surface",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-dialog-width",
+      "--fx-ease-bounce",
+      "--fx-ease-enter",
+      "--fx-ease-standard",
+      "--fx-fg-success",
+      "--fx-font-adjust-display",
+      "--fx-font-family-display",
+      "--fx-font-size-sm",
+      "--fx-font-size-xl",
+      "--fx-font-size-xs",
+      "--fx-font-weight-semibold",
+      "--fx-knob-motion",
+      "--fx-motion-fast",
+      "--fx-motion-instant",
+      "--fx-motion-press",
+      "--fx-motion-shift-lg",
+      "--fx-motion-slow",
+      "--fx-motion-slower",
+      "--fx-popover-width",
+      "--fx-radius-circle",
+      "--fx-radius-control",
+      "--fx-radius-overlay",
+      "--fx-radius-surface",
+      "--fx-shadow-lg",
+      "--fx-size-avatar-lg",
+      "--fx-size-control-sm",
+      "--fx-size-icon-lg",
+      "--fx-size-icon-md",
+      "--fx-space-1",
+      "--fx-space-10",
+      "--fx-space-12",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-space-5",
+      "--fx-space-6",
+      "--fx-space-8",
+      "--fx-text-brand",
+      "--fx-text-primary",
+      "--fx-text-secondary"
+    ],
+    "since": "0.28.0",
+    "updated": "0.28.0",
+    "changes": [
+      {
+        "version": "0.28.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "new",
+            "text": "Onboarding oqimi: xuş kelibsiz → profil → jamoa → tayyor"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+@layer fx.components {
+  
+  .fx-landmarks [data-landmark-focus]:focus { outline: none; }
+  .fx-landmarks [data-landmark-focus]:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: calc(var(--fx-border-width-focus) * -1); }
+  .fx-landmarks__hint {
+    position: fixed;
+    inset-block-end: var(--fx-space-6);
+    inset-inline-start: 50%;
+    z-index: var(--fx-z-tip);
+    translate: -50% var(--fx-motion-shift-sm);
+    padding: var(--fx-space-2) var(--fx-space-4);
+    border-radius: var(--fx-radius-pill);
+    background: var(--fx-text-primary);
+    color: var(--fx-bg-page);
+    font-size: var(--fx-font-size-sm);
+    font-weight: var(--fx-font-weight-medium);
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity var(--fx-motion-exit-fast) var(--fx-ease-exit), translate var(--fx-motion-exit-fast) var(--fx-ease-exit);
+  }
+  .fx-landmarks__hint[data-show] { opacity: 1; translate: -50% 0; transition-duration: var(--fx-motion-fast); transition-timing-function: var(--fx-ease-enter); }
+  .fx-landmarks__hint kbd { margin-inline-end: var(--fx-space-2); font: inherit; opacity: 0.7; }
+}

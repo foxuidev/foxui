@@ -1,0 +1,86 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "mask",
+  "type": "registry:style",
+  "title": "Maskali kiritiş",
+  "description": "Şablon böyiça avtomatik formatlanadigan maydon: telefon +998 (__) ___-__-__, karta ____ ____ ____ ____. «#» — raqam, qolgani doimiy belgi; +998 bilan joylansa ham töğri kesiladi. Formatsiz qiymat — dataset.raw.",
+  "files": [
+    {
+      "path": "foxui/mask.css",
+      "type": "registry:file",
+      "target": "foxui/mask.css",
+      "content": "@layer fx.components {\n  \n  :is(.fx-input, .fx-input-group__control)[data-fx-mask] { font-variant-numeric: tabular-nums; }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<label class=\"fx-field\" for=\"tel\"><span class=\"fx-label\">Telefon</span>\n<input class=\"fx-input\" id=\"tel\" type=\"tel\" name=\"telefon\" data-fx-mask=\"+998 (##) ###-##-##\" placeholder=\"+998 (90) 123-45-67\" autocomplete=\"tel\"></label>\n<label class=\"fx-field\" for=\"kart\"><span class=\"fx-label\">Karta raqami</span>\n<input class=\"fx-input\" id=\"kart\" name=\"karta\" data-fx-mask=\"#### #### #### ####\" placeholder=\"8600 0000 0000 0000\" autocomplete=\"cc-number\"></label>",
+    "dont": [
+      "Maskani tekşiruv örnida işlatmang — töliqlik data-complete, haqiqiylik alohida tekşiriladi.",
+      "Şablon içida harf kerak bölsa — oddiy input va pattern."
+    ],
+    "a11y": "Oddiy input: inputmode=\"numeric\" mobil raqam klaviaturasini oçadi; şablon placeholder'da, yorliq label'da.",
+    "qisqa": "Telefon yoki karta raqamini yozayotganingizda kerakli ajratgiçlarni özi qöyadi.",
+    "category": "input",
+    "layer": "molecule",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Telefon, karta, STIR — qat'iy tuzilmali raqamlar."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Pul miqdori",
+        "use": "currency"
+      },
+      {
+        "text": "Bir martalik kod katakçalari",
+        "use": "otp"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "input",
+        "selector": "[data-fx-mask]",
+        "required": true
+      }
+    ],
+    "options": {},
+    "states": [
+      {
+        "name": "complete",
+        "trigger": "attribute",
+        "selector": "[data-complete]"
+      }
+    ],
+    "accessibility": {
+      "apg": null,
+      "role": "textbox",
+      "keyboard": [
+        {
+          "keys": "0–9",
+          "action": "Raqam kiritadi, ajratgiçlar özi qöşiladi"
+        },
+        {
+          "keys": "Backspace",
+          "action": "Oxirgi raqamni öçiradi"
+        }
+      ]
+    },
+    "tokens": [],
+    "since": "0.23.0",
+    "updated": "0.23.0",
+    "changes": [
+      {
+        "version": "0.23.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Maskali kiritiş: telefon +998 va karta"
+          }
+        ]
+      }
+    ]
+  }
+}

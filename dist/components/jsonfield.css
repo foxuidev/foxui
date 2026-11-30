@@ -1,0 +1,64 @@
+@layer fx.components {
+  
+  .fx-jsonfield { display: grid; gap: var(--fx-space-1); }
+  .fx-jsonfield__box {
+    --_lh: 1.6;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    max-block-size: calc(var(--fx-space-12) * 7);
+    overflow: hidden;
+    border: var(--fx-border-width-default) solid var(--fx-border-color-field);
+    border-radius: var(--fx-radius-field-multiline);
+    background: var(--fx-bg-field);
+    font-family: var(--fx-font-family-mono);
+    font-size-adjust: var(--fx-font-adjust-mono);
+    font-size: var(--fx-font-size-sm);
+    line-height: var(--_lh);
+    transition: border-color var(--fx-motion-fast) var(--fx-ease-standard);
+  }
+  .fx-jsonfield__box:hover { border-color: var(--fx-border-color-strong); }
+  .fx-jsonfield__box:focus-within { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: calc(var(--fx-border-width-default) * -1); }
+  .fx-jsonfield__gutter {
+    margin: 0;
+    padding: var(--fx-space-3) var(--fx-space-2) var(--fx-space-3) var(--fx-space-3);
+    overflow: hidden;
+    border-inline-end: var(--fx-border-width-default) solid var(--fx-border-color-default);
+    background: var(--fx-bg-subtle);
+    color: var(--fx-text-tertiary);
+    list-style: none;
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+    user-select: none;
+  }
+  .fx-jsonfield__gutter > li { min-inline-size: 2ch; white-space: nowrap; }
+  .fx-jsonfield__gutter > li[data-error] { color: var(--fx-text-error); font-weight: var(--fx-font-weight-semibold); }
+  .fx-jsonfield__gutter > li[data-error]::before { content: "! "; }
+  .fx-jsonfield__input {
+    box-sizing: border-box;
+    min-block-size: calc(var(--fx-space-12) * 3);
+    margin: 0;
+    padding: var(--fx-space-3);
+    border: 0;
+    background: transparent;
+    color: var(--fx-text-primary);
+    font: inherit;
+    line-height: inherit;
+    tab-size: 2;
+    white-space: pre;
+    overflow: auto;
+    resize: vertical;
+    outline: 0;
+    field-sizing: content;
+  }
+  
+  .fx-jsonfield__input[aria-invalid="true"] {
+    background: linear-gradient(to bottom, transparent calc(var(--fx-space-3) + var(--_line, 0) * 1lh), color-mix(in oklab, var(--fx-fg-error) 12%, transparent) 0 calc(var(--fx-space-3) + (var(--_line, 0) + 1) * 1lh), transparent 0) local;
+  }
+  .fx-jsonfield[data-invalid] .fx-jsonfield__box { border-color: var(--fx-border-color-error); }
+  .fx-jsonfield__error { display: flex; gap: var(--fx-space-1); color: var(--fx-text-error); font-size: var(--fx-font-size-xs); }
+  .fx-jsonfield__error:empty { display: none; }
+  .fx-jsonfield__error:not(:empty)::before { content: "⚠"; }
+  .fx-jsonfield__hint { color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); }
+  .fx-jsonfield__ok { color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); }
+  .fx-jsonfield[aria-disabled="true"] .fx-jsonfield__box { background: var(--fx-bg-muted); color: var(--fx-text-disabled); }
+}

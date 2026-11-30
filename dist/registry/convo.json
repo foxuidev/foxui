@@ -1,0 +1,156 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "convo",
+  "type": "registry:style",
+  "title": "Suhbatlar röyxati",
+  "description": "Messenjer çap paneli: avatar (onlayn nuqta), nom, vaqt, oxirgi xabar va belgilar. Holatlar — öqilmagan, eslatma (@), qadalgan, ovozsiz, qoralama, yozmoqda, öqildi, tanlangan — har biri söz yoki ikon bilan ham.",
+  "files": [
+    {
+      "path": "foxui/convo.css",
+      "type": "registry:file",
+      "target": "foxui/convo.css",
+      "content": "@layer fx.components {\n  \n  .fx-convos { display: grid; margin: 0; padding: var(--fx-space-1); list-style: none; }\n  .fx-convo {\n    display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: auto auto; column-gap: var(--fx-space-3); row-gap: calc(var(--fx-space-1) / 2);\n    align-items: center; padding: var(--fx-space-2) var(--fx-space-3); border-radius: var(--fx-radius-control); color: var(--fx-text-primary); text-decoration: none;\n    transition: background-color var(--fx-motion-fast) var(--fx-ease-standard);\n  }\n  .fx-convo:hover { background: var(--fx-bg-subtle); }\n  .fx-convo:active { background: var(--fx-bg-muted); }\n  .fx-convo:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: calc(var(--fx-border-width-focus) * -1); }\n  .fx-convo[aria-current] { background: var(--fx-bg-brand-subtle); }\n  .fx-convo > .fx-avatar { grid-row: span 2; }\n  .fx-convo__name { display: flex; align-items: center; gap: var(--fx-space-1); min-inline-size: 0; overflow: hidden; font-size: var(--fx-font-size-sm); font-weight: var(--fx-font-weight-medium); text-overflow: ellipsis; white-space: nowrap; }\n  .fx-convo__name > svg { flex: none; inline-size: var(--fx-size-icon-sm); block-size: var(--fx-size-icon-sm); fill: var(--fx-text-tertiary); }\n  .fx-convo__time { display: inline-flex; align-items: center; gap: calc(var(--fx-space-1) / 2); color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); font-variant-numeric: tabular-nums; }\n  .fx-convo__preview { min-inline-size: 0; overflow: hidden; color: var(--fx-text-secondary); font-size: var(--fx-font-size-xs); text-overflow: ellipsis; white-space: nowrap; }\n  .fx-convo__preview > b { color: var(--fx-text-primary); font-weight: var(--fx-font-weight-medium); }\n  .fx-convo__badges { display: flex; align-items: center; justify-content: end; gap: var(--fx-space-1); }\n  .fx-convo__badges > svg { inline-size: var(--fx-size-icon-sm); block-size: var(--fx-size-icon-sm); fill: var(--fx-text-tertiary); }\n  .fx-convo__n { min-inline-size: var(--fx-size-icon-md); padding: 0 calc(var(--fx-space-1) / 2); box-sizing: border-box; border-radius: var(--fx-radius-circle); background: var(--fx-bg-brand-solid); color: var(--fx-text-on-brand); font-size: calc(var(--fx-font-size-xs) * 0.92); font-weight: var(--fx-font-weight-semibold); line-height: var(--fx-size-icon-md); text-align: center; font-variant-numeric: tabular-nums; }\n  .fx-convo__mention { display: grid; place-items: center; inline-size: var(--fx-size-icon-md); block-size: var(--fx-size-icon-md); border-radius: var(--fx-radius-circle); background: var(--fx-bg-brand-solid); color: var(--fx-text-on-brand); font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-semibold); }\n  \n  .fx-convo[data-unread] .fx-convo__name { font-weight: var(--fx-font-weight-semibold); }\n  .fx-convo[data-unread] .fx-convo__time { color: var(--fx-text-brand); }\n  .fx-convo[data-muted] .fx-convo__name { color: var(--fx-text-secondary); }\n  .fx-convo[data-muted] .fx-convo__n { background: var(--fx-bg-muted); color: var(--fx-text-secondary); }\n  .fx-convo__draft { color: var(--fx-fg-error); }\n  .fx-convo__typing { color: var(--fx-text-brand); }\n  .fx-convo__tick { inline-size: var(--fx-size-icon-sm); block-size: calc(var(--fx-size-icon-sm) * 0.75); background: currentColor; mask: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 12'%3E%3Cpath d='M1 6.5 4 9l6-6.5M7 8.5l.5.5 6-6.5' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E\") center / contain no-repeat; }\n  .fx-convo__tick[data-read] { color: var(--fx-text-brand); }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<ul class=\"fx-convos\" aria-label=\"Suhbatlar\">\n  <li><a class=\"fx-convo\" href=\"#\" aria-current=\"true\" data-unread><span class=\"fx-avatar\" data-color=\"coral\" data-status=\"active\" role=\"img\" aria-label=\"Navröz Mebel — brending\">NM</span><span class=\"fx-convo__name\">Navröz Mebel — brending</span><span class=\"fx-convo__time\">10:42</span><span class=\"fx-convo__preview\"><span class=\"fx-convo__typing\">Dilshod yozmoqda…</span></span><span class=\"fx-convo__badges\"><span class=\"fx-convo__mention\" aria-label=\"Sizni eslaşdi\">@</span><span class=\"fx-convo__n\" aria-label=\"3 ta öqilmagan\">3</span></span></a></li>\n  <li><a class=\"fx-convo\" href=\"#\"><span class=\"fx-avatar\" data-color=\"purple\" role=\"img\" aria-label=\"Mister Fox\">MF</span><span class=\"fx-convo__name\">Mister Fox</span><span class=\"fx-convo__time\"><span class=\"fx-convo__tick\" data-read role=\"img\" aria-label=\"Öqildi\"></span>09:15</span><span class=\"fx-convo__preview\">Siz: 0.22 çiqdi, sinovlar ötdi</span><span class=\"fx-convo__badges\"></span></a></li>\n  <li><a class=\"fx-convo\" href=\"#\" data-muted><span class=\"fx-avatar\" data-color=\"blue\" role=\"img\" aria-label=\"#umumiy\">#</span><span class=\"fx-convo__name\">#umumiy</span><span class=\"fx-convo__time\">Keça</span><span class=\"fx-convo__preview\"><b>Guli:</b> Ertalabki yiğiliş 10:00 da</span><span class=\"fx-convo__badges\"><span class=\"fx-convo__n\" aria-label=\"12 ta öqilmagan\">12</span></span></a></li>\n  <li><a class=\"fx-convo\" href=\"#\"><span class=\"fx-avatar\" data-color=\"green\" role=\"img\" aria-label=\"Dilnoza\">DI</span><span class=\"fx-convo__name\">Dilnoza</span><span class=\"fx-convo__time\">Du</span><span class=\"fx-convo__preview\"><span class=\"fx-convo__draft\">Qoralama:</span> Logoning ikkinçi varianti…</span><span class=\"fx-convo__badges\"></span></a></li>\n</ul>",
+    "dont": [
+      "Holatni faqat rang bilan bildirmang — son, @, «Qoralama:», «yozmoqda…» sözi bilan.",
+      "Oxirgi xabarni ikki qatorga ötkazmang."
+    ],
+    "a11y": "Har qator havola; son va @ belgilarida aria-label; tanlangan suhbat aria-current.",
+    "qisqa": "Suhbatlarni oxirgi xabar va vaqt bilan körsatadi, öqilmaganlarini ajratib turadi.",
+    "category": "navigation",
+    "layer": "molecule",
+    "implementation": "css",
+    "whenToUse": [
+      "Messenjer, yordam markazi, izohlar oqimlari röyxati."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Oddiy ma'lumot röyxati",
+        "use": "list"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "list",
+        "selector": ".fx-convos",
+        "required": true
+      },
+      {
+        "part": "item",
+        "selector": ".fx-convo",
+        "required": true
+      },
+      {
+        "part": "name",
+        "selector": ".fx-convo__name",
+        "required": true
+      },
+      {
+        "part": "time",
+        "selector": ".fx-convo__time"
+      },
+      {
+        "part": "preview",
+        "selector": ".fx-convo__preview"
+      },
+      {
+        "part": "badges",
+        "selector": ".fx-convo__badges"
+      },
+      {
+        "part": "count",
+        "selector": ".fx-convo__n"
+      },
+      {
+        "part": "mention",
+        "selector": ".fx-convo__mention"
+      },
+      {
+        "part": "draft",
+        "selector": ".fx-convo__draft"
+      },
+      {
+        "part": "typing",
+        "selector": ".fx-convo__typing"
+      },
+      {
+        "part": "tick",
+        "selector": ".fx-convo__tick"
+      }
+    ],
+    "options": {},
+    "states": [
+      {
+        "name": "unread",
+        "trigger": "attribute",
+        "selector": "[data-unread]"
+      },
+      {
+        "name": "muted",
+        "trigger": "attribute",
+        "selector": "[data-muted]"
+      },
+      {
+        "name": "current",
+        "trigger": "attribute",
+        "selector": "[aria-current]"
+      }
+    ],
+    "accessibility": {
+      "apg": "listbox",
+      "role": "list",
+      "keyboard": [
+        {
+          "keys": "Tab, Enter",
+          "action": "Suhbatni oçadi"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-brand-solid",
+      "--fx-bg-brand-subtle",
+      "--fx-bg-muted",
+      "--fx-bg-subtle",
+      "--fx-border-color-focus",
+      "--fx-border-width-focus",
+      "--fx-ease-standard",
+      "--fx-fg-error",
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-font-weight-medium",
+      "--fx-font-weight-semibold",
+      "--fx-motion-fast",
+      "--fx-radius-circle",
+      "--fx-radius-control",
+      "--fx-size-icon-md",
+      "--fx-size-icon-sm",
+      "--fx-space-1",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-text-brand",
+      "--fx-text-on-brand",
+      "--fx-text-primary",
+      "--fx-text-secondary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.22.0",
+    "updated": "0.22.0",
+    "changes": [
+      {
+        "version": "0.22.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Suhbatlar röyxati: öqilmagan, eslatma, qadalgan, ovozsiz, qoralama, yozmoqda, öqildi holatlari"
+          }
+        ]
+      }
+    ]
+  }
+}

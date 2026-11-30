@@ -1,0 +1,163 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "attachment",
+  "type": "registry:style",
+  "title": "Biriktirma",
+  "description": "Fayl yoki rasm kartoçkasi: belgi (tur) yoki rasm, nom, hajm, olib taşlaş ×, yuklaniş çiziği. Composer içida ixçam (chip), xabar içida katta (card). Holatlar: yuklanmoqda, tayyor, xato (söz bilan).",
+  "files": [
+    {
+      "path": "foxui/attachment.css",
+      "type": "registry:file",
+      "target": "foxui/attachment.css",
+      "content": "@layer fx.components {\n  \n  .fx-attachment { position: relative; display: inline-grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: \"thumb name remove\" \"thumb meta remove\"; align-items: center; column-gap: var(--fx-space-2); max-inline-size: calc(var(--fx-space-12) * 5); padding: var(--fx-space-1) var(--fx-space-1) var(--fx-space-1) var(--fx-space-1); border: var(--fx-border-width-default) solid var(--fx-border-color-default); border-radius: var(--fx-radius-control); background: var(--fx-bg-surface); font-size: var(--fx-font-size-sm); overflow: hidden; }\n  .fx-attachment__thumb { grid-area: thumb; display: grid; place-items: center; inline-size: var(--fx-control-h-md); block-size: var(--fx-control-h-md); overflow: hidden; border-radius: calc(var(--fx-radius-control) - var(--fx-space-1) / 2); background: var(--fx-bg-brand-subtle); color: var(--fx-text-brand); font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-semibold); object-fit: cover; }\n  .fx-attachment__name { grid-area: name; overflow: hidden; color: var(--fx-text-primary); font-weight: var(--fx-font-weight-medium); text-overflow: ellipsis; white-space: nowrap; }\n  .fx-attachment__meta { grid-area: meta; overflow: hidden; color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); font-variant-numeric: tabular-nums; text-overflow: ellipsis; white-space: nowrap; }\n  .fx-attachment__remove { grid-area: remove; display: grid; place-items: center; inline-size: var(--fx-size-min-target); block-size: var(--fx-size-min-target); padding: 0; border: 0; border-radius: var(--fx-radius-circle); background: transparent; color: var(--fx-text-tertiary); cursor: pointer; transition: background-color var(--fx-motion-fast) var(--fx-ease-standard); }\n  .fx-attachment__remove:hover { background: var(--fx-bg-muted); color: var(--fx-text-primary); }\n  .fx-attachment__remove:active { background: var(--fx-bg-pressed); }\n  .fx-attachment__remove:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-default); }\n  .fx-attachment__remove > svg { inline-size: var(--fx-size-icon-sm); block-size: var(--fx-size-icon-sm); fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }\n  .fx-attachment__progress { position: absolute; inset-inline: 0; inset-block-end: 0; display: none; inline-size: 100%; block-size: calc(var(--fx-space-1) / 2); appearance: none; border: 0; background: var(--fx-bg-muted); }\n  .fx-attachment__progress::-webkit-progress-bar { background: var(--fx-bg-muted); }\n  .fx-attachment__progress::-webkit-progress-value { background: var(--fx-bg-brand-solid); transition: inline-size var(--fx-motion-base) var(--fx-ease-standard); }\n  .fx-attachment__progress::-moz-progress-bar { background: var(--fx-bg-brand-solid); }\n  .fx-attachment[data-state=\"uploading\"] .fx-attachment__progress { display: block; }\n  .fx-attachment[data-state=\"error\"] { border-color: var(--fx-border-color-error); background: var(--fx-bg-error-subtle); }\n  .fx-attachment[data-state=\"error\"] .fx-attachment__thumb { background: var(--fx-bg-error-subtle); color: var(--fx-fg-error); }\n  .fx-attachment[data-state=\"error\"] .fx-attachment__meta { color: color-mix(in oklab, var(--fx-text-error) 82%, var(--fx-text-primary)); } \n  .fx-attachment[data-state=\"error\"] .fx-attachment__meta::before { content: \"! \"; font-weight: var(--fx-font-weight-semibold); }\n  \n  .fx-attachment[data-variant=\"card\"] { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: \"thumb thumb\" \"name remove\" \"meta remove\"; row-gap: 0; padding: var(--fx-space-2); }\n  .fx-attachment[data-variant=\"card\"] .fx-attachment__thumb { inline-size: 100%; block-size: auto; aspect-ratio: 16 / 9; margin-block-end: var(--fx-space-2); }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div style=\"display:flex;flex-wrap:wrap;gap:var(--fx-space-2)\">\n<div class=\"fx-attachment\" data-fx-attachment><span class=\"fx-attachment__thumb\" aria-hidden=\"true\">PDF</span><span class=\"fx-attachment__name\">shartnoma.pdf</span><span class=\"fx-attachment__meta\">2,4 MB</span><button type=\"button\" class=\"fx-attachment__remove\" aria-label=\"shartnoma.pdf ni olib taşlaş\"><svg data-fx-icon=\"x\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 6l12 12M18 6L6 18\"/></svg></button></div>\n<div class=\"fx-attachment\" data-state=\"uploading\" data-fx-attachment><span class=\"fx-attachment__thumb\" aria-hidden=\"true\">XLS</span><span class=\"fx-attachment__name\">tushum-oktabr.xlsx</span><span class=\"fx-attachment__meta\">Yuklanmoqda… 62 %</span><button type=\"button\" class=\"fx-attachment__remove\" aria-label=\"tushum-oktabr.xlsx ni olib taşlaş\"><svg data-fx-icon=\"x\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 6l12 12M18 6L6 18\"/></svg></button><progress class=\"fx-attachment__progress\" max=\"100\" value=\"62\" aria-label=\"Yuklaniş\"></progress></div>\n<div class=\"fx-attachment\" data-state=\"error\" data-fx-attachment><span class=\"fx-attachment__thumb\" aria-hidden=\"true\">MOV</span><span class=\"fx-attachment__name\">katta-video.mov</span><span class=\"fx-attachment__meta\">Fayl 50 MB dan katta</span><button type=\"button\" class=\"fx-attachment__remove\" aria-label=\"katta-video.mov ni olib taşlaş\"><svg data-fx-icon=\"x\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 6l12 12M18 6L6 18\"/></svg></button></div>\n</div>\n<div class=\"fx-attachment\" data-variant=\"card\" data-fx-attachment style=\"max-inline-size:20rem\"><span class=\"fx-attachment__thumb\" aria-hidden=\"true\">PNG</span><span class=\"fx-attachment__name\">maket-bosh-sahifa.png</span><span class=\"fx-attachment__meta\">860 KB</span><button type=\"button\" class=\"fx-attachment__remove\" aria-label=\"maket-bosh-sahifa.png ni olib taşlaş\"><svg data-fx-icon=\"x\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 6l12 12M18 6L6 18\"/></svg></button></div>",
+    "dont": [
+      "× tugmasiga “fayl nomi + ni olib taşlaş” aria-label bering.",
+      "Xatoni faqat qizil bilan bermang — meta qatorida “!” va sabab matni bor.",
+      "Yuklaniş çiziği uçun <progress> işlating, aria-label bilan."
+    ],
+    "a11y": "Olib taşlaş tugmasi: aria-label «<nom> ni olib taşlaş»; olib taşlangaç fokus qöşni biriktirmaga yoki composer maydoniga ötadi. Yuklaniş — native <progress>. Xato — “!” belgisi + sabab matni.",
+    "qisqa": "Biriktirilgan fayl yoki rasmni körsatadi va yuklaniş holatini bildiradi.",
+    "category": "display",
+    "layer": "molecule",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Composer içida biriktirilgan fayllar.",
+      "Xabardagi fayl/rasm kartoçkasi."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Fayl yuklaş maydoni (tanlaş/taşlaş)",
+        "use": "dropzone"
+      },
+      {
+        "text": "Fayllar röyxati/jadvali",
+        "use": "file"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-attachment",
+        "required": true
+      },
+      {
+        "part": "thumb",
+        "selector": ".fx-attachment__thumb"
+      },
+      {
+        "part": "name",
+        "selector": ".fx-attachment__name",
+        "required": true
+      },
+      {
+        "part": "meta",
+        "selector": ".fx-attachment__meta"
+      },
+      {
+        "part": "remove",
+        "selector": ".fx-attachment__remove"
+      },
+      {
+        "part": "progress",
+        "selector": ".fx-attachment__progress"
+      }
+    ],
+    "options": {
+      "variant": {
+        "attr": "data-variant",
+        "default": "chip",
+        "values": [
+          {
+            "value": "card",
+            "note": "Xabar içida: katta 16:9 köriniş."
+          }
+        ]
+      },
+      "state": {
+        "attr": "data-state",
+        "default": "done",
+        "values": [
+          {
+            "value": "uploading"
+          },
+          {
+            "value": "error"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "focus",
+        "trigger": "interaction",
+        "selector": ":focus-visible"
+      }
+    ],
+    "accessibility": {
+      "role": null,
+      "keyboard": [
+        {
+          "keys": "Tab",
+          "action": "Olib taşlaş tugmasiga"
+        },
+        {
+          "keys": "Enter, Space",
+          "action": "Olib taşlaydi"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-brand-solid",
+      "--fx-bg-brand-subtle",
+      "--fx-bg-error-subtle",
+      "--fx-bg-muted",
+      "--fx-bg-pressed",
+      "--fx-bg-surface",
+      "--fx-border-color-default",
+      "--fx-border-color-error",
+      "--fx-border-color-focus",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-control-h-md",
+      "--fx-ease-standard",
+      "--fx-fg-error",
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-font-weight-medium",
+      "--fx-font-weight-semibold",
+      "--fx-motion-base",
+      "--fx-motion-fast",
+      "--fx-radius-circle",
+      "--fx-radius-control",
+      "--fx-size-icon-sm",
+      "--fx-size-min-target",
+      "--fx-space-1",
+      "--fx-space-12",
+      "--fx-space-2",
+      "--fx-text-brand",
+      "--fx-text-error",
+      "--fx-text-primary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.23.0",
+    "updated": "0.23.0",
+    "changes": [
+      {
+        "version": "0.23.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Biriktirma — chip va karta, yuklaniş, xato"
+          }
+        ]
+      }
+    ]
+  }
+}

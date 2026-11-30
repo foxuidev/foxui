@@ -1,0 +1,183 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "combobox",
+  "type": "registry:style",
+  "title": "Combobox",
+  "description": "Yozib qidiriladigan tanlov: köp variant (şahar, mijoz, mahsulot). Yozilsa röyxat filtrlanadi; ↑ ↓ Enter bilan tanlanadi. Qöşimça: köp tanlov (chiplar maydon içida, avatarli odam tanlagiç), «Yaratiş» varianti, yuklanmoqda holati va taşqi (async) qidiruv. Xulq foxui.js'da.",
+  "files": [
+    {
+      "path": "foxui/combobox.css",
+      "type": "registry:file",
+      "target": "foxui/combobox.css",
+      "content": "@layer fx.components {\n  \n  .fx-combobox { position: relative; display: block; }\n  .fx-combobox__popup { position: absolute; inset-inline: 0; inset-block-start: calc(100% + var(--fx-space-1)); z-index: 20; max-block-size: min(calc(var(--fx-control-h-sm) * 7), var(--_joy, 100vh));    overflow: auto; border: var(--fx-border-width-default) solid var(--fx-border-color-surface); border-radius: var(--fx-radius-overlay); background: var(--fx-bg-surface); box-shadow: var(--fx-shadow-lg); }\n  .fx-combobox__popup[hidden] { display: none; }\n  .fx-combobox__status { display: flex; align-items: center; gap: var(--fx-space-3); padding: var(--fx-space-3) var(--fx-space-4); color: var(--fx-text-tertiary); font-size: var(--fx-font-size-sm); }\n  .fx-combobox__status[hidden] { display: none; }\n  .fx-combobox[data-loading] .fx-listbox { opacity: 0.6; }\n  .fx-combobox[data-multiple] .fx-tags__input { min-inline-size: calc(var(--fx-space-12) * 2); }\n  .fx-combobox[data-multiple] .fx-chip .fx-avatar { margin-inline-start: calc(var(--fx-space-2) * -1); --_s: var(--fx-size-avatar-sm); }\n  \n  .fx-combobox-field { display: grid; gap: var(--fx-space-2); margin: 0; padding: 0; border: 0; min-inline-size: 0; }\n  .fx-combobox-field:not([data-js]) > .fx-combobox { display: none; }\n  .fx-combobox-field[data-js] > .fx-combobox-field__list { display: none; }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<label class=\"fx-field\" for=\"cb\"><span class=\"fx-label\">Şahar</span></label>\n<div class=\"fx-combobox\" data-fx-combobox>\n  <input class=\"fx-input\" id=\"cb\" role=\"combobox\" aria-expanded=\"false\" aria-controls=\"cb-list\" aria-autocomplete=\"list\" autocomplete=\"off\" placeholder=\"Yozing yoki tanlang\">\n  <div class=\"fx-combobox__popup\" hidden>\n    <ul class=\"fx-listbox\" role=\"listbox\" id=\"cb-list\">\n      <li class=\"fx-option\" role=\"option\" id=\"cb1\">Toşkent</li>\n      <li class=\"fx-option\" role=\"option\" id=\"cb2\">Samarqand</li>\n      <li class=\"fx-option\" role=\"option\" id=\"cb3\">Farğona</li>\n      <li class=\"fx-option\" role=\"option\" id=\"cb4\">Buxoro</li>\n      <li class=\"fx-listbox__empty\" hidden>Topilmadi</li>\n    </ul>\n  </div>\n</div>\n<label class=\"fx-field\" for=\"pp\"><span class=\"fx-label\">Mas'ullar</span></label>\n<div class=\"fx-combobox\" data-fx-combobox data-multiple data-create data-create-label=\"Yangi qöşiş\">\n  <div class=\"fx-tags\">\n    <input class=\"fx-tags__input\" id=\"pp\" role=\"combobox\" aria-expanded=\"false\" aria-controls=\"pp-list\" aria-autocomplete=\"list\" autocomplete=\"off\" placeholder=\"Ism yoki email\">\n    <input type=\"hidden\" name=\"masullar\">\n  </div>\n  <div class=\"fx-combobox__popup\" hidden>\n    <ul class=\"fx-listbox\" role=\"listbox\" id=\"pp-list\" aria-label=\"Xodimlar\">\n      <li class=\"fx-option fx-option--lg\" role=\"option\" id=\"pp1\" aria-selected=\"true\"><span class=\"fx-avatar\" data-size=\"sm\" data-color=\"yellow\" aria-hidden=\"true\">AK</span><span class=\"fx-option__body\">Aziz Karimov<span class=\"fx-option__desc\">aziz@namuna.uz</span></span></li>\n      <li class=\"fx-option fx-option--lg\" role=\"option\" id=\"pp2\"><span class=\"fx-avatar\" data-size=\"sm\" data-color=\"green\" aria-hidden=\"true\">BT</span><span class=\"fx-option__body\">Bobur Toshmatov<span class=\"fx-option__desc\">bobur@namuna.uz</span></span></li>\n      <li class=\"fx-option fx-option--lg\" role=\"option\" id=\"pp3\"><span class=\"fx-avatar\" data-size=\"sm\" data-color=\"pink\" aria-hidden=\"true\">DR</span><span class=\"fx-option__body\">Dilnoza Rahimova<span class=\"fx-option__desc\">dilnoza@namuna.uz</span></span></li>\n      <li class=\"fx-listbox__empty\" hidden>Topilmadi</li>\n    </ul>\n  </div>\n</div>\n<label class=\"fx-field\" for=\"cb-as\"><span class=\"fx-label\">Mijoz (serverdan qidiriladi)</span></label>\n<div class=\"fx-combobox\" data-fx-combobox data-async data-loading>\n  <input class=\"fx-input\" id=\"cb-as\" role=\"combobox\" aria-expanded=\"false\" aria-controls=\"cb-as-list\" aria-autocomplete=\"list\" autocomplete=\"off\" placeholder=\"Kamida 2 harf\">\n  <div class=\"fx-combobox__popup\" hidden>\n    <div class=\"fx-combobox__status\" role=\"status\"><span class=\"fx-spinner\" aria-hidden=\"true\"></span>Yuklanmoqda…</div>\n    <ul class=\"fx-listbox\" role=\"listbox\" id=\"cb-as-list\"><li class=\"fx-listbox__empty\" hidden>Topilmadi</li></ul>\n  </div>\n</div>",
+    "dont": [
+      "5 tadan kam variant uçun combobox qilmang — select yoki radio.",
+      "Köp tanlovda tanlanganlarni maydondan taşqarida ayrim röyxatda takrorlamang — chiplar içida."
+    ],
+    "a11y": "APG Combobox: role=\"combobox\", aria-expanded, aria-controls, aria-activedescendant.",
+    "qisqa": "Röyxatdan qidirib tanlaş uçun maydon. Yozganingiz sari mos bandlar qoladi.",
+    "category": "input",
+    "layer": "compound",
+    "implementation": "js",
+    "whenToUse": [
+      "Köp variantdan bittasini qidirib tanlaş.",
+      "Odam tanlagiç: köp tanlov + avatar + email.",
+      "Yangi qiymatni şu yerning özida yaratiş (data-create).",
+      "Röyxatda yöq qiymatni töliq ma'lumot bilan alohida oynada yaratiş (data-create + data-create-dialog=\"oyna-id\"; ilova saqlagaç oyna formasiga fx-combobox-created { value, label } (bubbles: true) — yangi qiymat özi tanlanadi, bekor qilinsa avvalgisi qaytadi)."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "5–15 variant",
+        "use": "select"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-combobox",
+        "required": true
+      },
+      {
+        "part": "popup",
+        "selector": ".fx-combobox__popup",
+        "required": true
+      },
+      {
+        "part": "status",
+        "selector": ".fx-combobox__status"
+      },
+      {
+        "part": "chips",
+        "selector": ".fx-combobox[data-multiple]"
+      },
+      {
+        "part": "field",
+        "selector": ".fx-combobox-field"
+      },
+      {
+        "part": "list",
+        "selector": ".fx-combobox-field__list"
+      }
+    ],
+    "options": {},
+    "states": [
+      {
+        "name": "open",
+        "trigger": "attribute",
+        "selector": "[aria-expanded=\"true\"]"
+      },
+      {
+        "name": "loading",
+        "trigger": "attribute",
+        "selector": "[data-loading]"
+      },
+      {
+        "name": "multiple",
+        "trigger": "attribute",
+        "selector": "[data-multiple]"
+      }
+    ],
+    "accessibility": {
+      "apg": "combobox",
+      "role": "combobox",
+      "keyboard": [
+        {
+          "keys": "↓",
+          "action": "Röyxatni oçadi"
+        },
+        {
+          "keys": "↑ ↓",
+          "action": "Variant"
+        },
+        {
+          "keys": "Enter",
+          "action": "Tanlaydi"
+        },
+        {
+          "keys": "Esc",
+          "action": "Yopadi"
+        },
+        {
+          "keys": "Backspace (koʻp tanlov, boʻsh maydon)",
+          "action": "Oxirgi tanlovni olib taşlaydi"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-surface",
+      "--fx-border-color-surface",
+      "--fx-border-width-default",
+      "--fx-control-h-sm",
+      "--fx-font-size-sm",
+      "--fx-radius-overlay",
+      "--fx-shadow-lg",
+      "--fx-size-avatar-sm",
+      "--fx-space-1",
+      "--fx-space-12",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.15.0",
+    "updated": "0.112.0",
+    "changes": [
+      {
+        "version": "0.112.0",
+        "date": "2026-10-30",
+        "items": [
+          {
+            "type": "new",
+            "text": "fx-combobox forma maydoni: <fieldset class=\"fx-combobox-field\"> — JS'siz checkbox röyxati, JS bilan chipli qidiruv; tanlov checkbox'larga yoziladi (har biri alohida qiymat), yangi yaratilgani — data-create-name nomli yaşirin matn maydoni."
+          }
+        ]
+      },
+      {
+        "version": "0.109.0",
+        "date": "2026-10-30",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Combobox: fokus çiqqanda tanlov qaytsa yoki olib taşlansa — ekran öqiydiganga e'lon (aria-live) (Oqil)."
+          }
+        ]
+      },
+      {
+        "version": "0.108.0",
+        "date": "2026-10-30",
+        "items": [
+          {
+            "type": "fixed",
+            "text": "Combobox yaşirin maydon bilan: tanlanganda körinadigan maydonga nom yoziladi (id emas); tanlamay çiqilsa — tanlangan nom qaytadi, böşatilsa — tanlov olib taşlanadi."
+          }
+        ]
+      },
+      {
+        "version": "0.23.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Köp tanlov (odam tanlagiç), «Yaratiş», async qidiruv"
+          }
+        ]
+      },
+      {
+        "version": "0.15.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Combobox — yozib qidiriladigan tanlov, APG klaviaturasi"
+          }
+        ]
+      }
+    ]
+  }
+}

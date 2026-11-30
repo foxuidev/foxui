@@ -1,0 +1,19 @@
+@layer fx.components {
+  
+  .fx-truncate { display: grid; gap: var(--fx-space-1); justify-items: start; min-inline-size: 0; }
+  .fx-truncate__text { --_n: 1; min-inline-size: 0; max-inline-size: 100%; margin: 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--_n); line-clamp: var(--_n); overflow: hidden; overflow-wrap: anywhere; }
+  .fx-truncate[data-lines="2"] > .fx-truncate__text { --_n: 2; }
+  .fx-truncate[data-lines="3"] > .fx-truncate__text { --_n: 3; }
+  .fx-truncate[data-lines="4"] > .fx-truncate__text { --_n: 4; }
+  .fx-truncate[data-expanded] > .fx-truncate__text { display: block; -webkit-line-clamp: unset; line-clamp: unset; }
+  .fx-truncate__toggle { position: relative; padding: 0; border: 0; background: none; color: var(--fx-text-brand); font: inherit; font-size: var(--fx-font-size-sm); cursor: pointer; border-radius: var(--fx-radius-badge); }
+  
+  .fx-truncate__toggle::before { content: ""; position: absolute; inset: calc(var(--fx-space-1) * -1) calc(var(--fx-space-2) * -1); }
+  .fx-truncate__toggle:hover { text-decoration: underline; }
+  .fx-truncate__toggle:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-default); }
+  .fx-truncate:not([data-overflow]) > .fx-truncate__toggle { display: none; }
+  
+  .fx-truncate[data-mode="middle"] { display: flex; justify-items: normal; align-items: baseline; gap: 0; max-inline-size: 100%; }
+  .fx-truncate__start { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-inline-size: 0; }
+  .fx-truncate__end { flex: none; white-space: nowrap; }
+}

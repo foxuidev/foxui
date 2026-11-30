@@ -1,0 +1,107 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "magnet",
+  "type": "registry:style",
+  "title": "Magnit tugma",
+  "description": "Kursor yaqinlaşganda tugma unga biroz tortiladi: tugmaning özi kuç uluşida, içidagi yozuv (.fx-magnet__label) yana biroz köproq siljiydi — qatlamli «tirik» his. Maydon tugma atrofida (data-range, px), kuç data-strength (0–1, standart 0,35), eng köp siljiş çegaralangan — tugma qoçib ketmaydi. Kursor ketsa, prujina bilan joyiga qaytadi. data-shape=\"orb\" — landing uçun katta yumaloq CTA. Faqat siçqonçada; klaviatura, barmoq, harakat kamaytirilgan, calm va none rejimda tugma joyida.",
+  "files": [
+    {
+      "path": "foxui/magnet.css",
+      "type": "registry:file",
+      "target": "foxui/magnet.css",
+      "content": "@layer fx.components {\n  \n  [data-fx-magnet] {\n    --fx-magnet-x: 0px;\n    --fx-magnet-y: 0px;\n    translate: var(--fx-magnet-x) var(--fx-magnet-y);\n    transition: translate var(--fx-motion-slower) var(--fx-ease-bounce);\n  }\n  [data-fx-magnet][data-pulling] { transition: translate var(--fx-motion-fast) var(--fx-ease-standard); }\n  .fx-magnet__label { display: inline-flex; align-items: center; gap: inherit; translate: calc(var(--fx-magnet-x) * 0.4) calc(var(--fx-magnet-y) * 0.4); transition: inherit; }\n  \n  [data-fx-magnet][data-shape=\"orb\"] { inline-size: calc(var(--fx-control-h-lg) * 2.25); block-size: calc(var(--fx-control-h-lg) * 2.25); border-radius: var(--fx-radius-circle); padding: 0; font-size: var(--fx-font-size-md); }\n  @media (forced-colors: active) { [data-fx-magnet] { translate: none; } }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div style=\"display:flex;flex-wrap:wrap;align-items:center;gap:var(--fx-space-8);padding:var(--fx-space-8)\">\n  <button type=\"button\" class=\"fx-btn\" data-variant=\"primary\" data-size=\"lg\" data-fx-magnet><span class=\"fx-magnet__label\">Bepul boşlaş →</span></button>\n  <a class=\"fx-btn\" href=\"#\" data-size=\"lg\" data-fx-magnet data-strength=\"0.5\"><span class=\"fx-magnet__label\">Demo köriş</span></a>\n  <button type=\"button\" class=\"fx-btn\" data-variant=\"primary\" data-fx-magnet data-shape=\"orb\" data-range=\"48\"><span class=\"fx-magnet__label\">Boğlaniş</span></button>\n</div>",
+    "dont": [
+      "Bir ekranda bittadan ortiq magnit tugma qöymang — asosiy CTA uçun.",
+      "Forma, jadval yoki menyu tugmalariga qöymang — aniq bosiş muhim joyda çalğitadi.",
+      "Kuçni 0,6 dan oşirmang — tugma kursordan «qoçadi»."
+    ],
+    "a11y": "Faqat bezak: tugmaning nomi, roli, fokus halqasi va bosiliş maydoni özgarmaydi (siljiş translate bilan, kiçik). Fokus olganda siljiş tiklanadi. Barmoq va klaviaturada yöq. prefers-reduced-motion, data-fx-motion=\"calm\" va \"none\"da öçiq.",
+    "qisqa": "Kursor yaqinlaşganda tugma unga tomon biroz siljiydi, uzoqlaşganda örniga qaytadi.",
+    "category": "action",
+    "layer": "primitive",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Landing hero yoki footer'dagi asosiy CTA.",
+      "Portfolio sahifasidagi «Boğlaniş» doira tugmasi."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Oddiy amal tugmasi",
+        "use": "button"
+      },
+      {
+        "text": "Bosiliş tölqini kerak bölsa",
+        "use": "ripple"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": "[data-fx-magnet]",
+        "required": true
+      },
+      {
+        "part": "label",
+        "selector": ".fx-magnet__label"
+      }
+    ],
+    "options": {
+      "shape": {
+        "attr": "data-shape",
+        "default": "auto",
+        "values": [
+          {
+            "value": "auto",
+            "note": "tugma şakli"
+          },
+          {
+            "value": "orb",
+            "note": "katta doira CTA"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "pulling",
+        "trigger": "attribute",
+        "selector": "[data-pulling]"
+      }
+    ],
+    "accessibility": {
+      "apg": "button",
+      "keyboard": []
+    },
+    "tokens": [
+      "--fx-control-h-lg",
+      "--fx-ease-bounce",
+      "--fx-ease-standard",
+      "--fx-font-size-md",
+      "--fx-magnet-x",
+      "--fx-magnet-y",
+      "--fx-motion-fast",
+      "--fx-motion-slower",
+      "--fx-radius-circle"
+    ],
+    "since": "0.29.0",
+    "updated": "0.29.0",
+    "changes": [
+      {
+        "version": "0.29.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "new",
+            "text": "Magnit tugma (4.57): kursorga tortiladi, yozuv qatlamli siljiydi, çegaralangan va prujina bilan qaytadi; data-shape=\"orb\" — katta doira CTA."
+          }
+        ]
+      }
+    ]
+  }
+}

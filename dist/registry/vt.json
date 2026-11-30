@@ -1,0 +1,115 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "vt",
+  "type": "registry:style",
+  "title": "Sahifa ötişlari (View Transitions)",
+  "description": "View Transitions presetlari (4.28): <html data-fx-vt=\"fade|axis|slide\"> — sahifalararo (MPA) ötiş: fade — öçib-yoniş, axis — gorizontal öq böyiça qisqa siljiş (shared axis), slide — mobil stek kabi suriliş; tarix böyiça orqaga ötişda yönaliş teskari, RTL'da közgulanadi. Bir sahifa içida: fxTransition(() => yangilaş, { type: 'back' }). Umumiy element — container transform (4.29): röyxatdagi karta va tafsilot sahifasida bir xil data-vt-name — rasm va sarlavha «uçib» ötadi; bir sahifa içida fxMorph(karta, panel, oçiş). fx-vt-static — ötişda joyida turadigan header. Hammasi prefers-reduced-motion va data-fx-motion=\"none\"da öçadi; qöllanmasa sahifa oddiy almaşadi.",
+  "files": [
+    {
+      "path": "foxui/vt.css",
+      "type": "registry:file",
+      "target": "foxui/vt.css",
+      "content": "@layer fx.components {\n  \n  :root { --_vt-dir: 1; }\n  :root:dir(rtl) { --_vt-dir: -1; }\n  :root:active-view-transition-type(back) { --_vt-dir: -1; }\n  :root:dir(rtl):active-view-transition-type(back) { --_vt-dir: 1; }\n\n  @media (prefers-reduced-motion: no-preference) {\n    :root[data-fx-vt]::view-transition-group(root) { animation-duration: var(--fx-motion-slow); animation-timing-function: var(--fx-ease-emphasized); }\n    \n    :root[data-fx-vt=\"fade\"]::view-transition-old(root) { animation: fx-vt-fade-out var(--fx-motion-exit-base) var(--fx-ease-exit) both; }\n    :root[data-fx-vt=\"fade\"]::view-transition-new(root) { animation: fx-vt-fade-in var(--fx-motion-slow) var(--fx-ease-enter) var(--fx-motion-exit-fast) both; }\n    \n    :root[data-fx-vt=\"axis\"]::view-transition-old(root) { animation: fx-vt-axis-out var(--fx-motion-exit-slow) var(--fx-ease-exit) both; }\n    :root[data-fx-vt=\"axis\"]::view-transition-new(root) { animation: fx-vt-axis-in var(--fx-motion-slow) var(--fx-ease-emphasized) both; }\n    \n    :root[data-fx-vt=\"slide\"]::view-transition-old(root) { animation: fx-vt-slide-out var(--fx-motion-slower) var(--fx-ease-sheet) both; }\n    :root[data-fx-vt=\"slide\"]::view-transition-new(root) { animation: fx-vt-slide-in var(--fx-motion-slower) var(--fx-ease-sheet) both; }\n    \n    ::view-transition-group(*.fx-morph) { animation-duration: var(--fx-motion-slower); animation-timing-function: var(--fx-ease-emphasized); }\n    ::view-transition-old(*.fx-morph), ::view-transition-new(*.fx-morph) { block-size: 100%; overflow: clip; }\n    ::view-transition-old(*.fx-morph) { animation: fx-vt-fade-out var(--fx-motion-exit-base) var(--fx-ease-exit) both; }\n    ::view-transition-new(*.fx-morph) { animation: fx-vt-fade-in-plain var(--fx-motion-slow) var(--fx-ease-enter) var(--fx-motion-exit-fast) both; }\n  }\n  \n  @media (prefers-reduced-motion: reduce) {\n    ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }\n  }\n  :root[data-fx-motion=\"none\"]::view-transition-group(*),\n  :root[data-fx-motion=\"none\"]::view-transition-old(*),\n  :root[data-fx-motion=\"none\"]::view-transition-new(*) { animation: none !important; }\n\n  @keyframes fx-vt-fade-out { to { opacity: 0; } }\n  @keyframes fx-vt-fade-in { from { opacity: 0; scale: var(--fx-motion-scale-enter); } }\n  @keyframes fx-vt-fade-in-plain { from { opacity: 0; } }\n  @keyframes fx-vt-axis-out { to { opacity: 0; translate: calc(var(--fx-motion-shift-lg) * -1 * var(--_vt-dir)) 0; } }\n  @keyframes fx-vt-axis-in { from { opacity: 0; translate: calc(var(--fx-motion-shift-lg) * var(--_vt-dir)) 0; } }\n  @keyframes fx-vt-slide-out { to { opacity: 0.6; translate: calc(-25% * var(--_vt-dir)) 0; } }\n  @keyframes fx-vt-slide-in { from { translate: calc(100% * var(--_vt-dir)) 0; } }\n\n  \n  .fx-vt-static { view-transition-name: fx-static; }\n  ::view-transition-group(fx-static) { animation: none; }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<!-- har ikki sahifada: <html lang=\"uz\" data-fx-vt=\"axis\"> -->\n<header class=\"fx-vt-static\" style=\"padding: var(--fx-space-3) 0\"><strong>Mijozlar</strong></header>\n<div class=\"fx-grid\" data-min=\"sm\" data-gap=\"4\">\n  <a class=\"fx-card\" href=\"#bitim-12\" data-fx-vt data-vt-name=\"bitim-12\" style=\"color: inherit; text-decoration: none\">\n    <h3 class=\"fx-card__title\">«Ofis mebeli» bitimi</h3>\n    <p class=\"fx-card__text\">18 400 000 söm · muzokara</p>\n  </a>\n  <a class=\"fx-card\" href=\"#bitim-13\" data-fx-vt data-vt-name=\"bitim-13\" style=\"color: inherit; text-decoration: none\">\n    <h3 class=\"fx-card__title\">«Server ijarasi» bitimi</h3>\n    <p class=\"fx-card__text\">6 200 000 söm · taklif yuborildi</p>\n  </a>\n</div>\n<button class=\"fx-btn\" type=\"button\" onclick=\"fxTransition(() => document.querySelector('.fx-grid').classList.toggle('fx-stack'), { type: 'forward' })\">Körinişni almaştiriş</button>",
+    "dont": [
+      "data-vt-name'ni sahifada takrorlamang — bir xil nom ikki elementda bölsa ötiş bekor böladi (fx-vt-static ham sahifada bitta).",
+      "Har bir kiçik özgarişni (filtr, hover) View Transition bilan öramang — sahifa yoki köriniş almaşinuvi uçun.",
+      "Animatsiya tugaşini kutib ma'lumot yuklamang: ötiş faqat bezak, DOM darhol yangilanadi."
+    ],
+    "a11y": "Ötiş fokus va DOM tartibini özgartirmaydi; prefers-reduced-motion va data-fx-motion=\"none\"da animatsiya umuman yöq. Sahifa ötişi xulqsiz ham işlaşi uçun @view-transition { navigation: auto } ni sahifa CSS'iga özingiz ham yozişingiz mumkin (xulq uni harakat kamaytirilmaganda qöşadi).",
+    "qisqa": "Bir sahifadan ikkinçisiga ötganda sahifaning sönib yoki yon tomonga siljib almaşişini körsatadi.",
+    "category": "navigation",
+    "layer": "pattern",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Köp sahifali sayt yoki kabinetda sahifalar orasida silliq ötiş.",
+      "Röyxat → tafsilot: karta rasmi va sarlavhasi tafsilot sahifasiga «uçib» ötadi.",
+      "Bir sahifa içida köriniş almaşinuvi (jadval ↔ kartalar, qadam ↔ qadam)."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Panel yoki dialog oçilişi (öz animatsiyasi bor)",
+        "use": "dialog"
+      },
+      {
+        "text": "Tablar orasida almaşiş",
+        "use": "tabs"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ":root[data-fx-vt]",
+        "required": true
+      },
+      {
+        "part": "morph",
+        "selector": "*.fx-morph"
+      },
+      {
+        "part": "static",
+        "selector": ".fx-vt-static"
+      }
+    ],
+    "options": {
+      "preset": {
+        "attr": "data-fx-vt",
+        "default": "fade",
+        "values": [
+          {
+            "value": "fade"
+          },
+          {
+            "value": "axis"
+          },
+          {
+            "value": "slide"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "back",
+        "trigger": "attribute",
+        "selector": ":active-view-transition-type(back)"
+      }
+    ],
+    "accessibility": {
+      "role": "none",
+      "keyboard": []
+    },
+    "tokens": [
+      "--fx-ease-emphasized",
+      "--fx-ease-enter",
+      "--fx-ease-exit",
+      "--fx-ease-sheet",
+      "--fx-motion-exit-base",
+      "--fx-motion-exit-fast",
+      "--fx-motion-exit-slow",
+      "--fx-motion-scale-enter",
+      "--fx-motion-shift-lg",
+      "--fx-motion-slow",
+      "--fx-motion-slower"
+    ],
+    "since": "0.28.0",
+    "updated": "0.28.0",
+    "changes": [
+      {
+        "version": "0.28.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "new",
+            "text": "View Transitions presetlari (fade, axis, slide), umumiy element (container transform), fxTransition va fxMorph"
+          }
+        ]
+      }
+    ]
+  }
+}

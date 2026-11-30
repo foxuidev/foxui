@@ -1,0 +1,172 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "langswitch",
+  "type": "registry:style",
+  "title": "Til almaştirgiç",
+  "description": "Sayt tilini tanlaş: pill tugma — globus, joriy til va strelka; bosilganda tillar menyusi (fx-menu) oçiladi. Balandligi va yoyi mavzu almaştirgiç bilan bir xil — footer'da ikkalasi bir qator bölib turadi (Ustoz 19.10). Bandlar havola (til boşqa manzilda, hreflang) yoki tugma (til şu sahifada, «fx-lang» hodisasi). Til nomi öz tilida yoziladi (endonim), tanlangani belgi bilan. data-apply=\"html\" — tanlanganda <html lang> ham özgaradi (faqat xulq).",
+  "files": [
+    {
+      "path": "foxui/langswitch.css",
+      "type": "registry:file",
+      "target": "foxui/langswitch.css",
+      "content": "@layer fx.components {\n  \n  .fx-langswitch { display: inline-flex; }\n  .fx-langswitch__trigger {\n    --_h: var(--fx-control-h-md);\n    display: inline-flex;\n    align-items: center;\n    gap: var(--fx-space-2);\n    block-size: var(--_h);\n    padding-inline: var(--fx-space-3) var(--fx-space-2);\n    border: var(--fx-border-width-default) solid var(--fx-border-color-default);\n    border-radius: calc(var(--fx-knob-pill) * var(--_h) / 2 + (1 - var(--fx-knob-pill)) * var(--fx-radius-control));\n    background: var(--fx-bg-surface);\n    color: var(--fx-text-primary);\n    font: inherit;\n    font-size: var(--fx-font-size-sm);\n    font-weight: var(--fx-font-weight-medium);\n    white-space: nowrap;\n    cursor: pointer;\n    transition: background-color var(--fx-motion-fast) var(--fx-ease-standard), border-color var(--fx-motion-fast) var(--fx-ease-standard);\n  }\n  .fx-langswitch__trigger:hover { background: var(--fx-bg-subtle); border-color: var(--fx-border-color-strong); }\n  .fx-langswitch__trigger:active { background: var(--fx-bg-muted); }\n  .fx-langswitch__trigger:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-default); }\n  .fx-langswitch__icon { flex: none; inline-size: var(--fx-size-icon-sm); block-size: var(--fx-size-icon-sm); color: var(--fx-text-secondary); }\n  .fx-langswitch__caret { flex: none; inline-size: var(--fx-size-icon-sm); block-size: var(--fx-size-icon-sm); color: var(--fx-text-tertiary); transition: rotate var(--fx-motion-fast) var(--fx-ease-standard); }\n  .fx-langswitch__trigger[aria-expanded=\"true\"] .fx-langswitch__caret { rotate: 180deg; }\n  \n  .fx-langswitch[data-variant=\"compact\"] .fx-langswitch__name { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }\n  .fx-langswitch:not([data-variant=\"compact\"]) .fx-langswitch__code { display: none; }\n  \n  .fx-langswitch__menu .fx-menu__item { gap: var(--fx-space-3); }\n  .fx-langswitch__menu .fx-menu__item::after { content: \"\"; inline-size: var(--fx-size-icon-sm); block-size: var(--fx-size-icon-sm); margin-inline-start: auto; background: currentColor; mask: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4.5 10.5l3.5 3.5 7.5-8' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E\") center / contain no-repeat; opacity: 0; }\n  .fx-langswitch__menu .fx-menu__item[aria-checked=\"true\"]::after { opacity: 1; color: var(--fx-text-brand); }\n  .fx-langswitch__endonym { min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; }\n  \n  @supports (position-area: block-start) {\n    .fx-menu.fx-langswitch__menu { position-area: block-start span-inline-start; position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline; }\n  }\n  .fx-langswitch__hint { color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); }\n  @media (forced-colors: active) { .fx-langswitch__trigger { border-color: ButtonText; } }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div class=\"fx-langswitch\" data-fx-langswitch>\n  <button class=\"fx-langswitch__trigger\" type=\"button\" popovertarget=\"ls1\" aria-haspopup=\"menu\" aria-label=\"Til: Özbekça\"><svg class=\"fx-langswitch__icon\" viewBox=\"0 0 20 20\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"10\" r=\"7.25\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M2.75 10h14.5M10 2.75c2 2 3 4.5 3 7.25s-1 5.25-3 7.25c-2-2-3-4.5-3-7.25s1-5.25 3-7.25z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/></svg><span class=\"fx-langswitch__name\">Özbekça</span><span class=\"fx-langswitch__code\" aria-hidden=\"true\">UZ</span><svg class=\"fx-langswitch__caret\" viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M5.5 8l4.5 4.5L14.5 8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button>\n  <div class=\"fx-menu fx-langswitch__menu\" id=\"ls1\" role=\"menu\" aria-label=\"Tilni tanlang\" popover data-fx-menu>\n    <button class=\"fx-menu__item\" type=\"button\" data-value=\"uz\" role=\"menuitemradio\" aria-checked=\"true\" lang=\"uz\"><span class=\"fx-langswitch__endonym\">Özbekça</span><span class=\"fx-langswitch__hint\">UZ</span></button>\n    <button class=\"fx-menu__item\" type=\"button\" data-value=\"ru\" role=\"menuitemradio\" aria-checked=\"false\" lang=\"ru\"><span class=\"fx-langswitch__endonym\">Русский</span><span class=\"fx-langswitch__hint\">RU</span></button>\n    <button class=\"fx-menu__item\" type=\"button\" data-value=\"en\" role=\"menuitemradio\" aria-checked=\"false\" lang=\"en\"><span class=\"fx-langswitch__endonym\">English</span><span class=\"fx-langswitch__hint\">EN</span></button>\n  </div>\n</div>\n\n<!-- Ixcham: globus + kod; tillar boshqa manzilda (havola) -->\n<div class=\"fx-langswitch\" data-variant=\"compact\" data-fx-langswitch>\n  <button class=\"fx-langswitch__trigger\" type=\"button\" popovertarget=\"ls2\" aria-haspopup=\"menu\" aria-label=\"Til: Özbekça\"><svg class=\"fx-langswitch__icon\" viewBox=\"0 0 20 20\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"10\" r=\"7.25\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M2.75 10h14.5M10 2.75c2 2 3 4.5 3 7.25s-1 5.25-3 7.25c-2-2-3-4.5-3-7.25s1-5.25 3-7.25z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/></svg><span class=\"fx-langswitch__name\">Özbekça</span><span class=\"fx-langswitch__code\" aria-hidden=\"true\">UZ</span><svg class=\"fx-langswitch__caret\" viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M5.5 8l4.5 4.5L14.5 8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button>\n  <div class=\"fx-menu fx-langswitch__menu\" id=\"ls2\" role=\"menu\" aria-label=\"Tilni tanlang\" popover data-fx-menu>\n    <a class=\"fx-menu__item\" href=\"/\" hreflang=\"uz\" role=\"menuitemradio\" aria-checked=\"true\" lang=\"uz\"><span class=\"fx-langswitch__endonym\">Özbekça</span><span class=\"fx-langswitch__hint\">UZ</span></a>\n    <a class=\"fx-menu__item\" href=\"/ru/\" hreflang=\"ru\" role=\"menuitemradio\" aria-checked=\"false\" lang=\"ru\"><span class=\"fx-langswitch__endonym\">Русский</span><span class=\"fx-langswitch__hint\">RU</span></a>\n    <a class=\"fx-menu__item\" href=\"/en/\" hreflang=\"en\" role=\"menuitemradio\" aria-checked=\"false\" lang=\"en\"><span class=\"fx-langswitch__endonym\">English</span><span class=\"fx-langswitch__hint\">EN</span></a>\n  </div>\n</div>\n\n<!-- Footer qatori: mavzu (ikonli, «Tizim» birinchi) + til — footer juftligi -->\n<div class=\"fx-cluster\" data-gap=\"3\">\n  <div class=\"fx-segment fx-theme-switcher\" data-variant=\"icon\" role=\"group\" aria-label=\"Mavzu\" data-fx-themeswitch>\n    <button class=\"fx-segment__item\" type=\"button\" data-value=\"system\" aria-pressed=\"true\"><svg class=\"fx-theme-switcher__icon\" viewBox=\"0 0 20 20\" aria-hidden=\"true\"><rect x=\"2.5\" y=\"4\" width=\"15\" height=\"10\" rx=\"2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><path d=\"M7 17h6\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\"/></svg><span class=\"fx-theme-switcher__label\">Tizim</span></button>\n    <button class=\"fx-segment__item\" type=\"button\" data-value=\"light\" aria-pressed=\"false\"><svg class=\"fx-theme-switcher__icon\" viewBox=\"0 0 20 20\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"10\" r=\"3.2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><path d=\"M10 2.5v2M10 15.5v2M2.5 10h2M15.5 10h2M4.7 4.7l1.4 1.4M13.9 13.9l1.4 1.4M4.7 15.3l1.4-1.4M13.9 6.1l1.4-1.4\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\"/></svg><span class=\"fx-theme-switcher__label\">Yoruğ</span></button>\n    <button class=\"fx-segment__item\" type=\"button\" data-value=\"dark\" aria-pressed=\"false\"><svg class=\"fx-theme-switcher__icon\" viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M16.5 11.5A6.5 6.5 0 0 1 8.5 3.5a6.5 6.5 0 1 0 8 8z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/></svg><span class=\"fx-theme-switcher__label\">Qoronği</span></button>\n  </div>\n  <div class=\"fx-langswitch\" data-fx-langswitch>\n    <button class=\"fx-langswitch__trigger\" type=\"button\" popovertarget=\"ls3\" aria-haspopup=\"menu\" aria-label=\"Til: Özbekça\"><svg class=\"fx-langswitch__icon\" viewBox=\"0 0 20 20\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"10\" r=\"7.25\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M2.75 10h14.5M10 2.75c2 2 3 4.5 3 7.25s-1 5.25-3 7.25c-2-2-3-4.5-3-7.25s1-5.25 3-7.25z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/></svg><span class=\"fx-langswitch__name\">Özbekça</span><span class=\"fx-langswitch__code\" aria-hidden=\"true\">UZ</span><svg class=\"fx-langswitch__caret\" viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M5.5 8l4.5 4.5L14.5 8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button>\n    <div class=\"fx-menu fx-langswitch__menu\" id=\"ls3\" role=\"menu\" aria-label=\"Tilni tanlang\" popover data-fx-menu>\n      <button class=\"fx-menu__item\" type=\"button\" data-value=\"uz\" role=\"menuitemradio\" aria-checked=\"true\" lang=\"uz\"><span class=\"fx-langswitch__endonym\">Özbekça</span><span class=\"fx-langswitch__hint\">UZ</span></button>\n      <button class=\"fx-menu__item\" type=\"button\" data-value=\"ru\" role=\"menuitemradio\" aria-checked=\"false\" lang=\"ru\"><span class=\"fx-langswitch__endonym\">Русский</span><span class=\"fx-langswitch__hint\">RU</span></button>\n      <button class=\"fx-menu__item\" type=\"button\" data-value=\"en\" role=\"menuitemradio\" aria-checked=\"false\" lang=\"en\"><span class=\"fx-langswitch__endonym\">English</span><span class=\"fx-langswitch__hint\">EN</span></button>\n    </div>\n  </div>\n</div>",
+    "dont": [
+      "Til nomini bayroq bilan almaştirmang — bayroq davlat, til emas (özbek tili bitta, bayroqlar köp).",
+      "Til nomlarini joriy tilga tarjima qilmang — har til öz nomida: «Özbekça», «Русский», «English».",
+      "Faqat ikonli tugma qilmang — joriy til körinib tursin; ixçam variantda ham kod (UZ) körinadi."
+    ],
+    "a11y": "Tugma aria-haspopup=\"menu\" + aria-expanded; aria-label joriy tilni aytadi. Bandlar role=\"menuitemradio\" + aria-checked, har biri lang atributi bilan (ekran öquvçi nomni töğri talaffuz qiladi). Ixçam variantda töliq nom ekran öquvçi uçun qoladi.",
+    "qisqa": "Saytning joriy tilini körsatadi va oçiladigan röyxatdan boşqa tilni tanlaşga imkon beradi.",
+    "category": "selection",
+    "layer": "molecule",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Sayt footer'i (mavzu almaştirgiç yonida), sarlavha öng çeti, sozlamalar."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Forma içida til maydoni (masalan, kontent tili)",
+        "use": "select"
+      },
+      {
+        "text": "2 ta til va joy kam",
+        "use": "segment"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-langswitch",
+        "required": true
+      },
+      {
+        "part": "trigger",
+        "selector": ".fx-langswitch__trigger",
+        "required": true
+      },
+      {
+        "part": "icon",
+        "selector": ".fx-langswitch__icon"
+      },
+      {
+        "part": "name",
+        "selector": ".fx-langswitch__name"
+      },
+      {
+        "part": "code",
+        "selector": ".fx-langswitch__code"
+      },
+      {
+        "part": "caret",
+        "selector": ".fx-langswitch__caret"
+      },
+      {
+        "part": "menu",
+        "selector": ".fx-langswitch__menu",
+        "required": true
+      },
+      {
+        "part": "endonym",
+        "selector": ".fx-langswitch__endonym"
+      },
+      {
+        "part": "hint",
+        "selector": ".fx-langswitch__hint"
+      }
+    ],
+    "options": {
+      "variant": {
+        "attr": "data-variant",
+        "default": "default",
+        "values": [
+          {
+            "value": "default"
+          },
+          {
+            "value": "compact",
+            "note": "globus + qisqa kod (UZ)"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "open",
+        "trigger": "attribute",
+        "selector": "[aria-expanded=\"true\"]"
+      },
+      {
+        "name": "selected",
+        "trigger": "attribute",
+        "selector": "[aria-checked=\"true\"]"
+      }
+    ],
+    "accessibility": {
+      "apg": "menu-button",
+      "role": "menu",
+      "keyboard": [
+        {
+          "keys": "Enter, Space, ↓",
+          "action": "Röyxatni oçadi"
+        },
+        {
+          "keys": "↑ ↓ Home End",
+          "action": "Tillar böylab yuradi"
+        },
+        {
+          "keys": "Enter",
+          "action": "Tilni tanlaydi"
+        },
+        {
+          "keys": "Esc",
+          "action": "Yopadi, fokus tugmaga qaytadi"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-muted",
+      "--fx-bg-subtle",
+      "--fx-bg-surface",
+      "--fx-border-color-default",
+      "--fx-border-color-focus",
+      "--fx-border-color-strong",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-control-h-md",
+      "--fx-ease-standard",
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-font-weight-medium",
+      "--fx-knob-pill",
+      "--fx-motion-fast",
+      "--fx-radius-control",
+      "--fx-size-icon-sm",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-text-brand",
+      "--fx-text-primary",
+      "--fx-text-secondary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.30.0",
+    "updated": "0.30.0",
+    "changes": [
+      {
+        "version": "0.30.0",
+        "date": "2026-10-19",
+        "items": [
+          {
+            "type": "new",
+            "text": "Til almaştirgiç: pill tugma (globus, joriy til, strelka) va tillar röyxati — til nomi öz tilida, tanlangani belgi bilan; ixçam variant (UZ), havola yoki şu sahifada almaşiş"
+          }
+        ]
+      }
+    ]
+  }
+}

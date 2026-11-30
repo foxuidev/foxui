@@ -1,0 +1,138 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "bleed",
+  "type": "registry:style",
+  "title": "Bleed (manfiy çet)",
+  "description": "Içki elementni ota konteyner içki çetidan (padding) çiqarib, töliq enga yoyadi (4.19): karta içidagi jadval, rasm, ajratuvçi. .fx-card va .fx-container içida çet miqdori özi aniqlanadi; boşqa joyda data-space (ota içki çeti) bilan. Tomon: inline (standart) · top / bottom (rasm karta tepasida yoki pastida, yoyi kartaga mos) · all · start · end · viewport (ekran enigaça).",
+  "files": [
+    {
+      "path": "foxui/bleed.css",
+      "type": "registry:file",
+      "target": "foxui/bleed.css",
+      "content": "@layer fx.components {\n  \n  .fx-bleed { --_bi: var(--fx-space-5); --_bb: var(--_bi); margin-inline: calc(var(--_bi) * -1); min-inline-size: 0; }\n  \n  .fx-bleed[data-space=\"3\"] { --_bi: var(--fx-space-3); --_bb: var(--fx-space-3); }\n  .fx-bleed[data-space=\"4\"] { --_bi: var(--fx-space-4); --_bb: var(--fx-space-4); }\n  .fx-bleed[data-space=\"6\"] { --_bi: var(--fx-space-6); --_bb: var(--fx-space-6); }\n  .fx-bleed[data-space=\"8\"] { --_bi: var(--fx-space-8); --_bb: var(--fx-space-8); }\n  \n  .fx-card[data-density=\"compact\"] > .fx-bleed:not([data-space]) { --_bi: var(--fx-space-4); --_bb: var(--fx-space-3); }\n  .fx-container > .fx-bleed:not([data-space]) { --_bi: var(--fx-space-4); }\n  @media (min-width: 840px) { .fx-container:not([data-pad=\"none\"]) > .fx-bleed:not([data-space]) { --_bi: var(--fx-space-6); } }\n  \n  .fx-bleed[data-side=\"top\"] { margin-block-start: calc(var(--_bb) * -1); overflow: clip; border-start-start-radius: calc(var(--fx-radius-surface) - var(--fx-border-width-default)); border-start-end-radius: calc(var(--fx-radius-surface) - var(--fx-border-width-default)); }\n  .fx-bleed[data-side=\"bottom\"] { margin-block-end: calc(var(--_bb) * -1); overflow: clip; border-end-start-radius: calc(var(--fx-radius-surface) - var(--fx-border-width-default)); border-end-end-radius: calc(var(--fx-radius-surface) - var(--fx-border-width-default)); }\n  .fx-bleed[data-side=\"all\"] { margin-block: calc(var(--_bb) * -1); overflow: clip; border-radius: calc(var(--fx-radius-surface) - var(--fx-border-width-default)); }\n  .fx-bleed[data-side=\"start\"] { margin-inline: calc(var(--_bi) * -1) 0; }\n  .fx-bleed[data-side=\"end\"] { margin-inline: 0 calc(var(--_bi) * -1); }\n  \n  .fx-bleed[data-side=\"viewport\"] { margin-inline: calc(50% - 50vw); }\n  \n  .fx-bleed > :is(img, video, svg, picture) { display: block; inline-size: 100%; block-size: auto; }\n  .fx-bleed > .fx-table :is(th, td):first-child { padding-inline-start: var(--_bi); }\n  .fx-bleed > .fx-table :is(th, td):last-child { padding-inline-end: var(--_bi); }\n  .fx-bleed > .fx-divider, .fx-bleed > hr { margin-inline: 0; }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<article class=\"fx-card\" style=\"max-inline-size: 26rem\">\n  <div class=\"fx-bleed\" data-side=\"top\">\n    <img alt=\"Ombor içki körinişi\" src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20640%20260%22%3E%3Crect%20width%3D%22640%22%20height%3D%22260%22%20fill%3D%22%23d9cbb8%22/%3E%3Ctext%20x%3D%22320%22%20y%3D%22140%22%20font-family%3D%22sans-serif%22%20font-size%3D%2236%22%20text-anchor%3D%22middle%22%20fill%3D%22white%22%3EOmbor%20%E2%84%962%3C/text%3E%3C/svg%3E\">\n  </div>\n  <h3 class=\"fx-card__title\">Ombor № 2 — Sergeli</h3>\n  <div class=\"fx-bleed\">\n    <table class=\"fx-table\">\n      <thead><tr><th>Mahsulot</th><th>Qoldiq</th></tr></thead>\n      <tbody>\n        <tr><td>Paxta tolasi</td><td>1 240 kg</td></tr>\n        <tr><td>Ip kalava</td><td>380 dona</td></tr>\n      </tbody>\n    </table>\n  </div>\n  <p class=\"fx-text\" data-tone=\"secondary\">Oxirgi inventarizatsiya: 12 oktyabr</p>\n</article>",
+    "dont": [
+      "Ota içki çetidan (padding) katta çet bermang — element kartadan taşqariga çiqib ketadi (data-space ota bilan bir xil bölsin).",
+      "viewport tomonini ota overflow-x: clip bölmagan joyda işlatmang — gorizontal scroll çiqadi.",
+      "Bleed'ni oraliq örniga işlatmang — u faqat çetga tegiş uçun."
+    ],
+    "a11y": "Faqat köriniş: tartib va öqiş ketma-ketligi özgarmaydi.",
+    "qisqa": "Rasm yoki jadvalni karta içidagi böşliqdan ötkazib, çetigaça yoyadi.",
+    "category": "layout",
+    "layer": "primitive",
+    "implementation": "css",
+    "whenToUse": [
+      "Karta içida jadval yoki röyxat çekkadan çekkaga çizilişi kerak.",
+      "Karta tepasidagi rasm (media) yoki bölim orasidagi töliq en çiziq.",
+      "Landing: konteyner içidagi bitta banner ekran enigaça."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Kartaning standart rasm qismi",
+        "use": "card"
+      },
+      {
+        "text": "Butun sahifa bölimi töliq en",
+        "use": "layout"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-bleed",
+        "required": true
+      }
+    ],
+    "options": {
+      "side": {
+        "attr": "data-side",
+        "default": "inline",
+        "values": [
+          {
+            "value": "inline",
+            "note": "çap va öng"
+          },
+          {
+            "value": "top",
+            "note": "inline + tepaga, yoy kartaga mos"
+          },
+          {
+            "value": "bottom",
+            "note": "inline + pastga"
+          },
+          {
+            "value": "all",
+            "note": "tört tomonga"
+          },
+          {
+            "value": "start",
+            "note": "faqat boşlaniş tomoni"
+          },
+          {
+            "value": "end",
+            "note": "faqat oxiri tomoni"
+          },
+          {
+            "value": "viewport",
+            "note": "ekran enigaça"
+          }
+        ]
+      },
+      "space": {
+        "attr": "data-space",
+        "default": "5",
+        "values": [
+          {
+            "value": "3"
+          },
+          {
+            "value": "4"
+          },
+          {
+            "value": "5",
+            "note": "karta içki çeti"
+          },
+          {
+            "value": "6"
+          },
+          {
+            "value": "8"
+          }
+        ]
+      }
+    },
+    "states": [],
+    "accessibility": {
+      "role": null,
+      "keyboard": []
+    },
+    "tokens": [
+      "--fx-border-width-default",
+      "--fx-radius-surface",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-space-5",
+      "--fx-space-6",
+      "--fx-space-8"
+    ],
+    "since": "0.29.0",
+    "updated": "0.29.0",
+    "changes": [
+      {
+        "version": "0.29.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "new",
+            "text": "Bleed — manfiy çet (4.19): jadval, rasm, ajratuvçi karta yoki konteyner içki çetidan çiqib töliq enga yoyiladi; .fx-card va .fx-container içida çet özi aniqlanadi; tomonlar inline · top · bottom · all · start · end · viewport."
+          }
+        ]
+      }
+    ]
+  }
+}

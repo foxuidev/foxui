@@ -1,0 +1,4 @@
+@layer fx.components {
+  
+  :is(.fx-input, .fx-input-group__control)[data-fx-mask] { font-variant-numeric: tabular-nums; }
+}

@@ -1,0 +1,316 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "badge",
+  "type": "registry:style",
+  "title": "Belgi (badge)",
+  "description": "Holat yoki toifa yorliği. Ohanglar: standart, info, brand, success, warning, error; köriniş: yengil (standart), solid, outline; ölçam sm/lg; ikonli; nuqtali (data-marker=\"dot\") va son (data-type=\"count\").",
+  "files": [
+    {
+      "path": "foxui/badge.css",
+      "type": "registry:file",
+      "target": "foxui/badge.css",
+      "content": "@layer fx.components {\n  .fx-badge {\n    text-decoration: none; \n    display: inline-flex;\n    align-items: center;\n    gap: var(--fx-space-1);\n    padding: var(--fx-space-1) var(--fx-space-2);\n    border-radius: var(--fx-radius-tag);\n    font-size: var(--fx-font-size-xs);\n    font-weight: var(--fx-font-weight-medium);\n    line-height: 1;\n    background: var(--fx-bg-muted);\n    color: var(--fx-text-secondary);\n    transition: border-radius var(--fx-motion-base) var(--fx-ease-standard);\n  }\n  .fx-badge[data-tone=\"success\"] { background: var(--fx-bg-success-subtle); color: var(--fx-fg-success); }\n  .fx-badge[data-tone=\"warning\"] { background: var(--fx-bg-warning-subtle); color: var(--fx-fg-warning); }\n  .fx-badge[data-tone=\"error\"] { background: var(--fx-bg-error-subtle); color: var(--fx-fg-error); }\n  .fx-badge[data-tone=\"info\"] { background: var(--fx-bg-info-subtle); color: var(--fx-fg-info); }\n  .fx-badge[data-tone=\"brand\"] { background: var(--fx-bg-brand-subtle); color: var(--fx-text-brand); }\n  \n  .fx-badge[data-color=\"yellow\"] { --_bc: var(--fx-color-pastel-yellow); background: var(--fx-bg-category-yellow-subtle); color: var(--fx-text-primary); }\n  .fx-badge[data-color=\"pink\"] { --_bc: var(--fx-color-pastel-pink); background: var(--fx-bg-category-pink-subtle); color: var(--fx-text-primary); }\n  .fx-badge[data-color=\"blue\"] { --_bc: var(--fx-color-pastel-blue); background: var(--fx-bg-category-blue-subtle); color: var(--fx-text-primary); }\n  .fx-badge[data-color=\"coral\"] { --_bc: var(--fx-color-pastel-coral); background: var(--fx-bg-category-coral-subtle); color: var(--fx-text-primary); }\n  .fx-badge[data-color=\"green\"] { --_bc: var(--fx-color-pastel-green); background: var(--fx-bg-category-green-subtle); color: var(--fx-text-primary); }\n  .fx-badge[data-color=\"purple\"] { --_bc: var(--fx-color-pastel-purple); background: var(--fx-bg-category-purple-subtle); color: var(--fx-text-primary); }\n  .fx-badge[data-color=\"teal\"] { --_bc: var(--fx-color-pastel-teal); background: var(--fx-bg-category-teal-subtle); color: var(--fx-text-primary); }\n  .fx-badge[data-color=\"orange\"] { --_bc: var(--fx-color-pastel-orange); background: var(--fx-bg-category-orange-subtle); color: var(--fx-text-primary); }\n  .fx-badge[data-color=\"indigo\"] { --_bc: var(--fx-color-pastel-indigo); background: var(--fx-bg-category-indigo-subtle); color: var(--fx-text-primary); }\n  .fx-badge[data-color=\"lime\"] { --_bc: var(--fx-color-pastel-lime); background: var(--fx-bg-category-lime-subtle); color: var(--fx-text-primary); }\n  .fx-badge[data-color=\"slate\"] { --_bc: var(--fx-color-pastel-slate); background: var(--fx-bg-category-slate-subtle); color: var(--fx-text-primary); }\n  \n  .fx-badge[data-marker=\"dot\"]::before { content: \"\"; flex: none; inline-size: calc(var(--fx-size-status-dot) * 0.6); block-size: calc(var(--fx-size-status-dot) * 0.6); border-radius: var(--fx-radius-circle); background: currentColor; }\n  \n  .fx-badge[data-type=\"count\"] { justify-content: center; min-inline-size: var(--fx-size-icon-md); font-variant-numeric: tabular-nums; }\n  \n  \n  .fx-badge[data-count] { box-sizing: border-box; justify-content: center; min-inline-size: calc(1lh + var(--fx-space-1) * 2); padding-inline: calc(var(--fx-space-1) / 2); font-variant-numeric: tabular-nums; }\n  .fx-badge[data-size=\"sm\"] { padding: calc(var(--fx-space-1) / 2) var(--fx-space-1); }\n  .fx-badge[data-size=\"lg\"] { padding: var(--fx-space-1) var(--fx-space-3); font-size: var(--fx-font-size-sm); }\n  .fx-badge > svg { flex: none; inline-size: 1.2em; block-size: 1.2em; }\n  \n  .fx-badge[data-style=\"solid\"] { background: var(--fx-text-primary); color: var(--fx-bg-surface); }\n  .fx-badge[data-style=\"solid\"][data-tone=\"brand\"] { background: var(--fx-bg-brand-solid); color: var(--fx-text-on-brand); }\n  .fx-badge[data-style=\"solid\"][data-tone=\"info\"] { background: var(--fx-fg-info); color: var(--fx-bg-surface); }\n  .fx-badge[data-style=\"solid\"][data-tone=\"success\"] { background: var(--fx-fg-success); color: var(--fx-bg-surface); }\n  .fx-badge[data-style=\"solid\"][data-tone=\"warning\"] { background: var(--fx-fg-warning); color: var(--fx-bg-surface); }\n  .fx-badge[data-style=\"solid\"][data-tone=\"error\"] { background: var(--fx-bg-error-solid); color: var(--fx-text-on-error); }\n  \n  \n  .fx-badge[data-style=\"sticker\"] { position: relative; overflow: hidden; isolation: isolate; padding: var(--fx-space-1) var(--fx-space-2); line-height: var(--fx-line-height-snug); background: var(--fx-fg-success); color: var(--fx-bg-surface); font-weight: var(--fx-font-weight-semibold); box-shadow: var(--fx-shadow-sm); }\n  .fx-badge[data-style=\"sticker\"][data-tone=\"brand\"] { background: var(--fx-bg-brand-solid); color: var(--fx-text-on-brand); }\n  .fx-badge[data-style=\"sticker\"][data-tone=\"info\"] { background: var(--fx-fg-info); color: var(--fx-bg-surface); }\n  .fx-badge[data-style=\"sticker\"][data-tone=\"warning\"] { background: var(--fx-fg-warning); color: var(--fx-bg-surface); }\n  .fx-badge[data-style=\"sticker\"]::after { content: \"\"; position: absolute; inset: 0; z-index: -1; background: linear-gradient(105deg, transparent 30%, color-mix(in oklab, var(--fx-bg-surface) 55%, transparent) 50%, transparent 70%); translate: -110% 0; animation: fx-badge-yilt calc(var(--fx-duration-slow) * 2) var(--fx-ease-standard) var(--fx-duration-slow) 1 both; pointer-events: none; }\n  @keyframes fx-badge-yilt { to { translate: 110% 0; } }\n  @media (prefers-reduced-motion: reduce) { .fx-badge[data-style=\"sticker\"]::after { animation: none; } }\n  .fx-badge[data-style=\"outline\"] { background: transparent; border: var(--fx-border-width-default) solid color-mix(in oklab, currentColor 45%, transparent); padding: calc(var(--fx-space-1) - var(--fx-border-width-default)) calc(var(--fx-space-2) - var(--fx-border-width-default)); }\n  .fx-badge[data-style=\"outline\"][data-size=\"sm\"] { padding: calc(var(--fx-space-1) / 2 - var(--fx-border-width-default)) calc(var(--fx-space-1) - var(--fx-border-width-default)); }\n  .fx-badge[data-style=\"outline\"][data-size=\"lg\"] { padding: calc(var(--fx-space-1) - var(--fx-border-width-default)) calc(var(--fx-space-3) - var(--fx-border-width-default)); }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<span class=\"fx-badge\">Qoralama</span>\n<span class=\"fx-badge\" data-tone=\"success\">Tölangan</span>\n<span class=\"fx-badge\" data-tone=\"error\">Muddati ötgan</span>\n<span class=\"fx-badge\" data-tone=\"success\" data-marker=\"dot\">Faol</span>\n<span class=\"fx-badge\" data-type=\"count\">12</span>\n<span class=\"fx-badge\" data-color=\"purple\">RedFox</span>\n<span class=\"fx-badge\" data-color=\"blue\">WebFox</span>\n<span class=\"fx-badge\" data-tone=\"info\">Yangi</span>\n<span class=\"fx-badge\" data-tone=\"success\" data-style=\"solid\">Faol</span>\n<span class=\"fx-badge\" data-tone=\"error\" data-style=\"solid\" data-size=\"sm\">Xato</span>\n<span class=\"fx-badge\" data-tone=\"warning\" data-style=\"outline\">Kutilmoqda</span>\n<span class=\"fx-badge\" data-style=\"outline\" data-size=\"lg\">Qoralama</span>\n<!-- Stiker: rasm burçagidagi belgi («Yuvilgan, toza») -->\n<span class=\"fx-badge\" data-style=\"sticker\" data-tone=\"success\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-sparkle\"/></svg>Yuvilgan, toza</span>",
+    "dont": [
+      "Holatni faqat rang bilan bildirmang — matn ham bölsin.",
+      "Kategoriya rangiga ma'no yuklamang (xato, ogohlantiriş) — buning uçun data-tone."
+    ],
+    "a11y": "",
+    "qisqa": "Holat, toifa yoki sonni körsatadigan kiçik yorliq.",
+    "category": "display",
+    "layer": "molecule",
+    "implementation": "css",
+    "whenToUse": [
+      "Holat yoki toifani qisqa yorliq bilan körsatiş."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Bosiladigan filtr",
+        "use": "tabs"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-badge",
+        "required": true
+      }
+    ],
+    "options": {
+      "tone": {
+        "attr": "data-tone",
+        "default": "neutral",
+        "values": [
+          {
+            "value": "neutral"
+          },
+          {
+            "value": "info"
+          },
+          {
+            "value": "brand"
+          },
+          {
+            "value": "success"
+          },
+          {
+            "value": "warning"
+          },
+          {
+            "value": "error"
+          }
+        ]
+      },
+      "marker": {
+        "attr": "data-marker",
+        "default": "none",
+        "values": [
+          {
+            "value": "none"
+          },
+          {
+            "value": "dot"
+          }
+        ]
+      },
+      "type": {
+        "attr": "data-type",
+        "default": "label",
+        "values": [
+          {
+            "value": "label",
+            "nom": "Yorliq",
+            "farq": "Holat söz bilan aytiladi, son yöq.",
+            "demo": "<span>Arizalar</span> <span class=\"fx-badge\" data-tone=\"brand\">Yangi</span>",
+            "ai": "Bölim nomi yoniga söz bilan yorliq qöy: <span class=\"fx-badge\" data-tone=\"brand\">Yangi</span> — holat aytilsin, son emas."
+          },
+          {
+            "value": "count",
+            "nom": "Son",
+            "farq": "Faqat raqam: tabular, markazda, ixçam.",
+            "demo": "<span>Arizalar</span> <span class=\"fx-badge\" data-type=\"count\" data-tone=\"brand\">12</span>",
+            "ai": "Bölim nomi yoniga yangi elementlar sonini qöy: <span class=\"fx-badge\" data-type=\"count\" data-tone=\"brand\">12</span>; son 0 bölsa belgi yaşirinsin, 99 dan oşsa «99+» yozilsin."
+          }
+        ]
+      },
+      "color": {
+        "attr": "data-color",
+        "default": "none",
+        "values": [
+          {
+            "value": "none"
+          },
+          {
+            "value": "yellow"
+          },
+          {
+            "value": "pink"
+          },
+          {
+            "value": "blue"
+          },
+          {
+            "value": "coral"
+          },
+          {
+            "value": "green"
+          },
+          {
+            "value": "purple"
+          },
+          {
+            "value": "teal",
+            "note": "qöşimça toifa rangi (04.11)"
+          },
+          {
+            "value": "orange",
+            "note": "qöşimça toifa rangi (04.11)"
+          },
+          {
+            "value": "indigo",
+            "note": "qöşimça toifa rangi (04.11)"
+          },
+          {
+            "value": "lime",
+            "note": "qöşimça toifa rangi (04.11)"
+          },
+          {
+            "value": "slate",
+            "note": "qöşimça toifa rangi (04.11)"
+          }
+        ]
+      },
+      "style": {
+        "attr": "data-style",
+        "default": "subtle",
+        "values": [
+          {
+            "value": "subtle"
+          },
+          {
+            "value": "solid"
+          },
+          {
+            "value": "outline"
+          },
+          {
+            "value": "sticker",
+            "note": "Stiker — rasm burçagidagi e'tiborli belgi: töq fon, ikon, soya, oçilganda bir marta yiltillaydi"
+          }
+        ]
+      },
+      "size": {
+        "attr": "data-size",
+        "default": "md",
+        "values": [
+          {
+            "value": "sm"
+          },
+          {
+            "value": "md"
+          },
+          {
+            "value": "lg"
+          }
+        ]
+      },
+      "count": {
+        "attr": "data-count",
+        "default": "",
+        "values": [
+          {
+            "value": "",
+            "selector": ".fx-badge[data-count]",
+            "note": "sanoq: bir xonali — töliq doira, uzunroği — kapsula (ezilgan doira yöq)"
+          }
+        ]
+      }
+    },
+    "states": [],
+    "accessibility": {
+      "role": null,
+      "keyboard": [],
+      "aria": [
+        "Holat faqat rang bilan emas — matnda söz bölsin."
+      ]
+    },
+    "tokens": [
+      "--fx-bg-brand-solid",
+      "--fx-bg-brand-subtle",
+      "--fx-bg-category-blue-subtle",
+      "--fx-bg-category-coral-subtle",
+      "--fx-bg-category-green-subtle",
+      "--fx-bg-category-indigo-subtle",
+      "--fx-bg-category-lime-subtle",
+      "--fx-bg-category-orange-subtle",
+      "--fx-bg-category-pink-subtle",
+      "--fx-bg-category-purple-subtle",
+      "--fx-bg-category-slate-subtle",
+      "--fx-bg-category-teal-subtle",
+      "--fx-bg-category-yellow-subtle",
+      "--fx-bg-error-solid",
+      "--fx-bg-error-subtle",
+      "--fx-bg-info-subtle",
+      "--fx-bg-muted",
+      "--fx-bg-success-subtle",
+      "--fx-bg-surface",
+      "--fx-bg-warning-subtle",
+      "--fx-border-width-default",
+      "--fx-color-pastel-blue",
+      "--fx-color-pastel-coral",
+      "--fx-color-pastel-green",
+      "--fx-color-pastel-indigo",
+      "--fx-color-pastel-lime",
+      "--fx-color-pastel-orange",
+      "--fx-color-pastel-pink",
+      "--fx-color-pastel-purple",
+      "--fx-color-pastel-slate",
+      "--fx-color-pastel-teal",
+      "--fx-color-pastel-yellow",
+      "--fx-duration-slow",
+      "--fx-ease-standard",
+      "--fx-fg-error",
+      "--fx-fg-info",
+      "--fx-fg-success",
+      "--fx-fg-warning",
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-font-weight-medium",
+      "--fx-font-weight-semibold",
+      "--fx-line-height-snug",
+      "--fx-motion-base",
+      "--fx-radius-circle",
+      "--fx-radius-tag",
+      "--fx-shadow-sm",
+      "--fx-size-icon-md",
+      "--fx-size-status-dot",
+      "--fx-space-1",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-text-brand",
+      "--fx-text-on-brand",
+      "--fx-text-on-error",
+      "--fx-text-primary",
+      "--fx-text-secondary"
+    ],
+    "since": "0.1.0",
+    "updated": "0.125.0",
+    "changes": [
+      {
+        "version": "0.125.0",
+        "date": "2026-10-31",
+        "items": [
+          {
+            "type": "new",
+            "text": "fx-badge data-style=\"sticker\" — rasm burçagidagi e'tiborli belgi: töq fon (standart yaşil), ikon, yengil soya, sahifa oçilganda bir marta yiltillaydi (faqat transform; reduced-motion'da yöq)."
+          }
+        ]
+      },
+      {
+        "version": "0.22.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Belgi: info va brand ohang, solid va outline, sm/lg, ikonli"
+          }
+        ]
+      },
+      {
+        "version": "0.18.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Belgida kategoriya rangi (data-color) — agentlik, bölim kabi teglar uçun"
+          }
+        ]
+      },
+      {
+        "version": "0.8.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Belgi: nuqtali va son körinişi"
+          }
+        ]
+      },
+      {
+        "version": "0.1.0",
+        "date": "2026-10-11",
+        "items": [
+          {
+            "type": "new",
+            "text": "Belgi"
+          }
+        ]
+      }
+    ]
+  }
+}

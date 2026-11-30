@@ -1,0 +1,45 @@
+@layer fx.components {
+  
+  .fx-phase {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--fx-space-2) var(--fx-space-3);
+    padding: var(--fx-space-2) var(--fx-space-6);
+    border-block-end: var(--fx-border-width-default) solid var(--fx-border-color-default);
+    background: var(--fx-bg-subtle);
+    color: var(--fx-text-secondary);
+    font-size: var(--fx-font-size-sm);
+  }
+  .fx-phase__tag {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--fx-space-1);
+    padding: calc(var(--fx-space-1) / 2) var(--fx-space-2);
+    border-radius: var(--fx-radius-badge);
+    background: var(--fx-bg-brand-solid);
+    color: var(--fx-text-on-brand);
+    font-size: var(--fx-font-size-xs);
+    font-weight: var(--fx-font-weight-semibold);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .fx-phase[data-phase="alpha"] .fx-phase__tag { background: var(--fx-bg-category-coral); color: var(--fx-text-on-category); }
+  .fx-phase[data-phase="preview"] .fx-phase__tag { background: var(--fx-bg-category-blue); color: var(--fx-text-on-category); }
+  .fx-phase__text { flex: 1 1 auto; min-inline-size: 0; margin: 0; }
+  .fx-phase__text a { color: var(--fx-text-primary); text-underline-offset: 0.2em; }
+  .fx-phase__text a:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-default); border-radius: var(--fx-radius-badge); }
+  .fx-phase__meta { flex: none; color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); font-variant-numeric: tabular-nums; }
+  
+  .fx-phase[data-variant="pill"] {
+    display: inline-flex;
+    padding: calc(var(--fx-space-1) / 2) var(--fx-space-3) calc(var(--fx-space-1) / 2) calc(var(--fx-space-1) / 2);
+    border: var(--fx-border-width-default) solid var(--fx-border-color-default);
+    border-radius: calc(var(--fx-radius-overlay) * 3);
+    background: var(--fx-bg-surface);
+  }
+  .fx-phase[data-variant="pill"] .fx-phase__tag { border-radius: calc(var(--fx-radius-overlay) * 3); }
+  @media (max-width: 599.98px) { .fx-phase { padding-inline: var(--fx-space-4); } .fx-phase__meta { display: none; } }
+  @media (forced-colors: active) { .fx-phase__tag { border: var(--fx-border-width-default) solid CanvasText; } }
+}

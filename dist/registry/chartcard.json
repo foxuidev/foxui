@@ -1,0 +1,155 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chartcard",
+  "type": "registry:style",
+  "title": "Grafik kartasi",
+  "description": "Grafikni örab turuvçi karta: sarlavha + izoh + amallar (davr segmenti, menyu), grafik, pastda legenda va manba. Grafik öz tuzilmasini saqlaydi (fx-chart), karta faqat qobiq va joylaşuv. Holatlar: yuklanmoqda, böş (#66).",
+  "files": [
+    {
+      "path": "foxui/chartcard.css",
+      "type": "registry:file",
+      "target": "foxui/chartcard.css",
+      "content": "@layer fx.components {\n  \n  .fx-chartcard { display: grid; gap: var(--fx-space-4); min-inline-size: 0; padding: var(--fx-space-5); border: var(--fx-border-width-default) solid var(--fx-border-color-surface); border-radius: var(--fx-radius-surface); background: var(--fx-bg-surface); color: var(--fx-text-primary); }\n  .fx-chartcard__head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--fx-space-3); }\n  .fx-chartcard__titles { display: grid; gap: var(--fx-space-1); min-inline-size: 0; }\n  .fx-chartcard__title { margin: 0; font-size: var(--fx-font-size-md); font-weight: var(--fx-font-weight-semibold); line-height: 1.3; }\n  .fx-chartcard__sub { color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); }\n  .fx-chartcard__actions { display: flex; align-items: center; gap: var(--fx-space-2); }\n  .fx-chartcard__body { min-inline-size: 0; }\n  .fx-chartcard__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--fx-space-2) var(--fx-space-4); padding-block-start: var(--fx-space-3); border-block-start: var(--fx-border-width-default) solid var(--fx-border-color-default); color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); }\n  .fx-chartcard[data-variant=\"flat\"] { padding: 0; border-color: transparent; background: transparent; }\n  .fx-chartcard[data-state=\"loading\"] .fx-chartcard__body { opacity: 0.4; }\n  .fx-chartcard[data-state=\"empty\"] .fx-chartcard__body { display: grid; place-items: center; min-block-size: calc(var(--fx-control-h-lg) * 3); color: var(--fx-text-tertiary); font-size: var(--fx-font-size-sm); }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<section class=\"fx-chartcard\" aria-labelledby=\"cc1\">\n  <div class=\"fx-chartcard__head\">\n    <div class=\"fx-chartcard__titles\"><h3 class=\"fx-chartcard__title\" id=\"cc1\">Tuşum</h3><span class=\"fx-chartcard__sub\">mln söm · sönggi 6 oy</span></div>\n    <div class=\"fx-chartcard__actions\"><div class=\"fx-segment\" data-size=\"sm\" role=\"group\" aria-label=\"Davr\"><button class=\"fx-segment__item\" type=\"button\" aria-pressed=\"false\">3 oy</button><button class=\"fx-segment__item\" type=\"button\" aria-pressed=\"true\">6 oy</button></div></div>\n  </div>\n  <div class=\"fx-chartcard__body\">\n    <figure class=\"fx-chart\" data-fx-chart data-type=\"bar\" data-unit=\"mln söm\">\n      <figcaption class=\"fx-sr-only\">Oylik tuşum</figcaption>\n      <table class=\"fx-chart__data\"><thead><tr><th>Oy</th><th>Tuşum</th></tr></thead><tbody><tr><th>May</th><td>62</td></tr><tr><th>Iyun</th><td>71</td></tr><tr><th>Iyul</th><td>58</td></tr><tr><th>Avg</th><td>80</td></tr><tr><th>Sen</th><td>94</td></tr><tr><th>Okt</th><td data-role=\"accent\">111</td></tr></tbody></table>\n    </figure>\n  </div>\n  <div class=\"fx-chartcard__foot\"><ul class=\"fx-legend\" aria-label=\"Rollar\"><li class=\"fx-legend__item\"><span class=\"fx-legend__swatch\" data-role=\"brand\"></span><span class=\"fx-legend__label\">Oldingi oylar</span></li><li class=\"fx-legend__item\"><span class=\"fx-legend__swatch\" data-role=\"accent\"></span><span class=\"fx-legend__label\">Joriy oy</span></li></ul><span>Manba: CRM</span></div>\n</section>",
+    "dont": [
+      "Kartaga 2 tadan köp grafik joylamang — har grafikka öz kartasi.",
+      "Karta sarlavhasi va grafik sarlavhasini takrorlamang — grafikning figcaption'i fx-sr-only.",
+      "Karta içida aylantiriş (scroll) bölmasin."
+    ],
+    "a11y": "<section aria-labelledby> karta sarlavhasiga boğlanadi; grafik öz jadvali va klaviaturasini saqlaydi; yuklaniş holatida aria-busy qöying.",
+    "qisqa": "Grafikni sarlavha, kerakli davrni tanlaş, ranglar izohi va manba bilan bir joyda körsatadi.",
+    "category": "data",
+    "layer": "compound",
+    "implementation": "css",
+    "whenToUse": [
+      "Dashboard'da grafikni sarlavha, davr va legenda bilan joylaş."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Yagona raqam",
+        "use": "stat"
+      },
+      {
+        "text": "Hujjat içidagi sodda grafik",
+        "use": "chart"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-chartcard",
+        "required": true
+      },
+      {
+        "part": "head",
+        "selector": ".fx-chartcard__head"
+      },
+      {
+        "part": "titles",
+        "selector": ".fx-chartcard__titles"
+      },
+      {
+        "part": "title",
+        "selector": ".fx-chartcard__title",
+        "required": true
+      },
+      {
+        "part": "sub",
+        "selector": ".fx-chartcard__sub"
+      },
+      {
+        "part": "actions",
+        "selector": ".fx-chartcard__actions"
+      },
+      {
+        "part": "body",
+        "selector": ".fx-chartcard__body",
+        "required": true
+      },
+      {
+        "part": "foot",
+        "selector": ".fx-chartcard__foot"
+      }
+    ],
+    "options": {
+      "variant": {
+        "attr": "data-variant",
+        "default": "card",
+        "values": [
+          {
+            "value": "flat"
+          }
+        ]
+      },
+      "state": {
+        "attr": "data-state",
+        "default": "ready",
+        "values": [
+          {
+            "value": "loading"
+          },
+          {
+            "value": "empty"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "loading",
+        "trigger": "attribute",
+        "selector": "[data-state=\"loading\"]"
+      },
+      {
+        "name": "empty",
+        "trigger": "attribute",
+        "selector": "[data-state=\"empty\"]"
+      }
+    ],
+    "accessibility": {
+      "role": "region",
+      "keyboard": [],
+      "aria": [
+        "section + aria-labelledby."
+      ]
+    },
+    "tokens": [
+      "--fx-bg-surface",
+      "--fx-border-color-default",
+      "--fx-border-color-surface",
+      "--fx-border-width-default",
+      "--fx-control-h-lg",
+      "--fx-font-size-md",
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-font-weight-semibold",
+      "--fx-radius-surface",
+      "--fx-space-1",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-space-5",
+      "--fx-text-primary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.23.0",
+    "updated": "0.23.0",
+    "changes": [
+      {
+        "version": "0.23.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Grafik kartasi: sarlavha, davr, legenda, manba"
+          }
+        ]
+      }
+    ]
+  }
+}

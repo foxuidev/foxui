@@ -1,0 +1,52 @@
+@layer fx.components {
+  
+  .fx-errorpage { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; min-block-size: 100dvh; background: var(--fx-bg-page); color: var(--fx-text-primary); }
+  .fx-errorpage[data-size="block"] { min-block-size: calc(var(--fx-space-12) * 14); overflow: hidden; border: var(--fx-border-width-default) solid var(--fx-border-color-default); border-radius: var(--fx-radius-overlay); }
+  .fx-errorpage__bar { display: flex; align-items: center; justify-content: space-between; gap: var(--fx-space-4); padding: var(--fx-space-4) var(--fx-space-6); }
+  .fx-errorpage__main { position: relative; isolation: isolate; display: grid; align-content: center; justify-items: center; gap: var(--fx-space-6); padding: var(--fx-space-10) var(--fx-space-6) var(--fx-space-12); overflow: hidden; }
+  .fx-errorpage__main > .fx-bg { z-index: -1; }
+  
+  .fx-errorpage__code {
+    margin: 0 0 calc(var(--fx-space-3) * -1);
+    font-family: var(--fx-font-family-display);
+    font-size-adjust: var(--fx-font-adjust-display);
+    font-size: clamp(calc(var(--fx-font-size-display-md) * 2.5), 22vw, calc(var(--fx-font-size-display-md) * 5));
+    font-weight: var(--fx-font-weight-semibold);
+    font-variant-numeric: tabular-nums;
+    line-height: 0.9;
+    letter-spacing: -0.06em;
+    background: linear-gradient(to bottom, var(--fx-text-primary) 10%, color-mix(in oklab, var(--fx-text-primary) 8%, transparent) 85%) text;
+    color: transparent;
+    user-select: none;
+    animation: fx-errorpage-in calc(var(--fx-motion-slower) * 1.6) var(--fx-ease-emphasized) both;
+  }
+  .fx-errorpage[data-status="500"] .fx-errorpage__code { background-image: linear-gradient(to bottom, var(--fx-fg-error) 10%, color-mix(in oklab, var(--fx-fg-error) 6%, transparent) 85%); }
+  .fx-errorpage[data-status="503"] .fx-errorpage__code { background-image: linear-gradient(to bottom, var(--fx-fg-warning) 10%, color-mix(in oklab, var(--fx-fg-warning) 6%, transparent) 85%); }
+  .fx-errorpage__main > .fx-result { padding: 0; }
+  .fx-errorpage__search { display: flex; gap: var(--fx-space-2); inline-size: 100%; max-inline-size: var(--fx-dialog-width); }
+  .fx-errorpage__search > :first-child { flex: 1 1 auto; }
+  .fx-errorpage__links { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--fx-popover-width) * 0.62)), 1fr)); gap: var(--fx-space-3); inline-size: 100%; max-inline-size: calc(var(--fx-dialog-width) * 1.7); margin: 0; padding: 0; list-style: none; }
+  .fx-errorpage__link {
+    display: grid;
+    gap: calc(var(--fx-space-1) / 2);
+    block-size: 100%;
+    box-sizing: border-box;
+    padding: var(--fx-space-4);
+    border: var(--fx-border-width-default) solid var(--fx-border-color-surface);
+    border-radius: var(--fx-radius-surface);
+    background: var(--fx-bg-surface);
+    color: inherit;
+    text-align: start;
+    text-decoration: none;
+    transition: border-color var(--fx-motion-fast) var(--fx-ease-standard), translate var(--fx-motion-base) var(--fx-ease-enter), box-shadow var(--fx-motion-base) var(--fx-ease-standard);
+  }
+  .fx-errorpage__link:hover { border-color: var(--fx-border-color-strong); box-shadow: var(--fx-shadow-sm); translate: 0 calc(var(--fx-motion-lift) * var(--fx-knob-motion-lift)); }
+  .fx-errorpage__link:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); }
+  .fx-errorpage__link-title { font-size: var(--fx-font-size-sm); font-weight: var(--fx-font-weight-semibold); }
+  .fx-errorpage__link-title::after { content: " →"; color: var(--fx-text-tertiary); }
+  .fx-errorpage__link-text { color: var(--fx-text-secondary); font-size: var(--fx-font-size-xs); }
+  .fx-errorpage__footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--fx-space-2) var(--fx-space-6); padding: var(--fx-space-4) var(--fx-space-6); border-block-start: var(--fx-border-width-default) solid var(--fx-border-color-default); color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); }
+  .fx-errorpage__footer a { color: inherit; }
+  @keyframes fx-errorpage-in { from { opacity: 0; translate: 0 var(--fx-motion-shift-lg); filter: blur(calc(var(--fx-space-2) * var(--fx-knob-motion))); } }
+  @media (forced-colors: active) { .fx-errorpage__code { color: CanvasText; background: none; } }
+}

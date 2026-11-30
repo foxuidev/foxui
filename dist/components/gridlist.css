@@ -1,0 +1,53 @@
+@layer fx.components {
+  
+  .fx-gridlist {
+    --_min: calc(var(--fx-space-12) * 4);
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--_min)), 1fr));
+    gap: var(--fx-space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .fx-gridlist[data-size="sm"] { --_min: calc(var(--fx-space-12) * 3); gap: var(--fx-space-2); }
+  .fx-gridlist[data-size="lg"] { --_min: calc(var(--fx-space-12) * 5.5); }
+  
+  .fx-gridlist[data-size="xs"] { --_min: calc(var(--fx-space-12) * 1.875); gap: var(--fx-space-2); }
+  .fx-gridlist[data-size="xs"] .fx-gridlist__media { aspect-ratio: 1; background: transparent; color: var(--fx-text-primary); }
+  
+  .fx-gridlist[data-size="xs"] .fx-gridlist__title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; white-space: normal; text-overflow: clip; overflow-wrap: anywhere; font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-regular); line-height: var(--fx-line-height-tight); color: var(--fx-text-secondary); text-align: center; }
+  .fx-gridlist__item {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: var(--fx-space-2);
+    min-inline-size: 0;
+    padding: var(--fx-space-2);
+    border: var(--fx-border-width-default) solid var(--fx-border-color-surface);
+    border-radius: var(--fx-radius-surface);
+    background: var(--fx-bg-surface);
+    color: var(--fx-text-primary);
+    cursor: default;
+    transition: border-color var(--fx-motion-fast) var(--fx-ease-standard), box-shadow var(--fx-motion-fast) var(--fx-ease-standard), scale var(--fx-motion-instant) var(--fx-ease-standard);
+  }
+  .fx-gridlist__item:hover { border-color: var(--fx-border-color-strong); box-shadow: var(--fx-shadow-sm); }
+  .fx-gridlist__item:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); }
+  .fx-gridlist__item:active { scale: var(--fx-motion-press); }
+  .fx-gridlist__item[aria-selected="true"] { border-color: var(--fx-bg-brand-solid); background: var(--fx-bg-brand-subtle); }
+  .fx-gridlist__item[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; }
+  
+  .fx-gridlist__check { position: absolute; inset-block-start: var(--fx-space-3); inset-inline-start: var(--fx-space-3); z-index: 1; display: grid; place-items: center; inline-size: var(--fx-size-checkbox); block-size: var(--fx-size-checkbox); box-sizing: border-box; border: var(--fx-border-width-focus) solid var(--fx-border-color-strong); border-radius: var(--fx-radius-circle); background: var(--fx-bg-surface); color: var(--fx-text-on-brand); font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-bold); pointer-events: none; }
+  .fx-gridlist__item[aria-selected="true"] .fx-gridlist__check { border-color: transparent; background: var(--fx-bg-brand-solid); }
+  .fx-gridlist__item[aria-selected="true"] .fx-gridlist__check::before { content: "✓"; }
+  .fx-gridlist[data-select="none"] .fx-gridlist__check { display: none; }
+  .fx-gridlist__media { display: grid; place-items: center; aspect-ratio: 4 / 3; overflow: hidden; border-radius: calc(var(--fx-radius-surface) - var(--fx-space-1)); background: var(--fx-bg-muted); color: var(--fx-text-secondary); font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-semibold); letter-spacing: 0.04em; text-transform: uppercase; }
+  .fx-gridlist__media > img { inline-size: 100%; block-size: 100%; object-fit: cover; }
+  .fx-gridlist__body { display: grid; gap: calc(var(--fx-space-1) / 2); min-inline-size: 0; padding-inline: var(--fx-space-1); }
+  .fx-gridlist__title { overflow: hidden; font-size: var(--fx-font-size-sm); font-weight: var(--fx-font-weight-medium); text-overflow: ellipsis; white-space: nowrap; }
+  .fx-gridlist__meta { color: var(--fx-text-secondary); font-size: var(--fx-font-size-xs); font-variant-numeric: tabular-nums; }
+  .fx-gridlist__actions { display: flex; gap: var(--fx-space-1); padding-inline: var(--fx-space-1); }
+  .fx-gridlist__actions > :focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-default); }
+  .fx-gridlist__status { margin: 0; color: var(--fx-text-secondary); font-size: var(--fx-font-size-xs); }
+  .fx-gridlist__status:empty { display: none; }
+  @media (forced-colors: active) { .fx-gridlist__item[aria-selected="true"] { outline: var(--fx-border-width-focus) solid Highlight; } }
+}

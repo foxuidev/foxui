@@ -1,0 +1,31 @@
+@layer fx.components {
+  
+  .fx-countdown { display: inline-grid; justify-items: start; gap: var(--fx-space-2); color: var(--fx-text-primary); }
+  .fx-countdown__label { color: var(--fx-text-secondary); font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-medium); }
+  .fx-countdown__units { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--fx-space-2); max-inline-size: 100%; }
+  .fx-countdown__unit { display: grid; justify-items: center; gap: var(--fx-space-1); flex: 0 0 auto; inline-size: calc(var(--fx-control-h-lg) * 1.1); min-inline-size: max-content;  padding: var(--fx-space-2) var(--fx-space-2) var(--fx-space-1); border: var(--fx-border-width-default) solid var(--fx-border-color-default); border-radius: var(--fx-radius-control); background: var(--fx-bg-surface); }
+  .fx-countdown__num { font-size: var(--fx-font-size-xl); font-weight: var(--fx-font-weight-semibold); font-variant-numeric: tabular-nums; line-height: 1.1; }
+  .fx-countdown__name { color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); white-space: nowrap; }
+  .fx-countdown__sep { align-self: center; padding-block-end: var(--fx-space-4); color: var(--fx-text-tertiary); font-size: var(--fx-font-size-lg); font-weight: var(--fx-font-weight-semibold); }
+  .fx-countdown__done { margin: 0; color: var(--fx-text-secondary); font-size: var(--fx-font-size-sm); }
+  .fx-countdown__done[hidden] { display: none; }
+  
+  .fx-countdown[data-variant="inline"] { display: inline-flex; align-items: baseline; gap: var(--fx-space-1); }
+  .fx-countdown[data-variant="inline"] .fx-countdown__units { gap: 0; }
+  .fx-countdown[data-variant="inline"] .fx-countdown__unit { display: inline; inline-size: auto; min-inline-size: 0; padding: 0; border: 0; background: none; }
+  .fx-countdown[data-variant="inline"] .fx-countdown__num { font-size: inherit; font-weight: var(--fx-font-weight-semibold); }
+  .fx-countdown[data-variant="inline"] .fx-countdown__name { display: none; }
+  .fx-countdown[data-variant="inline"] .fx-countdown__sep { padding: 0; font-size: inherit; }
+  
+  .fx-countdown[data-variant="solid"] .fx-countdown__unit { border-color: transparent; background: var(--fx-text-primary); color: var(--fx-bg-page); }
+  .fx-countdown[data-variant="solid"] .fx-countdown__name { color: inherit; opacity: 0.75; }
+  .fx-countdown[data-size="sm"] .fx-countdown__unit { inline-size: var(--fx-control-h-lg); padding: var(--fx-space-1); }
+  .fx-countdown[data-size="sm"] .fx-countdown__num { font-size: var(--fx-font-size-md); }
+  
+  .fx-countdown[data-state="urgent"] .fx-countdown__num { color: var(--fx-text-error); }
+  .fx-countdown[data-state="urgent"] .fx-countdown__label::before { content: "! "; color: var(--fx-text-error); font-weight: var(--fx-font-weight-semibold); }
+  .fx-countdown[data-state="urgent"] .fx-countdown__label::after { content: " — oz qoldi"; color: var(--fx-text-error); }
+  .fx-countdown[data-state="urgent"][data-variant="solid"] .fx-countdown__unit { background: var(--fx-bg-error-solid); color: var(--fx-text-on-error); }
+  .fx-countdown[data-state="urgent"][data-variant="solid"] .fx-countdown__num { color: inherit; }
+  .fx-countdown[data-state="ended"] .fx-countdown__num { color: var(--fx-text-disabled); text-decoration: line-through; }
+}

@@ -1,0 +1,147 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "notify",
+  "type": "registry:style",
+  "title": "Bildirişnomalar markazi",
+  "description": "Qönğiroq tugmasi (öqilmaganlar soni bilan) bosilsa panel oçiladi: «Hammasi / Eslatmalar» tablari, «hammasini öqilgan deb belgilaş», kun böyiça guruhlangan kiruvçilar (fx-inbox). Son va tugma yorliği özi yangilanadi.",
+  "files": [
+    {
+      "path": "foxui/notify.css",
+      "type": "registry:file",
+      "target": "foxui/notify.css",
+      "content": "@layer fx.components {\n  \n  .fx-notify { display: inline-block; position: relative; }\n  .fx-notify__trigger { position: relative; }\n  .fx-notify__trigger .fx-count[hidden] { display: none; }\n  .fx-notify__panel {\n    inline-size: min(100vw - var(--fx-space-8), calc(var(--fx-popover-width) * 1.4));\n    max-block-size: min(80dvh, calc(var(--fx-dialog-width) * 1.2));\n    margin: 0;\n    padding: 0;\n    border: var(--fx-border-width-default) solid var(--fx-border-color-surface);\n    border-radius: var(--fx-radius-overlay);\n    background: var(--fx-bg-surface);\n    color: var(--fx-text-primary);\n    box-shadow: var(--fx-shadow-lg);\n    font-size: var(--fx-font-size-sm);\n  }\n  .fx-notify__panel:popover-open { display: flex; flex-direction: column; }\n  \n  .fx-notify__panel { opacity: 0; scale: var(--fx-motion-scale-enter); translate: 0 calc(var(--fx-motion-shift-sm) * -1); transition: opacity var(--fx-motion-exit-fast) var(--fx-ease-exit), scale var(--fx-motion-exit-fast) var(--fx-ease-exit), translate var(--fx-motion-exit-fast) var(--fx-ease-exit), display var(--fx-motion-exit-fast) allow-discrete, overlay var(--fx-motion-exit-fast) allow-discrete; }\n  .fx-notify__panel:popover-open { opacity: 1; scale: 1; translate: 0 0; transition-duration: var(--fx-motion-base); transition-timing-function: var(--fx-ease-enter); }\n  @starting-style { .fx-notify__panel:popover-open { opacity: 0; scale: var(--fx-motion-scale-enter); translate: 0 calc(var(--fx-motion-shift-sm) * -1); } }\n  .fx-notify__panel { transform-origin: top right; }\n  @supports (position-area: block-end) {\n    .fx-notify__panel { inset: auto; position-area: block-end span-inline-start; position-try-fallbacks: flip-block, flip-inline; margin-block: var(--fx-space-2); }\n  }\n  .fx-notify__head { flex: none; display: flex; align-items: center; justify-content: space-between; gap: var(--fx-space-3); padding: var(--fx-space-4) var(--fx-space-4) 0; }\n  .fx-notify__title { margin: 0; font-size: var(--fx-font-size-md); font-weight: var(--fx-font-weight-semibold); }\n  .fx-notify__tabs { flex: none; padding-inline: var(--fx-space-4); }\n  .fx-notify__body { flex: 1; min-block-size: 0; overflow: auto; padding: var(--fx-space-2); }\n  .fx-notify__foot { flex: none; padding: var(--fx-space-2) var(--fx-space-4); border-block-start: var(--fx-border-width-default) solid var(--fx-border-color-default); text-align: center; }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div class=\"fx-notify\" data-fx-notify>\n  <button class=\"fx-btn fx-notify__trigger\" data-variant=\"ghost\" data-shape=\"icon\" popovertarget=\"nt\" aria-label=\"Bildirişnomalar, 2 ta yangi\" data-label=\"Bildirişnomalar\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M5 8a5 5 0 0 1 10 0c0 4 1.5 5.5 1.5 5.5h-13S5 12 5 8ZM8.5 16.5a1.6 1.6 0 0 0 3 0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg><span class=\"fx-count\">2</span></button>\n  <div class=\"fx-notify__panel\" id=\"nt\" popover aria-label=\"Bildirişnomalar\">\n    <div class=\"fx-notify__head\"><h2 class=\"fx-notify__title\">Bildirişnomalar</h2><button class=\"fx-btn\" data-variant=\"link\" data-size=\"sm\" data-notify=\"read-all\">Hammasini öqilgan deb belgilaş</button></div>\n    <div class=\"fx-tabs fx-notify__tabs\" role=\"tablist\" aria-label=\"Filtr\" data-fx-tabs>\n      <button class=\"fx-tabs__tab\" role=\"tab\" id=\"nt-t1\" aria-selected=\"true\" data-filter=\"all\">Hammasi</button>\n      <button class=\"fx-tabs__tab\" role=\"tab\" id=\"nt-t2\" aria-selected=\"false\" data-filter=\"mention\">Eslatmalar</button>\n    </div>\n    <div class=\"fx-notify__body\" role=\"tabpanel\" aria-labelledby=\"nt-t1\" tabindex=\"0\">\n<div class=\"fx-inbox\" data-fx-inbox>\n  <section class=\"fx-inbox__group\" aria-labelledby=\"ib-d1\"><h3 class=\"fx-inbox__day\" id=\"ib-d1\">Bugun</h3>\n    <ul class=\"fx-inbox__list\">\n      <li class=\"fx-inbox__item\" data-unread data-kind=\"mention\">\n        <span class=\"fx-inbox__dot\"><span class=\"fx-sr-only\">Yangi</span></span>\n        <span class=\"fx-avatar\" data-size=\"sm\" data-color=\"purple\" role=\"img\" aria-label=\"Aziz\">AZ</span>\n        <a class=\"fx-inbox__body\" href=\"#\"><span class=\"fx-inbox__text\"><strong>Aziz</strong> sizni «Tarif narxlari» vazifasida eslatdi</span><span class=\"fx-inbox__sub\">Savdo · 12 daqiqa oldin</span></a>\n        <div class=\"fx-inbox__aside\"><time class=\"fx-inbox__time\">12 daq</time><div class=\"fx-inbox__actions\">\n          <button class=\"fx-btn\" data-variant=\"ghost\" data-size=\"sm\" data-shape=\"icon\" data-inbox=\"read\" aria-label=\"Öqilgan deb belgilaş\" aria-pressed=\"false\" title=\"Öqildi (U)\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M3 8.5 6.5 12 13 4.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button>\n          <button class=\"fx-btn\" data-variant=\"ghost\" data-size=\"sm\" data-shape=\"icon\" data-inbox=\"snooze\" aria-label=\"Keyinga qoldiriş\" title=\"Keyinga (H)\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M8 3.5V8l3 2M8 14a6 6 0 1 0 0-12 6 6 0 0 0 0 12Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button>\n          <button class=\"fx-btn\" data-variant=\"ghost\" data-size=\"sm\" data-shape=\"icon\" data-inbox=\"archive\" aria-label=\"Arxivlaş\" title=\"Arxiv (E)\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M2.5 4.5h11v2h-11zM3.5 6.5v6h9v-6M6.5 9h3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button>\n        </div></div>\n      </li>\n      <li class=\"fx-inbox__item\" data-unread data-kind=\"all\">\n        <span class=\"fx-inbox__dot\"><span class=\"fx-sr-only\">Yangi</span></span>\n        <span class=\"fx-avatar\" data-size=\"sm\" data-color=\"green\" role=\"img\" aria-label=\"Madina\">MA</span>\n        <a class=\"fx-inbox__body\" href=\"#\"><span class=\"fx-inbox__text\"><strong>Madina</strong> arizani «Qabul qilindi»ga ötkazdi</span><span class=\"fx-inbox__sub\">Arizalar · #1042</span></a>\n        <div class=\"fx-inbox__aside\"><time class=\"fx-inbox__time\">1 soat</time><div class=\"fx-inbox__actions\">\n          <button class=\"fx-btn\" data-variant=\"ghost\" data-size=\"sm\" data-shape=\"icon\" data-inbox=\"read\" aria-label=\"Öqilgan deb belgilaş\" aria-pressed=\"false\" title=\"Öqildi (U)\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M3 8.5 6.5 12 13 4.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button>\n          <button class=\"fx-btn\" data-variant=\"ghost\" data-size=\"sm\" data-shape=\"icon\" data-inbox=\"snooze\" aria-label=\"Keyinga qoldiriş\" title=\"Keyinga (H)\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M8 3.5V8l3 2M8 14a6 6 0 1 0 0-12 6 6 0 0 0 0 12Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button>\n          <button class=\"fx-btn\" data-variant=\"ghost\" data-size=\"sm\" data-shape=\"icon\" data-inbox=\"archive\" aria-label=\"Arxivlaş\" title=\"Arxiv (E)\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M2.5 4.5h11v2h-11zM3.5 6.5v6h9v-6M6.5 9h3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button>\n        </div></div>\n      </li>\n    </ul></section>\n  <section class=\"fx-inbox__group\" aria-labelledby=\"ib-d2\"><h3 class=\"fx-inbox__day\" id=\"ib-d2\">Keça</h3>\n    <ul class=\"fx-inbox__list\">\n      <li class=\"fx-inbox__item\" data-kind=\"all\">\n        <span class=\"fx-inbox__dot\"></span>\n        <span class=\"fx-avatar\" data-size=\"sm\" data-color=\"coral\" role=\"img\" aria-label=\"Bobur\">BO</span>\n        <a class=\"fx-inbox__body\" href=\"#\"><span class=\"fx-inbox__text\"><strong>Bobur</strong> tölov hisobini yubordi</span><span class=\"fx-inbox__sub\">Moliya · hisob #318</span></a>\n        <div class=\"fx-inbox__aside\"><time class=\"fx-inbox__time\">Keça</time><div class=\"fx-inbox__actions\">\n          <button class=\"fx-btn\" data-variant=\"ghost\" data-size=\"sm\" data-shape=\"icon\" data-inbox=\"read\" aria-label=\"Öqilgan deb belgilaş\" aria-pressed=\"false\" title=\"Öqildi (U)\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M3 8.5 6.5 12 13 4.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button>\n          <button class=\"fx-btn\" data-variant=\"ghost\" data-size=\"sm\" data-shape=\"icon\" data-inbox=\"snooze\" aria-label=\"Keyinga qoldiriş\" title=\"Keyinga (H)\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M8 3.5V8l3 2M8 14a6 6 0 1 0 0-12 6 6 0 0 0 0 12Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button>\n          <button class=\"fx-btn\" data-variant=\"ghost\" data-size=\"sm\" data-shape=\"icon\" data-inbox=\"archive\" aria-label=\"Arxivlaş\" title=\"Arxiv (E)\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M2.5 4.5h11v2h-11zM3.5 6.5v6h9v-6M6.5 9h3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button>\n        </div></div>\n      </li>\n    </ul></section>\n  <p class=\"fx-inbox__empty\" hidden>Hammasi körib çiqildi — yangi narsa yöq.</p>\n</div>\n    </div>\n  </div>\n</div>",
+    "dont": [
+      "Bildirişnomalarni toast bilan takrorlamang — toast faqat şu zahoti kerakli narsa uçun.",
+      "Sonni tugma yorliğisiz qoldirmang — ekran öqigiç «N ta yangi»ni eşitişi kerak (xulq özi yozadi)."
+    ],
+    "a11y": "Tugma popovertarget bilan; aria-label'da «N ta yangi» (xulq yangilaydi). Panel — native popover (Esc, taşqariga bosiş). Tablar APG «Tabs»; tabpanel aria-labelledby tanlangan tabga boğlanadi.",
+    "qisqa": "Qönğiroq belgisi ostida sönggi bildirişnomalar, eslatmalar va öqilmaganlar sonini körsatadi.",
+    "category": "feedback",
+    "layer": "compound",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Ilova tepa panelida umumiy bildirişnomalar markazi (eslatmalar, topşiriq yangiliklari)."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Töliq sahifali kiruvçilar röyxati",
+        "use": "inbox"
+      },
+      {
+        "text": "Vaqtinçalik xabar (saqlandi, xato)",
+        "use": "toast"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-notify",
+        "required": true
+      },
+      {
+        "part": "trigger",
+        "selector": ".fx-notify__trigger",
+        "required": true
+      },
+      {
+        "part": "panel",
+        "selector": ".fx-notify__panel",
+        "required": true
+      },
+      {
+        "part": "head",
+        "selector": ".fx-notify__head"
+      },
+      {
+        "part": "title",
+        "selector": ".fx-notify__title"
+      },
+      {
+        "part": "tabs",
+        "selector": ".fx-notify__tabs"
+      },
+      {
+        "part": "body",
+        "selector": ".fx-notify__body"
+      },
+      {
+        "part": "foot",
+        "selector": ".fx-notify__foot"
+      }
+    ],
+    "options": {},
+    "states": [
+      {
+        "name": "open",
+        "trigger": "attribute",
+        "selector": ":popover-open"
+      }
+    ],
+    "accessibility": {
+      "apg": "tabs",
+      "role": "dialog",
+      "keyboard": [
+        {
+          "keys": "Enter, Space",
+          "action": "Tugma: panelni oçadi"
+        },
+        {
+          "keys": "← →",
+          "action": "Tablar orasida"
+        },
+        {
+          "keys": "Tab",
+          "action": "Qator havolalari va amallariga"
+        },
+        {
+          "keys": "Esc",
+          "action": "Panelni yopadi"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-surface",
+      "--fx-border-color-default",
+      "--fx-border-color-surface",
+      "--fx-border-width-default",
+      "--fx-dialog-width",
+      "--fx-ease-enter",
+      "--fx-ease-exit",
+      "--fx-font-size-md",
+      "--fx-font-size-sm",
+      "--fx-font-weight-semibold",
+      "--fx-motion-base",
+      "--fx-motion-exit-fast",
+      "--fx-motion-scale-enter",
+      "--fx-motion-shift-sm",
+      "--fx-popover-width",
+      "--fx-radius-overlay",
+      "--fx-shadow-lg",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-space-8",
+      "--fx-text-primary"
+    ],
+    "since": "0.23.0",
+    "updated": "0.23.0",
+    "changes": [
+      {
+        "version": "0.23.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Bildirişnomalar markazi"
+          }
+        ]
+      }
+    ]
+  }
+}

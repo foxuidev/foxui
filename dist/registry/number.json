@@ -1,0 +1,239 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "number",
+  "type": "registry:style",
+  "title": "Son maydoni",
+  "description": "Butun yoki önli son: − / + tugmalari (çegarada öçadi) va qölda yoziş. Native input type=\"number\", min/max/step brauzerda; tugmalar foxui.js'da. Kengaytma: data-size=sm|lg, .fx-number__affix (valyuta/foiz/birlik), data-align=end. Formatlaş (4.96): data-format=\"number|percent|compact\" — yozilayotganda minglik ajratgiç (1 200 000), kasr vergul bilan, foiz va qisqa köriniş («1,2 mln»); formaga xom son yaşirin inputda ketadi. Sudrab qiymat va ğildirak (4.97): data-scrub — .fx-number__scrub yorliğini çapga-öngga sudraş qiymatni özgartiradi (data-scrub=\"4\" — bir qadam neça pikselda; Shift ×10, Alt ×0,1), data-wheel — maydon fokusda bölganda siçqonça ğildiragi (fokussiz sahifa odatdagidek aylanadi). Maket, rasm va grafik muharrirlari uçun.",
+  "files": [
+    {
+      "path": "foxui/number.css",
+      "type": "registry:file",
+      "target": "foxui/number.css",
+      "content": "@layer fx.components {\n  \n  .fx-number { --_h: var(--fx-control-h-md); display: inline-flex; justify-self: start; align-items: center; block-size: var(--_h); box-sizing: border-box; border: var(--fx-border-width-default) solid var(--fx-border-color-field); border-radius: calc(var(--fx-knob-pill) * var(--_h) / 2 + (1 - var(--fx-knob-pill)) * var(--fx-radius-control)); background: var(--fx-bg-field); overflow: hidden; }\n  .fx-number:focus-within { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: calc(var(--fx-border-width-default) * -1); }\n  .fx-number__input { appearance: textfield; inline-size: calc(var(--fx-space-12) + var(--fx-space-4)); block-size: 100%; border: 0; background: transparent; color: var(--fx-text-primary); font: inherit; font-size: var(--fx-font-size-md); font-variant-numeric: tabular-nums; text-align: center; }\n  .fx-number__input::-webkit-inner-spin-button, .fx-number__input::-webkit-outer-spin-button { appearance: none; margin: 0; }\n  .fx-number__input:focus { outline: none; }\n  .fx-number__step { display: grid; place-items: center; inline-size: var(--_h); block-size: 100%; padding: 0; border: 0; background: transparent; color: var(--fx-text-secondary); font: inherit; font-size: var(--fx-font-size-lg); cursor: pointer; }\n  .fx-number__step:hover { background: var(--fx-bg-muted); color: var(--fx-text-primary); }\n  .fx-number__step:active { background: var(--fx-bg-pressed); }\n  .fx-number__step:disabled { color: var(--fx-text-disabled); cursor: not-allowed; background: transparent; }\n  \n  .fx-number[data-size=\"sm\"] { --_h: var(--fx-control-h-sm); }\n  .fx-number[data-size=\"lg\"] { --_h: var(--fx-control-h-lg); }\n  .fx-number__affix { display: grid; place-items: center; padding-inline: var(--fx-space-3); color: var(--fx-text-secondary); font-size: var(--fx-font-size-sm); white-space: nowrap; user-select: none; }\n  .fx-number__affix:first-child { padding-inline-end: 0; }\n  .fx-number__affix:last-child { padding-inline-start: 0; }\n  .fx-number:has(> .fx-number__affix) > .fx-number__input { text-align: start; }\n  .fx-number[data-align=\"end\"] .fx-number__input { text-align: end; }\n  \n  .fx-number:is([data-format=\"number\"], [data-format=\"percent\"], [data-format=\"compact\"]) > .fx-number__input { inline-size: calc(var(--fx-space-12) * 2.75); padding-inline: var(--fx-space-3); text-align: end; }\n  .fx-number[data-format=\"percent\"] > .fx-number__input { inline-size: calc(var(--fx-space-12) * 1.5); }\n  .fx-number[data-format][data-width=\"full\"] { display: flex; inline-size: 100%; }\n  .fx-number[data-format][data-width=\"full\"] > .fx-number__input { flex: 1; inline-size: auto; min-inline-size: 0; }\n  .fx-number[data-format] > .fx-number__affix:not(:first-child) { padding-inline-start: 0; padding-inline-end: var(--fx-space-3); }\n  \n  .fx-number__scrub { display: grid; place-items: center; align-self: stretch; padding-inline: var(--fx-space-3); color: var(--fx-text-secondary); font-size: var(--fx-font-size-sm); font-weight: var(--fx-font-weight-medium); white-space: nowrap; cursor: ew-resize; user-select: none; touch-action: none; transition: background-color var(--fx-motion-fast) var(--fx-ease-standard), color var(--fx-motion-fast) var(--fx-ease-standard); }\n  .fx-number__scrub:first-child { padding-inline-end: var(--fx-space-1); }\n  .fx-number__scrub:hover, .fx-number[data-scrubbing] .fx-number__scrub { background: var(--fx-bg-muted); color: var(--fx-text-primary); }\n  .fx-number__scrub:active { background: var(--fx-bg-pressed); }\n  .fx-number[data-scrubbing] { cursor: ew-resize; user-select: none; }\n  .fx-number[data-scrub]:has(> .fx-number__scrub:first-child) > .fx-number__input { text-align: start; }\n  .fx-number-row { display: flex; flex-wrap: wrap; gap: var(--fx-space-2); }\n  @media (forced-colors: active) { .fx-number { border-color: ButtonText; } }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<label class=\"fx-field\">\n  <span class=\"fx-label\">Qurilmalar soni</span>\n  <span class=\"fx-number\" data-fx-number>\n    <button class=\"fx-number__step\" type=\"button\" data-step=\"-1\" aria-label=\"Kamaytiriş\">−</button>\n    <input class=\"fx-number__input\" type=\"number\" min=\"1\" max=\"3\" value=\"1\" inputmode=\"numeric\" aria-label=\"Qurilmalar soni\">\n    <button class=\"fx-number__step\" type=\"button\" data-step=\"1\" aria-label=\"Köpaytiriş\">+</button>\n  </span>\n</label>\n<span class=\"fx-number\" data-fx-number data-size=\"sm\"><button type=\"button\" class=\"fx-number__step\" data-step=\"-1\" aria-label=\"Kamaytiriş\">−</button><span class=\"fx-number__affix\">söm</span><input class=\"fx-number__input\" type=\"number\" value=\"50\" min=\"0\" aria-label=\"Narx\"><button type=\"button\" class=\"fx-number__step\" data-step=\"1\" aria-label=\"Köpaytiriş\">+</button></span>\n<label class=\"fx-field\" for=\"nf1\"><span class=\"fx-label\">Bitim summasi</span>\n<span class=\"fx-number\" data-fx-number data-format=\"number\" data-width=\"full\"><button class=\"fx-number__step\" type=\"button\" data-step=\"-1\" aria-label=\"Kamaytiriş\">−</button><input class=\"fx-number__input\" id=\"nf1\" name=\"summa\" value=\"12500000\" data-min=\"0\" data-step=\"500000\"><span class=\"fx-number__affix\">söm</span><button class=\"fx-number__step\" type=\"button\" data-step=\"1\" aria-label=\"Köpaytiriş\">+</button></span></label>\n<label class=\"fx-field\" for=\"nf2\"><span class=\"fx-label\">Çegirma</span>\n<span class=\"fx-number\" data-fx-number data-format=\"percent\" data-decimals=\"1\"><input class=\"fx-number__input\" id=\"nf2\" name=\"chegirma\" value=\"12,5\" data-min=\"0\" data-max=\"100\" data-step=\"0.5\"><span class=\"fx-number__affix\">%</span></span></label>\n<label class=\"fx-field\" for=\"nf3\"><span class=\"fx-label\">Yillik tuşum rejasi</span>\n<span class=\"fx-number\" data-fx-number data-format=\"compact\"><input class=\"fx-number__input\" id=\"nf3\" name=\"reja\" value=\"1850000000\" data-min=\"0\" data-step=\"10000000\"><span class=\"fx-number__affix\">söm</span></span></label>\n<!-- Sudrab qiymat va gʻildirak (4.97) — rasm muharriri / maket paneli -->\n<div class=\"fx-number-row\" role=\"group\" aria-label=\"Blok ölçami\">\n<span class=\"fx-number\" data-fx-number data-scrub data-wheel data-size=\"sm\"><span class=\"fx-number__scrub\" title=\"Çapga-öngga sudrang\">E</span><input class=\"fx-number__input\" type=\"number\" min=\"0\" max=\"1920\" step=\"1\" value=\"320\" aria-label=\"Eni, px\"></span>\n<span class=\"fx-number\" data-fx-number data-scrub data-wheel data-size=\"sm\"><span class=\"fx-number__scrub\" title=\"Çapga-öngga sudrang\">B</span><input class=\"fx-number__input\" type=\"number\" min=\"0\" max=\"1080\" step=\"1\" value=\"180\" aria-label=\"Böyi, px\"></span>\n<span class=\"fx-number\" data-fx-number data-scrub=\"2\" data-wheel data-size=\"sm\"><span class=\"fx-number__scrub\" title=\"Çapga-öngga sudrang\">↻</span><input class=\"fx-number__input\" type=\"number\" min=\"-180\" max=\"180\" step=\"1\" value=\"0\" aria-label=\"Buriş, gradus\"></span>\n</div>\n<label class=\"fx-field\" for=\"nf-sc\"><span class=\"fx-label\">Çegirma summasi</span>\n<span class=\"fx-number\" data-fx-number data-format=\"number\" data-scrub data-wheel><span class=\"fx-number__scrub\">Sudrang</span><input class=\"fx-number__input\" id=\"nf-sc\" name=\"chegirma_summa\" value=\"150000\" data-min=\"0\" data-max=\"5000000\" data-step=\"10000\"><span class=\"fx-number__affix\">söm</span></span></label>",
+    "dont": [
+      "Telefon, karta, PINFL uçun type=\"number\" qilmang — matn maydoni + inputmode=\"numeric\".",
+      "Katta summani formatsiz («12500000») körsatmang — data-format=\"number\" guruhlab yozadi.",
+      "Sudrab qiymatni yagona yöl qilmang — maydonga yoziş va ↑ ↓ doim işlaydi (sudraş — tezlatgiç).",
+      "Ğildirakni fokussiz maydonga ulamang — sahifani aylantirayotgan odam qiymatni bilmasdan özgartiradi."
+    ],
+    "a11y": "Native spinbutton: ↑ ↓ brauzerda; tugmalarda aria-label.",
+    "qisqa": "Sonni yozib kiritiş yoki yonidagi tugmalar bilan oşiriş va kamaytirişga imkon beradi.",
+    "category": "input",
+    "layer": "molecule",
+    "implementation": "js",
+    "whenToUse": [
+      "Kiçik butun son: miqdor, soni, kun."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Taxminiy diapazon",
+        "use": "slider"
+      },
+      {
+        "text": "Raqamli identifikator",
+        "use": "input"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-number",
+        "required": true
+      },
+      {
+        "part": "input",
+        "selector": ".fx-number__input",
+        "required": true
+      },
+      {
+        "part": "step",
+        "selector": ".fx-number__step",
+        "required": true
+      },
+      {
+        "part": "affix",
+        "selector": ".fx-number__affix"
+      },
+      {
+        "part": "scrub",
+        "selector": ".fx-number__scrub"
+      },
+      {
+        "part": "row",
+        "selector": ".fx-number-row"
+      }
+    ],
+    "options": {
+      "size": {
+        "attr": "data-size",
+        "default": null,
+        "values": [
+          {
+            "value": "sm"
+          },
+          {
+            "value": "lg"
+          }
+        ]
+      },
+      "format": {
+        "attr": "data-format",
+        "default": null,
+        "values": [
+          {
+            "value": "number",
+            "note": "Minglik ajratgiç, kasr — data-decimals"
+          },
+          {
+            "value": "percent",
+            "note": "Foiz (0–100), standart 1 kasr xona"
+          },
+          {
+            "value": "compact",
+            "note": "Fokusdan çiqqanda «1,2 mln», yozişda töliq"
+          }
+        ]
+      },
+      "width": {
+        "attr": "data-width",
+        "default": null,
+        "values": [
+          {
+            "value": "full",
+            "note": "Formatli maydon butun eniga",
+            "selector": ".fx-number[data-format][data-width=\"full\"]"
+          }
+        ]
+      },
+      "scrub": {
+        "attr": "data-scrub",
+        "default": null,
+        "values": [
+          {
+            "value": "",
+            "selector": ".fx-number__scrub",
+            "note": "yorliqni sudrab qiymat (son — piksel/qadam)"
+          }
+        ]
+      },
+      "wheel": {
+        "attr": "data-wheel",
+        "default": null,
+        "values": [
+          {
+            "value": "",
+            "selector": ".fx-number",
+            "note": "fokusda ğildirak bilan qadam"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "focus",
+        "trigger": "interaction",
+        "selector": ":focus-within"
+      },
+      {
+        "name": "limit",
+        "trigger": "attribute",
+        "selector": ":disabled"
+      },
+      {
+        "name": "scrubbing",
+        "trigger": "attribute",
+        "selector": "[data-scrubbing]"
+      }
+    ],
+    "accessibility": {
+      "apg": "spinbutton",
+      "role": "spinbutton",
+      "keyboard": [
+        {
+          "keys": "↑ ↓",
+          "action": "Bir qadam oşiradi/kamaytiradi"
+        },
+        {
+          "keys": "PgUp / PgDn",
+          "action": "10 qadam (formatli maydonda)"
+        },
+        {
+          "keys": "Home / End",
+          "action": "Eng kam / eng köp qiymat (formatli maydonda, çegara berilsa)"
+        },
+        {
+          "keys": "Gʻildirak (fokusda)",
+          "action": "data-wheel: bir qadam (Shift — 10)"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-field",
+      "--fx-bg-muted",
+      "--fx-bg-pressed",
+      "--fx-border-color-field",
+      "--fx-border-color-focus",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-control-h-lg",
+      "--fx-control-h-md",
+      "--fx-control-h-sm",
+      "--fx-ease-standard",
+      "--fx-font-size-lg",
+      "--fx-font-size-md",
+      "--fx-font-size-sm",
+      "--fx-font-weight-medium",
+      "--fx-knob-pill",
+      "--fx-motion-fast",
+      "--fx-radius-control",
+      "--fx-space-1",
+      "--fx-space-12",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-text-disabled",
+      "--fx-text-primary",
+      "--fx-text-secondary"
+    ],
+    "since": "0.14.0",
+    "updated": "0.29.0",
+    "changes": [
+      {
+        "version": "0.29.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Sudrab qiymat va ğildirak (4.97): data-scrub — yorliqni çapga-öngga sudraş (Shift ×10, Alt ×0,1), data-wheel — fokusda ğildirak bilan qadam."
+          }
+        ]
+      },
+      {
+        "version": "0.28.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Formatlaş: minglik ajratgiç, foiz, qisqa köriniş (data-format)"
+          }
+        ]
+      },
+      {
+        "version": "0.14.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Son maydoni — − / +, çegarada tugma öçadi (foxui.js)"
+          }
+        ]
+      }
+    ]
+  }
+}

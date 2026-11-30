@@ -1,0 +1,188 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tabbar",
+  "type": "registry:style",
+  "title": "Pastki menyu",
+  "description": "Telefonda ilova yoki saytning asosiy bölimlari: pastdan suzib turgan şisha kapsula, band — ikon ustida yorliq, tanlangani brend tusidagi pill va töldirilgan ikon. Ixtiyoriy asosiy harakat (brend doira), son belgisi, «Yana» varağı (JS'siz popover). Kompyuterda yaşirin; Telegram Mini App içida data-fx-tma-yashir bilan yaşiriladi.",
+  "files": [
+    {
+      "path": "foxui/tabbar.css",
+      "type": "registry:file",
+      "target": "foxui/tabbar.css",
+      "content": "@layer fx.components {\n  \n  .fx-tabbar {\n    --_tb-h: calc(var(--fx-space-12) + var(--fx-space-1));\n    --_tb-pad: calc(var(--fx-space-1) * 1.25);\n    --_tb-side: calc(var(--fx-space-1) * 2.5);\n    --_tb-bottom: calc(var(--fx-space-2) + env(safe-area-inset-bottom, 0px));\n    position: fixed;\n    z-index: var(--fx-z-sticky);\n    inset-inline: var(--_tb-side);\n    inset-block-end: var(--_tb-bottom);\n    display: flex;\n    justify-content: space-between;\n    box-sizing: border-box;\n    margin: 0;\n    padding: var(--_tb-pad);\n    border-radius: var(--fx-radius-pill);\n    background: color-mix(in oklab, var(--fx-bg-surface) 72%, transparent);\n    -webkit-backdrop-filter: blur(calc(var(--fx-space-1) * 4.5)) saturate(1.4);\n    backdrop-filter: blur(calc(var(--fx-space-1) * 4.5)) saturate(1.4);\n    box-shadow: var(--fx-shadow-lg);\n    color: var(--fx-text-secondary);\n  }\n  .fx-tabbar[data-position=\"inline\"] { position: relative; inset: auto; z-index: auto; inline-size: 100%; max-inline-size: calc(var(--fx-space-12) * 8); margin-inline: auto; }\n\n  .fx-tabbar__item {\n    flex: 1 1 0;\n    min-inline-size: 0;\n    min-block-size: var(--_tb-h);\n    display: grid;\n    justify-items: center;\n    align-content: center;\n    gap: calc(var(--fx-space-1) / 2);\n    margin: 0;\n    padding: 0;\n    border: 0;\n    border-radius: var(--fx-radius-pill);\n    background: none;\n    color: inherit;\n    font: inherit;\n    font-size: var(--fx-font-size-xs);\n    letter-spacing: -0.015em;\n    text-decoration: none;\n    cursor: pointer;\n    -webkit-tap-highlight-color: transparent;\n  }\n  @media (hover: hover) { .fx-tabbar__item:hover { color: var(--fx-text-primary); } }\n  .fx-tabbar__item:is([aria-current], [aria-expanded=\"true\"]) { background: var(--fx-bg-brand-subtle); color: var(--fx-text-brand); font-weight: var(--fx-font-weight-medium); outline: 1px solid var(--fx-bg-brand-subtle); }\n  .fx-tabbar__item[popovertarget]:has(~ .fx-tabbar__sheet:popover-open) { background: var(--fx-bg-brand-subtle); color: var(--fx-text-brand); font-weight: var(--fx-font-weight-medium); outline: 1px solid var(--fx-bg-brand-subtle); }\n\n  .fx-tabbar__item:focus-visible { outline: 2px solid var(--fx-border-color-focus); outline-offset: -2px; }\n\n  .fx-tabbar__icon { position: relative; display: grid; place-items: center; }\n  .fx-tabbar__icon > svg { inline-size: var(--fx-size-icon-md); block-size: var(--fx-size-icon-md); fill: currentColor; }\n  .fx-tabbar__icon > svg + svg { display: none; }\n  .fx-tabbar__item[aria-current] .fx-tabbar__icon > svg:has(+ svg) { display: none; }\n  .fx-tabbar__item[aria-current] .fx-tabbar__icon > svg + svg { display: block; }\n\n  .fx-tabbar__label { max-inline-size: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }\n\n  .fx-tabbar__count {\n    position: absolute;\n    inset-block-start: calc(var(--fx-space-1) * -1.5);\n    inset-inline-start: calc(50% + var(--fx-space-1) * 1.25);\n    display: inline-grid;\n    place-items: center;\n    box-sizing: border-box;\n    min-inline-size: calc(var(--fx-space-1) * 4.5);\n    block-size: calc(var(--fx-space-1) * 4.5);\n    padding-inline: calc(var(--fx-space-1) * 1.25);\n    border-radius: var(--fx-radius-pill);\n    background: var(--fx-bg-brand-solid);\n    color: var(--fx-text-on-brand);\n    font-size: var(--fx-font-size-xs);\n    font-style: normal;\n    font-weight: var(--fx-font-weight-semibold);\n    line-height: 1;\n    font-variant-numeric: tabular-nums;\n    letter-spacing: 0;\n    outline: 2px solid var(--fx-bg-surface);\n  }\n\n  \n  .fx-tabbar__item[data-primary] { color: var(--fx-text-primary); }\n  .fx-tabbar__item[data-primary] .fx-tabbar__icon { inline-size: var(--fx-control-h-md); block-size: var(--fx-control-h-md); border-radius: var(--fx-radius-circle); background: var(--fx-bg-brand-solid); color: var(--fx-text-on-brand); box-shadow: var(--fx-shadow-md); }\n  .fx-tabbar__item[data-primary] .fx-tabbar__icon > svg { inline-size: calc(var(--fx-control-h-md) * 0.5); block-size: calc(var(--fx-control-h-md) * 0.5); }\n  .fx-tabbar__item[data-primary] .fx-tabbar__label { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }\n  .fx-tabbar__item[data-primary][aria-current] { background: none; outline: 0; }\n\n  \n  .fx-tabbar__sheet {\n    position: fixed;\n    inset: auto var(--_tb-side) calc(var(--_tb-bottom) + var(--_tb-h) + var(--_tb-pad) * 2 + var(--fx-space-2)) auto;\n    margin: 0;\n    box-sizing: border-box;\n    min-inline-size: calc(var(--fx-space-12) * 4.375);\n    padding: calc(var(--fx-space-1) * 1.5);\n    border: 0;\n    border-radius: calc(var(--fx-space-1) * 4.5);\n    background: var(--fx-bg-surface);\n    color: var(--fx-text-primary);\n    box-shadow: var(--fx-shadow-lg);\n    opacity: 1;\n    translate: 0 0;\n    transition: opacity var(--fx-motion-fast) var(--fx-ease-standard), translate var(--fx-motion-fast) var(--fx-ease-standard), display var(--fx-motion-fast) allow-discrete, overlay var(--fx-motion-fast) allow-discrete;\n  }\n  .fx-tabbar__sheet:popover-open { display: grid; gap: calc(var(--fx-space-1) / 2); }\n  @starting-style { .fx-tabbar__sheet:popover-open { opacity: 0; translate: 0 var(--fx-space-2); } }\n  @media (prefers-reduced-motion: reduce) { .fx-tabbar__sheet { transition: none; } }\n  @supports (position-area: block-start) {\n    .fx-tabbar[data-position=\"inline\"] { anchor-name: --fx-tabbar; anchor-scope: --fx-tabbar; }\n    .fx-tabbar[data-position=\"inline\"] .fx-tabbar__sheet { inset: auto; position-anchor: --fx-tabbar; position-area: block-start span-inline-start; position-try-fallbacks: flip-block; margin-block: var(--fx-space-2); }\n  }\n  .fx-tabbar__sheet a {\n    display: flex;\n    align-items: center;\n    gap: var(--fx-space-3);\n    min-block-size: calc(var(--fx-space-12) - var(--fx-space-1) / 2);\n    padding-inline: calc(var(--fx-space-1) * 3.5);\n    border-radius: var(--fx-space-3);\n    color: inherit;\n    font-size: calc(var(--fx-font-size-xs) * 1.25);\n    text-decoration: none;\n  }\n  .fx-tabbar__sheet a > svg { flex: none; inline-size: var(--fx-size-icon-md); block-size: var(--fx-size-icon-md); fill: currentColor; color: var(--fx-text-secondary); }\n  @media (hover: hover) { .fx-tabbar__sheet a:hover { background: var(--fx-bg-muted); } .fx-tabbar__sheet a:active { background: var(--fx-bg-muted-hover); } }\n  .fx-tabbar__sheet a[aria-current] { background: var(--fx-bg-brand-subtle); color: var(--fx-text-brand); font-weight: var(--fx-font-weight-medium); }\n  .fx-tabbar__sheet a[aria-current] > svg { color: inherit; }\n\n  \n  @media (min-width: 840px) { .fx-tabbar:not([data-position=\"inline\"]) { display: none; } }\n  @media (max-width: 839.98px) {\n    :root:not([data-fx-tma-on]):has(.fx-tabbar:not([hidden], [data-position=\"inline\"])),\n    :root[data-fx-tma-on]:has(.fx-tabbar:not([hidden], [data-position=\"inline\"], [data-fx-tma-yashir])) {\n      --_tb-joy: calc(var(--fx-space-12) * 2 + env(safe-area-inset-bottom, 0px));\n      scroll-padding-block-end: var(--_tb-joy);\n    }\n    :root:is(:not([data-fx-tma-on]):has(.fx-tabbar:not([hidden], [data-position=\"inline\"])), [data-fx-tma-on]:has(.fx-tabbar:not([hidden], [data-position=\"inline\"], [data-fx-tma-yashir]))) body:not(:has(.fx-site-footer)) { padding-block-end: var(--_tb-joy); }\n    :root:is(:not([data-fx-tma-on]):has(.fx-tabbar:not([hidden], [data-position=\"inline\"])), [data-fx-tma-on]:has(.fx-tabbar:not([hidden], [data-position=\"inline\"], [data-fx-tma-yashir]))) .fx-site-footer { padding-block-end: var(--_tb-joy); }\n    body:has(.fx-tabbar:not([hidden], [data-position=\"inline\"])) :is(.fx-toast:not(.fx-toaster > *), .fx-toaster:not([data-placement^=\"top\"])) { inset-block-end: calc(var(--fx-space-12) * 1.5 + var(--fx-space-2) + env(safe-area-inset-bottom, 0px)); }\n  }\n  @media (forced-colors: active) { .fx-tabbar__item:is([aria-current], [aria-expanded=\"true\"]) { background: Highlight; color: HighlightText; forced-color-adjust: none; } }\n  \n  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) { .fx-tabbar { background: var(--fx-bg-surface); -webkit-backdrop-filter: none; backdrop-filter: none; } }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<nav class=\"fx-tabbar\" aria-label=\"Bölimlar\" data-position=\"inline\">\n  <a class=\"fx-tabbar__item\" href=\"#\" aria-current=\"page\"><span class=\"fx-tabbar__icon\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-house\"/></svg><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-house-fill\"/></svg></span><span class=\"fx-tabbar__label\">Boş sahifa</span></a>\n  <a class=\"fx-tabbar__item\" href=\"#\"><span class=\"fx-tabbar__icon\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-squares-four\"/></svg><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-squares-four-fill\"/></svg></span><span class=\"fx-tabbar__label\">Katalog</span></a>\n  <a class=\"fx-tabbar__item\" href=\"#\" data-primary><span class=\"fx-tabbar__icon\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-plus\"/></svg></span><span class=\"fx-tabbar__label\">Yangi e'lon</span></a>\n  <a class=\"fx-tabbar__item\" href=\"#\"><span class=\"fx-tabbar__icon\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-chat-circle\"/></svg><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-chat-circle-fill\"/></svg><em class=\"fx-tabbar__count\" aria-label=\"3 ta yangi xabar\">3</em></span><span class=\"fx-tabbar__label\">Xabarlar</span></a>\n  <button class=\"fx-tabbar__item\" type=\"button\" popovertarget=\"tb-yana\"><span class=\"fx-tabbar__icon\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-list\"/></svg></span><span class=\"fx-tabbar__label\">Yana</span></button>\n  <div class=\"fx-tabbar__sheet\" id=\"tb-yana\" popover>\n    <a href=\"#\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-user\"/></svg><span>Profil</span></a>\n    <a href=\"#\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-heart\"/></svg><span>Saqlanganlar</span></a>\n    <a href=\"#\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-gear-six\"/></svg><span>Sozlamalar</span></a>\n  </div>\n</nav>",
+    "dont": [
+      "5 tadan köp band qöymang (WDS Mobile: 4–5 tab) — qolganini «Yana» varağiga oling.",
+      "Asosiy harakat (data-primary) — bittadan köp emas va u bölim emas, harakat (yangi e'lon, yangi xabar). Pastki menyu bor sahifaga FAB qöşmang — ikkalasi bir harakat uçun raqobatlaşadi.",
+      "Kompyuterda pastki menyuga tayanmang — u 840 px dan yaşirinadi; bölimlar tepa menyuda (fx-site-header) yoki yon menyuda (fx-nav) ham bölsin.",
+      "Bölimlar faqat ikon bilan qolmasin — har bandda qisqa yorliq (1–2 söz); uzun söz «…» bilan qirqiladi."
+    ],
+    "a11y": "<nav aria-label>; joriy bölim aria-current=\"page\" (varaqdagi bölim joriy bölsa — «Yana» tugmasida ham); ikonlar aria-hidden; son belgisida aria-label; asosiy harakat yorliği faqat ekran öquvçiga körinadi; «Yana» — popovertarget (holati brauzerning özida, Esc yopadi).",
+    "qisqa": "Telefonda asosiy bölimlarni ekran pastida körsatadi va ular orasida tez ötişga yordam beradi.",
+    "category": "navigation",
+    "layer": "molecule",
+    "implementation": "css",
+    "whenToUse": [
+      "Telefonda 3–5 ta asosiy bölimli sayt yoki ilova (marketpleys, oila ilovasi, messenjer), bölimlar orasida tez-tez ötiladi.",
+      "Telegram Mini App yoki PWA — pastki menyu ilova kabi tuyuladi."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Boşqaruv paneli (dashboard) — rels va yon menyuli karkas",
+        "use": "rail"
+      },
+      {
+        "text": "Ilovalar ikonlari qatori (macOS dock kabi)",
+        "use": "dock"
+      },
+      {
+        "text": "Bitta sahifa içidagi körinişlar",
+        "use": "tabs"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-tabbar",
+        "required": true
+      },
+      {
+        "part": "item",
+        "selector": ".fx-tabbar__item",
+        "required": true
+      },
+      {
+        "part": "icon",
+        "selector": ".fx-tabbar__icon",
+        "required": true
+      },
+      {
+        "part": "label",
+        "selector": ".fx-tabbar__label",
+        "required": true
+      },
+      {
+        "part": "count",
+        "selector": ".fx-tabbar__count"
+      },
+      {
+        "part": "sheet",
+        "selector": ".fx-tabbar__sheet"
+      }
+    ],
+    "options": {
+      "position": {
+        "attr": "data-position",
+        "default": "",
+        "values": [
+          {
+            "value": "inline",
+            "note": "Oqimda, ölçami çeklangan — hujjat va namuna uçun; har ekranda körinadi."
+          }
+        ]
+      },
+      "primary": {
+        "attr": "data-primary",
+        "default": "",
+        "values": [
+          {
+            "value": "",
+            "note": "Bandga: asosiy harakat — brend doira, yorliq faqat ekran öquvçiga."
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "current",
+        "trigger": "attribute",
+        "selector": "[aria-current]"
+      },
+      {
+        "name": "hover",
+        "trigger": "interaction",
+        "selector": ":hover"
+      },
+      {
+        "name": "focus",
+        "trigger": "interaction",
+        "selector": ":focus-visible"
+      },
+      {
+        "name": "open",
+        "trigger": "attribute",
+        "selector": ":popover-open"
+      },
+      {
+        "name": "hidden",
+        "trigger": "attribute",
+        "selector": "[hidden]"
+      }
+    ],
+    "accessibility": {
+      "apg": "landmarks",
+      "role": "navigation",
+      "keyboard": [
+        {
+          "keys": "Tab, Enter",
+          "action": "Bölimga ötadi"
+        },
+        {
+          "keys": "Enter / Böşliq",
+          "action": "«Yana» varağini oçadi"
+        },
+        {
+          "keys": "Esc",
+          "action": "Varaqni yopadi"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-brand-solid",
+      "--fx-bg-brand-subtle",
+      "--fx-bg-muted",
+      "--fx-bg-muted-hover",
+      "--fx-bg-surface",
+      "--fx-border-color-focus",
+      "--fx-control-h-md",
+      "--fx-ease-standard",
+      "--fx-font-size-xs",
+      "--fx-font-weight-medium",
+      "--fx-font-weight-semibold",
+      "--fx-motion-fast",
+      "--fx-radius-circle",
+      "--fx-radius-pill",
+      "--fx-shadow-lg",
+      "--fx-shadow-md",
+      "--fx-size-icon-md",
+      "--fx-space-1",
+      "--fx-space-12",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-text-brand",
+      "--fx-text-on-brand",
+      "--fx-text-primary",
+      "--fx-text-secondary",
+      "--fx-z-sticky"
+    ],
+    "since": "0.209.0",
+    "updated": "0.209.0",
+    "changes": [
+      {
+        "version": "0.209.0",
+        "date": "2026-11-22",
+        "items": [
+          {
+            "type": "new",
+            "text": "fx-tabbar — telefonda pastdan suzib turgan şisha kapsula: band — ikon ustida yorliq, tanlangani brend tusidagi pill va töldirilgan ikon, son belgisi (.fx-tabbar__count), asosiy harakat — brend doira (data-primary), «Yana» varağı JS'siz (popover). Kompyuterda yaşirin, sahifa oxiri va toast kapsula ostida qolmaydi; Telegram Mini App içida data-fx-tma-yashir bilan yaşiriladi."
+          }
+        ]
+      }
+    ]
+  }
+}

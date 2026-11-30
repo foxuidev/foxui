@@ -1,0 +1,38 @@
+@layer fx.components {
+  
+  .fx-toggletip { display: inline-flex; vertical-align: middle; }
+  .fx-toggletip__btn {
+    display: inline-grid;
+    place-items: center;
+    inline-size: var(--fx-size-min-target);
+    block-size: var(--fx-size-min-target);
+    padding: 0;
+    border: 0;
+    border-radius: var(--fx-radius-circle);
+    background: transparent;
+    color: var(--fx-text-tertiary);
+    font: inherit;
+    cursor: pointer;
+    transition: color var(--fx-motion-fast) var(--fx-ease-standard), background-color var(--fx-motion-fast) var(--fx-ease-standard);
+  }
+  .fx-toggletip__btn::before {
+    content: "i";
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    inline-size: var(--fx-size-icon-md);
+    block-size: var(--fx-size-icon-md);
+    border: var(--fx-border-width-default) solid currentColor;
+    border-radius: var(--fx-radius-circle);
+    font-size: var(--fx-font-size-xs);
+    font-weight: var(--fx-font-weight-semibold);
+    font-style: italic;
+    line-height: 1;
+  }
+  .fx-toggletip[data-kind="help"] > .fx-toggletip__btn::before { content: "?"; font-style: normal; }
+  .fx-toggletip__btn:hover, .fx-toggletip__btn[aria-expanded="true"] { color: var(--fx-text-primary); background: var(--fx-bg-muted); }
+  .fx-toggletip__btn:active { scale: var(--fx-motion-press); }
+  .fx-toggletip__btn:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); }
+  .fx-toggletip__content { max-inline-size: min(100vw - var(--fx-space-8), calc(var(--fx-popover-width) * 0.85)); padding: var(--fx-space-3) var(--fx-space-4); line-height: 1.5; }
+  .fx-toggletip__content a { color: var(--fx-text-brand); }
+}

@@ -1,0 +1,177 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sources",
+  "type": "registry:style",
+  "title": "Manbalar va iqtibos",
+  "description": "Matn ichida [1] iqtibos pill'i — ustiga kelinsa yoki fokus tushsa manba kartasi (sayt, sarlavha, parcha) chiqadi; javob oxirida yigʻiladigan manbalar roʻyxati. Pill roʻyxatdagi manbaga havola (:target ajratadi).",
+  "files": [
+    {
+      "path": "foxui/sources.css",
+      "type": "registry:file",
+      "target": "foxui/sources.css",
+      "content": "@layer fx.components {\n  \n  .fx-cite { position: relative; display: inline-block; vertical-align: baseline; }\n  .fx-cite__pill { display: inline-flex; align-items: center; justify-content: center; min-inline-size: 1.5em; padding-inline: var(--fx-space-1); border-radius: var(--fx-radius-circle); background: var(--fx-bg-muted); color: var(--fx-text-secondary); font-size: var(--fx-font-size-xs); font-variant-numeric: tabular-nums; line-height: 1.5; text-decoration: none; transition: background-color var(--fx-motion-fast) var(--fx-ease-standard), color var(--fx-motion-fast) var(--fx-ease-standard); }\n  .fx-cite__pill:hover, .fx-cite:focus-within .fx-cite__pill { background: var(--fx-bg-brand-subtle); color: var(--fx-text-brand); }\n  .fx-cite__pill:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-default); }\n  .fx-cite__card { position: absolute; inset-block-start: 100%; inset-inline-start: 0; z-index: 2; display: grid; gap: var(--fx-space-1); inline-size: max-content; max-inline-size: calc(var(--fx-space-12) * 6); margin-block-start: var(--fx-space-2); padding: var(--fx-space-3); border: var(--fx-border-width-default) solid var(--fx-border-color-surface); border-radius: var(--fx-radius-overlay); background: var(--fx-bg-surface); box-shadow: var(--fx-shadow-lg); color: var(--fx-text-primary); font-size: var(--fx-font-size-sm); line-height: 1.4; opacity: 0; visibility: hidden; translate: 0 calc(var(--fx-motion-shift-sm) * -1); transition: opacity var(--fx-motion-exit-fast) var(--fx-ease-exit), translate var(--fx-motion-exit-fast) var(--fx-ease-exit), visibility var(--fx-motion-exit-fast) allow-discrete; }\n  .fx-cite__card::before { content: \"\"; position: absolute; inset-inline: 0; inset-block-end: 100%; block-size: var(--fx-space-2); }\n  .fx-cite:is(:hover, :focus-within) .fx-cite__card { opacity: 1; visibility: visible; translate: 0 0; transition-duration: var(--fx-motion-base); transition-timing-function: var(--fx-ease-enter); }\n  .fx-cite__site { display: flex; align-items: center; gap: var(--fx-space-2); color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); }\n  .fx-cite__fav, .fx-sources__fav { flex: none; display: inline-grid; place-items: center; inline-size: var(--fx-size-icon-md); block-size: var(--fx-size-icon-md); border-radius: var(--fx-radius-circle); background: var(--fx-bg-brand-subtle); color: var(--fx-text-brand); font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-semibold); line-height: 1; }\n  .fx-cite__title { font-weight: var(--fx-font-weight-medium); }\n  .fx-cite__snippet { color: var(--fx-text-secondary); font-size: var(--fx-font-size-xs); }\n\n  .fx-sources { font-size: var(--fx-font-size-sm); }\n  .fx-sources > summary { display: inline-flex; align-items: center; gap: var(--fx-space-2); padding: var(--fx-space-1) var(--fx-space-3) var(--fx-space-1) var(--fx-space-2); border: var(--fx-border-width-default) solid var(--fx-border-color-default); border-radius: var(--fx-radius-circle); list-style: none; color: var(--fx-text-secondary); cursor: pointer; user-select: none; transition: background-color var(--fx-motion-fast) var(--fx-ease-standard); }\n  .fx-sources > summary::-webkit-details-marker { display: none; }\n  .fx-sources > summary:hover { background: var(--fx-bg-subtle); color: var(--fx-text-primary); }\n  .fx-sources > summary:active { background: var(--fx-bg-muted); }\n  .fx-sources > summary:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-default); }\n  .fx-sources__stack { display: inline-flex; }\n  .fx-sources__stack > .fx-sources__fav + .fx-sources__fav { margin-inline-start: calc(var(--fx-space-1) * -1); }\n  .fx-sources__stack > .fx-sources__fav { border: var(--fx-border-width-focus) solid var(--fx-bg-surface); box-sizing: content-box; }\n  .fx-sources__chev { inline-size: var(--fx-size-icon-sm); block-size: var(--fx-size-icon-sm); fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: rotate var(--fx-motion-base) var(--fx-ease-standard); }\n  .fx-sources[open] .fx-sources__chev { rotate: 90deg; }\n  .fx-sources__list { display: grid; gap: var(--fx-space-1); margin: var(--fx-space-2) 0 0; padding: 0; list-style: none; }\n  .fx-sources__item { display: grid; grid-template-columns: var(--fx-size-icon-md) minmax(0, 1fr) auto; align-items: baseline; gap: var(--fx-space-3); padding: var(--fx-space-2) var(--fx-space-3); border-radius: var(--fx-radius-control); }\n  .fx-sources__item:target { background: var(--fx-bg-brand-subtle); }\n  .fx-sources__num { color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); font-variant-numeric: tabular-nums; }\n  .fx-sources__item > a { overflow: hidden; color: var(--fx-text-primary); text-overflow: ellipsis; white-space: nowrap; }\n  .fx-sources__domain { color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); }\n  @media (prefers-reduced-motion: reduce) { .fx-cite__card { translate: 0 0; } }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "beta",
+    "example": "<p>Oktabr tuşumi 12,4 % ösdi<span class=\"fx-cite\"><a class=\"fx-cite__pill\" href=\"#src-1\" aria-describedby=\"cite-1\">1</a><span class=\"fx-cite__card\" id=\"cite-1\" role=\"tooltip\"><span class=\"fx-cite__site\"><span class=\"fx-cite__fav\" aria-hidden=\"true\">M</span>moliya.example.uz</span><span class=\"fx-cite__title\">Oktabr oyi savdo hisoboti</span><span class=\"fx-cite__snippet\">Onlayn kanal uluşi 38 % ga yetdi…</span></span></span>, asosiy hissa onlayn kanaldan<span class=\"fx-cite\"><a class=\"fx-cite__pill\" href=\"#src-2\" aria-describedby=\"cite-2\">2</a><span class=\"fx-cite__card\" id=\"cite-2\" role=\"tooltip\"><span class=\"fx-cite__site\"><span class=\"fx-cite__fav\" aria-hidden=\"true\">S</span>statistika.example.uz</span><span class=\"fx-cite__title\">Elektron savdo: çoraklik şarh</span></span></span>.</p>\n<details class=\"fx-sources\">\n  <summary>Manbalar <span class=\"fx-sources__stack\"><span class=\"fx-sources__fav\" aria-hidden=\"true\">M</span><span class=\"fx-sources__fav\" aria-hidden=\"true\">S</span></span> 2 ta <svg data-fx-icon=\"chev\" class=\"fx-sources__chev\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M9 6l6 6-6 6\"/></svg></summary>\n  <ol class=\"fx-sources__list\">\n    <li class=\"fx-sources__item\" id=\"src-1\"><span class=\"fx-sources__num\">1</span><a href=\"#src-1\">Oktabr oyi savdo hisoboti</a><span class=\"fx-sources__domain\">moliya.example.uz</span></li>\n    <li class=\"fx-sources__item\" id=\"src-2\"><span class=\"fx-sources__num\">2</span><a href=\"#src-2\">Elektron savdo: çoraklik şarh</a><span class=\"fx-sources__domain\">statistika.example.uz</span></li>\n  </ol>\n</details>",
+    "dont": [
+      "Iqtibosni raqamsiz qoldirmang — [1] röyxatdagi manbaga mos kelsin.",
+      "Kartani faqat hoverga boğlamang — fokus ham oçişi şart (şunday qilingan).",
+      "Soxta manba keltirmang: karta haqiqiy sarlavha va saytdan iborat."
+    ],
+    "a11y": "Pill — oddiy havola, karta aria-describedby bilan boğlangan role=\"tooltip\" matni; hover va fokus oçadi. Manbalar röyxati — <details> + <ol>. Favicon aria-hidden, sayt nomi matn bilan.",
+    "qisqa": "Iqtibos qaysi manbadan olinganini körsatadi va javob oxirida manbalarni bir joyga yiğadi.",
+    "category": "display",
+    "layer": "molecule",
+    "implementation": "css",
+    "whenToUse": [
+      "AI javobidagi tasdiqlanadigan faktlarga manba beriş."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Oddiy havola",
+        "use": "link"
+      },
+      {
+        "text": "Qisqa izoh/tuşuntiriş",
+        "use": "tip"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "cite",
+        "selector": ".fx-cite",
+        "required": true
+      },
+      {
+        "part": "pill",
+        "selector": ".fx-cite__pill",
+        "required": true
+      },
+      {
+        "part": "card",
+        "selector": ".fx-cite__card"
+      },
+      {
+        "part": "site",
+        "selector": ".fx-cite__site"
+      },
+      {
+        "part": "favicon",
+        "selector": ".fx-cite__fav"
+      },
+      {
+        "part": "title",
+        "selector": ".fx-cite__title"
+      },
+      {
+        "part": "snippet",
+        "selector": ".fx-cite__snippet"
+      },
+      {
+        "part": "sources",
+        "selector": ".fx-sources"
+      },
+      {
+        "part": "stack",
+        "selector": ".fx-sources__stack"
+      },
+      {
+        "part": "list",
+        "selector": ".fx-sources__list"
+      },
+      {
+        "part": "item",
+        "selector": ".fx-sources__item"
+      },
+      {
+        "part": "domain",
+        "selector": ".fx-sources__domain"
+      }
+    ],
+    "options": {},
+    "states": [
+      {
+        "name": "target",
+        "trigger": "interaction",
+        "selector": ":target"
+      },
+      {
+        "name": "hover",
+        "trigger": "interaction",
+        "selector": ":hover"
+      },
+      {
+        "name": "focus",
+        "trigger": "interaction",
+        "selector": ":focus-within"
+      }
+    ],
+    "accessibility": {
+      "apg": "disclosure",
+      "role": null,
+      "keyboard": [
+        {
+          "keys": "Tab",
+          "action": "Iqtibos pill'iga — karta oçiladi"
+        },
+        {
+          "keys": "Enter",
+          "action": "Manbaga ötadi"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-brand-subtle",
+      "--fx-bg-muted",
+      "--fx-bg-subtle",
+      "--fx-bg-surface",
+      "--fx-border-color-default",
+      "--fx-border-color-focus",
+      "--fx-border-color-surface",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-ease-enter",
+      "--fx-ease-exit",
+      "--fx-ease-standard",
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-font-weight-medium",
+      "--fx-font-weight-semibold",
+      "--fx-motion-base",
+      "--fx-motion-exit-fast",
+      "--fx-motion-fast",
+      "--fx-motion-shift-sm",
+      "--fx-radius-circle",
+      "--fx-radius-control",
+      "--fx-radius-overlay",
+      "--fx-shadow-lg",
+      "--fx-size-icon-md",
+      "--fx-size-icon-sm",
+      "--fx-space-1",
+      "--fx-space-12",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-text-brand",
+      "--fx-text-primary",
+      "--fx-text-secondary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.23.0",
+    "updated": "0.23.0",
+    "changes": [
+      {
+        "version": "0.23.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Manbalar va iqtibos"
+          }
+        ]
+      }
+    ]
+  }
+}

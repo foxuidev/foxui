@@ -1,0 +1,131 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toc",
+  "type": "registry:style",
+  "title": "Mundarija",
+  "description": "Uzun sahifaning yon mundarijasi (#87): sarlavhalarga havolalar, hozir körinayotgan bölim aria-current=\"location\" bilan belgilanadi (IntersectionObserver). Havola bosilsa tekis siljiydi (reduced-motion'da bir zumda). 2 daraja (h2/h3).",
+  "files": [
+    {
+      "path": "foxui/toc.css",
+      "type": "registry:file",
+      "target": "foxui/toc.css",
+      "content": "@layer fx.components {\n  \n  .fx-toc { position: sticky; inset-block-start: calc(var(--fx-size-topbar) + var(--fx-space-4)); display: grid; gap: var(--fx-space-2); max-block-size: calc(100dvh - var(--fx-size-topbar) - var(--fx-space-8)); overflow: auto; font-size: var(--fx-font-size-sm); }\n  .fx-toc__title { margin: 0; color: var(--fx-text-primary); font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-semibold); }\n  .fx-toc__list { display: grid; margin: 0; padding: 0; list-style: none; border-inline-start: var(--fx-border-width-default) solid var(--fx-border-color-default); }\n  .fx-toc__link { position: relative; display: block; padding: var(--fx-space-1) var(--fx-space-3); color: var(--fx-text-secondary); text-decoration: none; border-radius: var(--fx-radius-badge); transition: color var(--fx-motion-fast) var(--fx-ease-standard); }\n  .fx-toc__link[data-depth=\"3\"] { padding-inline-start: var(--fx-space-6); }\n  .fx-toc__link:hover { color: var(--fx-text-primary); }\n  .fx-toc__link::before { content: \"\"; position: absolute; inset-block: 0; inset-inline-start: calc(var(--fx-border-width-focus) * -1); inline-size: var(--fx-border-width-focus); border-radius: var(--fx-border-width-focus); background: transparent; transition: background-color var(--fx-motion-base) var(--fx-ease-standard); }\n  .fx-toc__link[aria-current=\"location\"] { color: var(--fx-text-brand); font-weight: var(--fx-font-weight-medium); }\n  .fx-toc__link[aria-current=\"location\"]::before { background: var(--fx-bg-brand-solid); }\n  .fx-toc__link:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: calc(var(--fx-border-width-focus) * -1); }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div style=\"display:grid;grid-template-columns:minmax(0,11rem) minmax(0,1fr);gap:var(--fx-space-6);align-items:start;inline-size:100%\">\n<nav class=\"fx-toc\" aria-label=\"Sahifa mundarijasi\" data-fx-toc>\n  <p class=\"fx-toc__title\">Şu sahifada</p>\n  <ul class=\"fx-toc__list\">\n    <li><a class=\"fx-toc__link\" href=\"#toc-kirish\">Kiriş</a></li>\n    <li><a class=\"fx-toc__link\" href=\"#toc-ornatish\">Örnatiş</a></li>\n    <li><a class=\"fx-toc__link\" data-depth=\"3\" href=\"#toc-npm\">npm orqali</a></li>\n    <li><a class=\"fx-toc__link\" href=\"#toc-sozlash\">Sozlaş</a></li>\n  </ul>\n</nav>\n<div>\n<h2 id=\"toc-kirish\">Kiriş</h2><p>Matn.</p>\n<h2 id=\"toc-ornatish\">Örnatiş</h2><p>Matn.</p>\n<h3 id=\"toc-npm\">npm orqali</h3><p>Matn.</p>\n<h2 id=\"toc-sozlash\">Sozlaş</h2><p>Matn.</p>\n</div>\n</div>",
+    "dont": [
+      "3 darajadan çuqur mundarija qilmang.",
+      "Mundarijani qisqa (bir ekranlik) sahifaga qöymang.",
+      "Faol bölimni faqat rang bilan bildirmang — çiziq va qalin şrift ham bor."
+    ],
+    "a11y": "<nav aria-label>; faol havola aria-current=\"location\"; havolalar oddiy <a href=\"#id\"> — JS'siz ham işlaydi.",
+    "qisqa": "Uzun sahifadagi bölimlarga ötkazadi va ayni paytda qaysi bölim öqilayotganini körsatadi.",
+    "category": "navigation",
+    "layer": "compound",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Hujjat, maqola, uzun sozlamalar sahifasi."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Bir neçta sahifa orasida",
+        "use": "nav"
+      },
+      {
+        "text": "Bir sahifadagi paneldagi bölimlar",
+        "use": "tabs"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-toc",
+        "required": true
+      },
+      {
+        "part": "title",
+        "selector": ".fx-toc__title"
+      },
+      {
+        "part": "list",
+        "selector": ".fx-toc__list",
+        "required": true
+      },
+      {
+        "part": "link",
+        "selector": ".fx-toc__link",
+        "required": true
+      }
+    ],
+    "options": {},
+    "states": [
+      {
+        "name": "active",
+        "trigger": "attribute",
+        "selector": "[aria-current=\"location\"]"
+      },
+      {
+        "name": "hover",
+        "trigger": "interaction",
+        "selector": ":hover"
+      },
+      {
+        "name": "focus",
+        "trigger": "interaction",
+        "selector": ":focus-visible"
+      }
+    ],
+    "accessibility": {
+      "apg": "landmarks",
+      "role": "navigation",
+      "keyboard": [
+        {
+          "keys": "Tab, Enter",
+          "action": "Bölimga siljiydi"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-brand-solid",
+      "--fx-border-color-default",
+      "--fx-border-color-focus",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-ease-standard",
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-font-weight-medium",
+      "--fx-font-weight-semibold",
+      "--fx-motion-base",
+      "--fx-motion-fast",
+      "--fx-radius-badge",
+      "--fx-size-topbar",
+      "--fx-space-1",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-space-6",
+      "--fx-space-8",
+      "--fx-text-brand",
+      "--fx-text-primary",
+      "--fx-text-secondary"
+    ],
+    "since": "0.23.0",
+    "updated": "0.23.0",
+    "changes": [
+      {
+        "version": "0.23.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Mundarija: scroll-spy"
+          }
+        ]
+      }
+    ]
+  }
+}

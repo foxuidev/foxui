@@ -1,0 +1,20 @@
+{
+  "$description": "Pro komponentlar nomi — kodi bu paketda yöq; litsenziya kaliti bilan: https://foxui.dev/narxlar/",
+  "components": [
+    "board",
+    "datagrid",
+    "editor",
+    "flowchart",
+    "gantt",
+    "globe",
+    "globus",
+    "graph",
+    "imagecrop",
+    "import",
+    "orgchart",
+    "schedule",
+    "signature",
+    "treegrid",
+    "virtuallist"
+  ]
+}

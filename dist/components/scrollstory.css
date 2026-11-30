@@ -1,0 +1,79 @@
+@layer fx.components {
+  
+  .fx-scrollstory {
+    --_top: var(--fx-space-12);
+    container-type: inline-size;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--fx-space-12) * 7)), 1fr));
+    gap: var(--fx-space-10);
+    align-items: start;
+  }
+  .fx-scrollstory__steps { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; border-inline-start: var(--fx-border-width-focus) solid var(--fx-border-color-default); }
+  .fx-scrollstory__step {
+    position: relative;
+    display: grid;
+    gap: var(--fx-space-2);
+    align-content: center;
+    min-block-size: 70vh;
+    padding-block: var(--fx-space-6);
+    padding-inline-start: var(--fx-space-6);
+    color: var(--fx-text-tertiary);
+    transition: color var(--fx-motion-base) var(--fx-ease-standard);
+  }
+  .fx-scrollstory__step:first-child { min-block-size: 50vh; align-content: start; }
+  .fx-scrollstory__step:last-child { min-block-size: 50vh; }
+  
+  .fx-scrollstory__step::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: calc(var(--fx-border-width-focus) * -1);
+    inline-size: var(--fx-border-width-focus);
+    background: var(--fx-bg-brand-solid);
+    transform-origin: top;
+    scale: 1 0;
+    transition: scale var(--fx-motion-slow) var(--fx-ease-emphasized);
+  }
+  .fx-scrollstory__step[data-active] { color: var(--fx-text-secondary); }
+  .fx-scrollstory__step[data-active]::before { scale: 1 1; }
+  .fx-scrollstory__step[data-active] .fx-scrollstory__title { color: var(--fx-text-primary); }
+  .fx-scrollstory__kicker { margin: 0; font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-semibold); letter-spacing: 0.06em; text-transform: uppercase; color: var(--fx-text-brand); }
+  .fx-scrollstory__title { margin: 0; font-size: var(--fx-font-size-xl); font-weight: var(--fx-font-weight-semibold); line-height: var(--fx-line-height-tight); color: inherit; transition: color var(--fx-motion-base) var(--fx-ease-standard); }
+  .fx-scrollstory__text { margin: 0; max-inline-size: 38ch; }
+
+  
+  .fx-scrollstory__media {
+    position: sticky;
+    inset-block-start: var(--_top);
+    display: grid;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border: var(--fx-border-width-default) solid var(--fx-border-color-surface);
+    border-radius: var(--fx-radius-surface);
+    background: var(--fx-bg-subtle);
+    box-shadow: var(--fx-shadow-md);
+  }
+  .fx-scrollstory__panel {
+    grid-area: 1 / 1;
+    min-inline-size: 0;
+    opacity: 0;
+    scale: calc(1 + (1 - var(--fx-motion-scale-enter)) / 2);
+    filter: blur(calc(var(--fx-space-2) * var(--fx-knob-motion)));
+    visibility: hidden;
+    transition: opacity var(--fx-motion-slow) var(--fx-ease-standard), scale var(--fx-motion-slow) var(--fx-ease-emphasized), filter var(--fx-motion-slow) var(--fx-ease-standard), visibility var(--fx-motion-slow) var(--fx-ease-standard);
+  }
+  .fx-scrollstory__panel[data-active],
+  .fx-scrollstory:not([data-fx-ready~="scrollstory"]) .fx-scrollstory__panel:first-child {
+    opacity: 1;
+    scale: 1;
+    filter: none;
+    visibility: visible;
+  }
+  
+  @container (inline-size < 42rem) {
+    .fx-scrollstory__media { grid-row: 1; inset-block-start: var(--fx-space-4); aspect-ratio: 16 / 9; z-index: 1; }
+    .fx-scrollstory__step { min-block-size: 45vh; }
+  }
+  .fx-scrollstory[data-media="start"] > .fx-scrollstory__media { order: -1; }
+  @media (forced-colors: active) { .fx-scrollstory__step[data-active]::before { background: Highlight; } }
+}

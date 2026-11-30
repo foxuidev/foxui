@@ -1,0 +1,125 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "masonry",
+  "type": "registry:style",
+  "title": "Masonry",
+  "description": "Balandligi har xil kartalar (skrinşot, fikr, maqola) ustunlarga ziç joylanadi (4.73). Brauzer CSS masonry'ni qöllasa (display: grid-lanes yoki grid-template-rows: masonry) — kartalar qator tartibida; aks holda zaxira — CSS ustunlar (tartib ustun böylab yuqoridan pastga). Ustun soni kenglikka qarab özi özgaradi (eng tor ~15rem), data-cols — yuqori çegara. JS kerak emas.",
+  "files": [
+    {
+      "path": "foxui/masonry.css",
+      "type": "registry:file",
+      "target": "foxui/masonry.css",
+      "content": "@layer fx.components {\n  \n  .fx-masonry {\n    --_cols: 4;\n    --_min: calc(var(--fx-space-12) * 5);\n    --_gap: var(--fx-space-4);\n    columns: var(--_cols) var(--_min);\n    column-gap: var(--_gap);\n    margin: 0;\n    padding: 0;\n    list-style: none;\n  }\n  .fx-masonry > * { break-inside: avoid; margin-block: 0 var(--_gap); }\n  .fx-masonry[data-cols=\"2\"] { --_cols: 2; }\n  .fx-masonry[data-cols=\"3\"] { --_cols: 3; }\n  .fx-masonry[data-cols=\"5\"] { --_cols: 5; }\n  .fx-masonry[data-gap=\"sm\"] { --_gap: var(--fx-space-2); }\n  .fx-masonry[data-gap=\"lg\"] { --_gap: var(--fx-space-6); }\n  .fx-masonry__item { display: block; overflow: hidden; border: var(--fx-border-width-default) solid var(--fx-border-color-surface); border-radius: var(--fx-radius-surface); background: var(--fx-bg-surface); }\n  .fx-masonry__item > img { display: block; inline-size: 100%; block-size: auto; }\n  .fx-masonry__body { display: grid; gap: var(--fx-space-1); padding: var(--fx-space-3) var(--fx-space-4); font-size: var(--fx-font-size-sm); }\n  .fx-masonry__meta { color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); }\n  @supports (grid-template-rows: masonry) {\n    .fx-masonry { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--_min)), 1fr)); grid-template-rows: masonry; gap: var(--_gap); columns: auto; }\n    .fx-masonry > * { margin: 0; }\n  }\n  @supports (display: grid-lanes) {\n    .fx-masonry { display: grid-lanes; grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--_min)), 1fr)); gap: var(--_gap); columns: auto; }\n    .fx-masonry > * { margin: 0; }\n  }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<ul class=\"fx-masonry\" data-cols=\"3\" aria-label=\"Portfolio: tayyor loyihalar\">\n  <li class=\"fx-masonry__item\"><img src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20600%20380%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22hsl(210%2070%25%2072%25)%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22hsl(240%2060%25%2042%25)%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22600%22%20height%3D%22380%22%20fill%3D%22url(%23g)%22%2F%3E%3Ctext%20x%3D%22300%22%20y%3D%22204%22%20font-family%3D%22sans-serif%22%20font-size%3D%2242%22%20text-anchor%3D%22middle%22%20fill%3D%22white%22%3Edashboard%3C%2Ftext%3E%3C%2Fsvg%3E\" alt=\"Ombor hisobi — ekran körinişi\" width=\"600\" height=\"380\" loading=\"lazy\"><div class=\"fx-masonry__body\"><strong>Ombor hisobi</strong><span class=\"fx-masonry__meta\">Inventar · 3 kun oldin</span></div></li>\n  <li class=\"fx-masonry__item\"><img src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20600%20250%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22hsl(30%2070%25%2072%25)%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22hsl(60%2060%25%2042%25)%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22600%22%20height%3D%22250%22%20fill%3D%22url(%23g)%22%2F%3E%3Ctext%20x%3D%22300%22%20y%3D%22139%22%20font-family%3D%22sans-serif%22%20font-size%3D%2228%22%20text-anchor%3D%22middle%22%20fill%3D%22white%22%3Ekassa%3C%2Ftext%3E%3C%2Fsvg%3E\" alt=\"Kassir ekrani — ekran körinişi\" width=\"600\" height=\"250\" loading=\"lazy\"><div class=\"fx-masonry__body\"><strong>Kassir ekrani</strong><span class=\"fx-masonry__meta\">POS · 1 hafta oldin</span></div></li>\n  <li class=\"fx-masonry__item\"><img src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20600%20460%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22hsl(160%2070%25%2072%25)%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22hsl(190%2060%25%2042%25)%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22600%22%20height%3D%22460%22%20fill%3D%22url(%23g)%22%2F%3E%3Ctext%20x%3D%22300%22%20y%3D%22244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2251%22%20text-anchor%3D%22middle%22%20fill%3D%22white%22%3Enavbat%3C%2Ftext%3E%3C%2Fsvg%3E\" alt=\"Klinika navbati — ekran körinişi\" width=\"600\" height=\"460\" loading=\"lazy\"><div class=\"fx-masonry__body\"><strong>Klinika navbati</strong><span class=\"fx-masonry__meta\">Helpdesk · bugun</span></div></li>\n  <li class=\"fx-masonry__item\"><img src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20600%20300%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22hsl(260%2070%25%2072%25)%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22hsl(290%2060%25%2042%25)%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22600%22%20height%3D%22300%22%20fill%3D%22url(%23g)%22%2F%3E%3Ctext%20x%3D%22300%22%20y%3D%22164%22%20font-family%3D%22sans-serif%22%20font-size%3D%2233%22%20text-anchor%3D%22middle%22%20fill%3D%22white%22%3Ejurnal%3C%2Ftext%3E%3C%2Fsvg%3E\" alt=\"Maktab jurnali — ekran körinişi\" width=\"600\" height=\"300\" loading=\"lazy\"><div class=\"fx-masonry__body\"><strong>Maktab jurnali</strong><span class=\"fx-masonry__meta\">LMS · keça</span></div></li>\n  <li class=\"fx-masonry__item\"><img src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20600%20420%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22hsl(120%2070%25%2072%25)%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22hsl(150%2060%25%2042%25)%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22600%22%20height%3D%22420%22%20fill%3D%22url(%23g)%22%2F%3E%3Ctext%20x%3D%22300%22%20y%3D%22224%22%20font-family%3D%22sans-serif%22%20font-size%3D%2247%22%20text-anchor%3D%22middle%22%20fill%3D%22white%22%3Exarita%3C%2Ftext%3E%3C%2Fsvg%3E\" alt=\"Yetkazib beriş — ekran körinişi\" width=\"600\" height=\"420\" loading=\"lazy\"><div class=\"fx-masonry__body\"><strong>Yetkazib beriş</strong><span class=\"fx-masonry__meta\">Logistika · 2 kun oldin</span></div></li>\n  <li class=\"fx-masonry__item\"><img src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20600%20280%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22hsl(340%2070%25%2072%25)%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22hsl(10%2060%25%2042%25)%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22600%22%20height%3D%22280%22%20fill%3D%22url(%23g)%22%2F%3E%3Ctext%20x%3D%22300%22%20y%3D%22154%22%20font-family%3D%22sans-serif%22%20font-size%3D%2231%22%20text-anchor%3D%22middle%22%20fill%3D%22white%22%3Efaktura%3C%2Ftext%3E%3C%2Fsvg%3E\" alt=\"Hisob-faktura — ekran körinişi\" width=\"600\" height=\"280\" loading=\"lazy\"><div class=\"fx-masonry__body\"><strong>Hisob-faktura</strong><span class=\"fx-masonry__meta\">ERP · bugun</span></div></li>\n  <li class=\"fx-masonry__item\"><img src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20600%20350%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22hsl(190%2070%25%2072%25)%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22hsl(220%2060%25%2042%25)%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22600%22%20height%3D%22350%22%20fill%3D%22url(%23g)%22%2F%3E%3Ctext%20x%3D%22300%22%20y%3D%22189%22%20font-family%3D%22sans-serif%22%20font-size%3D%2239%22%20text-anchor%3D%22middle%22%20fill%3D%22white%22%3ECRM%3C%2Ftext%3E%3C%2Fsvg%3E\" alt=\"Mijoz kartasi — ekran körinişi\" width=\"600\" height=\"350\" loading=\"lazy\"><div class=\"fx-masonry__body\"><strong>Mijoz kartasi</strong><span class=\"fx-masonry__meta\">CRM · 5 kun oldin</span></div></li>\n</ul>",
+    "dont": [
+      "Tartib muhim bölgan röyxat (yangiliklar lentasi, jadval) uçun işlatmang — zaxira rejimida köz ustun böylab yuradi.",
+      "Bir xil balandlikdagi kartalar uçun kerak emas — oddiy tör (fx-grid) yetarli.",
+      "Çeksiz yuklaşda yangi kartalar yuqoridagilarni siljitmasin — rasmga width/height bering."
+    ],
+    "a11y": "Oddiy röyxat (ul/li) — ekran öquvçi DOM tartibida öqiydi. Zaxira (multi-column) rejimida vizual tartib ustun böylab: kartalarni muhimligiga köra DOM'da tartiblang. Rasmga mazmunli alt, width/height (joy sakramasin).",
+    "qisqa": "Balandligi turli rasmlar yoki kartalarni ustunlarga böşliqni kamaytirib joylaydi.",
+    "category": "layout",
+    "layer": "primitive",
+    "implementation": "css",
+    "whenToUse": [
+      "Portfolio, skrinşotlar, mijozlar fikri, Pinterest kabi galereya — balandliklar har xil."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Bir xil kataklar yoki turli ölçamli xususiyatlar mozaikasi",
+        "use": "bento"
+      },
+      {
+        "text": "Rasm galereyasi bir xil nisbatda",
+        "use": "gallery"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-masonry",
+        "required": true
+      },
+      {
+        "part": "item",
+        "selector": ".fx-masonry__item"
+      },
+      {
+        "part": "body",
+        "selector": ".fx-masonry__body"
+      },
+      {
+        "part": "meta",
+        "selector": ".fx-masonry__meta"
+      }
+    ],
+    "options": {
+      "cols": {
+        "attr": "data-cols",
+        "default": "4",
+        "values": [
+          {
+            "value": "2"
+          },
+          {
+            "value": "3"
+          },
+          {
+            "value": "5"
+          }
+        ]
+      },
+      "gap": {
+        "attr": "data-gap",
+        "default": "md",
+        "values": [
+          {
+            "value": "sm"
+          },
+          {
+            "value": "lg"
+          }
+        ]
+      }
+    },
+    "states": [],
+    "accessibility": {
+      "role": "list",
+      "keyboard": []
+    },
+    "tokens": [
+      "--fx-bg-surface",
+      "--fx-border-color-surface",
+      "--fx-border-width-default",
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-radius-surface",
+      "--fx-space-1",
+      "--fx-space-12",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-space-6",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.29.0",
+    "updated": "0.29.0",
+    "changes": [
+      {
+        "version": "0.29.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "new",
+            "text": "Masonry — balandligi har xil kartalar ziç ustunlarda: CSS masonry (grid-lanes) yoki zaxira ustunlar, JS'siz."
+          }
+        ]
+      }
+    ]
+  }
+}

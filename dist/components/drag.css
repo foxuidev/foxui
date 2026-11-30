@@ -1,0 +1,28 @@
+@layer fx.components {
+  
+  [data-fx-drag] {
+    --fx-drag-x: 0px;
+    --fx-drag-y: 0px;
+    translate: var(--fx-drag-x) var(--fx-drag-y);
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: grab;
+    transition: translate var(--fx-motion-slow) var(--fx-ease-bounce), opacity var(--fx-motion-base) var(--fx-ease-standard), scale var(--fx-motion-fast) var(--fx-ease-standard), box-shadow var(--fx-motion-fast) var(--fx-ease-standard);
+  }
+  [data-fx-drag][data-axis="y"] { touch-action: pan-x; }
+  [data-fx-drag][data-axis="both"] { touch-action: none; }
+  [data-fx-drag]:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); }
+  
+  [data-fx-drag][data-dragging] { cursor: grabbing; transition: scale var(--fx-motion-fast) var(--fx-ease-standard), box-shadow var(--fx-motion-fast) var(--fx-ease-standard); scale: calc(1 + (1 - var(--fx-motion-press)) / 1.5); box-shadow: var(--fx-shadow-lg); }
+  
+  [data-fx-drag][data-phase="glide"] { transition: translate var(--fx-motion-base) var(--fx-ease-enter); }
+  
+  [data-fx-drag][data-phase="dismiss"] { opacity: 0; transition: translate var(--fx-motion-base) var(--fx-ease-exit), opacity var(--fx-motion-base) var(--fx-ease-exit); pointer-events: none; }
+  
+  [data-fx-drag][data-release="dismiss"][data-armed] { opacity: 0.6; }
+  [data-fx-drag][data-spring="soft"] { transition-timing-function: var(--fx-ease-spring); }
+  
+  .fx-drag-stack { display: grid; gap: var(--fx-space-3); margin: 0; padding: 0; list-style: none; overflow-x: clip; }
+  @media (forced-colors: active) { [data-fx-drag][data-dragging] { outline: var(--fx-border-width-focus) solid Highlight; } }
+}

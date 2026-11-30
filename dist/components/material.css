@@ -1,0 +1,26 @@
+@layer fx.components {
+  
+  [data-fx-material^="glass"] { --fx-glass-alpha: 76%; --fx-glass-blur: var(--fx-space-5); --fx-glass-sat: 1.6; }
+  [data-fx-material="glass-weak"] { --fx-glass-alpha: 88%; --fx-glass-blur: var(--fx-space-3); --fx-glass-sat: 1.3; }
+  [data-fx-material="glass-strong"] { --fx-glass-alpha: 64%; --fx-glass-blur: var(--fx-space-8); --fx-glass-sat: 1.8; }
+  [data-fx-material^="glass"] :is(.fx-popover, .fx-menu, .fx-dialog, .fx-sheet, .fx-command, .fx-hovercard) {
+    background-color: color-mix(in oklab, var(--fx-bg-surface) var(--fx-glass-alpha), transparent);
+    backdrop-filter: blur(var(--fx-glass-blur)) saturate(var(--fx-glass-sat));
+    border-color: color-mix(in oklab, var(--fx-border-color-surface) 60%, color-mix(in oklab, var(--fx-color-white) 40%, transparent));
+  }
+  [data-fx-material^="glass"] :is(.fx-shell__top, .fx-site-header) {
+    background-color: color-mix(in oklab, var(--fx-bg-page) calc(var(--fx-glass-alpha) - 6%), transparent);
+    backdrop-filter: blur(var(--fx-glass-blur)) saturate(var(--fx-glass-sat));
+  }
+  
+  [data-fx-material^="glass"] :is(.fx-popover, .fx-menu, .fx-dialog, .fx-sheet, .fx-command, .fx-hovercard) { border-block-start-color: color-mix(in oklab, var(--fx-color-white) 55%, var(--fx-border-color-surface)); }
+  [data-fx-scheme="dark"][data-fx-material^="glass"] :is(.fx-popover, .fx-menu, .fx-dialog, .fx-sheet, .fx-command, .fx-hovercard),
+  [data-fx-scheme="dark"] [data-fx-material^="glass"] :is(.fx-popover, .fx-menu, .fx-dialog, .fx-sheet, .fx-command, .fx-hovercard) { border-block-start-color: color-mix(in oklab, var(--fx-color-white) 18%, var(--fx-border-color-surface)); }
+  
+  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) { [data-fx-material^="glass"] { --fx-glass-alpha: 100%; --fx-glass-blur: 0; --fx-glass-sat: 1; } }
+  [data-fx-material^="glass"][data-fx-motion="none"], [data-fx-motion="none"] [data-fx-material^="glass"] { --fx-glass-alpha: 100%; --fx-glass-blur: 0; --fx-glass-sat: 1; }
+  @supports not (backdrop-filter: blur(1px)) { [data-fx-material^="glass"] { --fx-glass-alpha: 100%; } }
+  
+  .fx-material-demo [data-static] { position: static; display: grid; opacity: 1; scale: 1; translate: 0 0; }
+  .fx-material-demo { position: relative; display: grid; gap: var(--fx-space-4); padding: var(--fx-space-8); overflow: hidden; border-radius: var(--fx-radius-overlay); background: radial-gradient(40% 50% at 15% 25%, var(--fx-color-pastel-pink), transparent), radial-gradient(45% 55% at 85% 30%, var(--fx-color-pastel-blue), transparent), radial-gradient(50% 60% at 50% 95%, var(--fx-color-pastel-yellow), transparent), var(--fx-bg-page); }
+}

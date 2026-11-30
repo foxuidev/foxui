@@ -1,0 +1,201 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "emojipicker",
+  "type": "registry:style",
+  "title": "Emoji tanlagiç",
+  "description": "Emoji tanlaş paneli — töliq töplam (Unicode 18.0: 1 900+ emoji): qidiruv (özbekça va inglizça, yozuvdan mustaqil — «kulgi», «zör», «кулги»), 9 toifa + «Oxirgilar» (brauzerda saqlanadi), teri rangi tanlovi (uzoq bosiş yoki öng tugma; tanlangani eslab qolinadi). Ikki köriniş: `data-set=\"native\"` (standart — brauzerning öz emojisi, rasm yuklanmaydi) va `data-set=\"noto3d\"` (Noto 3D rasmlari — hamma qurilmada bir xil). Ma'lumot panel birinçi oçilganda yuklanadi (`<baza>/uz.json`, baza — eng yaqin `data-emoji-base`, standart `/emoji`); örnatiş — `npx foxui emoji`. Tanlanganda `fx-emoji-select` hodisasi; `data-target` bilan maydonning kursor örniga yoziladi. Odatda popover içida, telefonda `data-variant=\"sheet\"` (töliq enli varaq).",
+  "files": [
+    {
+      "path": "foxui/emojipicker.css",
+      "type": "registry:file",
+      "target": "foxui/emojipicker.css",
+      "content": "@layer fx.components {\n  \n  .fx-emojipicker { --fx-emojipicker-cols: 8; --fx-emojipicker-h: calc(var(--fx-popover-width) * 0.8); box-sizing: border-box; display: flex; flex-direction: column; gap: var(--fx-space-2); inline-size: min(100%, var(--fx-popover-width)); padding: var(--fx-space-3); border: var(--fx-border-width-default) solid var(--fx-border-color-surface); border-radius: var(--fx-radius-overlay); background: var(--fx-bg-surface); box-shadow: var(--fx-shadow-md); }\n  \n  .fx-emojipicker[popover] { margin: 0; border: var(--fx-border-width-default) solid var(--fx-border-color-surface); color: var(--fx-text-primary); box-shadow: var(--fx-shadow-lg); }\n  .fx-emojipicker[popover]:not(:popover-open) { display: none; }\n  \n  [data-fx-edge=\"hybrid\"] .fx-emojipicker[popover] { --fx-border-color-surface: var(--fx-border-color-default); }\n  .fx-emojipicker[data-variant=\"sheet\"] { --fx-emojipicker-h: 40dvh; inline-size: 100%; border: 0; border-radius: 0; box-shadow: none; }\n  .fx-emojipicker__search { inline-size: 100%; flex: none; }\n  .fx-emojipicker__tabs { flex: none; display: flex; gap: calc(var(--fx-space-1) / 2); padding-block-end: var(--fx-space-2); border-block-end: var(--fx-border-width-default) solid var(--fx-border-color-default); }\n  .fx-emojipicker__tab {\n    position: relative; flex: 1; min-inline-size: 0; display: grid; place-items: center; block-size: var(--fx-size-control-md); padding: 0; border: 0; border-radius: var(--fx-radius-nav);\n    background: transparent; color: var(--fx-text-tertiary); cursor: pointer; transition: background var(--fx-motion-fast) var(--fx-ease-standard), color var(--fx-motion-fast) var(--fx-ease-standard);\n  }\n  .fx-emojipicker__tab svg { inline-size: var(--fx-size-icon-lg); block-size: var(--fx-size-icon-lg); fill: currentColor; }\n  .fx-emojipicker__tab:hover { background: var(--fx-bg-muted); color: var(--fx-text-primary); }\n  .fx-emojipicker__tab:active { background: var(--fx-bg-pressed); }\n  .fx-emojipicker__tab[aria-selected=\"true\"] { background: var(--fx-bg-brand-subtle); color: var(--fx-text-brand); }\n  .fx-emojipicker__tab[aria-selected=\"true\"]::after { content: \"\"; position: absolute; inset-inline: 25%; inset-block-end: calc(var(--fx-space-1) / 2); block-size: var(--fx-border-width-focus); border-radius: var(--fx-radius-circle); background: var(--fx-bg-brand-solid); }\n  .fx-emojipicker__tab:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: calc(var(--fx-border-width-focus) * -1); }\n  .fx-emojipicker__panel { position: relative; display: grid; gap: var(--fx-space-2); align-content: start; flex: 0 1 var(--fx-emojipicker-h); min-block-size: 0; overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: thin; }\n  .fx-emojipicker__section { display: grid; gap: var(--fx-space-1); }\n  .fx-emojipicker__section[hidden] { display: none; }\n  .fx-emojipicker__label { position: sticky; inset-block-start: 0; z-index: var(--fx-z-raised); padding-block: calc(var(--fx-space-1) / 2); background: var(--fx-bg-surface); color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-medium); }\n  .fx-emojipicker__grid { display: grid; grid-template-columns: repeat(var(--fx-emojipicker-cols), minmax(0, 1fr)); gap: calc(var(--fx-space-1) / 2); align-content: start; }\n  .fx-emojipicker__emoji {\n    position: relative; display: grid; place-items: center; aspect-ratio: 1; min-inline-size: 0; padding: 0; border: 0; border-radius: var(--fx-radius-nav); background: transparent; color: inherit;\n    font-size: var(--fx-font-size-xl); line-height: 1; cursor: pointer; overflow: hidden; -webkit-touch-callout: none; user-select: none; touch-action: manipulation;\n    transition: background var(--fx-motion-fast) var(--fx-ease-standard), scale var(--fx-motion-instant) var(--fx-ease-standard);\n  }\n  .fx-emojipicker__emoji .fx-emoji { inline-size: 78%; block-size: auto; aspect-ratio: 1; margin: 0; vertical-align: middle; pointer-events: none; }\n  \n  .fx-emojipicker[data-set=\"noto3d\"] .fx-emojipicker__emoji { font-size: var(--fx-font-size-lg); }\n  .fx-emojipicker__emoji:hover { background: var(--fx-bg-muted); }\n  .fx-emojipicker__emoji:active { background: var(--fx-bg-pressed); scale: var(--fx-motion-press); }\n  .fx-emojipicker__emoji:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: calc(var(--fx-border-width-focus) * -1); }\n  \n  .fx-emojipicker__emoji[data-skin]::after { content: \"\"; position: absolute; inset-inline-end: calc(var(--fx-space-1) / 2); inset-block-end: calc(var(--fx-space-1) / 2); inline-size: calc(var(--fx-space-1) * 1.25); block-size: calc(var(--fx-space-1) * 1.25); background: var(--fx-text-tertiary); clip-path: polygon(100% 0, 100% 100%, 0 100%); opacity: 0.7; }\n  .fx-emojipicker__skins { position: fixed; inset: auto; margin: 0; padding: var(--fx-space-1); border: var(--fx-border-width-default) solid var(--fx-border-color-surface); border-radius: var(--fx-radius-overlay); background: var(--fx-bg-surface); color: inherit; box-shadow: var(--fx-shadow-md); gap: calc(var(--fx-space-1) / 2); }\n  .fx-emojipicker__skins:popover-open { display: flex; }\n  .fx-emojipicker__skins .fx-emojipicker__emoji { inline-size: var(--fx-size-control-md); }\n  .fx-emojipicker__skins .fx-emojipicker__emoji[aria-checked=\"true\"] { background: var(--fx-bg-brand-subtle); }\n  .fx-emojipicker__empty { padding: var(--fx-space-6) var(--fx-space-3); color: var(--fx-text-tertiary); font-size: var(--fx-font-size-sm); text-align: center; }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div class=\"fx-field\">\n  <label class=\"fx-label\" for=\"emoji-demo\">Xabar</label>\n  <input class=\"fx-input\" id=\"emoji-demo\" placeholder=\"Xabar yozing…\">\n</div>\n<div class=\"fx-emojipicker\" data-fx-emojipicker data-target=\"#emoji-demo\"></div>\n<div class=\"fx-emojipicker\" data-fx-emojipicker data-set=\"noto3d\" data-recent=\"0\" data-target=\"#emoji-demo\" aria-label=\"Emoji — Noto 3D\"></div>",
+    "dont": [
+      "Emoji bilan iş natijasini yolğiz bildirmang (✅ ning yonida söz ham bölsin).",
+      "Brend ikonlari örnida emoji işlatmang — `native` rejimda ular platformaga qarab har xil çiqadi.",
+      "Panelni sahifaga doimiy qöymang — `popover` içida, tugma bosilganda oçing.",
+      "`data-emoji-base` ga taşqi manzil yozmang — faqat öz saytingizdagi yöl (taşqi manzil rad etiladi)."
+    ],
+    "a11y": "Tablar role=\"tablist\" (← → Home End) — tanlangan toifaga ötkazadi, panel role=\"tabpanel\". Emoji tugmalari aria-label bilan (özbekça nomi), roving tabindex: ← → ↑ ↓ Home End. Teri rangi bor emojida aria-haspopup; oynaça Alt+↓, öng tugma (Shift+F10) yoki uzoq bosiş bilan oçiladi, içida ← →, Esc yopadi. Qidiruvdan ↓ röyxatga ötadi. Natija yöq yoki ma'lumot yuklanmasa — matn bilan xabar beriladi. Noto 3D rasmida alt — emoji belgisi.",
+    "qisqa": "Emojini toifa yoki nomi böyiça topib, xabarga qöşişga yordam beradi.",
+    "category": "input",
+    "layer": "compound",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Çat, izoh yoki reaktsiyaga emoji qöşiş."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Tez reaktsiya (3–5 ta)",
+        "use": "msgactions"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-emojipicker",
+        "required": true
+      },
+      {
+        "part": "search",
+        "selector": ".fx-emojipicker__search"
+      },
+      {
+        "part": "tabs",
+        "selector": ".fx-emojipicker__tabs"
+      },
+      {
+        "part": "tab",
+        "selector": ".fx-emojipicker__tab"
+      },
+      {
+        "part": "panel",
+        "selector": ".fx-emojipicker__panel"
+      },
+      {
+        "part": "section",
+        "selector": ".fx-emojipicker__section"
+      },
+      {
+        "part": "label",
+        "selector": ".fx-emojipicker__label"
+      },
+      {
+        "part": "grid",
+        "selector": ".fx-emojipicker__grid"
+      },
+      {
+        "part": "emoji",
+        "selector": ".fx-emojipicker__emoji"
+      },
+      {
+        "part": "empty",
+        "selector": ".fx-emojipicker__empty"
+      },
+      {
+        "part": "skins",
+        "selector": ".fx-emojipicker__skins"
+      }
+    ],
+    "options": {
+      "set": {
+        "attr": "data-set",
+        "default": "native",
+        "values": [
+          {
+            "value": "native"
+          },
+          {
+            "value": "noto3d"
+          }
+        ]
+      },
+      "variant": {
+        "attr": "data-variant",
+        "default": "popover",
+        "values": [
+          {
+            "value": "popover"
+          },
+          {
+            "value": "sheet"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "selected-tab",
+        "trigger": "attribute",
+        "selector": "[aria-selected=\"true\"]"
+      }
+    ],
+    "accessibility": {
+      "role": "tablist",
+      "keyboard": [
+        {
+          "keys": "← →",
+          "action": "Tablar yoki emojilar orasida"
+        },
+        {
+          "keys": "↑ ↓",
+          "action": "Emoji qatorlari orasida"
+        },
+        {
+          "keys": "Home, End",
+          "action": "Birinçi / oxirgi"
+        },
+        {
+          "keys": "Enter, Space",
+          "action": "Emoji tanlaydi"
+        },
+        {
+          "keys": "Alt+↓, Shift+F10",
+          "action": "Teri rangi oynaçasi"
+        }
+      ],
+      "aria": [
+        "Tab aria-selected, emoji aria-label, teri rangi bor emojida aria-haspopup=\"menu\"."
+      ]
+    },
+    "tokens": [
+      "--fx-bg-brand-solid",
+      "--fx-bg-brand-subtle",
+      "--fx-bg-muted",
+      "--fx-bg-pressed",
+      "--fx-bg-surface",
+      "--fx-border-color-default",
+      "--fx-border-color-focus",
+      "--fx-border-color-surface",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-ease-standard",
+      "--fx-emojipicker-cols",
+      "--fx-emojipicker-h",
+      "--fx-font-size-lg",
+      "--fx-font-size-sm",
+      "--fx-font-size-xl",
+      "--fx-font-size-xs",
+      "--fx-font-weight-medium",
+      "--fx-motion-fast",
+      "--fx-motion-instant",
+      "--fx-motion-press",
+      "--fx-popover-width",
+      "--fx-radius-circle",
+      "--fx-radius-nav",
+      "--fx-radius-overlay",
+      "--fx-shadow-lg",
+      "--fx-shadow-md",
+      "--fx-size-control-md",
+      "--fx-size-icon-lg",
+      "--fx-space-1",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-6",
+      "--fx-text-brand",
+      "--fx-text-primary",
+      "--fx-text-tertiary",
+      "--fx-z-raised"
+    ],
+    "since": "0.24.0",
+    "updated": "0.24.0",
+    "changes": [
+      {
+        "version": "0.24.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Emoji tanlagiç: qidiruv, toifalar, oxirgilar"
+          }
+        ]
+      }
+    ]
+  }
+}

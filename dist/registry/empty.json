@@ -1,0 +1,146 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "empty",
+  "type": "registry:style",
+  "title": "Böş holat",
+  "description": "Röyxat yoki jadvalda hali heç narsa yöq, qidiruv topmadi yoki yuklaşda xato: belgi, sarlavha, bitta qator izoh va keyingi qadam. Kengaytma: data-state=first|search|forbidden (xato bilan 4 tayyor holat), .fx-empty__art[data-size=sm|lg|illustration], .fx-empty__link.",
+  "files": [
+    {
+      "path": "foxui/empty.css",
+      "type": "registry:file",
+      "target": "foxui/empty.css",
+      "content": "@layer fx.components {\n  \n  .fx-empty { display: grid; justify-items: center; gap: var(--fx-space-3); padding: var(--fx-space-10) var(--fx-space-6); text-align: center; }\n  .fx-empty__art { display: grid; place-items: center; inline-size: var(--fx-space-12); block-size: var(--fx-space-12); border-radius: var(--fx-radius-surface); background: var(--fx-bg-muted); color: var(--fx-text-tertiary); }\n  .fx-empty__art > svg { inline-size: var(--fx-size-icon-lg); block-size: var(--fx-size-icon-lg); }\n  .fx-empty__title { margin: 0; font-size: var(--fx-font-size-md); font-weight: var(--fx-font-weight-semibold); color: var(--fx-text-primary); }\n  .fx-empty__text { margin: 0; max-inline-size: 42ch; font-size: var(--fx-font-size-sm); color: var(--fx-text-secondary); }\n  .fx-empty__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--fx-space-2); margin-block-start: var(--fx-space-2); }\n  .fx-empty[data-state=\"error\"] .fx-empty__art { background: var(--fx-bg-error-subtle); color: var(--fx-fg-error); }\n  .fx-empty[data-size=\"compact\"] { padding: var(--fx-space-6) var(--fx-space-4); gap: var(--fx-space-2); }\n  \n  .fx-empty[data-state=\"first\"] .fx-empty__art { background: var(--fx-bg-brand-subtle); color: var(--fx-text-brand); }\n  .fx-empty[data-state=\"forbidden\"] .fx-empty__art { background: var(--fx-bg-warning-subtle); color: var(--fx-fg-warning); }\n  .fx-empty[data-state=\"search\"] .fx-empty__art { background: var(--fx-bg-muted); color: var(--fx-text-secondary); }\n  .fx-empty__art[data-size=\"sm\"] { inline-size: var(--fx-space-8); block-size: var(--fx-space-8); }\n  .fx-empty__art[data-size=\"lg\"] { inline-size: calc(var(--fx-space-12) * 1.5); block-size: calc(var(--fx-space-12) * 1.5); }\n  .fx-empty__art[data-size=\"lg\"] > svg { inline-size: calc(var(--fx-size-icon-lg) * 1.5); block-size: calc(var(--fx-size-icon-lg) * 1.5); }\n  \n  .fx-empty__art[data-size=\"illustration\"] { inline-size: min(100%, calc(var(--fx-space-12) * 4)); block-size: auto; aspect-ratio: 4 / 3; background: transparent; }\n  .fx-empty__art[data-size=\"illustration\"] > :is(svg, img) { inline-size: 100%; block-size: 100%; object-fit: contain; }\n  .fx-empty__link { color: var(--fx-text-secondary); font-size: var(--fx-font-size-sm); text-decoration: underline; text-underline-offset: calc(var(--fx-space-1) * 0.75); border-radius: var(--fx-radius-badge); }\n  .fx-empty__link:hover { color: var(--fx-text-primary); }\n  .fx-empty__link:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div class=\"fx-empty\">\n  <div class=\"fx-empty__art\" aria-hidden=\"true\">∅</div>\n  <p class=\"fx-empty__title\">Hali ariza yöq</p>\n  <p class=\"fx-empty__text\">Saytdagi forma orqali kelgan arizalar şu yerda körinadi.</p>\n  <div class=\"fx-empty__actions\"><a class=\"fx-btn\" href=\"#\">Formani oçiş</a></div>\n</div>\n<div class=\"fx-empty\" data-state=\"error\" data-size=\"compact\">\n  <div class=\"fx-empty__art\" aria-hidden=\"true\">!</div>\n  <p class=\"fx-empty__title\">Yuklab bölmadi</p>\n  <p class=\"fx-empty__text\">Internetni tekşirib, qayta urinib köring.</p>\n  <div class=\"fx-empty__actions\"><button class=\"fx-btn\" data-size=\"sm\">Qayta uriniş</button></div>\n</div>\n<div class=\"fx-empty\" data-state=\"search\"><div class=\"fx-empty__art\" data-size=\"lg\" aria-hidden=\"true\">?</div><h3 class=\"fx-empty__title\">Heç narsa topilmadi</h3><p class=\"fx-empty__text\">Boşqa söz bilan qidiring.</p><a class=\"fx-empty__link\" href=\"#\">Filtrlarni tozalaş</a></div>",
+    "dont": [
+      "«Ma'lumot yöq» deb töxtamang — keyingi qadamni ayting."
+    ],
+    "a11y": "Belgi aria-hidden; sarlavha matnli.",
+    "qisqa": "Böş röyxat yoki natijasiz qidiruvda nima bölganini aytadi va keyingi qadamni taklif qiladi.",
+    "category": "feedback",
+    "layer": "molecule",
+    "implementation": "css",
+    "whenToUse": [
+      "Böş röyxat, topilmagan qidiruv, yuklaş xatosi."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Ma'lumot yuklanmoqda",
+        "use": "skeleton"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-empty",
+        "required": true
+      },
+      {
+        "part": "art",
+        "selector": ".fx-empty__art"
+      },
+      {
+        "part": "title",
+        "selector": ".fx-empty__title",
+        "required": true
+      },
+      {
+        "part": "text",
+        "selector": ".fx-empty__text"
+      },
+      {
+        "part": "actions",
+        "selector": ".fx-empty__actions"
+      },
+      {
+        "part": "link",
+        "selector": ".fx-empty__link"
+      }
+    ],
+    "options": {
+      "state": {
+        "attr": "data-state",
+        "default": "empty",
+        "values": [
+          {
+            "value": "empty"
+          },
+          {
+            "value": "error"
+          },
+          {
+            "value": "first"
+          },
+          {
+            "value": "search"
+          },
+          {
+            "value": "forbidden"
+          }
+        ]
+      },
+      "size": {
+        "attr": "data-size",
+        "default": "default",
+        "values": [
+          {
+            "value": "default"
+          },
+          {
+            "value": "compact"
+          }
+        ]
+      }
+    },
+    "states": [],
+    "accessibility": {
+      "keyboard": []
+    },
+    "tokens": [
+      "--fx-bg-brand-subtle",
+      "--fx-bg-error-subtle",
+      "--fx-bg-muted",
+      "--fx-bg-warning-subtle",
+      "--fx-border-color-focus",
+      "--fx-border-width-focus",
+      "--fx-fg-error",
+      "--fx-fg-warning",
+      "--fx-font-size-md",
+      "--fx-font-size-sm",
+      "--fx-font-weight-semibold",
+      "--fx-radius-badge",
+      "--fx-radius-surface",
+      "--fx-size-icon-lg",
+      "--fx-space-1",
+      "--fx-space-10",
+      "--fx-space-12",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-space-6",
+      "--fx-space-8",
+      "--fx-text-brand",
+      "--fx-text-primary",
+      "--fx-text-secondary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.10.0",
+    "updated": "0.10.0",
+    "changes": [
+      {
+        "version": "0.10.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Böş holat — belgi, sarlavha, izoh, keyingi qadam; xato holati"
+          }
+        ]
+      }
+    ]
+  }
+}

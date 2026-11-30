@@ -1,0 +1,216 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "interruption",
+  "type": "registry:style",
+  "title": "Interruption sahifasi",
+  "description": "Davom etişdan oldin biliş ŞART bölgan bitta muhim xabar sahifasi (4.198, GOV.UK «Interruption pages»): butun ekran (yoki katta blok) rangli panel — sarlavha, qisqa matn yoki 2–4 bandli röyxat, ixtiyoriy «Tuşundim» belgisi (required — forma özi tekşiradi, JS kerak emas) va bitta asosiy harakat: «Davom etiş» + ikkinçi darajali havola («Ortga», «Keyinroq»). Masalan: tölov qaytarilmasligi, tarif özgarişi oqibati, qonuniy talab, ma'lumot öçirilişidan oldin. data-tone: brand (standart — töq rangli panel), warning (ehtiyot — sariq fon, qalin çap çiziq), neutral. data-size: page (ekran balandligida, markazda) yoki block (sahifa içida).",
+  "files": [
+    {
+      "path": "foxui/interruption.css",
+      "type": "registry:file",
+      "target": "foxui/interruption.css",
+      "content": "@layer fx.components {\n  \n  .fx-interruption { display: grid; place-items: center; min-block-size: 100dvh; padding: var(--fx-space-6); background: var(--fx-bg-page); }\n  .fx-interruption[data-size=\"block\"] { min-block-size: auto; padding: 0; }\n  .fx-interruption__panel {\n    display: grid;\n    gap: var(--fx-space-5);\n    inline-size: 100%;\n    max-inline-size: calc(var(--fx-dialog-width) * 1.6);\n    box-sizing: border-box;\n    padding: var(--fx-space-12) var(--fx-space-10);\n    border-radius: var(--fx-radius-overlay);\n    background: var(--fx-bg-brand-solid);\n    color: var(--fx-text-on-brand);\n    animation: fx-fade-in var(--fx-motion-slow) var(--fx-ease-enter);\n  }\n  .fx-interruption__eyebrow { margin: 0; font-size: var(--fx-font-size-sm); font-weight: var(--fx-font-weight-semibold); }\n  .fx-interruption__title { margin: 0; font-family: var(--fx-font-family-display); font-size-adjust: var(--fx-font-adjust-display); font-size: var(--fx-font-size-display-sm); font-weight: var(--fx-font-weight-semibold); line-height: var(--fx-line-height-tight); letter-spacing: -0.02em; text-wrap: balance; }\n  .fx-interruption__title:focus { outline: none; }\n  .fx-interruption__body { display: grid; gap: var(--fx-space-3); font-size: var(--fx-font-size-lg); line-height: var(--fx-line-height-relaxed); }\n  .fx-interruption__body > * { margin: 0; }\n  .fx-interruption__body ul { display: grid; gap: var(--fx-space-2); padding-inline-start: var(--fx-space-6); }\n  .fx-interruption__body strong { font-weight: var(--fx-font-weight-semibold); }\n  .fx-interruption__ack { display: flex; align-items: flex-start; gap: var(--fx-space-3); padding: var(--fx-space-4); border-radius: var(--fx-radius-control); background: color-mix(in oklab, currentColor 10%, transparent); font-size: var(--fx-font-size-md); cursor: pointer; }\n  .fx-interruption__ack > input { flex: none; inline-size: var(--fx-size-checkbox); block-size: var(--fx-size-checkbox); margin: calc(var(--fx-space-1) / 2) 0 0; accent-color: currentColor; }\n  .fx-interruption__ack > input:focus-visible { outline: var(--fx-border-width-focus) solid currentColor; outline-offset: var(--fx-border-width-focus); }\n  .fx-interruption__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--fx-space-3) var(--fx-space-6); margin-block-start: var(--fx-space-2); }\n  \n  .fx-interruption__continue {\n    display: inline-flex;\n    align-items: center;\n    gap: var(--fx-space-2);\n    min-block-size: var(--fx-control-h-lg);\n    padding: 0 var(--fx-space-6);\n    border: 0;\n    border-radius: var(--fx-radius-control);\n    background: var(--fx-bg-surface);\n    color: var(--fx-text-primary);\n    font: inherit;\n    font-size: var(--fx-font-size-md);\n    font-weight: var(--fx-font-weight-semibold);\n    text-decoration: none;\n    cursor: pointer;\n    transition: translate var(--fx-motion-fast) var(--fx-ease-standard), scale var(--fx-motion-fast) var(--fx-ease-standard);\n  }\n  .fx-interruption__continue::after { content: \"→\"; transition: translate var(--fx-motion-fast) var(--fx-ease-standard); }\n  .fx-interruption__continue:hover::after { translate: var(--fx-motion-shift-sm) 0; }\n  .fx-interruption__continue:active { scale: var(--fx-motion-press); }\n  .fx-interruption__continue:focus-visible { outline: var(--fx-border-width-focus) solid currentColor; outline-offset: var(--fx-border-width-focus); box-shadow: var(--fx-shadow-md); }\n  .fx-interruption__secondary { color: inherit; font-size: var(--fx-font-size-md); text-underline-offset: 0.2em; }\n  .fx-interruption__secondary:focus-visible { outline: var(--fx-border-width-focus) solid currentColor; outline-offset: var(--fx-border-width-focus); border-radius: var(--fx-radius-badge); }\n  \n  .fx-interruption[data-tone=\"warning\"] .fx-interruption__panel { border-inline-start: var(--fx-space-2) solid var(--fx-fg-warning); background: var(--fx-bg-warning-subtle); color: var(--fx-text-primary); }\n  .fx-interruption[data-tone=\"warning\"] .fx-interruption__continue { background: var(--fx-bg-brand-solid); color: var(--fx-text-on-brand); }\n  .fx-interruption[data-tone=\"neutral\"] .fx-interruption__panel { border: var(--fx-border-width-default) solid var(--fx-border-color-surface); background: var(--fx-bg-surface); color: var(--fx-text-primary); box-shadow: var(--fx-shadow-md); }\n  .fx-interruption[data-tone=\"neutral\"] .fx-interruption__continue { background: var(--fx-bg-brand-solid); color: var(--fx-text-on-brand); }\n  @media (max-width: 599.98px) {\n    .fx-interruption { padding: var(--fx-space-3); }\n    .fx-interruption__panel { padding: var(--fx-space-8) var(--fx-space-5); }\n    .fx-interruption__continue { inline-size: 100%; justify-content: center; }\n  }\n  @media (forced-colors: active) { .fx-interruption__panel { border: var(--fx-border-width-focus) solid CanvasText; } }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<main class=\"fx-interruption\" data-size=\"block\">\n  <form class=\"fx-interruption__panel\" action=\"#\" aria-labelledby=\"ir-t\">\n    <p class=\"fx-interruption__eyebrow\">Tölovdan oldin</p>\n    <h1 class=\"fx-interruption__title\" id=\"ir-t\" tabindex=\"-1\">Yillik obuna puli qaytarilmaydi</h1>\n    <div class=\"fx-interruption__body\">\n      <p>«Jamoa, yillik» tarifiga ötsangiz, <strong>1 200 000 söm</strong> bir martada yeçiladi.</p>\n      <ul><li>Muddatidan oldin bekor qilsangiz, qolgan oylar puli qaytarilmaydi.</li><li>Yuklab olingan versiyalar sizda abadiy qoladi.</li><li>Örinlar sonini istalgan vaqtda oşiriş mumkin.</li></ul>\n    </div>\n    <label class=\"fx-interruption__ack\"><input type=\"checkbox\" name=\"tushundim\" required> Şartlarni öqidim va tuşundim</label>\n    <div class=\"fx-interruption__actions\"><button class=\"fx-interruption__continue\" type=\"submit\">Tölovga ötiş</button><a class=\"fx-interruption__secondary\" href=\"#\">Oylik tarifda qoliş</a></div>\n  </form>\n</main>\n<div class=\"fx-interruption\" data-size=\"block\" data-tone=\"warning\" style=\"margin-block-start: var(--fx-space-10)\">\n  <section class=\"fx-interruption__panel\" aria-labelledby=\"ir-t2\">\n    <h2 class=\"fx-interruption__title\" id=\"ir-t2\">Import 1 284 ta mijozni yangilaydi</h2>\n    <div class=\"fx-interruption__body\"><p>Bir xil telefon raqamli yozuvlar faylidagi ma'lumot bilan almaştiriladi. Eski qiymatlar audit jurnalida 365 kun saqlanadi.</p></div>\n    <div class=\"fx-interruption__actions\"><a class=\"fx-interruption__continue\" href=\"#\">Davom etiş</a><a class=\"fx-interruption__secondary\" href=\"#\">Faylni qayta tanlaş</a></div>\n  </section>\n</div>",
+    "dont": [
+      "Har qadamda interruption qöymang — faqat oqibati jiddiy va qaytarib bölmaydigan joyda, aks holda odamlar öqimay ötib ketadi.",
+      "Bir sahifaga bir neçta xabar siğdirmang — bitta asosiy fikr, 2–4 band.",
+      "«Davom etiş»dan boşqa asosiy tugma qöymang — ikkinçi yöl oddiy havola.",
+      "Reklama yoki upsell uçun işlatmang — bu foydalanuvçi işonçini yöqotadi."
+    ],
+    "a11y": "Sahifa <main> içida bitta panel, h1 sarlavha (tabindex=\"-1\" — sahifaga ötilganda fokus şu yerga qöyilsa, ekran öquvçi xabarni birinçi öqiydi). «Tuşundim» — haqiqiy checkbox + required: brauzer özi xato aytadi. Asosiy tugma matni harakatni aytadi («Tölovga ötiş»), «→» bezak. Panel ranglari kontrast tokenlaridan; yuqori kontrast rejimida çegara çiziladi.",
+    "qisqa": "Davom etişdan oldin öqilişi kerak bölgan muhim xabarni alohida sahifada körsatadi.",
+    "category": "feedback",
+    "layer": "pattern",
+    "implementation": "css",
+    "whenToUse": [
+      "Qaytarib bölmaydigan tölov, öçiriş, import yoki tarif özgarişidan oldin.",
+      "Qonun yoki xavfsizlik talabi böyiça foydalanuvçi bilişi şart bölgan xabar."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Kiçik tasdiq («Öçirilsinmi?»)",
+        "use": "dialog"
+      },
+      {
+        "text": "Sahifa içidagi eslatma",
+        "use": "callout"
+      },
+      {
+        "text": "Butun sayt böylab e'lon",
+        "use": "banner"
+      },
+      {
+        "text": "Sessiya tugaşi",
+        "use": "sessionwarn"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-interruption",
+        "required": true
+      },
+      {
+        "part": "panel (form yoki section)",
+        "selector": ".fx-interruption__panel",
+        "required": true
+      },
+      {
+        "part": "eyebrow",
+        "selector": ".fx-interruption__eyebrow"
+      },
+      {
+        "part": "title",
+        "selector": ".fx-interruption__title",
+        "required": true
+      },
+      {
+        "part": "body",
+        "selector": ".fx-interruption__body",
+        "required": true
+      },
+      {
+        "part": "ack (Tuşundim)",
+        "selector": ".fx-interruption__ack"
+      },
+      {
+        "part": "actions",
+        "selector": ".fx-interruption__actions",
+        "required": true
+      },
+      {
+        "part": "continue (asosiy)",
+        "selector": ".fx-interruption__continue",
+        "required": true
+      },
+      {
+        "part": "secondary (havola)",
+        "selector": ".fx-interruption__secondary"
+      }
+    ],
+    "options": {
+      "tone": {
+        "attr": "data-tone",
+        "default": "brand",
+        "values": [
+          {
+            "value": "brand"
+          },
+          {
+            "value": "warning",
+            "note": "ehtiyot"
+          },
+          {
+            "value": "neutral",
+            "note": "oq panel, soya"
+          }
+        ]
+      },
+      "size": {
+        "attr": "data-size",
+        "default": "page",
+        "values": [
+          {
+            "value": "page"
+          },
+          {
+            "value": "block",
+            "note": "sahifa içida"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "ack invalid (yuborişda)",
+        "trigger": "interaction",
+        "selector": "input:invalid"
+      },
+      {
+        "name": "focus",
+        "trigger": "interaction",
+        "selector": ":focus-visible"
+      }
+    ],
+    "accessibility": {
+      "apg": "landmarks",
+      "role": "main",
+      "keyboard": [
+        {
+          "keys": "Tab",
+          "action": "«Tuşundim» → «Davom etiş» → ikkinçi havola"
+        },
+        {
+          "keys": "Space",
+          "action": "«Tuşundim» belgisi"
+        },
+        {
+          "keys": "Enter",
+          "action": "Davom etadi (belgi qöyilmagan bölsa — brauzer xabari)"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-brand-solid",
+      "--fx-bg-page",
+      "--fx-bg-surface",
+      "--fx-bg-warning-subtle",
+      "--fx-border-color-surface",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-control-h-lg",
+      "--fx-dialog-width",
+      "--fx-ease-enter",
+      "--fx-ease-standard",
+      "--fx-fg-warning",
+      "--fx-font-adjust-display",
+      "--fx-font-family-display",
+      "--fx-font-size-display-sm",
+      "--fx-font-size-lg",
+      "--fx-font-size-md",
+      "--fx-font-size-sm",
+      "--fx-font-weight-semibold",
+      "--fx-line-height-relaxed",
+      "--fx-line-height-tight",
+      "--fx-motion-fast",
+      "--fx-motion-press",
+      "--fx-motion-shift-sm",
+      "--fx-motion-slow",
+      "--fx-radius-badge",
+      "--fx-radius-control",
+      "--fx-radius-overlay",
+      "--fx-shadow-md",
+      "--fx-size-checkbox",
+      "--fx-space-1",
+      "--fx-space-10",
+      "--fx-space-12",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-space-5",
+      "--fx-space-6",
+      "--fx-space-8",
+      "--fx-text-on-brand",
+      "--fx-text-primary"
+    ],
+    "since": "0.29.0",
+    "updated": "0.29.0",
+    "changes": [
+      {
+        "version": "0.29.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "new",
+            "text": "Interruption sahifasi: davom etişdan oldin bitta muhim xabar, «Tuşundim» belgisi va bitta asosiy harakat; brand/warning/neutral (4.198)"
+          }
+        ]
+      }
+    ]
+  }
+}

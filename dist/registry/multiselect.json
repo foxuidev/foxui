@@ -1,0 +1,192 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "multiselect",
+  "type": "registry:style",
+  "title": "Köp tanlov",
+  "description": "Bir neçta variant tanlanadigan maydon: tanlanganlar maydonda chip, ostida belgili (checkbox şaklli) röyxat. Yozib qidiradi, Enter/Space belgilaydi, Backspace oxirgi chipni olib taşlaydi; «+n» (data-visible), «3 ta tanlandi» (data-mode=\"count\"), eng köpi (data-max), «Hammasini tanlaş», forma uçun yaşirin maydonlar (data-name) (#28).",
+  "files": [
+    {
+      "path": "foxui/multiselect.css",
+      "type": "registry:file",
+      "target": "foxui/multiselect.css",
+      "content": "@layer fx.components {\n  \n  .fx-multiselect { position: relative; display: block; }\n  .fx-multiselect__field {\n    --_h: var(--fx-control-h-md);\n    display: flex; flex-wrap: wrap; align-items: center; gap: var(--fx-space-1);\n    min-block-size: var(--_h); box-sizing: border-box; padding: calc(var(--fx-space-1) / 2) var(--fx-space-2) calc(var(--fx-space-1) / 2) var(--fx-space-3);\n    background: var(--fx-bg-field); border: var(--fx-border-width-default) solid var(--fx-border-color-field);\n    border-radius: min(var(--fx-radius-control), calc(var(--_h) / 2)); \n    color: var(--fx-text-primary); cursor: text;\n    transition: border-color var(--fx-motion-fast) var(--fx-ease-standard);\n  }\n  .fx-multiselect__field:hover { border-color: var(--fx-border-color-strong); }\n  .fx-multiselect__field:focus-within { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: calc(var(--fx-border-width-default) * -1); }\n  .fx-multiselect[data-invalid] .fx-multiselect__field { border-color: var(--fx-border-color-error); }\n  .fx-multiselect__chips { display: contents; }\n  .fx-multiselect__input { flex: 1 1 var(--fx-space-12); min-inline-size: 0; block-size: calc(var(--_h) - var(--fx-space-2)); border: 0; background: transparent; color: inherit; font: inherit; font-size: var(--fx-font-size-md); }\n  .fx-multiselect__input:focus { outline: none; }\n  .fx-multiselect__input::placeholder { color: var(--fx-text-tertiary); }\n  .fx-multiselect__summary { flex: none; color: var(--fx-text-primary); font-size: var(--fx-font-size-sm); font-variant-numeric: tabular-nums; }\n  .fx-multiselect__summary[hidden] { display: none; }\n  .fx-multiselect__chev { flex: none; inline-size: var(--fx-size-icon-md); block-size: var(--fx-size-icon-md); color: var(--fx-text-tertiary); }\n  .fx-multiselect__popup { position: absolute; inset-inline: 0; inset-block-start: calc(100% + var(--fx-space-1)); z-index: 20; display: grid; max-block-size: calc(var(--fx-control-h-sm) * 8); overflow: hidden; border: var(--fx-border-width-default) solid var(--fx-border-color-surface); border-radius: var(--fx-radius-overlay); background: var(--fx-bg-surface); box-shadow: var(--fx-shadow-lg); }\n  .fx-multiselect__popup[hidden] { display: none; }\n  .fx-multiselect__popup .fx-listbox { min-block-size: 0; }\n  .fx-multiselect__foot { display: flex; align-items: center; justify-content: space-between; gap: var(--fx-space-3); padding: var(--fx-space-2) var(--fx-space-3); border-block-start: var(--fx-border-width-default) solid var(--fx-border-color-default); font-size: var(--fx-font-size-xs); color: var(--fx-text-tertiary); }\n  .fx-multiselect__all { padding: var(--fx-space-1) var(--fx-space-2); border: 0; border-radius: var(--fx-radius-badge); background: transparent; color: var(--fx-text-brand); font: inherit; font-size: var(--fx-font-size-sm); font-weight: var(--fx-font-weight-medium); cursor: pointer; }\n  .fx-multiselect__all:hover { background: var(--fx-bg-brand-subtle); }\n  .fx-multiselect__all:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); }\n  \n  .fx-multiselect .fx-option::before { content: \"\"; flex: none; inline-size: var(--fx-size-icon-sm); block-size: var(--fx-size-icon-sm); box-sizing: border-box; border: var(--fx-border-width-default) solid var(--fx-border-color-strong); border-radius: var(--fx-radius-badge); background: var(--fx-bg-surface); }\n  .fx-multiselect .fx-option[aria-selected=\"true\"]::before { border-color: var(--fx-bg-brand-solid); background: var(--fx-bg-brand-solid) url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E\") center / 100% no-repeat; }\n  .fx-multiselect .fx-option[aria-disabled=\"true\"] { color: var(--fx-text-disabled); cursor: not-allowed; }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div class=\"fx-field\">\n  <label class=\"fx-label\" for=\"ms1\">Şaharlar</label>\n  <div class=\"fx-multiselect\" data-fx-multiselect data-name=\"shahar\" data-visible=\"2\">\n    <div class=\"fx-multiselect__field\">\n      <input class=\"fx-multiselect__input\" id=\"ms1\" role=\"combobox\" aria-expanded=\"false\" aria-controls=\"ms1-list\" aria-autocomplete=\"list\" autocomplete=\"off\" placeholder=\"Şahar tanlang\">\n      <svg class=\"fx-multiselect__chev\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M4 6l4 4 4-4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>\n    </div>\n    <div class=\"fx-multiselect__popup\" hidden>\n      <ul class=\"fx-listbox\" role=\"listbox\" id=\"ms1-list\" aria-multiselectable=\"true\" aria-label=\"Şaharlar\">\n        <li class=\"fx-option\" role=\"option\" id=\"ms1-o1\" data-value=\"toshkent\" aria-selected=\"true\">Toşkent</li>\n        <li class=\"fx-option\" role=\"option\" id=\"ms1-o2\" data-value=\"samarqand\" aria-selected=\"true\">Samarqand</li>\n        <li class=\"fx-option\" role=\"option\" id=\"ms1-o3\" data-value=\"buxoro\" aria-selected=\"true\">Buxoro</li>\n        <li class=\"fx-option\" role=\"option\" id=\"ms1-o4\" data-value=\"namangan\" aria-selected=\"false\">Namangan</li>\n        <li class=\"fx-option\" role=\"option\" id=\"ms1-o5\" data-value=\"qarshi\" aria-selected=\"false\">Qarşi</li>\n        <li class=\"fx-listbox__empty\" hidden>Heç narsa topilmadi</li>\n      </ul>\n      <div class=\"fx-multiselect__foot\"><span class=\"fx-multiselect__status\" aria-live=\"polite\"></span><button class=\"fx-multiselect__all\" type=\"button\">Hammasini tanlaş</button></div>\n    </div>\n  </div>\n  <span class=\"fx-hint\">Bir neçtasini tanlaş mumkin</span>\n</div>",
+    "dont": [
+      "2–3 tagaça variant bölsa köp tanlov örniga checkbox guruhini qöying.",
+      "Tanlovni faqat rang bilan körsatmang — röyxatda belgi (✓ katak), maydonda chip.",
+      "Eng köp sonni (data-max) yaşirmang — ostida yozib qöying."
+    ],
+    "a11y": "Maydon role=\"combobox\" + aria-controls/aria-expanded/aria-activedescendant; röyxat role=\"listbox\" aria-multiselectable=\"true\"; variantda aria-selected; chip olib taşlaş tugmasida «Olib taşlaş: <nom>»; tanlangan soni aria-live bilan e'lon qilinadi.",
+    "qisqa": "Bitta röyxatdan bir neçta bandni tanlaş va tanlanganlarini maydonda körişga imkon beradi.",
+    "category": "input",
+    "layer": "compound",
+    "implementation": "css+js",
+    "whenToUse": [
+      "5+ variantdan bir neçtasini tanlaş (filtr, teg, huquqlar)."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Bitta variant tanlanadi",
+        "use": "combobox"
+      },
+      {
+        "text": "2–4 ta variant",
+        "use": "check"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-multiselect",
+        "required": true
+      },
+      {
+        "part": "field",
+        "selector": ".fx-multiselect__field",
+        "required": true
+      },
+      {
+        "part": "input",
+        "selector": ".fx-multiselect__input",
+        "required": true
+      },
+      {
+        "part": "chips",
+        "selector": ".fx-multiselect__chips"
+      },
+      {
+        "part": "summary",
+        "selector": ".fx-multiselect__summary"
+      },
+      {
+        "part": "chev",
+        "selector": ".fx-multiselect__chev"
+      },
+      {
+        "part": "popup",
+        "selector": ".fx-multiselect__popup",
+        "required": true
+      },
+      {
+        "part": "foot",
+        "selector": ".fx-multiselect__foot"
+      },
+      {
+        "part": "all",
+        "selector": ".fx-multiselect__all"
+      }
+    ],
+    "options": {
+      "mode": {
+        "attr": "data-mode",
+        "default": "chips",
+        "values": [
+          {
+            "value": "chips"
+          },
+          {
+            "value": "count",
+            "note": "«3 ta tanlandi» matni",
+            "selector": ".fx-multiselect__summary"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "invalid",
+        "trigger": "attribute",
+        "selector": "[data-invalid]"
+      },
+      {
+        "name": "focus",
+        "trigger": "interaction",
+        "selector": ":focus-within"
+      }
+    ],
+    "accessibility": {
+      "apg": "combobox",
+      "role": "combobox",
+      "keyboard": [
+        {
+          "keys": "↓ ↑",
+          "action": "Röyxatni oçadi, faol variantni siljitadi"
+        },
+        {
+          "keys": "Enter",
+          "action": "Faol variantni belgilaydi/olib taşlaydi"
+        },
+        {
+          "keys": "Space",
+          "action": "Maydon böş bölsa — faol variantni belgilaydi"
+        },
+        {
+          "keys": "Backspace",
+          "action": "Maydon böş bölsa — oxirgi chipni olib taşlaydi"
+        },
+        {
+          "keys": "Esc",
+          "action": "Röyxatni yopadi"
+        }
+      ],
+      "aria": [
+        "aria-multiselectable, aria-selected, aria-activedescendant."
+      ]
+    },
+    "tokens": [
+      "--fx-bg-brand-solid",
+      "--fx-bg-brand-subtle",
+      "--fx-bg-field",
+      "--fx-bg-surface",
+      "--fx-border-color-default",
+      "--fx-border-color-error",
+      "--fx-border-color-field",
+      "--fx-border-color-focus",
+      "--fx-border-color-strong",
+      "--fx-border-color-surface",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-control-h-md",
+      "--fx-control-h-sm",
+      "--fx-ease-standard",
+      "--fx-font-size-md",
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-font-weight-medium",
+      "--fx-motion-fast",
+      "--fx-radius-badge",
+      "--fx-radius-control",
+      "--fx-radius-overlay",
+      "--fx-shadow-lg",
+      "--fx-size-icon-md",
+      "--fx-size-icon-sm",
+      "--fx-space-1",
+      "--fx-space-12",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-text-brand",
+      "--fx-text-disabled",
+      "--fx-text-primary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.23.0",
+    "updated": "0.23.0",
+    "changes": [
+      {
+        "version": "0.23.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Köp tanlov: chiplar, «+n», eng köpi, «Hammasini tanlaş»"
+          }
+        ]
+      }
+    ]
+  }
+}

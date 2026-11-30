@@ -1,0 +1,45 @@
+@layer fx.components {
+  
+  .fx-tip { position: relative; display: inline-flex; }
+  .fx-tip__bubble {
+    position: absolute;
+    inset-block-end: calc(100% + var(--fx-space-2));
+    inset-inline-start: 50%;
+    translate: -50% var(--fx-motion-shift-sm);
+    z-index: 10;
+    inline-size: max-content;
+    max-inline-size: calc(var(--fx-popover-width) * 0.75);
+    padding: var(--fx-space-1) var(--fx-space-2);
+    border-radius: var(--fx-radius-badge);
+    background: var(--fx-text-primary);
+    color: var(--fx-bg-page);
+    font-size: var(--fx-font-size-xs);
+    line-height: 1.4;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--fx-motion-fast) var(--fx-ease-standard), visibility var(--fx-motion-fast) var(--fx-ease-standard), translate var(--fx-motion-fast) var(--fx-ease-enter);
+  }
+  .fx-tip:hover > .fx-tip__bubble, .fx-tip:focus-within > .fx-tip__bubble { opacity: 1; visibility: visible; transition-delay: var(--fx-duration-delay-tip); translate: -50% 0; }
+  .fx-tip[data-placement="bottom"] > .fx-tip__bubble { inset-block: calc(100% + var(--fx-space-2)) auto; }
+  
+  .fx-tip[data-placement="start"] > .fx-tip__bubble, .fx-tip[data-placement="end"] > .fx-tip__bubble,
+  .fx-tip[data-placement="left"] > .fx-tip__bubble, .fx-tip[data-placement="right"] > .fx-tip__bubble { inset-block: 50% auto; translate: 0 -50%; }
+  .fx-tip[data-placement="start"] > .fx-tip__bubble { inset-inline: auto calc(100% + var(--fx-space-2)); }
+  .fx-tip[data-placement="end"] > .fx-tip__bubble { inset-inline: calc(100% + var(--fx-space-2)) auto; }
+  .fx-tip[data-placement="left"] > .fx-tip__bubble { inset-inline: auto; right: calc(100% + var(--fx-space-2)); }
+  .fx-tip[data-placement="right"] > .fx-tip__bubble { inset-inline: auto; left: calc(100% + var(--fx-space-2)); }
+  .fx-tip[data-placement="start"]:hover > .fx-tip__bubble, .fx-tip[data-placement="start"]:focus-within > .fx-tip__bubble,
+  .fx-tip[data-placement="end"]:hover > .fx-tip__bubble, .fx-tip[data-placement="end"]:focus-within > .fx-tip__bubble,
+  .fx-tip[data-placement="left"]:hover > .fx-tip__bubble, .fx-tip[data-placement="left"]:focus-within > .fx-tip__bubble,
+  .fx-tip[data-placement="right"]:hover > .fx-tip__bubble, .fx-tip[data-placement="right"]:focus-within > .fx-tip__bubble { translate: 0 -50%; }
+  
+  .fx-tip__bubble kbd { margin-inline-start: var(--fx-space-2); opacity: 0.8; font: inherit; }
+  @media (hover: none) { .fx-tip:hover > .fx-tip__bubble { opacity: 0; visibility: hidden; } }
+  
+  .fx-tip-group { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--fx-space-1); }
+  .fx-tip-group[data-warm] .fx-tip > .fx-tip__bubble { transition-duration: initial; }
+  .fx-tip-group[data-warm] .fx-tip:is(:hover, :focus-within) > .fx-tip__bubble { transition-delay: initial; }
+  
+  .fx-tip[data-dismissed]:is(:hover, :focus-within) > .fx-tip__bubble { opacity: 0; visibility: hidden; transition-delay: initial; }
+}

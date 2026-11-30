@@ -1,0 +1,146 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "offline",
+  "type": "registry:style",
+  "title": "Ulaniş / oflayn banneri",
+  "description": "Internet uzilganini va qaytganini xotirjam bildiruvçi pastki tabletka (4.163, #74): «Internet yöq — özgarişlar qurilmada saqlanib turibdi» (+ «Qayta uriniş») va qaytganda qisqa «Internet qayta ulandi» (3 soniyadan keyin yaşirinadi). foxui.js navigator.onLine va online/offline hodisalarini kuzatadi — sahifaga bir marta qöyiladi. Teskari rangli (snackbar), belgi + söz bilan; data-position: pastda (standart), tepada yoki hujjat ichida (inline).",
+  "files": [
+    {
+      "path": "foxui/offline.css",
+      "type": "registry:file",
+      "target": "foxui/offline.css",
+      "content": "@layer fx.components {\n  \n  .fx-offline {\n    box-sizing: border-box;\n    position: fixed;\n    inset-block-end: var(--fx-space-4);\n    inset-inline: 0;\n    z-index: 9;\n    display: flex;\n    align-items: center;\n    gap: var(--fx-space-3);\n    inline-size: max-content;\n    max-inline-size: calc(100% - var(--fx-space-8));\n    margin-inline: auto;\n    padding: var(--fx-space-2) var(--fx-space-2) var(--fx-space-2) var(--fx-space-4);\n    border-radius: min(calc(var(--fx-radius-overlay) * 3), calc(var(--fx-control-h-md) / 2 + var(--fx-space-2)));\n    background: var(--fx-text-primary);\n    color: var(--fx-bg-surface);\n    box-shadow: var(--fx-shadow-lg);\n    font-size: var(--fx-font-size-sm);\n    transition: opacity var(--fx-motion-base) var(--fx-ease-enter), translate var(--fx-motion-base) var(--fx-ease-enter);\n  }\n  @starting-style { .fx-offline { opacity: 0; translate: 0 var(--fx-motion-shift-md); } }\n  .fx-offline:not(:has(.fx-offline__action)) { padding-inline-end: var(--fx-space-4); }\n  .fx-offline__icon { flex: none; display: grid; place-items: center; inline-size: var(--fx-size-icon-md); block-size: var(--fx-size-icon-md); }\n  .fx-offline__icon > svg { inline-size: 100%; block-size: 100%; }\n  .fx-offline__text { margin: 0; min-inline-size: 0; }\n  .fx-offline__action { flex: none; }\n  .fx-offline__action.fx-btn { color: var(--fx-bg-surface); background: color-mix(in oklab, var(--fx-bg-surface) 14%, transparent); }\n  .fx-offline__action.fx-btn:hover { background: color-mix(in oklab, var(--fx-bg-surface) 24%, transparent); }\n  \n  .fx-offline[data-state=\"offline\"] .fx-offline__icon { color: var(--fx-color-pastel-yellow); }\n  .fx-offline[data-state=\"online\"] .fx-offline__icon { color: var(--fx-color-pastel-green); }\n  .fx-offline[data-state=\"online\"] .fx-offline__action { display: none; }\n  .fx-offline[data-state=\"online\"] .fx-offline__icon[data-for=\"offline\"], .fx-offline[data-state=\"offline\"] .fx-offline__icon[data-for=\"online\"] { display: none; }\n  .fx-offline[data-position=\"top\"] { inset-block: var(--fx-space-4) auto; }\n  .fx-offline[data-position=\"inline\"] { position: relative; inset: auto; z-index: auto; margin-inline: 0; }\n  @media (forced-colors: active) { .fx-offline { border: var(--fx-border-width-default) solid CanvasText; } }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div class=\"fx-offline\" data-position=\"inline\" data-state=\"offline\" role=\"status\">\n  <span class=\"fx-offline__icon\" data-for=\"offline\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M2 8.8a15 15 0 0 1 4.2-2.6M9.5 5.2A15 15 0 0 1 22 8.8M5 12.5a10 10 0 0 1 3.5-2M15 10.6a10 10 0 0 1 4 1.9M8.5 16a5 5 0 0 1 7 0M12 20h.01M3 3l18 18\"/></svg></span>\n  <span class=\"fx-offline__icon\" data-for=\"online\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M2 8.8a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 20h.01\"/></svg></span>\n  <p class=\"fx-offline__text\">Internet yöq — özgarişlar qurilmada saqlanib turibdi</p>\n  <button class=\"fx-btn fx-offline__action\" data-size=\"sm\" type=\"button\" data-offline=\"retry\">Qayta uriniş</button>\n</div>\n<div class=\"fx-offline\" data-position=\"inline\" data-state=\"online\" role=\"status\" style=\"margin-block-start:var(--fx-space-3)\">\n  <span class=\"fx-offline__icon\" data-for=\"online\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M2 8.8a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 20h.01\"/></svg></span>\n  <p class=\"fx-offline__text\">Internet qayta ulandi</p>\n</div>\n<!-- Sahifada (bir marta, body oxirida): -->\n<div class=\"fx-offline\" data-fx-offline hidden>\n  <span class=\"fx-offline__icon\" data-for=\"offline\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M2 8.8a15 15 0 0 1 4.2-2.6M9.5 5.2A15 15 0 0 1 22 8.8M5 12.5a10 10 0 0 1 3.5-2M15 10.6a10 10 0 0 1 4 1.9M8.5 16a5 5 0 0 1 7 0M12 20h.01M3 3l18 18\"/></svg></span>\n  <span class=\"fx-offline__icon\" data-for=\"online\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M2 8.8a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 20h.01\"/></svg></span>\n  <p class=\"fx-offline__text\"></p>\n  <button class=\"fx-btn fx-offline__action\" data-size=\"sm\" type=\"button\" data-offline=\"retry\">Qayta uriniş</button>\n</div>",
+    "dont": [
+      "Internet yöqligini modal oyna bilan bildirmang — işni töxtatmasin.",
+      "«Xato» deb qörqitmang — nima saqlanib turganini ayting.",
+      "Bir sahifaga ikkita oflayn banner qöymang."
+    ],
+    "a11y": "role=\"status\" (aria-live=polite) — ekran öquvçi işni bölmasdan aytadi; matn banner köringandan keyin yoziladi, şuning uçun bir marta öqiladi. Holat belgisi rang + şakl (kesilgan Wi-Fi) + söz. Fokusni öğirlamaydi; «Qayta uriniş» — oddiy tugma.",
+    "qisqa": "Internet uzilganda yoki qayta ulanganda sahifa pastida qisqa xabar körsatadi.",
+    "category": "feedback",
+    "layer": "molecule",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Forma, CRM yoki PWA — foydalanuvçi internetsiz ham işlayotgan bölişi mumkin bölgan har qanday ilova.",
+      "Oflayn navbat (saqlanmagan özgarişlar) borligini bildiriş."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Butun sahifa oçilmasa (oflayn sahifa)",
+        "use": "result"
+      },
+      {
+        "text": "Bir martalik amal natijasi",
+        "use": "toast"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-offline",
+        "required": true
+      },
+      {
+        "part": "icon",
+        "selector": ".fx-offline__icon"
+      },
+      {
+        "part": "text",
+        "selector": ".fx-offline__text",
+        "required": true
+      },
+      {
+        "part": "action",
+        "selector": ".fx-offline__action"
+      }
+    ],
+    "options": {
+      "state": {
+        "attr": "data-state",
+        "default": "offline",
+        "values": [
+          {
+            "value": "offline"
+          },
+          {
+            "value": "online",
+            "note": "3 soniyadan keyin yaşirinadi"
+          }
+        ]
+      },
+      "position": {
+        "attr": "data-position",
+        "default": "bottom",
+        "values": [
+          {
+            "value": "top"
+          },
+          {
+            "value": "inline",
+            "note": "hujjat içida"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "offline",
+        "trigger": "attribute",
+        "selector": "[data-state=\"offline\"]"
+      },
+      {
+        "name": "online",
+        "trigger": "attribute",
+        "selector": "[data-state=\"online\"]"
+      }
+    ],
+    "accessibility": {
+      "role": "status",
+      "keyboard": [
+        {
+          "keys": "Enter, Space",
+          "action": "«Qayta uriniş» — ulanişni qayta tekşiradi"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-surface",
+      "--fx-border-width-default",
+      "--fx-color-pastel-green",
+      "--fx-color-pastel-yellow",
+      "--fx-control-h-md",
+      "--fx-ease-enter",
+      "--fx-font-size-sm",
+      "--fx-motion-base",
+      "--fx-motion-shift-md",
+      "--fx-radius-overlay",
+      "--fx-shadow-lg",
+      "--fx-size-icon-md",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-space-8",
+      "--fx-text-primary"
+    ],
+    "since": "0.28.0",
+    "updated": "0.28.0",
+    "changes": [
+      {
+        "version": "0.28.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "new",
+            "text": "Oflayn banner: «Internet yöq» va «Qayta ulandi»"
+          }
+        ]
+      }
+    ]
+  }
+}

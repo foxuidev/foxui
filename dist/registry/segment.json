@@ -1,0 +1,239 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "segment",
+  "type": "registry:style",
+  "title": "Segment",
+  "description": "Bir xil ma'lumotning 2–4 körinişi orasida tanlaş (Oylik / Yillik, Röyxat / Jadval). Tugmalar guruhi: tanlangani aria-pressed=\"true\"; filtr havolalari bölsa aria-current=\"page\". Panelli tablar — fx-tabs. Kengaytma: data-fill (töliq en), data-icon-only, data-multi (toggle guruhi), sm ölçamda ≥24px bosiş maydoni. Forma varianti: <label class=\"fx-segment__item\"><input type=\"radio\"> — JS'siz yuboriladi, tanlangani :checked.",
+  "files": [
+    {
+      "path": "foxui/segment.css",
+      "type": "registry:file",
+      "target": "foxui/segment.css",
+      "content": "@layer fx.components {\n  \n  .fx-segment {\n    --_pad: var(--fx-space-1);\n    --_h: var(--fx-control-h-md);\n    --_inner-h: calc(var(--_h) - var(--_pad) * 2);\n    display: inline-flex;\n    gap: var(--fx-space-1);\n    padding: var(--_pad);\n    \n    background: light-dark(var(--fx-bg-muted), transparent);\n    outline: var(--fx-border-width-default) solid light-dark(transparent, var(--fx-border-color-default)); outline-offset: calc(var(--fx-border-width-default) * -1);\n    border-radius: calc(var(--fx-knob-pill) * var(--_h) / 2 + (1 - var(--fx-knob-pill)) * var(--fx-radius-control));\n    transition: border-radius var(--fx-motion-base) var(--fx-ease-standard);\n    \n    max-inline-size: 100%; box-sizing: border-box; overflow-x: auto; scrollbar-width: none;\n  }\n  .fx-segment::-webkit-scrollbar { display: none; }\n  .fx-segment > * { flex: none; }\n  .fx-segment__item {\n    \n    box-sizing: border-box;\n    padding-block: 0;\n    display: inline-grid;\n    place-items: center;\n    \n    grid-auto-flow: column;\n    gap: var(--fx-space-2);\n    text-decoration: none;\n    white-space: nowrap;\n    block-size: var(--_inner-h);\n    padding-inline: var(--fx-space-4);\n    border: 0;\n    font: inherit;\n    font-size: var(--fx-font-size-sm);\n    font-weight: var(--fx-font-weight-medium);\n    color: var(--fx-text-secondary);\n    background: transparent;\n    cursor: pointer;\n    border-radius: calc(var(--fx-knob-pill) * var(--_inner-h) / 2 + (1 - var(--fx-knob-pill)) * max(0px, var(--fx-radius-control) - var(--_pad)));\n    transition: background-color var(--fx-motion-fast) var(--fx-ease-standard), border-radius var(--fx-motion-base) var(--fx-ease-standard), scale var(--fx-motion-instant) var(--fx-ease-standard);\n  }\n  .fx-segment[data-size=\"sm\"] { --_h: var(--fx-control-h-sm); }\n  .fx-segment__item:hover { color: var(--fx-text-primary); }\n  .fx-segment__item:is([aria-pressed=\"true\"], [aria-current=\"page\"], [aria-current=\"true\"], :has(> input:checked)) { background: light-dark(var(--fx-bg-surface), var(--fx-bg-muted)); color: var(--fx-text-primary); box-shadow: var(--fx-shadow-sm); }\n  .fx-segment__item:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); }\n  .fx-segment__item:active { scale: var(--fx-motion-press); }\n  \n  @supports (anchor-name: --a) and (anchor-scope: --a) {\n    .fx-segment { position: relative; isolation: isolate; anchor-scope: --fx-seg; }\n    .fx-segment__item:is([aria-pressed=\"true\"], [aria-current=\"page\"], [aria-current=\"true\"], :has(> input:checked)) { anchor-name: --fx-seg; background: transparent; box-shadow: none; }\n    .fx-segment:has(:is([aria-pressed=\"true\"], [aria-current=\"page\"], [aria-current=\"true\"]), > .fx-segment__item > input:checked)::before {\n      content: \"\"; position: absolute; z-index: -1; position-anchor: --fx-seg;\n      inset: anchor(top) anchor(right) anchor(bottom) anchor(left);\n      border-radius: calc(var(--fx-knob-pill) * var(--_inner-h) / 2 + (1 - var(--fx-knob-pill)) * max(0px, var(--fx-radius-control) - var(--_pad)));\n      background: light-dark(var(--fx-bg-surface), var(--fx-bg-muted)); box-shadow: var(--fx-shadow-sm);\n      transition: inset var(--fx-motion-slow) var(--fx-ease-spring);\n    }\n  }\n  \n  .fx-segment__item > input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }\n  .fx-segment__item:has(> input:focus-visible) { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); }\n  \n  .fx-segment[data-fill] { display: flex; inline-size: 100%; }\n  .fx-segment[data-fill] > .fx-segment__item { flex: 1 1 0; }\n  .fx-segment[data-icon-only] > .fx-segment__item { aspect-ratio: 1; padding-inline: 0; }\n  .fx-segment__item > svg { inline-size: var(--fx-size-icon-md); block-size: var(--fx-size-icon-md); }\n  .fx-segment__item { position: relative; }\n  .fx-segment[data-size=\"sm\"] > .fx-segment__item::before { content: \"\"; position: absolute; inset-inline: 0; inset-block: calc((var(--_inner-h) - var(--fx-size-min-target)) / 2); }\n  \n  .fx-segment[data-multi]:has(.fx-segment__item)::before { display: none; }\n  .fx-segment[data-multi] .fx-segment__item:is([aria-pressed=\"true\"], [aria-current=\"page\"], :has(> input:checked)) { anchor-name: none; background: light-dark(var(--fx-bg-surface), var(--fx-bg-muted)); box-shadow: var(--fx-shadow-sm); }\n  \n  .fx-segment[data-size=\"xl\"] { --_pad: var(--fx-space-2); --_h: calc(var(--fx-control-h-lg) + var(--fx-space-6)); gap: var(--fx-space-2); }\n  .fx-segment[data-size=\"xl\"] > .fx-segment__item { justify-content: center; padding-inline: var(--fx-space-6); font-size: var(--fx-font-size-xl); font-weight: var(--fx-font-weight-bold); }\n  .fx-segment[data-size=\"xl\"] > .fx-segment__item > svg { inline-size: var(--fx-size-icon-lg); block-size: var(--fx-size-icon-lg); }\n  .fx-segment[data-size=\"xl\"][data-multi] .fx-segment__item:is([aria-pressed=\"true\"], [aria-current=\"page\"], [aria-current=\"true\"]) { anchor-name: none; background: var(--fx-bg-brand-solid); color: var(--fx-text-on-brand); box-shadow: var(--fx-shadow-sm); }\n  .fx-segment__check { display: none; }\n  .fx-segment__item:is([aria-pressed=\"true\"], [aria-current=\"page\"], [aria-current=\"true\"]) > .fx-segment__check { display: inline-grid; }\n  .fx-segment__check, .fx-segment__check > svg { inline-size: var(--fx-size-icon-md); block-size: var(--fx-size-icon-md); }\n  .fx-segment[data-size=\"xl\"] :is(.fx-segment__check, .fx-segment__check > svg) { inline-size: var(--fx-size-icon-lg); block-size: var(--fx-size-icon-lg); }\n  \n  .fx-segment[data-variant=\"focus\"] > .fx-segment__item {\n    display: inline-flex; align-items: center; justify-content: center;\n    min-inline-size: var(--_inner-h); padding-inline: 0;\n    transition: flex-grow var(--fx-motion-slow) var(--fx-ease-spring), background-color var(--fx-motion-fast) var(--fx-ease-standard);\n  }\n  .fx-segment[data-variant=\"focus\"] > .fx-segment__item > svg { flex: none; }\n  .fx-segment[data-variant=\"focus\"] > .fx-segment__item:is([aria-pressed=\"true\"], [aria-current=\"page\"], [aria-current=\"true\"], :has(> input:checked)) { padding-inline: var(--fx-space-2); }\n  .fx-segment[data-size=\"sm\"][data-variant=\"focus\"]:not(.fx-theme-switcher) > .fx-segment__item > svg {\n    inline-size: calc(var(--_inner-h) * 0.55); block-size: calc(var(--_inner-h) * 0.55);\n  }\n  \n  .fx-segment[data-variant=\"focus\"]:is([data-fill], .fx-theme-switcher) > .fx-segment__item { flex: 1 1 0; min-inline-size: 0; padding-inline: var(--fx-space-2); }\n  .fx-segment[data-variant=\"focus\"]:is([data-fill], .fx-theme-switcher) > .fx-segment__item:is([aria-pressed=\"true\"], [aria-current=\"page\"], [aria-current=\"true\"], :has(> input:checked)) { flex-grow: 2.4; }\n  .fx-segment[data-variant=\"focus\"] > .fx-segment__item > :is(.fx-segment__label, .fx-theme-switcher__label) {\n    min-inline-size: 0; overflow: hidden; text-overflow: ellipsis;\n  }\n  .fx-segment[data-variant=\"focus\"] > .fx-segment__item:not([aria-pressed=\"true\"], [aria-current=\"page\"], [aria-current=\"true\"], :has(> input:checked)) > :is(.fx-segment__label, .fx-theme-switcher__label) {\n    position: absolute; inline-size: 1px; block-size: 1px; clip-path: inset(50%);\n  }\n  @media (prefers-reduced-motion: reduce) {\n    .fx-segment[data-variant=\"focus\"], .fx-segment[data-variant=\"focus\"]::before,\n    .fx-segment[data-variant=\"focus\"] > .fx-segment__item { transition: none; }\n  }\n  @media (max-width: 599.98px) {\n    .fx-segment[data-size=\"xl\"] > .fx-segment__item { padding-inline: var(--fx-space-3); font-size: var(--fx-font-size-lg); }\n  }\n  @media (forced-colors: active) { .fx-segment__item:is([aria-pressed=\"true\"], [aria-current=\"page\"], [aria-current=\"true\"], :has(> input:checked)) { background: Highlight; color: HighlightText; forced-color-adjust: none; } .fx-segment { border: var(--fx-border-width-default) solid ButtonText; } }\n  \n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div class=\"fx-segment\" role=\"group\" aria-label=\"Tölov davri\">\n  <button class=\"fx-segment__item\" aria-pressed=\"true\">Oylik</button>\n  <button class=\"fx-segment__item\" aria-pressed=\"false\">Yillik</button>\n</div>\n<div class=\"fx-segment\" data-fill data-multi role=\"group\" aria-label=\"Matn uslubi\"><button type=\"button\" class=\"fx-segment__item\" aria-pressed=\"true\">Qalin</button><button type=\"button\" class=\"fx-segment__item\" aria-pressed=\"true\">Qiya</button><button type=\"button\" class=\"fx-segment__item\" aria-pressed=\"false\">Tagiga çizilgan</button></div>\n<form><div class=\"fx-segment\" role=\"radiogroup\" aria-label=\"Baho\"><label class=\"fx-segment__item\"><input type=\"radio\" name=\"baho\" value=\"zor\">Zör</label><label class=\"fx-segment__item\"><input type=\"radio\" name=\"baho\" value=\"yaxshi\" checked>Yaxşi</label><label class=\"fx-segment__item\"><input type=\"radio\" name=\"baho\" value=\"yomon\">Yomon</label></div></form>\n<!-- Gigant filtr (data-size=\"xl\" data-multi data-fill): havolalar, tanlangani aria-current=\"true\"; ikkalasi yonsa — «hammasi» -->\n<nav class=\"fx-segment\" data-size=\"xl\" data-multi data-fill aria-label=\"Narx\" style=\"max-inline-size:36rem\">\n  <a class=\"fx-segment__item\" href=\"?narx=bepul\" aria-current=\"true\"><svg class=\"fx-segment__check\" viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-check\"/></svg>1$</a>\n  <a class=\"fx-segment__item\" href=\"?narx=1usd\" aria-current=\"true\"><svg class=\"fx-segment__check\" viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-check\"/></svg>Bepul</a>\n</nav>",
+    "dont": [
+      "5 tadan köp variant qöymang — select."
+    ],
+    "a11y": "role=tablist / tab, aria-selected; öq tugmalari bilan almaşiş — JS qatlamida.",
+    "qisqa": "Bir xil ma'lumotning oylik yoki yillik kabi körinişlari orasida almaştirişga yordam beradi.",
+    "category": "navigation",
+    "layer": "molecule",
+    "implementation": "css-native",
+    "whenToUse": [
+      "2–4 ta teng variantdan bittasini darhol tanlaş; tanlov sahifa mazmunini almaştiradi."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Har variantning öz paneli bor",
+        "use": "tabs"
+      },
+      {
+        "text": "Sahifalar orasida ötiş",
+        "use": "nav"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-segment",
+        "required": true
+      },
+      {
+        "part": "item",
+        "selector": ".fx-segment__item",
+        "required": true
+      },
+      {
+        "part": "check",
+        "selector": ".fx-segment__check"
+      },
+      {
+        "part": "label",
+        "selector": ".fx-segment__label"
+      }
+    ],
+    "options": {
+      "variant": {
+        "attr": "data-variant",
+        "default": "default",
+        "sahna": "<form>\n  <div class=\"fx-segment\" data-karta role=\"radiogroup\" aria-label=\"Qurilma\">\n    <label class=\"fx-segment__item\"><input type=\"radio\" name=\"qurilma\" value=\"monitor\" checked><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-monitor\"/></svg><span class=\"fx-segment__label\">Desktop</span></label>\n    <label class=\"fx-segment__item\"><input type=\"radio\" name=\"qurilma\" value=\"laptop\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-laptop\"/></svg><span class=\"fx-segment__label\">Laptop 1440</span></label>\n    <label class=\"fx-segment__item\"><input type=\"radio\" name=\"qurilma\" value=\"device-mobile\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-device-mobile\"/></svg><span class=\"fx-segment__label\">Mobile</span></label>\n  </div>\n</form>",
+        "values": [
+          {
+            "value": "default",
+            "nom": "Standart",
+            "farq": "Har bir bandning nomi doim körinadi.",
+            "ai": "Har bir variantning nomini doim körsating."
+          },
+          {
+            "value": "focus",
+            "nom": "Fokus",
+            "farq": "Tanlangan bandda ikon va nom, qolganlarida faqat ikon körinadi.",
+            "ai": "Har bandga ikon va yorliq qöying. Tanlangan bandning yorliğini körsating, qolganlarini ekran öquvçi uçun saqlang."
+          }
+        ]
+      },
+      "size": {
+        "attr": "data-size",
+        "default": "md",
+        "values": [
+          {
+            "value": "sm"
+          },
+          {
+            "value": "md"
+          },
+          {
+            "value": "xl",
+            "note": "Gigant — bosh sahifadagi asosiy tanlov (data-multi + data-fill bilan)"
+          }
+        ]
+      },
+      "fill": {
+        "attr": "data-fill",
+        "default": null,
+        "values": [
+          {
+            "value": "true",
+            "selector": "[data-fill]"
+          }
+        ]
+      },
+      "icon-only": {
+        "attr": "data-icon-only",
+        "default": null,
+        "values": [
+          {
+            "value": "true",
+            "selector": "[data-icon-only]"
+          }
+        ]
+      },
+      "multi": {
+        "attr": "data-multi",
+        "default": null,
+        "values": [
+          {
+            "value": "true",
+            "selector": "[data-multi]"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "hover",
+        "trigger": "interaction",
+        "selector": ":hover"
+      },
+      {
+        "name": "focus",
+        "trigger": "interaction",
+        "selector": ":focus-visible"
+      },
+      {
+        "name": "selected",
+        "trigger": "attribute",
+        "selector": "[aria-pressed=\"true\"], [aria-current=\"page\"]"
+      }
+    ],
+    "accessibility": {
+      "role": "group",
+      "keyboard": [
+        {
+          "keys": "Tab, Enter/Space",
+          "action": "Tanlaydi"
+        }
+      ],
+      "aria": [
+        "role=\"group\" + aria-label; tanlangani aria-pressed=\"true\"."
+      ]
+    },
+    "tokens": [
+      "--fx-bg-brand-solid",
+      "--fx-bg-muted",
+      "--fx-bg-surface",
+      "--fx-border-color-default",
+      "--fx-border-color-focus",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-control-h-lg",
+      "--fx-control-h-md",
+      "--fx-control-h-sm",
+      "--fx-ease-spring",
+      "--fx-ease-standard",
+      "--fx-font-size-lg",
+      "--fx-font-size-sm",
+      "--fx-font-size-xl",
+      "--fx-font-weight-bold",
+      "--fx-font-weight-medium",
+      "--fx-knob-pill",
+      "--fx-motion-base",
+      "--fx-motion-fast",
+      "--fx-motion-instant",
+      "--fx-motion-press",
+      "--fx-motion-slow",
+      "--fx-radius-control",
+      "--fx-shadow-sm",
+      "--fx-size-icon-lg",
+      "--fx-size-icon-md",
+      "--fx-size-min-target",
+      "--fx-space-1",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-space-6",
+      "--fx-text-on-brand",
+      "--fx-text-primary",
+      "--fx-text-secondary"
+    ],
+    "since": "0.12.0",
+    "updated": "0.121.0",
+    "changes": [
+      {
+        "version": "0.121.0",
+        "date": "2026-10-31",
+        "items": [
+          {
+            "type": "new",
+            "text": "fx-segment data-size=\"xl\" — gigant tanlov (bosh sahifadagi asosiy filtr): katta, telefonda ham yonma-yon (data-fill). data-multi bilan havolali filtr: tanlangani aria-current=\"true\", brend foni va ✓ belgisi (.fx-segment__check) — rang yolğiz emas."
+          }
+        ]
+      },
+      {
+        "version": "0.64.0",
+        "date": "2026-10-21",
+        "items": [
+          {
+            "type": "fixed",
+            "text": "Segment: ikon va yozuv yonma-yon (kiçik ölçamda ustma-ust tuşib kesilardi)"
+          }
+        ]
+      },
+      {
+        "version": "0.21.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Tanlov sirpanadi (prujina bilan); tablarda körsatkiç ham sirpanadi"
+          }
+        ]
+      },
+      {
+        "version": "0.12.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "breaking",
+            "text": "Eski «tabs» aslida segment edi (panelsiz) — endi .fx-segment / .fx-segment__item, tanlangani aria-pressed (havolada aria-current). .fx-tabs endi haqiqiy tablar."
+          }
+        ]
+      }
+    ]
+  }
+}

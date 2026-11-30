@@ -1,0 +1,50 @@
+@layer fx.components {
+  
+  .fx-link {
+    color: var(--fx-text-brand);
+    font-weight: var(--fx-font-weight-medium);
+    text-decoration: underline;
+    text-decoration-thickness: var(--fx-border-width-default);
+    text-underline-offset: calc(var(--fx-space-1) * 0.75);
+    border-radius: var(--fx-radius-badge);
+    transition: color var(--fx-motion-fast) var(--fx-ease-standard), text-decoration-color var(--fx-motion-fast) var(--fx-ease-standard);
+  }
+  .fx-link:hover { text-decoration-color: transparent; }
+  .fx-link:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); }
+  .fx-link[data-tone="muted"] { color: var(--fx-text-secondary); }
+  
+  [data-fx-motion="expressive"] .fx-link { text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0% var(--fx-border-width-default) no-repeat; transition: color var(--fx-motion-fast) var(--fx-ease-standard), background-size var(--fx-motion-base) var(--fx-ease-enter); }
+  [data-fx-motion="expressive"] .fx-link:hover { background-size: 100% var(--fx-border-width-default); }
+  
+  .fx-link[data-underline="grow"] {
+    --_line: var(--fx-border-width-default);
+    text-decoration: none;
+    background:
+      linear-gradient(currentColor, currentColor) 100% 100% / 0% var(--_line) no-repeat,
+      linear-gradient(color-mix(in oklab, currentColor 28%, transparent), color-mix(in oklab, currentColor 28%, transparent)) 0 100% / 100% var(--_line) no-repeat;
+    padding-block-end: calc(var(--fx-space-1) / 4);
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+    transition: color var(--fx-motion-fast) var(--fx-ease-standard), background-size var(--fx-motion-slow) var(--fx-ease-emphasized);
+  }
+  .fx-link[data-underline="grow"]:is(:hover, :focus-visible) { background-position: 0 100%, 0 100%; background-size: 100% var(--_line), 100% var(--_line); }
+  .fx-link[data-underline="grow"]:dir(rtl) { background-position: 0 100%, 0 100%; }
+  .fx-link[data-underline="grow"]:dir(rtl):is(:hover, :focus-visible) { background-position: 100% 100%, 0 100%; }
+  .fx-link[data-underline="grow"][data-weight="bold"] { --_line: var(--fx-border-width-focus); }
+  
+  .fx-link[target="_blank"]::after, .fx-link[data-external]::after { content: ""; display: inline-block; inline-size: 0.85em; block-size: 0.85em; margin-inline-start: calc(var(--fx-space-1) / 2); vertical-align: -0.05em; background: currentColor; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 11.5 11.5 4.5 M5.5 4.5h6v6' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+  
+  .fx-link:is([target="_blank"], [data-external])::after { transition: translate var(--fx-motion-fast) var(--fx-ease-standard); }
+  .fx-link:is([target="_blank"], [data-external]):hover::after { translate: 0.08em -0.08em; }
+  
+  .fx-link[data-variant="more"] { display: inline-flex; align-items: center; gap: var(--fx-space-1); text-decoration: none; }
+  .fx-link[data-variant="more"]::after { content: "→"; transition: translate var(--fx-motion-base) var(--fx-ease-standard); }
+  .fx-link[data-variant="more"]:dir(rtl)::after { content: "←"; }
+  .fx-link[data-variant="more"]:hover { text-decoration: underline; text-decoration-color: currentColor; }
+  .fx-link[data-variant="more"]:hover::after { translate: var(--fx-space-1) 0; }
+  .fx-link[data-variant="more"]:dir(rtl):hover::after { translate: calc(var(--fx-space-1) * -1) 0; }
+  
+  .fx-link[data-visited]:visited { color: var(--fx-text-secondary); }
+  @media print { .fx-link[href^="http"]:not([data-variant="more"])::after { content: " (" attr(href) ")"; display: inline; inline-size: auto; block-size: auto; background: none; mask: none; color: var(--fx-text-secondary); font-size: 0.85em; word-break: break-all; } }
+  @media (forced-colors: active) { .fx-link { color: LinkText; } .fx-link[data-underline="grow"] { background: none; text-decoration: underline; } .fx-link:visited { color: VisitedText; } }
+}

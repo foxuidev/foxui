@@ -1,0 +1,10 @@
+@layer fx.components {
+  
+  .fx-dateinput .fx-input-group__control { font-variant-numeric: tabular-nums; }
+  .fx-dateinput[data-width] { max-inline-size: 100%; }
+  .fx-dateinput[data-width="sm"] { inline-size: 20ch; }
+  .fx-dateinput[data-width="md"] { inline-size: 32ch; }
+  .fx-dateinput__control { font-variant-numeric: tabular-nums; }
+  
+  .fx-dateinput:has([aria-invalid="true"]) { border-color: var(--fx-border-color-error); }
+}

@@ -1,0 +1,145 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hovercard",
+  "type": "registry:style",
+  "title": "Hover karta",
+  "description": "Ism, havola yoki avatar ustida keçikiş bilan çiqadigan kartoçka (4.149): mijoz profili, bitim qisqaçasi, havola oldindan körinişi. Siçqonça va klaviatura fokusida oçiladi, karta ustida turganda yopilmaydi, Esc yopadi; ekran çetiga qarab nişon ostida yoki tepasida joylaşadi.",
+  "files": [
+    {
+      "path": "foxui/hovercard.css",
+      "type": "registry:file",
+      "target": "foxui/hovercard.css",
+      "content": "@layer fx.components {\n  \n  .fx-hovercard { position: fixed; inset: auto; inset-inline-start: var(--_x, 0); inset-block-start: var(--_y, 0); inline-size: min(100vw - var(--fx-space-8), calc(var(--fx-popover-width) * 1.1)); margin: 0; padding: var(--fx-space-4); border: var(--fx-border-width-default) solid var(--fx-border-color-surface); border-radius: var(--fx-radius-overlay); background: var(--fx-bg-surface); color: var(--fx-text-primary); box-shadow: var(--fx-shadow-lg); font-size: var(--fx-font-size-sm); }\n  .fx-hovercard { opacity: 0; translate: 0 calc(var(--fx-motion-shift-sm) * -1); transition: opacity var(--fx-motion-exit-fast) var(--fx-ease-exit), translate var(--fx-motion-exit-fast) var(--fx-ease-exit), display var(--fx-motion-exit-fast) allow-discrete, overlay var(--fx-motion-exit-fast) allow-discrete; }\n  .fx-hovercard:popover-open { display: grid; gap: var(--fx-space-3); opacity: 1; translate: 0 0; transition-duration: var(--fx-motion-base); transition-timing-function: var(--fx-ease-enter); }\n  @starting-style { .fx-hovercard:popover-open { opacity: 0; translate: 0 calc(var(--fx-motion-shift-sm) * -1); } }\n  .fx-hovercard[data-side=\"top\"]:popover-open { transform-origin: bottom; }\n  .fx-hovercard__head { display: flex; align-items: center; gap: var(--fx-space-3); min-inline-size: 0; }\n  .fx-hovercard__title { margin: 0; overflow: hidden; font-size: var(--fx-font-size-md); font-weight: var(--fx-font-weight-semibold); text-overflow: ellipsis; white-space: nowrap; }\n  .fx-hovercard__sub { color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); }\n  .fx-hovercard__body { margin: 0; color: var(--fx-text-secondary); }\n  .fx-hovercard__foot { display: flex; flex-wrap: wrap; gap: var(--fx-space-2) var(--fx-space-4); padding-block-start: var(--fx-space-3); border-block-start: var(--fx-border-width-default) solid var(--fx-border-color-default); color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); font-variant-numeric: tabular-nums; }\n  [data-fx-hovercard] { cursor: pointer; text-decoration-style: dotted; }\n  [data-fx-hovercard][aria-expanded=\"true\"] { text-decoration-style: solid; }\n  @media (forced-colors: active) { .fx-hovercard { border-color: CanvasText; } }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<p>Mas'ul: <a class=\"fx-link\" href=\"#\" data-fx-hovercard=\"hc-aziz\">Aziz Karimov</a> · bitim №214</p>\n<div class=\"fx-hovercard\" id=\"hc-aziz\" popover=\"manual\">\n  <div class=\"fx-hovercard__head\"><span class=\"fx-avatar\" data-color=\"blue\" role=\"img\" aria-label=\"Aziz Karimov\">AK</span><div><p class=\"fx-hovercard__title\">Aziz Karimov</p><span class=\"fx-hovercard__sub\">Savdo menejeri · Toşkent filiali</span></div></div>\n  <p class=\"fx-hovercard__body\">Faol bitimlar: 12 ta, bu oy yopilgan — 5 ta. Oxirgi qönğiroq bugun 11:20 da.</p>\n  <div class=\"fx-hovercard__foot\"><span>+998 90 123 45 67</span><span>aziz@savdo.uz</span></div>\n</div>",
+    "dont": [
+      "Muhim amal yoki ma'lumotni faqat hover kartaga qöymang — telefonda hover yöq; nişon bosilganda töliq sahifa oçilsin.",
+      "Kartaga forma va köp tugma joylamang — bu oldindan köriş; amal kerak bölsa popover yoki dialog.",
+      "Keçikişni olib taşlamang — siçqonça ötib ketganda karta miltillamasin."
+    ],
+    "a11y": "Nişon aria-describedby bilan karta matniga boğlanadi va aria-expanded körsatadi; klaviatura fokusida ham oçiladi, Esc yopadi. Karta mazmuni nişon sahifasida ham bor bölişi kerak.",
+    "qisqa": "Ism yoki havola ustiga kursor olib borilganda qisqa tafsilotlar yozilgan kartani oçadi.",
+    "category": "overlay",
+    "layer": "molecule",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Röyxat yoki matndagi odam, kompaniya, bitim nomi ustida qisqa tafsilot — sahifadan çiqmasdan."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Bir qator izoh",
+        "use": "tip"
+      },
+      {
+        "text": "Bosilganda oçiladigan, amal bor qatlam",
+        "use": "popover"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-hovercard",
+        "required": true
+      },
+      {
+        "part": "head",
+        "selector": ".fx-hovercard__head"
+      },
+      {
+        "part": "title",
+        "selector": ".fx-hovercard__title"
+      },
+      {
+        "part": "sub",
+        "selector": ".fx-hovercard__sub"
+      },
+      {
+        "part": "body",
+        "selector": ".fx-hovercard__body"
+      },
+      {
+        "part": "foot",
+        "selector": ".fx-hovercard__foot"
+      }
+    ],
+    "options": {
+      "side": {
+        "attr": "data-side",
+        "default": "bottom",
+        "values": [
+          {
+            "value": "bottom"
+          },
+          {
+            "value": "top",
+            "note": "xulq özi qöyadi (pastda joy bölmasa)"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "open",
+        "trigger": "interaction",
+        "selector": ":popover-open"
+      }
+    ],
+    "accessibility": {
+      "apg": "tooltip",
+      "role": "tooltip",
+      "keyboard": [
+        {
+          "keys": "Tab (fokus)",
+          "action": "Qisqa keçikişdan keyin karta oçiladi"
+        },
+        {
+          "keys": "Esc",
+          "action": "Kartani yopadi"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-surface",
+      "--fx-border-color-default",
+      "--fx-border-color-surface",
+      "--fx-border-width-default",
+      "--fx-ease-enter",
+      "--fx-ease-exit",
+      "--fx-font-size-md",
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-font-weight-semibold",
+      "--fx-motion-base",
+      "--fx-motion-exit-fast",
+      "--fx-motion-shift-sm",
+      "--fx-popover-width",
+      "--fx-radius-overlay",
+      "--fx-shadow-lg",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-space-8",
+      "--fx-text-primary",
+      "--fx-text-secondary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.28.0",
+    "updated": "0.28.0",
+    "changes": [
+      {
+        "version": "0.28.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "new",
+            "text": "Hover karta: keçikiş bilan profil/oldindan köriş, fokusda ham"
+          }
+        ]
+      }
+    ]
+  }
+}

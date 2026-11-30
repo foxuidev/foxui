@@ -1,0 +1,124 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "loading",
+  "type": "registry:style",
+  "title": "Yuklaniş qoplamasi",
+  "description": "Blok ustida xira qatlam + aylana: kontent joyida qoladi, ota aria-busy=\"true\" bölsa körinadi. Variantlar: xira (andoza), blur, butun sahifa.",
+  "files": [
+    {
+      "path": "foxui/loading.css",
+      "type": "registry:file",
+      "target": "foxui/loading.css",
+      "content": "@layer fx.components {\n  \n  .fx-loading { position: relative; }\n  .fx-loading__overlay {\n    position: absolute;\n    inset: 0;\n    z-index: 2;\n    display: none;\n    place-content: center;\n    justify-items: center;\n    gap: var(--fx-space-2);\n    background: color-mix(in oklab, var(--fx-bg-page) 88%, transparent);\n    border-radius: inherit;\n    color: var(--fx-text-secondary);\n    font-size: var(--fx-font-size-sm);\n    opacity: 0;\n    transition: opacity var(--fx-motion-exit-fast) var(--fx-ease-exit), display var(--fx-motion-exit-fast) allow-discrete;\n  }\n  .fx-loading[aria-busy=\"true\"] > .fx-loading__overlay { display: grid; opacity: 1; transition-duration: var(--fx-motion-base); transition-timing-function: var(--fx-ease-enter); }\n  @starting-style { .fx-loading[aria-busy=\"true\"] > .fx-loading__overlay { opacity: 0; } }\n  .fx-loading[data-variant=\"blur\"] > .fx-loading__overlay { backdrop-filter: blur(var(--fx-space-1)); }\n  .fx-loading[data-scope=\"page\"] > .fx-loading__overlay { position: fixed; z-index: 50; border-radius: 0; }\n  .fx-loading__text { margin: 0; }\n  .fx-loading[aria-busy=\"true\"] > .fx-loading__content { user-select: none; }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div class=\"fx-loading\" aria-busy=\"true\">\n  <div class=\"fx-loading__content\" inert>\n    <div class=\"fx-card\"><p class=\"fx-card__title\">Haftalik hisobot</p><p class=\"fx-card__text\">24 ta yangi ariza, 6 ta yopilgan bitim.</p></div>\n  </div>\n  <div class=\"fx-loading__overlay\">\n    <span class=\"fx-spinner\" aria-hidden=\"true\"></span>\n    <p class=\"fx-loading__text\" role=\"status\">Yangilanmoqda…</p>\n  </div>\n</div>",
+    "dont": [
+      "Ostidagi kontentni inert qilmay qoldirmang — fokus va bosiş yaşirin elementga ketadi.",
+      "Birinçi yuklanişda qoplama emas — skelet (kontent şaklini körsatadi).",
+      "Butun sahifa qoplamasini 1 soniyadan qisqa jarayonga qöymang — miltillaydi."
+    ],
+    "a11y": "Ota aria-busy=\"true\"; matn role=\"status\"; ostidagi kontent inert. Yuklaniş tugagaç aria-busy olib taşlanadi.",
+    "qisqa": "Ma'lumot yuklanayotganda sahifa mazmunini joyida qoldirib, ustida aylanuvçi belgi körsatadi.",
+    "category": "feedback",
+    "layer": "molecule",
+    "implementation": "css",
+    "whenToUse": [
+      "Mavjud kontent qayta yuklanayotganda (filtr, yangilaş)."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Birinçi yuklaniş",
+        "use": "skeleton"
+      },
+      {
+        "text": "Tugma içidagi jarayon",
+        "use": "button"
+      },
+      {
+        "text": "Sahifalararo ötiş",
+        "use": "toploader"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-loading",
+        "required": true
+      },
+      {
+        "part": "content",
+        "selector": ".fx-loading__content"
+      },
+      {
+        "part": "overlay",
+        "selector": ".fx-loading__overlay",
+        "required": true
+      },
+      {
+        "part": "text",
+        "selector": ".fx-loading__text"
+      }
+    ],
+    "options": {
+      "variant": {
+        "attr": "data-variant",
+        "default": "dim",
+        "values": [
+          {
+            "value": "blur"
+          }
+        ]
+      },
+      "scope": {
+        "attr": "data-scope",
+        "default": "block",
+        "values": [
+          {
+            "value": "page",
+            "note": "butun ekran"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "busy",
+        "trigger": "attribute",
+        "selector": "[aria-busy=\"true\"]"
+      }
+    ],
+    "accessibility": {
+      "role": "status",
+      "keyboard": []
+    },
+    "tokens": [
+      "--fx-bg-page",
+      "--fx-ease-enter",
+      "--fx-ease-exit",
+      "--fx-font-size-sm",
+      "--fx-motion-base",
+      "--fx-motion-exit-fast",
+      "--fx-space-1",
+      "--fx-space-2",
+      "--fx-text-secondary"
+    ],
+    "since": "0.22.0",
+    "updated": "0.22.0",
+    "changes": [
+      {
+        "version": "0.22.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Yuklaniş qoplamasi — blok ustida xira qatlam + aylana"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,75 @@
+@layer fx.components {
+  
+  .fx-splash {
+    --fx-splash-value: 0%;
+    position: fixed;
+    inset: 0;
+    z-index: var(--fx-z-toast);
+    display: grid;
+    grid-template-rows: 1fr auto;
+    place-items: center;
+    padding: var(--fx-space-8) var(--fx-space-6);
+    background: var(--fx-bg-page);
+    color: var(--fx-text-primary);
+    transition: opacity var(--fx-motion-slow) var(--fx-ease-exit), visibility var(--fx-motion-slow) allow-discrete;
+  }
+  .fx-splash[data-size="block"] { position: relative; inset: auto; z-index: auto; min-block-size: calc(var(--fx-space-12) * 9); border: var(--fx-border-width-default) solid var(--fx-border-color-default); border-radius: var(--fx-radius-overlay); overflow: hidden; }
+  .fx-splash[data-state="done"] { opacity: 0; visibility: hidden; pointer-events: none; }
+  .fx-splash__center { display: grid; justify-items: center; gap: var(--fx-space-4); text-align: center; }
+  .fx-splash__mark {
+    display: grid;
+    place-items: center;
+    inline-size: calc(var(--fx-space-12) * 2);
+    block-size: calc(var(--fx-space-12) * 2);
+    border-radius: calc(var(--fx-radius-overlay) * 1.5);
+    background: var(--fx-bg-brand-solid);
+    color: var(--fx-text-on-brand);
+    font-family: var(--fx-font-family-display);
+    font-size-adjust: var(--fx-font-adjust-display);
+    font-size: var(--fx-font-size-display-sm);
+    font-weight: var(--fx-font-weight-semibold);
+    box-shadow: var(--fx-shadow-lg);
+    animation: fx-splash-in var(--fx-motion-slower) var(--fx-ease-emphasized) both, fx-splash-breathe calc(var(--fx-duration-pulse) * 1.5 * max(var(--fx-knob-motion-loop), 0.001)) var(--fx-ease-standard) var(--fx-motion-slower) infinite;
+  }
+  .fx-splash__mark > :is(svg, img) { inline-size: 55%; block-size: 55%; }
+  .fx-splash__name { margin: 0; font-size: var(--fx-font-size-xl); font-weight: var(--fx-font-weight-semibold); letter-spacing: -0.01em; animation: fx-splash-in var(--fx-motion-slower) var(--fx-ease-emphasized) var(--fx-duration-stagger) both; }
+  .fx-splash__progress { position: relative; inline-size: calc(var(--fx-space-12) * 3.5); block-size: calc(var(--fx-space-1) * 0.75); margin-block-start: var(--fx-space-4); overflow: hidden; border-radius: var(--fx-radius-pill); background: var(--fx-bg-muted); }
+  .fx-splash__progress::before { content: ""; position: absolute; inset-block: 0; inset-inline-start: 0; inline-size: var(--fx-splash-value); border-radius: inherit; background: var(--fx-bg-brand-solid); transition: inline-size var(--fx-motion-base) var(--fx-ease-standard); }
+  .fx-splash__progress:not([aria-valuenow])::before { inline-size: 35%; animation: fx-splash-run calc(var(--fx-duration-indeterminate) * max(var(--fx-knob-motion-loop), 0.001)) var(--fx-ease-standard) infinite; }
+  .fx-splash__status { min-block-size: 1lh; margin: 0; color: var(--fx-text-tertiary); font-size: var(--fx-font-size-sm); }
+  .fx-splash__foot { margin: 0; color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); font-variant-numeric: tabular-nums; }
+  .fx-splash[data-tone="brand"] { background: var(--fx-bg-brand-solid); color: var(--fx-text-on-brand); }
+  .fx-splash[data-tone="brand"] .fx-splash__mark { background: var(--fx-bg-surface); color: var(--fx-text-primary); }
+  .fx-splash[data-tone="brand"] :is(.fx-splash__status, .fx-splash__foot) { color: inherit; }
+  .fx-splash[data-tone="brand"] .fx-splash__progress { background: color-mix(in oklab, currentColor 25%, transparent); }
+  .fx-splash[data-tone="brand"] .fx-splash__progress::before { background: currentColor; }
+  
+  .fx-splash[data-variant="intro"] { --fx-splash-logo: calc(var(--fx-space-12) * 2); grid-template-rows: 1fr; padding: 0; pointer-events: none; animation: fx-splash-out var(--fx-motion-base) var(--fx-ease-exit) var(--fx-motion-slower) forwards; }
+  .fx-splash[data-variant="intro"][data-when="standalone"] { display: none; }
+  @media (display-mode: standalone) { .fx-splash[data-variant="intro"][data-when="standalone"] { display: grid; } }
+  :root[data-fx-launched] .fx-splash[data-variant="intro"][data-variant] { display: none; }
+  .fx-splash[data-variant="intro"] .fx-splash__mark { inline-size: var(--fx-splash-logo); block-size: auto; border-radius: 0; background: none; box-shadow: none; color: inherit; animation: none; }
+  .fx-splash[data-variant="intro"] .fx-splash__mark > svg { inline-size: 100%; block-size: auto; overflow: visible; }
+  .fx-splash [data-intro] { transform-box: fill-box; transform-origin: center; }
+  .fx-splash [data-intro="drop"] { animation: fx-splash-drop var(--fx-motion-slow) var(--fx-ease-spring) var(--fx-motion-fast) both; }
+  .fx-splash [data-intro="pop"] { animation: fx-splash-pop var(--fx-motion-slow) var(--fx-ease-emphasized) both; }
+  .fx-splash[data-variant="intro"][data-size="block"] { min-inline-size: min(100%, calc(var(--fx-space-12) * 6)); }
+  
+  .fx-splash[data-variant="intro"][data-loop] { animation: none; }
+  .fx-splash[data-loop] [data-intro="drop"] { animation: fx-splash-drop-loop calc(var(--fx-duration-pulse) * 1.25 * max(var(--fx-knob-motion-loop), 0.001)) var(--fx-ease-spring) infinite; }
+  .fx-splash[data-loop] [data-intro="pop"] { animation: fx-splash-pop-loop calc(var(--fx-duration-pulse) * 1.25 * max(var(--fx-knob-motion-loop), 0.001)) var(--fx-ease-emphasized) infinite; }
+  @keyframes fx-splash-drop { from { translate: 0 -180%; opacity: 0; } 40% { opacity: 1; } }
+  @keyframes fx-splash-pop { from { opacity: 0; scale: 0.9; } }
+  @keyframes fx-splash-out { to { opacity: 0; visibility: hidden; } }
+  @keyframes fx-splash-drop-loop { 0%, 8% { translate: 0 -180%; opacity: 0; } 20% { opacity: 1; } 30%, 100% { translate: 0 0; opacity: 1; } }
+  @keyframes fx-splash-pop-loop { 0% { opacity: 0; scale: 0.9; } 22%, 100% { opacity: 1; scale: 1; } }
+  @keyframes fx-splash-in { from { opacity: 0; scale: var(--fx-motion-scale-enter); } }
+  @keyframes fx-splash-breathe { 50% { scale: 1.04; } }
+  @keyframes fx-splash-run { from { translate: -100% 0; } to { translate: 300% 0; } }
+  @media (prefers-reduced-motion: reduce) {
+    .fx-splash__mark { animation: none; }
+    .fx-splash[data-variant="intro"]:not([data-loop]) { display: none; }
+    .fx-splash [data-intro] { animation: none; }
+    .fx-splash__progress:not([aria-valuenow])::before { animation: none; inline-size: 100%; opacity: 0.4; }
+  }
+}

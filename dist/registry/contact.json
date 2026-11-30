@@ -1,0 +1,239 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "contact",
+  "type": "registry:style",
+  "title": "Aloqa bölimi",
+  "description": "Marketing saytining «Aloqa» sahifasi (4.177): çapda sarlavha, aloqa kanallari (telefon, email, Telegram, manzil — ikon, nom, izoh va bosiladigan qiymat: tel:, mailto:, https://t.me) va iş vaqti jadvali; öngda ariza formasi. Forma yuborilgaç ilova data-state=\"sent\" qöyadi — maydonlar yaşirinadi, .fx-contact__done (rahmat xabari) körinadi va fokus unga ötadi. Ostida ixtiyoriy filiallar qatori. data-layout: split (standart) yoki stack (forma markazda, kanallar ostida bir qatorda).",
+  "files": [
+    {
+      "path": "foxui/contact.css",
+      "type": "registry:file",
+      "target": "foxui/contact.css",
+      "content": "@layer fx.components {\n  \n  .fx-contact { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: start; gap: var(--fx-space-10) var(--fx-space-12); }\n  .fx-contact__info { display: grid; gap: var(--fx-space-6); }\n  .fx-contact__head { display: grid; gap: var(--fx-space-3); }\n  .fx-contact__eyebrow { margin: 0; color: var(--fx-text-brand); font-size: var(--fx-font-size-sm); font-weight: var(--fx-font-weight-semibold); }\n  .fx-contact__title { margin: 0; font-family: var(--fx-font-family-display); font-size-adjust: var(--fx-font-adjust-display); font-size: var(--fx-font-size-display-sm); font-weight: var(--fx-font-weight-semibold); line-height: var(--fx-line-height-tight); letter-spacing: -0.02em; text-wrap: balance; color: var(--fx-text-primary); }\n  .fx-contact__text { margin: 0; color: var(--fx-text-secondary); font-size: var(--fx-font-size-md); text-wrap: pretty; }\n  .fx-contact__channels { display: grid; gap: var(--fx-space-5); margin: 0; padding: 0; list-style: none; }\n  .fx-contact__channel { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: calc(var(--fx-space-1) / 2) var(--fx-space-4); }\n  .fx-contact__icon {\n    grid-row: span 3;\n    display: grid;\n    place-items: center;\n    inline-size: var(--fx-control-h-lg);\n    block-size: var(--fx-control-h-lg);\n    border: var(--fx-border-width-default) solid var(--fx-border-color-surface);\n    border-radius: var(--fx-radius-control);\n    background: var(--fx-bg-surface);\n    color: var(--fx-text-brand);\n    box-shadow: var(--fx-shadow-sm);\n  }\n  .fx-contact__icon > svg { inline-size: var(--fx-size-icon-md); block-size: var(--fx-size-icon-md); }\n  .fx-contact__name { margin: 0; color: var(--fx-text-primary); font-size: var(--fx-font-size-md); font-weight: var(--fx-font-weight-semibold); }\n  .fx-contact__hint { margin: 0; color: var(--fx-text-secondary); font-size: var(--fx-font-size-sm); }\n  .fx-contact__value { justify-self: start; color: var(--fx-text-brand); font-size: var(--fx-font-size-sm); font-weight: var(--fx-font-weight-semibold); text-decoration: none; overflow-wrap: anywhere; }\n  .fx-contact__value:hover { text-decoration: underline; text-underline-offset: 0.2em; }\n  .fx-contact__value:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); border-radius: var(--fx-radius-badge); }\n  .fx-contact__hours { display: grid; grid-template-columns: auto auto; justify-content: start; gap: var(--fx-space-1) var(--fx-space-6); margin: 0; padding: var(--fx-space-4); border-radius: var(--fx-radius-surface); background: var(--fx-bg-subtle); font-size: var(--fx-font-size-sm); }\n  .fx-contact__hours dt { color: var(--fx-text-secondary); }\n  .fx-contact__hours dd { margin: 0; color: var(--fx-text-primary); font-variant-numeric: tabular-nums; }\n  .fx-contact__form {\n    display: grid;\n    grid-template-columns: repeat(2, minmax(0, 1fr));\n    gap: var(--fx-space-4);\n    padding: var(--fx-space-6);\n    border: var(--fx-border-width-default) solid var(--fx-border-color-surface);\n    border-radius: var(--fx-radius-surface);\n    background: var(--fx-bg-surface);\n    box-shadow: var(--fx-shadow-sm);\n  }\n  .fx-contact__form > :is(.fx-contact__wide, fieldset, .fx-contact__actions, .fx-contact__done) { grid-column: 1 / -1; }\n  .fx-contact__actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--fx-space-3); }\n  .fx-contact__privacy { margin: 0; color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); }\n  .fx-contact__privacy a { color: inherit; }\n  \n  .fx-contact__done { display: grid; justify-items: center; gap: var(--fx-space-2); padding: var(--fx-space-8) var(--fx-space-4); text-align: center; animation: fx-fade-in var(--fx-motion-base) var(--fx-ease-enter); }\n  .fx-contact__done[hidden] { display: none; }\n  .fx-contact__done:focus { outline: none; }\n  .fx-contact__done-mark { display: grid; place-items: center; inline-size: var(--fx-control-h-lg); block-size: var(--fx-control-h-lg); border-radius: var(--fx-radius-circle); background: var(--fx-bg-success-subtle); color: var(--fx-fg-success); font-weight: var(--fx-font-weight-semibold); }\n  .fx-contact__done-title { margin: 0; font-size: var(--fx-font-size-lg); font-weight: var(--fx-font-weight-semibold); }\n  .fx-contact__done-text { margin: 0; color: var(--fx-text-secondary); font-size: var(--fx-font-size-sm); }\n  .fx-contact__form[data-state=\"sent\"] > :not(.fx-contact__done) { display: none; }\n  \n  .fx-contact__offices { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--fx-space-12) * 5)), 1fr)); gap: var(--fx-space-4); margin: 0; padding: var(--fx-space-6) 0 0; border-block-start: var(--fx-border-width-default) solid var(--fx-border-color-default); list-style: none; }\n  .fx-contact__office { display: grid; gap: var(--fx-space-1); font-size: var(--fx-font-size-sm); color: var(--fx-text-secondary); }\n  .fx-contact__office > strong { color: var(--fx-text-primary); font-size: var(--fx-font-size-md); font-weight: var(--fx-font-weight-semibold); }\n\n  .fx-contact[data-layout=\"stack\"] { grid-template-columns: minmax(0, 1fr); max-inline-size: calc(var(--fx-dialog-width) * 1.6); margin-inline: auto; }\n  .fx-contact[data-layout=\"stack\"] .fx-contact__head { justify-items: center; text-align: center; }\n  .fx-contact[data-layout=\"stack\"] .fx-contact__channels { grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--fx-space-12) * 4.5)), 1fr)); }\n  .fx-contact[data-layout=\"stack\"] .fx-contact__info { order: 2; }\n  @media (max-width: 839.98px) {\n    .fx-contact { grid-template-columns: minmax(0, 1fr); }\n  }\n  @media (max-width: 599.98px) {\n    .fx-contact__form { grid-template-columns: minmax(0, 1fr); padding: var(--fx-space-4); }\n  }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<section class=\"fx-contact\" aria-labelledby=\"ct-t\">\n  <div class=\"fx-contact__info\">\n    <header class=\"fx-contact__head\"><p class=\"fx-contact__eyebrow\">Aloqa</p><h2 class=\"fx-contact__title\" id=\"ct-t\">Savol, taklif yoki hamkorlik?</h2><p class=\"fx-contact__text\">Bir iş kunida javob beramiz. Şoşilinç bölsa — qönğiroq qiling.</p></header>\n    <ul class=\"fx-contact__channels\">\n      <li class=\"fx-contact__channel\"><span class=\"fx-contact__icon\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z\"/></svg></span><h3 class=\"fx-contact__name\">Telefon</h3><p class=\"fx-contact__hint\">Du–Ju, 9:00–18:00</p><a class=\"fx-contact__value\" href=\"tel:+998712005040\">+998 71 200 50 40</a></li>\n      <li class=\"fx-contact__channel\"><span class=\"fx-contact__icon\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"m3 7 9 6 9-6\"/></svg></span><h3 class=\"fx-contact__name\">Email</h3><p class=\"fx-contact__hint\">Litsenziya va hisob-faktura savollari</p><a class=\"fx-contact__value\" href=\"mailto:salom@foxui.dev\">salom@foxui.dev</a></li>\n      <li class=\"fx-contact__channel\"><span class=\"fx-contact__icon\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 4 3 11l6 2 2 6 3-4 5 4z\"/></svg></span><h3 class=\"fx-contact__name\">Telegram</h3><p class=\"fx-contact__hint\">Tez savollar uçun</p><a class=\"fx-contact__value\" href=\"https://t.me/\" rel=\"noopener\">@foxui_yordam</a></li>\n      <li class=\"fx-contact__channel\"><span class=\"fx-contact__icon\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z\"/><circle cx=\"12\" cy=\"9\" r=\"2.5\"/></svg></span><h3 class=\"fx-contact__name\">Ofis</h3><p class=\"fx-contact__hint\">Oldindan kelişib keling</p><a class=\"fx-contact__value\" href=\"#\">Toşkent, Mirzo Ulugʻbek tumani, Buyuk Ipak Yöli 45</a></li>\n    </ul>\n    <dl class=\"fx-contact__hours\"><dt>Duşanba–Juma</dt><dd>9:00–18:00</dd><dt>Şanba</dt><dd>10:00–14:00</dd><dt>Yakşanba</dt><dd>Dam oliş</dd></dl>\n  </div>\n  <form class=\"fx-contact__form\" aria-labelledby=\"ct-f\" novalidate>\n    <h3 class=\"fx-contact__name fx-contact__wide\" id=\"ct-f\">Ariza qoldiring</h3>\n    <label class=\"fx-field\"><span class=\"fx-label\" data-required>Ism</span><input class=\"fx-input\" name=\"ism\" autocomplete=\"name\" required placeholder=\"Aziz Karimov\"></label>\n    <label class=\"fx-field\"><span class=\"fx-label\" data-required>Telefon</span><span class=\"fx-input-group\"><span class=\"fx-input-group__addon\">+998</span><input class=\"fx-input-group__control\" name=\"telefon\" inputmode=\"tel\" autocomplete=\"tel-national\" required placeholder=\"90 123 45 67\"></span></label>\n    <label class=\"fx-field fx-contact__wide\"><span class=\"fx-label\">Kompaniya</span><input class=\"fx-input\" name=\"kompaniya\" autocomplete=\"organization\" placeholder=\"«Ipak Yöli Savdo» MChJ\"></label>\n    <label class=\"fx-field fx-contact__wide\"><span class=\"fx-label\">Mavzu</span><span class=\"fx-select-wrap\"><select class=\"fx-select\" name=\"mavzu\"><option>Obuna va narxlar</option><option>Jamoa litsenziyasi</option><option>Komponent sörovi</option><option>Hamkorlik</option></select></span></label>\n    <label class=\"fx-field fx-contact__wide\"><span class=\"fx-label\" data-required>Xabar</span><textarea class=\"fx-textarea\" name=\"xabar\" rows=\"4\" required placeholder=\"Qisqacha yozing: nima kerak, qachongacha\"></textarea></label>\n    <div class=\"fx-contact__actions\"><p class=\"fx-contact__privacy\">Yuboriş orqali <a href=\"#\">maxfiylik siyosati</a>ga rozilik bildirasiz.</p><button class=\"fx-btn\" data-variant=\"primary\" type=\"submit\">Yuboriş</button></div>\n    <div class=\"fx-contact__done\" role=\"status\" tabindex=\"-1\" hidden><span class=\"fx-contact__done-mark\" aria-hidden=\"true\">✓</span><p class=\"fx-contact__done-title\">Rahmat, arizangiz qabul qilindi</p><p class=\"fx-contact__done-text\">Menejerimiz bir iş kunida +998 raqamingizga qönğiroq qiladi.</p></div>\n  </form>\n  <ul class=\"fx-contact__offices\" aria-label=\"Filiallar\">\n    <li class=\"fx-contact__office\"><strong>Toşkent</strong><span>Buyuk Ipak Yöli 45, 3-qavat</span><span>+998 71 200 50 40</span></li>\n    <li class=\"fx-contact__office\"><strong>Samarqand</strong><span>Registon köçasi 12</span><span>+998 66 233 10 20</span></li>\n    <li class=\"fx-contact__office\"><strong>Farğona</strong><span>Mustaqillik köçasi 8</span><span>+998 73 244 30 50</span></li>\n  </ul>\n</section>",
+    "dont": [
+      "Formada 5–6 tadan ortiq maydon söramang — qolganini qönğiroqda bilib olasiz.",
+      "Telefon va emailni oddiy matn qilib qöymang — tel: va mailto: havolalari telefonda bir bosişda işlaydi.",
+      "Yuborilgandan keyin formani şunçaki tozalab qöymang — rahmat xabari va keyingi qadam (qaçon javob) körinsin."
+    ],
+    "a11y": "Kanallar — röyxat, har biri h3 nomli; ikonlar aria-hidden. Forma <form aria-labelledby>, har maydon <label> içida, majburiylari required + data-required belgisi (söz bilan ham). Yuborilgaç .fx-contact__done role=\"status\" tabindex=\"-1\" ga fokus ötkaziladi — ekran öquvçi rahmat xabarini öqiydi. Iş vaqti — <dl>.",
+    "qisqa": "Boğlaniş usullari va iş vaqtini körsatadi. Şu yerning özidan murojaat yuboriş mumkin.",
+    "category": "layout",
+    "layer": "pattern",
+    "implementation": "css",
+    "whenToUse": [
+      "Marketing saytining «Aloqa» sahifasi.",
+      "Landing oxirida «Boğlaniş» bölimi (stack)."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Faqat email obuna formasi",
+        "use": "cta"
+      },
+      {
+        "text": "Köp qadamli sörovnoma yoki ariza",
+        "use": "wizard"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-contact",
+        "required": true
+      },
+      {
+        "part": "info",
+        "selector": ".fx-contact__info"
+      },
+      {
+        "part": "head",
+        "selector": ".fx-contact__head"
+      },
+      {
+        "part": "eyebrow",
+        "selector": ".fx-contact__eyebrow"
+      },
+      {
+        "part": "title",
+        "selector": ".fx-contact__title"
+      },
+      {
+        "part": "text",
+        "selector": ".fx-contact__text"
+      },
+      {
+        "part": "channels",
+        "selector": ".fx-contact__channels"
+      },
+      {
+        "part": "channel",
+        "selector": ".fx-contact__channel"
+      },
+      {
+        "part": "icon",
+        "selector": ".fx-contact__icon"
+      },
+      {
+        "part": "name",
+        "selector": ".fx-contact__name"
+      },
+      {
+        "part": "hint",
+        "selector": ".fx-contact__hint"
+      },
+      {
+        "part": "value (tel:/mailto: havola)",
+        "selector": ".fx-contact__value"
+      },
+      {
+        "part": "hours (dl)",
+        "selector": ".fx-contact__hours"
+      },
+      {
+        "part": "form",
+        "selector": ".fx-contact__form",
+        "required": true
+      },
+      {
+        "part": "wide (töliq kenglik maydon)",
+        "selector": ".fx-contact__wide"
+      },
+      {
+        "part": "actions",
+        "selector": ".fx-contact__actions"
+      },
+      {
+        "part": "privacy",
+        "selector": ".fx-contact__privacy"
+      },
+      {
+        "part": "done (rahmat)",
+        "selector": ".fx-contact__done"
+      },
+      {
+        "part": "done-mark",
+        "selector": ".fx-contact__done-mark"
+      },
+      {
+        "part": "done-title",
+        "selector": ".fx-contact__done-title"
+      },
+      {
+        "part": "done-text",
+        "selector": ".fx-contact__done-text"
+      },
+      {
+        "part": "offices",
+        "selector": ".fx-contact__offices"
+      },
+      {
+        "part": "office",
+        "selector": ".fx-contact__office"
+      }
+    ],
+    "options": {
+      "layout": {
+        "attr": "data-layout",
+        "default": "split",
+        "values": [
+          {
+            "value": "split",
+            "note": "kanallar çapda, forma öngda"
+          },
+          {
+            "value": "stack",
+            "note": "forma markazda, kanallar ostida"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "sent",
+        "trigger": "attribute",
+        "selector": ".fx-contact__form[data-state=\"sent\"]"
+      },
+      {
+        "name": "invalid field",
+        "trigger": "attribute",
+        "selector": ".fx-field[data-invalid]"
+      }
+    ],
+    "accessibility": {
+      "apg": "landmarks",
+      "role": "form",
+      "keyboard": [
+        {
+          "keys": "Tab",
+          "action": "Kanal havolalari, keyin forma maydonlari"
+        },
+        {
+          "keys": "Enter (maydonda)",
+          "action": "Formani yuboradi"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-subtle",
+      "--fx-bg-success-subtle",
+      "--fx-bg-surface",
+      "--fx-border-color-default",
+      "--fx-border-color-focus",
+      "--fx-border-color-surface",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-control-h-lg",
+      "--fx-dialog-width",
+      "--fx-ease-enter",
+      "--fx-fg-success",
+      "--fx-font-adjust-display",
+      "--fx-font-family-display",
+      "--fx-font-size-display-sm",
+      "--fx-font-size-lg",
+      "--fx-font-size-md",
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-font-weight-semibold",
+      "--fx-line-height-tight",
+      "--fx-motion-base",
+      "--fx-radius-badge",
+      "--fx-radius-circle",
+      "--fx-radius-control",
+      "--fx-radius-surface",
+      "--fx-shadow-sm",
+      "--fx-size-icon-md",
+      "--fx-space-1",
+      "--fx-space-10",
+      "--fx-space-12",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-space-5",
+      "--fx-space-6",
+      "--fx-space-8",
+      "--fx-text-brand",
+      "--fx-text-primary",
+      "--fx-text-secondary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.29.0",
+    "updated": "0.29.0",
+    "changes": [
+      {
+        "version": "0.29.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "new",
+            "text": "Aloqa sahifasi: telefon/email/Telegram/manzil kanallari, iş vaqti, ariza formasi va rahmat holati, filiallar (4.177)"
+          }
+        ]
+      }
+    ]
+  }
+}

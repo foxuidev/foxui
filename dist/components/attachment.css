@@ -1,0 +1,24 @@
+@layer fx.components {
+  
+  .fx-attachment { position: relative; display: inline-grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "thumb name remove" "thumb meta remove"; align-items: center; column-gap: var(--fx-space-2); max-inline-size: calc(var(--fx-space-12) * 5); padding: var(--fx-space-1) var(--fx-space-1) var(--fx-space-1) var(--fx-space-1); border: var(--fx-border-width-default) solid var(--fx-border-color-default); border-radius: var(--fx-radius-control); background: var(--fx-bg-surface); font-size: var(--fx-font-size-sm); overflow: hidden; }
+  .fx-attachment__thumb { grid-area: thumb; display: grid; place-items: center; inline-size: var(--fx-control-h-md); block-size: var(--fx-control-h-md); overflow: hidden; border-radius: calc(var(--fx-radius-control) - var(--fx-space-1) / 2); background: var(--fx-bg-brand-subtle); color: var(--fx-text-brand); font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-semibold); object-fit: cover; }
+  .fx-attachment__name { grid-area: name; overflow: hidden; color: var(--fx-text-primary); font-weight: var(--fx-font-weight-medium); text-overflow: ellipsis; white-space: nowrap; }
+  .fx-attachment__meta { grid-area: meta; overflow: hidden; color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); font-variant-numeric: tabular-nums; text-overflow: ellipsis; white-space: nowrap; }
+  .fx-attachment__remove { grid-area: remove; display: grid; place-items: center; inline-size: var(--fx-size-min-target); block-size: var(--fx-size-min-target); padding: 0; border: 0; border-radius: var(--fx-radius-circle); background: transparent; color: var(--fx-text-tertiary); cursor: pointer; transition: background-color var(--fx-motion-fast) var(--fx-ease-standard); }
+  .fx-attachment__remove:hover { background: var(--fx-bg-muted); color: var(--fx-text-primary); }
+  .fx-attachment__remove:active { background: var(--fx-bg-pressed); }
+  .fx-attachment__remove:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-default); }
+  .fx-attachment__remove > svg { inline-size: var(--fx-size-icon-sm); block-size: var(--fx-size-icon-sm); fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+  .fx-attachment__progress { position: absolute; inset-inline: 0; inset-block-end: 0; display: none; inline-size: 100%; block-size: calc(var(--fx-space-1) / 2); appearance: none; border: 0; background: var(--fx-bg-muted); }
+  .fx-attachment__progress::-webkit-progress-bar { background: var(--fx-bg-muted); }
+  .fx-attachment__progress::-webkit-progress-value { background: var(--fx-bg-brand-solid); transition: inline-size var(--fx-motion-base) var(--fx-ease-standard); }
+  .fx-attachment__progress::-moz-progress-bar { background: var(--fx-bg-brand-solid); }
+  .fx-attachment[data-state="uploading"] .fx-attachment__progress { display: block; }
+  .fx-attachment[data-state="error"] { border-color: var(--fx-border-color-error); background: var(--fx-bg-error-subtle); }
+  .fx-attachment[data-state="error"] .fx-attachment__thumb { background: var(--fx-bg-error-subtle); color: var(--fx-fg-error); }
+  .fx-attachment[data-state="error"] .fx-attachment__meta { color: color-mix(in oklab, var(--fx-text-error) 82%, var(--fx-text-primary)); } 
+  .fx-attachment[data-state="error"] .fx-attachment__meta::before { content: "! "; font-weight: var(--fx-font-weight-semibold); }
+  
+  .fx-attachment[data-variant="card"] { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "thumb thumb" "name remove" "meta remove"; row-gap: 0; padding: var(--fx-space-2); }
+  .fx-attachment[data-variant="card"] .fx-attachment__thumb { inline-size: 100%; block-size: auto; aspect-ratio: 16 / 9; margin-block-end: var(--fx-space-2); }
+}

@@ -1,0 +1,243 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "careers",
+  "type": "registry:style",
+  "title": "Karyera sahifasi",
+  "description": "Marketing saytining «Karyera / Vakansiyalar» sahifasi (4.177): sarlavha, afzalliklar töri (nega biz bilan işlaş), bölim filtri (fx-chip, aria-pressed — saralaşni ilova qiladi) va bölimlar böyiça guruhlangan vakansiyalar röyxati. Har qator — lavozim (havola butun qatorni bosiladigan qiladi), şahar, iş turi, tajriba va maoş oraliği; yangi vakansiya data-new bilan «Yangi» belgisini oladi. Oçiq vakansiya yöq bölsa — .fx-careers__empty (rezyume yuboriş taklifi). data-variant: list (standart) yoki cards.",
+  "files": [
+    {
+      "path": "foxui/careers.css",
+      "type": "registry:file",
+      "target": "foxui/careers.css",
+      "content": "@layer fx.components {\n  \n  .fx-careers { display: grid; gap: var(--fx-space-10); }\n  .fx-careers__head { display: grid; justify-items: center; gap: var(--fx-space-3); max-inline-size: calc(var(--fx-dialog-width) * 1.4); margin-inline: auto; text-align: center; }\n  .fx-careers__eyebrow { margin: 0; color: var(--fx-text-brand); font-size: var(--fx-font-size-sm); font-weight: var(--fx-font-weight-semibold); }\n  .fx-careers__title { margin: 0; font-family: var(--fx-font-family-display); font-size-adjust: var(--fx-font-adjust-display); font-size: var(--fx-font-size-display-sm); font-weight: var(--fx-font-weight-semibold); line-height: var(--fx-line-height-tight); letter-spacing: -0.02em; text-wrap: balance; color: var(--fx-text-primary); }\n  .fx-careers__text { margin: 0; color: var(--fx-text-secondary); font-size: var(--fx-font-size-md); text-wrap: pretty; }\n  .fx-careers__perks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--fx-space-12) * 5)), 1fr)); gap: var(--fx-space-4); margin: 0; padding: 0; list-style: none; }\n  .fx-careers__perk { display: grid; gap: var(--fx-space-1); padding: var(--fx-space-5); border-radius: var(--fx-radius-surface); background: var(--fx-bg-subtle); font-size: var(--fx-font-size-sm); color: var(--fx-text-secondary); }\n  .fx-careers__perk > strong { color: var(--fx-text-primary); font-size: var(--fx-font-size-md); font-weight: var(--fx-font-weight-semibold); }\n  .fx-careers__filters { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--fx-space-2); margin: 0; padding: 0; list-style: none; }\n  .fx-careers__groups { display: grid; gap: var(--fx-space-8); inline-size: 100%; max-inline-size: calc(var(--fx-dialog-width) * 2); margin-inline: auto; }\n  .fx-careers__group { display: grid; gap: var(--fx-space-2); }\n  .fx-careers__group-title { display: flex; align-items: baseline; gap: var(--fx-space-2); margin: 0; color: var(--fx-text-primary); font-size: var(--fx-font-size-lg); font-weight: var(--fx-font-weight-semibold); }\n  .fx-careers__group-count { color: var(--fx-text-tertiary); font-size: var(--fx-font-size-sm); font-weight: var(--fx-font-weight-regular); font-variant-numeric: tabular-nums; }\n  .fx-careers__list { display: grid; margin: 0; padding: 0; list-style: none; border-block-start: var(--fx-border-width-default) solid var(--fx-border-color-default); }\n  .fx-careers__job {\n    position: relative;\n    display: grid;\n    grid-template-columns: minmax(0, 1fr) auto;\n    align-items: center;\n    gap: var(--fx-space-1) var(--fx-space-6);\n    padding: var(--fx-space-4) var(--fx-space-3);\n    border-block-end: var(--fx-border-width-default) solid var(--fx-border-color-default);\n    transition: background-color var(--fx-motion-fast) var(--fx-ease-standard);\n  }\n  .fx-careers__job:hover { background: var(--fx-bg-subtle); }\n  .fx-careers__job:active { background: var(--fx-bg-muted); }\n  .fx-careers__job:has(.fx-careers__link:focus-visible) { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: calc(var(--fx-border-width-focus) * -1); border-radius: var(--fx-radius-control); }\n  .fx-careers__job-title { margin: 0; font-size: var(--fx-font-size-md); font-weight: var(--fx-font-weight-semibold); }\n  \n  .fx-careers__link { color: var(--fx-text-primary); text-decoration: none; outline: none; }\n  .fx-careers__link::after { content: \"\"; position: absolute; inset: 0; }\n  .fx-careers__meta { grid-column: 1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--fx-space-1) var(--fx-space-3); margin: 0; padding: 0; list-style: none; color: var(--fx-text-secondary); font-size: var(--fx-font-size-sm); }\n  .fx-careers__meta > li + li::before { content: \"·\"; margin-inline-end: var(--fx-space-3); color: var(--fx-text-tertiary); }\n  .fx-careers__salary { grid-column: 2; grid-row: 1 / span 2; display: flex; align-items: center; gap: var(--fx-space-3); color: var(--fx-text-primary); font-size: var(--fx-font-size-sm); font-weight: var(--fx-font-weight-medium); font-variant-numeric: tabular-nums; white-space: nowrap; }\n  .fx-careers__salary::after { content: \"→\"; color: var(--fx-text-tertiary); transition: translate var(--fx-motion-fast) var(--fx-ease-standard), color var(--fx-motion-fast) var(--fx-ease-standard); }\n  .fx-careers__job:hover .fx-careers__salary::after { translate: var(--fx-motion-shift-sm) 0; color: var(--fx-text-primary); }\n  .fx-careers__job[data-new] .fx-careers__job-title::after { content: \"Yangi\"; margin-inline-start: var(--fx-space-2); padding: 0 var(--fx-space-2); border-radius: var(--fx-radius-badge); background: var(--fx-bg-brand-subtle); color: var(--fx-text-brand); font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-medium); vertical-align: middle; }\n  .fx-careers__empty { display: grid; justify-items: center; gap: var(--fx-space-3); padding: var(--fx-space-10) var(--fx-space-6); border: var(--fx-border-width-default) dashed var(--fx-border-color-strong); border-radius: var(--fx-radius-surface); text-align: center; }\n  .fx-careers__empty[hidden] { display: none; }\n  .fx-careers__empty > p { margin: 0; color: var(--fx-text-secondary); font-size: var(--fx-font-size-sm); }\n  .fx-careers__empty > strong { font-size: var(--fx-font-size-lg); font-weight: var(--fx-font-weight-semibold); }\n\n  \n  .fx-careers[data-variant=\"cards\"] .fx-careers__list { grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--fx-space-12) * 6)), 1fr)); gap: var(--fx-space-3); border: 0; }\n  .fx-careers[data-variant=\"cards\"] .fx-careers__job { grid-template-columns: minmax(0, 1fr); align-content: start; padding: var(--fx-space-5); border: var(--fx-border-width-default) solid var(--fx-border-color-surface); border-radius: var(--fx-radius-surface); background: var(--fx-bg-surface); }\n  .fx-careers[data-variant=\"cards\"] .fx-careers__job:hover { border-color: var(--fx-border-color-strong); box-shadow: var(--fx-shadow-sm); }\n  .fx-careers[data-variant=\"cards\"] .fx-careers__salary { grid-column: 1; grid-row: auto; justify-content: space-between; margin-block-start: var(--fx-space-2); }\n  @media (max-width: 599.98px) {\n    .fx-careers__job { grid-template-columns: minmax(0, 1fr); }\n    .fx-careers__salary { grid-column: 1; grid-row: auto; justify-content: space-between; }\n  }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<section class=\"fx-careers\" aria-labelledby=\"cr-t\">\n  <header class=\"fx-careers__head\"><p class=\"fx-careers__eyebrow\">Karyera</p><h2 class=\"fx-careers__title\" id=\"cr-t\">Özbekistonning dizayn tizimini birga quraylik</h2><p class=\"fx-careers__text\">Kiçik jamoa, katta ta'sir: siz yozgan komponentni minglab dasturçi işlatadi.</p></header>\n  <ul class=\"fx-careers__perks\">\n    <li class=\"fx-careers__perk\"><strong>Masofaviy yoki ofisda</strong>Toşkent ofisi yoki uydan — özingiz tanlaysiz.</li>\n    <li class=\"fx-careers__perk\"><strong>Öqiş byudjeti</strong>Yiliga 6 000 000 sömgaça kurs va konferensiyalar.</li>\n    <li class=\"fx-careers__perk\"><strong>Tibbiy suğurta</strong>Siz va oilangiz uçun, birinçi oydan.</li>\n  </ul>\n  <ul class=\"fx-careers__filters\" aria-label=\"Bölim böyiça\">\n    <li><button class=\"fx-chip\" type=\"button\" aria-pressed=\"true\">Hammasi <span class=\"fx-chip__count\">4</span></button></li>\n    <li><button class=\"fx-chip\" type=\"button\" aria-pressed=\"false\">Muhandislik <span class=\"fx-chip__count\">2</span></button></li>\n    <li><button class=\"fx-chip\" type=\"button\" aria-pressed=\"false\">Dizayn <span class=\"fx-chip__count\">1</span></button></li>\n    <li><button class=\"fx-chip\" type=\"button\" aria-pressed=\"false\">Qöllab-quvvatlaş <span class=\"fx-chip__count\">1</span></button></li>\n  </ul>\n  <div class=\"fx-careers__groups\">\n    <section class=\"fx-careers__group\" aria-labelledby=\"cr-g1\">\n      <h3 class=\"fx-careers__group-title\" id=\"cr-g1\">Muhandislik <span class=\"fx-careers__group-count\">2 ta</span></h3>\n      <ul class=\"fx-careers__list\">\n        <li class=\"fx-careers__job\" data-new><h4 class=\"fx-careers__job-title\"><a class=\"fx-careers__link\" href=\"#\">Senior front-end dasturçi</a></h4><ul class=\"fx-careers__meta\"><li>Toşkent</li><li>Töliq stavka</li><li>Gibrid</li></ul><span class=\"fx-careers__salary\">25–35 mln söm</span></li>\n        <li class=\"fx-careers__job\"><h4 class=\"fx-careers__job-title\"><a class=\"fx-careers__link\" href=\"#\">Node.js dasturçi (CLI va MCP)</a></h4><ul class=\"fx-careers__meta\"><li>Masofaviy</li><li>Töliq stavka</li><li>3+ yil tajriba</li></ul><span class=\"fx-careers__salary\">20–28 mln söm</span></li>\n      </ul>\n    </section>\n    <section class=\"fx-careers__group\" aria-labelledby=\"cr-g2\">\n      <h3 class=\"fx-careers__group-title\" id=\"cr-g2\">Dizayn <span class=\"fx-careers__group-count\">1 ta</span></h3>\n      <ul class=\"fx-careers__list\">\n        <li class=\"fx-careers__job\"><h4 class=\"fx-careers__job-title\"><a class=\"fx-careers__link\" href=\"#\">Mahsulot dizayneri</a></h4><ul class=\"fx-careers__meta\"><li>Toşkent</li><li>Töliq stavka</li></ul><span class=\"fx-careers__salary\">18–24 mln söm</span></li>\n      </ul>\n    </section>\n    <section class=\"fx-careers__group\" aria-labelledby=\"cr-g3\">\n      <h3 class=\"fx-careers__group-title\" id=\"cr-g3\">Qöllab-quvvatlaş <span class=\"fx-careers__group-count\">1 ta</span></h3>\n      <ul class=\"fx-careers__list\">\n        <li class=\"fx-careers__job\" data-new><h4 class=\"fx-careers__job-title\"><a class=\"fx-careers__link\" href=\"#\">Mijozlar bilan işlaş mutaxassisi</a></h4><ul class=\"fx-careers__meta\"><li>Samarqand</li><li>Yarim stavka</li><li>Özbek va rus tillari</li></ul><span class=\"fx-careers__salary\">8–10 mln söm</span></li>\n      </ul>\n    </section>\n  </div>\n  <div class=\"fx-careers__empty\" hidden><strong>Hozirça oçiq vakansiya yöq</strong><p>Rezyumengizni yuboring — mos örin oçilganda birinçi bölib yozamiz.</p><a class=\"fx-btn\" href=\"mailto:ish@foxui.dev\">Rezyume yuboriş</a></div>\n</section>",
+    "dont": [
+      "Maoşni yaşirmang, agar imkon bölsa — oraliq (25–35 mln söm) körsatilgan vakansiyaga köproq ariza keladi.",
+      "Vakansiya qatorida içma-iç tugmalar qöymang — butun qator bitta havola (::after qoplama), ikkinçi bosiladigan narsa bölmasin.",
+      "Yopilgan vakansiyani röyxatda qoldirmang — olib taşlang yoki böş holatni körsating."
+    ],
+    "a11y": "Guruhlar <section aria-labelledby> + h3, har vakansiya h4 içida havola — ekran öquvçi sarlavhalar böyiça sakray oladi. Butun qator bosiladi, lekin Tab'da bitta töxtaş (havola), fokus halqasi qator atrofida (:has(:focus-visible)). Filtr chip'lari — aria-pressed tugma (yoki sahifa havolasi — aria-current=\"page\"). «Yangi» belgisi matn sifatida öqiladi (::after content).",
+    "qisqa": "Böş iş örinlari va iş şartlarini körsatadi. E'lonlarni bölim böyiça saralaş mumkin.",
+    "category": "layout",
+    "layer": "pattern",
+    "implementation": "css",
+    "whenToUse": [
+      "Kompaniya saytining «Karyera» sahifasi.",
+      "Landing'da «Biz bilan işlang» bölimi (1–3 vakansiya)."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Ilova içidagi nomzodlar va bosqiçlar (ATS)",
+        "use": "board"
+      },
+      {
+        "text": "Bitta vakansiyaning töliq matni",
+        "use": "prose"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-careers",
+        "required": true
+      },
+      {
+        "part": "head",
+        "selector": ".fx-careers__head"
+      },
+      {
+        "part": "eyebrow",
+        "selector": ".fx-careers__eyebrow"
+      },
+      {
+        "part": "title",
+        "selector": ".fx-careers__title"
+      },
+      {
+        "part": "text",
+        "selector": ".fx-careers__text"
+      },
+      {
+        "part": "perks",
+        "selector": ".fx-careers__perks"
+      },
+      {
+        "part": "perk",
+        "selector": ".fx-careers__perk"
+      },
+      {
+        "part": "filters (fx-chip)",
+        "selector": ".fx-careers__filters"
+      },
+      {
+        "part": "groups",
+        "selector": ".fx-careers__groups"
+      },
+      {
+        "part": "group",
+        "selector": ".fx-careers__group"
+      },
+      {
+        "part": "group-title",
+        "selector": ".fx-careers__group-title"
+      },
+      {
+        "part": "group-count",
+        "selector": ".fx-careers__group-count"
+      },
+      {
+        "part": "list",
+        "selector": ".fx-careers__list",
+        "required": true
+      },
+      {
+        "part": "job",
+        "selector": ".fx-careers__job",
+        "required": true
+      },
+      {
+        "part": "job-title",
+        "selector": ".fx-careers__job-title",
+        "required": true
+      },
+      {
+        "part": "link",
+        "selector": ".fx-careers__link",
+        "required": true
+      },
+      {
+        "part": "meta",
+        "selector": ".fx-careers__meta"
+      },
+      {
+        "part": "salary",
+        "selector": ".fx-careers__salary"
+      },
+      {
+        "part": "empty",
+        "selector": ".fx-careers__empty"
+      }
+    ],
+    "options": {
+      "variant": {
+        "attr": "data-variant",
+        "default": "list",
+        "values": [
+          {
+            "value": "list",
+            "note": "çiziqli qatorlar"
+          },
+          {
+            "value": "cards",
+            "note": "kartalar töri"
+          }
+        ]
+      },
+      "new": {
+        "attr": "data-new",
+        "default": "off",
+        "values": [
+          {
+            "value": "on",
+            "note": "«Yangi» belgisi",
+            "selector": "[data-new]"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "hover",
+        "trigger": "interaction",
+        "selector": ".fx-careers__job:hover"
+      },
+      {
+        "name": "focus",
+        "trigger": "interaction",
+        "selector": ":has(.fx-careers__link:focus-visible)"
+      },
+      {
+        "name": "empty",
+        "trigger": "attribute",
+        "selector": ".fx-careers__empty:not([hidden])"
+      }
+    ],
+    "accessibility": {
+      "apg": "landmarks",
+      "role": "region",
+      "keyboard": [
+        {
+          "keys": "Tab",
+          "action": "Filtr chip'lari, keyin har vakansiya — bitta töxtaş"
+        },
+        {
+          "keys": "Enter",
+          "action": "Vakansiya sahifasini oçadi"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-brand-subtle",
+      "--fx-bg-muted",
+      "--fx-bg-subtle",
+      "--fx-bg-surface",
+      "--fx-border-color-default",
+      "--fx-border-color-focus",
+      "--fx-border-color-strong",
+      "--fx-border-color-surface",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-dialog-width",
+      "--fx-ease-standard",
+      "--fx-font-adjust-display",
+      "--fx-font-family-display",
+      "--fx-font-size-display-sm",
+      "--fx-font-size-lg",
+      "--fx-font-size-md",
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-font-weight-medium",
+      "--fx-font-weight-regular",
+      "--fx-font-weight-semibold",
+      "--fx-line-height-tight",
+      "--fx-motion-fast",
+      "--fx-motion-shift-sm",
+      "--fx-radius-badge",
+      "--fx-radius-control",
+      "--fx-radius-surface",
+      "--fx-shadow-sm",
+      "--fx-space-1",
+      "--fx-space-10",
+      "--fx-space-12",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-space-5",
+      "--fx-space-6",
+      "--fx-space-8",
+      "--fx-text-brand",
+      "--fx-text-primary",
+      "--fx-text-secondary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.29.0",
+    "updated": "0.29.0",
+    "changes": [
+      {
+        "version": "0.29.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "new",
+            "text": "Karyera sahifasi: afzalliklar, bölim filtri, guruhlangan vakansiyalar (şahar, iş turi, maoş oraliği, «Yangi»), böş holat (4.177)"
+          }
+        ]
+      }
+    ]
+  }
+}

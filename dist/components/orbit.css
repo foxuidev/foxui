@@ -1,0 +1,80 @@
+@layer fx.components {
+  
+  .fx-orbit {
+    --_d: calc(var(--fx-space-12) * 7.5);
+    --_dur: calc(var(--fx-duration-pulse) * 16);
+    position: relative;
+    display: grid;
+    place-items: center;
+    inline-size: min(100% - var(--fx-space-12), var(--_d)); 
+    aspect-ratio: 1;
+    margin-inline: auto;
+  }
+  .fx-orbit__center { position: relative; z-index: 1; display: grid; place-items: center; inline-size: 26%; aspect-ratio: 1; border: var(--fx-border-width-default) solid var(--fx-border-color-surface); border-radius: var(--fx-radius-circle); background: var(--fx-bg-surface); box-shadow: var(--fx-shadow-md); font-size: var(--fx-font-size-sm); font-weight: var(--fx-font-weight-semibold); text-align: center; }
+  .fx-orbit__ring {
+    --_n: 1;
+    --_r: 0.5;
+    position: absolute;
+    inset: calc(50% - var(--_r) * 100%);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border: var(--fx-border-width-default) dashed var(--fx-border-color-default);
+    border-radius: var(--fx-radius-circle);
+    animation: fx-orbit-spin var(--_dur) linear infinite;
+    animation-play-state: paused;
+  }
+  .fx-orbit__ring[data-ring="inner"] { --_r: 0.31; --_dur: calc(var(--fx-duration-pulse) * 11); animation-direction: reverse; }
+  .fx-orbit__ring[data-ring="outer"] { --_r: 0.46; }
+  .fx-orbit__ring:has(> :nth-child(2):last-child) { --_n: 2; }
+  .fx-orbit__ring:has(> :nth-child(3):last-child) { --_n: 3; }
+  .fx-orbit__ring:has(> :nth-child(4):last-child) { --_n: 4; }
+  .fx-orbit__ring:has(> :nth-child(5):last-child) { --_n: 5; }
+  .fx-orbit__ring:has(> :nth-child(6):last-child) { --_n: 6; }
+  .fx-orbit__ring:has(> :nth-child(7):last-child) { --_n: 7; }
+  .fx-orbit__ring:has(> :nth-child(8):last-child) { --_n: 8; }
+  .fx-orbit__item {
+    --_i: 0;
+    --_a: calc(360deg / var(--_n) * var(--_i) - 90deg);
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: 50%;
+    inline-size: var(--fx-control-h-lg);
+    aspect-ratio: 1;
+    margin: calc(var(--fx-control-h-lg) / -2);
+    transform: rotate(var(--_a)) translateX(calc(var(--_r) * 100cqi)) rotate(calc(var(--_a) * -1));
+  }
+  .fx-orbit__item:nth-child(2) { --_i: 1; } .fx-orbit__item:nth-child(3) { --_i: 2; } .fx-orbit__item:nth-child(4) { --_i: 3; }
+  .fx-orbit__item:nth-child(5) { --_i: 4; } .fx-orbit__item:nth-child(6) { --_i: 5; } .fx-orbit__item:nth-child(7) { --_i: 6; } .fx-orbit__item:nth-child(8) { --_i: 7; }
+  
+  .fx-orbit { container-type: inline-size; }
+  .fx-orbit__icon {
+    display: grid;
+    place-items: center;
+    inline-size: 100%;
+    block-size: 100%;
+    border: var(--fx-border-width-default) solid var(--fx-border-color-surface);
+    border-radius: var(--fx-radius-circle);
+    background: var(--fx-bg-surface);
+    box-shadow: var(--fx-shadow-sm);
+    color: var(--fx-text-primary);
+    animation: fx-orbit-spin var(--_dur) linear infinite reverse;
+    animation-play-state: paused;
+  }
+  .fx-orbit__ring[data-ring="inner"] .fx-orbit__icon { animation-direction: normal; }
+  .fx-orbit__icon > svg { inline-size: var(--fx-size-icon-md); block-size: var(--fx-size-icon-md); fill: currentColor; }
+  .fx-orbit__icon[data-color="blue"] { background: var(--fx-bg-category-blue); color: var(--fx-text-on-category); }
+  .fx-orbit__icon[data-color="green"] { background: var(--fx-bg-category-green); color: var(--fx-text-on-category); }
+  .fx-orbit__icon[data-color="pink"] { background: var(--fx-bg-category-pink); color: var(--fx-text-on-category); }
+  .fx-orbit__icon[data-color="yellow"] { background: var(--fx-bg-category-yellow); color: var(--fx-text-on-category); }
+  .fx-orbit__icon[data-color="purple"] { background: var(--fx-bg-category-purple); color: var(--fx-text-on-category); }
+  .fx-orbit[data-inview] :is(.fx-orbit__ring, .fx-orbit__icon) { animation-play-state: running; }
+  .fx-orbit[data-inview]:is(:hover, :focus-within) :is(.fx-orbit__ring, .fx-orbit__icon) { animation-play-state: paused; }
+  .fx-orbit[data-speed="slow"] { --_dur: calc(var(--fx-duration-pulse) * 26); }
+  .fx-orbit[data-size="sm"] { --_d: calc(var(--fx-space-12) * 5); }
+  .fx-orbit[data-size="sm"] .fx-orbit__item { inline-size: var(--fx-control-h-md); margin: calc(var(--fx-control-h-md) / -2); }
+  @keyframes fx-orbit-spin { to { rotate: 360deg; } }
+  :is([data-fx-motion="calm"], [data-fx-motion="none"]) :is(.fx-orbit__ring, .fx-orbit__icon), .fx-orbit:is([data-fx-motion="calm"], [data-fx-motion="none"]) :is(.fx-orbit__ring, .fx-orbit__icon) { animation: none; }
+  @media (prefers-reduced-motion: reduce) { :is(.fx-orbit__ring, .fx-orbit__icon) { animation: none; } }
+  @media (forced-colors: active) { .fx-orbit__ring { border-color: GrayText; } .fx-orbit__icon, .fx-orbit__center { border-color: CanvasText; } }
+}

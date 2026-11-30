@@ -1,0 +1,9 @@
+@layer fx.components {
+  
+  .fx-anchor-heading { position: relative; scroll-margin-block-start: calc(var(--fx-size-topbar) + var(--fx-space-4)); }
+  .fx-anchor-heading__link { margin-inline-start: var(--fx-space-2); border-radius: var(--fx-radius-badge); color: var(--fx-text-tertiary); font-weight: var(--fx-font-weight-regular); text-decoration: none; opacity: 0; transition: opacity var(--fx-motion-fast) var(--fx-ease-standard), color var(--fx-motion-fast) var(--fx-ease-standard); }
+  .fx-anchor-heading:hover .fx-anchor-heading__link, .fx-anchor-heading__link:focus-visible, .fx-anchor-heading:target .fx-anchor-heading__link { opacity: 1; }
+  .fx-anchor-heading__link:hover { color: var(--fx-text-brand); }
+  .fx-anchor-heading__link:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-default); }
+  @media (hover: none) { .fx-anchor-heading__link { opacity: 1; } }
+}

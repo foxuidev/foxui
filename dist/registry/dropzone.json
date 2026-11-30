@@ -1,0 +1,190 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "dropzone",
+  "type": "registry:style",
+  "title": "Fayl yuklaş",
+  "description": "Fayl tanlaş yoki sudrab taşlaş maydoni: bosilsa oyna oçiladi, ustiga olib kelinganda brend tusi, tanlangan fayllar nomi körinadi. Native input type=\"file\" içida. Kengaytma: data-variant=compact, .fx-dropzone__limit, fayl qatorlari .fx-dropzone__list/__file (progress, data-state=error|done, qayta uriniş, thumbnail). Buferdan joylaş va papka (4.105): data-paste bilan Ctrl+V skrinşotni qöşadi (nomi «skrinshot-sana-vaqt.png»), papka taşlansa içidagi hamma fayl olinadi, «Papka tanlaş» tugmasi ham bor.",
+  "files": [
+    {
+      "path": "foxui/dropzone.css",
+      "type": "registry:file",
+      "target": "foxui/dropzone.css",
+      "content": "@layer fx.components {\n  \n  .fx-dropzone { display: grid; justify-items: center; gap: var(--fx-space-2); padding: var(--fx-space-8) var(--fx-space-6); border: var(--fx-border-width-focus) dashed var(--fx-border-color-strong); border-radius: var(--fx-radius-surface); background: var(--fx-bg-subtle); color: var(--fx-text-secondary); font-size: var(--fx-font-size-sm); text-align: center; cursor: pointer; transition: background-color var(--fx-motion-fast) var(--fx-ease-standard), border-color var(--fx-motion-fast) var(--fx-ease-standard); }\n  .fx-dropzone:hover, .fx-dropzone[data-over] { border-color: var(--fx-border-color-focus); background: var(--fx-bg-brand-subtle); }\n  .fx-dropzone:focus-within { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); }\n  .fx-dropzone > input[type=\"file\"] { position: absolute; inline-size: 1px; block-size: 1px; opacity: 0; }\n  .fx-dropzone__title { color: var(--fx-text-primary); font-weight: var(--fx-font-weight-semibold); }\n  .fx-dropzone__hint { color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); }\n  .fx-dropzone__files { color: var(--fx-text-primary); font-size: var(--fx-font-size-xs); }\n  \n  .fx-dropzone[data-variant=\"compact\"] { grid-auto-flow: column; justify-content: start; justify-items: start; align-items: center; gap: var(--fx-space-3); padding: var(--fx-space-3) var(--fx-space-4); border-width: var(--fx-border-width-default); }\n  .fx-dropzone__limit { color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); font-variant-numeric: tabular-nums; }\n  \n  .fx-dropzone__list { display: grid; gap: var(--fx-space-2); margin: var(--fx-space-3) 0 0; padding: 0; list-style: none; }\n  .fx-dropzone__file { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--fx-space-1) var(--fx-space-3); padding: var(--fx-space-2) var(--fx-space-3); border: var(--fx-border-width-default) solid var(--fx-border-color-default); border-radius: var(--fx-radius-control); background: var(--fx-bg-surface); font-size: var(--fx-font-size-sm); }\n  .fx-dropzone__thumb { grid-row: 1 / span 2; inline-size: var(--fx-control-h-md); block-size: var(--fx-control-h-md); border-radius: var(--fx-radius-control); background: var(--fx-bg-muted); object-fit: cover; }\n  .fx-dropzone__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--fx-text-primary); font-weight: var(--fx-font-weight-medium); }\n  .fx-dropzone__meta { grid-column: 2; color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); font-variant-numeric: tabular-nums; }\n  .fx-dropzone__file > :is(.fx-dropzone__retry, .fx-dropzone__remove) { grid-column: 3; grid-row: 1 / span 2; }\n  .fx-dropzone__file > progress { grid-column: 2 / -1; inline-size: 100%; block-size: var(--fx-space-1); appearance: none; border: 0; border-radius: var(--fx-radius-circle); background: var(--fx-bg-muted); overflow: hidden; }\n  .fx-dropzone__file > progress::-webkit-progress-bar { background: var(--fx-bg-muted); }\n  .fx-dropzone__file > progress::-webkit-progress-value { background: var(--fx-bg-brand-solid); }\n  .fx-dropzone__file > progress::-moz-progress-bar { background: var(--fx-bg-brand-solid); }\n  .fx-dropzone__file[data-state=\"error\"] { border-color: var(--fx-border-color-error); }\n  .fx-dropzone__file[data-state=\"error\"] .fx-dropzone__meta { color: var(--fx-text-error); }\n  .fx-dropzone__file[data-state=\"error\"] .fx-dropzone__meta::before { content: \"! \"; font-weight: var(--fx-font-weight-semibold); }\n  .fx-dropzone__file[data-state=\"done\"] .fx-dropzone__meta::before { content: \"✓ \"; color: var(--fx-fg-success); }\n  .fx-dropzone__retry, .fx-dropzone__remove { padding: 0 var(--fx-space-1); border: 0; border-radius: var(--fx-radius-badge); background: none; color: var(--fx-text-brand); font: inherit; font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-medium); text-decoration: underline; cursor: pointer; }\n  .fx-dropzone__remove { color: var(--fx-text-secondary); }\n  .fx-dropzone__retry:focus-visible, .fx-dropzone__remove:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); }\n  @media (forced-colors: active) { .fx-dropzone { border-color: ButtonText; } .fx-dropzone[data-over] { border-color: Highlight; } }\n\n  \n  .fx-dropzone__paste { display: inline-flex; align-items: center; gap: var(--fx-space-1); color: var(--fx-text-secondary); font-size: var(--fx-font-size-xs); }\n  .fx-dropzone__paste > kbd { padding: 0 var(--fx-space-1); border: var(--fx-border-width-default) solid var(--fx-border-color-default); border-radius: min(var(--fx-radius-badge), var(--fx-space-1));  background: var(--fx-bg-surface); font-family: var(--fx-font-family-mono); font-size-adjust: var(--fx-font-adjust-mono); font-size: var(--fx-font-size-xs); color: var(--fx-text-secondary); }\n  \n  .fx-dropzone[data-paste]:is(:hover, :focus-within) .fx-dropzone__paste { color: var(--fx-text-primary); }\n  .fx-dropzone__folder { padding: 0; border: 0; background: none; color: var(--fx-text-brand); font: inherit; font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-medium); text-decoration: underline; text-underline-offset: var(--fx-space-1); cursor: pointer; }\n  .fx-dropzone__folder:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); border-radius: var(--fx-radius-badge); }\n  .fx-dropzone[data-paste=\"page\"] { position: relative; }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<label class=\"fx-dropzone\" data-fx-dropzone>\n  <input type=\"file\" multiple accept=\"image/*,.pdf\">\n  <span class=\"fx-dropzone__title\">Faylni şu yerga taşlang yoki tanlang</span>\n  <span class=\"fx-dropzone__hint\">PNG, JPG yoki PDF, 10 MB gaça</span>\n  <span class=\"fx-dropzone__files\" data-files aria-live=\"polite\"></span>\n</label>\n<ul class=\"fx-dropzone__list\"><li class=\"fx-dropzone__file\" data-state=\"error\"><span class=\"fx-dropzone__name\">hisobot.pdf</span><span class=\"fx-dropzone__meta\">Hajmi 10 MB dan oşdi</span><button type=\"button\" class=\"fx-dropzone__retry\">Qayta uriniş</button></li></ul>\n<label class=\"fx-dropzone\" data-fx-dropzone data-paste>\n  <input type=\"file\" multiple accept=\"image/*,.pdf,.docx\">\n  <span class=\"fx-dropzone__title\">Hujjatlarni taşlang, tanlang yoki joylang</span>\n  <span class=\"fx-dropzone__paste\">Skrinşot: <kbd>Ctrl</kbd>+<kbd>V</kbd></span>\n  <span class=\"fx-dropzone__hint\">Butun papkani ham taşlaş mumkin · <button type=\"button\" class=\"fx-dropzone__folder\" data-folder>Papka tanlaş</button></span>\n  <span class=\"fx-dropzone__files\" data-files aria-live=\"polite\"></span>\n</label>",
+    "dont": [
+      "Ruxsat etilgan tur va hajmni yaşirmang — izohda yozing."
+    ],
+    "a11y": "Native file input <label> içida — Tab bilan fokus, Enter/Space bilan tanlaş; fayllar nomi aria-live.",
+    "qisqa": "Faylni sudrab taşlaş yoki qurilmadan tanlaş orqali yuklaşga yordam beradi.",
+    "category": "input",
+    "layer": "molecule",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Skrinşot, hujjat, rasm yuklaş."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Bitta kiçik fayl, joy tor",
+        "use": "button"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-dropzone",
+        "required": true
+      },
+      {
+        "part": "title",
+        "selector": ".fx-dropzone__title",
+        "required": true
+      },
+      {
+        "part": "hint",
+        "selector": ".fx-dropzone__hint"
+      },
+      {
+        "part": "files",
+        "selector": ".fx-dropzone__files"
+      },
+      {
+        "part": "list",
+        "selector": ".fx-dropzone__list"
+      },
+      {
+        "part": "file",
+        "selector": ".fx-dropzone__file"
+      },
+      {
+        "part": "limit",
+        "selector": ".fx-dropzone__limit"
+      },
+      {
+        "part": "paste",
+        "selector": ".fx-dropzone__paste"
+      },
+      {
+        "part": "folder",
+        "selector": ".fx-dropzone__folder"
+      }
+    ],
+    "options": {
+      "variant": {
+        "attr": "data-variant",
+        "default": null,
+        "values": [
+          {
+            "value": "compact"
+          }
+        ]
+      },
+      "paste": {
+        "attr": "data-paste",
+        "default": null,
+        "values": [
+          {
+            "value": "on",
+            "note": "data-paste — dropzone fokusda/ustida bölsa Ctrl+V",
+            "selector": ".fx-dropzone[data-paste]"
+          },
+          {
+            "value": "page",
+            "note": "Sahifaning istalgan joyida Ctrl+V"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "over",
+        "trigger": "attribute",
+        "selector": "[data-over]"
+      },
+      {
+        "name": "focus",
+        "trigger": "interaction",
+        "selector": ":focus-within"
+      }
+    ],
+    "accessibility": {
+      "role": null,
+      "keyboard": [
+        {
+          "keys": "Tab, Enter/Space",
+          "action": "Fayl tanlaş oynasi"
+        },
+        {
+          "keys": "Ctrl+V",
+          "action": "Buferdagi skrinşot yoki faylni qöşadi (data-paste)"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-brand-solid",
+      "--fx-bg-brand-subtle",
+      "--fx-bg-muted",
+      "--fx-bg-subtle",
+      "--fx-bg-surface",
+      "--fx-border-color-default",
+      "--fx-border-color-error",
+      "--fx-border-color-focus",
+      "--fx-border-color-strong",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-control-h-md",
+      "--fx-ease-standard",
+      "--fx-fg-success",
+      "--fx-font-adjust-mono",
+      "--fx-font-family-mono",
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-font-weight-medium",
+      "--fx-font-weight-semibold",
+      "--fx-motion-fast",
+      "--fx-radius-badge",
+      "--fx-radius-circle",
+      "--fx-radius-control",
+      "--fx-radius-surface",
+      "--fx-space-1",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-space-6",
+      "--fx-space-8",
+      "--fx-text-brand",
+      "--fx-text-error",
+      "--fx-text-primary",
+      "--fx-text-secondary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.14.0",
+    "updated": "0.28.0",
+    "changes": [
+      {
+        "version": "0.28.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Buferdan joylaş (Ctrl+V) va papka yuklaş"
+          }
+        ]
+      },
+      {
+        "version": "0.14.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Fayl yuklaş — tanlaş yoki sudrab taşlaş, fayllar nomi (foxui.js)"
+          }
+        ]
+      }
+    ]
+  }
+}

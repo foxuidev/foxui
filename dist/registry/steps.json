@@ -1,0 +1,219 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "steps",
+  "type": "registry:style",
+  "title": "Qadamlar",
+  "description": "Köp bosqiçli jarayon: bajarilganlar belgi bilan, joriysi halqa va qalin (aria-current=\"step\"), keyingilar xira; orasida çiziq. Xato qadam (data-state=\"error\") — «!» belgisi bilan. Kengaytma: data-orientation=vertical, data-style=dot, .fx-steps__text/.fx-steps__desc (tavsif qatori), bosiladigan qadam (<a>/<button> içida). Bosiladigan navigatsiya (4.141): data-clickable — ötilgan va joriy qadamlar tugmaga aylanadi (foxui.js → steps), bosilsa şu qadamga qaytiladi; erişilgan eng uzoq qadamgaça oldinga ham. Erişilmagan qadam aria-disabled. data-clickable=\"all\" — erkin tartibli forma. Har tugma aria-label: «2-qadam: Yetkaziş manzili, bajarildi». Hodisa fx-steps-change (bekor qiliş mumkin).",
+  "files": [
+    {
+      "path": "foxui/steps.css",
+      "type": "registry:file",
+      "target": "foxui/steps.css",
+      "content": "@layer fx.components {\n  \n  .fx-steps { display: flex; gap: var(--fx-space-2); margin: 0; padding: 0; list-style: none; counter-reset: fx-step; }\n  .fx-steps__item { display: flex; align-items: center; gap: var(--fx-space-2); flex: 1; min-inline-size: 0; color: var(--fx-text-tertiary); font-size: var(--fx-font-size-sm); counter-increment: fx-step; }\n  .fx-steps__item::before { content: counter(fx-step); display: grid; place-items: center; flex: none; inline-size: var(--fx-size-checkbox); block-size: var(--fx-size-checkbox); box-sizing: border-box; border: var(--fx-border-width-focus) solid var(--fx-border-color-strong); border-radius: var(--fx-radius-circle); font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-semibold); font-variant-numeric: tabular-nums; }\n  .fx-steps__item:not(:last-child)::after { content: \"\"; flex: 1; min-inline-size: var(--fx-space-4); block-size: var(--fx-border-width-focus); border-radius: var(--fx-border-width-focus); background: var(--fx-border-color-default); }\n  .fx-steps__label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }\n  .fx-steps__item[data-state=\"done\"] { color: var(--fx-text-secondary); }\n  .fx-steps__item[data-state=\"done\"]::before { content: \"✓\"; border-color: transparent; background: var(--fx-bg-brand-solid); color: var(--fx-text-on-brand); }\n  .fx-steps__item[data-state=\"done\"]::after { background: var(--fx-bg-brand-solid); }\n  .fx-steps__item[aria-current=\"step\"] { color: var(--fx-text-primary); font-weight: var(--fx-font-weight-semibold); }\n  .fx-steps__item[aria-current=\"step\"]::before { border-color: var(--fx-bg-brand-solid); color: var(--fx-text-brand); }\n  \n  .fx-steps__item[data-state=\"error\"] { color: var(--fx-text-error); }\n  .fx-steps__item[data-state=\"error\"]::before { content: \"!\"; border-color: var(--fx-border-color-error); color: var(--fx-text-error); }\n  \n  .fx-steps__text { display: grid; min-inline-size: 0; }\n  .fx-steps__desc { overflow: hidden; text-overflow: ellipsis; color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-regular); }\n  .fx-steps__item > :is(a, button) { display: inline-flex; padding: 0; border: 0; border-radius: var(--fx-radius-badge); background: none; color: inherit; font: inherit; text-decoration: none; cursor: pointer; min-inline-size: 0; }\n  .fx-steps__item > :is(a, button):hover { color: var(--fx-text-primary); text-decoration: underline; text-underline-offset: calc(var(--fx-space-1) * 0.75); }\n  .fx-steps__item > :is(a, button):focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); }\n  .fx-steps__item > :is(a, button)[aria-disabled=\"true\"], .fx-steps__item > button:disabled { cursor: not-allowed; pointer-events: none; opacity: 0.6; }\n  \n  .fx-steps[data-orientation=\"vertical\"] { flex-direction: column; gap: 0; }\n  .fx-steps[data-orientation=\"vertical\"] .fx-steps__item { display: grid; grid-template-columns: auto minmax(0, 1fr); flex: none; align-items: start; column-gap: var(--fx-space-3); }\n  .fx-steps[data-orientation=\"vertical\"] .fx-steps__item::before { grid-column: 1; grid-row: 1; }\n  .fx-steps[data-orientation=\"vertical\"] .fx-steps__item > :not(a, button) { grid-column: 2; grid-row: 1 / span 2; }\n  .fx-steps[data-orientation=\"vertical\"] .fx-steps__item > :is(a, button) { grid-column: 2; grid-row: 1 / span 2; justify-self: start; }\n  .fx-steps[data-orientation=\"vertical\"] .fx-steps__item:not(:last-child)::after { grid-column: 1; grid-row: 2; justify-self: center; inline-size: var(--fx-border-width-focus); min-inline-size: 0; block-size: auto; min-block-size: var(--fx-space-6); margin-block: var(--fx-space-1); }\n  .fx-steps[data-orientation=\"vertical\"] .fx-steps__item:last-child { padding-block-end: 0; }\n  \n  .fx-steps[data-style=\"dot\"] .fx-steps__item::before { content: \"\"; inline-size: var(--fx-size-status-dot); block-size: var(--fx-size-status-dot); border: 0; background: var(--fx-border-color-strong); }\n  .fx-steps[data-style=\"dot\"] .fx-steps__item[data-state=\"done\"]::before { content: \"\"; background: var(--fx-bg-brand-solid); }\n  .fx-steps[data-style=\"dot\"] .fx-steps__item[aria-current=\"step\"]::before { background: var(--fx-bg-brand-solid); outline: var(--fx-space-1) solid var(--fx-bg-brand-subtle); }\n  .fx-steps[data-style=\"dot\"] .fx-steps__item[data-state=\"error\"]::before { content: \"\"; background: var(--fx-fg-error); rotate: 45deg; border-radius: 0; }\n  \n  @media (max-width: 599.98px) {\n    .fx-steps[data-orientation=\"auto\"] { flex-direction: column; gap: 0; }\n    .fx-steps[data-orientation=\"auto\"] .fx-steps__item { display: grid; grid-template-columns: auto minmax(0, 1fr); flex: none; align-items: start; column-gap: var(--fx-space-3); }\n    .fx-steps[data-orientation=\"auto\"] .fx-steps__item::before { grid-column: 1; grid-row: 1; }\n    .fx-steps[data-orientation=\"auto\"] .fx-steps__item > :not(a, button) { grid-column: 2; grid-row: 1 / span 2; }\n    .fx-steps[data-orientation=\"auto\"] .fx-steps__item > :is(a, button) { grid-column: 2; grid-row: 1 / span 2; justify-self: start; }\n    .fx-steps[data-orientation=\"auto\"] .fx-steps__item:not(:last-child)::after { grid-column: 1; grid-row: 2; justify-self: center; inline-size: var(--fx-border-width-focus); min-inline-size: 0; block-size: auto; min-block-size: var(--fx-space-6); margin-block: var(--fx-space-1); }\n    .fx-steps[data-orientation=\"auto\"] .fx-steps__item:last-child { padding-block-end: 0; }\n  }\n  @media (forced-colors: active) { .fx-steps__item::before { forced-color-adjust: none; border-color: ButtonText; } .fx-steps__item[data-state=\"done\"]::before, .fx-steps[data-style=\"dot\"] .fx-steps__item::before { background: Highlight; color: HighlightText; } .fx-steps__item::after { background: ButtonText; } }\n  \n  .fx-steps[data-clickable] .fx-steps__item > button { position: relative; gap: var(--fx-space-2); align-items: center; }\n  \n  .fx-steps[data-clickable] .fx-steps__item > button::after { content: \"\"; position: absolute; inset-block: calc(var(--fx-space-1) * -1); inset-inline: calc((var(--fx-size-checkbox) + var(--fx-space-2)) * -1) 0; }\n  .fx-steps[data-clickable] .fx-steps__item:has(> button:not([aria-disabled=\"true\"]):hover)::before { border-color: var(--fx-text-primary); }\n  .fx-steps[data-clickable] .fx-steps__item[data-state=\"done\"]:has(> button:hover)::before { background: var(--fx-bg-brand-solid-hover); }\n  .fx-steps[data-clickable] .fx-steps__item > button[aria-current=\"step\"]:hover { text-decoration: none; cursor: default; }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<ol class=\"fx-steps\" aria-label=\"Obuna böliş\" style=\"inline-size:100%\">\n  <li class=\"fx-steps__item\" data-state=\"done\"><span class=\"fx-steps__label\">Tarif</span></li>\n  <li class=\"fx-steps__item\" aria-current=\"step\"><span class=\"fx-steps__label\">Tölov</span></li>\n  <li class=\"fx-steps__item\"><span class=\"fx-steps__label\">Tasdiq</span></li>\n</ol>\n<ol class=\"fx-steps\" data-orientation=\"vertical\"><li class=\"fx-steps__item\" data-state=\"done\"><a href=\"#a\"><span class=\"fx-steps__text\"><span class=\"fx-steps__label\">Hisob</span><span class=\"fx-steps__desc\">Poçta tasdiqlandi</span></span></a></li><li class=\"fx-steps__item\" aria-current=\"step\"><span class=\"fx-steps__text\"><span class=\"fx-steps__label\">Tölov</span><span class=\"fx-steps__desc\">Karta ma'lumotlari</span></span></li><li class=\"fx-steps__item\"><span class=\"fx-steps__label\">Tayyor</span></li></ol>\n<!-- Bosiladigan qadamlar (4.141): oʻtilganiga qaytish -->\n<ol class=\"fx-steps\" data-fx-steps data-clickable data-orientation=\"auto\" aria-label=\"Buyurtma rasmiylaştiriş\" style=\"inline-size:100%\">\n  <li class=\"fx-steps__item\" data-state=\"done\"><span class=\"fx-steps__label\">Savat</span></li>\n  <li class=\"fx-steps__item\" data-state=\"done\"><span class=\"fx-steps__label\">Yetkaziş manzili</span></li>\n  <li class=\"fx-steps__item\" aria-current=\"step\"><span class=\"fx-steps__label\">Tölov</span></li>\n  <li class=\"fx-steps__item\"><span class=\"fx-steps__label\">Tasdiq</span></li>\n</ol>",
+    "dont": [
+      "6 tadan köp qadam qilmang — jarayonni qisqartiring."
+    ],
+    "a11y": "<ol> + aria-label; joriy qadam aria-current=\"step\"; bajarilgani matnda ham bölsin (masalan, sr-only «bajarildi»).",
+    "qisqa": "Köp bosqiçli jarayonda bajarilgan, joriy va navbatdagi qadamlarni ajratib körsatadi.",
+    "category": "navigation",
+    "layer": "molecule",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Forma yoki jarayon bir neça bosqiçdan iborat.",
+      "4 va undan köp qadam yoki uzun yozuv — data-orientation=\"auto\": telefonda tik turadi, yozuv kesilmaydi."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Bir xil darajadagi bölimlar",
+        "use": "tabs"
+      },
+      {
+        "text": "Foiz",
+        "use": "progress"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-steps",
+        "required": true
+      },
+      {
+        "part": "item",
+        "selector": ".fx-steps__item",
+        "required": true
+      },
+      {
+        "part": "label",
+        "selector": ".fx-steps__label"
+      },
+      {
+        "part": "text",
+        "selector": ".fx-steps__text"
+      },
+      {
+        "part": "desc",
+        "selector": ".fx-steps__desc"
+      }
+    ],
+    "options": {
+      "state": {
+        "attr": "data-state",
+        "default": "todo",
+        "values": [
+          {
+            "value": "todo"
+          },
+          {
+            "value": "done"
+          },
+          {
+            "value": "error",
+            "note": "tekşiruvdan ötmagan qadam"
+          }
+        ]
+      },
+      "orientation": {
+        "attr": "data-orientation",
+        "default": null,
+        "values": [
+          {
+            "value": "vertical"
+          },
+          {
+            "value": "auto",
+            "note": "Telefonda tik, kattaroq ekranda gorizontal"
+          }
+        ]
+      },
+      "style": {
+        "attr": "data-style",
+        "default": null,
+        "values": [
+          {
+            "value": "dot"
+          }
+        ]
+      },
+      "clickable": {
+        "attr": "data-clickable",
+        "default": null,
+        "values": [
+          {
+            "value": "",
+            "selector": ".fx-steps[data-clickable]",
+            "note": "ötilgan qadamga qaytiş"
+          },
+          {
+            "value": "all",
+            "selector": ".fx-steps[data-clickable]",
+            "note": "hamma qadam bosiladi"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "current",
+        "trigger": "attribute",
+        "selector": "[aria-current=\"step\"]"
+      }
+    ],
+    "accessibility": {
+      "keyboard": [
+        {
+          "keys": "Tab",
+          "action": "Bosiladigan qadamlar orasida"
+        },
+        {
+          "keys": "← → (tikda ↑ ↓), Home / End",
+          "action": "Qadam tugmalari orasida fokus"
+        },
+        {
+          "keys": "Enter / Boʻshliq",
+          "action": "Şu qadamga ötadi"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-brand-solid",
+      "--fx-bg-brand-solid-hover",
+      "--fx-bg-brand-subtle",
+      "--fx-border-color-default",
+      "--fx-border-color-error",
+      "--fx-border-color-focus",
+      "--fx-border-color-strong",
+      "--fx-border-width-focus",
+      "--fx-fg-error",
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-font-weight-regular",
+      "--fx-font-weight-semibold",
+      "--fx-radius-badge",
+      "--fx-radius-circle",
+      "--fx-size-checkbox",
+      "--fx-size-status-dot",
+      "--fx-space-1",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-space-6",
+      "--fx-text-brand",
+      "--fx-text-error",
+      "--fx-text-on-brand",
+      "--fx-text-primary",
+      "--fx-text-secondary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.14.0",
+    "updated": "0.106.0",
+    "changes": [
+      {
+        "version": "0.106.0",
+        "date": "2026-10-29",
+        "items": [
+          {
+            "type": "improved",
+            "text": "fx-steps data-orientation=\"auto\": kompyuterda gorizontal, telefonda tik — köp bosqiç 390 px'ga siğmaganda."
+          }
+        ]
+      },
+      {
+        "version": "0.29.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Bosiladigan navigatsiya (4.141): data-clickable — ötilgan qadamga qaytiş, erişilmagan qadam öçiq, holat aria-label'da."
+          }
+        ]
+      },
+      {
+        "version": "0.22.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Xato qadam holati"
+          }
+        ]
+      },
+      {
+        "version": "0.14.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Qadamlar — bajarilgan, joriy, keyingi bosqiçlar"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "popover",
+  "type": "registry:style",
+  "title": "Popover",
+  "description": "Tugma yonida oçiladigan qatlam: qisqa ma'lumot, kiçik forma, amallar röyxati. Native popover atributi + anchor positioning (qöllanmasa — ekran markazida). Eni köpi bilan 320; ixtiyoriy strelka (data-arrow), ölçam sm/lg, amallar qatori (popconfirm). Kod bilan oçilsa langarni bering: el.showPopover({ source: tugma }). Kengaytma: .fx-popover__head / .fx-popover__foot (çiziqli sarlavha va pastki qism). Moslaşuvçi (4.26): data-fx-adaptive — telefonda (< 640 px) pastki varaqqa aylanadi.",
+  "files": [
+    {
+      "path": "foxui/popover.css",
+      "type": "registry:file",
+      "target": "foxui/popover.css",
+      "content": "@layer fx.components {\n  \n  .fx-popover {\n    inline-size: max-content;\n    max-inline-size: min(100vw - var(--fx-space-8), var(--fx-popover-width));\n    margin: 0;\n    padding: var(--fx-space-4);\n    border: var(--fx-border-width-default) solid var(--fx-border-color-surface);\n    border-radius: var(--fx-radius-overlay);\n    background: var(--fx-bg-surface);\n    color: var(--fx-text-primary);\n    box-shadow: var(--fx-shadow-lg);\n    font-size: var(--fx-font-size-sm);\n  }\n  \n  .fx-popover { opacity: 0; scale: var(--fx-motion-scale-enter); translate: 0 calc(var(--fx-motion-shift-sm) * -1); transition: opacity var(--fx-motion-exit-fast) var(--fx-ease-exit), scale var(--fx-motion-exit-fast) var(--fx-ease-exit), translate var(--fx-motion-exit-fast) var(--fx-ease-exit), display var(--fx-motion-exit-fast) allow-discrete, overlay var(--fx-motion-exit-fast) allow-discrete; }\n  .fx-popover:popover-open { opacity: 1; scale: 1; translate: 0 0; transition-duration: var(--fx-motion-base); transition-timing-function: var(--fx-ease-enter); }\n  @starting-style { .fx-popover:popover-open { opacity: 0; scale: var(--fx-motion-scale-enter); translate: 0 calc(var(--fx-motion-shift-sm) * -1); } }\n  .fx-popover { transform-origin: top center; }\n  @supports (position-area: block-end) {\n    .fx-popover {\n      inset: auto;\n      position-area: block-end span-inline-end;\n      position-try-fallbacks: flip-block, flip-inline;\n      margin-block: var(--fx-space-2);\n    }\n  }\n  \n  .fx-popover[data-arrow] { overflow: visible; }\n  .fx-popover[data-arrow]::before {\n    content: \"\";\n    position: absolute;\n    inset-block-start: calc(var(--fx-space-1) * -1.5);\n    inset-inline-start: var(--fx-space-4);\n    inline-size: var(--fx-space-3);\n    block-size: var(--fx-space-3);\n    background: inherit;\n    border: inherit;\n    border-block-end: 0;\n    border-inline-end: 0;\n    border-start-start-radius: calc(var(--fx-space-1) / 2);\n    rotate: 45deg;\n  }\n  @supports (position-area: block-end) { .fx-popover[data-arrow] { position-try-fallbacks: none; margin-block: calc(var(--fx-space-2) + var(--fx-space-1)); } }\n  \n  .fx-popover[data-size=\"sm\"] { max-inline-size: calc(var(--fx-popover-width) * 0.75); padding: var(--fx-space-3); }\n  .fx-popover[data-size=\"lg\"] { max-inline-size: min(100vw - var(--fx-space-8), calc(var(--fx-popover-width) * 1.5)); padding: var(--fx-space-6); }\n  .fx-popover__text { margin: 0; color: var(--fx-text-secondary); }\n  .fx-popover__actions { display: flex; justify-content: flex-end; gap: var(--fx-space-2); margin-block-start: var(--fx-space-3); }\n  .fx-popover__title { margin: 0 0 var(--fx-space-2); font-size: var(--fx-font-size-sm); font-weight: var(--fx-font-weight-semibold); }\n  \n  .fx-popover__head { display: flex; align-items: center; justify-content: space-between; gap: var(--fx-space-3); margin: calc(var(--fx-space-4) * -1) calc(var(--fx-space-4) * -1) var(--fx-space-3); padding: var(--fx-space-3) var(--fx-space-4); border-block-end: var(--fx-border-width-default) solid var(--fx-border-color-default); }\n  .fx-popover__head > .fx-popover__title { margin: 0; }\n  .fx-popover__foot { margin: var(--fx-space-3) calc(var(--fx-space-4) * -1) calc(var(--fx-space-4) * -1); padding: var(--fx-space-3) var(--fx-space-4); border-block-start: var(--fx-border-width-default) solid var(--fx-border-color-default); color: var(--fx-text-secondary); font-size: var(--fx-font-size-xs); }\n  @media (forced-colors: active) { .fx-popover { border-color: CanvasText; } }\n}\n@layer fx.components {\n  \n  @media (max-width: 599.98px) {\n    .fx-popover[data-fx-adaptive] { position: fixed; inset: auto 0 0 0; box-sizing: border-box; inline-size: 100%; max-inline-size: 100%; min-inline-size: 0; max-block-size: 85dvh; margin: 0; padding-block-end: calc(var(--fx-space-4) + env(safe-area-inset-bottom, 0px)); border-radius: var(--fx-radius-overlay) var(--fx-radius-overlay) 0 0; overflow: auto; position-area: none; position-try-fallbacks: none; translate: 0 100%; scale: 1; transform-origin: bottom center; }\n    .fx-popover[data-fx-adaptive]:popover-open { translate: 0 0; transition-timing-function: var(--fx-ease-sheet); transition-duration: var(--fx-motion-slow); }\n    @starting-style { .fx-popover[data-fx-adaptive]:popover-open { translate: 0 100%; } }\n    .fx-popover[data-fx-adaptive]::backdrop { background: color-mix(in oklab, var(--fx-bg-overlay) 40%, transparent); }\n    .fx-popover[data-fx-adaptive]::before { content: \"\"; display: block; inline-size: var(--fx-space-8); block-size: var(--fx-space-1); margin: 0 auto var(--fx-space-3); border-radius: var(--fx-radius-circle); background: var(--fx-border-color-strong); position: static; rotate: none; border: 0; }\n  }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<button class=\"fx-btn\" popovertarget=\"p1\">Tafsilot</button>\n<div class=\"fx-popover\" id=\"p1\" popover>\n  <h3 class=\"fx-popover__title\">Mister Fox</h3>\n  <p>Hozir: FoxUI 0.3.0 relizi ustida işlayapti.</p>\n</div>\n<button class=\"fx-btn\" popovertarget=\"p2\">Izoh bilan</button>\n<div class=\"fx-popover\" id=\"p2\" popover data-arrow>\n  <h3 class=\"fx-popover__title\">Strelkali qatlam</h3>\n  <p class=\"fx-popover__text\">Strelka tugmaga qaraydi — qaysi tugmaniki ekani aniq.</p>\n</div>\n<button class=\"fx-btn\" data-variant=\"danger\" popovertarget=\"p3\">Öçiriş</button>\n<div class=\"fx-popover\" id=\"p3\" popover data-size=\"sm\">\n  <p class=\"fx-popover__text\">Mijoz öçirilsinmi?</p>\n  <div class=\"fx-popover__actions\">\n    <button class=\"fx-btn\" data-size=\"sm\" popovertarget=\"p3\" popovertargetaction=\"hide\">Yöq</button>\n    <button class=\"fx-btn\" data-size=\"sm\" data-variant=\"danger\" popovertarget=\"p3\" popovertargetaction=\"hide\">Ha</button>\n  </div>\n</div>\n<div class=\"fx-popover\" popover id=\"po-b2\"><div class=\"fx-popover__head\"><h3 class=\"fx-popover__title\">Bildirişnomalar</h3></div><p class=\"fx-popover__text\">Yangi xabar yöq.</p><div class=\"fx-popover__foot\">Oxirgi tekşiruv: hozir</div></div>\n<!-- Moslashuvchi (4.26): telefonda pastki varaq -->\n<button class=\"fx-btn\" popovertarget=\"pop-adapt\">Filtr: holat</button>\n<div class=\"fx-popover\" id=\"pop-adapt\" popover data-fx-adaptive>\n  <p class=\"fx-popover__title\">Holat böyiça</p>\n  <p class=\"fx-popover__text\">Telefonda bu oyna pastdan çiqadi, kompyuterda — tugma ostida.</p>\n  <div class=\"fx-popover__actions\"><button class=\"fx-btn\" data-size=\"sm\" popovertarget=\"pop-adapt\" popovertargetaction=\"hide\">Yopiş</button></div>\n</div>",
+    "dont": [
+      "Popconfirm: tugma yonida qisqa tasdiq (.fx-popover__actions içida «Bekor» + «Ha»); xavfli, qaytmas amal uçun dialog.",
+      "Popover içiga uzun forma yoki jadval qöymang — buning uçun dialog yoki varaq.",
+      "Faqat hover bilan oçilmasin — tugma bosilganda (va klaviaturada) oçilişi şart."
+    ],
+    "a11y": "popovertarget tugmasi aria-expanded'ni brauzer özi beradi; Esc yopadi, fokus tugmaga qaytadi. Mazmuni muhim bölsa — dialog işlating (popover fokusni tutmaydi).",
+    "qisqa": "Tugma yonida qisqa ma'lumot, forma yoki amallar uçun kiçik oyna oçadi.",
+    "category": "overlay",
+    "layer": "compound",
+    "implementation": "css-native",
+    "whenToUse": [
+      "Tugma yonida qisqa ma'lumot yoki kiçik amal."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Muhim tasdiq",
+        "use": "dialog"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "text",
+        "selector": ".fx-popover__text"
+      },
+      {
+        "part": "actions",
+        "selector": ".fx-popover__actions"
+      },
+      {
+        "part": "root",
+        "selector": ".fx-popover",
+        "required": true
+      },
+      {
+        "part": "title",
+        "selector": ".fx-popover__title"
+      },
+      {
+        "part": "head",
+        "selector": ".fx-popover__head"
+      },
+      {
+        "part": "foot",
+        "selector": ".fx-popover__foot"
+      }
+    ],
+    "options": {
+      "arrow": {
+        "attr": "data-arrow",
+        "default": null,
+        "values": [
+          {
+            "value": "on",
+            "note": "data-arrow — strelka tugmaga qaratadi (qatlam pastda)",
+            "selector": ".fx-popover[data-arrow]"
+          }
+        ]
+      },
+      "size": {
+        "attr": "data-size",
+        "default": "md",
+        "values": [
+          {
+            "value": "sm"
+          },
+          {
+            "value": "lg"
+          }
+        ]
+      },
+      "adaptive": {
+        "attr": "data-fx-adaptive",
+        "default": null,
+        "values": [
+          {
+            "value": "true",
+            "selector": "[data-fx-adaptive]",
+            "note": "telefonda pastki varaq"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "open",
+        "trigger": "attribute",
+        "selector": ":popover-open"
+      }
+    ],
+    "accessibility": {
+      "role": null,
+      "keyboard": [
+        {
+          "keys": "Esc",
+          "action": "Yopadi, fokus tugmaga qaytadi"
+        }
+      ],
+      "aria": [
+        "popovertarget tugmasi aria-expanded'ni özi beradi."
+      ]
+    },
+    "tokens": [
+      "--fx-bg-overlay",
+      "--fx-bg-surface",
+      "--fx-border-color-default",
+      "--fx-border-color-strong",
+      "--fx-border-color-surface",
+      "--fx-border-width-default",
+      "--fx-ease-enter",
+      "--fx-ease-exit",
+      "--fx-ease-sheet",
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-font-weight-semibold",
+      "--fx-motion-base",
+      "--fx-motion-exit-fast",
+      "--fx-motion-scale-enter",
+      "--fx-motion-shift-sm",
+      "--fx-motion-slow",
+      "--fx-popover-width",
+      "--fx-radius-circle",
+      "--fx-radius-overlay",
+      "--fx-shadow-lg",
+      "--fx-space-1",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-space-6",
+      "--fx-space-8",
+      "--fx-text-primary",
+      "--fx-text-secondary"
+    ],
+    "since": "0.3.0",
+    "updated": "0.28.0",
+    "changes": [
+      {
+        "version": "0.28.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Moslaşuvçi: data-fx-adaptive — telefonda pastki varaqqa aylanadi"
+          }
+        ]
+      },
+      {
+        "version": "0.22.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Strelka, ölçamlar, amallar qatori (popconfirm)"
+          }
+        ]
+      },
+      {
+        "version": "0.3.0",
+        "date": "2026-10-16",
+        "items": [
+          {
+            "type": "new",
+            "text": "Popover — native popover + anchor positioning, tugma ostida oçiladi, joy yetmasa ağdariladi"
+          }
+        ]
+      }
+    ]
+  }
+}

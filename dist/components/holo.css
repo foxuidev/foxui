@@ -1,0 +1,63 @@
+@layer fx.components {
+  
+  .fx-holo {
+    --_w: calc(var(--fx-space-12) * 6.5);
+    
+    --fx-tilt-gx: 50%;
+    --fx-tilt-gy: 50%;
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    align-content: space-between;
+    gap: var(--fx-space-4);
+    inline-size: min(100%, var(--_w));
+    aspect-ratio: 1.586;
+    overflow: hidden;
+    padding: var(--fx-space-5);
+    border-radius: var(--fx-radius-overlay);
+    background: linear-gradient(135deg, var(--fx-color-brand-600), var(--fx-color-brand-900) 60%, var(--fx-color-neutral-950));
+    color: var(--fx-color-white);
+    box-shadow: var(--fx-shadow-lg);
+  }
+  .fx-holo[data-variant="dark"] { background: linear-gradient(140deg, var(--fx-color-neutral-800), var(--fx-color-neutral-950)); }
+  .fx-holo[data-variant="light"] { background: linear-gradient(140deg, var(--fx-color-neutral-25), var(--fx-color-neutral-200)); color: var(--fx-color-neutral-950); }
+  .fx-holo[data-shape="tall"] { --_w: calc(var(--fx-space-12) * 4.5); aspect-ratio: 0.7; }
+  
+  .fx-holo::before, .fx-holo::after, .fx-holo__pattern { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; }
+  .fx-holo__pattern { background-image: repeating-linear-gradient(45deg, color-mix(in oklab, var(--fx-color-white) 7%, transparent) 0 var(--fx-border-width-default), transparent var(--fx-border-width-default) var(--fx-space-3)), repeating-linear-gradient(-45deg, color-mix(in oklab, var(--fx-color-white) 7%, transparent) 0 var(--fx-border-width-default), transparent var(--fx-border-width-default) var(--fx-space-3)); }
+  .fx-holo[data-pattern="lines"] .fx-holo__pattern { background-image: repeating-linear-gradient(90deg, color-mix(in oklab, var(--fx-color-white) 6%, transparent) 0 var(--fx-border-width-default), transparent var(--fx-border-width-default) var(--fx-space-1)); }
+  .fx-holo[data-pattern="dots"] .fx-holo__pattern { background-image: radial-gradient(color-mix(in oklab, var(--fx-color-white) 14%, transparent) 18%, transparent 20%); background-size: var(--fx-space-3) var(--fx-space-3); }
+  .fx-holo[data-variant="light"] .fx-holo__pattern { filter: invert(1); opacity: 0.6; }
+  
+  .fx-holo::before {
+    background: repeating-linear-gradient(115deg, var(--fx-color-pastel-pink) 0%, var(--fx-color-pastel-yellow) 7%, var(--fx-color-pastel-green) 14%, var(--fx-color-pastel-blue) 21%, var(--fx-color-pastel-purple) 28%, var(--fx-color-pastel-pink) 35%);
+    background-size: 300% 300%;
+    background-position: var(--fx-tilt-gx) var(--fx-tilt-gy);
+    mix-blend-mode: color-dodge;
+    opacity: 0.22;
+    transition: opacity var(--fx-motion-base) var(--fx-ease-standard);
+  }
+  
+  .fx-holo::after {
+    background: radial-gradient(circle at var(--fx-tilt-gx) var(--fx-tilt-gy), color-mix(in oklab, var(--fx-color-white) 38%, transparent), transparent 55%);
+    border: var(--fx-border-width-default) solid color-mix(in oklab, var(--fx-color-white) 18%, transparent);
+    mix-blend-mode: soft-light;
+    opacity: 0.7;
+  }
+  .fx-holo[data-tilting]::before { opacity: 0.45; }
+  .fx-holo[data-tilting]::after { opacity: 1; }
+  
+  .fx-holo__top, .fx-holo__bottom { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--fx-space-3); min-inline-size: 0; }
+  .fx-holo__bottom { align-items: flex-end; }
+  .fx-holo__brand { font-family: var(--fx-font-family-display); font-size-adjust: var(--fx-font-adjust-display); font-size: var(--fx-font-size-lg); font-weight: var(--fx-font-weight-bold); letter-spacing: -0.01em; }
+  .fx-holo__tier { padding: calc(var(--fx-space-1) / 2) var(--fx-space-2); border: var(--fx-border-width-default) solid color-mix(in oklab, currentColor 35%, transparent); border-radius: var(--fx-radius-tag); font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-semibold); letter-spacing: 0.08em; text-transform: uppercase; }
+  .fx-holo__number { font-family: var(--fx-font-family-mono); font-size-adjust: var(--fx-font-adjust-mono); font-size: var(--fx-font-size-lg); letter-spacing: 0.12em; font-variant-numeric: tabular-nums; }
+  .fx-holo__owner { display: grid; gap: calc(var(--fx-space-1) / 2); font-size: var(--fx-font-size-xs); opacity: 0.85; }
+  .fx-holo__owner b { font-size: var(--fx-font-size-sm); letter-spacing: 0.04em; text-transform: uppercase; opacity: 1; }
+  .fx-holo__chip { inline-size: var(--fx-space-10); aspect-ratio: 1.3; border-radius: var(--fx-radius-control); background: linear-gradient(135deg, var(--fx-color-pastel-yellow), color-mix(in oklab, var(--fx-color-pastel-yellow) 55%, var(--fx-color-neutral-700))); }
+  .fx-holo__media { position: absolute; inset: 0; z-index: -2; inline-size: 100%; block-size: 100%; object-fit: cover; }
+  
+  @media (prefers-reduced-motion: no-preference) and (pointer: coarse) { .fx-holo::before { animation: fx-holo-drift calc(var(--fx-duration-pulse) * 6) var(--fx-ease-standard) infinite alternate; } }
+  @keyframes fx-holo-drift { to { background-position: 100% 100%; } }
+  @media (forced-colors: active) { .fx-holo { border: var(--fx-border-width-default) solid CanvasText; } .fx-holo::before, .fx-holo::after { display: none; } }
+}

@@ -1,0 +1,142 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "logos",
+  "type": "registry:style",
+  "title": "Logolar bulutiga işonç",
+  "description": "Ijtimoiy isbot qatori (4.175): qisqa sarlavha («… jamoalar işonadi») va mijoz yoki hamkor logolari. Logolar kulrang va biroz xira — sahifani bezamaydi, hover yoki fokusda asl rangiga qaytadi. data-layout: row (standart — markazda oqim), grid (çegarali kataklar). Harakatli variant — röyxatni .fx-marquee içiga qöying (.fx-marquee__track fx-logos__list). Logo — currentColor'li SVG yoki rasm.",
+  "files": [
+    {
+      "path": "foxui/logos.css",
+      "type": "registry:file",
+      "target": "foxui/logos.css",
+      "content": "@layer fx.components {\n  \n  .fx-logos { display: grid; justify-items: center; gap: var(--fx-space-6); }\n  .fx-logos__title { margin: 0; color: var(--fx-text-tertiary); font-size: var(--fx-font-size-sm); font-weight: var(--fx-font-weight-medium); text-align: center; text-wrap: balance; }\n  .fx-logos__list { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--fx-space-6) var(--fx-space-12); margin: 0; padding: 0; list-style: none; }\n  .fx-marquee .fx-logos__list { flex-wrap: nowrap; }\n  .fx-logos__item {\n    display: inline-flex;\n    align-items: center;\n    gap: var(--fx-space-2);\n    color: var(--fx-text-tertiary);\n    font-size: var(--fx-font-size-lg);\n    font-weight: var(--fx-font-weight-semibold);\n    letter-spacing: -0.02em;\n    white-space: nowrap;\n    text-decoration: none;\n    opacity: 0.8;\n    filter: grayscale(1);\n    transition: color var(--fx-motion-base) var(--fx-ease-standard), opacity var(--fx-motion-base) var(--fx-ease-standard), filter var(--fx-motion-base) var(--fx-ease-standard);\n  }\n  .fx-logos__item > :is(svg, img) { flex: none; block-size: calc(var(--fx-size-icon-lg) * 1.2); inline-size: auto; }\n  .fx-logos__item:is(:hover, :focus-visible) { color: var(--fx-text-primary); opacity: 1; filter: none; }\n  a.fx-logos__item:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-space-1); border-radius: var(--fx-radius-badge); }\n  \n  .fx-logos[data-layout=\"grid\"] .fx-logos__list {\n    display: grid;\n    grid-template-columns: repeat(auto-fit, minmax(calc(var(--fx-popover-width) * 0.55), 1fr));\n    gap: var(--fx-border-width-default);\n    inline-size: 100%;\n    overflow: hidden;\n    border: var(--fx-border-width-default) solid var(--fx-border-color-default);\n    border-radius: var(--fx-radius-surface);\n    background: var(--fx-border-color-default);\n  }\n  .fx-logos[data-layout=\"grid\"] .fx-logos__list > li { box-sizing: border-box; display: grid; place-items: center; text-align: center; min-block-size: calc(var(--fx-space-12) * 2); padding: var(--fx-space-4); background: var(--fx-bg-page); }\n  .fx-logos[data-layout=\"grid\"] .fx-logos__item { white-space: normal; }\n  .fx-logos[data-tone=\"color\"] .fx-logos__item { filter: none; opacity: 1; color: var(--fx-text-secondary); }\n  @media (forced-colors: active) { .fx-logos__item { filter: none; opacity: 1; } }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<section class=\"fx-logos\" aria-labelledby=\"lg-t\">\n  <h2 class=\"fx-logos__title\" id=\"lg-t\">Bizning yeçimlar bilan işlayotgan jamoalar</h2>\n  <ul class=\"fx-logos__list\"><li><span class=\"fx-logos__item\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 9l2-5h12l2 5M4 9h16v11H4zM9 20v-6h6v6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"/></svg>Çorsu Market</span></li><li><span class=\"fx-logos__item\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 21c-5-3-8-7-8-11a8 8 0 0 1 16 0c0 4-3 8-8 11z\" fill=\"currentColor\"/></svg>Navbahor Soft</span></li><li><span class=\"fx-logos__item\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 18c4-8 14-4 18-12\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\"/></svg>Ipak Yöli Lab</span></li><li><span class=\"fx-logos__item\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 21V10a8 8 0 0 1 16 0v11zM9 21v-6a3 3 0 0 1 6 0v6\" fill=\"currentColor\"/></svg>Registon Media</span></li><li><span class=\"fx-logos__item\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"8\" height=\"8\" rx=\"2\" fill=\"currentColor\"/><rect x=\"13\" y=\"13\" width=\"8\" height=\"8\" rx=\"4\" fill=\"currentColor\"/></svg>Tashkent Digital</span></li><li><span class=\"fx-logos__item\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><path d=\"M3 12h18M12 3c3 3 3 15 0 18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/></svg>Samarqand Travel</span></li></ul>\n</section>\n<section class=\"fx-logos\" data-layout=\"grid\" aria-label=\"Hamkorlar\" style=\"margin-block-start:var(--fx-space-10)\">\n  <ul class=\"fx-logos__list\"><li><span class=\"fx-logos__item\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 9l2-5h12l2 5M4 9h16v11H4zM9 20v-6h6v6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"/></svg>Çorsu Market</span></li><li><span class=\"fx-logos__item\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 21c-5-3-8-7-8-11a8 8 0 0 1 16 0c0 4-3 8-8 11z\" fill=\"currentColor\"/></svg>Navbahor Soft</span></li><li><span class=\"fx-logos__item\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 18c4-8 14-4 18-12\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\"/></svg>Ipak Yöli Lab</span></li><li><span class=\"fx-logos__item\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 21V10a8 8 0 0 1 16 0v11zM9 21v-6a3 3 0 0 1 6 0v6\" fill=\"currentColor\"/></svg>Registon Media</span></li><li><span class=\"fx-logos__item\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"8\" height=\"8\" rx=\"2\" fill=\"currentColor\"/><rect x=\"13\" y=\"13\" width=\"8\" height=\"8\" rx=\"4\" fill=\"currentColor\"/></svg>Tashkent Digital</span></li><li><span class=\"fx-logos__item\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><path d=\"M3 12h18M12 3c3 3 3 15 0 18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/></svg>Samarqand Travel</span></li></ul>\n</section>\n<section class=\"fx-logos\" aria-label=\"Mijozlar (harakatli)\" style=\"margin-block-start:var(--fx-space-10)\">\n  <div class=\"fx-marquee\" data-fx-marquee data-gap=\"lg\" style=\"inline-size:100%\"><ul class=\"fx-marquee__track fx-logos__list\"><li><span class=\"fx-logos__item\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 9l2-5h12l2 5M4 9h16v11H4zM9 20v-6h6v6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"/></svg>Çorsu Market</span></li><li><span class=\"fx-logos__item\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 21c-5-3-8-7-8-11a8 8 0 0 1 16 0c0 4-3 8-8 11z\" fill=\"currentColor\"/></svg>Navbahor Soft</span></li><li><span class=\"fx-logos__item\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 18c4-8 14-4 18-12\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\"/></svg>Ipak Yöli Lab</span></li><li><span class=\"fx-logos__item\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 21V10a8 8 0 0 1 16 0v11zM9 21v-6a3 3 0 0 1 6 0v6\" fill=\"currentColor\"/></svg>Registon Media</span></li><li><span class=\"fx-logos__item\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"8\" height=\"8\" rx=\"2\" fill=\"currentColor\"/><rect x=\"13\" y=\"13\" width=\"8\" height=\"8\" rx=\"4\" fill=\"currentColor\"/></svg>Tashkent Digital</span></li><li><span class=\"fx-logos__item\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><path d=\"M3 12h18M12 3c3 3 3 15 0 18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/></svg>Samarqand Travel</span></li></ul></div>\n</section>",
+    "dont": [
+      "Ruxsatsiz mijoz logosini qöymang.",
+      "Logolarni turli balandlikda qoldirmang — optik bir xil ölçamga keltiring.",
+      "12 tadan ortiq logoni harakatsiz qatorga tiqmang — grid yoki marquee."
+    ],
+    "a11y": "Röyxat (ul/li). Logo SVG aria-hidden, nom matnda (yoki <img alt=\"Kompaniya nomi\">). Havola bölsa — fokusda rang va halqa. Harakatli variantda marquee qoidalari (nusxa yaşirin, pauza).",
+    "qisqa": "Saytning mijozlari yoki hamkorlarini ularning logolari orqali taniştiradi.",
+    "category": "display",
+    "layer": "pattern",
+    "implementation": "css",
+    "whenToUse": [
+      "Hero ostida yoki narx sahifasida işonç belgisi.",
+      "Integratsiyalar va hamkorlar röyxati (grid)."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Mijoz fikrlari",
+        "use": "testimonials"
+      },
+      {
+        "text": "Bosiladigan integratsiya kartalari",
+        "use": "card"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-logos",
+        "required": true
+      },
+      {
+        "part": "title",
+        "selector": ".fx-logos__title"
+      },
+      {
+        "part": "list",
+        "selector": ".fx-logos__list",
+        "required": true
+      },
+      {
+        "part": "item",
+        "selector": ".fx-logos__item",
+        "required": true
+      }
+    ],
+    "options": {
+      "layout": {
+        "attr": "data-layout",
+        "default": "row",
+        "values": [
+          {
+            "value": "grid",
+            "note": "çegarali kataklar"
+          }
+        ]
+      },
+      "tone": {
+        "attr": "data-tone",
+        "default": "mono",
+        "values": [
+          {
+            "value": "color",
+            "note": "doim rangli"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "hover",
+        "trigger": "interaction",
+        "selector": ":hover"
+      },
+      {
+        "name": "focus",
+        "trigger": "interaction",
+        "selector": ":focus-visible"
+      }
+    ],
+    "accessibility": {
+      "role": "list",
+      "keyboard": []
+    },
+    "tokens": [
+      "--fx-bg-page",
+      "--fx-border-color-default",
+      "--fx-border-color-focus",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-ease-standard",
+      "--fx-font-size-lg",
+      "--fx-font-size-sm",
+      "--fx-font-weight-medium",
+      "--fx-font-weight-semibold",
+      "--fx-motion-base",
+      "--fx-popover-width",
+      "--fx-radius-badge",
+      "--fx-radius-surface",
+      "--fx-size-icon-lg",
+      "--fx-space-1",
+      "--fx-space-12",
+      "--fx-space-2",
+      "--fx-space-4",
+      "--fx-space-6",
+      "--fx-text-primary",
+      "--fx-text-secondary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.28.0",
+    "updated": "0.28.0",
+    "changes": [
+      {
+        "version": "0.28.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "new",
+            "text": "Logolar qatori: kulrang → rangli, katakli va harakatli"
+          }
+        ]
+      }
+    ]
+  }
+}

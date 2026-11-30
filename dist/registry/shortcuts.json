@@ -1,0 +1,171 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "shortcuts",
+  "type": "registry:style",
+  "title": "Klaviatura yorliqlari oynasi",
+  "description": "«?» bosilganda oçiladigan yorliqlar röyxati: guruhlangan (umumiy, ötiş, röyxat), har qatorda amal va tugmalar (fx-kbd), «G keyin I» ketma-ketligi, qidiruv. Mac'da ⌘ ni ilova özi matnga yozadi.",
+  "files": [
+    {
+      "path": "foxui/shortcuts.css",
+      "type": "registry:file",
+      "target": "foxui/shortcuts.css",
+      "content": "@layer fx.components {\n  \n  .fx-shortcuts { inline-size: min(100vw - var(--fx-space-8), calc(var(--fx-dialog-width) * 1.5)); max-block-size: min(80dvh, calc(var(--fx-dialog-width) * 1.3)); margin: auto; padding: 0; border: var(--fx-border-width-default) solid var(--fx-border-color-surface); border-radius: var(--fx-radius-overlay); background: var(--fx-bg-surface); color: var(--fx-text-primary); box-shadow: var(--fx-shadow-lg); overflow: hidden; }\n  .fx-shortcuts[open] { display: flex; flex-direction: column; }\n  .fx-shortcuts { opacity: 0; scale: var(--fx-motion-scale-enter); transition: opacity var(--fx-motion-exit-fast) var(--fx-ease-exit), scale var(--fx-motion-exit-fast) var(--fx-ease-exit), display var(--fx-motion-exit-fast) allow-discrete, overlay var(--fx-motion-exit-fast) allow-discrete; }\n  .fx-shortcuts[open] { opacity: 1; scale: 1; transition-duration: var(--fx-motion-base); transition-timing-function: var(--fx-ease-enter); }\n  @starting-style { .fx-shortcuts[open] { opacity: 0; scale: var(--fx-motion-scale-enter); } }\n  .fx-shortcuts::backdrop { background: color-mix(in oklab, var(--fx-bg-overlay) 40%, transparent); }\n  .fx-shortcuts__head { flex: none; display: flex; align-items: center; gap: var(--fx-space-3); padding: var(--fx-space-4) var(--fx-space-5); border-block-end: var(--fx-border-width-default) solid var(--fx-border-color-default); }\n  .fx-shortcuts__title { margin: 0; margin-inline-end: auto; font-size: var(--fx-font-size-lg); font-weight: var(--fx-font-weight-semibold); }\n  .fx-shortcuts__search { box-sizing: border-box; inline-size: 40%; block-size: var(--fx-control-h-sm); padding-inline: var(--fx-space-3); border: var(--fx-border-width-default) solid var(--fx-border-color-field); border-radius: var(--fx-radius-control); background: var(--fx-bg-field); color: inherit; font: inherit; font-size: var(--fx-font-size-sm); }\n  .fx-shortcuts__search:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); }\n  .fx-shortcuts__body { flex: 1; min-block-size: 0; overflow: auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(calc(var(--fx-popover-width) * 0.85), 1fr)); gap: var(--fx-space-6) var(--fx-space-8); padding: var(--fx-space-5); align-content: start; }\n  .fx-shortcuts__group { display: grid; gap: var(--fx-space-1); align-content: start; margin: 0; }\n  .fx-shortcuts__group[hidden], .fx-shortcuts__row[hidden], .fx-shortcuts__empty[hidden] { display: none; }\n  .fx-shortcuts__group-title { margin: 0 0 var(--fx-space-1); color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-medium); }\n  .fx-shortcuts__row { display: flex; align-items: center; justify-content: space-between; gap: var(--fx-space-4); min-block-size: calc(var(--fx-control-h-sm) - var(--fx-space-1)); font-size: var(--fx-font-size-sm); }\n  .fx-shortcuts__row + .fx-shortcuts__row { border-block-start: var(--fx-border-width-default) solid var(--fx-border-color-default); }\n  .fx-shortcuts__label { margin: 0; color: var(--fx-text-secondary); }\n  .fx-shortcuts__keys { margin: 0; flex: none; display: flex; align-items: center; gap: calc(var(--fx-space-1) / 2); }\n  .fx-shortcuts__then { color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); }\n  .fx-shortcuts__empty { grid-column: 1 / -1; padding: var(--fx-space-6); color: var(--fx-text-tertiary); text-align: center; }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<button class=\"fx-btn\" data-fx-shortcuts-open=\"sc\">Yorliqlar <kbd class=\"fx-kbd\">?</kbd></button>\n<dialog class=\"fx-shortcuts\" id=\"sc\" aria-labelledby=\"sc-t\" data-fx-shortcuts>\n  <div class=\"fx-shortcuts__head\"><h2 class=\"fx-shortcuts__title\" id=\"sc-t\">Klaviatura yorliqlari</h2><input class=\"fx-shortcuts__search\" type=\"search\" placeholder=\"Qidiriş\" aria-label=\"Yorliq qidiriş\" autocomplete=\"off\"><form method=\"dialog\"><button class=\"fx-btn\" data-variant=\"ghost\" data-shape=\"icon\" data-size=\"sm\" aria-label=\"Yopiş\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M4 4l8 8M12 4l-8 8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></button></form></div>\n  <div class=\"fx-shortcuts__body\">\n    <dl class=\"fx-shortcuts__group\"><dt class=\"fx-shortcuts__group-title\">Umumiy</dt>\n      <div class=\"fx-shortcuts__row\"><dt class=\"fx-shortcuts__label\">Buyruqlar oynasi</dt><dd class=\"fx-shortcuts__keys\"><kbd class=\"fx-kbd\">Ctrl</kbd><kbd class=\"fx-kbd\">K</kbd></dd></div>\n      <div class=\"fx-shortcuts__row\"><dt class=\"fx-shortcuts__label\">Yorliqlar oynasi</dt><dd class=\"fx-shortcuts__keys\"><kbd class=\"fx-kbd\">?</kbd></dd></div>\n      <div class=\"fx-shortcuts__row\"><dt class=\"fx-shortcuts__label\">Qidiriş</dt><dd class=\"fx-shortcuts__keys\"><kbd class=\"fx-kbd\">/</kbd></dd></div>\n    </dl>\n    <dl class=\"fx-shortcuts__group\"><dt class=\"fx-shortcuts__group-title\">Ötiş</dt>\n      <div class=\"fx-shortcuts__row\"><dt class=\"fx-shortcuts__label\">Kiruvçilarga</dt><dd class=\"fx-shortcuts__keys\"><kbd class=\"fx-kbd\">G</kbd> <span class=\"fx-shortcuts__then\">keyin</span> <kbd class=\"fx-kbd\">I</kbd></dd></div>\n      <div class=\"fx-shortcuts__row\"><dt class=\"fx-shortcuts__label\">Arizalarga</dt><dd class=\"fx-shortcuts__keys\"><kbd class=\"fx-kbd\">G</kbd> <span class=\"fx-shortcuts__then\">keyin</span> <kbd class=\"fx-kbd\">A</kbd></dd></div>\n    </dl>\n    <dl class=\"fx-shortcuts__group\"><dt class=\"fx-shortcuts__group-title\">Röyxat</dt>\n      <div class=\"fx-shortcuts__row\"><dt class=\"fx-shortcuts__label\">Keyingi / oldingi</dt><dd class=\"fx-shortcuts__keys\"><kbd class=\"fx-kbd\">J</kbd><kbd class=\"fx-kbd\">K</kbd></dd></div>\n      <div class=\"fx-shortcuts__row\"><dt class=\"fx-shortcuts__label\">Arxivlaş</dt><dd class=\"fx-shortcuts__keys\"><kbd class=\"fx-kbd\">E</kbd></dd></div>\n    </dl>\n    <p class=\"fx-shortcuts__empty\" hidden>Bunday yorliq topilmadi</p>\n  </div>\n</dialog>",
+    "dont": [
+      "Röyxatni qölda yangilab yurmang — ilovadagi yorliqlar röyxatidan hosil qiling, aks holda eskiradi.",
+      "Yorliqni faqat şu oynada e'lon qilmang — menyu bandlari va tooltip'larda ham körsating."
+    ],
+    "a11y": "Native <dialog aria-labelledby> — fokus tuzoği va Esc brauzerda. Guruh <dl>: amal <dt>, tugmalar <dd>. «?» yoziş maydonida va boşqa dialog oçiqligida işlamaydi.",
+    "qisqa": "Amallarni klaviatura bilan bajariş uçun kerakli tugmalarni qidiriladigan röyxatda körsatadi.",
+    "category": "overlay",
+    "layer": "compound",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Klaviatura bilan köp işlanadigan ilovada (CRM, kiruvçilar, muharrir) yorliqlar ma'lumotnomasi."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Hamma sahifa va amalni qidiriş",
+        "use": "command"
+      },
+      {
+        "text": "Bitta tugma yorliğini körsatiş",
+        "use": "kbd"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-shortcuts",
+        "required": true
+      },
+      {
+        "part": "head",
+        "selector": ".fx-shortcuts__head"
+      },
+      {
+        "part": "title",
+        "selector": ".fx-shortcuts__title",
+        "required": true
+      },
+      {
+        "part": "search",
+        "selector": ".fx-shortcuts__search"
+      },
+      {
+        "part": "body",
+        "selector": ".fx-shortcuts__body"
+      },
+      {
+        "part": "group",
+        "selector": ".fx-shortcuts__group",
+        "required": true
+      },
+      {
+        "part": "group title",
+        "selector": ".fx-shortcuts__group-title"
+      },
+      {
+        "part": "row",
+        "selector": ".fx-shortcuts__row"
+      },
+      {
+        "part": "label",
+        "selector": ".fx-shortcuts__label"
+      },
+      {
+        "part": "keys",
+        "selector": ".fx-shortcuts__keys"
+      },
+      {
+        "part": "then",
+        "selector": ".fx-shortcuts__then"
+      },
+      {
+        "part": "empty",
+        "selector": ".fx-shortcuts__empty"
+      }
+    ],
+    "options": {},
+    "states": [
+      {
+        "name": "open",
+        "trigger": "attribute",
+        "selector": "[open]"
+      }
+    ],
+    "accessibility": {
+      "apg": "dialog-modal",
+      "role": "dialog",
+      "keyboard": [
+        {
+          "keys": "?",
+          "action": "Oçadi"
+        },
+        {
+          "keys": "Esc",
+          "action": "Yopadi"
+        },
+        {
+          "keys": "Tab",
+          "action": "Qidiruv va yopiş tugmasi"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-field",
+      "--fx-bg-overlay",
+      "--fx-bg-surface",
+      "--fx-border-color-default",
+      "--fx-border-color-field",
+      "--fx-border-color-focus",
+      "--fx-border-color-surface",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-control-h-sm",
+      "--fx-dialog-width",
+      "--fx-ease-enter",
+      "--fx-ease-exit",
+      "--fx-font-size-lg",
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-font-weight-medium",
+      "--fx-font-weight-semibold",
+      "--fx-motion-base",
+      "--fx-motion-exit-fast",
+      "--fx-motion-scale-enter",
+      "--fx-popover-width",
+      "--fx-radius-control",
+      "--fx-radius-overlay",
+      "--fx-shadow-lg",
+      "--fx-space-1",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-space-5",
+      "--fx-space-6",
+      "--fx-space-8",
+      "--fx-text-primary",
+      "--fx-text-secondary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.23.0",
+    "updated": "0.23.0",
+    "changes": [
+      {
+        "version": "0.23.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Klaviatura yorliqlari oynasi («?»)"
+          }
+        ]
+      }
+    ]
+  }
+}

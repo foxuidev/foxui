@@ -1,0 +1,126 @@
+@layer fx.components {
+  
+  .fx-composer {
+    position: relative;
+    display: grid;
+    gap: var(--fx-space-2);
+    padding: var(--fx-space-2);
+    border: var(--fx-border-width-default) solid var(--fx-border-color-field);
+    border-radius: var(--fx-radius-surface);
+    background: var(--fx-bg-field);
+    box-shadow: var(--fx-shadow-sm);
+    transition: border-color var(--fx-motion-fast) var(--fx-ease-standard), background-color var(--fx-motion-fast) var(--fx-ease-standard);
+  }
+  
+  .fx-composer:focus-within { border-color: var(--fx-border-color-strong); }
+  .fx-composer__row { display: flex; align-items: flex-end; gap: var(--fx-space-1); min-inline-size: 0; }
+  .fx-composer__input {
+    flex: 1;
+    min-inline-size: 0;
+    box-sizing: border-box;
+    min-block-size: var(--fx-control-h-md);
+    max-block-size: calc(1.5em * 6 + var(--fx-space-2) * 2); 
+    margin: 0;
+    padding: var(--fx-space-2);
+    border: 0;
+    background: transparent;
+    color: var(--fx-text-primary);
+    font: inherit;
+    font-size: var(--fx-font-size-md);
+    line-height: 1.5;
+    resize: none;
+    field-sizing: content;
+    outline: none;
+  }
+  .fx-composer__input::placeholder { color: var(--fx-text-tertiary); }
+  .fx-composer__btn, .fx-composer__send {
+    flex: none;
+    display: grid;
+    place-items: center;
+    inline-size: var(--fx-control-h-md);
+    block-size: var(--fx-control-h-md);
+    padding: 0;
+    border: 0;
+    border-radius: var(--fx-radius-control);
+    background: transparent;
+    color: var(--fx-text-secondary);
+    font: inherit;
+    cursor: pointer;
+    transition: background-color var(--fx-motion-fast) var(--fx-ease-standard), color var(--fx-motion-fast) var(--fx-ease-standard), scale var(--fx-motion-instant) var(--fx-ease-standard);
+  }
+  .fx-composer__btn:hover { background: var(--fx-bg-muted); color: var(--fx-text-primary); }
+  .fx-composer__btn:active, .fx-composer__send:active { scale: var(--fx-motion-press); }
+  .fx-composer :is(.fx-composer__btn, .fx-composer__send, .fx-composer__ctx-close, .fx-composer__rec-cancel):focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-default); }
+  .fx-composer__btn:disabled, .fx-composer__send:disabled { color: var(--fx-text-disabled); cursor: not-allowed; }
+  .fx-composer__btn > svg, .fx-composer__ctx-close > svg { inline-size: var(--fx-size-icon-lg); block-size: var(--fx-size-icon-lg); fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  
+  .fx-composer__send > svg { grid-area: 1 / 1; inline-size: var(--fx-size-icon-lg); block-size: var(--fx-size-icon-lg); fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; opacity: 0; scale: 0.5; rotate: -60deg; transition: opacity var(--fx-motion-fast) var(--fx-ease-standard), scale var(--fx-motion-base) var(--fx-ease-spring), rotate var(--fx-motion-base) var(--fx-ease-spring); }
+  .fx-composer__send > [data-fx-icon="stop"] { fill: currentColor; stroke: none; }
+  .fx-composer__send > [data-fx-icon="mic"] { opacity: 1; scale: 1; rotate: 0deg; }
+  .fx-composer:is([data-filled], [data-recording]) .fx-composer__send > [data-fx-icon="mic"] { opacity: 0; scale: 0.5; rotate: 60deg; }
+  .fx-composer:is([data-filled], [data-recording]) .fx-composer__send > [data-fx-icon="send"] { opacity: 1; scale: 1; rotate: 0deg; }
+  .fx-composer[data-streaming] .fx-composer__send > :is([data-fx-icon="mic"], [data-fx-icon="send"]) { opacity: 0; scale: 0.5; rotate: 60deg; }
+  
+  .fx-composer[data-voice="off"] .fx-composer__send > [data-fx-icon="send"] { opacity: 1; scale: 1; rotate: 0deg; }
+  .fx-composer[data-voice="off"] .fx-composer__send > [data-fx-icon="mic"] { display: none; }
+  .fx-composer[data-voice="off"]:not([data-filled]) .fx-composer__send { color: var(--fx-text-tertiary); cursor: default; }
+  .fx-composer[data-streaming] .fx-composer__send > [data-fx-icon="stop"] { opacity: 1; scale: 1; rotate: 0deg; }
+  .fx-composer:is([data-filled], [data-recording], [data-streaming]) .fx-composer__send { background: var(--fx-bg-brand-solid); color: var(--fx-text-on-brand); }
+  .fx-composer:is([data-filled], [data-recording], [data-streaming]) .fx-composer__send:hover { background: var(--fx-bg-brand-solid-hover); }
+  .fx-composer:not(:is([data-filled], [data-recording], [data-streaming])) .fx-composer__send:hover { background: var(--fx-bg-muted); color: var(--fx-text-primary); }
+  .fx-composer:not(:is([data-filled], [data-recording], [data-streaming])) .fx-composer__send:active { background: var(--fx-bg-pressed); }
+
+  
+  .fx-composer__ctx { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--fx-space-2); padding: var(--fx-space-1) var(--fx-space-1) var(--fx-space-1) var(--fx-space-3); border-inline-start: calc(var(--fx-border-width-focus) * 1.25) solid var(--fx-text-brand); border-radius: var(--fx-radius-control); background: var(--fx-bg-subtle); animation: fx-composer-in var(--fx-motion-base) var(--fx-ease-enter); }
+  .fx-composer__ctx > svg { inline-size: var(--fx-size-icon-sm); block-size: var(--fx-size-icon-sm); fill: none; stroke: var(--fx-text-brand); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .fx-composer__ctx[data-kind="reply"] > [data-fx-icon="edit"], .fx-composer__ctx[data-kind="edit"] > [data-fx-icon="reply"] { display: none; }
+  .fx-composer__ctx-body { display: grid; min-inline-size: 0; font-size: var(--fx-font-size-xs); }
+  .fx-composer__ctx-author { color: var(--fx-text-brand); font-weight: var(--fx-font-weight-semibold); }
+  .fx-composer__ctx-text { overflow: hidden; color: var(--fx-text-secondary); text-overflow: ellipsis; white-space: nowrap; }
+  .fx-composer__ctx-close { display: grid; place-items: center; inline-size: var(--fx-size-min-target); block-size: var(--fx-size-min-target); padding: 0; border: 0; border-radius: var(--fx-radius-circle); background: transparent; color: var(--fx-text-tertiary); cursor: pointer; }
+  .fx-composer__ctx-close:hover { background: var(--fx-bg-muted); color: var(--fx-text-primary); }
+  .fx-composer__ctx-close:active { background: var(--fx-bg-pressed); }
+  @keyframes fx-composer-in { from { opacity: 0; translate: 0 var(--fx-motion-shift-sm); } }
+
+  .fx-composer__attachments { display: flex; flex-wrap: wrap; gap: var(--fx-space-2); padding-inline: var(--fx-space-1); }
+  .fx-composer__attachments:not(:has(*)) { display: none; }
+  .fx-composer__foot { display: flex; align-items: center; justify-content: space-between; gap: var(--fx-space-3); padding-inline: var(--fx-space-2); color: var(--fx-text-secondary); font-size: var(--fx-font-size-xs); }
+
+  
+  .fx-composer__mention { position: absolute; inset-inline: 0; inset-block-end: calc(100% + var(--fx-space-2)); z-index: 1; display: grid; max-block-size: calc(var(--fx-space-12) * 4); margin: 0; padding: var(--fx-space-1); overflow-y: auto; list-style: none; border: var(--fx-border-width-default) solid var(--fx-border-color-surface); border-radius: var(--fx-radius-overlay); background: var(--fx-bg-surface); box-shadow: var(--fx-shadow-lg); animation: fx-composer-in var(--fx-motion-base) var(--fx-ease-enter); }
+  .fx-composer__mention[hidden] { display: none; }
+  .fx-composer__mention [role="option"] { display: flex; align-items: baseline; gap: var(--fx-space-2); padding: var(--fx-space-2) var(--fx-space-3); border-radius: var(--fx-radius-control); font-size: var(--fx-font-size-sm); cursor: pointer; }
+  .fx-composer__mention [role="option"][hidden] { display: none; }
+  .fx-composer__mention [role="option"]:hover { background: var(--fx-bg-muted); }
+  .fx-composer__mention [role="option"]:active { background: var(--fx-bg-pressed); }
+  .fx-composer__mention [role="option"][data-active] { background: var(--fx-bg-brand-subtle); }
+  .fx-composer__mention-name { color: var(--fx-text-primary); font-weight: var(--fx-font-weight-medium); }
+  .fx-composer__mention-role { color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); }
+
+  
+  .fx-composer__rec { display: none; flex: 1; align-items: center; gap: var(--fx-space-3); min-inline-size: 0; padding-inline: var(--fx-space-2); }
+  .fx-composer[data-recording] .fx-composer__rec { display: flex; }
+  .fx-composer[data-recording] .fx-composer__row > :not(.fx-composer__rec, .fx-composer__send) { display: none; }
+  .fx-composer__rec-dot { flex: none; inline-size: var(--fx-size-status-dot); block-size: var(--fx-size-status-dot); border-radius: var(--fx-radius-circle); background: var(--fx-text-brand); animation: fx-pulse var(--fx-duration-pulse) var(--fx-ease-standard) infinite; }
+  .fx-composer__rec-time { font-family: var(--fx-font-family-mono); font-size-adjust: var(--fx-font-adjust-mono); font-size: var(--fx-font-size-sm); font-variant-numeric: tabular-nums; color: var(--fx-text-primary); }
+  .fx-composer__rec-label { flex: 1; color: var(--fx-text-secondary); font-size: var(--fx-font-size-sm); }
+  .fx-composer__rec-cancel { padding: var(--fx-space-1) var(--fx-space-3); border: 0; border-radius: var(--fx-radius-control); background: transparent; color: var(--fx-text-secondary); font: inherit; font-size: var(--fx-font-size-sm); cursor: pointer; }
+  .fx-composer__rec-cancel:hover { background: var(--fx-bg-muted); color: var(--fx-text-primary); }
+  .fx-composer__rec-cancel:active { background: var(--fx-bg-pressed); }
+  @media (prefers-reduced-motion: reduce) { .fx-composer__rec-dot { animation: none; } }
+
+  
+  .fx-composer__lock { display: none; align-items: center; gap: var(--fx-space-3); padding: var(--fx-space-2) var(--fx-space-3); color: var(--fx-text-secondary); font-size: var(--fx-font-size-sm); }
+  .fx-composer__lock > svg { flex: none; inline-size: var(--fx-size-icon-md); block-size: var(--fx-size-icon-md); fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .fx-composer[data-locked] { background: var(--fx-bg-muted); box-shadow: none; }
+  .fx-composer[data-locked] .fx-composer__lock { display: flex; }
+  .fx-composer[data-locked] > :not(.fx-composer__lock) { display: none; }
+
+  
+  .fx-composer[data-variant="messenger"] { gap: var(--fx-space-1); border-color: transparent; border-radius: var(--fx-radius-overlay); background: var(--fx-bg-muted); box-shadow: none; }
+  .fx-composer[data-variant="messenger"]:focus-within { border-color: var(--fx-border-color-default); }
+  .fx-composer[data-variant="messenger"] .fx-composer__send { border-radius: var(--fx-radius-circle); }
+  .fx-composer[data-variant="messenger"] .fx-composer__input { font-size: var(--fx-font-size-sm); }
+  .fx-composer[data-variant="messenger"] .fx-composer__ctx { background: var(--fx-bg-surface); }
+}

@@ -1,0 +1,16 @@
+@layer fx.components {
+  
+  .fx-persona { display: flex; align-items: center; gap: var(--fx-space-3); min-inline-size: 0; }
+  .fx-persona__text { display: grid; gap: calc(var(--fx-space-1) / 2); min-inline-size: 0; flex: 1; }
+  .fx-persona__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--fx-font-size-sm); font-weight: var(--fx-font-weight-medium); color: var(--fx-text-primary); }
+  .fx-persona__meta { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--fx-font-size-xs); color: var(--fx-text-tertiary); }
+  .fx-persona__end { flex: none; display: flex; align-items: center; gap: var(--fx-space-2); }
+  .fx-persona[data-size="sm"] { gap: var(--fx-space-2); }
+  .fx-persona[data-size="sm"] .fx-persona__name { font-size: var(--fx-font-size-xs); }
+  .fx-persona[data-size="lg"] { gap: var(--fx-space-4); }
+  .fx-persona[data-size="lg"] .fx-persona__name { font-size: var(--fx-font-size-lg); font-weight: var(--fx-font-weight-semibold); }
+  .fx-persona[data-size="lg"] .fx-persona__meta { font-size: var(--fx-font-size-sm); }
+  a.fx-persona { color: inherit; text-decoration: none; border-radius: var(--fx-radius-nav); }
+  a.fx-persona:hover .fx-persona__name { text-decoration: underline; }
+  a.fx-persona:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); }
+}

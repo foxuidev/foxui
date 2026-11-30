@@ -1,0 +1,203 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "floatwin",
+  "type": "registry:style",
+  "title": "Suzuvçi oyna",
+  "description": "Sahifa ustida qoladigan, modal bölmagan panel (4.152): video qönğiroq, AI yordamçi, kalkulyator, tezkor eslatma — foydalanuvçi orqadagi sahifa bilan işlaşda davom etadi. Sarlavha qatoridan sudraladi (siçqonça, barmoq yoki tutqiç + strelkalar), pastki burçakdan ölçami özgaradi (Alt+strelka ham), yiğiladi (sarlavhaga ikki marta bosiş yoki tugma), yopiladi (Esc). Oyna ekrandan çiqib ketmaydi. Joylaşuv: end (standart, öng past) · start · top-end · inline (oqimda).",
+  "files": [
+    {
+      "path": "foxui/floatwin.css",
+      "type": "registry:file",
+      "target": "foxui/floatwin.css",
+      "content": "@layer fx.components {\n  \n  .fx-floatwin {\n    --_x: 0px;\n    --_y: 0px;\n    box-sizing: border-box;\n    position: fixed;\n    inset-block-end: var(--fx-space-6);\n    inset-inline-end: var(--fx-space-6);\n    z-index: var(--fx-z-overlay);\n    display: grid;\n    grid-template-columns: minmax(0, 1fr);\n    grid-template-rows: auto minmax(0, 1fr);\n    inline-size: calc(var(--fx-popover-width) * 1.1);\n    block-size: calc(var(--fx-popover-width) * 0.9);\n    min-inline-size: calc(var(--fx-popover-width) * 0.7);\n    min-block-size: calc(var(--fx-control-h-md) * 3);\n    max-inline-size: calc(100vw - var(--fx-space-8));\n    max-block-size: calc(100dvh - var(--fx-space-8));\n    translate: var(--_x) var(--_y);\n    overflow: hidden;\n    resize: both;\n    border: var(--fx-border-width-default) solid var(--fx-border-color-surface);\n    border-radius: var(--fx-radius-overlay);\n    background: var(--fx-bg-surface);\n    color: var(--fx-text-primary);\n    box-shadow: var(--fx-elevation-4);\n    font-size: var(--fx-font-size-sm);\n  }\n  .fx-floatwin[hidden] { display: none; }\n  .fx-floatwin[data-placement=\"start\"] { inset-inline: var(--fx-space-6) auto; }\n  .fx-floatwin[data-placement=\"top-end\"] { inset-block: calc(var(--fx-size-topbar) + var(--fx-space-4)) auto; }\n  .fx-floatwin[data-placement=\"inline\"] { position: relative; inset: auto; z-index: auto; }\n  .fx-floatwin[data-resize=\"none\"] { resize: none; }\n  \n  @starting-style { .fx-floatwin:not([hidden]) { opacity: 0; scale: var(--fx-motion-scale-enter); } }\n  .fx-floatwin { transition: opacity var(--fx-motion-base) var(--fx-ease-enter), scale var(--fx-motion-base) var(--fx-ease-emphasized), block-size var(--fx-motion-base) var(--fx-ease-standard); }\n  .fx-floatwin[data-dragging] { transition: none; box-shadow: var(--fx-elevation-5); user-select: none; }\n  .fx-floatwin:focus-within { border-color: var(--fx-border-color-default); }\n  \n  .fx-floatwin__bar { display: flex; align-items: center; gap: var(--fx-space-1); min-block-size: var(--fx-control-h-md); padding-inline: var(--fx-space-2) var(--fx-space-1); border-block-end: var(--fx-border-width-default) solid var(--fx-border-color-default); background: var(--fx-bg-surface-container-low); cursor: grab; touch-action: none; user-select: none; }\n  .fx-floatwin[data-dragging] .fx-floatwin__bar { cursor: grabbing; }\n  .fx-floatwin__title { flex: 1; min-inline-size: 0; margin: 0; overflow: hidden; font-size: var(--fx-font-size-sm); font-weight: var(--fx-font-weight-semibold); text-overflow: ellipsis; white-space: nowrap; }\n  .fx-floatwin__grip, .fx-floatwin__btn { display: inline-grid; place-items: center; flex: none; inline-size: var(--fx-control-h-sm); block-size: var(--fx-control-h-sm); padding: 0; border: 0; border-radius: var(--fx-radius-nav); background: transparent; color: var(--fx-text-secondary); font: inherit; cursor: pointer; transition: background-color var(--fx-motion-fast) var(--fx-ease-standard); }\n  .fx-floatwin__grip { cursor: grab; }\n  .fx-floatwin__grip:hover, .fx-floatwin__btn:hover { background: var(--fx-bg-muted); color: var(--fx-text-primary); }\n  .fx-floatwin__grip:active, .fx-floatwin__btn:active { background: var(--fx-bg-pressed); }\n  .fx-floatwin__grip:focus-visible, .fx-floatwin__btn:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: calc(var(--fx-border-width-focus) * -1); }\n  .fx-floatwin__grip > svg, .fx-floatwin__btn > svg { inline-size: var(--fx-size-icon-md); block-size: var(--fx-size-icon-md); fill: none; stroke: currentColor; }\n  .fx-floatwin__body { min-block-size: 0; overflow: auto; padding: var(--fx-space-4); }\n  \n  .fx-floatwin[data-collapsed] { block-size: auto !important; min-block-size: 0; resize: none; }\n  .fx-floatwin[data-collapsed] .fx-floatwin__body { display: none; }\n  .fx-floatwin[data-collapsed] .fx-floatwin__bar { border-block-end-color: transparent; }\n  .fx-floatwin [data-floatwin=\"collapse\"] > svg { transition: rotate var(--fx-motion-fast) var(--fx-ease-standard); }\n  .fx-floatwin[data-collapsed] [data-floatwin=\"collapse\"] > svg { rotate: 180deg; }\n  @media (max-width: 599.98px) {\n    .fx-floatwin:not([data-placement=\"inline\"]) { inset-inline: var(--fx-space-3); inset-block-end: var(--fx-space-3); inline-size: auto; resize: none; }\n  }\n  @media (forced-colors: active) { .fx-floatwin { border-color: CanvasText; } }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<section class=\"fx-floatwin\" id=\"qongiroq\" data-fx-floatwin data-placement=\"inline\" aria-labelledby=\"qongiroq-t\">\n  <div class=\"fx-floatwin__bar\">\n    <button class=\"fx-floatwin__grip\" type=\"button\" aria-label=\"Oynani suriş\" aria-describedby=\"qongiroq-yordam\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M7 5h.01M13 5h.01M7 10h.01M13 10h.01M7 15h.01M13 15h.01\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button>\n    <h2 class=\"fx-floatwin__title\" id=\"qongiroq-t\">Qönğiroq — Sardor Toʻxtayev · 04:12</h2>\n    <button class=\"fx-floatwin__btn\" type=\"button\" data-floatwin=\"collapse\" aria-label=\"Yiğiş\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M5 12l5-5 5 5\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button>\n    <button class=\"fx-floatwin__btn\" type=\"button\" data-floatwin=\"close\" aria-label=\"Yopiş\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M5 5l10 10M15 5L5 15\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button>\n  </div>\n  <div class=\"fx-floatwin__body\">\n    <p class=\"fx-text\" data-tone=\"secondary\" style=\"margin: 0\">Mijoz: «Ğallaorol Agro» · Bitim: 12 500 000 söm</p>\n    <p class=\"fx-text\" style=\"margin-block: var(--fx-space-3) 0\">Eslatma: narx böyiça çegirma söraydi, keyingi hafta şartnoma.</p>\n    <p class=\"fx-text\" data-tone=\"tertiary\" id=\"qongiroq-yordam\" style=\"margin-block: var(--fx-space-3) 0\">Tutqiç fokusda: strelkalar — suriş, Alt+strelka — ölçam, Home — joyiga.</p>\n  </div>\n</section>\n<button class=\"fx-btn\" type=\"button\" data-floatwin-open=\"qongiroq\" style=\"margin-block-start: var(--fx-space-3)\">Qönğiroq oynasini oçiş</button>",
+    "dont": [
+      "Foydalanuvçi javobisiz davom eta olmaydigan narsani suzuvçi oynaga qöymang — dialog.",
+      "Bir paytda ikkitadan köp suzuvçi oyna oçmang — bir-birini yopadi.",
+      "Tutqiçsiz qoldirmang — klaviatura bilan surib bölmaydi."
+    ],
+    "a11y": "role=dialog, aria-modal=false, nomi sarlavhadan (aria-labelledby). Fokus tuzoği yöq — Tab sahifaga çiqadi. Sudraş klaviaturada: tutqiç tugmasi (aria-describedby'da yöriqnoma). Yiğiş tugmasida aria-expanded. Yopilganda fokus oçgan tugmaga qaytadi.",
+    "qisqa": "Sahifa ustida suriladigan kiçik oyna oçadi. Oyna oçiq paytda sahifada işlaş mumkin.",
+    "category": "overlay",
+    "layer": "compound",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Iş davomida yonida turişi kerak bölgan vosita: qönğiroq, çat, AI yordamçi, kalkulyator.",
+      "Foydalanuvçi panelni özi joylaştirmoqçi (sahifaning kerakli qismini yopmasin)."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Javob talab qiladigan tasdiq",
+        "use": "dialog"
+      },
+      {
+        "text": "Yon tomondan çiqadigan tafsilot paneli",
+        "use": "sheet"
+      },
+      {
+        "text": "Bir amal tugmasi yonidagi qisqa ma'lumot",
+        "use": "popover"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-floatwin",
+        "required": true
+      },
+      {
+        "part": "bar (sudraş joyi)",
+        "selector": ".fx-floatwin__bar",
+        "required": true
+      },
+      {
+        "part": "grip (klaviatura tutqiçi)",
+        "selector": ".fx-floatwin__grip"
+      },
+      {
+        "part": "title",
+        "selector": ".fx-floatwin__title",
+        "required": true
+      },
+      {
+        "part": "button",
+        "selector": ".fx-floatwin__btn"
+      },
+      {
+        "part": "body",
+        "selector": ".fx-floatwin__body",
+        "required": true
+      }
+    ],
+    "options": {
+      "placement": {
+        "attr": "data-placement",
+        "default": "end",
+        "values": [
+          {
+            "value": "end",
+            "note": "öng past"
+          },
+          {
+            "value": "start",
+            "note": "çap past"
+          },
+          {
+            "value": "top-end",
+            "note": "tepa panel ostida"
+          },
+          {
+            "value": "inline",
+            "note": "oqimda (hujjat, namuna)"
+          }
+        ]
+      },
+      "resize": {
+        "attr": "data-resize",
+        "default": "both",
+        "values": [
+          {
+            "value": "both"
+          },
+          {
+            "value": "none"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "collapsed",
+        "trigger": "attribute",
+        "selector": "[data-collapsed]"
+      },
+      {
+        "name": "dragging",
+        "trigger": "attribute",
+        "selector": "[data-dragging]"
+      },
+      {
+        "name": "closed",
+        "trigger": "attribute",
+        "selector": "[hidden]"
+      }
+    ],
+    "accessibility": {
+      "role": "dialog",
+      "keyboard": [
+        {
+          "keys": "Strelkalar (tutqichda)",
+          "action": "Oynani suradi; Shift bilan — 4 barobar"
+        },
+        {
+          "keys": "Alt + strelkalar (tutqichda)",
+          "action": "Ölçamni özgartiradi"
+        },
+        {
+          "keys": "Home (tutqichda)",
+          "action": "Boşlanğiç joyiga qaytaradi"
+        },
+        {
+          "keys": "Esc",
+          "action": "Yopadi, fokus oçgan tugmaga"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-muted",
+      "--fx-bg-pressed",
+      "--fx-bg-surface",
+      "--fx-bg-surface-container-low",
+      "--fx-border-color-default",
+      "--fx-border-color-focus",
+      "--fx-border-color-surface",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-control-h-md",
+      "--fx-control-h-sm",
+      "--fx-ease-emphasized",
+      "--fx-ease-enter",
+      "--fx-ease-standard",
+      "--fx-elevation-4",
+      "--fx-elevation-5",
+      "--fx-font-size-sm",
+      "--fx-font-weight-semibold",
+      "--fx-motion-base",
+      "--fx-motion-fast",
+      "--fx-motion-scale-enter",
+      "--fx-popover-width",
+      "--fx-radius-nav",
+      "--fx-radius-overlay",
+      "--fx-size-icon-md",
+      "--fx-size-topbar",
+      "--fx-space-1",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-space-6",
+      "--fx-space-8",
+      "--fx-text-primary",
+      "--fx-text-secondary",
+      "--fx-z-overlay"
+    ],
+    "since": "0.29.0",
+    "updated": "0.29.0",
+    "changes": [
+      {
+        "version": "0.29.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "new",
+            "text": "Suzuvçi oyna (4.152): modal bölmagan panel — sarlavhadan sudraladi (klaviaturada tutqiç + strelkalar), ölçami özgaradi, yiğiladi, Esc yopadi; ekrandan çiqmaydi. Qönğiroq, AI yordamçi, kalkulyator uçun."
+          }
+        ]
+      }
+    ]
+  }
+}

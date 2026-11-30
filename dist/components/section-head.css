@@ -1,0 +1,10 @@
+@layer fx.components {
+  
+  .fx-section-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--fx-space-4); flex-wrap: wrap; }
+  .fx-section-head__text { display: grid; gap: calc(var(--fx-space-1) / 2); min-inline-size: 0; flex: 1 1 auto; }
+  .fx-section-head__title { margin: 0; font-size: var(--fx-font-size-lg); font-weight: var(--fx-font-weight-semibold); color: var(--fx-text-primary); }
+  .fx-section-head__desc { margin: 0; font-size: var(--fx-font-size-sm); color: var(--fx-text-secondary); }
+  .fx-section-head__actions { flex: none; display: flex; align-items: center; gap: var(--fx-space-2); flex-wrap: wrap; }
+  .fx-section-head[data-divider] { padding-block-end: var(--fx-space-4); border-block-end: var(--fx-border-width-default) solid var(--fx-border-color-default); }
+  .fx-section-head[data-size="sm"] .fx-section-head__title { font-size: var(--fx-font-size-md); }
+}

@@ -1,0 +1,19 @@
+@layer fx.components {
+  
+  .fx-particles {
+    --_c: color-mix(in oklab, var(--fx-text-primary) 45%, transparent);
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    border-radius: inherit;
+    color: var(--_c);
+  }
+  .fx-particles__canvas { display: block; inline-size: 100%; block-size: 100%; }
+  .fx-particles[data-tone="brand"] { --_c: var(--fx-bg-brand-solid); }
+  .fx-particles[data-tone="strong"] { --_c: color-mix(in oklab, var(--fx-text-primary) 75%, transparent); }
+  .fx-particles[data-on="brand"] { --_c: color-mix(in oklab, var(--fx-text-on-brand) 70%, transparent); }
+  .fx-particles[data-fade] .fx-particles__canvas { mask: radial-gradient(ellipse 75% 70% at 50% 45%, black 30%, transparent 85%); }
+  @media (forced-colors: active) { .fx-particles { display: none; } }
+}

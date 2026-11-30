@@ -1,0 +1,139 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "watermark",
+  "type": "registry:style",
+  "title": "Suv belgisi",
+  "description": "Maxfiy hujjat, hisobot yoki demo ustida takrorlanuvçi xira yozuv (4.144, #49): kim körayotgani va qaçon — skrinşot tarqalsa manbasi bilinadi. Qatlam aria-hidden, siçqonçani ötkazadi (matnni belgilaş va bosiş işlaydi), bosmada ham çiqadi. Matnni foxui.js törga yoyadi; qatlam DevTools'da öçirilsa yoki yaşirilsa qayta qöyiladi. Ekran öquvçi uçun bitta körinmas izoh «Suv belgisi: …».",
+  "files": [
+    {
+      "path": "foxui/watermark.css",
+      "type": "registry:file",
+      "target": "foxui/watermark.css",
+      "content": "@layer fx.components {\n  \n  .fx-watermark { position: relative; isolation: isolate; }\n  .fx-watermark__layer {\n    --_gap: var(--fx-space-12);\n    position: absolute;\n    inset: 0;\n    z-index: 1;\n    display: grid;\n    grid-template-columns: repeat(auto-fill, minmax(calc(var(--fx-space-12) * 5), 1fr));\n    align-content: start;\n    gap: var(--_gap);\n    padding: var(--fx-space-6);\n    overflow: hidden;\n    color: var(--fx-text-primary);\n    font-size: var(--fx-font-size-sm);\n    font-weight: var(--fx-font-weight-semibold);\n    line-height: 1.3;\n    text-align: center;\n    white-space: nowrap;\n    opacity: 0.09;\n    pointer-events: none;\n    user-select: none;\n    -webkit-print-color-adjust: exact;\n    print-color-adjust: exact;\n  }\n  .fx-watermark__layer > span { rotate: -22deg; }\n  .fx-watermark__layer > span:nth-child(even) { translate: 0 calc(var(--_gap) / 2); }\n  .fx-watermark[data-density=\"high\"] .fx-watermark__layer { --_gap: var(--fx-space-6); grid-template-columns: repeat(auto-fill, minmax(calc(var(--fx-space-12) * 3.5), 1fr)); font-size: var(--fx-font-size-xs); }\n  .fx-watermark[data-density=\"low\"] .fx-watermark__layer { --_gap: calc(var(--fx-space-12) * 2); }\n  \n  .fx-watermark[data-layer=\"under\"] .fx-watermark__layer { z-index: -1; }\n  .fx-watermark[data-tone=\"danger\"] .fx-watermark__layer { color: var(--fx-text-error); opacity: 0.12; }\n  @media (forced-colors: active) { .fx-watermark__layer { color: GrayText; } }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<article class=\"fx-card fx-watermark\" data-fx-watermark data-text=\"Maxfiy · Dilnoza Yusupova · 18.10.2026 14:05\" style=\"padding:var(--fx-space-6);max-inline-size:40rem\">\n  <h3>Oktyabr çoragi — moliyaviy hisobot</h3>\n  <p>Umumiy tuşum: <strong>1 850 000 000 söm</strong> (+12 % ötgan çorakka nisbatan). Eng katta bitim — «Samarqand Savdo» bilan, 245 000 000 söm.</p>\n  <p>Debitorlik qarzi: 312 000 000 söm, şundan muddati ötgani — 48 000 000 söm (7 mijoz).</p>\n  <p>Hujjat faqat rahbariyat uçun. Tarqatiş taqiqlanadi.</p>\n</article>\n<div class=\"fx-watermark\" data-fx-watermark data-density=\"high\" data-tone=\"danger\" data-text=\"NAMUNA\" style=\"margin-block-start:var(--fx-space-4);padding:var(--fx-space-6);border:var(--fx-border-width-default) dashed var(--fx-border-color-strong);border-radius:var(--fx-radius-surface);max-inline-size:40rem\">\n  <p><strong>Hisob-faktura №HF-0451</strong> · «Tong Maktabi» MChJ · 4 200 000 söm</p>\n  <p>Demo rejimda yaratilgan — haqiqiy hujjat emas.</p>\n</div>",
+    "dont": [
+      "Suv belgisini himoya deb hisoblamang — u faqat ogohlantiradi; maxfiy ma'lumot serverda çeklanadi.",
+      "Yozuvni töq qilmang — matn öqilişi qiyinlaşadi (standart xiralik 9 %).",
+      "Uzun gap yozmang — ism, sana, «Maxfiy» yetarli."
+    ],
+    "a11y": "Qatlam aria-hidden=\"true\"; mazmunli ma'lumot (kim uçun, maxfiylik) körinmas .fx-sr-only izohda bir marta aytiladi.",
+    "qisqa": "Hujjatni kim va qaçon körayotganini uning ustidagi takrorlanuvçi xira yozuvda körsatadi.",
+    "category": "display",
+    "layer": "molecule",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Içki moliyaviy hisobot, şartnoma loyihasi, xodim ma'lumoti körinadigan sahifa.",
+      "Demo / sinov rejimida yaratilgan hujjat («NAMUNA»)."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Holatni bildiriş (qoralama, arxiv)",
+        "use": "badge"
+      },
+      {
+        "text": "Butun sahifa ustidagi ogohlantiriş",
+        "use": "banner"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-watermark",
+        "required": true
+      },
+      {
+        "part": "layer",
+        "selector": ".fx-watermark__layer",
+        "required": true
+      }
+    ],
+    "options": {
+      "text": {
+        "attr": "data-text",
+        "default": "Maxfiy",
+        "values": [
+          {
+            "value": "istalgan matn",
+            "selector": ".fx-watermark",
+            "note": "kim · qaçon"
+          }
+        ]
+      },
+      "density": {
+        "attr": "data-density",
+        "default": "medium",
+        "values": [
+          {
+            "value": "low"
+          },
+          {
+            "value": "medium"
+          },
+          {
+            "value": "high"
+          }
+        ]
+      },
+      "layer": {
+        "attr": "data-layer",
+        "default": "over",
+        "values": [
+          {
+            "value": "over",
+            "note": "matn ustida"
+          },
+          {
+            "value": "under",
+            "note": "matn ostida (fon şaffof bölsin)"
+          }
+        ]
+      },
+      "tone": {
+        "attr": "data-tone",
+        "default": "neutral",
+        "values": [
+          {
+            "value": "neutral"
+          },
+          {
+            "value": "danger",
+            "note": "«NAMUNA», «BEKOR QILINGAN»"
+          }
+        ]
+      }
+    },
+    "states": [],
+    "accessibility": {
+      "role": "presentation",
+      "keyboard": []
+    },
+    "tokens": [
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-font-weight-semibold",
+      "--fx-space-12",
+      "--fx-space-6",
+      "--fx-text-error",
+      "--fx-text-primary"
+    ],
+    "since": "0.29.0",
+    "updated": "0.29.0",
+    "changes": [
+      {
+        "version": "0.29.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "new",
+            "text": "Suv belgisi (4.144): maxfiy hujjat ustida takrorlanuvçi xira yozuv (kim, qaçon); qatlam öçirilsa qayta qöyiladi, bosmada ham çiqadi."
+          }
+        ]
+      }
+    ]
+  }
+}

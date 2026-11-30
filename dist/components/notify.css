@@ -1,0 +1,32 @@
+@layer fx.components {
+  
+  .fx-notify { display: inline-block; position: relative; }
+  .fx-notify__trigger { position: relative; }
+  .fx-notify__trigger .fx-count[hidden] { display: none; }
+  .fx-notify__panel {
+    inline-size: min(100vw - var(--fx-space-8), calc(var(--fx-popover-width) * 1.4));
+    max-block-size: min(80dvh, calc(var(--fx-dialog-width) * 1.2));
+    margin: 0;
+    padding: 0;
+    border: var(--fx-border-width-default) solid var(--fx-border-color-surface);
+    border-radius: var(--fx-radius-overlay);
+    background: var(--fx-bg-surface);
+    color: var(--fx-text-primary);
+    box-shadow: var(--fx-shadow-lg);
+    font-size: var(--fx-font-size-sm);
+  }
+  .fx-notify__panel:popover-open { display: flex; flex-direction: column; }
+  
+  .fx-notify__panel { opacity: 0; scale: var(--fx-motion-scale-enter); translate: 0 calc(var(--fx-motion-shift-sm) * -1); transition: opacity var(--fx-motion-exit-fast) var(--fx-ease-exit), scale var(--fx-motion-exit-fast) var(--fx-ease-exit), translate var(--fx-motion-exit-fast) var(--fx-ease-exit), display var(--fx-motion-exit-fast) allow-discrete, overlay var(--fx-motion-exit-fast) allow-discrete; }
+  .fx-notify__panel:popover-open { opacity: 1; scale: 1; translate: 0 0; transition-duration: var(--fx-motion-base); transition-timing-function: var(--fx-ease-enter); }
+  @starting-style { .fx-notify__panel:popover-open { opacity: 0; scale: var(--fx-motion-scale-enter); translate: 0 calc(var(--fx-motion-shift-sm) * -1); } }
+  .fx-notify__panel { transform-origin: top right; }
+  @supports (position-area: block-end) {
+    .fx-notify__panel { inset: auto; position-area: block-end span-inline-start; position-try-fallbacks: flip-block, flip-inline; margin-block: var(--fx-space-2); }
+  }
+  .fx-notify__head { flex: none; display: flex; align-items: center; justify-content: space-between; gap: var(--fx-space-3); padding: var(--fx-space-4) var(--fx-space-4) 0; }
+  .fx-notify__title { margin: 0; font-size: var(--fx-font-size-md); font-weight: var(--fx-font-weight-semibold); }
+  .fx-notify__tabs { flex: none; padding-inline: var(--fx-space-4); }
+  .fx-notify__body { flex: 1; min-block-size: 0; overflow: auto; padding: var(--fx-space-2); }
+  .fx-notify__foot { flex: none; padding: var(--fx-space-2) var(--fx-space-4); border-block-start: var(--fx-border-width-default) solid var(--fx-border-color-default); text-align: center; }
+}

@@ -1,0 +1,29 @@
+@layer fx.components {
+  
+  .fx-tags {
+    --_h: var(--fx-control-h-md);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--fx-space-1);
+    box-sizing: border-box;
+    inline-size: 100%;
+    min-block-size: var(--_h);
+    padding: calc(var(--fx-space-1) + var(--fx-space-1) / 2) var(--fx-space-3);
+    background: var(--fx-bg-field);
+    border: var(--fx-border-width-default) solid var(--fx-border-color-field);
+    border-radius: calc(var(--fx-knob-pill) * var(--_h) / 2 + (1 - var(--fx-knob-pill)) * var(--fx-radius-control));
+    cursor: text;
+    transition: border-color var(--fx-motion-fast) var(--fx-ease-standard);
+  }
+  .fx-tags:hover { border-color: color-mix(in oklab, var(--fx-border-color-strong) calc((1 - var(--fx-knob-field-fill)) * 100%), transparent); }
+  .fx-tags:focus-within { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: calc(var(--fx-border-width-default) * -1); }
+  .fx-tags > .fx-chip { justify-self: auto; }
+  .fx-tags__input { flex: 1; min-inline-size: calc(var(--fx-space-12) * 2); block-size: calc(var(--_h) - var(--fx-space-4)); padding: 0 var(--fx-space-1); border: 0; background: transparent; color: var(--fx-text-primary); font: inherit; font-size: var(--fx-font-size-md); }
+  .fx-tags__input:focus { outline: none; }
+  .fx-tags__input::placeholder { color: var(--fx-text-tertiary); }
+  .fx-tags[data-size="sm"] { --_h: var(--fx-control-h-sm); }
+  .fx-tags[data-full] .fx-tags__input { display: none; }
+  .fx-tags[data-disabled] { background: var(--fx-bg-muted); cursor: not-allowed; }
+  .fx-field[data-invalid] .fx-tags { border-color: var(--fx-border-color-error); }
+}

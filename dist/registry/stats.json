@@ -1,0 +1,194 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "stats",
+  "type": "registry:style",
+  "title": "Raqamlar bölimi",
+  "description": "Landing va «Biz haqimizda» sahifasi uçun raqamlar bölimi (4.176): ixtiyoriy sarlavha bloki va 3–4 ta katta raqam — har birida izoh va qisqa tuşuntiriş. Raqam fx-ticker bilan köriniş maydoniga kirganda aylanib çiqadi (JS bölmasa — oddiy matn, harakat kamaytirilsa — darhol). Tuzilma — <dl>: ekran öquvçi «izoh — raqam» juftini öqiydi, vizual tartibda raqam tepada. data-layout: row (standart) yoki split (sarlavha çapda, raqamlar 2×2). data-variant: plain, divided (ustunlar orasida çiziq), cards (har raqam kartada). Birlik (+, %, mln) .fx-stats__unit içida — kiçikroq va brend rangida.",
+  "files": [
+    {
+      "path": "foxui/stats.css",
+      "type": "registry:file",
+      "target": "foxui/stats.css",
+      "content": "@layer fx.components {\n  \n  .fx-stats { display: grid; gap: var(--fx-space-10); container-type: inline-size; }\n  .fx-stats__head { display: grid; justify-items: center; gap: var(--fx-space-3); max-inline-size: calc(var(--fx-dialog-width) * 1.4); margin-inline: auto; text-align: center; }\n  .fx-stats__eyebrow { margin: 0; color: var(--fx-text-brand); font-size: var(--fx-font-size-sm); font-weight: var(--fx-font-weight-semibold); }\n  .fx-stats__title { margin: 0; font-family: var(--fx-font-family-display); font-size-adjust: var(--fx-font-adjust-display); font-size: var(--fx-font-size-display-sm); font-weight: var(--fx-font-weight-semibold); line-height: var(--fx-line-height-tight); letter-spacing: -0.02em; text-wrap: balance; color: var(--fx-text-primary); }\n  .fx-stats__text { margin: 0; color: var(--fx-text-secondary); font-size: var(--fx-font-size-md); text-wrap: pretty; }\n  .fx-stats__list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--fx-space-12) * 4)), 1fr)); gap: var(--fx-space-8) var(--fx-space-6); margin: 0; padding: 0; }\n  .fx-stats__item { display: grid; align-content: start; gap: var(--fx-space-2); min-inline-size: 0; margin: 0; text-align: center; }\n  \n  .fx-stats__label { order: 2; margin: 0; color: var(--fx-text-primary); font-size: var(--fx-font-size-md); font-weight: var(--fx-font-weight-semibold); }\n  .fx-stats__value {\n    order: 1;\n    display: inline-flex;\n    align-items: baseline;\n    justify-content: center;\n    gap: calc(var(--fx-space-1) / 2);\n    margin: 0;\n    font-family: var(--fx-font-family-numeric);\n    font-size-adjust: var(--fx-font-adjust-numeric);\n    font-size: clamp(var(--fx-font-size-display-sm), calc(var(--fx-font-size-display-sm) + 2vw), var(--fx-font-size-display-lg));\n    font-weight: var(--fx-font-weight-semibold);\n    font-variant-numeric: tabular-nums;\n    line-height: var(--fx-line-height-tight);\n    letter-spacing: -0.03em;\n    color: var(--fx-text-primary);\n  }\n  .fx-stats__unit { color: var(--fx-text-brand); font-size: 0.6em; letter-spacing: 0; }\n  .fx-stats__note { order: 3; margin: 0; color: var(--fx-text-secondary); font-size: var(--fx-font-size-sm); text-wrap: pretty; }\n  .fx-stats__foot { margin: 0; color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); text-align: center; }\n\n  \n  .fx-stats[data-variant=\"divided\"] .fx-stats__list { gap: 0; }\n  .fx-stats[data-variant=\"divided\"] .fx-stats__item { padding: var(--fx-space-4) var(--fx-space-6); border-inline-start: var(--fx-border-width-default) solid var(--fx-border-color-default); }\n  .fx-stats[data-variant=\"divided\"] .fx-stats__item:first-child { border-inline-start: 0; }\n  \n  .fx-stats[data-variant=\"cards\"] .fx-stats__list { gap: var(--fx-space-4); }\n  .fx-stats[data-variant=\"cards\"] .fx-stats__item { padding: var(--fx-space-6); border: var(--fx-border-width-default) solid var(--fx-border-color-surface); border-radius: var(--fx-radius-surface); background: var(--fx-bg-surface); text-align: start; }\n  .fx-stats[data-variant=\"cards\"] .fx-stats__value { justify-content: flex-start; }\n\n  \n  .fx-stats[data-layout=\"split\"] { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: center; gap: var(--fx-space-8) var(--fx-space-12); }\n  .fx-stats[data-layout=\"split\"] .fx-stats__head { justify-items: start; margin: 0; text-align: start; }\n  .fx-stats[data-layout=\"split\"] .fx-stats__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }\n  .fx-stats[data-layout=\"split\"] .fx-stats__item { text-align: start; }\n  .fx-stats[data-layout=\"split\"] .fx-stats__value { justify-content: flex-start; }\n  .fx-stats[data-layout=\"split\"] .fx-stats__foot { grid-column: 1 / -1; text-align: start; }\n\n  @media (max-width: 839.98px) {\n    .fx-stats[data-layout=\"split\"] { grid-template-columns: minmax(0, 1fr); }\n  }\n  @container (max-width: 40em) {\n    .fx-stats[data-variant=\"divided\"] .fx-stats__item { border-inline-start: 0; border-block-start: var(--fx-border-width-default) solid var(--fx-border-color-default); }\n    .fx-stats[data-variant=\"divided\"] .fx-stats__item:first-child { border-block-start: 0; }\n  }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<section class=\"fx-stats\" data-variant=\"divided\" aria-labelledby=\"st-t\">\n  <header class=\"fx-stats__head\"><p class=\"fx-stats__eyebrow\">Raqamlarda</p><h2 class=\"fx-stats__title\" id=\"st-t\">Özbek jamoalari FoxUI bilan tezroq quradi</h2><p class=\"fx-stats__text\">2026-yil oktabr holatiga köra, obunaçilar sörovnomasi va paket statistikasi.</p></header>\n  <dl class=\"fx-stats__list\">\n    <div class=\"fx-stats__item\"><dt class=\"fx-stats__label\">Tayyor komponent</dt><dd class=\"fx-stats__value\"><span class=\"fx-ticker\" data-fx-ticker data-value=\"232\">232</span></dd><dd class=\"fx-stats__note\">Tugmadan CRM sahifasigaça — hammasi tokenlarda.</dd></div>\n    <div class=\"fx-stats__item\"><dt class=\"fx-stats__label\">Faol jamoa</dt><dd class=\"fx-stats__value\"><span class=\"fx-ticker\" data-fx-ticker data-value=\"1480\">1 480</span><span class=\"fx-stats__unit\" aria-hidden=\"true\">+</span></dd><dd class=\"fx-stats__note\">Toşkent, Samarqand va Farğonadagi studiyalar.</dd></div>\n    <div class=\"fx-stats__item\"><dt class=\"fx-stats__label\">Tezroq işga tuşiriş</dt><dd class=\"fx-stats__value\"><span class=\"fx-ticker\" data-fx-ticker data-value=\"3.4\" data-decimals=\"1\">3,4</span><span class=\"fx-stats__unit\">×</span></dd><dd class=\"fx-stats__note\">Birinçi sahifadan relizgaça, örtaça.</dd></div>\n    <div class=\"fx-stats__item\"><dt class=\"fx-stats__label\">Tejalgan mablağ</dt><dd class=\"fx-stats__value\"><span class=\"fx-ticker\" data-fx-ticker data-value=\"86\">86</span><span class=\"fx-stats__unit\">mln söm</span></dd><dd class=\"fx-stats__note\">Bir loyihada dizayn va front-end xarajati.</dd></div>\n  </dl>\n  <p class=\"fx-stats__foot\">Manba: FoxUI obunaçilari sörovnomasi, 412 ta javob.</p>\n</section>\n<section class=\"fx-stats\" data-layout=\"split\" data-variant=\"cards\" aria-labelledby=\"st-t2\" style=\"margin-block-start: var(--fx-space-12)\">\n  <header class=\"fx-stats__head\"><h2 class=\"fx-stats__title\" id=\"st-t2\">«Ipak Yöli Savdo» bir yilda</h2><p class=\"fx-stats__text\">Onlayn dökon yangi dizayn tizimiga ötgandan keyingi natijalar.</p></header>\n  <dl class=\"fx-stats__list\">\n    <div class=\"fx-stats__item\"><dt class=\"fx-stats__label\">Konversiya</dt><dd class=\"fx-stats__value\"><span class=\"fx-ticker\" data-fx-ticker data-value=\"42\">42</span><span class=\"fx-stats__unit\">%</span></dd><dd class=\"fx-stats__note\">Savatdan tölovgaça ösiş.</dd></div>\n    <div class=\"fx-stats__item\"><dt class=\"fx-stats__label\">Buyurtmalar</dt><dd class=\"fx-stats__value\"><span class=\"fx-ticker\" data-fx-ticker data-value=\"18600\">18 600</span></dd><dd class=\"fx-stats__note\">Oyiga, Toşkent böylab.</dd></div>\n  </dl>\n</section>",
+    "dont": [
+      "5 tadan ortiq raqam qöymang — eng kuçli 3–4 tasini tanlang.",
+      "Manbasiz yoki yaxlitlanmagan «aniq» raqam bermang (1 483 217 emas — 1 480+); raqam ostida qayerdan olingani tursin.",
+      "Birlikni raqam içiga yozmang — .fx-stats__unit da alohida (ticker faqat raqamni aylantiradi).",
+      "Bitta raqam uçun bu naqşni işlatmang — fx-stat yoki matn içida."
+    ],
+    "a11y": "Tuzilma <dl>: <dt> — izoh, <dd> — raqam va tuşuntiriş; ekran öquvçi juftlikni töğri öqiydi, vizual tartib CSS order bilan. Ticker lentalari aria-hidden, yakuniy qiymat öqiladi. Bezak birlik («+») aria-hidden, ma'noli birlik (%, mln söm) öqiladi. <section aria-labelledby> + h2.",
+    "qisqa": "Mahsulot yoki taşkilot haqidagi asosiy raqamlarni qisqa izoh bilan bir bölimda körsatadi.",
+    "category": "display",
+    "layer": "pattern",
+    "implementation": "css",
+    "whenToUse": [
+      "Landingda işonç uçun: mijozlar soni, natija, tezlik.",
+      "«Biz haqimizda» va keys sahifasida natijalar."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Dashboard'dagi jonli KPI (özgariş, sparkline bilan)",
+        "use": "stat"
+      },
+      {
+        "text": "Ixçam körsatkiçlar qatori ilova içida",
+        "use": "statstrip"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-stats",
+        "required": true
+      },
+      {
+        "part": "head",
+        "selector": ".fx-stats__head"
+      },
+      {
+        "part": "eyebrow",
+        "selector": ".fx-stats__eyebrow"
+      },
+      {
+        "part": "title",
+        "selector": ".fx-stats__title"
+      },
+      {
+        "part": "text",
+        "selector": ".fx-stats__text"
+      },
+      {
+        "part": "list (dl)",
+        "selector": ".fx-stats__list",
+        "required": true
+      },
+      {
+        "part": "item",
+        "selector": ".fx-stats__item",
+        "required": true
+      },
+      {
+        "part": "label (dt)",
+        "selector": ".fx-stats__label",
+        "required": true
+      },
+      {
+        "part": "value (dd, içida fx-ticker)",
+        "selector": ".fx-stats__value",
+        "required": true
+      },
+      {
+        "part": "unit",
+        "selector": ".fx-stats__unit"
+      },
+      {
+        "part": "note",
+        "selector": ".fx-stats__note"
+      },
+      {
+        "part": "foot (manba)",
+        "selector": ".fx-stats__foot"
+      }
+    ],
+    "options": {
+      "layout": {
+        "attr": "data-layout",
+        "default": "row",
+        "values": [
+          {
+            "value": "row",
+            "note": "bir qatorda"
+          },
+          {
+            "value": "split",
+            "note": "sarlavha çapda, raqamlar 2×2"
+          }
+        ]
+      },
+      "variant": {
+        "attr": "data-variant",
+        "default": "plain",
+        "values": [
+          {
+            "value": "plain"
+          },
+          {
+            "value": "divided",
+            "note": "ustunlar orasida çiziq"
+          },
+          {
+            "value": "cards",
+            "note": "har raqam kartada"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "ticker rolling",
+        "trigger": "attribute",
+        "selector": ".fx-ticker"
+      }
+    ],
+    "accessibility": {
+      "role": "region",
+      "keyboard": [
+        {
+          "keys": "Tab",
+          "action": "Fokuslanadigan element yöq — bölim faqat öqiladi"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-surface",
+      "--fx-border-color-default",
+      "--fx-border-color-surface",
+      "--fx-border-width-default",
+      "--fx-dialog-width",
+      "--fx-font-adjust-display",
+      "--fx-font-adjust-numeric",
+      "--fx-font-family-display",
+      "--fx-font-family-numeric",
+      "--fx-font-size-display-lg",
+      "--fx-font-size-display-sm",
+      "--fx-font-size-md",
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-font-weight-semibold",
+      "--fx-line-height-tight",
+      "--fx-radius-surface",
+      "--fx-space-1",
+      "--fx-space-10",
+      "--fx-space-12",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-space-6",
+      "--fx-space-8",
+      "--fx-text-brand",
+      "--fx-text-primary",
+      "--fx-text-secondary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.29.0",
+    "updated": "0.29.0",
+    "changes": [
+      {
+        "version": "0.29.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "new",
+            "text": "Raqamlar bölimi: 3–4 katta raqam aylanuvçi ticker bilan, izoh va manba; row/split, plain/divided/cards (4.176)"
+          }
+        ]
+      }
+    ]
+  }
+}

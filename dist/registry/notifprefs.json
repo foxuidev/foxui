@@ -1,0 +1,142 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "notifprefs",
+  "type": "registry:style",
+  "title": "Bildirişnoma sozlamalari",
+  "description": "Bildirişnoma sozlamalari matritsasi (naqş): qatorlar — hodisalar (Savdo, Vazifalar, Xavfsizlik guruhlari), ustunlar — kanallar (Email, Telegram, Ilova). Ustun sarlavhasida va qator oxirida «hammasi» (qisman — «–»). Ulanmagan kanal öçiq va «Ulaş» havolasi bilan; xavfsizlik xati — «majburiy».",
+  "files": [
+    {
+      "path": "foxui/notifprefs.css",
+      "type": "registry:file",
+      "target": "foxui/notifprefs.css",
+      "content": "@layer fx.components {\n  \n  .fx-notifprefs { inline-size: 100%; border-collapse: separate; border-spacing: 0; color: var(--fx-text-primary); font-size: var(--fx-font-size-sm); }\n  .fx-notifprefs :is(th, td) { padding: var(--fx-space-3) var(--fx-space-3); border-block-end: var(--fx-border-width-default) solid var(--fx-border-color-default); text-align: center; vertical-align: middle; }\n  .fx-notifprefs :is(th, td):first-child { padding-inline-start: 0; text-align: start; }\n  .fx-notifprefs thead th { position: sticky; inset-block-start: 0; z-index: 1; background: var(--fx-bg-page); color: var(--fx-text-secondary); font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-medium); white-space: nowrap; }\n  .fx-notifprefs__channel { display: inline-grid; justify-items: center; gap: var(--fx-space-1); }\n  .fx-notifprefs__channel .fx-check { gap: 0; }\n  .fx-notifprefs__note { color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-regular); }\n  .fx-notifprefs__note a { color: var(--fx-text-brand); }\n  .fx-notifprefs__group > th { padding-block: var(--fx-space-5) var(--fx-space-2); color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-semibold); text-transform: uppercase; letter-spacing: 0.06em; }\n  .fx-notifprefs tbody th[scope=\"row\"] { font-weight: var(--fx-font-weight-regular); }\n  .fx-notifprefs__event { display: block; font-weight: var(--fx-font-weight-medium); }\n  .fx-notifprefs__desc { display: block; margin-block-start: calc(var(--fx-space-1) / 2); color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); }\n  .fx-notifprefs tbody tr:not(.fx-notifprefs__group):hover > * { background: var(--fx-bg-subtle); }\n  .fx-notifprefs tbody tr:not(.fx-notifprefs__group):active > * { background: var(--fx-bg-muted); }\n  .fx-notifprefs .fx-check { justify-content: center; }\n  .fx-notifprefs__all { border-inline-start: var(--fx-border-width-default) solid var(--fx-border-color-default); }\n  \n  .fx-notifprefs [data-off] { color: var(--fx-text-disabled); }\n  \n  .fx-notifprefs__lock { display: block; margin-block-start: calc(var(--fx-space-1) / 2); color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); }\n  @media (max-width: 599.98px) {\n    .fx-notifprefs__desc { display: none; }\n    .fx-notifprefs :is(th, td) { padding-inline: var(--fx-space-2); }\n    .fx-notifprefs__all { display: none; }\n  }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<form class=\"fx-table-scroll\" aria-labelledby=\"np-t\">\n<h3 id=\"np-t\" style=\"margin:0 0 var(--fx-space-3);font-size:var(--fx-font-size-md)\">Qaysi xabarlarni qayerga olasiz</h3>\n<table class=\"fx-notifprefs\" data-fx-notifprefs>\n  <thead><tr><th scope=\"col\">Hodisa</th><th scope=\"col\"><span class=\"fx-notifprefs__channel\"><label class=\"fx-check\"><input type=\"checkbox\" data-col-all=\"email\" aria-label=\"Email: hammasi\"><span class=\"fx-check__box\"></span></label>Email</span></th><th scope=\"col\"><span class=\"fx-notifprefs__channel\"><label class=\"fx-check\"><input type=\"checkbox\" data-col-all=\"telegram\" aria-label=\"Telegram: hammasi\"><span class=\"fx-check__box\"></span></label>Telegram</span></th><th scope=\"col\" data-off><span class=\"fx-notifprefs__channel\"><label class=\"fx-check\"><input type=\"checkbox\" data-col-all=\"app\" disabled aria-label=\"Ilova: hammasi\"><span class=\"fx-check__box\"></span></label>Ilova<span class=\"fx-notifprefs__note\">Ulanmagan · <a href=\"#\">Ulaş</a></span></span></th><th scope=\"col\" class=\"fx-notifprefs__all\">Hammasi</th></tr></thead>\n  <tbody>\n    <tr class=\"fx-notifprefs__group\"><th colspan=\"5\" scope=\"colgroup\">Savdo</th></tr>\n    <tr><th scope=\"row\"><span class=\"fx-notifprefs__event\">Yangi ariza</span><span class=\"fx-notifprefs__desc\">Saytdagi forma yoki Telegram botdan</span></th><td><label class=\"fx-check\"><input type=\"checkbox\" name=\"ariza.email\" data-col=\"email\" checked aria-label=\"Yangi ariza — Email\"><span class=\"fx-check__box\"></span></label></td><td><label class=\"fx-check\"><input type=\"checkbox\" name=\"ariza.telegram\" data-col=\"telegram\" checked aria-label=\"Yangi ariza — Telegram\"><span class=\"fx-check__box\"></span></label></td><td data-off><label class=\"fx-check\"><input type=\"checkbox\" name=\"ariza.app\" data-col=\"app\" disabled aria-label=\"Yangi ariza — Ilova\"><span class=\"fx-check__box\"></span></label></td><td class=\"fx-notifprefs__all\"><label class=\"fx-check\"><input type=\"checkbox\" data-row-all aria-label=\"Yangi ariza: barça kanallar\"><span class=\"fx-check__box\"></span></label></td></tr>\n    <tr><th scope=\"row\"><span class=\"fx-notifprefs__event\">Tölov tuşdi</span><span class=\"fx-notifprefs__desc\">Summasi va mijoz bilan</span></th><td><label class=\"fx-check\"><input type=\"checkbox\" name=\"tolov.email\" data-col=\"email\" aria-label=\"Tölov tuşdi — Email\"><span class=\"fx-check__box\"></span></label></td><td><label class=\"fx-check\"><input type=\"checkbox\" name=\"tolov.telegram\" data-col=\"telegram\" checked aria-label=\"Tölov tuşdi — Telegram\"><span class=\"fx-check__box\"></span></label></td><td data-off><label class=\"fx-check\"><input type=\"checkbox\" name=\"tolov.app\" data-col=\"app\" disabled aria-label=\"Tölov tuşdi — Ilova\"><span class=\"fx-check__box\"></span></label></td><td class=\"fx-notifprefs__all\"><label class=\"fx-check\"><input type=\"checkbox\" data-row-all aria-label=\"Tölov tuşdi: barça kanallar\"><span class=\"fx-check__box\"></span></label></td></tr>\n    <tr><th scope=\"row\"><span class=\"fx-notifprefs__event\">Bitim bosqiçi özgardi</span><span class=\"fx-notifprefs__desc\">Siz mas'ul bölgan bitimlar</span></th><td><label class=\"fx-check\"><input type=\"checkbox\" name=\"bosqich.email\" data-col=\"email\" aria-label=\"Bitim bosqiçi özgardi — Email\"><span class=\"fx-check__box\"></span></label></td><td><label class=\"fx-check\"><input type=\"checkbox\" name=\"bosqich.telegram\" data-col=\"telegram\" aria-label=\"Bitim bosqiçi özgardi — Telegram\"><span class=\"fx-check__box\"></span></label></td><td data-off><label class=\"fx-check\"><input type=\"checkbox\" name=\"bosqich.app\" data-col=\"app\" disabled aria-label=\"Bitim bosqiçi özgardi — Ilova\"><span class=\"fx-check__box\"></span></label></td><td class=\"fx-notifprefs__all\"><label class=\"fx-check\"><input type=\"checkbox\" data-row-all aria-label=\"Bitim bosqiçi özgardi: barça kanallar\"><span class=\"fx-check__box\"></span></label></td></tr>\n    <tr class=\"fx-notifprefs__group\"><th colspan=\"5\" scope=\"colgroup\">Vazifalar</th></tr>\n    <tr><th scope=\"row\"><span class=\"fx-notifprefs__event\">Vazifa muddati yaqin</span><span class=\"fx-notifprefs__desc\">Muddatdan 1 soat oldin</span></th><td><label class=\"fx-check\"><input type=\"checkbox\" name=\"muddat.email\" data-col=\"email\" checked aria-label=\"Vazifa muddati yaqin — Email\"><span class=\"fx-check__box\"></span></label></td><td><label class=\"fx-check\"><input type=\"checkbox\" name=\"muddat.telegram\" data-col=\"telegram\" checked aria-label=\"Vazifa muddati yaqin — Telegram\"><span class=\"fx-check__box\"></span></label></td><td data-off><label class=\"fx-check\"><input type=\"checkbox\" name=\"muddat.app\" data-col=\"app\" disabled aria-label=\"Vazifa muddati yaqin — Ilova\"><span class=\"fx-check__box\"></span></label></td><td class=\"fx-notifprefs__all\"><label class=\"fx-check\"><input type=\"checkbox\" data-row-all aria-label=\"Vazifa muddati yaqin: barça kanallar\"><span class=\"fx-check__box\"></span></label></td></tr>\n    <tr><th scope=\"row\"><span class=\"fx-notifprefs__event\">Haftalik hisobot</span><span class=\"fx-notifprefs__desc\">Har duşanba, 09:00</span></th><td><label class=\"fx-check\"><input type=\"checkbox\" name=\"hisobot.email\" data-col=\"email\" checked aria-label=\"Haftalik hisobot — Email\"><span class=\"fx-check__box\"></span></label></td><td><label class=\"fx-check\"><input type=\"checkbox\" name=\"hisobot.telegram\" data-col=\"telegram\" aria-label=\"Haftalik hisobot — Telegram\"><span class=\"fx-check__box\"></span></label></td><td data-off><label class=\"fx-check\"><input type=\"checkbox\" name=\"hisobot.app\" data-col=\"app\" disabled aria-label=\"Haftalik hisobot — Ilova\"><span class=\"fx-check__box\"></span></label></td><td class=\"fx-notifprefs__all\"><label class=\"fx-check\"><input type=\"checkbox\" data-row-all aria-label=\"Haftalik hisobot: barça kanallar\"><span class=\"fx-check__box\"></span></label></td></tr>\n    <tr class=\"fx-notifprefs__group\"><th colspan=\"5\" scope=\"colgroup\">Xavfsizlik</th></tr>\n    <tr><th scope=\"row\"><span class=\"fx-notifprefs__event\">Yangi qurilmadan kiriş</span><span class=\"fx-notifprefs__desc\">Şahar va qurilma nomi bilan</span></th><td><label class=\"fx-check\"><input type=\"checkbox\" name=\"kirish.email\" data-col=\"email\" checked disabled aria-label=\"Yangi qurilmadan kiriş — Email\"><span class=\"fx-check__box\"></span></label><span class=\"fx-notifprefs__lock\">majburiy</span></td><td><label class=\"fx-check\"><input type=\"checkbox\" name=\"kirish.telegram\" data-col=\"telegram\" checked aria-label=\"Yangi qurilmadan kiriş — Telegram\"><span class=\"fx-check__box\"></span></label></td><td data-off><label class=\"fx-check\"><input type=\"checkbox\" name=\"kirish.app\" data-col=\"app\" disabled aria-label=\"Yangi qurilmadan kiriş — Ilova\"><span class=\"fx-check__box\"></span></label></td><td class=\"fx-notifprefs__all\"><label class=\"fx-check\"><input type=\"checkbox\" data-row-all aria-label=\"Yangi qurilmadan kiriş: barça kanallar\"><span class=\"fx-check__box\"></span></label></td></tr>\n  </tbody>\n</table>\n</form>",
+    "dont": [
+      "Har katakka alohida switch qöymang — matritsada checkbox ixçamroq va «hammasi» bilan yaxşi işlaydi.",
+      "Ulanmagan kanalni yaşirmang — öçiq holda «Ulaş» havolasi bilan körsating, foydalanuvçi imkoniyatni bilsin.",
+      "Majburiy xabarni belgisiz öçiq qilib qöymang — «majburiy» sözi sababini aytadi."
+    ],
+    "a11y": "Native jadval: kanal — th scope=col, hodisa — th scope=row, guruh — scope=colgroup. Har checkbox aria-label «Yangi ariza — Telegram»; «hammasi» checkbox'lari qisman holatda indeterminate (ekran öquvçi «aralaş» deydi). Native checkbox — Tab va Space.",
+    "qisqa": "Har bir turdagi bildirişnomani qaysi kanal orqali olişni tanlaşga imkon beradi.",
+    "category": "selection",
+    "layer": "pattern",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Profil yoki jamoa sozlamalarida: qaysi hodisa haqida qaysi kanal orqali xabar oliş.",
+      "Bir neçta kanal (email, Telegram, ilova, SMS) va 5+ hodisa bölganda."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Bitta yoqiş/öçiriş sozlamasi",
+        "use": "check"
+      },
+      {
+        "text": "Ruxsatlar guruhi (köp tanlov röyxati)",
+        "use": "checklist"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-notifprefs",
+        "required": true
+      },
+      {
+        "part": "channel",
+        "selector": ".fx-notifprefs__channel"
+      },
+      {
+        "part": "note",
+        "selector": ".fx-notifprefs__note"
+      },
+      {
+        "part": "group",
+        "selector": ".fx-notifprefs__group"
+      },
+      {
+        "part": "event",
+        "selector": ".fx-notifprefs__event",
+        "required": true
+      },
+      {
+        "part": "desc",
+        "selector": ".fx-notifprefs__desc"
+      },
+      {
+        "part": "all",
+        "selector": ".fx-notifprefs__all"
+      },
+      {
+        "part": "lock",
+        "selector": ".fx-notifprefs__lock"
+      }
+    ],
+    "options": {},
+    "states": [
+      {
+        "name": "mixed",
+        "trigger": "attribute",
+        "selector": ":indeterminate"
+      },
+      {
+        "name": "off",
+        "trigger": "attribute",
+        "selector": "[data-off]"
+      }
+    ],
+    "accessibility": {
+      "apg": "table",
+      "role": "table",
+      "keyboard": [
+        {
+          "keys": "Tab / Shift+Tab",
+          "action": "Checkbox'lar böylab"
+        },
+        {
+          "keys": "Space",
+          "action": "Belgilaş; «hammasi» — butun ustun/qatorni almaştiradi"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-muted",
+      "--fx-bg-page",
+      "--fx-bg-subtle",
+      "--fx-border-color-default",
+      "--fx-border-width-default",
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-font-weight-medium",
+      "--fx-font-weight-regular",
+      "--fx-font-weight-semibold",
+      "--fx-space-1",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-5",
+      "--fx-text-brand",
+      "--fx-text-disabled",
+      "--fx-text-primary",
+      "--fx-text-secondary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.28.0",
+    "updated": "0.28.0",
+    "changes": [
+      {
+        "version": "0.28.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "new",
+            "text": "Naqş: bildirişnoma sozlamalari matritsasi"
+          }
+        ]
+      }
+    ]
+  }
+}

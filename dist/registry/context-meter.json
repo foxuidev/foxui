@@ -1,0 +1,116 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "context-meter",
+  "type": "registry:style",
+  "title": "Kontekst ölçagiçi",
+  "description": "AI kontekst oynasi qança işlatilganini körsatuvçi kiçik halqa va «48 %» matni. 80 % dan ogohlantiriş, 95 % dan «töla» holati — rang bilan birga söz va “!” belgisi.",
+  "files": [
+    {
+      "path": "foxui/context-meter.css",
+      "type": "registry:file",
+      "target": "foxui/context-meter.css",
+      "content": "@layer fx.components {\n  \n  .fx-context-meter { --fx-meter-value: 0%; --_c: var(--fx-text-brand); display: inline-flex; align-items: center; gap: var(--fx-space-2); color: var(--fx-text-secondary); font-size: var(--fx-font-size-xs); font-variant-numeric: tabular-nums; }\n  .fx-context-meter[data-level=\"warn\"] { --_c: var(--fx-fg-warning); }\n  .fx-context-meter[data-level=\"full\"] { --_c: var(--fx-fg-error); }\n  .fx-context-meter__ring { flex: none; inline-size: var(--fx-size-icon-md); block-size: var(--fx-size-icon-md); border-radius: var(--fx-radius-circle); background: conic-gradient(var(--_c) clamp(0%, var(--fx-meter-value), 100%), var(--fx-bg-muted) 0); mask: radial-gradient(farthest-side, transparent calc(100% - var(--fx-border-width-focus) * 2), currentColor calc(100% - var(--fx-border-width-focus) * 2 + 0.5px)); transition: background var(--fx-motion-slow) var(--fx-ease-standard); }\n  .fx-context-meter__value { color: var(--fx-text-primary); font-weight: var(--fx-font-weight-medium); }\n  .fx-context-meter__note { display: none; color: var(--_c); font-weight: var(--fx-font-weight-medium); }\n  .fx-context-meter__note::before { content: \"! \"; }\n  .fx-context-meter:is([data-level=\"warn\"], [data-level=\"full\"]) .fx-context-meter__note { display: inline; }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div style=\"display:flex;flex-wrap:wrap;gap:var(--fx-space-6)\"><span class=\"fx-context-meter\" role=\"meter\" aria-label=\"Kontekst\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"48\" aria-valuetext=\"Kontekstning 48 foizi işlatildi\" style=\"--fx-meter-value: 48%\"><span class=\"fx-context-meter__ring\" aria-hidden=\"true\"></span><span class=\"fx-context-meter__value\">48 %</span></span><span class=\"fx-context-meter\" data-level=\"warn\" role=\"meter\" aria-label=\"Kontekst\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"86\" aria-valuetext=\"Kontekstning 86 foizi işlatildi\" style=\"--fx-meter-value: 86%\"><span class=\"fx-context-meter__ring\" aria-hidden=\"true\"></span><span class=\"fx-context-meter__value\">86 %</span><span class=\"fx-context-meter__note\">Kontekst tölmoqda</span></span><span class=\"fx-context-meter\" data-level=\"full\" role=\"meter\" aria-label=\"Kontekst\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"97\" aria-valuetext=\"Kontekstning 97 foizi işlatildi\" style=\"--fx-meter-value: 97%\"><span class=\"fx-context-meter__ring\" aria-hidden=\"true\"></span><span class=\"fx-context-meter__value\">97 %</span><span class=\"fx-context-meter__note\">Kontekst töldi</span></span></div>",
+    "dont": [
+      "aria-valuenow va --fx-meter-value ni bir vaqtda yangilang.",
+      "Ogohlantirişni faqat rang bilan bermang — .fx-context-meter__note matni çiqadi.",
+      "Aniq token sonini halqa içiga siqmang — popover/tooltipda körsating."
+    ],
+    "a11y": "role=\"meter\" + aria-valuemin/max/now + aria-valuetext («Kontekstning 48 foizi işlatildi»). Foiz matn bilan ham yoziladi; ogohlantirişda “!” va söz.",
+    "qisqa": "AI suhbatida kontekst uçun ajratilgan joyning qança qismi işlatilganini körsatadi.",
+    "category": "data",
+    "layer": "primitive",
+    "implementation": "css",
+    "whenToUse": [
+      "AI suhbatida kontekst/token sarfini körsatiş."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Umumiy jarayon progressi",
+        "use": "progress"
+      },
+      {
+        "text": "Yuklaniş",
+        "use": "spinner"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-context-meter",
+        "required": true
+      },
+      {
+        "part": "ring",
+        "selector": ".fx-context-meter__ring",
+        "required": true
+      },
+      {
+        "part": "value",
+        "selector": ".fx-context-meter__value"
+      },
+      {
+        "part": "note",
+        "selector": ".fx-context-meter__note"
+      }
+    ],
+    "options": {
+      "level": {
+        "attr": "data-level",
+        "default": "ok",
+        "values": [
+          {
+            "value": "warn",
+            "note": "80 % dan"
+          },
+          {
+            "value": "full",
+            "note": "95 % dan"
+          }
+        ]
+      }
+    },
+    "states": [],
+    "accessibility": {
+      "apg": "meter",
+      "role": "meter",
+      "keyboard": []
+    },
+    "tokens": [
+      "--fx-bg-muted",
+      "--fx-border-width-focus",
+      "--fx-ease-standard",
+      "--fx-fg-error",
+      "--fx-fg-warning",
+      "--fx-font-size-xs",
+      "--fx-font-weight-medium",
+      "--fx-meter-value",
+      "--fx-motion-slow",
+      "--fx-radius-circle",
+      "--fx-size-icon-md",
+      "--fx-space-2",
+      "--fx-text-brand",
+      "--fx-text-primary",
+      "--fx-text-secondary"
+    ],
+    "since": "0.23.0",
+    "updated": "0.23.0",
+    "changes": [
+      {
+        "version": "0.23.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Kontekst ölçagiçi"
+          }
+        ]
+      }
+    ]
+  }
+}

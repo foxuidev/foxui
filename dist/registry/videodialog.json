@@ -1,0 +1,168 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "videodialog",
+  "type": "registry:style",
+  "title": "Video dialog",
+  "description": "Muqova rasm va öynatiş tugmasi (4.83): bosilganda video modal oynada (native dialog) oçiladi va özi boşlanadi, yopilganda töxtaydi. Video manbasi faqat oçilganda yuklanadi (iframe data-src yoki video preload=\"none\") — sahifa yengil qoladi. Esc, fon yoki «Yopiş» bilan yopiladi, fokus muqovaga qaytadi. Landing sahifasidagi «2 daqiqada tanişuv» videosi uçun.",
+  "files": [
+    {
+      "path": "foxui/videodialog.css",
+      "type": "registry:file",
+      "target": "foxui/videodialog.css",
+      "content": "@layer fx.components {\n  \n  .fx-videodialog { display: block; min-inline-size: 0; }\n  .fx-videodialog__cover {\n    position: relative;\n    display: grid;\n    inline-size: 100%;\n    margin: 0;\n    padding: 0;\n    overflow: hidden;\n    border: var(--fx-border-width-default) solid var(--fx-border-color-surface);\n    border-radius: var(--fx-radius-surface);\n    background: var(--fx-bg-muted);\n    color: var(--fx-text-on-brand);\n    cursor: pointer;\n    box-shadow: var(--fx-shadow-md);\n  }\n  .fx-videodialog__cover > img { grid-area: 1 / 1; display: block; inline-size: 100%; block-size: auto; aspect-ratio: 16 / 9; object-fit: cover; transition: scale var(--fx-motion-slow) var(--fx-ease-standard), filter var(--fx-motion-base) var(--fx-ease-standard); }\n  .fx-videodialog__cover:hover > img { scale: 1.03; filter: brightness(0.92); }\n  .fx-videodialog__cover:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); }\n  .fx-videodialog__play {\n    grid-area: 1 / 1;\n    place-self: center;\n    display: grid;\n    place-items: center;\n    inline-size: calc(var(--fx-control-h-lg) * 1.75);\n    aspect-ratio: 1;\n    border-radius: var(--fx-radius-circle);\n    background: color-mix(in oklab, var(--fx-bg-brand-solid) 88%, transparent);\n    box-shadow: var(--fx-shadow-lg);\n    transition: scale var(--fx-motion-base) var(--fx-ease-spring);\n  }\n  .fx-videodialog__play::before { content: \"\"; position: absolute; inset: calc(var(--fx-space-2) * -1); border-radius: inherit; background: color-mix(in oklab, var(--fx-bg-brand-solid) 25%, transparent); z-index: -1; }\n  .fx-videodialog__play { position: relative; isolation: isolate; }\n  .fx-videodialog__play > svg { inline-size: var(--fx-size-icon-lg); block-size: var(--fx-size-icon-lg); margin-inline-start: calc(var(--fx-space-1) / 2); fill: currentColor; }\n  .fx-videodialog__cover:hover .fx-videodialog__play { scale: 1.08; }\n  .fx-videodialog__cover:active .fx-videodialog__play { scale: var(--fx-motion-press); }\n  .fx-videodialog__caption { grid-area: 1 / 1; align-self: end; justify-self: start; margin: var(--fx-space-3); padding: var(--fx-space-1) var(--fx-space-3); border-radius: var(--fx-radius-pill); background: color-mix(in oklab, var(--fx-bg-surface) 88%, transparent); color: var(--fx-text-primary); font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-medium); font-variant-numeric: tabular-nums; }\n  .fx-videodialog__dialog {\n    inline-size: min(100vw - var(--fx-space-8), calc(var(--fx-space-12) * 20));\n    max-inline-size: none;\n    margin: auto;\n    padding: 0;\n    overflow: visible;\n    border: 0;\n    border-radius: var(--fx-radius-overlay);\n    background: transparent;\n    opacity: 0;\n    scale: var(--fx-motion-scale-enter);\n    transition: opacity var(--fx-motion-exit-base) var(--fx-ease-exit), scale var(--fx-motion-exit-base) var(--fx-ease-exit), display var(--fx-motion-exit-base) allow-discrete, overlay var(--fx-motion-exit-base) allow-discrete;\n  }\n  .fx-videodialog__dialog[open] { opacity: 1; scale: 1; transition-duration: var(--fx-motion-slow); transition-timing-function: var(--fx-ease-enter); }\n  @starting-style { .fx-videodialog__dialog[open] { opacity: 0; scale: var(--fx-motion-scale-enter); } }\n  .fx-videodialog__dialog::backdrop { background: color-mix(in oklab, var(--fx-color-black) 78%, transparent); backdrop-filter: blur(var(--fx-space-1)); }\n  .fx-videodialog__frame { position: relative; overflow: hidden; aspect-ratio: 16 / 9; border-radius: var(--fx-radius-overlay); background: var(--fx-color-black); }\n  .fx-videodialog__frame > :is(iframe, video) { display: block; inline-size: 100%; block-size: 100%; border: 0; }\n  .fx-videodialog__close { position: absolute; inset-block-end: calc(100% + var(--fx-space-2)); inset-inline-end: 0; margin: 0; }\n  .fx-videodialog__close > button { display: inline-flex; align-items: center; gap: var(--fx-space-2); min-block-size: var(--fx-size-min-target); padding: 0 var(--fx-space-3); border: 0; border-radius: var(--fx-radius-pill); background: color-mix(in oklab, var(--fx-color-white) 16%, transparent); color: var(--fx-color-white); font: inherit; font-size: var(--fx-font-size-sm); cursor: pointer; }\n  .fx-videodialog__close > button:hover { background: color-mix(in oklab, var(--fx-color-white) 26%, transparent); }\n  .fx-videodialog__close > button:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-color-white); }\n  .fx-videodialog__close svg { inline-size: var(--fx-size-icon-sm); block-size: var(--fx-size-icon-sm); fill: currentColor; }\n  .fx-videodialog[data-ratio=\"9/16\"] :is(.fx-videodialog__cover > img, .fx-videodialog__frame) { aspect-ratio: 9 / 16; }\n  .fx-videodialog[data-ratio=\"9/16\"] .fx-videodialog__dialog { inline-size: min(100vw - var(--fx-space-8), calc((100dvh - var(--fx-space-12) * 2) * 9 / 16)); }\n  @media (forced-colors: active) { .fx-videodialog__play { border: var(--fx-border-width-focus) solid ButtonText; } }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div class=\"fx-videodialog\" data-fx-videodialog style=\"max-inline-size:40rem\">\n  <button class=\"fx-videodialog__cover\" type=\"button\" commandfor=\"vd-tanishuv\" command=\"show-modal\" aria-label=\"Videoni köriş: CRM bilan 2 daqiqada tanişuv, 2:14\">\n    <img src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201280%20720%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22hsl(215%2070%25%2072%25)%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22hsl(245%2060%25%2042%25)%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%221280%22%20height%3D%22720%22%20fill%3D%22url(%23g)%22%2F%3E%3Ctext%20x%3D%22640%22%20y%3D%22112%22%20font-family%3D%22sans-serif%22%20font-size%3D%2280%22%20text-anchor%3D%22middle%22%20fill%3D%22white%22%3ECRM%20bilan%20tanishuv%3C%2Ftext%3E%3Ctext%20x%3D%22640%22%20y%3D%22176%22%20font-family%3D%22sans-serif%22%20font-size%3D%2245%22%20text-anchor%3D%22middle%22%20fill%3D%22white%22%20opacity%3D%22.8%22%3E2%20daqiqada%3C%2Ftext%3E%3C%2Fsvg%3E\" alt=\"\" width=\"1280\" height=\"720\">\n    <span class=\"fx-videodialog__play\" aria-hidden=\"true\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M232.4 114.49 88.32 26.35a16 16 0 0 0-16.2-.3A15.86 15.86 0 0 0 64 39.87v176.26A15.94 15.94 0 0 0 80 232a16.07 16.07 0 0 0 8.36-2.35l144.04-88.14a15.81 15.81 0 0 0 0-27Z\"/></svg></span>\n    <span class=\"fx-videodialog__caption\">2:14 · CRM bilan tanişuv</span>\n  </button>\n  <dialog class=\"fx-videodialog__dialog\" id=\"vd-tanishuv\" aria-label=\"CRM bilan 2 daqiqada tanişuv\">\n    <form method=\"dialog\" class=\"fx-videodialog__close\"><button><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z\"/></svg>Yopiş</button></form>\n    <div class=\"fx-videodialog__frame\"><iframe data-src=\"https://www.youtube-nocookie.com/embed/aqz-KE-bpKQ\" title=\"CRM bilan tanişuv\" allow=\"autoplay; fullscreen; picture-in-picture\" allowfullscreen></iframe></div>\n  </dialog>\n</div>",
+    "dont": [
+      "Videoni sahifa oçilganda avtomatik boşlamang — faqat bosilganda.",
+      "Muhim ma'lumotni faqat videoda bermang — matn yoki subtitr ham bölsin.",
+      "Muqovaga «Play» belgisisiz rasm qöymang — bosiladigani körinib tursin."
+    ],
+    "a11y": "Muqova — haqiqiy button (aria-label: nomi va davomiyligi), modal — native dialog (fokus içida qamaladi, Esc yopadi, fokus muqovaga qaytadi). iframe'ga title şart. Video yopilganda manba olib taşlanadi — ovoz fonda davom etmaydi. reduced-motion'da <video> özi boşlanmaydi.",
+    "qisqa": "Muqova bosilganda videoni alohida oynada boşlaydi. Oyna yopilganda video töxtaydi.",
+    "category": "overlay",
+    "layer": "compound",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Landing hero blokida mahsulot tanişuv videosi.",
+      "Yordam markazida «qanday qilinadi» videolari."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Sahifada joyida öynatiş, boşqaruv bilan",
+        "use": "videoplayer"
+      },
+      {
+        "text": "Rasmlarni kattalaştirib köriş",
+        "use": "lightbox"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-videodialog",
+        "required": true
+      },
+      {
+        "part": "cover",
+        "selector": ".fx-videodialog__cover",
+        "required": true
+      },
+      {
+        "part": "play",
+        "selector": ".fx-videodialog__play"
+      },
+      {
+        "part": "caption",
+        "selector": ".fx-videodialog__caption"
+      },
+      {
+        "part": "dialog",
+        "selector": ".fx-videodialog__dialog",
+        "required": true
+      },
+      {
+        "part": "close",
+        "selector": ".fx-videodialog__close"
+      },
+      {
+        "part": "frame",
+        "selector": ".fx-videodialog__frame",
+        "required": true
+      }
+    ],
+    "options": {
+      "ratio": {
+        "attr": "data-ratio",
+        "default": "16/9",
+        "values": [
+          {
+            "value": "9/16",
+            "note": "vertikal (reels, shorts)"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "open",
+        "trigger": "attribute",
+        "selector": ".fx-videodialog__dialog[open]"
+      }
+    ],
+    "accessibility": {
+      "apg": "dialog-modal",
+      "keyboard": [
+        {
+          "keys": "Enter / Boʻsh joy (muqovada)",
+          "action": "Videoni oynada oçadi"
+        },
+        {
+          "keys": "Esc",
+          "action": "Yopadi, video töxtaydi, fokus muqovaga qaytadi"
+        },
+        {
+          "keys": "Tab",
+          "action": "Oyna içida qoladi"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-brand-solid",
+      "--fx-bg-muted",
+      "--fx-bg-surface",
+      "--fx-border-color-focus",
+      "--fx-border-color-surface",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-color-black",
+      "--fx-color-white",
+      "--fx-control-h-lg",
+      "--fx-ease-enter",
+      "--fx-ease-exit",
+      "--fx-ease-spring",
+      "--fx-ease-standard",
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-font-weight-medium",
+      "--fx-motion-base",
+      "--fx-motion-exit-base",
+      "--fx-motion-press",
+      "--fx-motion-scale-enter",
+      "--fx-motion-slow",
+      "--fx-radius-circle",
+      "--fx-radius-overlay",
+      "--fx-radius-pill",
+      "--fx-radius-surface",
+      "--fx-shadow-lg",
+      "--fx-shadow-md",
+      "--fx-size-icon-lg",
+      "--fx-size-icon-sm",
+      "--fx-size-min-target",
+      "--fx-space-1",
+      "--fx-space-12",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-8",
+      "--fx-text-on-brand",
+      "--fx-text-primary"
+    ],
+    "since": "0.29.0",
+    "updated": "0.29.0",
+    "changes": [
+      {
+        "version": "0.29.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "new",
+            "text": "Video dialog — muqova bosilsa video modal oynada oçiladi va öynaydi, yopilsa töxtaydi; manba faqat oçilganda yuklanadi."
+          }
+        ]
+      }
+    ]
+  }
+}

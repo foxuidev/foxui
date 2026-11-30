@@ -1,0 +1,36 @@
+@layer fx.components {
+  
+  .fx-daterange { position: relative; display: block; }
+  .fx-daterange__trigger { display: flex; align-items: center; gap: var(--fx-space-2); text-align: start; cursor: pointer; font-variant-numeric: tabular-nums; }
+  .fx-input.fx-daterange__trigger:read-only:not(:disabled) { border-style: solid; background: var(--fx-bg-field); }
+  .fx-daterange__trigger > svg { flex: none; inline-size: var(--fx-size-icon-md); block-size: var(--fx-size-icon-md); color: var(--fx-text-tertiary); }
+  .fx-daterange__trigger[data-empty] .fx-daterange__text { color: var(--fx-text-tertiary); }
+  .fx-daterange__text { flex: 1; min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .fx-popover.fx-daterange__pop { max-inline-size: calc(100vw - var(--fx-space-8)); padding: var(--fx-space-3); }
+  .fx-daterange__pop:popover-open { display: grid; gap: var(--fx-space-3); }
+  .fx-daterange__body { display: flex; flex-wrap: wrap; gap: var(--fx-space-4); }
+  .fx-daterange__presets { display: grid; align-content: start; gap: var(--fx-space-1); min-inline-size: calc(var(--fx-space-12) * 3); padding-inline-end: var(--fx-space-3); border-inline-end: var(--fx-border-width-default) solid var(--fx-border-color-default); }
+  .fx-daterange__preset { display: flex; align-items: center; justify-content: space-between; gap: var(--fx-space-3); min-block-size: var(--fx-control-h-sm); padding-inline: var(--fx-space-3); border: 0; border-radius: var(--fx-radius-control); background: transparent; color: var(--fx-text-secondary); font: inherit; font-size: var(--fx-font-size-sm); text-align: start; cursor: pointer; transition: background-color var(--fx-motion-fast) var(--fx-ease-standard), scale var(--fx-motion-instant) var(--fx-ease-standard); }
+  .fx-daterange__preset:hover { background: var(--fx-bg-muted); color: var(--fx-text-primary); }
+  .fx-daterange__preset:active { scale: var(--fx-motion-press); }
+  .fx-daterange__preset:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: calc(var(--fx-border-width-focus) * -1); }
+  .fx-daterange__preset[aria-selected="true"] { background: var(--fx-bg-brand-subtle); color: var(--fx-text-primary); font-weight: var(--fx-font-weight-semibold); }
+  .fx-daterange__preset[aria-selected="true"]::after { content: "✓"; }
+  
+  @media (max-width: 599.98px) { .fx-daterange__pop:popover-open { grid-template-columns: minmax(0, 1fr); } .fx-daterange__body { min-inline-size: 0; max-inline-size: 100%; } }
+  @media (max-width: 599.98px) { .fx-daterange__presets { grid-auto-flow: column; grid-auto-columns: max-content; overflow-x: auto; padding-inline-end: 0; border-inline-end: 0; min-inline-size: 0; inline-size: 100%; } }
+  @supports (anchor-name: --a) and (anchor-scope: --a) {
+    .fx-daterange { anchor-scope: --fx-dr; }
+    .fx-daterange__trigger { anchor-name: --fx-dr; }
+    .fx-popover.fx-daterange__pop { position-anchor: --fx-dr; position-area: block-end span-inline-end; }
+  }
+  
+  .fx-daterange__sep { display: block; block-size: var(--fx-border-width-default); margin-block: var(--fx-space-1); background: var(--fx-border-color-default); }
+  .fx-daterange[data-refresh] { display: flex; flex-wrap: wrap; align-items: center; gap: var(--fx-space-2); }
+  .fx-daterange[data-refresh] > .fx-daterange__trigger { flex: 1 1 calc(var(--fx-space-12) * 4); }
+  .fx-daterange__refresh { display: inline-flex; align-items: center; gap: var(--fx-space-2); }
+  .fx-daterange__refresh > .fx-select { inline-size: auto; }
+  .fx-daterange__live { display: inline-flex; align-items: center; gap: var(--fx-space-1); color: var(--fx-text-secondary); font-size: var(--fx-font-size-xs); white-space: nowrap; }
+  .fx-daterange__live:empty { display: none; }
+  .fx-daterange__live::before { content: ""; inline-size: var(--fx-size-status-dot-sm); block-size: var(--fx-size-status-dot-sm); border-radius: var(--fx-radius-circle); background: var(--fx-fg-success); animation: fx-pulse var(--fx-duration-pulse) var(--fx-ease-standard) infinite; }
+}

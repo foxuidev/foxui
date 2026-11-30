@@ -1,0 +1,160 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "close",
+  "type": "registry:style",
+  "title": "Yopiş tugmasi",
+  "description": "Dialog, sheet, alert va chip uçun bir xil ✕ tugmasi: doira, yumşoq fon, 40 px (sensorli ekranda 44), sarlavha qatorida özi öng çetga suriladi (Ustoz 28.10). Bosiş maydoni körinişidan kattaroq; nomi aria-label'da. Ziç joyda — data-size=\"sm\" yoki şaffof data-variant=\"ghost\".",
+  "files": [
+    {
+      "path": "foxui/close.css",
+      "type": "registry:file",
+      "target": "foxui/close.css",
+      "content": "@layer fx.components {\n  \n  .fx-close { --_s: var(--fx-control-h-md); position: relative; display: inline-grid; place-items: center; flex: none; inline-size: var(--_s); block-size: var(--_s); padding: 0; border: 0; border-radius: var(--fx-radius-circle); background: var(--fx-bg-muted); color: var(--fx-text-tertiary); font: inherit; line-height: 1; cursor: pointer; transition: background-color var(--fx-motion-fast) var(--fx-ease-standard), color var(--fx-motion-fast) var(--fx-ease-standard), scale var(--fx-motion-instant) var(--fx-ease-standard); }\n  .fx-close::after { content: \"\"; position: absolute; inset: calc(var(--fx-space-1) * -1); }\n  .fx-close:empty::before { content: \"✕\"; font-size: var(--fx-font-size-md); line-height: 1; }\n  .fx-close > svg { inline-size: var(--fx-size-icon-md); block-size: var(--fx-size-icon-md); }\n  .fx-close:hover { background: var(--fx-bg-muted-hover); color: var(--fx-text-primary); }\n  .fx-close:active:not(:disabled) { background: var(--fx-bg-pressed); }\n  .fx-close:active:not(:disabled) { scale: var(--fx-motion-press); }\n  .fx-close:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); }\n  .fx-close:disabled { color: var(--fx-text-disabled); cursor: not-allowed; }\n  .fx-close[data-size=\"sm\"] { --_s: var(--fx-control-h-sm); }\n  .fx-close[data-size=\"sm\"] > svg { inline-size: var(--fx-size-icon-sm); block-size: var(--fx-size-icon-sm); }\n  .fx-close[data-size=\"sm\"]:empty::before { font-size: var(--fx-font-size-sm); }\n  .fx-close[data-size=\"lg\"] { --_s: var(--fx-control-h-lg); }\n  .fx-close[data-shape=\"round\"] { border-radius: var(--fx-radius-circle); }\n  \n  .fx-close[data-variant=\"ghost\"] { border-radius: var(--fx-radius-control); background: transparent; }\n  .fx-close[data-variant=\"ghost\"]:hover { background: var(--fx-bg-muted); }\n  .fx-close[data-variant=\"ghost\"]:active:not(:disabled) { background: var(--fx-bg-pressed); }\n  \n  :is(.fx-sheet__head, .fx-dialog__head, .fx-popover__head, .fx-peek__head, .fx-site-drawer__head, .fx-minichat__head) > :is(.fx-close, form:has(> .fx-close)) { margin-inline-start: auto; }\n  @media (prefers-reduced-motion: reduce) { .fx-close:active { scale: none; } }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<button class=\"fx-close\" type=\"button\" aria-label=\"Yopiş\"></button>\n<button class=\"fx-close\" type=\"button\" data-size=\"sm\" aria-label=\"Bildirişnomani yopiş\"></button>\n<button class=\"fx-close\" type=\"button\" data-size=\"lg\" aria-label=\"Oynani yopiş\"></button>\n<button class=\"fx-close\" type=\"button\" data-variant=\"ghost\" aria-label=\"Yopiş\"></button>",
+    "dont": [
+      "aria-label'siz qoldirmang — ✕ belgisi ekran öquvçida ma'no bermaydi.",
+      "Özgarişlarni saqlaş/bekor qiliş örniga ✕ işlatmang."
+    ],
+    "a11y": "<button type=\"button\"> + aria-label (masalan «Yopiş»); Esc dialog/sheet'ning özida işlaydi.",
+    "qisqa": "Oynani yopiş yoki röyxatdan yorliqni olib taşlaş uçun X belgili tugma.",
+    "category": "action",
+    "layer": "primitive",
+    "implementation": "css",
+    "whenToUse": [
+      "Dialog, sheet, alert, toast yoki chip'ni yopiş/olib taşlaş."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Oddiy amal tugmasi",
+        "use": "button"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-close",
+        "required": true
+      }
+    ],
+    "options": {
+      "size": {
+        "attr": "data-size",
+        "default": "md",
+        "values": [
+          {
+            "value": "sm"
+          },
+          {
+            "value": "md"
+          },
+          {
+            "value": "lg"
+          }
+        ]
+      },
+      "shape": {
+        "attr": "data-shape",
+        "default": "default",
+        "values": [
+          {
+            "value": "round"
+          }
+        ]
+      },
+      "variant": {
+        "attr": "data-variant",
+        "default": "soft",
+        "values": [
+          {
+            "value": "soft",
+            "note": "doira, yumşoq fon (standart)"
+          },
+          {
+            "value": "ghost",
+            "note": "şaffof — ziç joy"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "hover",
+        "trigger": "interaction",
+        "selector": ":hover"
+      },
+      {
+        "name": "focus",
+        "trigger": "interaction",
+        "selector": ":focus-visible"
+      },
+      {
+        "name": "disabled",
+        "trigger": "attribute",
+        "selector": ":disabled"
+      }
+    ],
+    "accessibility": {
+      "apg": "button",
+      "role": "button",
+      "keyboard": [
+        {
+          "keys": "Enter, Space",
+          "action": "Yopadi"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-muted",
+      "--fx-bg-muted-hover",
+      "--fx-bg-pressed",
+      "--fx-border-color-focus",
+      "--fx-border-width-focus",
+      "--fx-control-h-lg",
+      "--fx-control-h-md",
+      "--fx-control-h-sm",
+      "--fx-ease-standard",
+      "--fx-font-size-md",
+      "--fx-font-size-sm",
+      "--fx-motion-fast",
+      "--fx-motion-instant",
+      "--fx-motion-press",
+      "--fx-radius-circle",
+      "--fx-radius-control",
+      "--fx-size-icon-md",
+      "--fx-size-icon-sm",
+      "--fx-space-1",
+      "--fx-text-disabled",
+      "--fx-text-primary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.22.0",
+    "updated": "0.99.13",
+    "changes": [
+      {
+        "version": "0.99.13",
+        "date": "2026-10-28",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Yopiş tugmasi (fx-close) standart körinişi — doira, yumşoq fon, 40 px (sensorli ekranda 44), ikon kattaroq; sheet, dialog, popover, peek, site-drawer va minichat sarlavhasida özi öng çetga suriladi. Körinişi özgaradi: sync qilgan har loyihada sheet, dialog va popover yopiş tugmalari yangi körinişni oladi. Eski şaffof körinişi — data-variant=\"ghost\". Ikon kontrasti fonida 4,5:1 (yoruğ) va 5,7:1 (qoronği) (Ustoz: «X tugma kiçik — doira, yumşoq fon, çetroqqa»)."
+          }
+        ]
+      },
+      {
+        "version": "0.22.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Yopiş tugmasi: hamma joyda bir xil ✕"
+          }
+        ]
+      }
+    ]
+  }
+}

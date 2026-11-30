@@ -1,0 +1,134 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "spinner",
+  "type": "registry:style",
+  "title": "Spinner",
+  "description": "Neytral yuklaniş aylanasi, matn rangida (ota element rangini oladi). Ölçam: sm 16 · md 20 · lg 36. Kengaytma: data-variant=dots (uç nuqta), .fx-spinner-text (matn bilan inline). Şakl morfli variant (4.43): data-variant=\"morph\" — brend rangidagi şakl navbat bilan boşqasiga oqib ötadi (portlaş → peçenye → beşburçak → kapsula → quyoş → tört barg) va prujina bilan aylanadi; .fx-spinner-shell — yumşoq doira fon içida. Uzoqroq kutiş (hisobot, AI javobi) uçun; harakat kamaytirilsa şakl joyida turadi.",
+  "files": [
+    {
+      "path": "foxui/spinner.css",
+      "type": "registry:file",
+      "target": "foxui/spinner.css",
+      "content": "@layer fx.components {\n  \n  .fx-spinner {\n    --_s: var(--fx-size-icon-md);\n    display: inline-block;\n    flex: none;\n    inline-size: var(--_s);\n    block-size: var(--_s);\n    box-sizing: border-box;\n    border: var(--fx-border-width-focus) solid color-mix(in oklab, currentColor 20%, transparent);\n    border-block-start-color: currentColor;\n    border-radius: var(--fx-radius-circle);\n    color: var(--fx-text-secondary);\n    animation: fx-spin var(--fx-duration-spin) linear infinite;\n  }\n  .fx-spinner[data-size=\"sm\"] { --_s: var(--fx-size-icon-sm); }\n  .fx-spinner[data-size=\"lg\"] { --_s: var(--fx-size-avatar-md); }\n  @media (prefers-reduced-motion: reduce) { .fx-spinner { animation: fx-pulse var(--fx-duration-pulse) var(--fx-ease-standard) infinite; } }\n  \n  .fx-spinner[data-variant=\"dots\"] { --_d: calc(var(--_s) / 3); --_on: radial-gradient(circle closest-side, currentColor 92%, transparent); --_off: radial-gradient(circle closest-side, color-mix(in oklab, currentColor 25%, transparent) 92%, transparent); inline-size: calc(var(--_d) * 3); block-size: var(--_d); border: 0; border-radius: 0; background: var(--_on) 0 50% / 33.34% 100% no-repeat, var(--_off) 50% 50% / 33.34% 100% no-repeat, var(--_off) 100% 50% / 33.34% 100% no-repeat; animation: fx-spinner-dots var(--fx-duration-pulse) steps(1, end) infinite; }\n  @keyframes fx-spinner-dots {\n    33% { background: var(--_off) 0 50% / 33.34% 100% no-repeat, var(--_on) 50% 50% / 33.34% 100% no-repeat, var(--_off) 100% 50% / 33.34% 100% no-repeat; }\n    66% { background: var(--_off) 0 50% / 33.34% 100% no-repeat, var(--_off) 50% 50% / 33.34% 100% no-repeat, var(--_on) 100% 50% / 33.34% 100% no-repeat; }\n  }\n  @media (prefers-reduced-motion: reduce) { .fx-spinner[data-variant=\"dots\"] { animation: none; } }\n  .fx-spinner-text { display: inline-flex; align-items: center; gap: var(--fx-space-2); color: var(--fx-text-secondary); font-size: var(--fx-font-size-sm); }\n  @media (forced-colors: active) { .fx-spinner { border-color: GrayText; border-block-start-color: ButtonText; } .fx-spinner[data-variant=\"dots\"] { --_on: radial-gradient(circle closest-side, ButtonText 92%, transparent); --_off: radial-gradient(circle closest-side, GrayText 92%, transparent); } }\n}\n\n@layer fx.components {\n  \n  .fx-spinner[data-variant=\"morph\"] {\n    --_s: var(--fx-size-icon-lg);\n    border: 0;\n    border-radius: 0;\n    background: currentColor;\n    color: var(--fx-text-brand);\n    clip-path: polygon(50.0% 0.0%, 57.2% 4.7%, 62.9% 10.3%, 70.8% 9.1%, 79.4% 9.5%, 82.4% 17.6%, 83.8% 25.5%, 90.9% 29.2%, 97.6% 34.5%, 95.3% 42.8%, 91.7% 50.0%, 95.3% 57.2%, 97.6% 65.5%, 90.9% 70.8%, 83.8% 74.5%, 82.4% 82.4%, 79.4% 90.5%, 70.8% 90.9%, 62.9% 89.7%, 57.2% 95.3%, 50.0% 100.0%, 42.8% 95.3%, 37.1% 89.7%, 29.2% 90.9%, 20.6% 90.5%, 17.6% 82.4%, 16.2% 74.5%, 9.1% 70.8%, 2.4% 65.5%, 4.7% 57.2%, 8.3% 50.0%, 4.7% 42.8%, 2.4% 34.5%, 9.1% 29.2%, 16.2% 25.5%, 17.6% 17.6%, 20.6% 9.5%, 29.2% 9.1%, 37.1% 10.3%, 42.8% 4.7%);\n    animation: fx-spinner-morph calc(var(--fx-duration-spin) * 6) var(--fx-ease-spring) infinite;\n  }\n  .fx-spinner[data-variant=\"morph\"][data-size=\"sm\"] { --_s: var(--fx-size-icon-md); }\n  .fx-spinner[data-variant=\"morph\"][data-size=\"lg\"] { --_s: var(--fx-size-avatar-lg); }\n  .fx-spinner-shell { display: inline-grid; place-items: center; inline-size: calc(var(--_s, var(--fx-size-icon-lg)) * 1.6); block-size: calc(var(--_s, var(--fx-size-icon-lg)) * 1.6); border-radius: var(--fx-radius-circle); background: var(--fx-bg-brand-subtle); }\n  .fx-spinner-shell:has(> .fx-spinner[data-size=\"lg\"]) { --_s: var(--fx-size-avatar-lg); }\n  .fx-spinner-shell:has(> .fx-spinner[data-size=\"sm\"]) { --_s: var(--fx-size-icon-md); }\n  .fx-spinner-shell > .fx-spinner[data-variant=\"morph\"] { inline-size: var(--_s); block-size: var(--_s); }\n  @keyframes fx-spinner-morph {\n    0% { clip-path: polygon(50.0% 0.0%, 57.2% 4.7%, 62.9% 10.3%, 70.8% 9.1%, 79.4% 9.5%, 82.4% 17.6%, 83.8% 25.5%, 90.9% 29.2%, 97.6% 34.5%, 95.3% 42.8%, 91.7% 50.0%, 95.3% 57.2%, 97.6% 65.5%, 90.9% 70.8%, 83.8% 74.5%, 82.4% 82.4%, 79.4% 90.5%, 70.8% 90.9%, 62.9% 89.7%, 57.2% 95.3%, 50.0% 100.0%, 42.8% 95.3%, 37.1% 89.7%, 29.2% 90.9%, 20.6% 90.5%, 17.6% 82.4%, 16.2% 74.5%, 9.1% 70.8%, 2.4% 65.5%, 4.7% 57.2%, 8.3% 50.0%, 4.7% 42.8%, 2.4% 34.5%, 9.1% 29.2%, 16.2% 25.5%, 17.6% 17.6%, 20.6% 9.5%, 29.2% 9.1%, 37.1% 10.3%, 42.8% 4.7%); rotate: 0deg; }\n    16.67% { clip-path: polygon(50.0% 0.0%, 57.1% 5.1%, 62.2% 12.4%, 69.2% 12.4%, 78.8% 10.4%, 84.2% 15.8%, 83.6% 25.6%, 85.5% 31.9%, 94.0% 35.7%, 99.3% 42.2%, 94.6% 50.0%, 88.9% 56.2%, 90.9% 63.3%, 94.0% 72.4%, 88.7% 78.1%, 78.9% 78.9%, 73.7% 82.6%, 71.4% 91.9%, 65.4% 97.3%, 56.9% 93.3%, 50.0% 89.3%, 43.1% 93.3%, 34.6% 97.3%, 28.6% 91.9%, 26.3% 82.6%, 21.1% 78.9%, 11.3% 78.1%, 6.0% 72.4%, 9.1% 63.3%, 11.1% 56.2%, 5.4% 50.0%, 0.7% 42.2%, 6.0% 35.7%, 14.5% 31.9%, 16.4% 25.6%, 15.8% 15.8%, 21.2% 10.4%, 30.8% 12.4%, 37.8% 12.4%, 42.9% 5.1%); rotate: 180deg; }\n    33.33% { clip-path: polygon(50.0% 0.0%, 57.5% 2.4%, 63.6% 8.3%, 67.9% 14.8%, 72.2% 19.5%, 77.9% 22.1%, 85.5% 24.2%, 92.9% 28.1%, 97.6% 34.5%, 97.6% 42.5%, 93.9% 50.0%, 89.0% 56.2%, 85.9% 61.7%, 85.2% 67.9%, 85.5% 75.8%, 84.1% 84.1%, 79.4% 90.5%, 71.9% 92.9%, 63.6% 91.7%, 56.2% 89.0%, 50.0% 87.7%, 43.8% 89.0%, 36.4% 91.7%, 28.1% 92.9%, 20.6% 90.5%, 15.9% 84.1%, 14.5% 75.8%, 14.8% 67.9%, 14.1% 61.7%, 11.0% 56.2%, 6.1% 50.0%, 2.4% 42.5%, 2.4% 34.5%, 7.1% 28.1%, 14.5% 24.2%, 22.1% 22.1%, 27.8% 19.5%, 32.1% 14.8%, 36.4% 8.3%, 42.5% 2.4%); rotate: 360deg; }\n    50% { clip-path: polygon(50.0% 19.0%, 54.9% 19.1%, 59.9% 19.6%, 65.1% 20.4%, 70.5% 21.7%, 76.3% 23.7%, 82.5% 26.4%, 88.6% 30.3%, 94.3% 35.6%, 98.4% 42.3%, 100.0% 50.0%, 98.4% 57.7%, 94.3% 64.4%, 88.6% 69.7%, 82.5% 73.6%, 76.3% 76.3%, 70.5% 78.3%, 65.1% 79.6%, 59.9% 80.4%, 54.9% 80.9%, 50.0% 81.0%, 45.1% 80.9%, 40.1% 80.4%, 34.9% 79.6%, 29.5% 78.3%, 23.7% 76.3%, 17.5% 73.6%, 11.4% 69.7%, 5.7% 64.4%, 1.6% 57.7%, 0.0% 50.0%, 1.6% 42.3%, 5.7% 35.6%, 11.4% 30.3%, 17.5% 26.4%, 23.7% 23.7%, 29.5% 21.7%, 34.9% 20.4%, 40.1% 19.6%, 45.1% 19.1%); rotate: 540deg; }\n    66.67% { clip-path: polygon(50.0% 0.0%, 57.4% 3.1%, 63.4% 8.8%, 69.7% 11.4%, 77.9% 11.6%, 85.4% 14.6%, 88.4% 22.1%, 88.6% 30.3%, 91.2% 36.6%, 96.9% 42.6%, 100.0% 50.0%, 96.9% 57.4%, 91.2% 63.4%, 88.6% 69.7%, 88.4% 77.9%, 85.4% 85.4%, 77.9% 88.4%, 69.7% 88.6%, 63.4% 91.2%, 57.4% 96.9%, 50.0% 100.0%, 42.6% 96.9%, 36.6% 91.2%, 30.3% 88.6%, 22.1% 88.4%, 14.6% 85.4%, 11.6% 77.9%, 11.4% 69.7%, 8.8% 63.4%, 3.1% 57.4%, 0.0% 50.0%, 3.1% 42.6%, 8.8% 36.6%, 11.4% 30.3%, 11.6% 22.1%, 14.6% 14.6%, 22.1% 11.6%, 30.3% 11.4%, 36.6% 8.8%, 42.6% 3.1%); rotate: 720deg; }\n    83.33% { clip-path: polygon(50.0% 0.0%, 57.6% 1.9%, 64.0% 7.0%, 68.6% 13.5%, 72.1% 19.6%, 75.6% 24.4%, 80.4% 27.9%, 86.5% 31.4%, 93.0% 36.0%, 98.1% 42.4%, 100.0% 50.0%, 98.1% 57.6%, 93.0% 64.0%, 86.5% 68.6%, 80.4% 72.1%, 75.6% 75.6%, 72.1% 80.4%, 68.6% 86.5%, 64.0% 93.0%, 57.6% 98.1%, 50.0% 100.0%, 42.4% 98.1%, 36.0% 93.0%, 31.4% 86.5%, 27.9% 80.4%, 24.4% 75.6%, 19.6% 72.1%, 13.5% 68.6%, 7.0% 64.0%, 1.9% 57.6%, 0.0% 50.0%, 1.9% 42.4%, 7.0% 36.0%, 13.5% 31.4%, 19.6% 27.9%, 24.4% 24.4%, 27.9% 19.6%, 31.4% 13.5%, 36.0% 7.0%, 42.4% 1.9%); rotate: 900deg; }\n    100% { clip-path: polygon(50.0% 0.0%, 57.2% 4.7%, 62.9% 10.3%, 70.8% 9.1%, 79.4% 9.5%, 82.4% 17.6%, 83.8% 25.5%, 90.9% 29.2%, 97.6% 34.5%, 95.3% 42.8%, 91.7% 50.0%, 95.3% 57.2%, 97.6% 65.5%, 90.9% 70.8%, 83.8% 74.5%, 82.4% 82.4%, 79.4% 90.5%, 70.8% 90.9%, 62.9% 89.7%, 57.2% 95.3%, 50.0% 100.0%, 42.8% 95.3%, 37.1% 89.7%, 29.2% 90.9%, 20.6% 90.5%, 17.6% 82.4%, 16.2% 74.5%, 9.1% 70.8%, 2.4% 65.5%, 4.7% 57.2%, 8.3% 50.0%, 4.7% 42.8%, 2.4% 34.5%, 9.1% 29.2%, 16.2% 25.5%, 17.6% 17.6%, 20.6% 9.5%, 29.2% 9.1%, 37.1% 10.3%, 42.8% 4.7%); rotate: 1080deg; }\n  }\n  @media (prefers-reduced-motion: reduce) { .fx-spinner[data-variant=\"morph\"] { animation: none; } }\n  [data-fx-motion=\"none\"] .fx-spinner[data-variant=\"morph\"] { animation: none; }\n  @media (forced-colors: active) { .fx-spinner[data-variant=\"morph\"] { background: ButtonText; forced-color-adjust: none; } }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<span class=\"fx-spinner\" role=\"status\" aria-label=\"Yuklanmoqda\"></span>\n<span class=\"fx-spinner\" data-size=\"lg\" role=\"status\" aria-label=\"Hisobot tayyorlanmoqda\"></span>\n<span class=\"fx-spinner-text\" role=\"status\"><span class=\"fx-spinner\" data-variant=\"dots\" aria-hidden=\"true\"></span>Saqlanmoqda…</span>\n<span class=\"fx-spinner-text\" role=\"status\" style=\"margin-block-start:var(--fx-space-4)\"><span class=\"fx-spinner\" data-variant=\"morph\" aria-hidden=\"true\"></span>Hisobot yiğilmoqda…</span>\n<span class=\"fx-spinner-shell\" role=\"status\" aria-label=\"AI javob tayyorlamoqda\"><span class=\"fx-spinner\" data-variant=\"morph\" data-size=\"lg\" aria-hidden=\"true\"></span></span>",
+    "dont": [
+      "Tuzilmasi ma'lum sahifaga spinner qöymang — skelet.",
+      "Brend logotipini aylantirmang."
+    ],
+    "a11y": "role=\"status\" + aria-label.",
+    "qisqa": "Ma'lumot yuklanayotgani yoki amal hali tugamaganini harakatlanuvçi belgi bilan bildiradi.",
+    "category": "feedback",
+    "layer": "molecule",
+    "implementation": "css",
+    "whenToUse": [
+      "Qisqa, tuzilmasi noma'lum kutiş."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Sahifa yoki röyxat yuklanişi",
+        "use": "skeleton"
+      },
+      {
+        "text": "Tugma bosilgandan keyingi kutiş",
+        "use": "button"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-spinner",
+        "required": true
+      },
+      {
+        "part": "text",
+        "selector": ".fx-spinner-text"
+      },
+      {
+        "part": "shell",
+        "selector": ".fx-spinner-shell"
+      }
+    ],
+    "options": {
+      "size": {
+        "attr": "data-size",
+        "default": "md",
+        "values": [
+          {
+            "value": "sm"
+          },
+          {
+            "value": "md"
+          },
+          {
+            "value": "lg"
+          }
+        ]
+      },
+      "variant": {
+        "attr": "data-variant",
+        "default": null,
+        "values": [
+          {
+            "value": "dots"
+          },
+          {
+            "value": "morph",
+            "note": "Şakl morfli (4.43)"
+          }
+        ]
+      }
+    },
+    "states": [],
+    "accessibility": {
+      "role": "status",
+      "keyboard": []
+    },
+    "tokens": [
+      "--fx-bg-brand-subtle",
+      "--fx-border-width-focus",
+      "--fx-duration-pulse",
+      "--fx-duration-spin",
+      "--fx-ease-spring",
+      "--fx-ease-standard",
+      "--fx-font-size-sm",
+      "--fx-radius-circle",
+      "--fx-size-avatar-lg",
+      "--fx-size-avatar-md",
+      "--fx-size-icon-lg",
+      "--fx-size-icon-md",
+      "--fx-size-icon-sm",
+      "--fx-space-2",
+      "--fx-text-brand",
+      "--fx-text-secondary"
+    ],
+    "since": "0.10.0",
+    "updated": "0.29.0",
+    "changes": [
+      {
+        "version": "0.29.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Şakl morfli yuklaniş belgisi (4.43): data-variant=\"morph\" — 6 şakl bir-biriga oqib ötadi va prujina bilan aylanadi; .fx-spinner-shell — doira fon içida."
+          }
+        ]
+      },
+      {
+        "version": "0.10.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Spinner — neytral aylana, matn rangida, 3 ölçam"
+          }
+        ]
+      }
+    ]
+  }
+}

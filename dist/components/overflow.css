@@ -1,0 +1,12 @@
+@layer fx.components {
+  
+  .fx-overflow { display: flex; flex-wrap: wrap; align-items: center; gap: var(--fx-space-2); min-inline-size: 0; }
+  .fx-overflow[data-fx-overflow]:not([data-expanded]) { flex-wrap: nowrap; overflow: hidden; }
+  .fx-overflow > [hidden] { display: none; }
+  .fx-overflow__more { flex: none; display: inline-flex; align-items: center; block-size: calc(var(--fx-control-h-sm) - var(--fx-space-2)); padding-inline: var(--fx-space-2); border: var(--fx-border-width-default) solid var(--fx-border-color-default); border-radius: var(--fx-radius-badge); background: var(--fx-bg-surface); color: var(--fx-text-secondary); font: inherit; font-size: var(--fx-font-size-xs); font-variant-numeric: tabular-nums; cursor: pointer; }
+  .fx-overflow__more:hover { background: var(--fx-bg-subtle); color: var(--fx-text-primary); }
+  .fx-overflow__more:active { background: var(--fx-bg-muted); }
+  .fx-overflow__more:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-default); }
+  .fx-overflow__more[hidden] { display: none; }
+  .fx-overflow > :not(.fx-overflow__more) { flex: none; }
+}

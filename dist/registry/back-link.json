@@ -1,0 +1,100 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "back-link",
+  "type": "registry:style",
+  "title": "Orqaga havolasi",
+  "description": "Ota sahifaga qaytiş havolasi (#89): chevron + qisqa nom. Brauzerning «orqaga»si emas — doim aniq ota sahifaga. RTL'da chevron oğadi.",
+  "files": [
+    {
+      "path": "foxui/back-link.css",
+      "type": "registry:file",
+      "target": "foxui/back-link.css",
+      "content": "@layer fx.components {\n  \n  .fx-back-link { position: relative; display: inline-flex; align-items: center; gap: var(--fx-space-1); border-radius: var(--fx-radius-badge); color: var(--fx-text-secondary); font-size: var(--fx-font-size-sm); font-weight: var(--fx-font-weight-medium); text-decoration: none; transition: color var(--fx-motion-fast) var(--fx-ease-standard); }\n  .fx-back-link::before { content: \"\"; flex: none; inline-size: var(--fx-size-icon-sm); block-size: var(--fx-size-icon-sm); background: currentColor; mask: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M10 3 5 8l5 5' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E\") center / contain no-repeat; transition: translate var(--fx-motion-base) var(--fx-ease-standard); }\n  .fx-back-link::after { content: \"\"; position: absolute; inset: calc(var(--fx-space-1) * -1) 0; }\n  .fx-back-link:hover { color: var(--fx-text-primary); }\n  .fx-back-link:hover::before { translate: calc(var(--fx-space-1) * -0.5) 0; }\n  .fx-back-link:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); }\n  .fx-back-link:dir(rtl)::before { scale: -1 1; }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<a class=\"fx-back-link\" href=\"#\">Barça arizalar</a>",
+    "dont": [
+      "Matnga «Orqaga» deb yozmang — ota sahifa nomini yozing («Barça arizalar»).",
+      "history.back() uchun ishlatmang — haqiqiy havola."
+    ],
+    "a11y": "Oddiy <a href>; chevron bezak (CSS mask), ekran öquvçi faqat matnni öqiydi.",
+    "qisqa": "Foydalanuvçini joriy sahifa joylaşgan bölimga qaytaradigan havola.",
+    "category": "navigation",
+    "layer": "primitive",
+    "implementation": "css",
+    "whenToUse": [
+      "Tafsilot sahifasidan röyxatga qaytiş."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Sahifaning töliq yöli",
+        "use": "breadcrumbs"
+      },
+      {
+        "text": "Matn içidagi havola",
+        "use": "link"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-back-link",
+        "required": true
+      }
+    ],
+    "options": {},
+    "states": [
+      {
+        "name": "hover",
+        "trigger": "interaction",
+        "selector": ":hover"
+      },
+      {
+        "name": "focus",
+        "trigger": "interaction",
+        "selector": ":focus-visible"
+      }
+    ],
+    "accessibility": {
+      "apg": "link",
+      "role": "link",
+      "keyboard": [
+        {
+          "keys": "Enter",
+          "action": "Ota sahifaga ötadi"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-border-color-focus",
+      "--fx-border-width-focus",
+      "--fx-ease-standard",
+      "--fx-font-size-sm",
+      "--fx-font-weight-medium",
+      "--fx-motion-base",
+      "--fx-motion-fast",
+      "--fx-radius-badge",
+      "--fx-size-icon-sm",
+      "--fx-space-1",
+      "--fx-text-primary",
+      "--fx-text-secondary"
+    ],
+    "since": "0.23.0",
+    "updated": "0.23.0",
+    "changes": [
+      {
+        "version": "0.23.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Orqaga havolasi"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "quote",
+  "type": "registry:style",
+  "title": "Iqtibos",
+  "description": "Iqtibos va muallifi: çap çiziqli (standart) yoki katta fikr-mulohaza körinişi. <figure> içida <blockquote> va <figcaption> (<cite> bilan).",
+  "files": [
+    {
+      "path": "foxui/quote.css",
+      "type": "registry:file",
+      "target": "foxui/quote.css",
+      "content": "@layer fx.components {\n  \n  .fx-quote { display: grid; gap: var(--fx-space-3); margin: 0; padding-inline-start: var(--fx-space-4); border-inline-start: var(--fx-border-width-focus) solid var(--fx-border-color-strong); }\n  .fx-quote > blockquote { margin: 0; color: var(--fx-text-primary); font-size: var(--fx-font-size-md); line-height: 1.6; text-wrap: pretty; }\n  .fx-quote > figcaption { display: flex; align-items: center; gap: var(--fx-space-2); color: var(--fx-text-secondary); font-size: var(--fx-font-size-sm); }\n  .fx-quote cite { font-style: normal; font-weight: var(--fx-font-weight-medium); color: var(--fx-text-primary); }\n  \n  .fx-quote[data-size=\"lg\"] { padding-inline-start: 0; border-inline-start: 0; gap: var(--fx-space-4); }\n  .fx-quote[data-size=\"lg\"] > blockquote { font-family: var(--fx-font-family-display); font-size-adjust: var(--fx-font-adjust-display); font-size: var(--fx-font-size-xl); line-height: 1.4; }\n  \n  .fx-quote[data-variant=\"aside\"] { gap: var(--fx-space-2); padding: var(--fx-space-4); border: var(--fx-border-width-default) solid var(--fx-border-color-surface); border-inline-start: var(--fx-border-width-focus) solid var(--fx-text-brand); border-radius: var(--fx-radius-surface); background: var(--fx-bg-surface); transition: opacity var(--fx-duration-fast) var(--fx-ease-standard); }\n  .fx-quote[data-variant=\"aside\"][data-state=\"out\"] { opacity: 0; }\n  .fx-quote[data-variant=\"aside\"] > blockquote { font-size: var(--fx-font-size-sm); line-height: var(--fx-line-height-normal); }\n  .fx-quote[data-variant=\"aside\"] > blockquote p { margin: 0; }\n  .fx-quote__nom { color: var(--fx-text-brand); font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-semibold); letter-spacing: 0.04em; text-transform: uppercase; }\n  .fx-quote > .fx-quote__nom { order: -1; }\n  .fx-quote__next { justify-self: start; }\n  \n  .fx-quote[data-variant=\"aside\"] { position: relative; overflow: hidden; }\n  .fx-quote[data-variant=\"aside\"]::after { content: \"\"; position: absolute; inset: auto 0 0 0; block-size: var(--fx-border-width-focus); background: var(--fx-text-brand); transform: scaleX(0); transform-origin: left center; pointer-events: none; }\n  .fx-quote[data-yuryapti]::after { animation: fx-quote-chiziq var(--_quote-dur, 6s) linear forwards; }\n  .fx-quote[data-toxtagan]::after { animation-play-state: paused; }\n  @keyframes fx-quote-chiziq { to { transform: scaleX(1); } }\n  .fx-quote__pause { justify-self: start; }\n  .fx-quote__pause[aria-pressed=\"true\"] .fx-quote__i-pauza, .fx-quote__pause:not([aria-pressed=\"true\"]) .fx-quote__i-davom { display: none; }\n  @media (prefers-reduced-motion: reduce) { .fx-quote[data-variant=\"aside\"] { transition: none; } .fx-quote[data-variant=\"aside\"]::after { display: none; } }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<figure class=\"fx-quote\">\n  <blockquote><p>Dizayn tizimi bir joyda özgardi — hamma sahifada yangilandi.</p></blockquote>\n  <figcaption><cite>Dilnoza Karimova</cite> · NomLab dizayneri</figcaption>\n</figure>\n<figure class=\"fx-quote\" data-size=\"lg\">\n  <blockquote><p>Yangilanişni bir buyruq bilan oldik, sayt buzilmadi.</p></blockquote>\n  <figcaption><cite>Jasur Aliyev</cite> · dasturçi</figcaption>\n</figure>\n<!-- Çekka iqtibos: har oçilişda navbatdagisi; data-interval (≥ 4 s) — joyida almaşadi, progress çizig'i bilan; pauza tugmasi, fokusda va ekrandan çiqqanda töxtaydi -->\n<figure class=\"fx-quote\" data-variant=\"aside\" data-fx-quote=\"namuna\" data-interval=\"4.5\" style=\"max-inline-size:20rem\">\n  <p class=\"fx-quote__nom\">Tamoyilimiz</p>\n  <blockquote><p>Yaxşi tizim bir joyda özgaradi — hamma joyda yangilanadi.</p></blockquote>\n  <figcaption><cite>FoxUI</cite></figcaption>\n  <template data-quote-variants><div data-quote-item><blockquote><p>Yaxşi tizim bir joyda özgaradi — hamma joyda yangilanadi.</p></blockquote><figcaption><cite>FoxUI</cite></figcaption></div><div data-quote-item><blockquote><p>Oddiy qiling, lekin soddalaştirmang.</p></blockquote><figcaption><cite>Dizayn tamoyili</cite></figcaption></div><div data-quote-item><blockquote><p>Kam narsa — köproq ma'no.</p></blockquote><figcaption><cite>Dizayn tamoyili</cite></figcaption></div></template>\n  <button class=\"fx-btn fx-quote__pause\" type=\"button\" data-variant=\"ghost\" data-size=\"sm\" data-shape=\"icon\" data-quote-pause aria-pressed=\"false\" aria-label=\"Avtomatik almaşişni töxtatiş\"><svg class=\"fx-quote__i-pauza\" viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-pause\"/></svg><svg class=\"fx-quote__i-davom\" viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-play\"/></svg></button>\n</figure>",
+    "dont": [
+      "Iqtibosni muallifsiz qoldirmang — kim aytganini körsating.",
+      "Eslatma yoki ogohlantiriş uçun işlatmang.",
+      "data-interval bilan pauza tugmasini ([data-quote-pause]) qöying — avto almaşişni töxtatiş imkoni şart (WCAG 2.2.2)."
+    ],
+    "a11y": "<figure> + <blockquote> + <figcaption>; muallif nomi <cite> içida.",
+    "qisqa": "Iqtibosni asosiy matndan ajratib körsatadi va kim aytganini yonida yozadi.",
+    "category": "display",
+    "layer": "molecule",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Boşqa manbadan olingan gap yoki mijoz fikri."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Eslatma yoki ogohlantiriş",
+        "use": "alert"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-quote",
+        "required": true
+      },
+      {
+        "part": "text",
+        "selector": ".fx-quote > blockquote",
+        "required": true
+      },
+      {
+        "part": "caption",
+        "selector": ".fx-quote > figcaption"
+      },
+      {
+        "part": "label",
+        "selector": ".fx-quote__nom"
+      },
+      {
+        "part": "next",
+        "selector": ".fx-quote__next"
+      },
+      {
+        "part": "pause",
+        "selector": ".fx-quote__pause"
+      }
+    ],
+    "options": {
+      "size": {
+        "attr": "data-size",
+        "default": "md",
+        "values": [
+          {
+            "value": "md"
+          },
+          {
+            "value": "lg"
+          }
+        ]
+      },
+      "variant": {
+        "attr": "data-variant",
+        "values": [
+          {
+            "value": "aside",
+            "note": "Çekka iqtibos kartasi — nom, matn, muallif; data-fx-quote bilan aylanadi"
+          }
+        ]
+      }
+    },
+    "states": [],
+    "accessibility": {
+      "keyboard": []
+    },
+    "tokens": [
+      "--fx-bg-surface",
+      "--fx-border-color-strong",
+      "--fx-border-color-surface",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-duration-fast",
+      "--fx-ease-standard",
+      "--fx-font-adjust-display",
+      "--fx-font-family-display",
+      "--fx-font-size-md",
+      "--fx-font-size-sm",
+      "--fx-font-size-xl",
+      "--fx-font-size-xs",
+      "--fx-font-weight-medium",
+      "--fx-font-weight-semibold",
+      "--fx-line-height-normal",
+      "--fx-radius-surface",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-text-brand",
+      "--fx-text-primary",
+      "--fx-text-secondary"
+    ],
+    "since": "0.22.0",
+    "updated": "0.129.0",
+    "changes": [
+      {
+        "version": "0.129.0",
+        "date": "2026-10-31",
+        "items": [
+          {
+            "type": "improved",
+            "text": "fx-quote avto almaşişi (Ustoz: «o'zi o'tib tursa zo'r, ulgurgan o'qib qoladi»): data-interval endi kamida 4 soniya (4,5 — ma'qul), pastda progress çizig'i, «Keyingisi» örniga pauza tugmasi [data-quote-pause] (WCAG 2.2.2); ekrandan çiqsa yoki tab yaşirin bölsa — töxtaydi; siçqonça ustida töxtamaydi, klaviatura fokusida — töxtaydi; reduced-motion'da almaşmaydi. Eski data-quote-next ham işlaydi."
+          }
+        ]
+      },
+      {
+        "version": "0.122.0",
+        "date": "2026-10-31",
+        "items": [
+          {
+            "type": "new",
+            "text": "fx-quote data-variant=\"aside\" + xulq (data-fx-quote): çekkadagi iqtibos kartasi — variantlar sahifadagi <template> içida, har oçilişda navbatdagisi (aralaştirilgan navbat, hammasi körilgaç qaytadan). data-interval — joyida almaşadi (kamida 6 soniya), siçqonça yoki fokusda töxtaydi, «Keyingisi» bosilsa avto almaşiş töxtaydi, reduced-motion'da almaşmaydi. Manbaa naqşi otaga ko'tarildi — ikkinçi loyiha so'radi (Tojir)."
+          }
+        ]
+      },
+      {
+        "version": "0.22.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Iqtibos: çiziqli va katta fikr körinişi"
+          }
+        ]
+      }
+    ]
+  }
+}

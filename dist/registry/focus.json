@@ -1,0 +1,185 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "focus",
+  "type": "registry:style",
+  "title": "Fokus, holat qatlami va kontrast",
+  "description": "Özaro ta'sir poydevori. Fokus halqasi oilasi (4.10): taşqi (standart), içki (data-ring=\"inset\" — qirqiladigan konteyner, jadval katagi), ikki qavatli halo (rangli/qoronği fonda ham körinadi) va contrast (halqa matn rangida — brend banner, rels ustida); bitta elementga fx-focus-ring yoki butun blokka fx-focus-scope. Holat qatlami (4.17): fx-state — yuzada bitta qoplama, hover 8 % · fokus 10 % · bosiş 10 % · sudraş 16 %, rangi matn rangidan (har mavzu va fonda özi töğri). Yuqori kontrast (4.15): prefers-contrast: more yoki data-fx-contrast=\"more\" — çegaralar va xira matn töqlaşadi, fokus halqasi qalinlaşadi, havolalar tagiga çiziladi.",
+  "files": [
+    {
+      "path": "foxui/focus.css",
+      "type": "registry:file",
+      "target": "foxui/focus.css",
+      "content": "@layer fx.components {\n  \n  :root, [data-fx-scheme], [data-fx-theme] {\n    --fx-focus-offset: var(--fx-border-width-focus);\n    --fx-focus-inset: calc(var(--fx-border-width-focus) * -1);\n    --fx-focus-halo: 0 0 0 var(--fx-border-width-focus) var(--fx-bg-surface);\n  }\n  \n  .fx-focus-ring:focus-visible,\n  .fx-focus-scope :focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-focus-offset); }\n  .fx-focus-ring[data-ring=\"inset\"]:focus-visible,\n  .fx-focus-scope[data-ring=\"inset\"] :focus-visible { outline-offset: var(--fx-focus-inset); }\n  .fx-focus-ring[data-ring=\"halo\"]:focus-visible,\n  .fx-focus-scope[data-ring=\"halo\"] :focus-visible { box-shadow: var(--fx-focus-halo); }\n  \n  .fx-focus-ring[data-ring=\"contrast\"]:focus-visible,\n  .fx-focus-scope[data-ring=\"contrast\"] :focus-visible { outline-color: currentColor; box-shadow: var(--fx-focus-halo); }\n\n  \n  :root {\n    --fx-state-hover: 8%;\n    --fx-state-focus: 10%;\n    --fx-state-press: 10%;\n    --fx-state-drag: 16%;\n  }\n  .fx-state { position: relative; isolation: isolate; }\n  .fx-state:not([aria-busy=\"true\"])::after {\n    content: \"\";\n    position: absolute;\n    inset: 0;\n    border-radius: inherit;\n    background: currentColor;\n    opacity: 0;\n    pointer-events: none;\n    transition: opacity var(--fx-motion-fast) var(--fx-ease-standard);\n  }\n  .fx-state:hover::after { opacity: var(--fx-state-hover); }\n  .fx-state:focus-visible::after { opacity: var(--fx-state-focus); }\n  .fx-state:active::after { opacity: var(--fx-state-press); }\n  .fx-state:is([data-dragging], [aria-grabbed=\"true\"])::after { opacity: var(--fx-state-drag); }\n  .fx-state[data-state-layer=\"selected\"]::after,\n  .fx-state[aria-selected=\"true\"]::after,\n  .fx-state[aria-current]:not([aria-current=\"false\"])::after { opacity: var(--fx-state-focus); }\n  .fx-state:is(:disabled, [aria-disabled=\"true\"])::after { opacity: 0; }\n  .fx-state[data-state-layer=\"brand\"]::after { background: var(--fx-text-brand); }\n  @media (forced-colors: active) { .fx-state::after { display: none; } }\n\n  \n  [data-fx-contrast=\"more\"] {\n    --fx-text-secondary: light-dark(var(--fx-color-neutral-800), var(--fx-color-neutral-200));\n    --fx-text-tertiary: light-dark(var(--fx-color-neutral-700), var(--fx-color-neutral-300));\n    --fx-border-color-default: light-dark(var(--fx-color-neutral-500), var(--fx-color-neutral-500));\n    --fx-border-color-strong: light-dark(var(--fx-color-neutral-700), var(--fx-color-neutral-300));\n    --fx-border-color-surface: color-mix(in oklab, var(--fx-border-color-default) calc(max(var(--fx-knob-outline), 0.5) * 100%), transparent);\n    --fx-border-color-field: var(--fx-border-color-strong);\n    --fx-border-width-focus: calc(var(--fx-border-width-default) * 3);\n  }\n  @media (prefers-contrast: more) {\n    :root:not([data-fx-contrast=\"normal\"]) {\n      --fx-text-secondary: light-dark(var(--fx-color-neutral-800), var(--fx-color-neutral-200));\n      --fx-text-tertiary: light-dark(var(--fx-color-neutral-700), var(--fx-color-neutral-300));\n      --fx-border-color-default: light-dark(var(--fx-color-neutral-500), var(--fx-color-neutral-500));\n      --fx-border-color-strong: light-dark(var(--fx-color-neutral-700), var(--fx-color-neutral-300));\n      --fx-border-color-surface: color-mix(in oklab, var(--fx-border-color-default) calc(max(var(--fx-knob-outline), 0.5) * 100%), transparent);\n      --fx-border-color-field: var(--fx-border-color-strong);\n      --fx-border-width-focus: calc(var(--fx-border-width-default) * 3);\n    }\n  }\n  \n  [data-fx-contrast=\"more\"] :is(a, .fx-link):not(.fx-btn, .fx-chip, .fx-chip__remove, [role=\"tab\"], [role=\"menuitem\"]) { text-decoration-line: underline; }\n  @media (prefers-contrast: more) {\n    :root:not([data-fx-contrast=\"normal\"]) :is(a, .fx-link):not(.fx-btn, .fx-chip, .fx-chip__remove, [role=\"tab\"], [role=\"menuitem\"]) { text-decoration-line: underline; }\n  }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div class=\"fx-cluster\" data-gap=\"3\">\n  <button class=\"fx-btn fx-focus-ring\">Taşqi halqa</button>\n  <button class=\"fx-btn fx-focus-ring\" data-ring=\"inset\">Içki halqa</button>\n  <button class=\"fx-btn fx-focus-ring\" data-ring=\"halo\" data-variant=\"primary\">Halo</button>\n</div>\n<div class=\"fx-focus-scope\" data-ring=\"contrast\" style=\"margin-block-start: var(--fx-space-4); padding: var(--fx-space-4); border-radius: var(--fx-radius-surface); background: var(--fx-bg-brand-solid); color: var(--fx-text-on-brand)\">\n  Tarifingiz 3 kundan keyin tugaydi. <a href=\"#\" style=\"color: inherit\">Uzaytiriş</a>\n</div>\n<ul class=\"fx-list\" style=\"margin-block-start: var(--fx-space-4)\">\n  <li><a class=\"fx-list__link fx-state\" href=\"#\">Dilnoza Rahimova — 3 ta oçiq bitim</a></li>\n  <li><a class=\"fx-list__link fx-state\" href=\"#\" aria-current=\"page\">Sardor Toʻxtayev — qönğiroq kutilmoqda</a></li>\n  <li><a class=\"fx-list__link fx-state\" href=\"#\" data-state-layer=\"brand\">Ğayrat Olimov — yangi mijoz</a></li>\n</ul>\n<section data-fx-contrast=\"more\" style=\"margin-block-start: var(--fx-space-4)\">\n  <p class=\"fx-text\" data-tone=\"tertiary\">Yuqori kontrast: xira matn töqlaşgan, <a class=\"fx-link\" href=\"#\">havola</a> tagiga çizilgan.</p>\n  <input class=\"fx-input\" placeholder=\"Mijoz ismi\" aria-label=\"Mijoz ismi\">\n</section>",
+    "dont": [
+      "outline: none qoʻyib fokusni yashirmang — halqa turini (data-ring) almashtiring.",
+      "Holat qatlami rangini qölda tanlamang — u matn rangidan oladi; brend tusi kerak bölsa data-state-layer=\"brand\".",
+      "Holatni faqat qoplama bilan bildirmang: tanlangan bandda aria-selected / aria-current ham bölsin.",
+      "Kontrast rejimini «qoronği rejim» bilan almaştirmang — ular alohida öqlar."
+    ],
+    "a11y": "Fokus körinişi WCAG 2.4.7 / 2.4.11: halqa 2 px (kontrast rejimida 3 px), halo rangli fonda ham 3:1 dan yuqori. Holat qatlami pointer-events: none — bosişga xalaqit bermaydi; forced-colors'da öçadi (tizim özi çizadi). prefers-contrast: more avtomatik qöllanadi.",
+    "qisqa": "Klaviatura bilan tanlangan tugma yoki maydonni ajratadi va uning holatini körinarli qiladi.",
+    "category": "action",
+    "layer": "primitive",
+    "implementation": "css",
+    "whenToUse": [
+      "Yangi interaktiv yuza (röyxat bandi, karta, chip) — hover/bosiş rangini tanlaş örniga fx-state.",
+      "Rangli yoki rasmli fon ustidagi tugma va havolalar — data-ring=\"halo\" yoki \"contrast\".",
+      "Mijoz loyihasida «yuqori kontrast» sozlamasi — data-fx-contrast."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Tugmaning öz hover rangi yetarli",
+        "use": "button"
+      },
+      {
+        "text": "Tanlov guruhi (bir neçtadan biri)",
+        "use": "togglegroup"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "ring",
+        "selector": ".fx-focus-ring",
+        "required": true
+      },
+      {
+        "part": "scope",
+        "selector": ".fx-focus-scope"
+      },
+      {
+        "part": "state-layer",
+        "selector": ".fx-state"
+      }
+    ],
+    "options": {
+      "ring": {
+        "attr": "data-ring",
+        "default": "outside",
+        "values": [
+          {
+            "value": "outside"
+          },
+          {
+            "value": "inset"
+          },
+          {
+            "value": "halo"
+          },
+          {
+            "value": "contrast"
+          }
+        ]
+      },
+      "stateLayer": {
+        "attr": "data-state-layer",
+        "selector": ".fx-state",
+        "default": "current",
+        "values": [
+          {
+            "value": "current",
+            "note": "matn rangi"
+          },
+          {
+            "value": "brand"
+          },
+          {
+            "value": "selected",
+            "note": "doimiy tanlangan qoplama"
+          }
+        ]
+      },
+      "contrast": {
+        "attr": "data-fx-contrast",
+        "default": "system",
+        "values": [
+          {
+            "value": "system",
+            "note": "prefers-contrast"
+          },
+          {
+            "value": "more"
+          },
+          {
+            "value": "normal",
+            "note": "tizim sozlamasini bekor qiladi"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "hover",
+        "trigger": "interaction",
+        "selector": ":hover"
+      },
+      {
+        "name": "focus",
+        "trigger": "interaction",
+        "selector": ":focus-visible"
+      },
+      {
+        "name": "pressed",
+        "trigger": "interaction",
+        "selector": ":active"
+      },
+      {
+        "name": "dragged",
+        "trigger": "attribute",
+        "selector": "[data-dragging]"
+      },
+      {
+        "name": "disabled",
+        "trigger": "attribute",
+        "selector": ":disabled, [aria-disabled=\"true\"]"
+      }
+    ],
+    "accessibility": {
+      "role": "none",
+      "keyboard": []
+    },
+    "tokens": [
+      "--fx-bg-surface",
+      "--fx-border-color-default",
+      "--fx-border-color-focus",
+      "--fx-border-color-strong",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-color-neutral-200",
+      "--fx-color-neutral-300",
+      "--fx-color-neutral-500",
+      "--fx-color-neutral-700",
+      "--fx-color-neutral-800",
+      "--fx-ease-standard",
+      "--fx-focus-halo",
+      "--fx-focus-inset",
+      "--fx-focus-offset",
+      "--fx-knob-outline",
+      "--fx-motion-fast",
+      "--fx-state-drag",
+      "--fx-state-focus",
+      "--fx-state-hover",
+      "--fx-state-press",
+      "--fx-text-brand"
+    ],
+    "since": "0.28.0",
+    "updated": "0.28.0",
+    "changes": [
+      {
+        "version": "0.28.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "new",
+            "text": "Fokus halqasi oilasi (taşqi, içki, halo, contrast), holat qatlami fx-state, yuqori kontrast rejimi (prefers-contrast, data-fx-contrast)"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,172 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "review",
+  "type": "registry:style",
+  "title": "Javoblarni tekşiring",
+  "description": "Yuborişdan oldingi xulosa sahifasi (naqş, GOV.UK «Check answers»): bölimlar böyiça «savol — javob — Özgartiriş» qatorlari; töldirilmagan majburiy javob «! Kiritilmagan» va «Kiritiş» havolasi bilan ajraladi; oxirida tasdiq va «Yuboriş». Uzun formalar, arizalar, buyurtmalar uçun.",
+  "files": [
+    {
+      "path": "foxui/review.css",
+      "type": "registry:file",
+      "target": "foxui/review.css",
+      "content": "@layer fx.components {\n  \n  .fx-review { display: grid; gap: var(--fx-space-8); max-inline-size: calc(var(--fx-dialog-width) * 1.8); color: var(--fx-text-primary); }\n  .fx-review__title { margin: 0; font-size: var(--fx-font-size-xl); font-weight: var(--fx-font-weight-semibold); }\n  .fx-review__section { display: grid; gap: var(--fx-space-2); }\n  .fx-review__head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--fx-space-3); }\n  .fx-review__heading { margin: 0; font-size: var(--fx-font-size-md); font-weight: var(--fx-font-weight-semibold); }\n  .fx-review__list { margin: 0; border-block-start: var(--fx-border-width-default) solid var(--fx-border-color-default); }\n  .fx-review__row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr) auto; gap: var(--fx-space-1) var(--fx-space-4); align-items: baseline; padding-block: var(--fx-space-3); border-block-end: var(--fx-border-width-default) solid var(--fx-border-color-default); font-size: var(--fx-font-size-sm); }\n  .fx-review__key { margin: 0; color: var(--fx-text-secondary); font-weight: var(--fx-font-weight-medium); }\n  .fx-review__value { margin: 0; overflow-wrap: anywhere; white-space: pre-line; }\n  .fx-review__value > ul { margin: 0; padding-inline-start: var(--fx-space-4); }\n  .fx-review__action { margin: 0; justify-self: end; }\n  .fx-review :is(.fx-review__action, .fx-review__head) a { color: var(--fx-text-brand); font-weight: var(--fx-font-weight-medium); text-underline-offset: var(--fx-space-1); }\n  .fx-review :is(.fx-review__action, .fx-review__head) a:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); border-radius: var(--fx-radius-badge); }\n  .fx-review__row[data-state=\"missing\"] .fx-review__value { color: var(--fx-text-error); }\n  .fx-review__row[data-state=\"missing\"] .fx-review__value::before { content: \"! \"; font-weight: var(--fx-font-weight-semibold); }\n  .fx-review__row[data-state=\"missing\"] { position: relative; }\n  .fx-review__row[data-state=\"missing\"]::before { content: \"\"; position: absolute; inset-block: var(--fx-space-2); inset-inline-start: calc(var(--fx-space-3) * -1); inline-size: var(--fx-border-width-focus); border-radius: var(--fx-radius-badge); background: var(--fx-border-color-error); }\n  .fx-review__confirm { display: grid; gap: var(--fx-space-4); padding-block-start: var(--fx-space-2); }\n  .fx-review__confirm-title { margin: 0; font-size: var(--fx-font-size-md); font-weight: var(--fx-font-weight-semibold); }\n  .fx-review__note { margin: 0; color: var(--fx-text-secondary); font-size: var(--fx-font-size-sm); }\n  .fx-review__actions { display: flex; flex-wrap: wrap; gap: var(--fx-space-3); }\n  @media (max-width: 599.98px) {\n    .fx-review__row { grid-template-columns: minmax(0, 1fr) auto; }\n    .fx-review__key { grid-column: 1 / -1; }\n  }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<form class=\"fx-review\" onsubmit=\"event.preventDefault()\">\n  <h2 class=\"fx-review__title\">Arizani yuborişdan oldin tekşiring</h2>\n  <section class=\"fx-review__section\" aria-labelledby=\"rv-1\">\n    <div class=\"fx-review__head\"><h3 class=\"fx-review__heading\" id=\"rv-1\">Şaxsiy ma'lumotlar</h3></div>\n    <dl class=\"fx-review__list\">\n      <div class=\"fx-review__row\"><dt class=\"fx-review__key\">Ism familiya</dt><dd class=\"fx-review__value\">Jasur Abdullayev</dd><dd class=\"fx-review__action\"><a href=\"#\">Özgartiriş<span class=\"fx-sr-only\"> — ism familiya</span></a></dd></div>\n      <div class=\"fx-review__row\"><dt class=\"fx-review__key\">Tuğilgan sana</dt><dd class=\"fx-review__value\">14.03.1994</dd><dd class=\"fx-review__action\"><a href=\"#\">Özgartiriş<span class=\"fx-sr-only\"> — tuğilgan sana</span></a></dd></div>\n      <div class=\"fx-review__row\"><dt class=\"fx-review__key\">Telefon</dt><dd class=\"fx-review__value\">+998 90 123 45 67</dd><dd class=\"fx-review__action\"><a href=\"#\">Özgartiriş<span class=\"fx-sr-only\"> — telefon</span></a></dd></div>\n      <div class=\"fx-review__row\" data-state=\"missing\"><dt class=\"fx-review__key\">Pasport</dt><dd class=\"fx-review__value\">Kiritilmagan</dd><dd class=\"fx-review__action\"><a href=\"#\">Kiritiş<span class=\"fx-sr-only\"> — pasport seriyasi va raqami</span></a></dd></div>\n    </dl>\n  </section>\n  <section class=\"fx-review__section\" aria-labelledby=\"rv-2\">\n    <div class=\"fx-review__head\"><h3 class=\"fx-review__heading\" id=\"rv-2\">Kurs va tölov</h3><a href=\"#\">Bölimni özgartiriş<span class=\"fx-sr-only\">: kurs va tölov</span></a></div>\n    <dl class=\"fx-review__list\">\n      <div class=\"fx-review__row\"><dt class=\"fx-review__key\">Kurs</dt><dd class=\"fx-review__value\">Frontend dasturlaş, 6 oy</dd><dd class=\"fx-review__action\"><a href=\"#\">Özgartiriş<span class=\"fx-sr-only\"> — kurs</span></a></dd></div>\n      <div class=\"fx-review__row\"><dt class=\"fx-review__key\">Guruh</dt><dd class=\"fx-review__value\">Keçki — duşanba, çorşanba, juma\n19:00–21:00</dd><dd class=\"fx-review__action\"><a href=\"#\">Özgartiriş<span class=\"fx-sr-only\"> — guruh</span></a></dd></div>\n      <div class=\"fx-review__row\"><dt class=\"fx-review__key\">Tölov</dt><dd class=\"fx-review__value\">12 × 1 450 000 söm (bölib tölaş)</dd><dd class=\"fx-review__action\"><a href=\"#\">Özgartiriş<span class=\"fx-sr-only\"> — tölov usuli</span></a></dd></div>\n      <div class=\"fx-review__row\"><dt class=\"fx-review__key\">Promo-kod</dt><dd class=\"fx-review__value\">KUZ30 — −2 610 000 söm</dd><dd class=\"fx-review__action\"><a href=\"#\">Özgartiriş<span class=\"fx-sr-only\"> — promo-kod</span></a></dd></div>\n    </dl>\n  </section>\n  <section class=\"fx-review__confirm\" aria-labelledby=\"rv-3\">\n    <h3 class=\"fx-review__confirm-title\" id=\"rv-3\">Tasdiqlaş</h3>\n    <p class=\"fx-review__note\">Yuborgaç, menejer 1 iş kuni içida qönğiroq qiladi. Ma'lumotlarni keyin kabinetda özgartiriş mumkin.</p>\n    <label class=\"fx-check\"><input type=\"checkbox\" required><span class=\"fx-check__box\"></span>Ma'lumotlar töğri va şartnoma şartlariga roziman</label>\n    <div class=\"fx-review__actions\"><button class=\"fx-btn\" type=\"submit\" data-variant=\"primary\">Arizani yuboriş</button><button class=\"fx-btn\" type=\"button\" data-variant=\"ghost\">Qoralama sifatida saqlaş</button></div>\n  </section>\n</form>",
+    "dont": [
+      "«Özgartiriş» havolasini kontekstsiz qoldirmang — sr-only matn qaysi javob ekanini aytsin (aks holda ekran öquvçi 10 ta bir xil havolani eşitadi).",
+      "Töldirilmagan majburiy javobni böş qoldirmang — «! Kiritilmagan» va «Kiritiş» havolasi.",
+      "Xulosani tahrirlanadigan forma qilib yubormang — bu sahifa faqat öqiş uçun, özgartiriş öşa qadamda."
+    ],
+    "a11y": "Har bölim section + sarlavha (aria-labelledby); qatorlar dl / dt / dd. «Özgartiriş» havolalari içida sr-only kontekst («— telefon»). Töldirilmagan javob — «!» belgisi, «Kiritilmagan» sözi va çap qizil çiziq (rang yolğiz emas). Tasdiq checkbox'i required.",
+    "qisqa": "Forma yuborilişidan oldin javoblarni bir joyda körsatadi va ularni özgartirişga yöl beradi.",
+    "category": "data",
+    "layer": "pattern",
+    "implementation": "css",
+    "whenToUse": [
+      "Köp qadamli ariza, röyxatdan ötiş, buyurtma — yuborişdan oldingi oxirgi sahifa.",
+      "Davlat xizmati, bank, ta'lim arizalari kabi xato qimmatga tuşadigan joylar."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Qadamlar va «Keyingi/Orqaga» bilan forma (xulosa içida avtomatik)",
+        "use": "wizard"
+      },
+      {
+        "text": "Yozuvning oddiy ma'lumotlar röyxati",
+        "use": "dl"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-review",
+        "required": true
+      },
+      {
+        "part": "title",
+        "selector": ".fx-review__title"
+      },
+      {
+        "part": "section",
+        "selector": ".fx-review__section",
+        "required": true
+      },
+      {
+        "part": "head",
+        "selector": ".fx-review__head"
+      },
+      {
+        "part": "heading",
+        "selector": ".fx-review__heading"
+      },
+      {
+        "part": "list",
+        "selector": ".fx-review__list",
+        "required": true
+      },
+      {
+        "part": "row",
+        "selector": ".fx-review__row",
+        "required": true
+      },
+      {
+        "part": "key",
+        "selector": ".fx-review__key"
+      },
+      {
+        "part": "value",
+        "selector": ".fx-review__value"
+      },
+      {
+        "part": "action",
+        "selector": ".fx-review__action"
+      },
+      {
+        "part": "confirm",
+        "selector": ".fx-review__confirm"
+      },
+      {
+        "part": "confirm-title",
+        "selector": ".fx-review__confirm-title"
+      },
+      {
+        "part": "note",
+        "selector": ".fx-review__note"
+      },
+      {
+        "part": "actions",
+        "selector": ".fx-review__actions"
+      }
+    ],
+    "options": {
+      "state": {
+        "attr": "data-state",
+        "default": "—",
+        "selector": ".fx-review__row",
+        "values": [
+          {
+            "value": "missing",
+            "note": "Majburiy javob kiritilmagan"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "missing",
+        "trigger": "attribute",
+        "selector": "[data-state=\"missing\"]"
+      }
+    ],
+    "accessibility": {
+      "role": "form",
+      "keyboard": [
+        {
+          "keys": "Tab",
+          "action": "«Özgartiriş» havolalari, tasdiq checkbox'i va tugmalar böylab"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-border-color-default",
+      "--fx-border-color-error",
+      "--fx-border-color-focus",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-dialog-width",
+      "--fx-font-size-md",
+      "--fx-font-size-sm",
+      "--fx-font-size-xl",
+      "--fx-font-weight-medium",
+      "--fx-font-weight-semibold",
+      "--fx-radius-badge",
+      "--fx-space-1",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-space-8",
+      "--fx-text-brand",
+      "--fx-text-error",
+      "--fx-text-primary",
+      "--fx-text-secondary"
+    ],
+    "since": "0.28.0",
+    "updated": "0.28.0",
+    "changes": [
+      {
+        "version": "0.28.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "new",
+            "text": "Naqş: «Javoblarni tekşiring» sahifasi"
+          }
+        ]
+      }
+    ]
+  }
+}

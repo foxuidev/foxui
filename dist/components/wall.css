@@ -1,0 +1,12 @@
+@layer fx.components {
+  
+  .fx-wall { --fx-wall-bg: var(--fx-bg-subtle); --fx-wall-ink: var(--fx-text-primary); --fx-wall-opacity: 0.06; --fx-wall-image: none; --fx-wall-size: calc(var(--fx-space-12) * 5); position: relative; isolation: isolate; display: grid; min-block-size: 0; background: var(--fx-wall-bg); --fx-chat-bubble-in: var(--fx-bg-surface); }
+  .fx-wall::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--fx-wall-ink); opacity: var(--fx-wall-opacity); mask: var(--_mask); pointer-events: none; }
+  .fx-wall:not([data-pattern])::before, .fx-wall[data-pattern="none"]::before { content: none; }
+  .fx-wall[data-pattern="nuqta"] { --_s: calc(var(--fx-space-1) * 5); --_mask: radial-gradient(circle at center, black calc(var(--fx-border-width-default) * 1), transparent calc(var(--fx-border-width-default) * 1.6)) 0 0 / var(--_s) var(--_s); }
+  .fx-wall[data-pattern="daftar"] { --_s: var(--fx-space-6); --_l: var(--fx-border-width-default); --_mask: linear-gradient(to bottom, black var(--_l), transparent var(--_l)) 0 0 / var(--_s) var(--_s), linear-gradient(to right, black var(--_l), transparent var(--_l)) 0 0 / var(--_s) var(--_s); }
+  .fx-wall[data-pattern="girih"] { --_s: var(--fx-space-12); --_mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='black' stroke-width='1.1'%3E%3Cpath d='M24 7 41 24 24 41 7 24ZM12 12H36V36H12ZM24 0V7M24 41V48M0 24H7M41 24H48M0 0 12 12M48 0 36 12M0 48 12 36M48 48 36 36'/%3E%3C/svg%3E") 0 0 / var(--_s) var(--_s); }
+  .fx-wall[data-pattern="custom"] { --_mask: var(--fx-wall-image) 0 0 / var(--fx-wall-size); }
+  .fx-wall > * { min-block-size: 0; }
+  @media (forced-colors: active) { .fx-wall::before { content: none; } }
+}

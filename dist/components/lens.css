@@ -1,0 +1,55 @@
+@layer fx.components {
+  
+  .fx-lens {
+    --fx-lens-x: 50%;
+    --fx-lens-y: 50%;
+    --fx-lens-zoom: 2;
+    --_size: calc(var(--fx-space-12) * 3.5);
+    position: relative;
+    display: inline-block;
+    max-inline-size: 100%;
+    overflow: hidden;
+    border-radius: var(--fx-radius-surface);
+    cursor: zoom-in;
+    touch-action: pan-y;
+  }
+  .fx-lens[data-size="sm"] { --_size: calc(var(--fx-space-12) * 2.5); }
+  .fx-lens[data-size="lg"] { --_size: calc(var(--fx-space-12) * 5); }
+  .fx-lens > img { display: block; max-inline-size: 100%; block-size: auto; }
+  .fx-lens:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); }
+  .fx-lens__glass {
+    position: absolute;
+    left: var(--fx-lens-x);
+    top: var(--fx-lens-y);
+    inline-size: var(--_size);
+    block-size: var(--_size);
+    translate: -50% -50%;
+    overflow: hidden;
+    border: var(--fx-border-width-focus) solid var(--fx-bg-surface);
+    border-radius: var(--fx-radius-circle);
+    background: var(--fx-bg-surface);
+    box-shadow: var(--fx-shadow-lg);
+    pointer-events: none;
+    opacity: 0;
+    scale: var(--fx-motion-scale-enter);
+    transition: opacity var(--fx-motion-fast) var(--fx-ease-standard), scale var(--fx-motion-base) var(--fx-ease-spring);
+  }
+  .fx-lens[data-shape="square"] .fx-lens__glass { border-radius: var(--fx-radius-surface); }
+  
+  .fx-lens__glass > img {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    inline-size: var(--_w);
+    max-inline-size: none;
+    block-size: var(--_h);
+    transform-origin: 0 0;
+    translate: calc(var(--_px) * var(--fx-lens-zoom) * -1) calc(var(--_py) * var(--fx-lens-zoom) * -1);
+    scale: var(--fx-lens-zoom);
+  }
+  .fx-lens[data-active] { cursor: none; }
+  .fx-lens[data-active] .fx-lens__glass { opacity: 1; scale: 1; }
+  .fx-lens__hint { position: absolute; inset-block-end: var(--fx-space-3); inset-inline-end: var(--fx-space-3); padding: var(--fx-space-1) var(--fx-space-2); border-radius: var(--fx-radius-badge); background: color-mix(in oklab, var(--fx-bg-overlay) 70%, transparent); color: var(--fx-bg-static-light); font-size: var(--fx-font-size-xs); pointer-events: none; transition: opacity var(--fx-motion-fast) var(--fx-ease-standard); }
+  .fx-lens[data-active] .fx-lens__hint { opacity: 0; }
+  @media (forced-colors: active) { .fx-lens__glass { border-color: CanvasText; } }
+}

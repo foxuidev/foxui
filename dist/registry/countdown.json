@@ -1,0 +1,207 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "countdown",
+  "type": "registry:style",
+  "title": "Teskari sanoq",
+  "description": "Qolgan vaqtni körsatadi: aksiya tugaşi (kun · soat · daqiqa · soniya), imtihon yoki test vaqti, SMS kodni qayta yuborişgaça («00:59»). Raqamlar tabular — sakramaydi; oz qolganda qizil + «!» va «oz qoldi» sözi, tugaganda matn. Ekran öquvçiga siyrak aytiladi: 5 daqiqa, 1 daqiqa, 10 soniya qolganda va tugaganda. Uzoq muddat uçun yil birligi: data-units=\"yd\" → «1 yil · 354 kun» (soniyasiz birliklarda daqiqada bir yangilanadi) — domen, obuna, litsenziya muddati.",
+  "files": [
+    {
+      "path": "foxui/countdown.css",
+      "type": "registry:file",
+      "target": "foxui/countdown.css",
+      "content": "@layer fx.components {\n  \n  .fx-countdown { display: inline-grid; justify-items: start; gap: var(--fx-space-2); color: var(--fx-text-primary); }\n  .fx-countdown__label { color: var(--fx-text-secondary); font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-medium); }\n  .fx-countdown__units { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--fx-space-2); max-inline-size: 100%; }\n  .fx-countdown__unit { display: grid; justify-items: center; gap: var(--fx-space-1); flex: 0 0 auto; inline-size: calc(var(--fx-control-h-lg) * 1.1); min-inline-size: max-content;  padding: var(--fx-space-2) var(--fx-space-2) var(--fx-space-1); border: var(--fx-border-width-default) solid var(--fx-border-color-default); border-radius: var(--fx-radius-control); background: var(--fx-bg-surface); }\n  .fx-countdown__num { font-size: var(--fx-font-size-xl); font-weight: var(--fx-font-weight-semibold); font-variant-numeric: tabular-nums; line-height: 1.1; }\n  .fx-countdown__name { color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); white-space: nowrap; }\n  .fx-countdown__sep { align-self: center; padding-block-end: var(--fx-space-4); color: var(--fx-text-tertiary); font-size: var(--fx-font-size-lg); font-weight: var(--fx-font-weight-semibold); }\n  .fx-countdown__done { margin: 0; color: var(--fx-text-secondary); font-size: var(--fx-font-size-sm); }\n  .fx-countdown__done[hidden] { display: none; }\n  \n  .fx-countdown[data-variant=\"inline\"] { display: inline-flex; align-items: baseline; gap: var(--fx-space-1); }\n  .fx-countdown[data-variant=\"inline\"] .fx-countdown__units { gap: 0; }\n  .fx-countdown[data-variant=\"inline\"] .fx-countdown__unit { display: inline; inline-size: auto; min-inline-size: 0; padding: 0; border: 0; background: none; }\n  .fx-countdown[data-variant=\"inline\"] .fx-countdown__num { font-size: inherit; font-weight: var(--fx-font-weight-semibold); }\n  .fx-countdown[data-variant=\"inline\"] .fx-countdown__name { display: none; }\n  .fx-countdown[data-variant=\"inline\"] .fx-countdown__sep { padding: 0; font-size: inherit; }\n  \n  .fx-countdown[data-variant=\"solid\"] .fx-countdown__unit { border-color: transparent; background: var(--fx-text-primary); color: var(--fx-bg-page); }\n  .fx-countdown[data-variant=\"solid\"] .fx-countdown__name { color: inherit; opacity: 0.75; }\n  .fx-countdown[data-size=\"sm\"] .fx-countdown__unit { inline-size: var(--fx-control-h-lg); padding: var(--fx-space-1); }\n  .fx-countdown[data-size=\"sm\"] .fx-countdown__num { font-size: var(--fx-font-size-md); }\n  \n  .fx-countdown[data-state=\"urgent\"] .fx-countdown__num { color: var(--fx-text-error); }\n  .fx-countdown[data-state=\"urgent\"] .fx-countdown__label::before { content: \"! \"; color: var(--fx-text-error); font-weight: var(--fx-font-weight-semibold); }\n  .fx-countdown[data-state=\"urgent\"] .fx-countdown__label::after { content: \" — oz qoldi\"; color: var(--fx-text-error); }\n  .fx-countdown[data-state=\"urgent\"][data-variant=\"solid\"] .fx-countdown__unit { background: var(--fx-bg-error-solid); color: var(--fx-text-on-error); }\n  .fx-countdown[data-state=\"urgent\"][data-variant=\"solid\"] .fx-countdown__num { color: inherit; }\n  .fx-countdown[data-state=\"ended\"] .fx-countdown__num { color: var(--fx-text-disabled); text-decoration: line-through; }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div class=\"fx-countdown\" data-fx-countdown data-seconds=\"273645\" data-urgent=\"0\" data-done=\"Aksiya tugadi\">\n  <span class=\"fx-countdown__label\">Kuzgi çegirma −30 % tugaşiga</span>\n</div>\n<div class=\"fx-countdown\" data-fx-countdown data-variant=\"solid\" data-size=\"sm\" data-seconds=\"2700\" data-urgent=\"300\" data-done=\"Vaqt tugadi — javoblar yuborildi\">\n  <span class=\"fx-countdown__label\">Test: 20 savoldan 14 tasi belgilangan</span>\n</div>\n<p style=\"margin:0;font-size:var(--fx-font-size-sm)\">Kodni qayta yuboriş <span class=\"fx-countdown\" data-fx-countdown data-variant=\"inline\" data-seconds=\"59\" data-urgent=\"0\"><span class=\"fx-countdown__label fx-sr-only\">Qayta yuborişgaça</span></span> dan keyin mumkin</p>",
+    "dont": [
+      "Har soniyani ekran öquvçiga aytdirmang — aria-live ildizda emas, faqat çegaralarda.",
+      "Soxta şoşilinç qilib, sahifa yangilanganda sanoqni qaytadan boşlamang — tugaş vaqti serverdan (data-to) kelsin.",
+      "Raqamlarni proporsional şriftda qoldirmang — har soniyada kenglik sakraydi (tabular-nums)."
+    ],
+    "a11y": "Ildiz role=\"timer\" (özi gapirmaydi), aria-label har daqiqa yangilanadi: «Test: 44 daqiqa 59 soniya». Alohida aria-live hudud faqat 5 daq / 1 daq / 10 s qolganda va tugaganda aytadi. Oz qolgani rangdan taşqari «!» va «oz qoldi» sözi bilan, tugagani çizilgan raqam va matn bilan.",
+    "qisqa": "Aksiya muddati yoki kodni qayta yuborişgaça qança vaqt qolganini körsatadi.",
+    "category": "feedback",
+    "layer": "molecule",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Aksiya, röyxatdan ötiş yoki tarif narxi tugaşigaça qolgan vaqt.",
+      "Imtihon, test, tölov sessiyasi kabi çeklangan vaqtli jarayon.",
+      "SMS kodni qayta yuboriş tugmasi yonida (ixçam variant)."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Ötgan vaqtni nisbiy körsatiş («3 daqiqa oldin»)",
+        "use": "reltime"
+      },
+      {
+        "text": "Jarayon foizini körsatiş",
+        "use": "progress"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-countdown",
+        "required": true
+      },
+      {
+        "part": "label",
+        "selector": ".fx-countdown__label"
+      },
+      {
+        "part": "units",
+        "selector": ".fx-countdown__units"
+      },
+      {
+        "part": "unit",
+        "selector": ".fx-countdown__unit"
+      },
+      {
+        "part": "num",
+        "selector": ".fx-countdown__num"
+      },
+      {
+        "part": "name",
+        "selector": ".fx-countdown__name"
+      },
+      {
+        "part": "sep",
+        "selector": ".fx-countdown__sep"
+      },
+      {
+        "part": "done",
+        "selector": ".fx-countdown__done"
+      }
+    ],
+    "options": {
+      "variant": {
+        "attr": "data-variant",
+        "default": "blocks",
+        "values": [
+          {
+            "value": "blocks"
+          },
+          {
+            "value": "solid",
+            "note": "Töq bloklar — banner/aksiya"
+          },
+          {
+            "value": "inline",
+            "note": "Bir qator «00:59» — matn içida"
+          }
+        ]
+      },
+      "size": {
+        "attr": "data-size",
+        "default": "md",
+        "values": [
+          {
+            "value": "sm"
+          },
+          {
+            "value": "md"
+          }
+        ]
+      },
+      "state": {
+        "attr": "data-state",
+        "default": "running",
+        "values": [
+          {
+            "value": "running"
+          },
+          {
+            "value": "urgent",
+            "note": "data-urgent soniyadan kam qoldi (xulq qöyadi)"
+          },
+          {
+            "value": "ended",
+            "note": "Tugadi"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "urgent",
+        "trigger": "attribute",
+        "selector": "[data-state=\"urgent\"]"
+      },
+      {
+        "name": "ended",
+        "trigger": "attribute",
+        "selector": "[data-state=\"ended\"]"
+      }
+    ],
+    "accessibility": {
+      "role": "timer",
+      "keyboard": []
+    },
+    "tokens": [
+      "--fx-bg-error-solid",
+      "--fx-bg-page",
+      "--fx-bg-surface",
+      "--fx-border-color-default",
+      "--fx-border-width-default",
+      "--fx-control-h-lg",
+      "--fx-font-size-lg",
+      "--fx-font-size-md",
+      "--fx-font-size-sm",
+      "--fx-font-size-xl",
+      "--fx-font-size-xs",
+      "--fx-font-weight-medium",
+      "--fx-font-weight-semibold",
+      "--fx-radius-control",
+      "--fx-space-1",
+      "--fx-space-2",
+      "--fx-space-4",
+      "--fx-text-disabled",
+      "--fx-text-error",
+      "--fx-text-on-error",
+      "--fx-text-primary",
+      "--fx-text-secondary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.28.0",
+    "updated": "0.97.1",
+    "changes": [
+      {
+        "version": "0.97.1",
+        "date": "2026-10-25",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Teskari sanagiçda yil birligi: data-units=\"yd\" → «1 yil · 154 kun» (domen, obuna, litsenziya muddati); soniyasiz birliklarda sahifa har soniyada emas, daqiqada bir yangilanadi."
+          },
+          {
+            "type": "fixed",
+            "text": "Ikkinçi birlik doim 60 ga qoldiqli olinardi: «yil · kun»da 519 kun «1 yil 34 kun» körinardi — endi «1 yil 154 kun»."
+          }
+        ]
+      },
+      {
+        "version": "0.44.4",
+        "date": "2026-10-19",
+        "items": [
+          {
+            "type": "fixed",
+            "text": "Hisoblagiç tor ekranda siqiladi — telefonda kartadan çiqmaydi"
+          }
+        ]
+      },
+      {
+        "version": "0.28.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "new",
+            "text": "Teskari sanoq: bloklar, ixçam va töq variant, siyrak e'lon"
+          }
+        ]
+      }
+    ]
+  }
+}

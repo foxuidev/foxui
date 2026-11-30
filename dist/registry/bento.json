@@ -1,0 +1,195 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "bento",
+  "type": "registry:style",
+  "title": "Bento tör",
+  "description": "Landing xususiyatlarini turli ölçamdagi kataklar mozaikasida körsatiş (4.72): data-span bilan 2×1, 1×2, 2×2 va 3×1 kataklar, böş joylar avtomatik töldiriladi (dense). Har katak — ixtiyoriy ikon, sarlavha, qisqa matn va çetigaça çiqadigan media (illyustratsiya yoki mini UI). Butun katak havola bölişi mumkin (.fx-bento__link) — hover'da media biroz kattalaşadi. Telefonda bitta ustun. Effektlar qatlami bilan (data-fx=\"spotlight\") kursor ortidan nur.",
+  "files": [
+    {
+      "path": "foxui/bento.css",
+      "type": "registry:file",
+      "target": "foxui/bento.css",
+      "content": "@layer fx.components {\n  \n  .fx-bento {\n    --_cols: 3;\n    --_pad: var(--fx-space-6);\n    display: grid;\n    grid-template-columns: repeat(var(--_cols), minmax(0, 1fr));\n    grid-auto-rows: minmax(calc(var(--fx-space-12) * 4.5), auto);\n    grid-auto-flow: dense;\n    gap: var(--fx-space-4);\n    margin: 0;\n    padding: 0;\n    list-style: none;\n  }\n  .fx-bento[data-cols=\"2\"] { --_cols: 2; }\n  .fx-bento[data-cols=\"4\"] { --_cols: 4; }\n  .fx-bento__item {\n    position: relative;\n    display: flex;\n    flex-direction: column;\n    gap: var(--fx-space-2);\n    min-inline-size: 0;\n    padding: var(--_pad);\n    overflow: hidden;\n    border: var(--fx-border-width-default) solid var(--fx-border-color-surface);\n    border-radius: var(--fx-radius-surface);\n    background: var(--fx-bg-surface);\n    box-shadow: var(--fx-shadow-sm);\n  }\n  .fx-bento__item[data-span=\"2x1\"] { grid-column: span 2; }\n  .fx-bento__item[data-span=\"1x2\"] { grid-row: span 2; }\n  .fx-bento__item[data-span=\"2x2\"] { grid-column: span 2; grid-row: span 2; }\n  .fx-bento__item[data-span=\"3x1\"] { grid-column: span 3; }\n  .fx-bento__item[data-tone=\"brand\"] { border-color: transparent; background: var(--fx-bg-brand-solid); color: var(--fx-text-on-brand); }\n  .fx-bento__item[data-tone=\"brand\"] .fx-bento__text { color: var(--fx-text-on-brand); } \n  .fx-bento__item[data-tone=\"subtle\"] { box-shadow: none; background: var(--fx-bg-subtle); }\n  .fx-bento__icon {\n    display: grid;\n    place-items: center;\n    inline-size: var(--fx-size-control-sm);\n    block-size: var(--fx-size-control-sm);\n    margin-block-end: var(--fx-space-2);\n    border-radius: var(--fx-radius-control);\n    background: var(--fx-bg-brand-subtle);\n    color: var(--fx-text-brand);\n  }\n  .fx-bento__icon > svg { inline-size: var(--fx-size-icon-md); block-size: var(--fx-size-icon-md); }\n  .fx-bento__title { margin: 0; font-size: var(--fx-font-size-lg); font-weight: var(--fx-font-weight-semibold); text-wrap: balance; }\n  .fx-bento__text { margin: 0; max-inline-size: 46ch; color: var(--fx-text-secondary); font-size: var(--fx-font-size-sm); text-wrap: pretty; }\n  \n  .fx-bento__media {\n    position: relative;\n    display: grid;\n    place-items: center;\n    flex: 1 1 auto;\n    min-block-size: calc(var(--fx-space-12) * 2.5);\n    margin: var(--fx-space-4) calc(var(--_pad) * -1) calc(var(--_pad) * -1);\n    padding: var(--fx-space-4);\n    overflow: hidden;\n    isolation: isolate;\n    transition: scale var(--fx-motion-slow) var(--fx-ease-emphasized);\n  }\n  .fx-bento__item[data-media=\"top\"] .fx-bento__media { order: -1; margin: calc(var(--_pad) * -1) calc(var(--_pad) * -1) var(--fx-space-4); }\n  .fx-bento__media > :is(img, video, svg) { inline-size: 100%; block-size: 100%; object-fit: cover; }\n  \n  .fx-bento__link { color: inherit; text-decoration: none; }\n  .fx-bento__link::after { content: \"\"; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }\n  .fx-bento__link:focus-visible { outline: none; }\n  .fx-bento__item:has(.fx-bento__link:focus-visible) { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); }\n  .fx-bento__item:has(.fx-bento__link):hover .fx-bento__media { scale: calc(1 + 0.03 * var(--fx-knob-motion-lift)); }\n  @media (max-width: 839.98px) {\n    .fx-bento[data-cols=\"4\"] { --_cols: 2; }\n    .fx-bento__item[data-span=\"3x1\"] { grid-column: 1 / -1; }\n  }\n  @media (max-width: 599.98px) {\n    .fx-bento { --_cols: 1; }\n    .fx-bento[data-cols] { --_cols: 1; }\n    .fx-bento__item:is([data-span=\"2x1\"], [data-span=\"2x2\"], [data-span=\"3x1\"]) { grid-column: auto; }\n    .fx-bento__item:is([data-span=\"1x2\"], [data-span=\"2x2\"]) { grid-row: auto; }\n  }\n  @media (forced-colors: active) { .fx-bento__item { border-color: CanvasText; } }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<ul class=\"fx-bento\" data-fx-effects>\n  <li class=\"fx-bento__item\" data-span=\"2x1\" data-fx=\"spotlight\">\n    <h3 class=\"fx-bento__title\">8 rang mavzusi, 4 uslub</h3>\n    <p class=\"fx-bento__text\">Brendingizga eng yaqin mavzuni tanlang — pastel, neytral va yordamçi ranglar birga keladi.</p>\n    <div class=\"fx-bento__media\" aria-hidden=\"true\"><div style=\"display:flex;flex-wrap:wrap;justify-content:center;gap:var(--fx-space-3)\"><span class=\"fx-avatar\" data-size=\"lg\" data-color=\"purple\">A</span><span class=\"fx-avatar\" data-size=\"lg\" data-color=\"blue\">O</span><span class=\"fx-avatar\" data-size=\"lg\" data-color=\"green\">Z</span><span class=\"fx-avatar\" data-size=\"lg\" data-color=\"yellow\">S</span><span class=\"fx-avatar\" data-size=\"lg\" data-color=\"coral\">Q</span><span class=\"fx-avatar\" data-size=\"lg\" data-color=\"pink\">R</span></div></div>\n  </li>\n  <li class=\"fx-bento__item\" data-span=\"1x2\" data-tone=\"brand\">\n    <h3 class=\"fx-bento__title\">Özbekça — boşidan</h3>\n    <p class=\"fx-bento__text\">Har şrift ʻ belgisini töğri çiqaradi, qöriqçi buni har build'da tekşiradi.</p>\n    <div class=\"fx-bento__media\" aria-hidden=\"true\"><span style=\"font-size:var(--fx-font-size-display-md);font-weight:var(--fx-font-weight-semibold);letter-spacing:-0.02em\">Ö Ğ</span></div>\n  </li>\n  <li class=\"fx-bento__item\" data-fx=\"spotlight\">\n    <span class=\"fx-bento__icon\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3v3M12 18v3M3 12h3M18 12h3M6 6l2 2M16 16l2 2M6 18l2-2M16 8l2-2\"/></svg></span>\n    <h3 class=\"fx-bento__title\"><a class=\"fx-bento__link\" href=\"#\">AI agent uçun MCP</a></h3>\n    <p class=\"fx-bento__text\">Agent komponent va qoidalarni özi oladi.</p>\n  </li>\n  <li class=\"fx-bento__item\" data-fx=\"spotlight\">\n    <span class=\"fx-bento__icon\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><circle cx=\"12\" cy=\"12\" r=\"8\"/><path d=\"M12 4a8 8 0 0 0 0 16z\" fill=\"currentColor\"/></svg></span>\n    <h3 class=\"fx-bento__title\">Yoruğ va qoronği</h3>\n    <p class=\"fx-bento__text\">Har mavzu ikkala rejimda kontrast tekşiruvidan ötgan.</p>\n  </li>\n  <li class=\"fx-bento__item\" data-span=\"3x1\" data-fx=\"spotlight\" data-media=\"top\">\n    <div class=\"fx-bento__media\" style=\"background:var(--fx-bg-subtle)\" aria-hidden=\"true\"><div class=\"fx-code\" data-variant=\"snippet\"><pre class=\"fx-code__pre\"><code>npx foxui update</code></pre></div></div>\n    <h3 class=\"fx-bento__title\">Bitta buyruq bilan yangilanadi</h3>\n    <p class=\"fx-bento__text\">Yangi versiya taklif bölib keladi: nima özgarganini körasiz va özingiz qabul qilasiz.</p>\n  </li>\n</ul>",
+    "dont": [
+      "Hamma katakni bir xil ölçamda qilmang — unda oddiy tör (features) yetarli.",
+      "Katak içiga uzun matn yozmang — sarlavha va 1–2 qator.",
+      "Bir törda bittadan ortiq brend rangli katak qöymang."
+    ],
+    "a11y": "Röyxat (ul/li) — ekran öquvçi kataklar sonini aytadi. Media bezak bölsa aria-hidden. Bosiladigan katakda havola sarlavha içida (.fx-bento__link) — fokus halqasi butun katakda. Tartib DOM tartibida (dense faqat böş joyni töldiradi — muhim katakni oldinroq yozing).",
+    "qisqa": "Xususiyatlar va rasmlarni turli kattalikdagi kataklarga joylab körsatadi.",
+    "category": "layout",
+    "layer": "pattern",
+    "implementation": "css",
+    "whenToUse": [
+      "Landingda 4–7 ta xususiyatni vizual mozaika qilib körsatiş.",
+      "Mahsulotning bir neçta tomonini mini UI parçalari bilan namoyiş qiliş."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Bir xil vazndagi xususiyatlar röyxati",
+        "use": "features"
+      },
+      {
+        "text": "Rasm galereyasi",
+        "use": "gallery"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-bento",
+        "required": true
+      },
+      {
+        "part": "item",
+        "selector": ".fx-bento__item",
+        "required": true
+      },
+      {
+        "part": "icon",
+        "selector": ".fx-bento__icon"
+      },
+      {
+        "part": "title",
+        "selector": ".fx-bento__title"
+      },
+      {
+        "part": "text",
+        "selector": ".fx-bento__text"
+      },
+      {
+        "part": "media",
+        "selector": ".fx-bento__media"
+      },
+      {
+        "part": "link (butun katak)",
+        "selector": ".fx-bento__link"
+      }
+    ],
+    "options": {
+      "cols": {
+        "attr": "data-cols",
+        "default": "3",
+        "values": [
+          {
+            "value": "2"
+          },
+          {
+            "value": "4"
+          }
+        ]
+      },
+      "span": {
+        "attr": "data-span",
+        "default": "1x1",
+        "selector": ".fx-bento__item",
+        "values": [
+          {
+            "value": "2x1"
+          },
+          {
+            "value": "1x2"
+          },
+          {
+            "value": "2x2"
+          },
+          {
+            "value": "3x1"
+          }
+        ]
+      },
+      "tone": {
+        "attr": "data-tone",
+        "default": "surface",
+        "selector": ".fx-bento__item",
+        "values": [
+          {
+            "value": "brand"
+          },
+          {
+            "value": "subtle"
+          }
+        ]
+      },
+      "media": {
+        "attr": "data-media",
+        "default": "bottom",
+        "selector": ".fx-bento__item",
+        "values": [
+          {
+            "value": "top"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "hover",
+        "trigger": "interaction",
+        "selector": ":hover"
+      },
+      {
+        "name": "focus",
+        "trigger": "interaction",
+        "selector": ":focus-visible"
+      }
+    ],
+    "accessibility": {
+      "role": "list",
+      "keyboard": [
+        {
+          "keys": "Tab",
+          "action": "Havolali kataklar orasida"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-brand-solid",
+      "--fx-bg-brand-subtle",
+      "--fx-bg-subtle",
+      "--fx-bg-surface",
+      "--fx-border-color-focus",
+      "--fx-border-color-surface",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-ease-emphasized",
+      "--fx-font-size-lg",
+      "--fx-font-size-sm",
+      "--fx-font-weight-semibold",
+      "--fx-knob-motion-lift",
+      "--fx-motion-slow",
+      "--fx-radius-control",
+      "--fx-radius-surface",
+      "--fx-shadow-sm",
+      "--fx-size-control-sm",
+      "--fx-size-icon-md",
+      "--fx-space-12",
+      "--fx-space-2",
+      "--fx-space-4",
+      "--fx-space-6",
+      "--fx-text-brand",
+      "--fx-text-on-brand",
+      "--fx-text-secondary"
+    ],
+    "since": "0.28.0",
+    "updated": "0.28.0",
+    "changes": [
+      {
+        "version": "0.28.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "new",
+            "text": "Bento tör: 2×1, 1×2, 2×2, 3×1 kataklar"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "anchor-heading",
+  "type": "registry:style",
+  "title": "Sarlavha havolasi",
+  "description": "Hujjat sarlavhasi yonida «#» havolasi: ustiga kelganda yoki fokusda çiqadi, bosilsa şu bölimga manzil. Sensorli qurilmada doim körinadi. Sarlavhaga scroll-margin beriladi — qotib turgan panel ostida qolmaydi.",
+  "files": [
+    {
+      "path": "foxui/anchor-heading.css",
+      "type": "registry:file",
+      "target": "foxui/anchor-heading.css",
+      "content": "@layer fx.components {\n  \n  .fx-anchor-heading { position: relative; scroll-margin-block-start: calc(var(--fx-size-topbar) + var(--fx-space-4)); }\n  .fx-anchor-heading__link { margin-inline-start: var(--fx-space-2); border-radius: var(--fx-radius-badge); color: var(--fx-text-tertiary); font-weight: var(--fx-font-weight-regular); text-decoration: none; opacity: 0; transition: opacity var(--fx-motion-fast) var(--fx-ease-standard), color var(--fx-motion-fast) var(--fx-ease-standard); }\n  .fx-anchor-heading:hover .fx-anchor-heading__link, .fx-anchor-heading__link:focus-visible, .fx-anchor-heading:target .fx-anchor-heading__link { opacity: 1; }\n  .fx-anchor-heading__link:hover { color: var(--fx-text-brand); }\n  .fx-anchor-heading__link:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-default); }\n  @media (hover: none) { .fx-anchor-heading__link { opacity: 1; } }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<h2 class=\"fx-anchor-heading\" id=\"ornatish\">Örnatiş <a class=\"fx-anchor-heading__link\" href=\"#ornatish\" aria-label=\"Örnatiş bölimiga havola\">#</a></h2>",
+    "dont": [
+      "id'siz sarlavhaga havola qöymang.",
+      "Havolaga sarlavha matnini örab qöymang — faqat «#» belgisi."
+    ],
+    "a11y": "Havolada aria-label (nimaga olib borişi); fokus olganda körinadi; sarlavha id bilan.",
+    "qisqa": "Hujjatning aynan kerakli bölimiga havola beriş uçun sarlavha yonida belgi körsatadi.",
+    "category": "navigation",
+    "layer": "primitive",
+    "implementation": "css",
+    "whenToUse": [
+      "Uzun hujjat va maqola sarlavhalari (h2, h3)."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Ilova sahifa sarlavhasi",
+        "use": "page-header"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "heading",
+        "selector": ".fx-anchor-heading",
+        "required": true
+      },
+      {
+        "part": "link",
+        "selector": ".fx-anchor-heading__link",
+        "required": true
+      }
+    ],
+    "options": {},
+    "states": [
+      {
+        "name": "hover",
+        "trigger": "interaction",
+        "selector": ":hover"
+      },
+      {
+        "name": "focus",
+        "trigger": "interaction",
+        "selector": ":focus-visible"
+      },
+      {
+        "name": "target",
+        "trigger": "interaction",
+        "selector": ":target"
+      }
+    ],
+    "accessibility": {
+      "apg": "link",
+      "role": "link",
+      "keyboard": [
+        {
+          "keys": "Tab, Enter",
+          "action": "Bölim manzilini oçadi"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-border-color-focus",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-ease-standard",
+      "--fx-font-weight-regular",
+      "--fx-motion-fast",
+      "--fx-radius-badge",
+      "--fx-size-topbar",
+      "--fx-space-2",
+      "--fx-space-4",
+      "--fx-text-brand",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.23.0",
+    "updated": "0.23.0",
+    "changes": [
+      {
+        "version": "0.23.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Sarlavha havolasi (#)"
+          }
+        ]
+      }
+    ]
+  }
+}

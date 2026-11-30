@@ -1,0 +1,143 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "peek",
+  "type": "registry:style",
+  "title": "Içkaridan köriş paneli",
+  "description": "Röyxat qatori bosilsa tafsilot paneli röyxat ustidan öng çetdan çiqadi — röyxat joyida qoladi, kontekst yöqolmaydi. Tepada oldingi/keyingi (J/K), hisoblagiç va yopiş (Esc). Modal emas.",
+  "files": [
+    {
+      "path": "foxui/peek.css",
+      "type": "registry:file",
+      "target": "foxui/peek.css",
+      "content": "@layer fx.components {\n  \n  .fx-peek { position: relative; overflow: hidden; }\n  .fx-peek__panel {\n    position: absolute;\n    inset-block: 0;\n    inset-inline-end: 0;\n    z-index: 1;\n    display: flex;\n    flex-direction: column;\n    inline-size: min(100%, calc(var(--fx-dialog-width) * 0.9));\n    border-inline-start: var(--fx-border-width-default) solid var(--fx-border-color-surface);\n    background: var(--fx-bg-surface);\n    box-shadow: var(--fx-shadow-lg);\n    visibility: hidden;\n    translate: 100% 0;\n    transition: translate var(--fx-motion-exit-slow) var(--fx-ease-exit), visibility var(--fx-motion-exit-slow) var(--fx-ease-exit);\n  }\n  .fx-peek__panel[data-open] { visibility: visible; translate: 0 0; transition: translate var(--fx-motion-slower) var(--fx-ease-sheet), visibility var(--fx-motion-instant) step-start; }\n  @media (prefers-reduced-motion: reduce) { .fx-peek__panel { transition: none; } }\n  .fx-peek__head { flex: none; display: flex; align-items: center; gap: var(--fx-space-1); padding: var(--fx-space-2) var(--fx-space-3); border-block-end: var(--fx-border-width-default) solid var(--fx-border-color-default); }\n  .fx-peek__count { margin-inline: var(--fx-space-2) auto; white-space: nowrap; color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); font-variant-numeric: tabular-nums; }\n  .fx-peek__body { flex: 1; min-block-size: 0; overflow: auto; padding: var(--fx-space-5); }\n  .fx-peek__item[hidden] { display: none; }\n  .fx-peek__title { margin: 0 0 var(--fx-space-2); font-size: var(--fx-font-size-lg); font-weight: var(--fx-font-weight-semibold); }\n  .fx-peek__title:focus { outline: none; }\n  .fx-peek__title:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); }\n  \n  .fx-peek [data-peek-open][aria-current=\"true\"] { background: var(--fx-bg-brand-subtle); }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div class=\"fx-peek\" data-fx-peek style=\"inline-size: 100%; block-size: 16rem\">\n  <ul class=\"fx-list\" style=\"padding-inline: var(--fx-space-4)\">\n    <li class=\"fx-list__item\"><button class=\"fx-list__link\" type=\"button\" data-peek-open=\"a1\" style=\"border:0;background:none;font:inherit;text-align:start;cursor:pointer\"><div class=\"fx-list__body\"><span class=\"fx-list__title\">Aziz Karimov</span><span class=\"fx-list__meta\">Sayt buyurtmasi · yangi</span></div></button></li>\n    <li class=\"fx-list__item\"><button class=\"fx-list__link\" type=\"button\" data-peek-open=\"a2\" style=\"border:0;background:none;font:inherit;text-align:start;cursor:pointer\"><div class=\"fx-list__body\"><span class=\"fx-list__title\">Madina Yusupova</span><span class=\"fx-list__meta\">Mobil ilova · muzokarada</span></div></button></li>\n    <li class=\"fx-list__item\"><button class=\"fx-list__link\" type=\"button\" data-peek-open=\"a3\" style=\"border:0;background:none;font:inherit;text-align:start;cursor:pointer\"><div class=\"fx-list__body\"><span class=\"fx-list__title\">Bobur Toş</span><span class=\"fx-list__meta\">Dizayn tizimi · kutilmoqda</span></div></button></li>\n  </ul>\n  <aside class=\"fx-peek__panel\" aria-label=\"Ariza tafsiloti\">\n    <div class=\"fx-peek__head\">\n      <button class=\"fx-btn\" data-variant=\"ghost\" data-size=\"sm\" data-shape=\"icon\" data-peek=\"prev\" aria-label=\"Oldingi (K)\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M4 10l4-4 4 4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button>\n      <button class=\"fx-btn\" data-variant=\"ghost\" data-size=\"sm\" data-shape=\"icon\" data-peek=\"next\" aria-label=\"Keyingi (J)\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M4 6l4 4 4-4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button>\n      <span class=\"fx-peek__count\" aria-live=\"polite\"></span>\n      <button class=\"fx-btn\" data-variant=\"ghost\" data-size=\"sm\" data-shape=\"icon\" data-peek=\"close\" aria-label=\"Yopiş (Esc)\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M4 4l8 8M12 4l-8 8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button>\n    </div>\n    <div class=\"fx-peek__body\">\n      <div class=\"fx-peek__item\" data-id=\"a1\" hidden><h3 class=\"fx-peek__title\" tabindex=\"-1\">Aziz Karimov</h3><p>Korporativ sayt kerak: 8 ta sahifa, ariza formasi, CRM bilan ulaniş. Byudjet muhokamada.</p></div>\n      <div class=\"fx-peek__item\" data-id=\"a2\" hidden><h3 class=\"fx-peek__title\" tabindex=\"-1\">Madina Yusupova</h3><p>iOS va Android ilova, buyurtmalarni kuzatiş. Texnik topşiriq tayyorlanmoqda.</p></div>\n      <div class=\"fx-peek__item\" data-id=\"a3\" hidden><h3 class=\"fx-peek__title\" tabindex=\"-1\">Bobur Toş</h3><p>Içki dizayn tizimi: tokenlar, 30 komponent, hujjat sayti.</p></div>\n    </div>\n  </aside>\n</div>",
+    "dont": [
+      "Panelni modal qilmang — maqsad röyxat bilan birga işlaş (modal kerak bölsa sheet).",
+      "Uzoq forma yoki köp bosqiçli jarayonni panelga solmang — alohida sahifa."
+    ],
+    "a11y": "Panel — <aside aria-label>; oçilganda fokus sarlavhaga, yopilganda oçgan qatorga qaytadi; yopiqda inert. Oçiq qator aria-current=\"true\". Hisoblagiç aria-live=polite.",
+    "qisqa": "Qator tafsilotlarini yon tomondan oçadi. Röyxatni tark etmasdan qoşni qatorga ötiş mumkin.",
+    "category": "overlay",
+    "layer": "compound",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Jadval yoki röyxatdagi yozuvni tez köriş va navbatdagisiga ötiş (CRM, kiruvçilar, vazifalar)."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Modal tafsilot yoki forma",
+        "use": "sheet"
+      },
+      {
+        "text": "Röyxat va tafsilot doimiy yonma-yon",
+        "use": "split"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-peek",
+        "required": true
+      },
+      {
+        "part": "panel",
+        "selector": ".fx-peek__panel",
+        "required": true
+      },
+      {
+        "part": "head",
+        "selector": ".fx-peek__head"
+      },
+      {
+        "part": "count",
+        "selector": ".fx-peek__count"
+      },
+      {
+        "part": "body",
+        "selector": ".fx-peek__body"
+      },
+      {
+        "part": "item",
+        "selector": ".fx-peek__item",
+        "required": true
+      },
+      {
+        "part": "title",
+        "selector": ".fx-peek__title"
+      }
+    ],
+    "options": {},
+    "states": [
+      {
+        "name": "open",
+        "trigger": "attribute",
+        "selector": "[data-open]"
+      },
+      {
+        "name": "current row",
+        "trigger": "attribute",
+        "selector": "[aria-current=\"true\"]"
+      }
+    ],
+    "accessibility": {
+      "role": "complementary",
+      "keyboard": [
+        {
+          "keys": "Enter, Space",
+          "action": "Qator: panelni oçadi"
+        },
+        {
+          "keys": "J / K",
+          "action": "Keyingi / oldingi yozuv"
+        },
+        {
+          "keys": "Esc",
+          "action": "Yopadi, fokus qatorga"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-brand-subtle",
+      "--fx-bg-surface",
+      "--fx-border-color-default",
+      "--fx-border-color-focus",
+      "--fx-border-color-surface",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-dialog-width",
+      "--fx-ease-exit",
+      "--fx-ease-sheet",
+      "--fx-font-size-lg",
+      "--fx-font-size-xs",
+      "--fx-font-weight-semibold",
+      "--fx-motion-exit-slow",
+      "--fx-motion-instant",
+      "--fx-motion-slower",
+      "--fx-shadow-lg",
+      "--fx-space-1",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-5",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.23.0",
+    "updated": "0.23.0",
+    "changes": [
+      {
+        "version": "0.23.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Içkaridan köriş paneli (J/K)"
+          }
+        ]
+      }
+    ]
+  }
+}

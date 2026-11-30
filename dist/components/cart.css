@@ -1,0 +1,42 @@
+@layer fx.components {
+  
+  .fx-cart { display: grid; grid-template-columns: minmax(0, 1fr) minmax(calc(var(--fx-space-12) * 6), calc(var(--fx-space-12) * 7)); gap: var(--fx-space-6); align-items: start; }
+  .fx-cart__items { display: grid; gap: var(--fx-space-3); margin: 0; padding: 0; list-style: none; }
+  .fx-cart__item { display: grid; grid-template-columns: calc(var(--fx-space-12) * 2) minmax(0, 1fr) auto auto auto; grid-template-areas: "media info qty line del"; align-items: center; gap: var(--fx-space-3) var(--fx-space-4); padding: var(--fx-space-3); border: var(--fx-border-width-default) solid var(--fx-border-color-surface); border-radius: var(--fx-radius-surface); background: var(--fx-bg-surface); }
+  .fx-cart__media { grid-area: media; display: block; aspect-ratio: 3 / 4; overflow: hidden; border-radius: var(--fx-radius-control); background: var(--fx-bg-muted); }
+  .fx-cart__media img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }
+  .fx-cart__info { grid-area: info; display: grid; gap: var(--fx-space-1); min-inline-size: 0; }
+  .fx-cart__title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; color: inherit; font-size: var(--fx-font-size-sm); font-weight: var(--fx-font-weight-medium); line-height: var(--fx-line-height-snug); text-decoration: none; }
+  a.fx-cart__title:hover { text-decoration: underline; }
+  .fx-cart__variant, .fx-cart__seller { color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); }
+  .fx-cart__item > .fx-number { grid-area: qty; }
+  .fx-cart__line { grid-area: line; min-inline-size: calc(var(--fx-space-12) * 2.25); font-variant-numeric: tabular-nums; font-weight: var(--fx-font-weight-semibold); text-align: end; white-space: nowrap; }
+  .fx-cart__remove { grid-area: del; }
+  .fx-cart__sum { position: sticky; inset-block-start: var(--fx-space-6); display: grid; gap: var(--fx-space-4); padding: var(--fx-space-5); border: var(--fx-border-width-default) solid var(--fx-border-color-surface); border-radius: var(--fx-radius-surface); background: var(--fx-bg-surface); }
+  .fx-cart__sum h2, .fx-cart__sum h3 { margin: 0; font-size: var(--fx-font-size-lg); }
+  .fx-cart__rows { display: grid; gap: var(--fx-space-2); margin: 0; }
+  .fx-cart__row { display: flex; justify-content: space-between; gap: var(--fx-space-3); font-size: var(--fx-font-size-sm); }
+  .fx-cart__row dt { color: var(--fx-text-secondary); }
+  .fx-cart__row dd { margin: 0; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .fx-cart__row dd[data-cart-discount] { color: var(--fx-fg-success); }
+  .fx-cart__total { display: flex; justify-content: space-between; align-items: baseline; gap: var(--fx-space-3); padding-block-start: var(--fx-space-3); border-block-start: var(--fx-border-width-default) solid var(--fx-border-color-default); font-weight: var(--fx-font-weight-semibold); }
+  .fx-cart__total b { font-size: var(--fx-font-size-xl); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .fx-cart__left { margin: 0; color: var(--fx-text-secondary); font-size: var(--fx-font-size-xs); }
+  .fx-cart__sum .fx-btn { inline-size: 100%; }
+  .fx-cart__empty { grid-column: 1 / -1; display: grid; justify-items: center; gap: var(--fx-space-3); padding: var(--fx-space-10) var(--fx-space-4); text-align: center; }
+  .fx-cart__empty:focus { outline: none; }
+  .fx-cart__empty p { margin: 0; color: var(--fx-text-secondary); }
+  .fx-cart [hidden] { display: none; }
+  
+  .fx-cart[data-variant="panel"] { grid-template-columns: minmax(0, 1fr); gap: var(--fx-space-4); }
+  .fx-cart[data-variant="panel"] .fx-cart__item { grid-template-columns: calc(var(--fx-space-12) * 1.5) minmax(0, 1fr) auto; grid-template-areas: "media info del" "media qty line"; }
+  .fx-cart[data-variant="panel"] .fx-cart__sum { inset-block: auto 0; padding: var(--fx-space-4); }
+  @media (max-width: 839.98px) {
+    .fx-cart { grid-template-columns: minmax(0, 1fr); }
+    .fx-cart__sum { position: static; }
+  }
+  @media (max-width: 599.98px) {
+    .fx-cart__item { grid-template-columns: calc(var(--fx-space-12) * 1.5) minmax(0, 1fr) auto; grid-template-areas: "media info del" "media qty line"; gap: var(--fx-space-2) var(--fx-space-3); }
+    .fx-cart__line { min-inline-size: 0; }
+  }
+}

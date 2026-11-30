@@ -1,0 +1,130 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "persona",
+  "type": "registry:style",
+  "title": "Odam qatori",
+  "description": "Avatar + ism + ikkinçi qator (rol, poçta, holat) + ixtiyoriy öng tomonda amal. Jadval, röyxat, izoh, faoliyat lentasida takrorlanadi. Ism — haqiqiy matn.",
+  "files": [
+    {
+      "path": "foxui/persona.css",
+      "type": "registry:file",
+      "target": "foxui/persona.css",
+      "content": "@layer fx.components {\n  \n  .fx-persona { display: flex; align-items: center; gap: var(--fx-space-3); min-inline-size: 0; }\n  .fx-persona__text { display: grid; gap: calc(var(--fx-space-1) / 2); min-inline-size: 0; flex: 1; }\n  .fx-persona__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--fx-font-size-sm); font-weight: var(--fx-font-weight-medium); color: var(--fx-text-primary); }\n  .fx-persona__meta { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--fx-font-size-xs); color: var(--fx-text-tertiary); }\n  .fx-persona__end { flex: none; display: flex; align-items: center; gap: var(--fx-space-2); }\n  .fx-persona[data-size=\"sm\"] { gap: var(--fx-space-2); }\n  .fx-persona[data-size=\"sm\"] .fx-persona__name { font-size: var(--fx-font-size-xs); }\n  .fx-persona[data-size=\"lg\"] { gap: var(--fx-space-4); }\n  .fx-persona[data-size=\"lg\"] .fx-persona__name { font-size: var(--fx-font-size-lg); font-weight: var(--fx-font-weight-semibold); }\n  .fx-persona[data-size=\"lg\"] .fx-persona__meta { font-size: var(--fx-font-size-sm); }\n  a.fx-persona { color: inherit; text-decoration: none; border-radius: var(--fx-radius-nav); }\n  a.fx-persona:hover .fx-persona__name { text-decoration: underline; }\n  a.fx-persona:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div class=\"fx-persona\">\n  <span class=\"fx-avatar\" data-color=\"yellow\" data-status=\"active\" role=\"img\" aria-label=\"Aziz Karimov\">AK</span>\n  <span class=\"fx-persona__text\"><span class=\"fx-persona__name\">Aziz Karimov</span><span class=\"fx-persona__meta\">Savdo menejeri · onlayn</span></span>\n  <span class=\"fx-persona__end\"><button class=\"fx-btn\" type=\"button\">Yoziş</button></span>\n</div>\n<div class=\"fx-persona\" data-size=\"sm\"><span class=\"fx-persona__text\"><span class=\"fx-persona__name\">Bobur Toshmatov</span><span class=\"fx-persona__meta\">bobur@namuna.uz</span></span></div>",
+    "dont": [
+      "Ismni faqat avatar alt matniga qöymang — körinadigan matn bölsin.",
+      "Ikkinçi qatorga uzun matn yozmang — bitta qator, «…» bilan qisqaradi."
+    ],
+    "a11y": "Ism — oddiy matn; avatar alohida nom bermaydi (juft takror öqilmasin: avatar aria-hidden yoki ism bilan bir xil). Holat nuqtasi matnda ham aytilsin («onlayn»).",
+    "qisqa": "Odamning avatari, ismi va roli yoki aloqa ma'lumotini bitta qatorda körsatadi.",
+    "category": "display",
+    "layer": "molecule",
+    "implementation": "css",
+    "whenToUse": [
+      "Odamni avatar bilan nomlaş: egasi, ijroçi, muallif, mijoz."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Faqat avatar, matnsiz",
+        "use": "avatar"
+      },
+      {
+        "text": "Köp odam, ustunlar bilan",
+        "use": "table"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-persona",
+        "required": true
+      },
+      {
+        "part": "text",
+        "selector": ".fx-persona__text"
+      },
+      {
+        "part": "name",
+        "selector": ".fx-persona__name",
+        "required": true
+      },
+      {
+        "part": "meta",
+        "selector": ".fx-persona__meta"
+      },
+      {
+        "part": "end",
+        "selector": ".fx-persona__end"
+      }
+    ],
+    "options": {
+      "size": {
+        "attr": "data-size",
+        "default": "md",
+        "values": [
+          {
+            "value": "sm"
+          },
+          {
+            "value": "lg"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "hover",
+        "trigger": "interaction",
+        "selector": ":hover"
+      },
+      {
+        "name": "focus",
+        "trigger": "interaction",
+        "selector": ":focus-visible"
+      }
+    ],
+    "accessibility": {
+      "keyboard": [
+        {
+          "keys": "Tab, Enter",
+          "action": "Havola bölsa (a.fx-persona) profilga ötadi"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-border-color-focus",
+      "--fx-border-width-focus",
+      "--fx-font-size-lg",
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-font-weight-medium",
+      "--fx-font-weight-semibold",
+      "--fx-radius-nav",
+      "--fx-space-1",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-text-primary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.22.0",
+    "updated": "0.22.0",
+    "changes": [
+      {
+        "version": "0.22.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Odam qatori: avatar + ism + ikkinçi qator + amal"
+          }
+        ]
+      }
+    ]
+  }
+}

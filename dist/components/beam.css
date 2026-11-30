@@ -1,0 +1,38 @@
+@layer fx.components {
+  
+  .fx-beam { position: relative; isolation: isolate; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; justify-items: center; gap: var(--fx-space-8); padding: var(--fx-space-6); }
+  .fx-beam__col { display: grid; gap: var(--fx-space-6); justify-items: center; }
+  .fx-beam__node {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    inline-size: var(--fx-control-h-lg);
+    block-size: var(--fx-control-h-lg);
+    border: var(--fx-border-width-default) solid var(--fx-border-color-surface);
+    border-radius: var(--fx-radius-circle);
+    background: var(--fx-bg-surface);
+    box-shadow: var(--fx-shadow-sm);
+    color: var(--fx-text-primary);
+    font-size: var(--fx-font-size-xs);
+    font-weight: var(--fx-font-weight-semibold);
+  }
+  .fx-beam__node > svg { inline-size: var(--fx-size-icon-md); block-size: var(--fx-size-icon-md); fill: currentColor; }
+  .fx-beam__node[data-size="lg"] { inline-size: calc(var(--fx-control-h-lg) * 1.6); block-size: calc(var(--fx-control-h-lg) * 1.6); box-shadow: var(--fx-shadow-md); }
+  .fx-beam__node[data-size="lg"] > svg { inline-size: var(--fx-size-icon-lg); block-size: var(--fx-size-icon-lg); }
+  .fx-beam__label { position: absolute; inset-block-start: 100%; margin-block-start: var(--fx-space-1); color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-regular); white-space: nowrap; }
+  .fx-beam__svg { position: absolute; inset: 0; z-index: 0; inline-size: 100%; block-size: 100%; overflow: visible; pointer-events: none; }
+  .fx-beam__track { fill: none; stroke: var(--fx-border-color-strong); stroke-width: 1.5; stroke-linecap: round; }
+  .fx-beam__glow { fill: none; stroke: var(--fx-bg-brand-solid); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 0.16 1; stroke-dashoffset: 0.16; animation: fx-beam-run calc(var(--fx-duration-pulse) * 2) var(--fx-ease-standard) infinite; animation-play-state: paused; }
+  .fx-beam[data-inview] .fx-beam__glow { animation-play-state: running; }
+  .fx-beam__glow[data-reverse] { animation-direction: reverse; }
+  .fx-beam[data-tone="accent"] .fx-beam__glow { stroke: var(--fx-viz-accent); }
+  .fx-beam__arrow { fill: var(--fx-border-color-strong); }
+  @keyframes fx-beam-run { to { stroke-dashoffset: -1; } }
+  .fx-beam[data-layout="row"] { grid-template-columns: none; grid-auto-flow: column; justify-content: space-between; }
+  
+  :is([data-fx-motion="calm"], [data-fx-motion="none"]) .fx-beam__glow, .fx-beam:is([data-fx-motion="calm"], [data-fx-motion="none"]) .fx-beam__glow { animation: none; stroke-dasharray: none; stroke-dashoffset: 0; opacity: 0.5; }
+  @media (prefers-reduced-motion: reduce) { .fx-beam__glow { animation: none; stroke-dasharray: none; stroke-dashoffset: 0; opacity: 0.5; } }
+  @media (max-width: 599.98px) { .fx-beam { gap: var(--fx-space-4); padding: var(--fx-space-3); } }
+  @media (forced-colors: active) { .fx-beam__track, .fx-beam__glow { stroke: CanvasText; } .fx-beam__node { border-color: CanvasText; } }
+}

@@ -1,0 +1,36 @@
+@layer fx.components {
+  
+  .fx-codediff { container-type: inline-size; overflow: hidden; border: var(--fx-border-width-default) solid var(--fx-border-color-default); border-radius: var(--fx-radius-surface); background: var(--fx-bg-surface); font-family: var(--fx-font-family-mono); font-size-adjust: var(--fx-font-adjust-mono); font-size: var(--fx-font-size-xs); }
+  .fx-codediff__head { display: grid; grid-template-columns: 1fr 1fr; border-block-end: var(--fx-border-width-default) solid var(--fx-border-color-default); background: var(--fx-bg-muted); font-family: var(--fx-font-family-sans); font-size-adjust: var(--fx-font-adjust-sans); }
+  .fx-codediff__file { display: flex; align-items: center; gap: var(--fx-space-2); min-inline-size: 0; padding: var(--fx-space-2) var(--fx-space-4); overflow: hidden; color: var(--fx-text-secondary); text-overflow: ellipsis; white-space: nowrap; }
+  .fx-codediff__file + .fx-codediff__file { border-inline-start: var(--fx-border-width-default) solid var(--fx-border-color-default); }
+  .fx-codediff__file b { color: var(--fx-text-primary); font-weight: var(--fx-font-weight-semibold); }
+  .fx-codediff__body { overflow-x: auto; }
+  .fx-codediff__row { display: grid; grid-template-columns: 1fr 1fr; min-inline-size: max-content; }
+  .fx-codediff__cell { display: grid; grid-template-columns: calc(var(--fx-space-8) + var(--fx-space-2)) var(--fx-space-4) 1fr; align-items: baseline; min-inline-size: 0; padding-inline-end: var(--fx-space-4); line-height: 1.7; white-space: pre; }
+  .fx-codediff__cell + .fx-codediff__cell { border-inline-start: var(--fx-border-width-default) solid var(--fx-border-color-default); }
+  .fx-codediff__cell::before { content: attr(data-n); padding-inline-end: var(--fx-space-2); color: var(--fx-text-tertiary); text-align: end; user-select: none; }
+  .fx-codediff__cell::after { content: ""; grid-row: 1; grid-column: 2; text-align: center; user-select: none; }
+  .fx-codediff__cell > code { grid-column: 3; font: inherit; }
+  .fx-codediff__cell[data-diff="del"] { background: var(--fx-bg-error-subtle); }
+  .fx-codediff__cell[data-diff="del"]::after { content: "\2212"; color: var(--fx-fg-error); }
+  .fx-codediff__cell[data-diff="add"] { background: var(--fx-bg-success-subtle); }
+  .fx-codediff__cell[data-diff="add"]::after { content: "+"; color: var(--fx-fg-success); }
+  .fx-codediff__cell[data-diff="empty"] { background: repeating-linear-gradient(-45deg, transparent 0 var(--fx-space-1), var(--fx-bg-muted) var(--fx-space-1) var(--fx-space-2)); }
+  .fx-codediff__cell mark { border-radius: calc(var(--fx-radius-badge) / 2); color: inherit; }
+  .fx-codediff__cell[data-diff="del"] mark { background: color-mix(in oklab, var(--fx-fg-error) 28%, transparent); }
+  .fx-codediff__cell[data-diff="add"] mark { background: color-mix(in oklab, var(--fx-fg-success) 28%, transparent); }
+  .fx-codediff__fold { padding: var(--fx-space-1) var(--fx-space-4); background: var(--fx-bg-info-subtle); color: var(--fx-text-secondary); font-family: var(--fx-font-family-sans); font-size-adjust: var(--fx-font-adjust-sans); }
+  
+  @container (max-width: 40rem) {
+    .fx-codediff__head { grid-template-columns: 1fr; }
+    .fx-codediff__file + .fx-codediff__file { border-inline-start: 0; border-block-start: var(--fx-border-width-default) solid var(--fx-border-color-default); }
+    .fx-codediff__row { grid-template-columns: 1fr; }
+    .fx-codediff__cell + .fx-codediff__cell { border-inline-start: 0; }
+    .fx-codediff__cell[data-diff="empty"], .fx-codediff__cell:not([data-diff]) + .fx-codediff__cell:not([data-diff]) { display: none; }
+  }
+  .fx-codediff[data-view="unified"] .fx-codediff__head, .fx-codediff[data-view="unified"] .fx-codediff__row { grid-template-columns: 1fr; }
+  .fx-codediff[data-view="unified"] .fx-codediff__cell + .fx-codediff__cell { border-inline-start: 0; }
+  .fx-codediff[data-view="unified"] :is(.fx-codediff__cell[data-diff="empty"], .fx-codediff__cell:not([data-diff]) + .fx-codediff__cell:not([data-diff])) { display: none; }
+  @media (forced-colors: active) { .fx-codediff__cell[data-diff] { forced-color-adjust: none; } }
+}

@@ -1,0 +1,17 @@
+@layer fx.components {
+  
+  .fx-reltime { color: inherit; font-variant-numeric: tabular-nums; text-decoration: underline dotted; text-decoration-color: var(--fx-border-color-strong); text-underline-offset: var(--fx-space-1); cursor: help; }
+  .fx-reltime[data-format="absolute"] { text-decoration: none; cursor: inherit; }
+  .fx-reltime[data-tone="muted"] { color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); }
+  
+  .fx-reltime[data-card] { cursor: help; }
+  .fx-reltime[data-card]:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-default); border-radius: var(--fx-radius-badge); }
+  .fx-reltime__card { position: fixed; inset: auto; margin: 0; padding: var(--fx-space-3); border: var(--fx-border-width-default) solid var(--fx-border-color-surface); border-radius: var(--fx-radius-overlay); background: var(--fx-bg-surface); color: var(--fx-text-primary); box-shadow: var(--fx-shadow-lg); font-size: var(--fx-font-size-xs); opacity: 0; transition: opacity var(--fx-motion-exit-fast) var(--fx-ease-exit), display var(--fx-motion-exit-fast) allow-discrete, overlay var(--fx-motion-exit-fast) allow-discrete; }
+  .fx-reltime__card:popover-open { display: grid; gap: var(--fx-space-2); opacity: 1; transition-duration: var(--fx-motion-fast); transition-timing-function: var(--fx-ease-enter); }
+  @starting-style { .fx-reltime__card:popover-open { opacity: 0; } }
+  .fx-reltime__rel { font-size: var(--fx-font-size-sm); font-weight: var(--fx-font-weight-semibold); }
+  .fx-reltime__grid { display: grid; grid-template-columns: auto auto auto; column-gap: var(--fx-space-3); row-gap: var(--fx-space-1); }
+  .fx-reltime__zone { color: var(--fx-text-tertiary); }
+  .fx-reltime__at { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .fx-reltime__off { color: var(--fx-text-tertiary); font-variant-numeric: tabular-nums; text-align: end; white-space: nowrap; }
+}

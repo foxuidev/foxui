@@ -1,0 +1,341 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "shell",
+  "type": "registry:style",
+  "title": "Ilova karkasi",
+  "description": "Ilova sahifasi qobiği: çapda yon menyu (256, yiğilganda 60), tepada panel (60) — yiğiş tugmasi, yöl satri, global amallar; iş maydoni. < 840 px: menyu çapdan çiqadigan varaq. Xulq foxui.js'da (data-fx-shell): tugma va Ctrl/⌘+B. Rels varianti (data-variant=\"rail\", WDS S3): çapda rels (.fx-shell__rail içida .fx-rail), yonida bölim paneli — yiğilganda panel yöqoladi, rels qoladi; telefonda rels pastki panel; data-mobile=\"top\" — telefonda faqat tepa panel (rels yaşiriladi, bölimlar butun ekran yon varaq boşida). Öng yordamçi panel (2.139): .fx-shell__aside — tafsilot/izoh/faollik, [data-fx-shell-aside-toggle] bilan oçiladi-yopiladi; torda öngdan çiqadigan varaq. Suzuvçi va içki variantlar (4.157): data-variant=\"floating\" — yon menyu sahifa çetidan ajralgan karta; data-variant=\"inset\" — yon menyu fonda, tepa panel va iş maydoni bitta yumaloq yuza içida (iş maydoni özi aylanadi). Torda ikkalasi ham oddiy varaqqa qaytadi. Markaziy iş maydoni (0.204): data-layout=\"markaz\" — iş bloklari ekran markazida (.fx-shell__page data-width 8 · 10 · 12 — 1280 konteynerdan 8/12, 10/12, 12/12; kenglik qobiq darajasida :has bilan, sarlavha qatori ustun çetlariga tekislanadi); ≥ 1888 px menyu çap çetdan ajralib, ixçam karta bölib ustundan 24 px çapda turadi, sahifa eni almaşsa sirpanadi. Yiğiş tugmasi menyuning özida (.fx-shell__side-head), profil bloki (.fx-shell__user) oxirgi banddan 2 × öz balandligi. Faqat CSS, xulq standart (data-fx-shell).",
+  "files": [
+    {
+      "path": "foxui/shell.css",
+      "type": "registry:file",
+      "target": "foxui/shell.css",
+      "content": "@layer fx.components {\n  \n  .fx-shell {\n    display: grid;\n    grid-template-columns: auto minmax(0, 1fr);\n    grid-template-rows: var(--fx-size-topbar) minmax(0, 1fr);\n    grid-template-areas: \"side top\" \"side main\";\n    min-block-size: 100dvh;\n    background: var(--fx-bg-page);\n    color: var(--fx-text-primary);\n  }\n  .fx-shell__side {\n    grid-area: side;\n    position: sticky;\n    inset: 0 auto auto 0;\n    display: flex;\n    flex-direction: column;\n    block-size: 100dvh;\n    margin: 0;\n    padding: 0;\n    overflow: auto;\n    border: 0;\n    border-inline-end: var(--fx-border-width-default) solid var(--fx-border-color-default);\n    background: var(--fx-bg-page);\n    --_side-bg: var(--fx-bg-page);   \n    color: inherit;\n  }\n  .fx-shell__brand { display: flex; align-items: center; gap: var(--fx-space-2); flex: none; block-size: var(--fx-size-topbar); padding-inline: var(--fx-space-5); font-weight: var(--fx-font-weight-semibold); white-space: nowrap; overflow: hidden; }\n  .fx-shell__brand > svg, .fx-shell__brand > img { flex: none; inline-size: var(--fx-size-icon-lg); block-size: var(--fx-size-icon-lg); }\n  .fx-shell[data-collapsed] .fx-shell__brand { justify-content: center; padding-inline: 0; }\n  .fx-shell[data-collapsed] .fx-shell__brand-name { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }\n  .fx-shell__top { grid-area: top; position: sticky; inset-block-start: 0; z-index: 2; display: flex; align-items: center; gap: var(--fx-space-3); padding-inline: var(--fx-space-6); border-block-end: var(--fx-border-width-default) solid var(--fx-border-color-default); background: var(--fx-bg-page); }\n  \n  .fx-shell__top > nav:has(> .fx-breadcrumbs) { min-inline-size: 0; }\n  .fx-shell__main { grid-area: main; min-inline-size: 0; padding: var(--fx-space-8) var(--fx-space-6); }\n  .fx-shell__spacer { flex: 1; }\n  \n  .fx-shell[data-variant=\"rail\"] { grid-template-columns: auto auto minmax(0, 1fr); grid-template-areas: \"rail side top\" \"rail side main\"; }\n  .fx-shell__rail { grid-area: rail; position: sticky; inset-block-start: 0; display: grid; block-size: 100dvh; box-sizing: border-box; padding: var(--fx-space-2) 0 var(--fx-space-2) var(--fx-space-2); z-index: 3; }\n  .fx-shell[data-variant=\"rail\"][data-collapsed] .fx-shell__side { display: none; }\n  \n  .fx-shell__aside { grid-area: aside; position: sticky; inset-block-start: var(--fx-size-topbar); align-self: start; block-size: calc(100dvh - var(--fx-size-topbar)); inline-size: var(--fx-popover-width); overflow: auto; padding: var(--fx-space-5); border-inline-start: var(--fx-border-width-default) solid var(--fx-border-color-default); background: var(--fx-bg-page); }\n  .fx-shell__aside[hidden] { display: none; }\n  .fx-shell:has(> .fx-shell__aside:not([hidden])) { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: \"side top top\" \"side main aside\"; }\n  .fx-shell[data-variant=\"rail\"]:has(> .fx-shell__aside:not([hidden])) { grid-template-columns: auto auto minmax(0, 1fr) auto; grid-template-areas: \"rail side top top\" \"rail side main aside\"; }\n  \n  .fx-shell[data-variant=\"floating\"] .fx-shell__side {\n    inset-block-start: var(--fx-space-2);\n    block-size: calc(100dvh - var(--fx-space-2) * 2);\n    margin: var(--fx-space-2);\n    margin-inline-end: 0;\n    border: var(--fx-border-width-default) solid var(--fx-border-color-surface);\n    border-radius: var(--fx-radius-surface);\n    background: var(--fx-bg-surface-container-low);\n    --_side-bg: var(--fx-bg-surface-container-low);\n    box-shadow: var(--fx-elevation-1);\n  }\n  .fx-shell[data-variant=\"floating\"] .fx-shell__top { border-block-end-color: transparent; }\n  .fx-shell[data-variant=\"inset\"] { block-size: 100dvh; min-block-size: 0; overflow: hidden; padding-block: var(--fx-space-2); padding-inline-end: var(--fx-space-2); box-sizing: border-box; background: var(--fx-bg-surface-container); }\n  .fx-shell[data-variant=\"inset\"] .fx-shell__side { position: static; block-size: auto; border-inline-end: 0; background: transparent; --_side-bg: var(--fx-bg-surface-container); }\n  .fx-shell[data-variant=\"inset\"] .fx-shell__top { position: static; border: var(--fx-border-width-default) solid var(--fx-border-color-surface); border-block-end-color: var(--fx-border-color-default); border-start-start-radius: var(--fx-radius-surface); border-start-end-radius: var(--fx-radius-surface); background: var(--fx-bg-surface); }\n  .fx-shell[data-variant=\"inset\"] .fx-shell__main { overflow: auto; border: var(--fx-border-width-default) solid var(--fx-border-color-surface); border-block-start: 0; border-end-start-radius: var(--fx-radius-surface); border-end-end-radius: var(--fx-radius-surface); background: var(--fx-bg-surface); }\n  .fx-shell[data-variant=\"inset\"]:has(> .fx-shell__aside:not([hidden])) .fx-shell__main { border-end-end-radius: 0; }\n  .fx-shell[data-variant=\"inset\"] .fx-shell__aside { position: static; block-size: auto; border: var(--fx-border-width-default) solid var(--fx-border-color-surface); border-block-start: 0; border-end-end-radius: var(--fx-radius-surface); background: var(--fx-bg-surface); }\n  \n  .fx-shell__sections, .fx-shell__close { display: none; }\n  @media (max-width: 839.98px) {\n    .fx-shell { grid-template-columns: minmax(0, 1fr); grid-template-areas: \"top\" \"main\"; }\n    .fx-shell[data-variant=\"rail\"] { grid-template-columns: minmax(0, 1fr); grid-template-areas: \"top\" \"main\" \"rail\"; grid-template-rows: var(--fx-size-topbar) minmax(0, 1fr) auto; }\n    .fx-shell__rail { position: sticky; inset-block: auto 0; block-size: auto; padding: 0; }\n    .fx-shell__side { position: fixed; inset: 0 auto 0 0; block-size: 100dvh; max-block-size: 100dvh; box-shadow: var(--fx-shadow-lg); }\n    .fx-shell__side:not(:popover-open) { display: none; }\n    .fx-shell__side::backdrop { background: color-mix(in oklab, var(--fx-bg-overlay) 40%, transparent); }\n    .fx-shell:has(> .fx-shell__aside:not([hidden])), .fx-shell[data-variant=\"rail\"]:has(> .fx-shell__aside:not([hidden])) { grid-template-columns: minmax(0, 1fr); grid-template-areas: \"top\" \"main\"; }\n    .fx-shell__aside { position: fixed; inset: 0 0 0 auto; z-index: 4; inline-size: min(100vw - var(--fx-space-8), var(--fx-popover-width)); block-size: 100dvh; box-shadow: var(--fx-shadow-lg); }\n    .fx-shell__top { padding-inline: var(--fx-space-4); }\n    \n    .fx-shell[data-variant=\"rail\"]:not([data-mobile=\"top\"]) { --_shell-bottom: calc(var(--fx-space-12) + var(--fx-space-4) + env(safe-area-inset-bottom, 0px)); }\n    \n    .fx-shell__top .fx-breadcrumbs { flex-wrap: nowrap; min-inline-size: 0; }\n    .fx-shell__top .fx-breadcrumbs > li:not(:last-child) { display: none; }\n    .fx-shell__top .fx-breadcrumbs > li:last-child::before { content: none; }\n    .fx-shell[data-mobile=\"top\"] { grid-template-areas: \"top\" \"main\"; grid-template-rows: var(--fx-size-topbar) minmax(0, 1fr); }\n    .fx-shell[data-mobile=\"top\"] > .fx-shell__rail { display: none; }\n    .fx-shell[data-mobile=\"top\"] > .fx-shell__side { inset: 0; inline-size: 100%; max-inline-size: none; padding-block-end: 0; border: 0; box-shadow: none; }\n    .fx-shell[data-mobile=\"top\"] .fx-shell__brand { padding-inline: var(--fx-space-4); }\n    .fx-shell[data-mobile=\"top\"] .fx-shell__close { display: inline-flex; margin-inline-start: auto; }\n    .fx-shell[data-mobile=\"top\"] .fx-shell__sections { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--fx-space-2); flex: none; padding: var(--fx-space-2) var(--fx-space-4) var(--fx-space-4); border-block-end: var(--fx-border-width-default) solid var(--fx-border-color-default); }\n    .fx-shell__section { display: grid; justify-items: center; gap: var(--fx-space-1); padding: var(--fx-space-3) var(--fx-space-1); border-radius: var(--fx-radius-control); background: var(--fx-bg-subtle); color: var(--fx-text-secondary); font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-medium); text-align: center; text-decoration: none; }\n    .fx-shell__section > svg { inline-size: var(--fx-size-icon-md); block-size: var(--fx-size-icon-md); }\n    .fx-shell__section[aria-current=\"page\"] { background: var(--fx-bg-brand-subtle); color: var(--fx-text-brand); }\n    .fx-shell__section:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-default); }\n    .fx-shell__main { padding: var(--fx-space-6) var(--fx-space-4); }\n    .fx-shell[data-variant=\"floating\"] .fx-shell__side { inset: var(--fx-space-2) auto var(--fx-space-2) var(--fx-space-2); margin: 0; block-size: auto; max-block-size: none; }\n    .fx-shell[data-variant=\"inset\"] { block-size: auto; min-block-size: 100dvh; overflow: visible; padding: 0; background: var(--fx-bg-page); }\n    .fx-shell[data-variant=\"inset\"] .fx-shell__side { position: fixed; block-size: 100dvh; background: var(--fx-bg-page); --_side-bg: var(--fx-bg-page); }\n    .fx-shell[data-variant=\"inset\"] .fx-shell__top { position: sticky; border-inline: 0; border-block-start: 0; border-radius: 0; }\n    .fx-shell[data-variant=\"inset\"] .fx-shell__main { overflow: visible; border: 0; border-radius: 0; }\n  }\n  \n  .fx-shell[data-layout=\"markaz\"] {\n    --_m: var(--fx-nav-width);\n    --_cw: var(--fx-shell-content);\n    --_p: var(--fx-space-6);\n    --_side: var(--_m);\n    --_lead: var(--_side);\n    grid-template-columns: var(--_side) minmax(0, 1fr);\n    block-size: 100dvh;\n    min-block-size: 0;\n    overflow: hidden;\n    transition: grid-template-columns var(--fx-motion-slow) var(--fx-ease-standard);\n  }\n  .fx-shell[data-layout=\"markaz\"][data-collapsed] { --_m: var(--fx-nav-width-collapsed); }\n  .fx-shell[data-layout=\"markaz\"]:has(.fx-shell__page[data-width=\"10\"]) { --_cw: calc(var(--fx-shell-content) * 10 / 12); }\n  .fx-shell[data-layout=\"markaz\"]:has(.fx-shell__page[data-width=\"8\"]) { --_cw: calc(var(--fx-shell-content) * 8 / 12); }\n  .fx-shell[data-layout=\"markaz\"] .fx-shell__side { box-sizing: border-box; inline-size: var(--_m); overflow-x: hidden; }\n  .fx-shell[data-layout=\"markaz\"] .fx-shell__side .fx-nav { inline-size: auto; }\n  .fx-shell[data-layout=\"markaz\"] .fx-shell__main { overflow: auto; overscroll-behavior: contain; padding-inline: var(--_p); }\n  .fx-shell[data-layout=\"markaz\"] .fx-shell__page {\n    --_col: min(var(--_cw), 100%);\n    box-sizing: border-box;\n    inline-size: var(--_col);\n    min-inline-size: 0;\n    margin-inline: clamp(0px, calc(50vw - var(--_side) - var(--_p) - var(--_col) / 2), calc(100% - var(--_col))) 0;\n  }\n  .fx-shell__side-head { display: flex; flex: none; align-items: center; gap: var(--fx-space-1); min-inline-size: 0; padding-inline-end: var(--fx-space-3); }\n  .fx-shell__side-head > .fx-shell__brand { flex: 1; min-inline-size: 0; color: inherit; text-decoration: none; }\n  .fx-shell__user {\n    display: flex; flex: none; align-items: center; gap: var(--fx-space-3);\n    min-block-size: var(--fx-size-control-lg);\n    margin: calc(var(--fx-size-control-lg) * 2 - var(--fx-space-3)) var(--fx-space-3) var(--fx-space-3);\n    padding-inline: var(--fx-space-2);\n    border-radius: var(--fx-radius-control);\n    color: inherit; text-decoration: none; overflow: hidden;\n  }\n  .fx-shell__user:hover { background: var(--fx-bg-muted); }\n  .fx-shell__user:active { background: var(--fx-bg-pressed); }\n  .fx-shell__user:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: calc(var(--fx-border-width-default) * -1); }\n  .fx-shell__user > .fx-avatar { flex: none; }\n  .fx-shell__user-text { display: grid; min-inline-size: 0; font-size: var(--fx-font-size-sm); line-height: var(--fx-line-height-tight); }\n  .fx-shell__user-text > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }\n  .fx-shell__user-text > small { color: var(--fx-text-secondary); font-size: var(--fx-font-size-xs); }\n  @media (min-width: 840px) {\n    .fx-shell[data-layout=\"markaz\"] .fx-shell__top {\n      \n      --_tf: calc(100vw - var(--_side) - var(--_p) * 2);\n      --_tc: min(var(--_cw), var(--_tf));\n      --_to: clamp(0px, calc(50vw - var(--_side) - var(--_p) - var(--_tc) / 2), calc(var(--_tf) - var(--_tc)));\n      padding-inline: calc(var(--_side) - var(--_lead) + var(--_p) + var(--_to)) calc(100vw - var(--_side) - var(--_p) - var(--_to) - var(--_tc));\n      transition: padding var(--fx-motion-slow) var(--fx-ease-standard);\n    }\n    .fx-shell[data-layout=\"markaz\"] .fx-shell__page { transition: inline-size var(--fx-motion-slow) var(--fx-ease-standard), margin var(--fx-motion-slow) var(--fx-ease-standard); }\n    .fx-shell[data-layout=\"markaz\"] .fx-shell__top [data-fx-shell-toggle] { display: none; }\n    .fx-shell[data-layout=\"markaz\"][data-collapsed] .fx-shell__side-head { flex-direction: column; padding-inline-end: 0; padding-block-end: var(--fx-space-2); }\n    .fx-shell[data-layout=\"markaz\"][data-collapsed] .fx-shell__brand { inline-size: 100%; }\n    .fx-shell[data-layout=\"markaz\"][data-collapsed] .fx-shell__user { justify-content: center; margin-inline: var(--fx-space-2); padding-inline: 0; }\n    .fx-shell[data-layout=\"markaz\"][data-collapsed] .fx-shell__user-text { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }\n  }\n  \n  @media (min-width: 1888px) {\n    .fx-shell[data-layout=\"markaz\"] {\n      --_side: calc((100vw - var(--_cw)) / 2 - var(--fx-shell-dock-gap));\n      --_lead: 0px;\n      grid-template-areas: \"top top\" \"side main\";\n    }\n    .fx-shell[data-layout=\"markaz\"] .fx-shell__side {\n      position: static;\n      justify-self: end;\n      align-self: start;\n      block-size: auto;\n      max-block-size: calc(100% - var(--fx-space-8) - var(--fx-space-6));\n      margin-block-start: var(--fx-space-8);\n      overflow-y: auto;\n      border: var(--fx-border-width-default) solid var(--fx-border-color-surface);\n      border-radius: var(--fx-radius-surface);\n      background: var(--fx-bg-surface);\n      --_side-bg: var(--fx-bg-surface);\n      box-shadow: var(--fx-shadow-md);\n    }\n  }\n  @media (max-width: 839.98px) {\n    .fx-shell[data-layout=\"markaz\"] { --_side: 0px; grid-template-columns: minmax(0, 1fr); block-size: auto; min-block-size: 100dvh; overflow: visible; transition: none; }\n    .fx-shell[data-layout=\"markaz\"] .fx-shell__main { overflow: visible; padding-inline: var(--fx-space-4); }\n    .fx-shell[data-layout=\"markaz\"] .fx-shell__page { inline-size: auto; margin-inline: 0; }\n  }\n  @media (prefers-reduced-motion: reduce) {\n    .fx-shell[data-layout=\"markaz\"], .fx-shell[data-layout=\"markaz\"] .fx-shell__top, .fx-shell[data-layout=\"markaz\"] .fx-shell__page { transition: none; }\n  }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div class=\"fx-shell\" data-fx-shell>\n  <aside class=\"fx-shell__side\" id=\"side\" popover=\"auto\">\n    <div class=\"fx-shell__brand\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"5\" fill=\"currentColor\"/></svg><span class=\"fx-shell__brand-name\">FoxUI</span></div>\n    <nav class=\"fx-nav\" aria-label=\"Asosiy\">\n  <div class=\"fx-nav__group\">\n    <a class=\"fx-nav__item\" href=\"#\" aria-current=\"page\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M3 9.5 10 4l7 5.5V16a1 1 0 0 1-1 1h-3.5v-4.5h-5V17H4a1 1 0 0 1-1-1z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg><span class=\"fx-nav__label\">Boş sahifa</span></a>\n    <a class=\"fx-nav__item\" href=\"#\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M3 11h4l1 2h4l1-2h4M4 5h12l1 6v5H3v-5z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg><span class=\"fx-nav__label\">Arizalar</span><span class=\"fx-nav__count\">12</span></a>\n  </div>\n  <div class=\"fx-nav__group\">\n    <div class=\"fx-nav__title\">Mijozlar</div>\n    <a class=\"fx-nav__item\" href=\"#\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M7 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2 17c0-3 2.2-5 5-5s5 2 5 5M13 4a3 3 0 0 1 0 6M15 12c1.8.5 3 2.3 3 5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg><span class=\"fx-nav__label\">Hammasi</span></a>\n    <div class=\"fx-nav__subs\">\n      <a class=\"fx-nav__item\" href=\"#\"><span class=\"fx-nav__label\">Obunaçilar</span></a>\n      <a class=\"fx-nav__item\" href=\"#\"><span class=\"fx-nav__label\">Juda uzun nomli bölim nomi şu yerda kesiladi</span></a>\n    </div>\n  </div>\n  <div class=\"fx-nav__foot\"><a class=\"fx-nav__item\" href=\"#\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M10 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM10 2v2M10 16v2M2 10h2M16 10h2M4.3 4.3l1.4 1.4M14.3 14.3l1.4 1.4M4.3 15.7l1.4-1.4M14.3 5.7l1.4-1.4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg><span class=\"fx-nav__label\">Sozlamalar</span></a></div>\n</nav>\n  </aside>\n  <header class=\"fx-shell__top\">\n    <button class=\"fx-btn\" data-variant=\"ghost\" data-shape=\"icon\" data-fx-shell-toggle aria-label=\"Menyu\" aria-expanded=\"true\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M3 5h14M3 10h14M3 15h14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button>\n    <ol class=\"fx-breadcrumbs\"><li><a href=\"#\">Mijozlar</a></li><li><span aria-current=\"page\">Hammasi</span></li></ol>\n    <span class=\"fx-shell__spacer\"></span>\n    <button class=\"fx-btn\" data-variant=\"ghost\" data-fx-shell-aside-toggle aria-controls=\"shell-aside\" aria-expanded=\"false\">Tafsilot</button>\n  </header>\n  <main class=\"fx-shell__main\">Iş maydoni</main>\n  <aside class=\"fx-shell__aside\" aria-label=\"Tafsilot\" id=\"shell-aside\" hidden><strong>Tafsilot</strong><p>Tanlangan qator haqida izoh va faollik.</p></aside>\n</div>\n\n<!-- Markaziy iş maydoni (data-layout=\"markaz\") — töliq ekranda körinadi: /namuna/markaz/ -->",
+    "dont": [
+      "Sahifa amallarini tepa panelga qöymang — sahifa sarlavhasida.",
+      "Yon menyuni karta (oq blok) içiga olmang — sahifa fonida.",
+      "floating / inset variantni CRM va admin'ning standarti qilmang — WDS: yon menyu sahifa fonida; bu variantlar brend sayt yoki mijoz talabi uçun.",
+      "data-layout=\"markaz\"da sahifa enini özingiz hisoblamang (max-width, margin auto) — faqat .fx-shell__page data-width; aks holda menyu va sarlavha qatori ustunga tekislanmaydi."
+    ],
+    "a11y": "Yiğiş tugmasida aria-label va aria-expanded; yiğilganda bandlar nomi aria-label/title'da (foxui.js). <main> bitta.",
+    "qisqa": "Ilovaning yon menyusi, yuqori paneli va asosiy iş maydonini bitta qobiqqa joylaydi.",
+    "category": "layout",
+    "layer": "shell",
+    "implementation": "js",
+    "whenToUse": [
+      "Bir neçta bölimli ilova: CRM, kabinet, admin.",
+      "Brend kabinet yoki marketing körinişidagi ilova — yon menyu karta (floating) yoki iş maydoni ajralgan yuza (inset) bölsin deyilganda.",
+      "Kabinet yoki xodim paneli katta monitorda: sahifalar asosan öqiş, forma yoki ikki ixçam blokdan iborat, köz ekran örtasiga qarasin deyilganda — data-layout=\"markaz\"."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Marketing sayt yoki hujjat sahifasi",
+        "use": "page"
+      },
+      {
+        "text": "Markaz: öng yordamçi panel (.fx-shell__aside), rels varianti yoki ekranni töliq egallaydigan iş joyi (kanvas, kanban, pochta) — ular bilan birga işlatilmaydi",
+        "use": "shell"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-shell",
+        "required": true
+      },
+      {
+        "part": "side",
+        "selector": ".fx-shell__side",
+        "required": true
+      },
+      {
+        "part": "brand",
+        "selector": ".fx-shell__brand"
+      },
+      {
+        "part": "brand-name",
+        "selector": ".fx-shell__brand-name"
+      },
+      {
+        "part": "top",
+        "selector": ".fx-shell__top",
+        "required": true
+      },
+      {
+        "part": "spacer",
+        "selector": ".fx-shell__spacer"
+      },
+      {
+        "part": "main",
+        "selector": ".fx-shell__main",
+        "required": true
+      },
+      {
+        "part": "rail",
+        "selector": ".fx-shell__rail"
+      },
+      {
+        "part": "aside (öng panel)",
+        "selector": ".fx-shell__aside"
+      },
+      {
+        "part": "sections",
+        "selector": ".fx-shell__sections",
+        "note": "data-mobile=\"top\": telefonda yon varaq boşidagi bölimlar töri (.fx-shell__section, aria-current); kengda körinmaydi"
+      },
+      {
+        "part": "close",
+        "selector": ".fx-shell__close",
+        "note": "data-mobile=\"top\": telefonda varaqni yopiş tugmasi (popovertargetaction=\"hide\")"
+      },
+      {
+        "part": "side-head",
+        "selector": ".fx-shell__side-head",
+        "note": "markaz: brend + yiğiş tugmasi (data-fx-shell-toggle) menyuning öng yuqorisida; yiğilganda tugma logotip ostiga tuşadi"
+      },
+      {
+        "part": "page (ustun)",
+        "selector": ".fx-shell__page",
+        "note": "markaz: .fx-shell__main içidagi yagona ustun; data-width=\"8|10|12\" (standart 12)"
+      },
+      {
+        "part": "user (profil)",
+        "selector": ".fx-shell__user",
+        "note": "menyu oxiridagi profil bloki (avatar + ism + lavozim), 52 px; oxirgi banddan 104 px"
+      }
+    ],
+    "options": {
+      "variant": {
+        "attr": "data-variant",
+        "default": "sidebar",
+        "values": [
+          {
+            "value": "sidebar",
+            "note": "S1"
+          },
+          {
+            "value": "rail",
+            "note": "S3 — rels + yaşiriladigan panel"
+          },
+          {
+            "value": "floating",
+            "note": "yon menyu — ajralgan karta"
+          },
+          {
+            "value": "inset",
+            "note": "iş maydoni — içki yumaloq yuza"
+          }
+        ]
+      },
+      "mobile": {
+        "attr": "data-mobile",
+        "default": "bottom",
+        "values": [
+          {
+            "value": "bottom",
+            "note": "telefonda rels — pastki panel"
+          },
+          {
+            "value": "top",
+            "note": "telefonda faqat tepa panel; rels yaşiriladi, bölimlar yon varaq boşida (.fx-shell__sections)"
+          }
+        ]
+      },
+      "layout": {
+        "attr": "data-layout",
+        "default": "standart",
+        "values": [
+          {
+            "value": "standart",
+            "note": "atributsiz — iş maydoni menyudan keyin, çapga tekis"
+          },
+          {
+            "value": "markaz",
+            "note": "iş bloklari ekran markazida; ≥ 1888 px yaqinlaşuvçi menyu (karta); telefonda varaq"
+          }
+        ]
+      },
+      "page-width": {
+        "attr": "data-width",
+        "on": ".fx-shell__page",
+        "default": "12",
+        "values": [
+          {
+            "value": "8",
+            "note": "bir ustunli öqiş, forma"
+          },
+          {
+            "value": "10",
+            "note": "ikki ixçam blok"
+          },
+          {
+            "value": "12",
+            "note": "jadval"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "collapsed",
+        "trigger": "attribute",
+        "selector": "[data-collapsed]"
+      },
+      {
+        "name": "drawer-open",
+        "trigger": "attribute",
+        "selector": ":popover-open"
+      },
+      {
+        "name": "dock",
+        "trigger": "media",
+        "selector": "@media (min-width: 1888px)",
+        "note": "markaz: menyu karta — balandligi içidagiça, yuqori çeti sahifa sarlavhasi bilan bir tekisda"
+      }
+    ],
+    "accessibility": {
+      "role": null,
+      "keyboard": [
+        {
+          "keys": "Ctrl/⌘ + B",
+          "action": "Menyuni yiğadi / yoyadi (torda — varaqni oçadi)"
+        },
+        {
+          "keys": "Esc",
+          "action": "Torda varaqni yopadi"
+        },
+        {
+          "keys": "Esc",
+          "action": "Torda öng panelni yopadi"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-brand-subtle",
+      "--fx-bg-muted",
+      "--fx-bg-overlay",
+      "--fx-bg-page",
+      "--fx-bg-pressed",
+      "--fx-bg-subtle",
+      "--fx-bg-surface",
+      "--fx-bg-surface-container",
+      "--fx-bg-surface-container-low",
+      "--fx-border-color-default",
+      "--fx-border-color-focus",
+      "--fx-border-color-surface",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-ease-standard",
+      "--fx-elevation-1",
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-font-weight-medium",
+      "--fx-font-weight-semibold",
+      "--fx-line-height-tight",
+      "--fx-motion-slow",
+      "--fx-nav-width",
+      "--fx-nav-width-collapsed",
+      "--fx-popover-width",
+      "--fx-radius-control",
+      "--fx-radius-surface",
+      "--fx-shadow-lg",
+      "--fx-shadow-md",
+      "--fx-shell-content",
+      "--fx-shell-dock-gap",
+      "--fx-size-control-lg",
+      "--fx-size-icon-lg",
+      "--fx-size-icon-md",
+      "--fx-size-topbar",
+      "--fx-space-1",
+      "--fx-space-12",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-space-5",
+      "--fx-space-6",
+      "--fx-space-8",
+      "--fx-text-brand",
+      "--fx-text-primary",
+      "--fx-text-secondary"
+    ],
+    "since": "0.13.0",
+    "updated": "0.96.0",
+    "changes": [
+      {
+        "version": "0.96.0",
+        "date": "2026-10-25",
+        "items": [
+          {
+            "type": "fixed",
+            "text": "Telefonda tepa paneldagi yöl satrida faqat joriy sahifa qolganda oldida ortiqça «/» turardi — olib taşlandi."
+          }
+        ]
+      },
+      {
+        "version": "0.59.2",
+        "date": "2026-10-20",
+        "items": [
+          {
+            "type": "fixed",
+            "text": "Telefon menyusi: pastki qator (Sozlamalar va rejim) ekran çetiga yopişmaydi — çekiniş va xavfsiz hudud"
+          }
+        ]
+      },
+      {
+        "version": "0.59.0",
+        "date": "2026-10-20",
+        "items": [
+          {
+            "type": "new",
+            "text": "Karkas: data-mobile=\"top\" — telefonda faqat tepa panel (Cursor kabi): rels yaşiriladi, bölimlar butun ekran yon varaq boşida, pastida Sozlamalar va rejim; sayt şunga ötdi"
+          }
+        ]
+      },
+      {
+        "version": "0.29.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Karkas: suzuvçi (data-variant=\"floating\" — yon menyu ajralgan karta) va içki (\"inset\" — iş maydoni yumaloq yuza içida) variantlar (4.157)."
+          }
+        ]
+      },
+      {
+        "version": "0.23.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "improved",
+            "text": "öng yordamçi panel"
+          }
+        ]
+      },
+      {
+        "version": "0.17.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Karkasda rels varianti (data-variant=\"rail\"): rels + yaşiriladigan bölim paneli"
+          }
+        ]
+      },
+      {
+        "version": "0.13.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Ilova karkasi — yon menyu (256 / yiğilganda 60), tepa panel 60, iş maydoni; Ctrl/⌘+B, tanlov eslab qolinadi; < 840 px menyu çapdan çiqadigan varaq (foxui.js)"
+          }
+        ]
+      }
+    ]
+  }
+}

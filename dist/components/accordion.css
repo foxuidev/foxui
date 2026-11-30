@@ -1,0 +1,35 @@
+@layer fx.components {
+  
+  .fx-accordion { display: grid; border-block: var(--fx-border-width-default) solid var(--fx-border-color-default); }
+  .fx-accordion__item + .fx-accordion__item { border-block-start: var(--fx-border-width-default) solid var(--fx-border-color-default); }
+  .fx-accordion__summary { display: flex; align-items: center; gap: var(--fx-space-3); min-block-size: var(--fx-control-h-md); padding-block: var(--fx-space-3); cursor: pointer; list-style: none; font-weight: var(--fx-font-weight-medium); color: var(--fx-text-primary); }
+  .fx-accordion__summary::-webkit-details-marker { display: none; }
+  .fx-accordion__summary::after { content: ""; flex: none; margin-inline-start: auto; inline-size: var(--fx-size-icon-sm); block-size: var(--fx-size-icon-sm); background: currentColor; opacity: 0.55; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; rotate: -90deg; transition: rotate var(--fx-motion-fast) var(--fx-ease-standard), opacity var(--fx-motion-fast) var(--fx-ease-standard); }
+  .fx-accordion__summary:hover::after { opacity: 0.9; }
+  .fx-accordion__item[open] > .fx-accordion__summary::after { rotate: 0deg; }
+  .fx-accordion__summary:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); border-radius: var(--fx-radius-badge); }
+  .fx-accordion__body { padding-block-end: var(--fx-space-4); color: var(--fx-text-secondary); font-size: var(--fx-font-size-sm); line-height: 1.6; }
+  @supports (interpolate-size: allow-keywords) {
+    .fx-accordion { interpolate-size: allow-keywords; }
+    .fx-accordion__item::details-content { block-size: 0; overflow: clip; transition: block-size var(--fx-motion-base) var(--fx-ease-standard), content-visibility var(--fx-motion-base) allow-discrete; }
+    .fx-accordion__item[open]::details-content { block-size: auto; }
+  }
+  
+  .fx-accordion__icon { flex: none; inline-size: var(--fx-size-icon-md); block-size: var(--fx-size-icon-md); color: var(--fx-text-tertiary); }
+  .fx-accordion__meta { margin-inline-start: auto; color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-regular); }
+  .fx-accordion__summary:has(> .fx-accordion__meta)::after { margin-inline-start: var(--fx-space-2); }
+  .fx-accordion[data-chevron="start"] .fx-accordion__summary::after { order: -1; margin-inline-start: 0; }
+  .fx-accordion[data-chevron="start"] .fx-accordion__meta { margin-inline-start: auto; }
+  .fx-accordion[data-chevron="start"] .fx-accordion__body { padding-inline-start: calc(var(--fx-size-icon-sm) + var(--fx-space-3)); }
+  .fx-accordion[data-variant="flush"] { border-block: 0; }
+  .fx-accordion[data-variant="flush"] .fx-accordion__item + .fx-accordion__item { border-block-start: 0; }
+  .fx-accordion[data-variant="bordered"] { border: var(--fx-border-width-default) solid var(--fx-border-color-default); border-radius: var(--fx-radius-surface); overflow: clip; }
+  .fx-accordion[data-variant="separated"] { gap: var(--fx-space-2); border-block: 0; }
+  .fx-accordion[data-variant="separated"] > .fx-accordion__item { border: var(--fx-border-width-default) solid var(--fx-border-color-default); border-radius: var(--fx-radius-surface); overflow: clip; }
+  .fx-accordion:is([data-variant="bordered"], [data-variant="separated"]) :is(.fx-accordion__summary, .fx-accordion__body) { padding-inline: var(--fx-space-4); }
+  .fx-accordion[data-focus="inset"] .fx-accordion__summary:focus-visible { outline-offset: calc(var(--fx-border-width-focus) * -1); }
+  .fx-accordion__body > .fx-accordion { margin-block-start: var(--fx-space-2); border-block-end: 0; padding-inline-start: var(--fx-space-4); }
+  
+  @media print { .fx-accordion__item::details-content { block-size: auto; content-visibility: visible; } .fx-accordion__summary::after { display: none; } }
+  @media (forced-colors: active) { .fx-accordion__summary::after { background: ButtonText; opacity: 1; } }
+}

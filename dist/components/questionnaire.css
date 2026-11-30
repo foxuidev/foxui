@@ -1,0 +1,45 @@
+@layer fx.components {
+  
+  .fx-questionnaire { display: grid; gap: var(--fx-space-4); max-inline-size: calc(var(--fx-dialog-width) * 1.2); padding: var(--fx-space-5); border: var(--fx-border-width-default) solid var(--fx-border-color-surface); border-radius: var(--fx-radius-surface); background: var(--fx-bg-surface); color: var(--fx-text-primary); }
+  .fx-questionnaire__head { display: flex; align-items: center; justify-content: space-between; gap: var(--fx-space-3); }
+  .fx-questionnaire__agent { display: inline-flex; align-items: center; gap: var(--fx-space-2); color: var(--fx-text-secondary); font-size: var(--fx-font-size-sm); font-weight: var(--fx-font-weight-medium); }
+  .fx-questionnaire__progress { color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); font-variant-numeric: tabular-nums; }
+  .fx-questionnaire__bar { display: flex; gap: var(--fx-space-1); }
+  .fx-questionnaire__bar > i { flex: 1; block-size: var(--fx-space-1); border-radius: var(--fx-radius-circle); background: var(--fx-bg-muted); transition: background-color var(--fx-motion-base) var(--fx-ease-standard); }
+  .fx-questionnaire__bar > i[data-done] { background: var(--fx-bg-brand-solid); }
+  .fx-questionnaire__bar > i[data-current] { background: color-mix(in oklab, var(--fx-bg-brand-solid) 45%, var(--fx-bg-muted)); }
+  .fx-questionnaire__form { display: grid; gap: var(--fx-space-4); }
+  .fx-questionnaire__step { display: grid; gap: var(--fx-space-3); margin: 0; padding: 0; border: 0; min-inline-size: 0; }
+  .fx-questionnaire__step[hidden] { display: none; }
+  .fx-questionnaire__step:not([hidden]) { animation: fx-fade-in var(--fx-motion-base) var(--fx-ease-enter); }
+  .fx-questionnaire__q { float: left; inline-size: 100%; padding: 0; font-size: var(--fx-font-size-md); font-weight: var(--fx-font-weight-semibold); }
+  .fx-questionnaire__q + * { clear: left; }
+  .fx-questionnaire__hint { margin: 0; color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); }
+  .fx-questionnaire__options { display: grid; gap: var(--fx-space-2); }
+  .fx-questionnaire__option { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 var(--fx-space-3); align-items: center; padding: var(--fx-space-3); border: var(--fx-border-width-default) solid var(--fx-border-color-default); border-radius: var(--fx-radius-control); background: var(--fx-bg-surface); cursor: pointer; transition: border-color var(--fx-motion-fast) var(--fx-ease-standard), background-color var(--fx-motion-fast) var(--fx-ease-standard), scale var(--fx-motion-instant) var(--fx-ease-standard); }
+  .fx-questionnaire__option > input[type="radio"], .fx-questionnaire__option > input[type="checkbox"] { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: inherit; }
+  .fx-questionnaire__option:hover { border-color: var(--fx-border-color-strong); background: var(--fx-bg-subtle); }
+  .fx-questionnaire__option:active { scale: var(--fx-motion-press); }
+  .fx-questionnaire__option:has(> input:is([type="radio"], [type="checkbox"]):focus-visible) { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); }
+  .fx-questionnaire__option:has(> input:checked) { border-color: var(--fx-bg-brand-solid); background: var(--fx-bg-brand-subtle); }
+  
+  .fx-questionnaire__key { display: grid; place-items: center; inline-size: var(--fx-control-h-sm); block-size: var(--fx-control-h-sm); border: var(--fx-border-width-default) solid var(--fx-border-color-strong); border-radius: var(--fx-radius-control); color: var(--fx-text-secondary); font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-semibold); font-variant-numeric: tabular-nums; }
+  .fx-questionnaire__option:has(> .fx-questionnaire__desc) .fx-questionnaire__key { grid-row: span 2; }
+  .fx-questionnaire__option:has(> input[type="radio"]) .fx-questionnaire__key { border-radius: var(--fx-radius-circle); }
+  .fx-questionnaire__option:has(> input:checked) .fx-questionnaire__key { border-color: var(--fx-bg-brand-solid); background: var(--fx-bg-brand-solid); color: transparent; position: relative; }
+  .fx-questionnaire__option:has(> input:checked) .fx-questionnaire__key::after { content: "✓"; position: absolute; color: var(--fx-text-on-brand); }
+  .fx-questionnaire__label { font-size: var(--fx-font-size-sm); font-weight: var(--fx-font-weight-medium); }
+  .fx-questionnaire__desc { grid-column: 2; color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); }
+  .fx-questionnaire__other { grid-column: 2; position: relative; z-index: 1; margin-block-start: var(--fx-space-2); }
+  .fx-questionnaire__option:not(:has(> input:checked)) .fx-questionnaire__other { display: none; }
+  .fx-questionnaire__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--fx-space-2); }
+  .fx-questionnaire__actions > [data-q="skip"] { margin-inline-end: auto; }
+  .fx-questionnaire__actions [hidden] { display: none; }
+  .fx-questionnaire__kbd { color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); }
+  .fx-questionnaire__summary { display: grid; gap: var(--fx-space-2); margin: 0; }
+  .fx-questionnaire__summary[hidden] { display: none; }
+  .fx-questionnaire__summary > dt { color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); }
+  .fx-questionnaire__summary > dd { margin: 0 0 var(--fx-space-2); font-size: var(--fx-font-size-sm); font-weight: var(--fx-font-weight-medium); }
+  .fx-questionnaire__summary > dd[data-skipped] { color: var(--fx-text-tertiary); font-style: italic; font-weight: var(--fx-font-weight-regular); }
+  .fx-questionnaire[data-state="done"] .fx-questionnaire__form { display: none; }
+}

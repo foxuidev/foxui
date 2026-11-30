@@ -1,0 +1,143 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sortable",
+  "type": "registry:style",
+  "title": "Tartiblanadigan röyxat",
+  "description": "Qatorlarni qayta tartiblaş: uşlagiç tugmasi — siçqonça bilan sudraş yoki klaviatura (Space oladi, ↑ ↓ siljitadi, Space qöyadi, Esc bekor qiladi). Har harakat aria-live bilan e'lon qilinadi («Dilnoza, 2-örin, 4 tadan»). Hodisa fx-sortable-change tartibni beradi.",
+  "files": [
+    {
+      "path": "foxui/sortable.css",
+      "type": "registry:file",
+      "target": "foxui/sortable.css",
+      "content": "@layer fx.components {\n  \n  .fx-sortable { position: relative; display: grid; gap: var(--fx-space-2); margin: 0; padding: 0; list-style: none; }\n  .fx-sortable__item { display: flex; align-items: center; gap: var(--fx-space-3); padding: var(--fx-space-2) var(--fx-space-3); border: var(--fx-border-width-default) solid var(--fx-border-color-default); border-radius: var(--fx-radius-control); background: var(--fx-bg-surface); color: var(--fx-text-primary); font-size: var(--fx-font-size-sm); transition: box-shadow var(--fx-motion-fast) var(--fx-ease-standard), border-color var(--fx-motion-fast) var(--fx-ease-standard); }\n  .fx-sortable__label { flex: 1; min-inline-size: 0; }\n  .fx-sortable__handle { display: inline-grid; place-items: center; flex: none; inline-size: var(--fx-control-h-sm); block-size: var(--fx-control-h-sm); padding: 0; border: 0; border-radius: var(--fx-radius-badge); background: none; color: var(--fx-text-tertiary); font: inherit; font-size: var(--fx-font-size-lg); line-height: 1; cursor: grab; touch-action: none; }\n  .fx-sortable__handle:hover { background: var(--fx-bg-muted); color: var(--fx-text-primary); }\n  .fx-sortable__handle:active { background: var(--fx-bg-pressed); }\n  .fx-sortable__handle:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); }\n  .fx-sortable__handle[aria-pressed=\"true\"] { background: var(--fx-bg-brand-subtle); color: var(--fx-text-brand); cursor: grabbing; }\n  \n  .fx-sortable__item[data-grabbed] { border-color: var(--fx-border-color-focus); box-shadow: var(--fx-shadow-md); }\n  .fx-sortable__live { position: absolute; inline-size: 0; block-size: 0; overflow: hidden; clip-path: inset(50%); }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<ul class=\"fx-sortable\" data-fx-sortable aria-label=\"Vazifalar ustuvorligi\" style=\"max-inline-size: 22rem\">\n  <li class=\"fx-sortable__item\"><button class=\"fx-sortable__handle\" type=\"button\" aria-label=\"Tartibni özgartiriş: Narxlar jadvalini yangilaş\">⠿</button><span class=\"fx-sortable__label\">Narxlar jadvalini yangilaş</span></li>\n  <li class=\"fx-sortable__item\"><button class=\"fx-sortable__handle\" type=\"button\" aria-label=\"Tartibni özgartiriş: Mijozga taklif yuboriş\">⠿</button><span class=\"fx-sortable__label\">Mijozga taklif yuboriş</span></li>\n  <li class=\"fx-sortable__item\"><button class=\"fx-sortable__handle\" type=\"button\" aria-label=\"Tartibni özgartiriş: Ombor hisobotini tekşiriş\">⠿</button><span class=\"fx-sortable__label\">Ombor hisobotini tekşiriş</span></li>\n  <li class=\"fx-sortable__item\"><button class=\"fx-sortable__handle\" type=\"button\" aria-label=\"Tartibni özgartiriş: Yangi logotipni tasdiqlaş\">⠿</button><span class=\"fx-sortable__label\">Yangi logotipni tasdiqlaş</span></li>\n</ul>",
+    "dont": [
+      "Faqat sudraşga tayanmang — klaviatura yöli (uşlagiç + strelkalar) şart.",
+      "Tartib özgarganini saqlaşni unutmang: fx-sortable-change hodisasini eşiting."
+    ],
+    "a11y": "Uşlagiç — tugma, aria-pressed (uşlangan) va aria-label «Tartibni özgartiriş: nom»; aria-live=polite orqali yangi örin e'lon qilinadi; uşlangan qator soya va qalin çegara bilan (rangdan taşqari şakl).",
+    "qisqa": "Röyxat qatorlarini sudrab yoki klaviatura yordamida qayta tartiblaşga imkon beradi.",
+    "category": "data",
+    "layer": "molecule",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Foydalanuvçi elementlar tartibini özi belgilaşi kerak bölganda (ustuvorlik, ustunlar, menyu)."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Kartalarni ustunlar orasida köçiriş",
+        "use": "board"
+      },
+      {
+        "text": "Jadval ustunini tartiblaş (saralaş)",
+        "use": "table"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-sortable",
+        "required": true
+      },
+      {
+        "part": "item",
+        "selector": ".fx-sortable__item",
+        "required": true
+      },
+      {
+        "part": "handle",
+        "selector": ".fx-sortable__handle",
+        "required": true
+      },
+      {
+        "part": "label",
+        "selector": ".fx-sortable__label"
+      },
+      {
+        "part": "live",
+        "selector": ".fx-sortable__live"
+      }
+    ],
+    "options": {},
+    "states": [
+      {
+        "name": "grabbed",
+        "trigger": "attribute",
+        "selector": "[data-grabbed]"
+      },
+      {
+        "name": "handle-pressed",
+        "trigger": "attribute",
+        "selector": "[aria-pressed=\"true\"]"
+      },
+      {
+        "name": "hover",
+        "trigger": "interaction",
+        "selector": ":hover"
+      }
+    ],
+    "accessibility": {
+      "role": "list",
+      "keyboard": [
+        {
+          "keys": "Space / Enter",
+          "action": "Uşlagiçda: oliş va qöyiş"
+        },
+        {
+          "keys": "↑ ↓",
+          "action": "Uşlangan qatorni bir örin siljitadi"
+        },
+        {
+          "keys": "Home End",
+          "action": "Eng boşiga/oxiriga"
+        },
+        {
+          "keys": "Esc",
+          "action": "Bekor qiladi, asl tartib"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-brand-subtle",
+      "--fx-bg-muted",
+      "--fx-bg-pressed",
+      "--fx-bg-surface",
+      "--fx-border-color-default",
+      "--fx-border-color-focus",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-control-h-sm",
+      "--fx-ease-standard",
+      "--fx-font-size-lg",
+      "--fx-font-size-sm",
+      "--fx-motion-fast",
+      "--fx-radius-badge",
+      "--fx-radius-control",
+      "--fx-shadow-md",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-text-brand",
+      "--fx-text-primary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.24.0",
+    "updated": "0.24.0",
+    "changes": [
+      {
+        "version": "0.24.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Tartiblanadigan röyxat: sudraş va klaviatura"
+          }
+        ]
+      }
+    ]
+  }
+}

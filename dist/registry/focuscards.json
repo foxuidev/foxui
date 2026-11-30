@@ -1,0 +1,177 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "focuscards",
+  "type": "registry:style",
+  "title": "Fokusli kartalar",
+  "description": "Portfolio, loyiha yoki jamoa töri: bitta karta ustiga borilganda (yoki klaviatura bilan fokuslanganda) qolgan kartalar xiralaşadi va biroz kiçrayadi — köz bitta kartaga tuşadi. Sarlavha va izoh kartaning pastidan qoronği gradient ustida çiqadi; hover yöq qurilmada (telefon) sarlavha doim körinadi. Faqat CSS (:has). data-caption=\"always\" — sarlavha doim körinadi; data-ratio=\"wide\" — 4:3 kartalar; data-size — ustun kengligi.",
+  "files": [
+    {
+      "path": "foxui/focuscards.css",
+      "type": "registry:file",
+      "target": "foxui/focuscards.css",
+      "content": "@layer fx.components {\n  \n  .fx-focuscards {\n    --_min: calc(var(--fx-space-12) * 5);\n    display: grid;\n    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--_min)), 1fr));\n    gap: var(--fx-space-4);\n    margin: 0;\n    padding: 0;\n    list-style: none;\n  }\n  .fx-focuscards[data-size=\"sm\"] { --_min: calc(var(--fx-space-12) * 4); }\n  .fx-focuscards[data-size=\"lg\"] { --_min: calc(var(--fx-space-12) * 7); }\n  .fx-focuscards__item {\n    position: relative;\n    display: block;\n    overflow: hidden;\n    aspect-ratio: 4 / 5;\n    border-radius: var(--fx-radius-surface);\n    background: var(--fx-bg-muted);\n    color: var(--fx-bg-static-light);\n    text-decoration: none;\n    transition: filter var(--fx-motion-slow) var(--fx-ease-standard), opacity var(--fx-motion-slow) var(--fx-ease-standard), scale var(--fx-motion-slow) var(--fx-ease-emphasized);\n  }\n  .fx-focuscards[data-ratio=\"wide\"] .fx-focuscards__item { aspect-ratio: 4 / 3; }\n  .fx-focuscards__item:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); }\n  .fx-focuscards__media { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; }\n  .fx-focuscards__body {\n    position: absolute;\n    inset-inline: 0;\n    inset-block-end: 0;\n    display: grid;\n    gap: calc(var(--fx-space-1) / 2);\n    padding: var(--fx-space-10) var(--fx-space-4) var(--fx-space-4);\n    background: linear-gradient(to top, color-mix(in oklab, var(--fx-bg-overlay) 72%, transparent), transparent);\n    opacity: 0;\n    translate: 0 var(--fx-motion-shift-md);\n    transition: opacity var(--fx-motion-base) var(--fx-ease-standard), translate var(--fx-motion-slow) var(--fx-ease-emphasized);\n  }\n  .fx-focuscards__title { margin: 0; font-size: var(--fx-font-size-lg); font-weight: var(--fx-font-weight-semibold); line-height: var(--fx-line-height-tight); }\n  .fx-focuscards__meta { margin: 0; font-size: var(--fx-font-size-sm); opacity: 0.85; }\n  \n  .fx-focuscards__item:is(:hover, :focus-visible, :focus-within) .fx-focuscards__body,\n  .fx-focuscards[data-caption=\"always\"] .fx-focuscards__body { opacity: 1; translate: 0 0; }\n  @media (hover: none) { .fx-focuscards__body { opacity: 1; translate: 0 0; } }\n  \n  @media (hover: hover) and (pointer: fine) {\n    .fx-focuscards:has(.fx-focuscards__item:hover) .fx-focuscards__item:not(:hover) { filter: blur(var(--fx-space-1)); opacity: 0.6; scale: calc(var(--fx-motion-press) + (1 - var(--fx-motion-press)) / 3); }\n  }\n  .fx-focuscards:has(.fx-focuscards__item:focus-visible) .fx-focuscards__item:not(:focus-visible) { filter: blur(var(--fx-space-1)); opacity: 0.6; scale: calc(var(--fx-motion-press) + (1 - var(--fx-motion-press)) / 3); }\n  @media (forced-colors: active) { .fx-focuscards__body { opacity: 1; translate: 0 0; background: Canvas; color: CanvasText; } }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<ul class=\"fx-focuscards\" data-size=\"sm\" aria-label=\"Loyihalar\" style=\"inline-size:100%\">\n  <li><a class=\"fx-focuscards__item\" href=\"#\"><span class=\"fx-focuscards__media\" aria-hidden=\"true\" style=\"background:radial-gradient(circle at 30% 25%, var(--fx-bg-category-blue-subtle), transparent 55%), linear-gradient(150deg, var(--fx-bg-category-blue), var(--fx-bg-category-purple))\"></span><span class=\"fx-focuscards__body\"><span class=\"fx-focuscards__title\">Samarqand Grand mehmonxonasi</span><span class=\"fx-focuscards__meta\">Veb-sayt · bron qiliş</span></span></a></li>\n  <li><a class=\"fx-focuscards__item\" href=\"#\"><span class=\"fx-focuscards__media\" aria-hidden=\"true\" style=\"background:radial-gradient(circle at 30% 25%, var(--fx-bg-category-green-subtle), transparent 55%), linear-gradient(150deg, var(--fx-bg-category-green), var(--fx-bg-category-blue))\"></span><span class=\"fx-focuscards__body\"><span class=\"fx-focuscards__title\">Tong maktabi</span><span class=\"fx-focuscards__meta\">LMS · 1 200 öquvçi</span></span></a></li>\n  <li><a class=\"fx-focuscards__item\" href=\"#\"><span class=\"fx-focuscards__media\" aria-hidden=\"true\" style=\"background:radial-gradient(circle at 30% 25%, var(--fx-bg-category-coral-subtle), transparent 55%), linear-gradient(150deg, var(--fx-bg-category-coral), var(--fx-bg-category-yellow))\"></span><span class=\"fx-focuscards__body\"><span class=\"fx-focuscards__title\">Zarafşon Tekstil</span><span class=\"fx-focuscards__meta\">ERP · ombor va savdo</span></span></a></li>\n  <li><a class=\"fx-focuscards__item\" href=\"#\"><span class=\"fx-focuscards__media\" aria-hidden=\"true\" style=\"background:radial-gradient(circle at 30% 25%, var(--fx-bg-category-pink-subtle), transparent 55%), linear-gradient(150deg, var(--fx-bg-category-pink), var(--fx-bg-category-purple))\"></span><span class=\"fx-focuscards__body\"><span class=\"fx-focuscards__title\">Mehr klinikasi</span><span class=\"fx-focuscards__meta\">Helpdesk · navbat</span></span></a></li>\n</ul>",
+    "dont": [
+      "Kartalarda muhim amal tugmalarini yaşirmang — sarlavha butun karta havolasi bölsin.",
+      "Ilova içidagi röyxat yoki jadval örniga işlatmang — bu körgazma (portfolio, landing) uçun.",
+      "Rasm ustidagi matnni gradientsiz qoldirmang — kontrast yöqoladi."
+    ],
+    "a11y": "Har karta — bitta havola (içida sarlavha va izoh matni), şuning uçun ekran öquvçi butun nomni öqiydi. Klaviatura fokusi xuddi hover kabi qolganlarini xiralaştiradi va sarlavhani körsatadi. Rasm bezak bölsa aria-hidden yoki alt=\"\". Harakat kamaytirilsa kiçrayiş yöq, xiralik holat sifatida qoladi; forced-colors'da sarlavha doim körinadi.",
+    "qisqa": "Portfolio kartasiga e'tibor qaratilganda uning izohini oçadi va qölgan kartalarni xiralaştiradi.",
+    "category": "display",
+    "layer": "pattern",
+    "implementation": "css",
+    "whenToUse": [
+      "Landing sahifadagi portfolio yoki «Bizning loyihalar» töri.",
+      "Jamoa a'zolari, kurslar yoki mahsulot kategoriyalari — rasm asosiy bölganda."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Rasmlar galereyasi (kattalaştirib köriş bilan)",
+        "use": "gallery"
+      },
+      {
+        "text": "Matnli xususiyatlar töri",
+        "use": "features"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-focuscards",
+        "required": true
+      },
+      {
+        "part": "item",
+        "selector": ".fx-focuscards__item",
+        "required": true
+      },
+      {
+        "part": "media",
+        "selector": ".fx-focuscards__media"
+      },
+      {
+        "part": "body",
+        "selector": ".fx-focuscards__body"
+      },
+      {
+        "part": "title",
+        "selector": ".fx-focuscards__title"
+      },
+      {
+        "part": "meta",
+        "selector": ".fx-focuscards__meta"
+      }
+    ],
+    "options": {
+      "caption": {
+        "attr": "data-caption",
+        "default": "hover",
+        "values": [
+          {
+            "value": "hover"
+          },
+          {
+            "value": "always",
+            "note": "sarlavha doim körinadi"
+          }
+        ]
+      },
+      "ratio": {
+        "attr": "data-ratio",
+        "default": "portrait",
+        "values": [
+          {
+            "value": "portrait",
+            "note": "4:5"
+          },
+          {
+            "value": "wide",
+            "note": "4:3"
+          }
+        ]
+      },
+      "size": {
+        "attr": "data-size",
+        "default": "md",
+        "values": [
+          {
+            "value": "sm"
+          },
+          {
+            "value": "md"
+          },
+          {
+            "value": "lg"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "hover",
+        "trigger": "interaction",
+        "selector": ":hover"
+      },
+      {
+        "name": "focus",
+        "trigger": "interaction",
+        "selector": ":focus-visible"
+      }
+    ],
+    "accessibility": {
+      "role": "list",
+      "keyboard": [
+        {
+          "keys": "Tab",
+          "action": "Keyingi karta; qolganlari xiralaşadi, sarlavha çiqadi"
+        },
+        {
+          "keys": "Enter",
+          "action": "Kartani oçadi"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-muted",
+      "--fx-bg-overlay",
+      "--fx-bg-static-light",
+      "--fx-border-color-focus",
+      "--fx-border-width-focus",
+      "--fx-ease-emphasized",
+      "--fx-ease-standard",
+      "--fx-font-size-lg",
+      "--fx-font-size-sm",
+      "--fx-font-weight-semibold",
+      "--fx-line-height-tight",
+      "--fx-motion-base",
+      "--fx-motion-press",
+      "--fx-motion-shift-md",
+      "--fx-motion-slow",
+      "--fx-radius-surface",
+      "--fx-space-1",
+      "--fx-space-10",
+      "--fx-space-12",
+      "--fx-space-4"
+    ],
+    "since": "0.29.0",
+    "updated": "0.29.0",
+    "changes": [
+      {
+        "version": "0.29.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "new",
+            "text": "Fokusli kartalar (4.60): bitta karta hover yoki fokusda — qolganlari xiralaşadi; sarlavha pastdan çiqadi, telefonda doim körinadi."
+          }
+        ]
+      }
+    ]
+  }
+}

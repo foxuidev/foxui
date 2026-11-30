@@ -1,0 +1,40 @@
+@layer fx.components {
+  
+  .fx-cardstack { display: grid; gap: var(--fx-space-4); justify-items: center; min-inline-size: 0; }
+  .fx-cardstack__list { display: grid; inline-size: min(100%, calc(var(--fx-space-12) * 10)); margin: 0; padding: calc(var(--fx-space-6) + var(--fx-space-1)) 0 0; list-style: none; }
+  .fx-cardstack__card {
+    --_d: 3;
+    grid-area: 1 / 1;
+    display: grid;
+    align-content: start;
+    gap: var(--fx-space-3);
+    padding: var(--fx-space-6);
+    border: var(--fx-border-width-default) solid var(--fx-border-color-surface);
+    border-radius: var(--fx-radius-overlay);
+    background: var(--fx-bg-surface);
+    box-shadow: var(--fx-shadow-md);
+    transform-origin: 50% 0;
+    translate: 0 calc(var(--_d) * var(--fx-space-3) * -1);
+    scale: calc(1 - var(--_d) * 0.05);
+    opacity: calc(1 - var(--_d) * 0.22);
+    z-index: calc(10 - var(--_d));
+    transition: translate var(--fx-motion-slow) var(--fx-ease-emphasized), scale var(--fx-motion-slow) var(--fx-ease-emphasized), opacity var(--fx-motion-base) var(--fx-ease-standard);
+  }
+  .fx-cardstack__card:nth-child(1) { --_d: 0; }
+  .fx-cardstack__card:nth-child(2) { --_d: 1; }
+  .fx-cardstack__card:nth-child(3) { --_d: 2; }
+  .fx-cardstack__card[data-depth="0"] { --_d: 0; }
+  .fx-cardstack__card[data-depth="1"] { --_d: 1; }
+  .fx-cardstack__card[data-depth="2"] { --_d: 2; }
+  .fx-cardstack__card[data-depth="3"] { --_d: 3; opacity: 0; }
+  .fx-cardstack__card:not(:nth-child(-n + 3)):not([data-depth]) { opacity: 0; }
+  .fx-cardstack__card[data-leaving] { translate: 0 calc(var(--fx-space-8)); opacity: 0; z-index: 11; transition-duration: var(--fx-motion-exit-base); }
+  .fx-cardstack__quote { margin: 0; font-size: var(--fx-font-size-md); line-height: var(--fx-line-height-relaxed); }
+  .fx-cardstack__author { display: flex; align-items: center; gap: var(--fx-space-3); font-size: var(--fx-font-size-sm); }
+  .fx-cardstack__author small { display: block; color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); }
+  .fx-cardstack__nav { display: flex; align-items: center; gap: var(--fx-space-2); }
+  
+  .fx-cardstack__nav svg { fill: currentColor; }
+  .fx-cardstack__count { min-inline-size: calc(var(--fx-space-12) * 1.2); color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); font-variant-numeric: tabular-nums; text-align: center; }
+  @media (forced-colors: active) { .fx-cardstack__card { border-color: CanvasText; } }
+}

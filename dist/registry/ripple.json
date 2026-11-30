@@ -1,0 +1,111 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ripple",
+  "type": "registry:style",
+  "title": "Ripple (tölqin)",
+  "description": "Bosilgan nuqtadan tarqaluvçi yumşoq tölqin. Bezak harakati, şuning uçun faqat expressive rejimda işlaydi (data-fx-motion=\"expressive\" ota yoki tugmaning özida); data-fx-ripple=\"always\" — standart rejimda ham. Klaviaturada (Enter/Space) tölqin markazdan çiqadi. Rang — matn rangi: asosiy tugmada oq, ikkilamçi tugmada qora — har mavzuda özi töğri. data-fx-ripple=\"soft\" — xiraroq. Harakat kamaytirilsa, calm yoki none rejimda tölqin yöq.",
+  "files": [
+    {
+      "path": "foxui/ripple.css",
+      "type": "registry:file",
+      "target": "foxui/ripple.css",
+      "content": "@layer fx.components {\n  \n  [data-fx-ripple], [data-fx-ripple=\"always\"], [data-fx-ripple=\"soft\"] { position: relative; overflow: hidden; isolation: isolate; }\n  .fx-ripple__wave {\n    position: absolute;\n    left: var(--_x);\n    top: var(--_y);\n    z-index: -1;\n    inline-size: var(--_d);\n    block-size: var(--_d);\n    translate: -50% -50%;\n    border-radius: var(--fx-radius-circle);\n    background: radial-gradient(closest-side, color-mix(in oklab, currentColor 26%, transparent) 70%, color-mix(in oklab, currentColor 10%, transparent));\n    pointer-events: none;\n    scale: 0;\n    animation: fx-ripple-grow var(--fx-motion-slower) var(--fx-ease-enter) forwards;\n  }\n  .fx-ripple__wave[data-out] { animation: fx-ripple-grow var(--fx-motion-slower) var(--fx-ease-enter) forwards, fx-ripple-fade var(--fx-motion-slow) var(--fx-ease-exit) forwards; }\n  [data-fx-ripple=\"soft\"] > .fx-ripple__wave { background: radial-gradient(closest-side, color-mix(in oklab, currentColor 14%, transparent) 70%, transparent); }\n  @keyframes fx-ripple-grow { from { scale: 0; } to { scale: 1; } }\n  @keyframes fx-ripple-fade { to { opacity: 0; } }\n  @media (forced-colors: active) { .fx-ripple__wave { display: none; } }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div data-fx-motion=\"expressive\" style=\"display:flex;flex-wrap:wrap;gap:var(--fx-space-3)\">\n  <button type=\"button\" class=\"fx-btn\" data-variant=\"primary\" data-size=\"lg\" data-fx-ripple>Bepul boşlaş</button>\n  <button type=\"button\" class=\"fx-btn\" data-size=\"lg\" data-fx-ripple>Demo köriş</button>\n  <button type=\"button\" class=\"fx-btn\" data-variant=\"ghost\" data-size=\"lg\" data-fx-ripple=\"soft\">Narxlar</button>\n</div>\n<article class=\"fx-card\" data-fx-ripple=\"always\" tabindex=\"0\" style=\"margin-block-start:var(--fx-space-4);max-inline-size:22rem;cursor:pointer\">\n  <h3 class=\"fx-card__title\">Tarif: Jamoa</h3>\n  <p class=\"fx-card__text\">5 kişigaça, çeksiz loyiha. Kartani bosing — tölqin standart rejimda ham çiqadi.</p>\n</article>",
+    "dont": [
+      "Ilova içidagi ziç tugmalarga (jadval, vositalar paneli) qöymang — bu ifodali ekranlar uçun.",
+      "Tölqinni bosiş natijasi örniga işlatmang — amal natijasi alohida körsatilsin (toast, holat).",
+      "Havola matniga qöymang — faqat tugma va bosiladigan kartaga."
+    ],
+    "a11y": "Tölqin faqat bezak (aria-hidden, pointer-events yöq), tugmaning nomi va fokusi özgarmaydi. Klaviatura foydalanuvçisi ham bir xil javobni köradi (markazdan). prefers-reduced-motion, data-fx-motion=\"calm\" va \"none\"da yöq; forced-colors'da yaşirin.",
+    "qisqa": "Tugma bosilgan nuqtadan yoyiladigan yumşoq tölqin bilan bosişni bildiradi.",
+    "category": "action",
+    "layer": "primitive",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Landing va onboarding CTA tugmalari — bosiliş «tirik» sezilsin.",
+      "Bosiladigan katta kartalar (tarif tanlaş)."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Oddiy ilova tugmasi (bosiliş şkalasi yetarli)",
+        "use": "button"
+      },
+      {
+        "text": "Holat qatlami kerak bölsa (hover/fokus/bosiş foni)",
+        "use": "focus"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "host",
+        "selector": "[data-fx-ripple]",
+        "required": true
+      },
+      {
+        "part": "wave",
+        "selector": ".fx-ripple__wave"
+      }
+    ],
+    "options": {
+      "ripple": {
+        "attr": "data-fx-ripple",
+        "default": "expressive",
+        "values": [
+          {
+            "value": "expressive",
+            "note": "faqat expressive rejimda (atribut qiymatsiz)"
+          },
+          {
+            "value": "always",
+            "note": "standart rejimda ham"
+          },
+          {
+            "value": "soft",
+            "note": "xiraroq tölqin"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "releasing",
+        "trigger": "attribute",
+        "selector": "[data-out]"
+      }
+    ],
+    "accessibility": {
+      "keyboard": [
+        {
+          "keys": "Enter / Space",
+          "action": "Tugma amali + markazdan tölqin"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-ease-enter",
+      "--fx-ease-exit",
+      "--fx-motion-slow",
+      "--fx-motion-slower",
+      "--fx-radius-circle"
+    ],
+    "since": "0.29.0",
+    "updated": "0.29.0",
+    "changes": [
+      {
+        "version": "0.29.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "new",
+            "text": "Ripple (4.27): bosilgan nuqtadan tarqaluvçi tölqin — faqat expressive rejimda (data-fx-ripple=\"always\" — standartda ham); klaviaturada markazdan, rang matn rangidan."
+          }
+        ]
+      }
+    ]
+  }
+}

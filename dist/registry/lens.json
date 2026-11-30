@@ -1,0 +1,153 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "lens",
+  "type": "registry:style",
+  "title": "Linza",
+  "description": "Rasm ustida kursor atrofidagi doira kattalaştirib körsatiladi — mahsulot tafsiloti, xarita, çizma yoki skrinşotdagi mayda yozuv uçun. data-zoom — kattalaştiriş (1,5–5, standart 2), data-size — oyna ölçami, data-shape=\"square\" — törtburçak oyna. Barmoqda bosib uşlab surilsa işlaydi; klaviaturada konteyner fokuslanadi — oyna markazda çiqadi, strelkalar suradi, + / − kattalaştiradi, Esc yopadi. .fx-lens__hint — ixtiyoriy yöl-yöriq yorliği.",
+  "files": [
+    {
+      "path": "foxui/lens.css",
+      "type": "registry:file",
+      "target": "foxui/lens.css",
+      "content": "@layer fx.components {\n  \n  .fx-lens {\n    --fx-lens-x: 50%;\n    --fx-lens-y: 50%;\n    --fx-lens-zoom: 2;\n    --_size: calc(var(--fx-space-12) * 3.5);\n    position: relative;\n    display: inline-block;\n    max-inline-size: 100%;\n    overflow: hidden;\n    border-radius: var(--fx-radius-surface);\n    cursor: zoom-in;\n    touch-action: pan-y;\n  }\n  .fx-lens[data-size=\"sm\"] { --_size: calc(var(--fx-space-12) * 2.5); }\n  .fx-lens[data-size=\"lg\"] { --_size: calc(var(--fx-space-12) * 5); }\n  .fx-lens > img { display: block; max-inline-size: 100%; block-size: auto; }\n  .fx-lens:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); }\n  .fx-lens__glass {\n    position: absolute;\n    left: var(--fx-lens-x);\n    top: var(--fx-lens-y);\n    inline-size: var(--_size);\n    block-size: var(--_size);\n    translate: -50% -50%;\n    overflow: hidden;\n    border: var(--fx-border-width-focus) solid var(--fx-bg-surface);\n    border-radius: var(--fx-radius-circle);\n    background: var(--fx-bg-surface);\n    box-shadow: var(--fx-shadow-lg);\n    pointer-events: none;\n    opacity: 0;\n    scale: var(--fx-motion-scale-enter);\n    transition: opacity var(--fx-motion-fast) var(--fx-ease-standard), scale var(--fx-motion-base) var(--fx-ease-spring);\n  }\n  .fx-lens[data-shape=\"square\"] .fx-lens__glass { border-radius: var(--fx-radius-surface); }\n  \n  .fx-lens__glass > img {\n    position: absolute;\n    left: 50%;\n    top: 50%;\n    inline-size: var(--_w);\n    max-inline-size: none;\n    block-size: var(--_h);\n    transform-origin: 0 0;\n    translate: calc(var(--_px) * var(--fx-lens-zoom) * -1) calc(var(--_py) * var(--fx-lens-zoom) * -1);\n    scale: var(--fx-lens-zoom);\n  }\n  .fx-lens[data-active] { cursor: none; }\n  .fx-lens[data-active] .fx-lens__glass { opacity: 1; scale: 1; }\n  .fx-lens__hint { position: absolute; inset-block-end: var(--fx-space-3); inset-inline-end: var(--fx-space-3); padding: var(--fx-space-1) var(--fx-space-2); border-radius: var(--fx-radius-badge); background: color-mix(in oklab, var(--fx-bg-overlay) 70%, transparent); color: var(--fx-bg-static-light); font-size: var(--fx-font-size-xs); pointer-events: none; transition: opacity var(--fx-motion-fast) var(--fx-ease-standard); }\n  .fx-lens[data-active] .fx-lens__hint { opacity: 0; }\n  @media (forced-colors: active) { .fx-lens__glass { border-color: CanvasText; } }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<figure class=\"fx-lens\" data-fx-lens data-zoom=\"2.5\" style=\"margin:0;max-inline-size:40rem\">\n  <img src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20640%20400%22%20font-family%3D%22sans-serif%22%3E%3Crect%20width%3D%22640%22%20height%3D%22400%22%20fill%3D%22whitesmoke%22/%3E%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%2252%22%20height%3D%2238%22%20rx%3D%224%22%20fill%3D%22gainsboro%22/%3E%3Crect%20x%3D%226%22%20y%3D%2256%22%20width%3D%2252%22%20height%3D%2238%22%20rx%3D%224%22%20fill%3D%22lavender%22/%3E%3Crect%20x%3D%226%22%20y%3D%22106%22%20width%3D%2252%22%20height%3D%2238%22%20rx%3D%224%22%20fill%3D%22gainsboro%22/%3E%3Crect%20x%3D%226%22%20y%3D%22156%22%20width%3D%2252%22%20height%3D%2238%22%20rx%3D%224%22%20fill%3D%22linen%22/%3E%3Crect%20x%3D%226%22%20y%3D%22256%22%20width%3D%2252%22%20height%3D%2238%22%20rx%3D%224%22%20fill%3D%22gainsboro%22/%3E%3Crect%20x%3D%226%22%20y%3D%22306%22%20width%3D%2252%22%20height%3D%2238%22%20rx%3D%224%22%20fill%3D%22linen%22/%3E%3Crect%20x%3D%226%22%20y%3D%22356%22%20width%3D%2252%22%20height%3D%2238%22%20rx%3D%224%22%20fill%3D%22lightgray%22/%3E%3Crect%20x%3D%2270%22%20y%3D%226%22%20width%3D%2252%22%20height%3D%2238%22%20rx%3D%224%22%20fill%3D%22honeydew%22/%3E%3Crect%20x%3D%2270%22%20y%3D%2256%22%20width%3D%2252%22%20height%3D%2238%22%20rx%3D%224%22%20fill%3D%22gainsboro%22/%3E%3Crect%20x%3D%2270%22%20y%3D%22106%22%20width%3D%2252%22%20height%3D%2238%22%20rx%3D%224%22%20fill%3D%22honeydew%22/%3E%3Crect%20x%3D%2270%22%20y%3D%22156%22%20width%3D%2252%22%20height%3D%2238%22%20rx%3D%224%22%20fill%3D%22lightgray%22/%3E%3Crect%20x%3D%2270%22%20y%3D%22206%22%20width%3D%2252%22%20height%3D%2238%22%20rx%3D%224%22%20fill%3D%22honeydew%22/%3E%3Crect%20x%3D%2270%22%20y%3D%22256%22%20width%3D%2252%22%20height%3D%2238%22%20rx%3D%224%22%20fill%3D%22honeydew%22/%3E%3Crect%20x%3D%2270%22%20y%3D%22306%22%20width%3D%2252%22%20height%3D%2238%22%20rx%3D%224%22%20fill%3D%22linen%22/%3E%3Crect%20x%3D%2270%22%20y%3D%22356%22%20width%3D%2252%22%20height%3D%2238%22%20rx%3D%224%22%20fill%3D%22lavender%22/%3E%3Crect%20x%3D%22134%22%20y%3D%226%22%20width%3D%2252%22%20height%3D%2238%22%20rx%3D%224%22%20fill%3D%22lightgray%22/%3E%3Crect%20x%3D%22134%22%20y%3D%2256%22%20width%3D%2252%22%20height%3D%2238%22%20rx%3D%224%22%20fill%3D%22honeydew%22/%3E%3Crect%20x%3D%22134%22%20y%3D%22106%22%20width%3D%2252%22%20height%3D%2238%22%20rx%3D%224%22%20fill%3D%22linen%22/%3E%3Crect%20x%3D%22134%22%20y%3D%22156%22%20width%3D%2252%22%20height%3D%2238%22%20rx%3D%224%22%20fill%3D%22gainsboro%22/%3E%3Crect%20x%3D%22134%22%20y%3D%22256%22%20width%3D%2252%22%20height%3D%2238%22%20rx%3D%224%22%20fill%3D%22honeydew%22/%3E%3Crect%20x%3D%22134%22%20y%3D%22306%22%20width%3D%2252%22%20height%3D%2238%22%20rx%3D%224%22%20fill%3D%22linen%22/%3E%3Crect%20x%3D%22134%22%20y%3D%22356%22%20width%3D%2252%22%20height%3D%2238%22%20rx%3D%224%22%20fill%3D%22lavender%22/%3E%3Crect%20x%3D%22198%22%20y%3D%226%22%20width%3D%2252%22%20height%3D%2238%22%20rx%3D%224%22%20fill%3D%22lavender%22/%3E%3Crect%20x%3D%22198%22%20y%3D%2256%22%20width%3D%2252%22%20height%3D%2238%22%20rx%3D%224%22%20fill%3D%22lightgray%22/%3E%3Crect%20x%3D%22198%22%20y%3D%22106%22%20width%3D%2252%22%20height%3D%2238%22%20rx%3D%224%22%20fill%3D%22gainsboro%22/%3E%3Crect%20x%3D%22198%22%20y%3D%22156%22%20width%3D%2252%22%20height%3D%2238%22%20rx%3D%224%22%20fill%3D%22lavender%22/%3E%3Crect%20x%3D%22198%22%20y%3D%22206%22%20width%3D%2252%22%20height%3D%2238%22%20rx%3D%224%22%20fill%3D%22honeydew%22/%3E%3Crect%20x%3D%22198%22%20y%3D%22256%22%20width%3D%2252%22%20height%3D%2238%22%20rx%3D%224%22%20fill%3D%22lavender%22/%3E%3Crect%20x%3D%22198%22%20y%3D%22306%22%20width%3D%2252%22%20height%3D%2238%22%20rx%3D%224%22%20fill%3D%22lightgray%22/%3E%3Crect%20x%3D%22262%22%20y%3D%226%22%20width%3D%2252%22%20height%3D%2238%22%20rx%3D%224%22%20fill%3D%22lavender%22/%3E%3Crect%20x%3D%22262%22%20y%3D%22106%22%20width%3D%2252%22%20height%3D%2238%22%20rx%3D%224%22%20fill%3D%22lavender%22/%3E%3Crect%20x%3D%22262%22%20y%3D%22156%22%20width%3D%2252%22%20height%3D%2238%22%20rx%3D%224%22%20fill%3D%22honeydew%22/%3E%3Crect%20x%3D%22262%22%20y%3D%22206%22%20width%3D%2252%22%20height%3D%2238%22%20rx%3D%224%22%20fill%3D%22linen%22/%3E%3Crect%20x%3D%22262%22%20y%3D%22256%22%20width%3D%2252%22%20height%3D%2238%22%20rx%3D%224%22%20fill%3D%22linen%22/%3E%3Crect%20x%3D%22262%22%20y%3D%22306%22%20width%3D%2252%22%20height%3D%2238%22%20rx%3D%224%22%20fill%3D%22honeydew%22/%3E%3Crect%20x%3D%22262%22%20y%3D%22356%22%20width%3D%2252%22%20height%3D%2238%22%20rx%3D%224%22%20fill%3D%22gainsboro%22/%3E%3Crect%20x%3D%22326%22%20y%3D%226%22%20width%3D%2252%22%20height%3D%2238%22%20rx%3D%224%22%20fill%3D%22honeydew%22/%3E%3Crect%20x%3D%22326%22%20y%3D%2256%22%20width%3D%2252%22%20height%3D%2238%22%20rx%3D%224%22%20fill%3D%22linen%22/%3E%3Crect%20x%3D%22326%22%20y%3D%22156%22%20width%3D%2252%22%20height%3D%2238%22%20rx%3D%224%22%20fill%3D%22lightgray%22/%3E%3Crect%20x%3D%22326%22%20y%3D%22206%22%20width%3D%2252%22%20height%3D%2238%22%20rx%3D%224%22%20fill%3D%22gainsboro%22/%3E%3Crect%20x%3D%22326%22%20y%3D%22256%22%20width%3D%2252%22%20height%3D%2238%22%20rx%3D%224%22%20fill%3D%22gainsboro%22/%3E%3Crect%20x%3D%22390%22%20y%3D%226%22%20width%3D%2252%22%20height%3D%2238%22%20rx%3D%224%22%20fill%3D%22honeydew%22/%3E%3Crect%20x%3D%22390%22%20y%3D%2256%22%20width%3D%2252%22%20height%3D%2238%22%20rx%3D%224%22%20fill%3D%22honeydew%22/%3E%3Crect%20x%3D%22390%22%20y%3D%22106%22%20width%3D%2252%22%20height%3D%2238%22%20rx%3D%224%22%20fill%3D%22lightgray%22/%3E%3Crect%20x%3D%22390%22%20y%3D%22156%22%20width%3D%2252%22%20height%3D%2238%22%20rx%3D%224%22%20fill%3D%22lavender%22/%3E%3Crect%20x%3D%22390%22%20y%3D%22306%22%20width%3D%2252%22%20height%3D%2238%22%20rx%3D%224%22%20fill%3D%22gainsboro%22/%3E%3Crect%20x%3D%22390%22%20y%3D%22356%22%20width%3D%2252%22%20height%3D%2238%22%20rx%3D%224%22%20fill%3D%22lightgray%22/%3E%3Crect%20x%3D%22454%22%20y%3D%2256%22%20width%3D%2252%22%20height%3D%2238%22%20rx%3D%224%22%20fill%3D%22honeydew%22/%3E%3Crect%20x%3D%22454%22%20y%3D%22106%22%20width%3D%2252%22%20height%3D%2238%22%20rx%3D%224%22%20fill%3D%22lightgray%22/%3E%3Crect%20x%3D%22454%22%20y%3D%22156%22%20width%3D%2252%22%20height%3D%2238%22%20rx%3D%224%22%20fill%3D%22gainsboro%22/%3E%3Crect%20x%3D%22454%22%20y%3D%22206%22%20width%3D%2252%22%20height%3D%2238%22%20rx%3D%224%22%20fill%3D%22lavender%22/%3E%3Crect%20x%3D%22454%22%20y%3D%22256%22%20width%3D%2252%22%20height%3D%2238%22%20rx%3D%224%22%20fill%3D%22honeydew%22/%3E%3Crect%20x%3D%22454%22%20y%3D%22356%22%20width%3D%2252%22%20height%3D%2238%22%20rx%3D%224%22%20fill%3D%22lavender%22/%3E%3Crect%20x%3D%22518%22%20y%3D%2256%22%20width%3D%2252%22%20height%3D%2238%22%20rx%3D%224%22%20fill%3D%22lightgray%22/%3E%3Crect%20x%3D%22518%22%20y%3D%22106%22%20width%3D%2252%22%20height%3D%2238%22%20rx%3D%224%22%20fill%3D%22gainsboro%22/%3E%3Crect%20x%3D%22518%22%20y%3D%22156%22%20width%3D%2252%22%20height%3D%2238%22%20rx%3D%224%22%20fill%3D%22lightgray%22/%3E%3Crect%20x%3D%22518%22%20y%3D%22206%22%20width%3D%2252%22%20height%3D%2238%22%20rx%3D%224%22%20fill%3D%22lightgray%22/%3E%3Crect%20x%3D%22518%22%20y%3D%22256%22%20width%3D%2252%22%20height%3D%2238%22%20rx%3D%224%22%20fill%3D%22linen%22/%3E%3Crect%20x%3D%22518%22%20y%3D%22306%22%20width%3D%2252%22%20height%3D%2238%22%20rx%3D%224%22%20fill%3D%22lightgray%22/%3E%3Crect%20x%3D%22518%22%20y%3D%22356%22%20width%3D%2252%22%20height%3D%2238%22%20rx%3D%224%22%20fill%3D%22gainsboro%22/%3E%3Crect%20x%3D%22582%22%20y%3D%226%22%20width%3D%2252%22%20height%3D%2238%22%20rx%3D%224%22%20fill%3D%22linen%22/%3E%3Crect%20x%3D%22582%22%20y%3D%2256%22%20width%3D%2252%22%20height%3D%2238%22%20rx%3D%224%22%20fill%3D%22lavender%22/%3E%3Crect%20x%3D%22582%22%20y%3D%22106%22%20width%3D%2252%22%20height%3D%2238%22%20rx%3D%224%22%20fill%3D%22lightgray%22/%3E%3Crect%20x%3D%22582%22%20y%3D%22156%22%20width%3D%2252%22%20height%3D%2238%22%20rx%3D%224%22%20fill%3D%22lightgray%22/%3E%3Crect%20x%3D%22582%22%20y%3D%22206%22%20width%3D%2252%22%20height%3D%2238%22%20rx%3D%224%22%20fill%3D%22lavender%22/%3E%3Crect%20x%3D%22582%22%20y%3D%22256%22%20width%3D%2252%22%20height%3D%2238%22%20rx%3D%224%22%20fill%3D%22lavender%22/%3E%3Crect%20x%3D%22582%22%20y%3D%22306%22%20width%3D%2252%22%20height%3D%2238%22%20rx%3D%224%22%20fill%3D%22lavender%22/%3E%3Crect%20x%3D%22582%22%20y%3D%22356%22%20width%3D%2252%22%20height%3D%2238%22%20rx%3D%224%22%20fill%3D%22lavender%22/%3E%3Cpath%20d%3D%22M-10%20300%20C%20120%20250%20200%20340%20330%20290%20S%20520%20230%20650%20270%22%20stroke%3D%22lightskyblue%22%20stroke-width%3D%2222%22%20fill%3D%22none%22/%3E%3Cpath%20d%3D%22M40%2020%20L%20600%20380%22%20stroke%3D%22tomato%22%20stroke-width%3D%225%22%20fill%3D%22none%22/%3E%3Cpath%20d%3D%22M600%2030%20L%2060%20360%22%20stroke%3D%22royalblue%22%20stroke-width%3D%225%22%20fill%3D%22none%22/%3E%3Cpath%20d%3D%22M20%20200%20H%20620%22%20stroke%3D%22seagreen%22%20stroke-width%3D%225%22%20fill%3D%22none%22/%3E%3Ccircle%20cx%3D%22130%22%20cy%3D%2295%22%20r%3D%227%22%20fill%3D%22white%22%20stroke%3D%22black%22%20stroke-width%3D%222.5%22/%3E%3Ctext%20x%3D%22140%22%20y%3D%2286%22%20font-size%3D%229%22%20fill%3D%22black%22%3EChorsu%3C/text%3E%3Ccircle%20cx%3D%22320%22%20cy%3D%22200%22%20r%3D%227%22%20fill%3D%22white%22%20stroke%3D%22black%22%20stroke-width%3D%222.5%22/%3E%3Ctext%20x%3D%22330%22%20y%3D%22191%22%20font-size%3D%229%22%20fill%3D%22black%22%3EAmir%20Temur%20xiyoboni%3C/text%3E%3Ccircle%20cx%3D%22500%22%20cy%3D%22310%22%20r%3D%227%22%20fill%3D%22white%22%20stroke%3D%22black%22%20stroke-width%3D%222.5%22/%3E%3Ctext%20x%3D%22510%22%20y%3D%22301%22%20font-size%3D%229%22%20fill%3D%22black%22%3EToshkent%3C/text%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22200%22%20r%3D%227%22%20fill%3D%22white%22%20stroke%3D%22black%22%20stroke-width%3D%222.5%22/%3E%3Ctext%20x%3D%22210%22%20y%3D%22191%22%20font-size%3D%229%22%20fill%3D%22black%22%3EPaxtakor%3C/text%3E%3Ccircle%20cx%3D%22470%22%20cy%3D%22200%22%20r%3D%227%22%20fill%3D%22white%22%20stroke%3D%22black%22%20stroke-width%3D%222.5%22/%3E%3Ctext%20x%3D%22480%22%20y%3D%22191%22%20font-size%3D%229%22%20fill%3D%22black%22%3EOybek%3C/text%3E%3Ccircle%20cx%3D%22140%22%20cy%3D%22300%22%20r%3D%227%22%20fill%3D%22white%22%20stroke%3D%22black%22%20stroke-width%3D%222.5%22/%3E%3Ctext%20x%3D%22150%22%20y%3D%22291%22%20font-size%3D%229%22%20fill%3D%22black%22%3EBunyodkor%3C/text%3E%3Ccircle%20cx%3D%22480%22%20cy%3D%2295%22%20r%3D%227%22%20fill%3D%22white%22%20stroke%3D%22black%22%20stroke-width%3D%222.5%22/%3E%3Ctext%20x%3D%22490%22%20y%3D%2286%22%20font-size%3D%229%22%20fill%3D%22black%22%3EYunus%20Rajabiy%3C/text%3E%3Ctext%20x%3D%2218%22%20y%3D%22390%22%20font-size%3D%228%22%20fill%3D%22dimgray%22%3EMetro%20xaritasi%20%C2%B7%20masshtab%201%3A25%20000%3C/text%3E%3C/svg%3E\" alt=\"Toşkent metro xaritasi: Çorsu, Paxtakor, Amir Temur xiyoboni, Oybek va boşqa bekatlar\" width=\"640\" height=\"400\">\n  <span class=\"fx-lens__hint\" aria-hidden=\"true\">Kursorni olib boring yoki Tab + strelkalar</span>\n</figure>",
+    "dont": [
+      "Rasmning yagona ma'lumot manbai bölmasin — muhim yozuvlar alt matnda yoki yonida ham bölsin.",
+      "Kiçik (ikon, avatar) rasmga qöymang — kamida 320 px enli rasm.",
+      "Galereyada har rasmga qöymang — töliq köriş uçun lightbox."
+    ],
+    "a11y": "Konteyner fokuslanadi (tabindex) va aria-label'da boşqaruv aytiladi; oyna aria-hidden — ma'no rasmning alt matnida. Klaviatura foydalanuvçisi siçqonça bilan bir xil imkoniyatga ega (suriş, kattalaştiriş, yopiş). Harakat kamaytirilsa oyna darhol paydo böladi.",
+    "qisqa": "Rasmdagi mayda tafsilotni köriş uçun kursor atrofidagi joyni kattalaştiradi.",
+    "category": "display",
+    "layer": "primitive",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Mahsulot sahifasida mato, tikuv, detal yaqindan.",
+      "Xarita, sxema, çizma yoki skrinşotdagi mayda yozuv."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Rasmni töliq ekranda köriş",
+        "use": "lightbox"
+      },
+      {
+        "text": "Oddiy rasm",
+        "use": "image"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-lens",
+        "required": true
+      },
+      {
+        "part": "glass",
+        "selector": ".fx-lens__glass"
+      },
+      {
+        "part": "hint",
+        "selector": ".fx-lens__hint"
+      }
+    ],
+    "options": {
+      "size": {
+        "attr": "data-size",
+        "default": "md",
+        "values": [
+          {
+            "value": "sm"
+          },
+          {
+            "value": "md"
+          },
+          {
+            "value": "lg"
+          }
+        ]
+      },
+      "shape": {
+        "attr": "data-shape",
+        "default": "circle",
+        "values": [
+          {
+            "value": "circle"
+          },
+          {
+            "value": "square"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "active",
+        "trigger": "attribute",
+        "selector": "[data-active]"
+      }
+    ],
+    "accessibility": {
+      "keyboard": [
+        {
+          "keys": "Tab",
+          "action": "Rasmga fokus — oyna markazda çiqadi"
+        },
+        {
+          "keys": "← → ↑ ↓",
+          "action": "Oynani suradi (Shift — tezroq)"
+        },
+        {
+          "keys": "+ / −",
+          "action": "Kattalaştiriş 1,5–5"
+        },
+        {
+          "keys": "Esc",
+          "action": "Oynani yopadi"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-overlay",
+      "--fx-bg-static-light",
+      "--fx-bg-surface",
+      "--fx-border-color-focus",
+      "--fx-border-width-focus",
+      "--fx-ease-spring",
+      "--fx-ease-standard",
+      "--fx-font-size-xs",
+      "--fx-lens-x",
+      "--fx-lens-y",
+      "--fx-lens-zoom",
+      "--fx-motion-base",
+      "--fx-motion-fast",
+      "--fx-motion-scale-enter",
+      "--fx-radius-badge",
+      "--fx-radius-circle",
+      "--fx-radius-surface",
+      "--fx-shadow-lg",
+      "--fx-space-1",
+      "--fx-space-12",
+      "--fx-space-2",
+      "--fx-space-3"
+    ],
+    "since": "0.29.0",
+    "updated": "0.29.0",
+    "changes": [
+      {
+        "version": "0.29.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "new",
+            "text": "Linza (4.58): rasm ustida kattalaştiruvçi oyna — siçqonça, barmoq va klaviatura (strelkalar, + / −, Esc)."
+          }
+        ]
+      }
+    ]
+  }
+}

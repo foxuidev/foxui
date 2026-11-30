@@ -1,0 +1,31 @@
+@layer fx.components {
+  
+  .fx-datepicker { position: relative; display: block; }
+  .fx-popover.fx-datepicker__pop { max-inline-size: calc(100vw - var(--fx-space-8)); padding: var(--fx-space-3); }
+  
+  @supports (anchor-name: --a) and (anchor-scope: --a) {
+    .fx-datepicker { anchor-scope: --fx-dp; }
+    .fx-datepicker .fx-dateinput { anchor-name: --fx-dp; }
+    .fx-popover.fx-datepicker__pop { position-anchor: --fx-dp; position-area: block-end span-inline-end; }
+  }
+
+  
+  .fx-datepicker__body { display: flex; flex-wrap: wrap; gap: var(--fx-space-4); }
+  .fx-datepicker__presets { display: grid; align-content: start; gap: var(--fx-space-1); min-inline-size: calc(var(--fx-space-12) * 3.25); padding-inline-end: var(--fx-space-3); border-inline-end: var(--fx-border-width-default) solid var(--fx-border-color-default); }
+  .fx-datepicker__preset { display: flex; align-items: center; justify-content: space-between; gap: var(--fx-space-3); min-block-size: var(--fx-control-h-sm); padding-inline: var(--fx-space-3); border: 0; border-radius: var(--fx-radius-control); background: transparent; color: var(--fx-text-secondary); font: inherit; font-size: var(--fx-font-size-sm); text-align: start; cursor: pointer; transition: background-color var(--fx-motion-fast) var(--fx-ease-standard), scale var(--fx-motion-instant) var(--fx-ease-standard); }
+  .fx-datepicker__preset:hover:not(:disabled) { background: var(--fx-bg-muted); color: var(--fx-text-primary); }
+  .fx-datepicker__preset:active:not(:disabled) { scale: var(--fx-motion-press); }
+  .fx-datepicker__preset:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: calc(var(--fx-border-width-focus) * -1); }
+  .fx-datepicker__preset[aria-selected="true"] { background: var(--fx-bg-brand-subtle); color: var(--fx-text-primary); font-weight: var(--fx-font-weight-semibold); }
+  .fx-datepicker__preset:disabled { color: var(--fx-text-disabled); cursor: not-allowed; }
+  .fx-datepicker__preset:disabled .fx-datepicker__preset-date { text-decoration: line-through; }
+  .fx-datepicker__preset-date { color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); font-variant-numeric: tabular-nums; }
+  .fx-datepicker__guess { margin: 0; min-block-size: 1lh; color: var(--fx-text-secondary); font-size: var(--fx-font-size-xs); font-variant-numeric: tabular-nums; }
+  .fx-datepicker__guess[data-state="ok"]::before { content: "→ "; color: var(--fx-text-brand); font-weight: var(--fx-font-weight-semibold); }
+  .fx-datepicker__guess[data-state="error"] { color: var(--fx-text-error); }
+  .fx-datepicker__guess[data-state="error"]::before { content: "! "; font-weight: var(--fx-font-weight-semibold); }
+  .fx-datepicker__guess:empty { display: none; }
+  
+  @media (max-width: 599.98px) { .fx-datepicker__pop:popover-open { grid-template-columns: minmax(0, 1fr); } .fx-datepicker__body { min-inline-size: 0; max-inline-size: 100%; } }
+  @media (max-width: 599.98px) { .fx-datepicker__presets { grid-auto-flow: column; grid-auto-columns: max-content; overflow-x: auto; padding-inline-end: 0; border-inline-end: 0; min-inline-size: 0; inline-size: 100%; } }
+}

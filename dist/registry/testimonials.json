@@ -1,0 +1,156 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "testimonials",
+  "type": "registry:style",
+  "title": "Mijozlar fikri",
+  "description": "Ijtimoiy isbot bölimi (4.172): sarlavha va iqtibos kartalari — ixtiyoriy yulduzli baho, fikr matni (muhim joyi <mark> bilan ajratiladi), avatar, ism va lavozim. data-layout: grid (standart — ustunli ziç joylaşuv, kartalar balandligi har xil) yoki featured (bitta katta iqtibos markazda, sarlavha şriftida). Harakatli variant — kartalarni .fx-marquee içiga qöying (gorizontal yoki vertikal ustunlar).",
+  "files": [
+    {
+      "path": "foxui/testimonials.css",
+      "type": "registry:file",
+      "target": "foxui/testimonials.css",
+      "content": "@layer fx.components {\n  \n  .fx-testimonials { display: grid; gap: var(--fx-space-10); }\n  .fx-testimonials__head { display: grid; justify-items: center; gap: var(--fx-space-3); max-inline-size: calc(var(--fx-dialog-width) * 1.5); margin-inline: auto; text-align: center; }\n  .fx-testimonials__title { margin: 0; font-family: var(--fx-font-family-display); font-size-adjust: var(--fx-font-adjust-display); font-size: var(--fx-font-size-display-sm); font-weight: var(--fx-font-weight-semibold); line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; }\n  .fx-testimonials__text { margin: 0; color: var(--fx-text-secondary); font-size: var(--fx-font-size-md); }\n  .fx-testimonials__grid { columns: 3 calc(var(--fx-popover-width) * 0.85); column-gap: var(--fx-space-4); margin: 0; padding: 0; list-style: none; }\n  .fx-testimonials__grid > li { break-inside: avoid; margin-block-end: var(--fx-space-4); }\n  .fx-testimonials__item {\n    display: grid;\n    gap: var(--fx-space-4);\n    margin: 0;\n    padding: var(--fx-space-6);\n    border: var(--fx-border-width-default) solid var(--fx-border-color-surface);\n    border-radius: var(--fx-radius-surface);\n    background: var(--fx-bg-surface);\n    box-shadow: var(--fx-shadow-sm);\n  }\n  .fx-testimonials__rating { display: flex; gap: calc(var(--fx-space-1) / 2); color: var(--fx-fg-warning); font-size: var(--fx-font-size-md); line-height: 1; letter-spacing: 0.08em; }\n  .fx-testimonials__quote { margin: 0; color: var(--fx-text-primary); font-size: var(--fx-font-size-md); line-height: 1.6; text-wrap: pretty; }\n  .fx-testimonials__quote > p { margin: 0; }\n  .fx-testimonials__quote mark { padding-inline: calc(var(--fx-space-1) / 2); border-radius: var(--fx-radius-badge); background: light-dark(color-mix(in oklab, var(--fx-viz-accent) 55%, transparent), color-mix(in oklab, var(--fx-viz-accent) 28%, transparent)); color: inherit; }\n  .fx-testimonials__author { display: flex; align-items: center; gap: var(--fx-space-3); min-inline-size: 0; }\n  .fx-testimonials__name { display: block; font-size: var(--fx-font-size-sm); font-style: normal; font-weight: var(--fx-font-weight-semibold); }\n  .fx-testimonials__role { display: block; color: var(--fx-text-secondary); font-size: var(--fx-font-size-xs); }\n  \n  .fx-testimonials[data-layout=\"featured\"] .fx-testimonials__item { justify-items: center; max-inline-size: calc(var(--fx-dialog-width) * 1.7); margin-inline: auto; padding: var(--fx-space-10) var(--fx-space-8); border: 0; background: transparent; box-shadow: none; text-align: center; }\n  .fx-testimonials[data-layout=\"featured\"] .fx-testimonials__quote { font-family: var(--fx-font-family-display); font-size-adjust: var(--fx-font-adjust-display); font-size: var(--fx-font-size-xl); line-height: 1.45; letter-spacing: -0.01em; text-wrap: balance; }\n  .fx-testimonials[data-layout=\"featured\"] .fx-testimonials__quote::before { content: \"“\"; display: block; color: var(--fx-text-brand); font-size: var(--fx-font-size-display-md); line-height: 0.7; }\n  .fx-testimonials[data-layout=\"featured\"] .fx-testimonials__author { flex-direction: column; gap: var(--fx-space-2); }\n  \n  .fx-marquee .fx-testimonials__item { inline-size: calc(var(--fx-popover-width) * 1.05); white-space: normal; }\n  .fx-marquee[data-orientation=\"vertical\"] .fx-testimonials__item { inline-size: auto; }\n  @media (forced-colors: active) { .fx-testimonials__item { border-color: CanvasText; } }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<section class=\"fx-testimonials\" aria-labelledby=\"ts-t\">\n  <header class=\"fx-testimonials__head\"><h2 class=\"fx-testimonials__title\" id=\"ts-t\">Jamoalar nima deydi</h2><p class=\"fx-testimonials__text\">FoxUI bilan sayt va ilova qurayotganlarning fikri.</p></header>\n  <ul class=\"fx-testimonials__grid\">\n    <li><figure class=\"fx-testimonials__item\"><div class=\"fx-testimonials__rating\" role=\"img\" aria-label=\"5 dan 5 yulduz\">★★★★★</div><blockquote class=\"fx-testimonials__quote\"><p>Ilgari har yangi sahifada tugma va oraliqlarni qaytadan kelişardik. Endi jamoa bitta tilda gapiradi — <mark>dizayndan kodgaça bir kun</mark>.</p></blockquote><figcaption class=\"fx-testimonials__author\"><span class=\"fx-avatar\" data-color=\"purple\" aria-hidden=\"true\">DQ</span><span><cite class=\"fx-testimonials__name\">Dilnoza Qodirova</cite><span class=\"fx-testimonials__role\">Mahsulot dizayneri, Çorsu Market</span></span></figcaption></figure></li>\n    <li><figure class=\"fx-testimonials__item\"><div class=\"fx-testimonials__rating\" role=\"img\" aria-label=\"5 dan 5 yulduz\">★★★★★</div><blockquote class=\"fx-testimonials__quote\"><p>npx foxui update birinçi marta özgarişlarni körsatganda işonmadim: heç narsa buzilmadi.</p></blockquote><figcaption class=\"fx-testimonials__author\"><span class=\"fx-avatar\" data-color=\"blue\" aria-hidden=\"true\">JA</span><span><cite class=\"fx-testimonials__name\">Jasur Aliyev</cite><span class=\"fx-testimonials__role\">Frontend dasturçi, Navbahor Soft</span></span></figcaption></figure></li>\n    <li><figure class=\"fx-testimonials__item\"><div class=\"fx-testimonials__rating\" role=\"img\" aria-label=\"5 dan 4 yulduz\">★★★★☆</div><blockquote class=\"fx-testimonials__quote\"><p>Qoronği rejim va mavzular bilan boğliq savollar umuman qolmadi. Mijozga 3 ta mavzuni körsatib, tanlatdik.</p></blockquote><figcaption class=\"fx-testimonials__author\"><span class=\"fx-avatar\" data-color=\"green\" aria-hidden=\"true\">MR</span><span><cite class=\"fx-testimonials__name\">Madina Rasulova</cite><span class=\"fx-testimonials__role\">Asosçi, Ipak Yöli Lab</span></span></figcaption></figure></li>\n    <li><figure class=\"fx-testimonials__item\"><div class=\"fx-testimonials__rating\" role=\"img\" aria-label=\"5 dan 5 yulduz\">★★★★★</div><blockquote class=\"fx-testimonials__quote\"><p>AI agentimiz MCP orqali komponentlarni özi topadi. Kod tekşiruvida «HEX rang işlatilgan» degan izoh endi çiqmaydi.</p></blockquote><figcaption class=\"fx-testimonials__author\"><span class=\"fx-avatar\" data-color=\"coral\" aria-hidden=\"true\">SB</span><span><cite class=\"fx-testimonials__name\">Sardor Bekmurodov</cite><span class=\"fx-testimonials__role\">Texnik rahbar, Registon Media</span></span></figcaption></figure></li>\n    <li><figure class=\"fx-testimonials__item\"><div class=\"fx-testimonials__rating\" role=\"img\" aria-label=\"5 dan 5 yulduz\">★★★★★</div><blockquote class=\"fx-testimonials__quote\"><p>Eng yoqqani — özbekça matnlar. ʻ belgisi har şriftda töğri, sarlavhalar çiroyli.</p></blockquote><figcaption class=\"fx-testimonials__author\"><span class=\"fx-avatar\" data-color=\"yellow\" aria-hidden=\"true\">NT</span><span><cite class=\"fx-testimonials__name\">Nodira Toʻxtayeva</cite><span class=\"fx-testimonials__role\">Dizayn bölimi, Tashkent Digital</span></span></figcaption></figure></li>\n  </ul>\n</section>\n<section class=\"fx-testimonials\" data-layout=\"featured\" aria-label=\"Asosiy fikr\" style=\"margin-block-start:var(--fx-space-10)\">\n  <figure class=\"fx-testimonials__item\"><blockquote class=\"fx-testimonials__quote\"><p>Dizayn tizimini ikki marta qurmaslik uçun yaratdik. Endi u har loyihada bir xil işlaydi — biz faqat rangini tanlaymiz.</p></blockquote><figcaption class=\"fx-testimonials__author\"><span class=\"fx-avatar\" data-size=\"lg\" data-color=\"purple\" aria-hidden=\"true\">RS</span><span><cite class=\"fx-testimonials__name\">Rustam Sobirov</cite><span class=\"fx-testimonials__role\">Studiya rahbari</span></span></figcaption></figure>\n</section>",
+    "dont": [
+      "Töqima fikr yozmang — haqiqiy mijoz, ruxsati bilan, ismi va lavozimi bilan.",
+      "Har kartaga uzun matn qöymang — 1–3 gap.",
+      "Faqat 5 yulduzli fikrlarni terib qöymang — işonçni yöqotadi; baho şart emas."
+    ],
+    "a11y": "Har fikr — <figure> + <blockquote> + <figcaption> (<cite> ism). Yulduzlar role=\"img\" + aria-label (\"5 dan 4 yulduz\"). Avatar bezak (aria-hidden) — ism matnda. Tör — röyxat (ul/li).",
+    "qisqa": "Mijozlarning fikrlarini ularning ismi va, mavjud bölsa, bergan bahosi bilan körsatadi.",
+    "category": "display",
+    "layer": "pattern",
+    "implementation": "css",
+    "whenToUse": [
+      "Landingda mijozlar fikrini 3–9 karta bilan körsatiş.",
+      "Bitta kuçli iqtibos — narx yoki CTA oldidan (featured)."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Çat yoki izohlar oqimi",
+        "use": "comments"
+      },
+      {
+        "text": "Mijoz logolari",
+        "use": "logos"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-testimonials",
+        "required": true
+      },
+      {
+        "part": "head",
+        "selector": ".fx-testimonials__head"
+      },
+      {
+        "part": "title",
+        "selector": ".fx-testimonials__title"
+      },
+      {
+        "part": "text",
+        "selector": ".fx-testimonials__text"
+      },
+      {
+        "part": "grid",
+        "selector": ".fx-testimonials__grid"
+      },
+      {
+        "part": "item",
+        "selector": ".fx-testimonials__item",
+        "required": true
+      },
+      {
+        "part": "rating",
+        "selector": ".fx-testimonials__rating"
+      },
+      {
+        "part": "quote",
+        "selector": ".fx-testimonials__quote",
+        "required": true
+      },
+      {
+        "part": "author",
+        "selector": ".fx-testimonials__author",
+        "required": true
+      },
+      {
+        "part": "name",
+        "selector": ".fx-testimonials__name"
+      },
+      {
+        "part": "role",
+        "selector": ".fx-testimonials__role"
+      }
+    ],
+    "options": {
+      "layout": {
+        "attr": "data-layout",
+        "default": "grid",
+        "values": [
+          {
+            "value": "featured",
+            "note": "bitta katta iqtibos"
+          }
+        ]
+      }
+    },
+    "states": [],
+    "accessibility": {
+      "role": "region",
+      "keyboard": []
+    },
+    "tokens": [
+      "--fx-bg-surface",
+      "--fx-border-color-surface",
+      "--fx-border-width-default",
+      "--fx-dialog-width",
+      "--fx-fg-warning",
+      "--fx-font-adjust-display",
+      "--fx-font-family-display",
+      "--fx-font-size-display-md",
+      "--fx-font-size-display-sm",
+      "--fx-font-size-md",
+      "--fx-font-size-sm",
+      "--fx-font-size-xl",
+      "--fx-font-size-xs",
+      "--fx-font-weight-semibold",
+      "--fx-popover-width",
+      "--fx-radius-badge",
+      "--fx-radius-surface",
+      "--fx-shadow-sm",
+      "--fx-space-1",
+      "--fx-space-10",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-space-6",
+      "--fx-space-8",
+      "--fx-text-brand",
+      "--fx-text-primary",
+      "--fx-text-secondary",
+      "--fx-viz-accent"
+    ],
+    "since": "0.28.0",
+    "updated": "0.28.0",
+    "changes": [
+      {
+        "version": "0.28.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "new",
+            "text": "Mijozlar fikri: ustunli tör va katta iqtibos"
+          }
+        ]
+      }
+    ]
+  }
+}

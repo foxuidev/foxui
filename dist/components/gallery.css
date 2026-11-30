@@ -1,0 +1,23 @@
+@layer fx.components {
+  
+  .fx-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(calc(var(--fx-space-12) * 3), 1fr)); gap: var(--fx-space-2); margin: 0; padding: 0; list-style: none; }
+  .fx-gallery[data-cols="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fx-gallery[data-cols="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .fx-gallery[data-cols="4"] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .fx-gallery[data-cols="6"] { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .fx-gallery[data-cols="8"] { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  @media (max-width: 599.98px) { .fx-gallery:is([data-cols="6"], [data-cols="8"]) { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  
+  .fx-gallery[data-size="sm"] { grid-template-columns: repeat(auto-fill, minmax(calc(var(--fx-space-12) * 1.5), 1fr)); gap: var(--fx-space-1); }
+  .fx-gallery[data-size="sm"] .fx-gallery__item { border-radius: var(--fx-radius-badge); }
+  .fx-gallery__item { position: relative; display: block; text-decoration: none; inline-size: 100%; aspect-ratio: 1 / 1; padding: 0; border: 0; overflow: hidden; border-radius: var(--fx-radius-control); background: var(--fx-bg-muted); color: inherit; cursor: zoom-in; }
+  .fx-gallery[data-ratio="4/3"] .fx-gallery__item { aspect-ratio: 4 / 3; }
+  .fx-gallery[data-ratio="16/9"] .fx-gallery__item { aspect-ratio: 16 / 9; }
+  .fx-gallery__item > img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; transition: scale var(--fx-motion-slow) var(--fx-ease-standard); }
+  .fx-gallery__item:hover > img { scale: 1.04; }
+  .fx-gallery__item:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); }
+  .fx-gallery[data-variant="mosaic"] > :first-child { grid-column: span 2; grid-row: span 2; }
+  .fx-gallery[data-variant="mosaic"] > :first-child .fx-gallery__item { block-size: 100%; aspect-ratio: auto; }
+  
+  .fx-gallery__item[data-more]::after { content: "+" attr(data-more); position: absolute; inset: 0; display: grid; place-items: center; background: color-mix(in oklab, var(--fx-bg-overlay) 62%, transparent); color: var(--fx-text-on-brand); font-size: var(--fx-font-size-xl); font-weight: var(--fx-font-weight-semibold); }
+}

@@ -1,0 +1,227 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "email",
+  "type": "registry:style",
+  "title": "Email şablonlari",
+  "description": "Tranzaksion xatlar uçun naqş (4.181): tasdiq kodi, parol tiklaş, hisob-faktura va xabarnoma. Poçta mijozlari (Gmail, Outlook, Apple Mail, Mail.ru) flex/grid'ni bilmaydi — şuning uçun tuzilma JADVALLI: <table role=\"presentation\"> içma-iç, bitta ustun, eni ~600 px, tugma — jadval katagidagi havola. Uslub bu yerda FoxUI tokenlarida (hujjat saytida köriş, mavzu va qoronği rejim bilan almaşiş); yuborişdan oldin build bosqiçida tokenlar qiymatga aylantirilib, uslublar inline qilinadi (masalan juice) — şu sababli faqat inline'ga çidaydigan xossalar işlatilgan. .fx-email__preheader — xatlar röyxatida mavzu yonida çiqadigan yaşirin qisqa matn. data-tone — kartaning tepa çiziği: brand (standart), success (tölov), warning (xavfsizlik), error (muvaffaqiyatsiz tölov).",
+  "files": [
+    {
+      "path": "foxui/email.css",
+      "type": "registry:file",
+      "target": "foxui/email.css",
+      "content": "@layer fx.components {\n  \n  .fx-email { inline-size: 100%; margin: 0; padding: 0; background: var(--fx-bg-subtle); color: var(--fx-text-primary); font-family: var(--fx-font-family-sans); font-size: var(--fx-font-size-md); line-height: var(--fx-line-height-normal); border-collapse: collapse; }\n  :where(.fx-email) td { padding: 0; vertical-align: top; }\n  .fx-email__preheader { display: none; max-block-size: 0; overflow: hidden; opacity: 0; font-size: var(--fx-font-size-xs); }\n  .fx-email__outer { padding: var(--fx-space-8) var(--fx-space-3); }\n  .fx-email__container { inline-size: 100%; max-inline-size: calc(var(--fx-dialog-width) * 1.25); margin: 0 auto; border-collapse: separate; }\n  .fx-email__header { padding: 0 var(--fx-space-2) var(--fx-space-5); }\n  .fx-email__logo { color: var(--fx-text-primary); font-size: var(--fx-font-size-lg); font-weight: var(--fx-font-weight-semibold); text-decoration: none; }\n  .fx-email__card { padding: var(--fx-space-8); border: var(--fx-border-width-default) solid var(--fx-border-color-surface); border-block-start: var(--fx-space-1) solid var(--fx-bg-brand-solid); border-radius: var(--fx-radius-surface); background: var(--fx-bg-surface); }\n  .fx-email[data-tone=\"success\"] .fx-email__card { border-block-start-color: var(--fx-fg-success); }\n  .fx-email[data-tone=\"warning\"] .fx-email__card { border-block-start-color: var(--fx-fg-warning); }\n  .fx-email[data-tone=\"error\"] .fx-email__card { border-block-start-color: var(--fx-fg-error); }\n  .fx-email__title { margin: 0 0 var(--fx-space-4); color: var(--fx-text-primary); font-size: var(--fx-font-size-xl); font-weight: var(--fx-font-weight-semibold); line-height: var(--fx-line-height-snug); }\n  .fx-email__text { margin: 0 0 var(--fx-space-4); color: var(--fx-text-primary); font-size: var(--fx-font-size-md); }\n  .fx-email__muted { margin: 0 0 var(--fx-space-4); color: var(--fx-text-secondary); font-size: var(--fx-font-size-sm); }\n  \n  .fx-email__action { padding: var(--fx-space-2) 0 var(--fx-space-6); }\n  .fx-email__button { display: inline-block; padding: var(--fx-space-3) var(--fx-space-6); border-radius: var(--fx-radius-control); background: var(--fx-bg-brand-solid); color: var(--fx-text-on-brand); font-size: var(--fx-font-size-md); font-weight: var(--fx-font-weight-semibold); text-decoration: none; }\n  .fx-email__button:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); }\n  .fx-email__code { display: inline-block; margin: 0 0 var(--fx-space-5); padding: var(--fx-space-3) var(--fx-space-5); border: var(--fx-border-width-default) dashed var(--fx-border-color-strong); border-radius: var(--fx-radius-control); background: var(--fx-bg-subtle); color: var(--fx-text-primary); font-family: var(--fx-font-family-mono); font-size-adjust: var(--fx-font-adjust-mono); font-size: var(--fx-font-size-2xl); font-weight: var(--fx-font-weight-semibold); letter-spacing: 0.3em; }\n  .fx-email__link { color: var(--fx-text-brand); word-break: break-all; }\n  .fx-email__divider { margin: var(--fx-space-6) 0; border: 0; border-block-start: var(--fx-border-width-default) solid var(--fx-border-color-default); }\n  \n  .fx-email__items { inline-size: 100%; margin: 0 0 var(--fx-space-5); border-collapse: collapse; font-size: var(--fx-font-size-sm); }\n  .fx-email__items th { padding: var(--fx-space-2) 0; border-block-end: var(--fx-border-width-default) solid var(--fx-border-color-default); color: var(--fx-text-secondary); font-weight: var(--fx-font-weight-medium); text-align: start; }\n  .fx-email__items td { padding: var(--fx-space-3) 0; border-block-end: var(--fx-border-width-default) solid var(--fx-border-color-default); }\n  .fx-email__items .fx-email__num { text-align: end; white-space: nowrap; font-variant-numeric: tabular-nums; }\n  .fx-email__items .fx-email__total td { padding-block-start: var(--fx-space-4); border: 0; font-size: var(--fx-font-size-md); font-weight: var(--fx-font-weight-semibold); }\n  .fx-email__meta { inline-size: 100%; margin: 0 0 var(--fx-space-5); border-collapse: collapse; font-size: var(--fx-font-size-sm); }\n  .fx-email__meta td { padding: var(--fx-space-1) 0; }\n  .fx-email__meta td:first-child { color: var(--fx-text-secondary); }\n  .fx-email__notice { margin: 0 0 var(--fx-space-5); padding: var(--fx-space-3) var(--fx-space-4); border-inline-start: var(--fx-border-width-focus) solid var(--fx-border-color-strong); background: var(--fx-bg-subtle); color: var(--fx-text-secondary); font-size: var(--fx-font-size-sm); }\n  .fx-email__footer { padding: var(--fx-space-5) var(--fx-space-2) 0; color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); line-height: var(--fx-line-height-relaxed); }\n  .fx-email__footer a { color: var(--fx-text-secondary); }\n  @media (max-width: 599.98px) {\n    .fx-email__outer { padding: var(--fx-space-4) 0; }\n    .fx-email__card { padding: var(--fx-space-5); border-radius: 0; border-inline: 0; }\n  }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<table class=\"fx-email\" role=\"presentation\" aria-label=\"Tasdiq kodi xati\" style=\"margin-block-end: var(--fx-space-10)\">\n  <tr><td class=\"fx-email__outer\">\n    <span class=\"fx-email__preheader\">Tasdiq kodi: 482 913. 10 daqiqa amal qiladi.</span>\n    <table class=\"fx-email__container\" role=\"presentation\">\n      <tr><td class=\"fx-email__header\"><a class=\"fx-email__logo\" href=\"https://foxui.dev\">FoxUI</a></td></tr>\n      <tr><td class=\"fx-email__card\">\n        <h1 class=\"fx-email__title\">Emailingizni tasdiqlang</h1>\n        <p class=\"fx-email__text\">Assalomu alaykum, Aziz! Röyxatdan ötişni yakunlaş uçun quyidagi kodni kiriting:</p>\n        <p class=\"fx-email__code\">482913</p>\n        <p class=\"fx-email__muted\">Kod 10 daqiqa amal qiladi. Siz söramagan bölsangiz — bu xatni e'tiborsiz qoldiring.</p>\n      </td></tr>\n      <tr><td class=\"fx-email__footer\">«FoxUI» MChJ · Toşkent, Buyuk Ipak Yöli 45<br>Bu xat salom@foxui.dev hisobingiz uçun yuborildi. <a href=\"#\">Xabarnoma sozlamalari</a> · <a href=\"#\">Obunadan çiqiş</a></td></tr>\n    </table>\n  </td></tr>\n</table>\n<table class=\"fx-email\" role=\"presentation\" data-tone=\"warning\" aria-label=\"Parol tiklaş xati\" style=\"margin-block-end: var(--fx-space-10)\">\n  <tr><td class=\"fx-email__outer\">\n    <span class=\"fx-email__preheader\">Parolni tiklaş havolasi — 1 soat amal qiladi.</span>\n    <table class=\"fx-email__container\" role=\"presentation\">\n      <tr><td class=\"fx-email__header\"><a class=\"fx-email__logo\" href=\"https://foxui.dev\">FoxUI</a></td></tr>\n      <tr><td class=\"fx-email__card\">\n        <h1 class=\"fx-email__title\">Parolni tiklaş</h1>\n        <p class=\"fx-email__text\">Hisobingiz uçun parolni tiklaş söraldi (18-oktabr, 14:32, Toşkent, Chrome).</p>\n        <table role=\"presentation\"><tr><td class=\"fx-email__action\"><a class=\"fx-email__button\" href=\"#\">Yangi parol örnatiş</a></td></tr></table>\n        <p class=\"fx-email__muted\">Tugma işlamasa, havolani brauzerga nusxalang:<br><a class=\"fx-email__link\" href=\"#\">https://foxui.dev/parol/tiklash?t=8f2c…</a></p>\n        <p class=\"fx-email__notice\">Siz söramagan bölsangiz, parolingiz özgarmaydi. Xavotir bölsa — salom@foxui.dev ga yozing.</p>\n      </td></tr>\n      <tr><td class=\"fx-email__footer\">«FoxUI» MChJ · Toşkent, Buyuk Ipak Yöli 45<br>Bu xat salom@foxui.dev hisobingiz uçun yuborildi. <a href=\"#\">Xabarnoma sozlamalari</a> · <a href=\"#\">Obunadan çiqiş</a></td></tr>\n    </table>\n  </td></tr>\n</table>\n<table class=\"fx-email\" role=\"presentation\" data-tone=\"success\" aria-label=\"Hisob-faktura xati\" style=\"margin-block-end: var(--fx-space-10)\">\n  <tr><td class=\"fx-email__outer\">\n    <span class=\"fx-email__preheader\">Tölov qabul qilindi: 1 200 000 söm, FX-2026-0412.</span>\n    <table class=\"fx-email__container\" role=\"presentation\">\n      <tr><td class=\"fx-email__header\"><a class=\"fx-email__logo\" href=\"https://foxui.dev\">FoxUI</a></td></tr>\n      <tr><td class=\"fx-email__card\">\n        <h1 class=\"fx-email__title\">Tölov qabul qilindi</h1>\n        <p class=\"fx-email__text\">Rahmat! «Ipak Yöli Savdo» MChJ jamoasi uçun yillik obuna faollaştirildi.</p>\n        <table class=\"fx-email__meta\" role=\"presentation\"><tr><td>Hisob-faktura</td><td class=\"fx-email__num\">FX-2026-0412</td></tr><tr><td>Sana</td><td class=\"fx-email__num\">18.10.2026</td></tr><tr><td>Tölov usuli</td><td class=\"fx-email__num\">Click · **** 4417</td></tr></table>\n        <table class=\"fx-email__items\">\n          <tr><th scope=\"col\">Xizmat</th><th scope=\"col\" class=\"fx-email__num\">Summa</th></tr>\n          <tr><td>FoxUI Jamoa — yillik, 5 örin</td><td class=\"fx-email__num\">1 090 909 söm</td></tr>\n          <tr><td>QQS 10%</td><td class=\"fx-email__num\">109 091 söm</td></tr>\n          <tr class=\"fx-email__total\"><td>Jami</td><td class=\"fx-email__num\">1 200 000 söm</td></tr>\n        </table>\n        <table role=\"presentation\"><tr><td class=\"fx-email__action\"><a class=\"fx-email__button\" href=\"#\">Hisob-fakturani yuklab oliş (PDF)</a></td></tr></table>\n      </td></tr>\n      <tr><td class=\"fx-email__footer\">«FoxUI» MChJ · Toşkent, Buyuk Ipak Yöli 45<br>Bu xat salom@foxui.dev hisobingiz uçun yuborildi. <a href=\"#\">Xabarnoma sozlamalari</a> · <a href=\"#\">Obunadan çiqiş</a></td></tr>\n    </table>\n  </td></tr>\n</table>\n<table class=\"fx-email\" role=\"presentation\" aria-label=\"Xabarnoma xati\" style=\"margin-block-end: var(--fx-space-10)\">\n  <tr><td class=\"fx-email__outer\">\n    <span class=\"fx-email__preheader\">Dilnoza Yusupova sizni «Mijozlar CRM» loyihasiga qöşdi.</span>\n    <table class=\"fx-email__container\" role=\"presentation\">\n      <tr><td class=\"fx-email__header\"><a class=\"fx-email__logo\" href=\"https://foxui.dev\">FoxUI</a></td></tr>\n      <tr><td class=\"fx-email__card\">\n        <h1 class=\"fx-email__title\">Sizni loyihaga taklif qilişdi</h1>\n        <p class=\"fx-email__text\"><strong>Dilnoza Yusupova</strong> sizni «Mijozlar CRM» loyihasiga <strong>Tahrirlovçi</strong> sifatida qöşdi.</p>\n        <hr class=\"fx-email__divider\">\n        <p class=\"fx-email__muted\">«Yangi mijozlar sahifasi tayyor — körib çiqib izoh qoldiring, iltimos.»</p>\n        <table role=\"presentation\"><tr><td class=\"fx-email__action\"><a class=\"fx-email__button\" href=\"#\">Loyihani oçiş</a></td></tr></table>\n      </td></tr>\n      <tr><td class=\"fx-email__footer\">«FoxUI» MChJ · Toşkent, Buyuk Ipak Yöli 45<br>Bu xat salom@foxui.dev hisobingiz uçun yuborildi. <a href=\"#\">Xabarnoma sozlamalari</a> · <a href=\"#\">Obunadan çiqiş</a></td></tr>\n    </table>\n  </td></tr>\n</table>",
+    "dont": [
+      "Flex, grid, position, CSS özgaruvçisini inline qilinmagan holda yubormang — Outlook va Gmail ularni taşlab yuboradi.",
+      "Muhim ma'lumotni (kod, summa) faqat rasmda bermang — rasmlar köpinça öçirilgan böladi.",
+      "Bitta xatda bir neçta asosiy tugma qöymang — bitta harakat, qolgani matnli havola.",
+      "Obunadan çiqiş va kompaniya manzilini olib taşlamang — marketing xatlarida bu qonun talabi."
+    ],
+    "a11y": "Tuzilma jadvallari role=\"presentation\" — ekran öquvçi ularni jadval deb öqimaydi; faqat hisob-faktura qatorlari haqiqiy jadval (th scope=\"col\"). Bitta h1 sarlavha, matn çapga tekislangan, kod katta va harflar oraliği keng (öqiş oson). Tugma matni harakatni aytadi («Yangi parol örnatiş»), yonida zaxira havola. Ranglar kontrasti tokenlardan — inline'dan keyin ham saqlanadi.",
+    "qisqa": "Tasdiq kodi, parolni tiklaş yoki hisob-fakturani yuboriş uçun elektron xat qolipi.",
+    "category": "layout",
+    "layer": "pattern",
+    "implementation": "css",
+    "whenToUse": [
+      "Röyxatdan ötiş, kiriş kodi, parol tiklaş xatlari.",
+      "Tölov çeki, hisob-faktura, obuna yangilanişi.",
+      "Taklif, izoh, topşiriq haqida xabarnomalar."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Sayt içidagi bildirişnoma",
+        "use": "toast"
+      },
+      {
+        "text": "Ilova içidagi xabarlar qutisi",
+        "use": "inbox"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root (table)",
+        "selector": ".fx-email",
+        "required": true
+      },
+      {
+        "part": "preheader",
+        "selector": ".fx-email__preheader"
+      },
+      {
+        "part": "outer",
+        "selector": ".fx-email__outer",
+        "required": true
+      },
+      {
+        "part": "container (600 px)",
+        "selector": ".fx-email__container",
+        "required": true
+      },
+      {
+        "part": "header",
+        "selector": ".fx-email__header"
+      },
+      {
+        "part": "logo",
+        "selector": ".fx-email__logo"
+      },
+      {
+        "part": "card",
+        "selector": ".fx-email__card",
+        "required": true
+      },
+      {
+        "part": "title (h1)",
+        "selector": ".fx-email__title"
+      },
+      {
+        "part": "text",
+        "selector": ".fx-email__text"
+      },
+      {
+        "part": "muted",
+        "selector": ".fx-email__muted"
+      },
+      {
+        "part": "action (td)",
+        "selector": ".fx-email__action"
+      },
+      {
+        "part": "button",
+        "selector": ".fx-email__button"
+      },
+      {
+        "part": "code (tasdiq kodi)",
+        "selector": ".fx-email__code"
+      },
+      {
+        "part": "link (zaxira havola)",
+        "selector": ".fx-email__link"
+      },
+      {
+        "part": "divider",
+        "selector": ".fx-email__divider"
+      },
+      {
+        "part": "meta (hisob raqami, sana)",
+        "selector": ".fx-email__meta"
+      },
+      {
+        "part": "items (hisob-faktura)",
+        "selector": ".fx-email__items"
+      },
+      {
+        "part": "num",
+        "selector": ".fx-email__num"
+      },
+      {
+        "part": "total",
+        "selector": ".fx-email__total"
+      },
+      {
+        "part": "notice",
+        "selector": ".fx-email__notice"
+      },
+      {
+        "part": "footer",
+        "selector": ".fx-email__footer",
+        "required": true
+      }
+    ],
+    "options": {
+      "tone": {
+        "attr": "data-tone",
+        "default": "brand",
+        "values": [
+          {
+            "value": "brand"
+          },
+          {
+            "value": "success",
+            "note": "tölov, tasdiq"
+          },
+          {
+            "value": "warning",
+            "note": "xavfsizlik, parol"
+          },
+          {
+            "value": "error",
+            "note": "muvaffaqiyatsiz tölov"
+          }
+        ]
+      }
+    },
+    "states": [],
+    "accessibility": {
+      "role": "presentation",
+      "keyboard": [
+        {
+          "keys": "Tab",
+          "action": "Logo → asosiy tugma → zaxira havola → footer havolalari"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-brand-solid",
+      "--fx-bg-subtle",
+      "--fx-bg-surface",
+      "--fx-border-color-default",
+      "--fx-border-color-focus",
+      "--fx-border-color-strong",
+      "--fx-border-color-surface",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-dialog-width",
+      "--fx-fg-error",
+      "--fx-fg-success",
+      "--fx-fg-warning",
+      "--fx-font-adjust-mono",
+      "--fx-font-family-mono",
+      "--fx-font-family-sans",
+      "--fx-font-size-2xl",
+      "--fx-font-size-lg",
+      "--fx-font-size-md",
+      "--fx-font-size-sm",
+      "--fx-font-size-xl",
+      "--fx-font-size-xs",
+      "--fx-font-weight-medium",
+      "--fx-font-weight-semibold",
+      "--fx-line-height-normal",
+      "--fx-line-height-relaxed",
+      "--fx-line-height-snug",
+      "--fx-radius-control",
+      "--fx-radius-surface",
+      "--fx-space-1",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-space-5",
+      "--fx-space-6",
+      "--fx-space-8",
+      "--fx-text-brand",
+      "--fx-text-on-brand",
+      "--fx-text-primary",
+      "--fx-text-secondary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.29.0",
+    "updated": "0.29.0",
+    "changes": [
+      {
+        "version": "0.29.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "new",
+            "text": "Email şablonlari: jadvalli, inline'ga tayyor — tasdiq kodi, parol tiklaş, hisob-faktura, xabarnoma; preheader va tone (4.181)"
+          }
+        ]
+      }
+    ]
+  }
+}

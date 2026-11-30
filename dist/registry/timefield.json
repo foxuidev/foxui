@@ -1,0 +1,243 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "timefield",
+  "type": "registry:style",
+  "title": "Vaqt maydoni",
+  "description": "Soat va daqiqa (24 soatli, ixtiyoriy soniya) segmentlari. ↑ ↓ qiymatni özgartiradi (daqiqa data-step qadami bilan), raqam yozilsa keyingi segmentga ötadi, Backspace tozalaydi. Formaga HH:MM yaşirin input orqali ketadi. Siferblat va röyxat (4.103): data-variant=\"list\" — maydon yonidagi soat tugmasi 15 daqiqalik röyxatni oçadi (kompyuter; data-list-step, data-from, data-to), data-variant=\"dial\" — soat siferblati (telefon): avval soat (taşqi halqa 12, 1…11, içki — 00, 13…23), keyin daqiqa (00…55), tanlangaç yopiladi. Segmentlar bilan yoziş ham doim işlaydi.",
+  "files": [
+    {
+      "path": "foxui/timefield.css",
+      "type": "registry:file",
+      "target": "foxui/timefield.css",
+      "content": "@layer fx.components {\n  \n  .fx-timefield {\n    --_h: var(--fx-control-h-md);\n    display: inline-flex;\n    justify-self: start;\n    align-items: center;\n    gap: var(--fx-space-1);\n    box-sizing: border-box;\n    block-size: var(--_h);\n    padding-inline: var(--fx-space-3);\n    background: var(--fx-bg-field);\n    border: var(--fx-border-width-default) solid var(--fx-border-color-field);\n    border-radius: calc(var(--fx-knob-pill) * var(--_h) / 2 + (1 - var(--fx-knob-pill)) * var(--fx-radius-control));\n    color: var(--fx-text-primary);\n    font-size: var(--fx-font-size-md);\n    font-variant-numeric: tabular-nums;\n    transition: border-color var(--fx-motion-fast) var(--fx-ease-standard), border-radius var(--fx-motion-base) var(--fx-ease-standard);\n  }\n  .fx-timefield:hover { border-color: var(--fx-border-color-strong); }\n  .fx-timefield:focus-within { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: calc(var(--fx-border-width-default) * -1); }\n  .fx-timefield[data-size=\"sm\"] { --_h: var(--fx-control-h-sm); font-size: var(--fx-font-size-sm); }\n  .fx-timefield__seg { box-sizing: content-box; inline-size: 2ch; min-block-size: calc(var(--fx-size-icon-lg) - var(--fx-space-1)); padding: calc(var(--fx-space-1) / 2) var(--fx-space-1); border: 0; border-radius: var(--fx-radius-badge); background: transparent; color: inherit; font: inherit; text-align: center; caret-color: transparent; transition: background-color var(--fx-motion-fast) var(--fx-ease-standard); }\n  .fx-timefield__seg::placeholder { color: var(--fx-text-tertiary); }\n  .fx-timefield__seg:focus { outline: none; background: var(--fx-bg-brand-subtle); }\n  .fx-timefield__sep { color: var(--fx-text-tertiary); }\n  .fx-field[data-invalid] .fx-timefield { border-color: var(--fx-border-color-error); }\n  .fx-timefield[aria-disabled=\"true\"] { background: var(--fx-bg-muted); color: var(--fx-text-disabled); pointer-events: none; }\n  \n  .fx-timefield__toggle { display: grid; place-items: center; inline-size: var(--fx-control-h-sm); block-size: var(--fx-control-h-sm); margin-inline: auto calc(var(--fx-space-2) * -1); padding: 0; border: 0; border-radius: var(--fx-radius-control); background: transparent; color: var(--fx-text-tertiary); cursor: pointer; transition: background-color var(--fx-motion-fast) var(--fx-ease-standard); }\n  .fx-timefield__toggle:hover, .fx-timefield__toggle[aria-expanded=\"true\"] { background: var(--fx-bg-muted); color: var(--fx-text-primary); }\n  .fx-timefield__toggle:active { background: var(--fx-bg-pressed); }\n  .fx-timefield__toggle:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: calc(var(--fx-border-width-focus) * -1); }\n  .fx-timefield__toggle > svg { inline-size: var(--fx-size-icon-md); block-size: var(--fx-size-icon-md); }\n  .fx-timefield:has(.fx-timefield__toggle) { gap: var(--fx-space-1); }\n  .fx-popover.fx-timefield__panel { padding: var(--fx-space-2); }\n  .fx-timefield__panel[data-variant=\"list\"] { max-block-size: calc(var(--fx-space-12) * 5); overflow: auto; inline-size: calc(var(--fx-space-12) * 2.5); outline: 0; }\n  .fx-timefield__panel[data-variant=\"list\"]:popover-open { display: grid; gap: calc(var(--fx-space-1) / 2); }\n  .fx-timefield__opt { padding: var(--fx-space-2) var(--fx-space-3); border-radius: var(--fx-radius-nav); font-variant-numeric: tabular-nums; cursor: pointer; }\n  .fx-timefield__opt:hover { background: var(--fx-bg-subtle); }\n  .fx-timefield__opt:active { background: var(--fx-bg-muted); }\n  .fx-timefield__opt[data-active] { background: var(--fx-bg-muted); outline: var(--fx-border-width-default) solid var(--fx-border-color-strong); outline-offset: calc(var(--fx-border-width-default) * -1); }\n  .fx-timefield__opt[aria-selected=\"true\"] { color: var(--fx-text-brand); font-weight: var(--fx-font-weight-semibold); }\n  .fx-timefield__opt[aria-selected=\"true\"]::after { content: \" ✓\"; }\n  \n  .fx-timefield__panel[data-variant=\"dial\"]:popover-open { display: grid; justify-items: center; gap: var(--fx-space-3); padding: var(--fx-space-4); }\n  .fx-timefield__readout { display: flex; align-items: center; gap: var(--fx-space-1); font-size: var(--fx-font-size-display-sm); font-variant-numeric: tabular-nums; }\n  .fx-timefield__unit { padding: 0 var(--fx-space-2); border: 0; border-radius: var(--fx-radius-control); background: var(--fx-bg-muted); color: var(--fx-text-secondary); font: inherit; cursor: pointer; }\n  .fx-timefield__unit[aria-pressed=\"true\"] { background: var(--fx-bg-brand-subtle); color: var(--fx-text-primary); font-weight: var(--fx-font-weight-semibold); }\n  .fx-timefield__unit:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); }\n  .fx-timefield__face { --_d: calc(var(--fx-space-12) * 5); --_r: calc(var(--_d) / 2 - var(--fx-space-5)); --_ri: calc(var(--_r) - var(--fx-space-8)); position: relative; inline-size: var(--_d); block-size: var(--_d); border-radius: var(--fx-radius-circle); background: var(--fx-bg-muted); }\n  .fx-timefield__face::after { content: \"\"; position: absolute; inset-block-start: 50%; inset-inline-start: 50%; inline-size: var(--fx-space-2); block-size: var(--fx-space-2); translate: -50% -50%; border-radius: var(--fx-radius-circle); background: var(--fx-bg-brand-solid); }\n  .fx-timefield__num {\n    --_a: calc(var(--_i, 0) * 30deg);\n    --_rr: var(--_r);\n    position: absolute;\n    inset-block-start: 50%;\n    inset-inline-start: 50%;\n    display: grid;\n    place-items: center;\n    inline-size: var(--fx-size-control-sm);\n    block-size: var(--fx-size-control-sm);\n    padding: 0;\n    border: 0;\n    border-radius: var(--fx-radius-circle);\n    background: transparent;\n    color: var(--fx-text-primary);\n    font: inherit;\n    font-size: var(--fx-font-size-sm);\n    font-variant-numeric: tabular-nums;\n    translate: calc(-50% + sin(var(--_a)) * var(--_rr)) calc(-50% - cos(var(--_a)) * var(--_rr));\n    cursor: pointer;\n    z-index: 1;\n  }\n  .fx-timefield__num[data-inner] { --_rr: var(--_ri); color: var(--fx-text-secondary); font-size: var(--fx-font-size-xs); }\n  .fx-timefield__num:hover { background: var(--fx-bg-subtle); }\n  .fx-timefield__num:active { background: var(--fx-bg-muted); }\n  .fx-timefield__num[aria-checked=\"true\"] { background: var(--fx-bg-brand-solid); color: var(--fx-text-on-brand); font-weight: var(--fx-font-weight-semibold); }\n  .fx-timefield__num:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-default); }\n  .fx-timefield__hand { --_rr: var(--_r); position: absolute; inset-block-end: 50%; inset-inline-start: calc(50% - var(--fx-border-width-focus) / 2); inline-size: var(--fx-border-width-focus); block-size: var(--_rr); transform-origin: 50% 100%; rotate: calc(var(--_i, 0) * 30deg); background: var(--fx-bg-brand-solid); pointer-events: none; transition: rotate var(--fx-motion-base) var(--fx-ease-standard); }\n  .fx-timefield__hand[data-inner] { --_rr: var(--_ri); }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div class=\"fx-field\">\n  <span class=\"fx-label\" id=\"tf1-l\">Iş boşlanişi</span>\n  <div class=\"fx-timefield\" data-fx-timefield data-name=\"boshlanish\" data-value=\"09:30\" data-step=\"5\" role=\"group\" aria-labelledby=\"tf1-l\"></div>\n</div>\n<div class=\"fx-field\">\n  <span class=\"fx-label\" id=\"tf2-l\">Tanaffus (soniyagaça)</span>\n  <div class=\"fx-timefield\" data-fx-timefield data-name=\"tanaffus\" data-seconds data-size=\"sm\" role=\"group\" aria-labelledby=\"tf2-l\"></div>\n</div>\n<!-- Siferblat va roʻyxat (4.103) -->\n<div class=\"fx-field\">\n  <span class=\"fx-label\" id=\"tf3-l\">Uçraşuv vaqti (röyxat, 15 daqiqa)</span>\n  <div class=\"fx-timefield\" id=\"tf3\" data-fx-timefield data-variant=\"list\" data-name=\"uchrashuv\" data-value=\"10:30\" data-from=\"09:00\" data-to=\"18:00\" data-step=\"15\" role=\"group\" aria-labelledby=\"tf3-l\"></div>\n</div>\n<div class=\"fx-field\">\n  <span class=\"fx-label\" id=\"tf4-l\">Yetkazib beriş vaqti (siferblat)</span>\n  <div class=\"fx-timefield\" id=\"tf4\" data-fx-timefield data-variant=\"dial\" data-name=\"yetkazish\" data-value=\"14:20\" data-step=\"5\" role=\"group\" aria-labelledby=\"tf4-l\"></div>\n</div>",
+    "dont": [
+      "AM/PM qöymang — Özbekistonda 24 soatli.",
+      "Aniq daqiqa muhim bölmasa (5 daqiqa qadam) — data-step bering, röyxatdan tanlaşga majburlamang."
+    ],
+    "a11y": "Har segment role=spinbutton (aria-valuenow/min/max, böş bölsa aria-valuetext=«boş»), guruh yorliği bilan. ← → segmentlar, ↑ ↓ qiymat. inputmode=numeric — mobil raqam klaviaturasi.",
+    "qisqa": "Soat va daqiqani yozib kiritiş yoki tayyor vaqtlar röyxatidan tanlaş uçun maydon.",
+    "category": "input",
+    "layer": "molecule",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Soat:daqiqa kiritiş (iş vaqti, eslatma, uçraşuv).",
+      "Sana bilan birga: fx-datepicker yoniga."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Sana tanlaş",
+        "use": "datepicker"
+      },
+      {
+        "text": "Davomiylik yoki 5–10 tayyor vaqt",
+        "use": "select"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-timefield",
+        "required": true
+      },
+      {
+        "part": "segment",
+        "selector": ".fx-timefield__seg",
+        "required": true
+      },
+      {
+        "part": "separator",
+        "selector": ".fx-timefield__sep"
+      },
+      {
+        "part": "toggle",
+        "selector": ".fx-timefield__toggle"
+      },
+      {
+        "part": "panel",
+        "selector": ".fx-timefield__panel"
+      },
+      {
+        "part": "option",
+        "selector": ".fx-timefield__opt"
+      },
+      {
+        "part": "readout",
+        "selector": ".fx-timefield__readout"
+      },
+      {
+        "part": "unit",
+        "selector": ".fx-timefield__unit"
+      },
+      {
+        "part": "face",
+        "selector": ".fx-timefield__face"
+      },
+      {
+        "part": "number",
+        "selector": ".fx-timefield__num"
+      },
+      {
+        "part": "hand",
+        "selector": ".fx-timefield__hand"
+      }
+    ],
+    "options": {
+      "size": {
+        "attr": "data-size",
+        "default": "md",
+        "values": [
+          {
+            "value": "md"
+          },
+          {
+            "value": "sm"
+          }
+        ]
+      },
+      "variant": {
+        "attr": "data-variant",
+        "default": "field",
+        "values": [
+          {
+            "value": "field",
+            "note": "faqat segmentlar"
+          },
+          {
+            "value": "list",
+            "note": "röyxat (kompyuter)",
+            "selector": ".fx-timefield__panel[data-variant=\"list\"]"
+          },
+          {
+            "value": "dial",
+            "note": "siferblat (telefon)",
+            "selector": ".fx-timefield__panel[data-variant=\"dial\"]"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "disabled",
+        "trigger": "attribute",
+        "selector": "[aria-disabled=\"true\"]"
+      }
+    ],
+    "accessibility": {
+      "apg": "spinbutton",
+      "role": "spinbutton",
+      "keyboard": [
+        {
+          "keys": "↑ ↓",
+          "action": "Qiymat ±1 (daqiqa — qadam bilan)"
+        },
+        {
+          "keys": "PageUp / PageDown",
+          "action": "Katta qadam (soat 6, daqiqa 10)"
+        },
+        {
+          "keys": "Home / End",
+          "action": "Eng kiçik / eng katta"
+        },
+        {
+          "keys": "← →",
+          "action": "Oldingi / keyingi segment"
+        },
+        {
+          "keys": "0–9",
+          "action": "Yozadi, tölsa keyingi segmentga ötadi"
+        },
+        {
+          "keys": "Backspace",
+          "action": "Tozalaydi"
+        },
+        {
+          "keys": "Roʻyxatda ↑ ↓ / Home End",
+          "action": "Faol vaqt; Enter — tanlaydi va yopadi"
+        },
+        {
+          "keys": "Siferblatda ← → / ↑ ↓",
+          "action": "Bir soat yoki 5 daqiqa; Enter — soatdan daqiqaga, keyin yopadi"
+        },
+        {
+          "keys": "Esc",
+          "action": "Popoverni yopadi"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-brand-solid",
+      "--fx-bg-brand-subtle",
+      "--fx-bg-field",
+      "--fx-bg-muted",
+      "--fx-bg-pressed",
+      "--fx-bg-subtle",
+      "--fx-border-color-error",
+      "--fx-border-color-field",
+      "--fx-border-color-focus",
+      "--fx-border-color-strong",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-control-h-md",
+      "--fx-control-h-sm",
+      "--fx-ease-standard",
+      "--fx-font-size-display-sm",
+      "--fx-font-size-md",
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-font-weight-semibold",
+      "--fx-knob-pill",
+      "--fx-motion-base",
+      "--fx-motion-fast",
+      "--fx-radius-badge",
+      "--fx-radius-circle",
+      "--fx-radius-control",
+      "--fx-radius-nav",
+      "--fx-size-control-sm",
+      "--fx-size-icon-lg",
+      "--fx-size-icon-md",
+      "--fx-space-1",
+      "--fx-space-12",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-space-5",
+      "--fx-space-8",
+      "--fx-text-brand",
+      "--fx-text-disabled",
+      "--fx-text-on-brand",
+      "--fx-text-primary",
+      "--fx-text-secondary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.23.0",
+    "updated": "0.29.0",
+    "changes": [
+      {
+        "version": "0.29.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Siferblat va röyxat (4.103): data-variant=\"dial\" — telefon uçun soat siferblati, data-variant=\"list\" — 15 daqiqalik vaqtlar röyxati."
+          }
+        ]
+      },
+      {
+        "version": "0.23.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Vaqt maydoni: 24 soatli, spinbutton segmentlari"
+          }
+        ]
+      }
+    ]
+  }
+}

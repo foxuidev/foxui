@@ -1,0 +1,117 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "indicator",
+  "type": "registry:style",
+  "title": "Indikator",
+  "description": "Istalgan element (ikon-tugma, avatar) burçagiga nuqta yoki son boğlaydi. Içida mavjud .fx-count yoki .fx-indicator__dot. Jarayon — nuqta atrofida halqa.",
+  "files": [
+    {
+      "path": "foxui/indicator.css",
+      "type": "registry:file",
+      "target": "foxui/indicator.css",
+      "content": "@layer fx.components {\n  \n  .fx-indicator { position: relative; display: inline-flex; justify-self: start; vertical-align: middle; }\n  .fx-indicator__dot { position: absolute; inset-block-start: 0; inset-inline-end: 0; inline-size: var(--fx-size-status-dot); block-size: var(--fx-size-status-dot); box-sizing: border-box; border-radius: var(--fx-radius-circle); border: var(--fx-border-width-focus) solid var(--fx-bg-surface); background: var(--fx-bg-error-solid); translate: 25% -25%; }\n  .fx-indicator[data-placement=\"top-start\"] > :is(.fx-count, .fx-indicator__dot) { inset-inline-start: 0; inset-inline-end: auto; translate: -25% -25%; }\n  .fx-indicator[data-placement=\"bottom-end\"] > :is(.fx-count, .fx-indicator__dot) { inset-block-start: auto; inset-block-end: 0; translate: 25% 25%; }\n  .fx-indicator[data-placement=\"bottom-start\"] > :is(.fx-count, .fx-indicator__dot) { inset-block-start: auto; inset-block-end: 0; inset-inline-start: 0; inset-inline-end: auto; translate: -25% 25%; }\n  .fx-indicator[data-tone=\"success\"] > :is(.fx-count, .fx-indicator__dot) { background: var(--fx-fg-success); }\n  .fx-indicator[data-tone=\"brand\"] > :is(.fx-count, .fx-indicator__dot) { background: var(--fx-bg-brand-solid); }\n  \n  .fx-indicator[data-processing] > .fx-indicator__dot::after { content: \"\"; position: absolute; inset: calc(var(--fx-border-width-focus) * -1); border-radius: inherit; background: inherit; animation: fx-indicator-ping var(--fx-duration-pulse) var(--fx-ease-standard) infinite; }\n  @keyframes fx-indicator-ping { from { opacity: 0.6; scale: 1; } to { opacity: 0; scale: 2.4; } }\n  @media (prefers-reduced-motion: reduce) { .fx-indicator[data-processing] > .fx-indicator__dot::after { animation: none; } }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<span class=\"fx-indicator\" data-placement=\"top-end\"><button class=\"fx-btn\" type=\"button\" aria-label=\"Xabarlar, 3 ta yangi\">Xabarlar</button><span class=\"fx-count\" aria-hidden=\"true\">3</span></span>\n<span class=\"fx-indicator\" data-tone=\"success\" data-placement=\"bottom-end\" data-processing><span class=\"fx-avatar\" role=\"img\" aria-label=\"Aziz, onlayn\">AZ</span><span class=\"fx-indicator__dot\"></span></span>",
+    "dont": [
+      "Sonni faqat indikatorda qoldirmang — ota elementning aria-label'iga ham yozing.",
+      "Bir elementga bir neçta indikator qöymang."
+    ],
+    "a11y": "Indikator dekorativ (aria-hidden); ma'no ota elementning aria-label'ida: «Xabarlar, 3 ta yangi». Jarayon animatsiyasi reduced-motion'da öçadi.",
+    "qisqa": "Avatar yoki tugma burçagida holatni bildiruvçi nuqta yoki sonni joylaydi.",
+    "category": "display",
+    "layer": "primitive",
+    "implementation": "css",
+    "whenToUse": [
+      "Öqilmagan xabar, onlayn holat, yangi element belgisi."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Matnli holat",
+        "use": "badge"
+      },
+      {
+        "text": "Faqat son",
+        "use": "count"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-indicator",
+        "required": true
+      },
+      {
+        "part": "dot",
+        "selector": ".fx-indicator__dot"
+      }
+    ],
+    "options": {
+      "placement": {
+        "attr": "data-placement",
+        "default": "top-end",
+        "values": [
+          {
+            "value": "top-start"
+          },
+          {
+            "value": "bottom-end"
+          },
+          {
+            "value": "bottom-start"
+          }
+        ]
+      },
+      "tone": {
+        "attr": "data-tone",
+        "default": "error",
+        "values": [
+          {
+            "value": "success"
+          },
+          {
+            "value": "brand"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "processing",
+        "trigger": "attribute",
+        "selector": "[data-processing]"
+      }
+    ],
+    "accessibility": {
+      "keyboard": []
+    },
+    "tokens": [
+      "--fx-bg-brand-solid",
+      "--fx-bg-error-solid",
+      "--fx-bg-surface",
+      "--fx-border-width-focus",
+      "--fx-duration-pulse",
+      "--fx-ease-standard",
+      "--fx-fg-success",
+      "--fx-radius-circle",
+      "--fx-size-status-dot"
+    ],
+    "since": "0.22.0",
+    "updated": "0.22.0",
+    "changes": [
+      {
+        "version": "0.22.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Indikator: istalgan element burçagida nuqta yoki son"
+          }
+        ]
+      }
+    ]
+  }
+}

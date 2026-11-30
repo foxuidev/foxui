@@ -1,0 +1,223 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "questionnaire",
+  "type": "registry:style",
+  "title": "AI savolnoma",
+  "description": "AI agent vazifani aniqlaştiriş uçun variantli savollarni bittadan söraydi: raqamli variantlar (klaviaturada 1–9), köp tanlovli savol, «Boşqa» bilan erkin javob, «Ötkazib yuboriş», jarayon çiziği va «2 / 3». Oxirida javoblar xulosasi çiqadi va agentga hodisa ketadi.",
+  "files": [
+    {
+      "path": "foxui/questionnaire.css",
+      "type": "registry:file",
+      "target": "foxui/questionnaire.css",
+      "content": "@layer fx.components {\n  \n  .fx-questionnaire { display: grid; gap: var(--fx-space-4); max-inline-size: calc(var(--fx-dialog-width) * 1.2); padding: var(--fx-space-5); border: var(--fx-border-width-default) solid var(--fx-border-color-surface); border-radius: var(--fx-radius-surface); background: var(--fx-bg-surface); color: var(--fx-text-primary); }\n  .fx-questionnaire__head { display: flex; align-items: center; justify-content: space-between; gap: var(--fx-space-3); }\n  .fx-questionnaire__agent { display: inline-flex; align-items: center; gap: var(--fx-space-2); color: var(--fx-text-secondary); font-size: var(--fx-font-size-sm); font-weight: var(--fx-font-weight-medium); }\n  .fx-questionnaire__progress { color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); font-variant-numeric: tabular-nums; }\n  .fx-questionnaire__bar { display: flex; gap: var(--fx-space-1); }\n  .fx-questionnaire__bar > i { flex: 1; block-size: var(--fx-space-1); border-radius: var(--fx-radius-circle); background: var(--fx-bg-muted); transition: background-color var(--fx-motion-base) var(--fx-ease-standard); }\n  .fx-questionnaire__bar > i[data-done] { background: var(--fx-bg-brand-solid); }\n  .fx-questionnaire__bar > i[data-current] { background: color-mix(in oklab, var(--fx-bg-brand-solid) 45%, var(--fx-bg-muted)); }\n  .fx-questionnaire__form { display: grid; gap: var(--fx-space-4); }\n  .fx-questionnaire__step { display: grid; gap: var(--fx-space-3); margin: 0; padding: 0; border: 0; min-inline-size: 0; }\n  .fx-questionnaire__step[hidden] { display: none; }\n  .fx-questionnaire__step:not([hidden]) { animation: fx-fade-in var(--fx-motion-base) var(--fx-ease-enter); }\n  .fx-questionnaire__q { float: left; inline-size: 100%; padding: 0; font-size: var(--fx-font-size-md); font-weight: var(--fx-font-weight-semibold); }\n  .fx-questionnaire__q + * { clear: left; }\n  .fx-questionnaire__hint { margin: 0; color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); }\n  .fx-questionnaire__options { display: grid; gap: var(--fx-space-2); }\n  .fx-questionnaire__option { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 var(--fx-space-3); align-items: center; padding: var(--fx-space-3); border: var(--fx-border-width-default) solid var(--fx-border-color-default); border-radius: var(--fx-radius-control); background: var(--fx-bg-surface); cursor: pointer; transition: border-color var(--fx-motion-fast) var(--fx-ease-standard), background-color var(--fx-motion-fast) var(--fx-ease-standard), scale var(--fx-motion-instant) var(--fx-ease-standard); }\n  .fx-questionnaire__option > input[type=\"radio\"], .fx-questionnaire__option > input[type=\"checkbox\"] { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: inherit; }\n  .fx-questionnaire__option:hover { border-color: var(--fx-border-color-strong); background: var(--fx-bg-subtle); }\n  .fx-questionnaire__option:active { scale: var(--fx-motion-press); }\n  .fx-questionnaire__option:has(> input:is([type=\"radio\"], [type=\"checkbox\"]):focus-visible) { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); }\n  .fx-questionnaire__option:has(> input:checked) { border-color: var(--fx-bg-brand-solid); background: var(--fx-bg-brand-subtle); }\n  \n  .fx-questionnaire__key { display: grid; place-items: center; inline-size: var(--fx-control-h-sm); block-size: var(--fx-control-h-sm); border: var(--fx-border-width-default) solid var(--fx-border-color-strong); border-radius: var(--fx-radius-control); color: var(--fx-text-secondary); font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-semibold); font-variant-numeric: tabular-nums; }\n  .fx-questionnaire__option:has(> .fx-questionnaire__desc) .fx-questionnaire__key { grid-row: span 2; }\n  .fx-questionnaire__option:has(> input[type=\"radio\"]) .fx-questionnaire__key { border-radius: var(--fx-radius-circle); }\n  .fx-questionnaire__option:has(> input:checked) .fx-questionnaire__key { border-color: var(--fx-bg-brand-solid); background: var(--fx-bg-brand-solid); color: transparent; position: relative; }\n  .fx-questionnaire__option:has(> input:checked) .fx-questionnaire__key::after { content: \"✓\"; position: absolute; color: var(--fx-text-on-brand); }\n  .fx-questionnaire__label { font-size: var(--fx-font-size-sm); font-weight: var(--fx-font-weight-medium); }\n  .fx-questionnaire__desc { grid-column: 2; color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); }\n  .fx-questionnaire__other { grid-column: 2; position: relative; z-index: 1; margin-block-start: var(--fx-space-2); }\n  .fx-questionnaire__option:not(:has(> input:checked)) .fx-questionnaire__other { display: none; }\n  .fx-questionnaire__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--fx-space-2); }\n  .fx-questionnaire__actions > [data-q=\"skip\"] { margin-inline-end: auto; }\n  .fx-questionnaire__actions [hidden] { display: none; }\n  .fx-questionnaire__kbd { color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); }\n  .fx-questionnaire__summary { display: grid; gap: var(--fx-space-2); margin: 0; }\n  .fx-questionnaire__summary[hidden] { display: none; }\n  .fx-questionnaire__summary > dt { color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); }\n  .fx-questionnaire__summary > dd { margin: 0 0 var(--fx-space-2); font-size: var(--fx-font-size-sm); font-weight: var(--fx-font-weight-medium); }\n  .fx-questionnaire__summary > dd[data-skipped] { color: var(--fx-text-tertiary); font-style: italic; font-weight: var(--fx-font-weight-regular); }\n  .fx-questionnaire[data-state=\"done\"] .fx-questionnaire__form { display: none; }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div class=\"fx-questionnaire\" data-fx-questionnaire aria-label=\"Hisobot uçun savollar\">\n  <div class=\"fx-questionnaire__head\"><span class=\"fx-questionnaire__agent\"><span class=\"fx-avatar\" data-size=\"sm\" data-color=\"purple\" aria-hidden=\"true\">AI</span>Yordamçi hisobot tayyorlaşdan oldin söraydi</span><span class=\"fx-questionnaire__progress\" aria-live=\"polite\"></span></div>\n  <form class=\"fx-questionnaire__form\">\n    <fieldset class=\"fx-questionnaire__step\"><legend class=\"fx-questionnaire__q\">Hisobot qaysi davr uçun kerak?</legend><p class=\"fx-questionnaire__hint\">Bittasini tanlang</p><div class=\"fx-questionnaire__options\"><label class=\"fx-questionnaire__option\"><input type=\"radio\" name=\"davr\" value=\"oy\"><span class=\"fx-questionnaire__key\" aria-hidden=\"true\">1</span><span class=\"fx-questionnaire__label\">Şu oy</span><span class=\"fx-questionnaire__desc\">1–18 oktabr</span></label><label class=\"fx-questionnaire__option\"><input type=\"radio\" name=\"davr\" value=\"chorak\"><span class=\"fx-questionnaire__key\" aria-hidden=\"true\">2</span><span class=\"fx-questionnaire__label\">Joriy çorak</span><span class=\"fx-questionnaire__desc\">Iyul – sentabr</span></label><label class=\"fx-questionnaire__option\"><input type=\"radio\" name=\"davr\" value=\"yil\"><span class=\"fx-questionnaire__key\" aria-hidden=\"true\">3</span><span class=\"fx-questionnaire__label\">2026 yil boşidan</span></label><label class=\"fx-questionnaire__option\" data-other><input type=\"radio\" name=\"davr\" value=\"boshqa\"><span class=\"fx-questionnaire__key\" aria-hidden=\"true\">4</span><span class=\"fx-questionnaire__label\">Boşqa davr</span><input class=\"fx-input fx-questionnaire__other\" data-size=\"sm\" aria-label=\"Boşqa javob\" placeholder=\"Özingiz yozing\"></label></div></fieldset>\n    <fieldset class=\"fx-questionnaire__step\" hidden><legend class=\"fx-questionnaire__q\">Qaysi kesimlarda körsatay?</legend><p class=\"fx-questionnaire__hint\">Bir neçtasini tanlaş mumkin</p><div class=\"fx-questionnaire__options\"><label class=\"fx-questionnaire__option\"><input type=\"checkbox\" name=\"kesim\" value=\"menejer\"><span class=\"fx-questionnaire__key\" aria-hidden=\"true\">1</span><span class=\"fx-questionnaire__label\">Menejerlar böyiça</span></label><label class=\"fx-questionnaire__option\"><input type=\"checkbox\" name=\"kesim\" value=\"manba\"><span class=\"fx-questionnaire__key\" aria-hidden=\"true\">2</span><span class=\"fx-questionnaire__label\">Mijoz manbai</span><span class=\"fx-questionnaire__desc\">Sayt, Telegram, Instagram, tavsiya</span></label><label class=\"fx-questionnaire__option\"><input type=\"checkbox\" name=\"kesim\" value=\"filial\"><span class=\"fx-questionnaire__key\" aria-hidden=\"true\">3</span><span class=\"fx-questionnaire__label\">Filiallar böyiça</span></label><label class=\"fx-questionnaire__option\"><input type=\"checkbox\" name=\"kesim\" value=\"mahsulot\"><span class=\"fx-questionnaire__key\" aria-hidden=\"true\">4</span><span class=\"fx-questionnaire__label\">Mahsulot turlari</span></label></div></fieldset>\n    <fieldset class=\"fx-questionnaire__step\" data-optional hidden><legend class=\"fx-questionnaire__q\">Natijani qanday körinişda beray?</legend><p class=\"fx-questionnaire__hint\">Ixtiyoriy — tanlamasangiz, qisqa xulosa</p><div class=\"fx-questionnaire__options\"><label class=\"fx-questionnaire__option\"><input type=\"radio\" name=\"format\" value=\"jadval\"><span class=\"fx-questionnaire__key\" aria-hidden=\"true\">1</span><span class=\"fx-questionnaire__label\">Jadval (Excel)</span></label><label class=\"fx-questionnaire__option\"><input type=\"radio\" name=\"format\" value=\"grafik\"><span class=\"fx-questionnaire__key\" aria-hidden=\"true\">2</span><span class=\"fx-questionnaire__label\">Grafiklar bilan PDF</span></label><label class=\"fx-questionnaire__option\"><input type=\"radio\" name=\"format\" value=\"chat\"><span class=\"fx-questionnaire__key\" aria-hidden=\"true\">3</span><span class=\"fx-questionnaire__label\">Şu yerda qisqa xulosa</span></label></div></fieldset>\n    <div class=\"fx-questionnaire__actions\"><button class=\"fx-btn\" type=\"button\" data-variant=\"ghost\" data-size=\"sm\" data-q=\"skip\">Ötkazib yuboriş</button><span class=\"fx-questionnaire__kbd\">1–4 tugmalari bilan tanlang</span><button class=\"fx-btn\" type=\"button\" data-size=\"sm\" data-q=\"back\">Orqaga</button><button class=\"fx-btn\" type=\"submit\" data-variant=\"primary\" data-size=\"sm\" data-q=\"next\">Keyingi</button></div>\n  </form>\n  <dl class=\"fx-questionnaire__summary\" hidden></dl>\n</div>",
+    "dont": [
+      "Hamma savolni birdaniga uzun forma qilib bermang — agent bittadan söraydi, foydalanuvçi suhbatdan çiqmaydi.",
+      "«Boşqa» variantisiz yopiq röyxat bermang — AI taxmini notöğri bölişi mumkin.",
+      "Majburiy bölmagan savolda «Keyingi»ni öçirib qöymang — data-optional qöying."
+    ],
+    "a11y": "Har savol fieldset + legend; variantlar native radio/checkbox (strelkalar, Space). Raqam belgisi aria-hidden, tanlanganda ✓ (şakl). Jarayon matni aria-live («2 / 3»), savol almaşganda fokus birinçi (yoki tanlangan) variantga ötadi; oxirida fokus xulosaga.",
+    "qisqa": "Agent vazifani aniqlaş uçun savollarni bittadan beradi va yakunda javoblarni körsatadi.",
+    "category": "input",
+    "layer": "compound",
+    "implementation": "css+js",
+    "whenToUse": [
+      "AI yordamçi vazifani bajarişdan oldin 2–5 ta aniqlaştiruvçi savol bersa.",
+      "Çat içidagi qisqa sörovnoma yoki onboarding savollari."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Köp maydonli, ma'lumot kiritiladigan forma",
+        "use": "wizard"
+      },
+      {
+        "text": "Agentning bitta amalini tasdiqlaş",
+        "use": "approval"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-questionnaire",
+        "required": true
+      },
+      {
+        "part": "head",
+        "selector": ".fx-questionnaire__head"
+      },
+      {
+        "part": "agent",
+        "selector": ".fx-questionnaire__agent"
+      },
+      {
+        "part": "progress",
+        "selector": ".fx-questionnaire__progress"
+      },
+      {
+        "part": "bar",
+        "selector": ".fx-questionnaire__bar"
+      },
+      {
+        "part": "form",
+        "selector": ".fx-questionnaire__form",
+        "required": true
+      },
+      {
+        "part": "step",
+        "selector": ".fx-questionnaire__step",
+        "required": true
+      },
+      {
+        "part": "question",
+        "selector": ".fx-questionnaire__q",
+        "required": true
+      },
+      {
+        "part": "hint",
+        "selector": ".fx-questionnaire__hint"
+      },
+      {
+        "part": "options",
+        "selector": ".fx-questionnaire__options"
+      },
+      {
+        "part": "option",
+        "selector": ".fx-questionnaire__option",
+        "required": true
+      },
+      {
+        "part": "key",
+        "selector": ".fx-questionnaire__key"
+      },
+      {
+        "part": "label",
+        "selector": ".fx-questionnaire__label"
+      },
+      {
+        "part": "desc",
+        "selector": ".fx-questionnaire__desc"
+      },
+      {
+        "part": "other",
+        "selector": ".fx-questionnaire__other"
+      },
+      {
+        "part": "actions",
+        "selector": ".fx-questionnaire__actions"
+      },
+      {
+        "part": "kbd",
+        "selector": ".fx-questionnaire__kbd"
+      },
+      {
+        "part": "summary",
+        "selector": ".fx-questionnaire__summary"
+      }
+    ],
+    "options": {
+      "state": {
+        "attr": "data-state",
+        "default": "—",
+        "selector": ".fx-questionnaire",
+        "values": [
+          {
+            "value": "done",
+            "note": "Javoblar yuborildi — xulosa körinadi (xulq qöyadi)"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "checked",
+        "trigger": "interaction",
+        "selector": ":has(> input:checked)"
+      },
+      {
+        "name": "done",
+        "trigger": "attribute",
+        "selector": "[data-state=\"done\"]"
+      }
+    ],
+    "accessibility": {
+      "apg": "radio",
+      "role": "group",
+      "keyboard": [
+        {
+          "keys": "1–9",
+          "action": "Şu raqamli variantni tanlaydi (köp tanlovda — almaştiradi)"
+        },
+        {
+          "keys": "← → ↑ ↓",
+          "action": "Variantlar orasida (native radio)"
+        },
+        {
+          "keys": "Space",
+          "action": "Fokusdagi variantni belgilaydi"
+        },
+        {
+          "keys": "Enter",
+          "action": "Keyingi savol / yuboriş"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-brand-solid",
+      "--fx-bg-brand-subtle",
+      "--fx-bg-muted",
+      "--fx-bg-subtle",
+      "--fx-bg-surface",
+      "--fx-border-color-default",
+      "--fx-border-color-focus",
+      "--fx-border-color-strong",
+      "--fx-border-color-surface",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-control-h-sm",
+      "--fx-dialog-width",
+      "--fx-ease-enter",
+      "--fx-ease-standard",
+      "--fx-font-size-md",
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-font-weight-medium",
+      "--fx-font-weight-regular",
+      "--fx-font-weight-semibold",
+      "--fx-motion-base",
+      "--fx-motion-fast",
+      "--fx-motion-instant",
+      "--fx-motion-press",
+      "--fx-radius-circle",
+      "--fx-radius-control",
+      "--fx-radius-surface",
+      "--fx-space-1",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-space-5",
+      "--fx-text-on-brand",
+      "--fx-text-primary",
+      "--fx-text-secondary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.28.0",
+    "updated": "0.28.0",
+    "changes": [
+      {
+        "version": "0.28.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "new",
+            "text": "AI savolnoma: raqamli variantlar, «Boşqa», köp tanlov, xulosa"
+          }
+        ]
+      }
+    ]
+  }
+}

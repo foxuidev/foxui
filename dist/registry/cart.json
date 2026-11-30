@@ -1,0 +1,208 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "cart",
+  "type": "registry:style",
+  "title": "Savat",
+  "description": "Marketplace savati: qatorlar (rasm, nom, variant, sotuvçi, miqdor, summa, olib taşlaş) va xulosa (mahsulotlar, çegirma, yetkaziş — çegaradan oşsa bepul, jami, «Rasmiylaştiriş»). Xulq summalarni özi hisoblaydi va «fx-cart-change» hodisasini beradi; haqiqiy summa serverda. Yon panel uçun data-variant=\"panel\" (fx-sheet içida).",
+  "files": [
+    {
+      "path": "foxui/cart.css",
+      "type": "registry:file",
+      "target": "foxui/cart.css",
+      "content": "@layer fx.components {\n  \n  .fx-cart { display: grid; grid-template-columns: minmax(0, 1fr) minmax(calc(var(--fx-space-12) * 6), calc(var(--fx-space-12) * 7)); gap: var(--fx-space-6); align-items: start; }\n  .fx-cart__items { display: grid; gap: var(--fx-space-3); margin: 0; padding: 0; list-style: none; }\n  .fx-cart__item { display: grid; grid-template-columns: calc(var(--fx-space-12) * 2) minmax(0, 1fr) auto auto auto; grid-template-areas: \"media info qty line del\"; align-items: center; gap: var(--fx-space-3) var(--fx-space-4); padding: var(--fx-space-3); border: var(--fx-border-width-default) solid var(--fx-border-color-surface); border-radius: var(--fx-radius-surface); background: var(--fx-bg-surface); }\n  .fx-cart__media { grid-area: media; display: block; aspect-ratio: 3 / 4; overflow: hidden; border-radius: var(--fx-radius-control); background: var(--fx-bg-muted); }\n  .fx-cart__media img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }\n  .fx-cart__info { grid-area: info; display: grid; gap: var(--fx-space-1); min-inline-size: 0; }\n  .fx-cart__title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; color: inherit; font-size: var(--fx-font-size-sm); font-weight: var(--fx-font-weight-medium); line-height: var(--fx-line-height-snug); text-decoration: none; }\n  a.fx-cart__title:hover { text-decoration: underline; }\n  .fx-cart__variant, .fx-cart__seller { color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); }\n  .fx-cart__item > .fx-number { grid-area: qty; }\n  .fx-cart__line { grid-area: line; min-inline-size: calc(var(--fx-space-12) * 2.25); font-variant-numeric: tabular-nums; font-weight: var(--fx-font-weight-semibold); text-align: end; white-space: nowrap; }\n  .fx-cart__remove { grid-area: del; }\n  .fx-cart__sum { position: sticky; inset-block-start: var(--fx-space-6); display: grid; gap: var(--fx-space-4); padding: var(--fx-space-5); border: var(--fx-border-width-default) solid var(--fx-border-color-surface); border-radius: var(--fx-radius-surface); background: var(--fx-bg-surface); }\n  .fx-cart__sum h2, .fx-cart__sum h3 { margin: 0; font-size: var(--fx-font-size-lg); }\n  .fx-cart__rows { display: grid; gap: var(--fx-space-2); margin: 0; }\n  .fx-cart__row { display: flex; justify-content: space-between; gap: var(--fx-space-3); font-size: var(--fx-font-size-sm); }\n  .fx-cart__row dt { color: var(--fx-text-secondary); }\n  .fx-cart__row dd { margin: 0; font-variant-numeric: tabular-nums; white-space: nowrap; }\n  .fx-cart__row dd[data-cart-discount] { color: var(--fx-fg-success); }\n  .fx-cart__total { display: flex; justify-content: space-between; align-items: baseline; gap: var(--fx-space-3); padding-block-start: var(--fx-space-3); border-block-start: var(--fx-border-width-default) solid var(--fx-border-color-default); font-weight: var(--fx-font-weight-semibold); }\n  .fx-cart__total b { font-size: var(--fx-font-size-xl); font-variant-numeric: tabular-nums; white-space: nowrap; }\n  .fx-cart__left { margin: 0; color: var(--fx-text-secondary); font-size: var(--fx-font-size-xs); }\n  .fx-cart__sum .fx-btn { inline-size: 100%; }\n  .fx-cart__empty { grid-column: 1 / -1; display: grid; justify-items: center; gap: var(--fx-space-3); padding: var(--fx-space-10) var(--fx-space-4); text-align: center; }\n  .fx-cart__empty:focus { outline: none; }\n  .fx-cart__empty p { margin: 0; color: var(--fx-text-secondary); }\n  .fx-cart [hidden] { display: none; }\n  \n  .fx-cart[data-variant=\"panel\"] { grid-template-columns: minmax(0, 1fr); gap: var(--fx-space-4); }\n  .fx-cart[data-variant=\"panel\"] .fx-cart__item { grid-template-columns: calc(var(--fx-space-12) * 1.5) minmax(0, 1fr) auto; grid-template-areas: \"media info del\" \"media qty line\"; }\n  .fx-cart[data-variant=\"panel\"] .fx-cart__sum { inset-block: auto 0; padding: var(--fx-space-4); }\n  @media (max-width: 839.98px) {\n    .fx-cart { grid-template-columns: minmax(0, 1fr); }\n    .fx-cart__sum { position: static; }\n  }\n  @media (max-width: 599.98px) {\n    .fx-cart__item { grid-template-columns: calc(var(--fx-space-12) * 1.5) minmax(0, 1fr) auto; grid-template-areas: \"media info del\" \"media qty line\"; gap: var(--fx-space-2) var(--fx-space-3); }\n    .fx-cart__line { min-inline-size: 0; }\n  }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<section class=\"fx-cart\" data-fx-cart data-delivery=\"25000\" data-free-from=\"500000\" aria-label=\"Savat\">\n  <ul class=\"fx-cart__items\">\n    <li class=\"fx-cart__item\" data-id=\"c1\" data-price=\"389000\" data-old=\"459000\">\n      <a class=\"fx-cart__media\" href=\"#c1\" tabindex=\"-1\" aria-hidden=\"true\"></a>\n      <div class=\"fx-cart__info\"><a class=\"fx-cart__title\" href=\"#c1\">Simsiz quloqçin, şovqinni bosadi</a><span class=\"fx-cart__variant\">Rang: qora</span><span class=\"fx-cart__seller\">Sotuvçi: Tech Bozor</span></div>\n      <span class=\"fx-number\" data-fx-number data-size=\"sm\"><button class=\"fx-number__step\" type=\"button\" data-step=\"-1\" aria-label=\"Kamaytiriş\">−</button><input class=\"fx-number__input\" type=\"number\" name=\"soni[c1]\" min=\"1\" max=\"10\" value=\"1\" inputmode=\"numeric\" aria-label=\"Miqdor: Simsiz quloqçin, şovqinni bosadi\"><button class=\"fx-number__step\" type=\"button\" data-step=\"1\" aria-label=\"Köpaytiriş\">+</button></span>\n      <b class=\"fx-cart__line\" data-cart-line></b>\n      <button class=\"fx-btn fx-cart__remove\" type=\"button\" data-variant=\"ghost\" data-shape=\"icon\" data-size=\"sm\" data-cart-remove aria-label=\"Olib taşlaş: Simsiz quloqçin, şovqinni bosadi\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-trash\"/></svg></button>\n    </li>\n    <li class=\"fx-cart__item\" data-id=\"c2\" data-price=\"129000\">\n      <a class=\"fx-cart__media\" href=\"#c2\" tabindex=\"-1\" aria-hidden=\"true\"></a>\n      <div class=\"fx-cart__info\"><a class=\"fx-cart__title\" href=\"#c2\">Paxta futbolka, oversize</a><span class=\"fx-cart__variant\">Rang: oq · Ölçam: L</span><span class=\"fx-cart__seller\">Sotuvçi: Tech Bozor</span></div>\n      <span class=\"fx-number\" data-fx-number data-size=\"sm\"><button class=\"fx-number__step\" type=\"button\" data-step=\"-1\" aria-label=\"Kamaytiriş\">−</button><input class=\"fx-number__input\" type=\"number\" name=\"soni[c2]\" min=\"1\" max=\"10\" value=\"2\" inputmode=\"numeric\" aria-label=\"Miqdor: Paxta futbolka, oversize\"><button class=\"fx-number__step\" type=\"button\" data-step=\"1\" aria-label=\"Köpaytiriş\">+</button></span>\n      <b class=\"fx-cart__line\" data-cart-line></b>\n      <button class=\"fx-btn fx-cart__remove\" type=\"button\" data-variant=\"ghost\" data-shape=\"icon\" data-size=\"sm\" data-cart-remove aria-label=\"Olib taşlaş: Paxta futbolka, oversize\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-trash\"/></svg></button>\n    </li>\n  </ul>\n  <div class=\"fx-cart__empty\" hidden tabindex=\"-1\"><p>Savat böş</p><a class=\"fx-btn\" href=\"#katalog\">Xaridni boşlaş</a></div>\n  <aside class=\"fx-cart__sum\" aria-label=\"Buyurtma xulosasi\">\n    <h3>Buyurtmangiz</h3>\n    <dl class=\"fx-cart__rows\">\n      <div class=\"fx-cart__row\"><dt>Mahsulotlar (<span data-cart-count></span>)</dt><dd data-cart-subtotal></dd></div>\n      <div class=\"fx-cart__row\"><dt>Çegirma</dt><dd data-cart-discount></dd></div>\n      <div class=\"fx-cart__row\"><dt>Yetkaziş</dt><dd data-cart-delivery></dd></div>\n    </dl>\n    <p class=\"fx-cart__left\" data-cart-left hidden></p>\n    <div class=\"fx-cart__total\"><span>Jami</span><b data-cart-total></b></div>\n    <a class=\"fx-btn\" data-variant=\"primary\" data-size=\"lg\" href=\"#checkout\">Rasmiylaştiriş</a>\n  </aside>\n  <p class=\"fx-sr-only\" aria-live=\"polite\" data-cart-live></p>\n</section>",
+    "dont": [
+      "Narx va summa — faqat körsatiş uçun: sahifadagi data-price'ni foydalanuvçi DevTools'da özgartira oladi. Bola loyiha narxni, çegirmani va jamini faqat serverdagi ma'lumotdan (baza) hisoblaydi — formadan yoki sahifadan kelgan narxga heç qaçon ishonmaydi.",
+      "Jami summani faqat brauzerda hisoblab, serverga ishonib yubormang — server narxni bazadan qayta hisoblaydi.",
+      "Olib taşlaşni tasdiq oynasi bilan çözmang — bitta bosiş, xabar ekran öqiydigan joyda; kerak bölsa toast'da «Qaytariş».",
+      "Yetkaziş narxini oxirgi qadamgaça yaşirmang — xulosada doim körinsin."
+    ],
+    "a11y": "Xulosa — <aside aria-label>, qatorlar <dl>. Miqdor maydonida aria-label mahsulot nomi bilan. Olib taşlaş tugmasi aria-label «Olib taşlaş: <nom>»; olib taşlangaç fokus keyingi qatorning tugmasiga (yoki böş holatga), [data-cart-live] xabar beradi.",
+    "qisqa": "Tanlangan mahsulotlar, ularning miqdori va buyurtmaning jami summasini körsatadi.",
+    "category": "data",
+    "layer": "pattern",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Internet dökon va marketplace savati — alohida sahifa yoki yon panel.",
+      "Buyurtma rasmiylaştirişdan oldingi xulosa."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Tölov ma'lumotlari va manzil formasi",
+        "use": "checkout"
+      },
+      {
+        "text": "Promo-kod kiritiş",
+        "use": "coupon"
+      },
+      {
+        "text": "Obuna tarifi hisobi",
+        "use": "billing"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-cart",
+        "required": true
+      },
+      {
+        "part": "items",
+        "selector": ".fx-cart__items",
+        "required": true
+      },
+      {
+        "part": "item",
+        "selector": ".fx-cart__item",
+        "required": true
+      },
+      {
+        "part": "media",
+        "selector": ".fx-cart__media"
+      },
+      {
+        "part": "info",
+        "selector": ".fx-cart__info"
+      },
+      {
+        "part": "title",
+        "selector": ".fx-cart__title",
+        "required": true
+      },
+      {
+        "part": "variant",
+        "selector": ".fx-cart__variant"
+      },
+      {
+        "part": "seller",
+        "selector": ".fx-cart__seller"
+      },
+      {
+        "part": "line",
+        "selector": ".fx-cart__line"
+      },
+      {
+        "part": "remove",
+        "selector": ".fx-cart__remove"
+      },
+      {
+        "part": "summary",
+        "selector": ".fx-cart__sum",
+        "required": true
+      },
+      {
+        "part": "rows",
+        "selector": ".fx-cart__rows"
+      },
+      {
+        "part": "row",
+        "selector": ".fx-cart__row"
+      },
+      {
+        "part": "left",
+        "selector": ".fx-cart__left"
+      },
+      {
+        "part": "total",
+        "selector": ".fx-cart__total",
+        "required": true
+      },
+      {
+        "part": "empty",
+        "selector": ".fx-cart__empty"
+      }
+    ],
+    "options": {
+      "variant": {
+        "attr": "data-variant",
+        "default": "page",
+        "values": [
+          {
+            "value": "page",
+            "note": "Sahifa: ikki ustun, xulosa yopişqoq"
+          },
+          {
+            "value": "panel",
+            "note": "Yon panel (fx-sheet): bir ustun"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "empty",
+        "trigger": "attribute",
+        "selector": ".fx-cart__empty:not([hidden])"
+      }
+    ],
+    "accessibility": {
+      "role": "region",
+      "keyboard": [
+        {
+          "keys": "↑ ↓ (miqdor)",
+          "action": "Miqdorni özgartiradi, summa qayta hisoblanadi"
+        },
+        {
+          "keys": "Enter / Space (×)",
+          "action": "Qatorni olib taşlaydi, fokus keyingisiga"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-muted",
+      "--fx-bg-surface",
+      "--fx-border-color-default",
+      "--fx-border-color-surface",
+      "--fx-border-width-default",
+      "--fx-fg-success",
+      "--fx-font-size-lg",
+      "--fx-font-size-sm",
+      "--fx-font-size-xl",
+      "--fx-font-size-xs",
+      "--fx-font-weight-medium",
+      "--fx-font-weight-semibold",
+      "--fx-line-height-snug",
+      "--fx-radius-control",
+      "--fx-radius-surface",
+      "--fx-space-1",
+      "--fx-space-10",
+      "--fx-space-12",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-space-5",
+      "--fx-space-6",
+      "--fx-text-secondary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.106.0",
+    "updated": "0.106.1",
+    "changes": [
+      {
+        "version": "0.106.1",
+        "date": "2026-10-29",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Savat summalari butun sonda hisoblanadi (float qöşiş xatosi yöq), minglar böş joy bilan — brauzer tiliga boğliq emas. Pasportda qizil qator: narx va jami faqat serverdagi ma'lumotdan, sahifadagi data-price'ga ishonilmaydi (Oqil)."
+          }
+        ]
+      },
+      {
+        "version": "0.106.0",
+        "date": "2026-10-29",
+        "items": [
+          {
+            "type": "new",
+            "text": "Savat fx-cart: qatorlar (miqdor, summa, olib taşlaş), xulosa — çegirma, yetkaziş (çegaradan oşsa bepul, qolgan summa), jami; summalar özi qayta hisoblanadi (fx-cart-change), olib taşlaşda fokus keyingi qatorga. Yon panel uçun data-variant=\"panel\"."
+          }
+        ]
+      }
+    ]
+  }
+}

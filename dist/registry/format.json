@@ -1,0 +1,151 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "format",
+  "type": "registry:style",
+  "title": "Formatlaş (fxFormat)",
+  "description": "Qiymatni özbekça körinişga keltiradigan yagona funksiya (4.23): son (1 250 000,5), pul («1 250 000 söm», USD/EUR/RUB), foiz («12 %»), bayt («1,2 MB»), birlik («3 dona»), ixçam son («1,3 mln», «12 ming»), sana («17 oktyabr 2026», «17.10.2026»), vaqt va nisbiy vaqt («5 daqiqa oldin», «keça»). Minglar — bölinmas böş joy, kasr — vergul, manfiy — «−». Brauzer ICU'siga tayanmaydi — hamma joyda bir xil. HTML'da data-fx-format (matnni yozadi, value/datetime özgarsa yangilaydi) yoki JS'da window.fxFormat(qiymat, tur, parametrlar).",
+  "files": [
+    {
+      "path": "foxui/format.css",
+      "type": "registry:file",
+      "target": "foxui/format.css",
+      "content": "@layer fx.components {\n  \n  .fx-format { white-space: nowrap; }\n  .fx-format:is([data-type=\"number\"], [data-type=\"compact\"], [data-type=\"currency\"], [data-type=\"percent\"], [data-type=\"bytes\"], [data-type=\"unit\"]),\n  .fx-format:not([data-type]) { font-variant-numeric: tabular-nums; }\n  .fx-format:is([data-type=\"date\"], [data-type=\"time\"], [data-type=\"datetime\"]) { font-variant-numeric: tabular-nums; }\n  .fx-format[data-type=\"relative\"] { color: var(--fx-text-tertiary); }\n  .fx-format[data-type=\"relative\"][title] { text-decoration: underline dotted; text-decoration-color: var(--fx-border-color-strong); text-underline-offset: 0.2em; cursor: help; }\n  \n  .fx-format[data-sign][data-trend=\"up\"] { color: var(--fx-fg-success); }\n  .fx-format[data-sign][data-trend=\"down\"] { color: var(--fx-fg-error); }\n  .fx-format[data-weight=\"bold\"] { font-weight: var(--fx-font-weight-bold); }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<dl class=\"fx-dl\">\n  <dt>Şartnoma summasi</dt><dd><data class=\"fx-format\" data-fx-format data-type=\"currency\" value=\"12500000\">12500000</data></dd>\n  <dt>Tölangan</dt><dd><data class=\"fx-format\" data-fx-format data-type=\"percent\" value=\"0.64\">0.64</data></dd>\n  <dt>Oylik ösiş</dt><dd><data class=\"fx-format\" data-fx-format data-type=\"percent\" data-sign value=\"0.034\">0.034</data></dd>\n  <dt>Biriktirilgan fayl</dt><dd><data class=\"fx-format\" data-fx-format data-type=\"bytes\" value=\"1258291\">1258291</data></dd>\n  <dt>Ombordagi qoldiq</dt><dd><data class=\"fx-format\" data-fx-format data-type=\"unit\" data-unit=\"dona\" value=\"1240\">1240</data></dd>\n  <dt>Yillik aylanma</dt><dd><data class=\"fx-format\" data-fx-format data-type=\"compact\" value=\"4380000000\">4380000000</data></dd>\n  <dt>Şartnoma sanasi</dt><dd><time class=\"fx-format\" data-fx-format data-type=\"date\" datetime=\"2026-10-17T10:00:00+05:00\">17.10.2026</time></dd>\n  <dt>Oxirgi faollik</dt><dd><time class=\"fx-format\" data-fx-format data-type=\"relative\" datetime=\"2026-10-18T09:30:00+05:00\">18.10.2026</time></dd>\n</dl>",
+    "dont": [
+      "Raqamni qölda toLocaleString() bilan formatlamang — brauzerlarda turliça çiqadi; fxFormat işlating.",
+      "Nisbiy vaqtni doimiy yangilanadigan joyda işlatmang — u bir marta yoziladi; jonli soat uçun reltime.",
+      "Foizni rang bilan yolğiz bildirmang — data-sign «+» / «−» belgisini ham yozadi."
+    ],
+    "a11y": "Asl qiymat value/datetime atributida qoladi (maşina öqiydi), körinadigan matn — özbekça. Sana va nisbiy vaqtda title'da töliq sana va vaqt. Raqamlar tabular — ustunda tekis.",
+    "qisqa": "Son, pul, sana va vaqt qiymatlarini özbekça öqilişiga mos körinişda beradi.",
+    "category": "display",
+    "layer": "primitive",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Jadval, karta, KPI'da pul, foiz, fayl hajmi, miqdor körsatiş.",
+      "Server xom son yuboradi — körinişni frontend bir xil qoidada beradi."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Pul kiritiş maydoni (yozayotganda formatlaş)",
+        "use": "number"
+      },
+      {
+        "text": "Har daqiqa yangilanadigan «5 daqiqa oldin»",
+        "use": "reltime"
+      },
+      {
+        "text": "Özgariş foizi strelka bilan",
+        "use": "delta"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-format",
+        "required": true
+      }
+    ],
+    "options": {
+      "type": {
+        "attr": "data-type",
+        "default": "number",
+        "values": [
+          {
+            "value": "number",
+            "note": "1 234,5"
+          },
+          {
+            "value": "currency",
+            "note": "data-currency: UZS (standart) · USD · EUR · RUB"
+          },
+          {
+            "value": "percent",
+            "note": "0.12 → 12 %; data-scale=\"100\" — qiymat allaqaçon foizda"
+          },
+          {
+            "value": "bytes",
+            "note": "1024 asos; data-base=\"1000\""
+          },
+          {
+            "value": "unit",
+            "note": "data-unit=\"dona\""
+          },
+          {
+            "value": "compact",
+            "note": "ming · mln · mlrd · trln"
+          },
+          {
+            "value": "date",
+            "note": "data-style: long (standart) · short · day"
+          },
+          {
+            "value": "time"
+          },
+          {
+            "value": "datetime"
+          },
+          {
+            "value": "relative",
+            "note": "data-style=\"auto\" — 7 kundan oşsa sana"
+          }
+        ]
+      },
+      "weight": {
+        "attr": "data-weight",
+        "default": "inherit",
+        "values": [
+          {
+            "value": "inherit"
+          },
+          {
+            "value": "bold",
+            "note": "KPI, narx"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "trend-up",
+        "trigger": "attribute",
+        "selector": "[data-sign][data-trend=\"up\"]"
+      },
+      {
+        "name": "trend-down",
+        "trigger": "attribute",
+        "selector": "[data-sign][data-trend=\"down\"]"
+      }
+    ],
+    "accessibility": {
+      "role": null,
+      "keyboard": []
+    },
+    "tokens": [
+      "--fx-border-color-strong",
+      "--fx-fg-error",
+      "--fx-fg-success",
+      "--fx-font-weight-bold",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.29.0",
+    "updated": "0.29.0",
+    "changes": [
+      {
+        "version": "0.29.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "new",
+            "text": "fxFormat (4.23): son, söm, foiz, bayt («1,2 MB»), birlik («3 dona»), ixçam son («1,3 mln»), sana va nisbiy vaqt — bitta funksiya, özbekça, brauzer ICU'siga tayanmaydi; HTML'da data-fx-format."
+          }
+        ]
+      }
+    ]
+  }
+}

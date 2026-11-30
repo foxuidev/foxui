@@ -1,0 +1,229 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sheet",
+  "type": "registry:style",
+  "title": "Yon varaq",
+  "description": "Ekran çetidan çiqadigan panel: qator tafsiloti, filtrlar, telefonda menyu. Native <dialog> (showModal) — fokus tuzoği va Esc brauzerda. Öngdan (standart) yoki pastdan. Kengaytma: data-side=start, data-size=sm|lg|xl|full, RTL yönalişga moslaşadi, data-mode=push (modalsiz, .show(), kontent siqiladi), .fx-sheet__grip. Töxtaş nuqtalari (4.153): pastki varaq data-detents=\"half full\" — yarim va töliq balandlikda töxtaydi; tutqiç (button) sudraladi, ↑ ↓ bilan almaşadi, pastga taşlansa yopiladi.",
+  "files": [
+    {
+      "path": "foxui/sheet.css",
+      "type": "registry:file",
+      "target": "foxui/sheet.css",
+      "content": "@layer fx.components {\n  \n  .fx-sheet {\n    --_w: min(100vw, calc(var(--fx-dialog-width) * 0.9));\n    position: fixed;\n    inset: 0 0 0 auto;\n    inline-size: var(--_w);\n    max-inline-size: 100vw;\n    block-size: 100dvh;\n    max-block-size: 100dvh;\n    margin: 0;\n    padding: 0;\n    border: 0;\n    border-start-start-radius: var(--fx-radius-overlay);\n    border-end-start-radius: var(--fx-radius-overlay);\n    background: var(--fx-bg-surface);\n    color: var(--fx-text-primary);\n    box-shadow: var(--fx-shadow-lg);\n  }\n  .fx-sheet[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }\n  \n  .fx-sheet { translate: 100% 0; transition: translate var(--fx-motion-exit-slow) var(--fx-ease-exit), display var(--fx-motion-exit-slow) allow-discrete, overlay var(--fx-motion-exit-slow) allow-discrete; }\n  .fx-sheet[open] { translate: 0 0; transition-duration: var(--fx-motion-slower); transition-timing-function: var(--fx-ease-sheet); }\n  @starting-style { .fx-sheet[open] { translate: 100% 0; } }\n  .fx-sheet::backdrop { opacity: 0; transition: opacity var(--fx-motion-exit-slow) var(--fx-ease-exit), display var(--fx-motion-exit-slow) allow-discrete, overlay var(--fx-motion-exit-slow) allow-discrete; }\n  .fx-sheet[open]::backdrop { opacity: 1; transition-duration: var(--fx-motion-slower); transition-timing-function: var(--fx-ease-enter); }\n  @starting-style { .fx-sheet[open]::backdrop { opacity: 0; } }\n\n  .fx-sheet::backdrop { background: color-mix(in oklab, var(--fx-bg-overlay) 40%, transparent); }\n  .fx-sheet__head { display: flex; align-items: center; gap: var(--fx-space-3); padding: var(--fx-space-5) var(--fx-space-6); border-block-end: var(--fx-border-width-default) solid var(--fx-border-color-default); }\n  .fx-sheet__title { margin: 0; margin-inline-end: auto; font-size: var(--fx-font-size-lg); font-weight: var(--fx-font-weight-semibold); }\n  .fx-sheet__body { overflow: auto; padding: var(--fx-space-6); }\n  .fx-sheet__foot { display: flex; justify-content: flex-end; gap: var(--fx-space-3); padding: var(--fx-space-4) var(--fx-space-6); border-block-start: var(--fx-border-width-default) solid var(--fx-border-color-default); }\n  .fx-sheet[data-side=\"bottom\"] { inset: auto 0 0; inline-size: 100vw; block-size: auto; max-block-size: 85dvh; border-radius: var(--fx-radius-overlay) var(--fx-radius-overlay) 0 0; }\n  .fx-sheet[data-side=\"bottom\"]:not([open]) { translate: 0 100%; }\n  @starting-style { .fx-sheet[data-side=\"bottom\"][open] { translate: 0 100%; } }\n  \n  @media (prefers-reduced-motion: reduce) { .fx-sheet:not([open]), .fx-sheet[data-side=\"bottom\"]:not([open]) { translate: 0 0; } @starting-style { .fx-sheet[open], .fx-sheet[data-side=\"bottom\"][open] { translate: 0 0; } } }\n  \n  .fx-sheet[data-size=\"sm\"] { --_w: min(100vw, calc(var(--fx-dialog-width) * 0.7)); }\n  .fx-sheet[data-size=\"lg\"] { --_w: min(100vw, calc(var(--fx-dialog-width) * 1.4)); }\n  .fx-sheet[data-size=\"xl\"] { --_w: min(100vw, calc(var(--fx-dialog-width) * 2)); }\n  .fx-sheet[data-size=\"full\"] { --_w: 100vw; border-radius: 0; }\n  \n  .fx-sheet[data-side=\"start\"]:dir(ltr), .fx-sheet:not([data-side=\"start\"], [data-side=\"bottom\"]):dir(rtl) { inset: 0 auto 0 0; border-top-left-radius: 0; border-bottom-left-radius: 0; border-top-right-radius: var(--fx-radius-overlay); border-bottom-right-radius: var(--fx-radius-overlay); }\n  .fx-sheet[data-side=\"start\"]:dir(ltr):not([open]), .fx-sheet:not([data-side=\"start\"], [data-side=\"bottom\"]):dir(rtl):not([open]) { translate: -100% 0; }\n  @starting-style { .fx-sheet[data-side=\"start\"]:dir(ltr)[open], .fx-sheet:not([data-side=\"start\"], [data-side=\"bottom\"]):dir(rtl)[open] { translate: -100% 0; } }\n  @media (prefers-reduced-motion: reduce) {\n    .fx-sheet[data-side=\"start\"]:dir(ltr):not([open]), .fx-sheet:not([data-side=\"start\"], [data-side=\"bottom\"]):dir(rtl):not([open]) { translate: 0 0; }\n    @starting-style { .fx-sheet[data-side=\"start\"]:dir(ltr)[open], .fx-sheet:not([data-side=\"start\"], [data-side=\"bottom\"]):dir(rtl)[open] { translate: 0 0; } }\n  }\n  \n  .fx-sheet[data-mode=\"push\"] { position: static; flex: none; inline-size: var(--_w); block-size: auto; max-block-size: none; align-self: stretch; translate: none; border-radius: 0; border-inline-start: var(--fx-border-width-default) solid var(--fx-border-color-default); box-shadow: none; transition: none; }\n  .fx-sheet[data-mode=\"push\"]:not([open]) { translate: none; }\n  .fx-sheet[data-mode=\"push\"]::backdrop { display: none; }\n  \n  .fx-sheet__grip { justify-self: center; inline-size: var(--fx-space-8); block-size: var(--fx-space-1); margin-block: var(--fx-space-2) 0; border-radius: var(--fx-radius-circle); background: var(--fx-border-color-strong); }\n  .fx-sheet[data-side=\"bottom\"] > .fx-sheet__grip { grid-row: 1; }\n  @media (forced-colors: active) { .fx-sheet { border: var(--fx-border-width-default) solid CanvasText; } }\n  \n  .fx-sheet[data-side=\"bottom\"][data-detents] { block-size: 92dvh; max-block-size: 92dvh; grid-template-rows: auto auto minmax(0, 1fr) auto; transition-property: translate, block-size, display, overlay; }\n  .fx-sheet[data-side=\"bottom\"][data-detents][data-detent=\"half\"] { block-size: 50dvh; }\n  .fx-sheet[data-side=\"bottom\"][data-detents][data-detent=\"full\"] { block-size: 92dvh; }\n  .fx-sheet[data-side=\"bottom\"][data-detents][data-dragging] { transition: none; user-select: none; }\n  button.fx-sheet__grip { position: relative; padding: 0; border: 0; cursor: grab; touch-action: none; }\n  button.fx-sheet__grip::after { content: \"\"; position: absolute; inset: calc(var(--fx-space-3) * -1) calc(var(--fx-space-6) * -1); }\n  button.fx-sheet__grip:hover { background: var(--fx-text-tertiary); }\n  button.fx-sheet__grip:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-space-1); }\n  .fx-sheet[data-dragging] button.fx-sheet__grip { cursor: grabbing; }\n  .fx-sheet[data-side=\"bottom\"][data-detents] > .fx-sheet__head { touch-action: none; }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<button class=\"fx-btn\" commandfor=\"s1\" command=\"show-modal\">Tafsilot</button>\n<dialog class=\"fx-sheet\" id=\"s1\" aria-labelledby=\"s1t\">\n  <div class=\"fx-sheet__head\"><h2 class=\"fx-sheet__title\" id=\"s1t\">Ariza №128</h2><form method=\"dialog\"><button class=\"fx-close\" aria-label=\"Yopiş\"></button></form></div>\n  <div class=\"fx-sheet__body\"><p>Ism, telefon, xabar va holat şu yerda.</p></div>\n  <form method=\"dialog\" class=\"fx-sheet__foot\"><button class=\"fx-btn\">Yopiş</button><button class=\"fx-btn\" data-variant=\"primary\">Saqlaş</button></form>\n</dialog>\n<dialog class=\"fx-sheet\" data-side=\"start\" data-size=\"sm\" aria-labelledby=\"sh-b2\"><div class=\"fx-sheet__head\"><h2 class=\"fx-sheet__title\" id=\"sh-b2\">Filtrlar</h2></div><div class=\"fx-sheet__body\">Çap tomondan çiqadi.</div></dialog>\n<!-- Toʻxtash nuqtalari (4.153) -->\n<button class=\"fx-btn\" commandfor=\"sh-det\" command=\"show-modal\">Buyurtma tafsiloti</button>\n<dialog class=\"fx-sheet\" id=\"sh-det\" data-side=\"bottom\" data-detents=\"half full\" data-fx-sheet aria-labelledby=\"sh-det-t\">\n  <button class=\"fx-sheet__grip\" type=\"button\" aria-label=\"Varaq balandligi\"></button>\n  <div class=\"fx-sheet__head\"><h2 class=\"fx-sheet__title\" id=\"sh-det-t\">Buyurtma №214</h2><form method=\"dialog\"><button class=\"fx-close\" aria-label=\"Yopiş\"></button></form></div>\n  <div class=\"fx-sheet__body\"><p>Mijoz: Aziz Karimov · 3 ta mahsulot · 1 200 000 söm. Yuqoriga torting — töliq tafsilot, pastga — yopiş.</p></div>\n</dialog>",
+    "dont": [
+      "Varaq içida yana varaq oçmang."
+    ],
+    "a11y": "aria-labelledby → sarlavha; yopiş tugmasida aria-label. Yopilganda fokus oçgan tugmaga qaytadi (brauzer).",
+    "qisqa": "Tafsilot, filtr yoki menyuni körsatiş uçun ekran çetidan panel oçadi.",
+    "category": "overlay",
+    "layer": "compound",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Röyxatdan çiqmasdan tafsilot köriş yoki tahrirlaş; telefonda filtr va menyu."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Qisqa tasdiq",
+        "use": "dialog"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-sheet",
+        "required": true
+      },
+      {
+        "part": "head",
+        "selector": ".fx-sheet__head"
+      },
+      {
+        "part": "title",
+        "selector": ".fx-sheet__title",
+        "required": true
+      },
+      {
+        "part": "body",
+        "selector": ".fx-sheet__body"
+      },
+      {
+        "part": "foot",
+        "selector": ".fx-sheet__foot"
+      },
+      {
+        "part": "grip",
+        "selector": ".fx-sheet__grip"
+      },
+      {
+        "part": "grip-button",
+        "selector": "button.fx-sheet__grip"
+      }
+    ],
+    "options": {
+      "side": {
+        "attr": "data-side",
+        "default": "end",
+        "values": [
+          {
+            "value": "end"
+          },
+          {
+            "value": "bottom"
+          },
+          {
+            "value": "start"
+          }
+        ]
+      },
+      "size": {
+        "attr": "data-size",
+        "default": null,
+        "values": [
+          {
+            "value": "sm"
+          },
+          {
+            "value": "lg"
+          },
+          {
+            "value": "xl"
+          },
+          {
+            "value": "full"
+          }
+        ]
+      },
+      "mode": {
+        "attr": "data-mode",
+        "default": null,
+        "values": [
+          {
+            "value": "push"
+          }
+        ]
+      },
+      "detents": {
+        "attr": "data-detents",
+        "default": null,
+        "values": [
+          {
+            "value": "half full",
+            "selector": "[data-detents]",
+            "note": "faqat data-side=\"bottom\" bilan; data-fx-sheet"
+          }
+        ]
+      },
+      "detent": {
+        "attr": "data-detent",
+        "default": "half",
+        "values": [
+          {
+            "value": "half"
+          },
+          {
+            "value": "full"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "open",
+        "trigger": "attribute",
+        "selector": "[open]"
+      },
+      {
+        "name": "dragging",
+        "trigger": "interaction",
+        "selector": "[data-dragging]"
+      }
+    ],
+    "accessibility": {
+      "apg": "dialog-modal",
+      "role": "dialog",
+      "keyboard": [
+        {
+          "keys": "Esc",
+          "action": "Yopadi"
+        },
+        {
+          "keys": "Tab",
+          "action": "Fokus varaq içida aylanadi"
+        },
+        {
+          "keys": "↑ ↓ (tutqichda)",
+          "action": "Töxtaş nuqtasini özgartiradi; eng kiçigidan ↓ — yopadi"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-overlay",
+      "--fx-bg-surface",
+      "--fx-border-color-default",
+      "--fx-border-color-focus",
+      "--fx-border-color-strong",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-dialog-width",
+      "--fx-ease-enter",
+      "--fx-ease-exit",
+      "--fx-ease-sheet",
+      "--fx-font-size-lg",
+      "--fx-font-weight-semibold",
+      "--fx-motion-exit-slow",
+      "--fx-motion-slower",
+      "--fx-radius-circle",
+      "--fx-radius-overlay",
+      "--fx-shadow-lg",
+      "--fx-space-1",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-space-5",
+      "--fx-space-6",
+      "--fx-space-8",
+      "--fx-text-primary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.11.0",
+    "updated": "0.99.13",
+    "changes": [
+      {
+        "version": "0.99.13",
+        "date": "2026-10-28",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Sheet namunalarida yopiş — fx-close (avval oddiy ghost tugma edi)."
+          }
+        ]
+      },
+      {
+        "version": "0.28.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Pastki varaq: yarim/töliq töxtaş nuqtalari, tutqiçni sudraş va klaviatura"
+          }
+        ]
+      },
+      {
+        "version": "0.11.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Yon varaq (drawer) — native dialog, öngdan yoki pastdan, fokus tuzoği brauzerda"
+          }
+        ]
+      }
+    ]
+  }
+}

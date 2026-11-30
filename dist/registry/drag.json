@@ -1,0 +1,165 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "drag",
+  "type": "registry:style",
+  "title": "Prujinali sudraş",
+  "description": "Elementni barmoq yoki siçqonça bilan suriş: sudralayotganda körsatkiçga yopişadi va biroz kötariladi, qöyib yuborilganda tezligi bilan biroz davom etadi (inersiya) va prujina bilan joyiga qaytadi. data-release=\"dismiss\" — eni 40 %idan uzoq yoki tez surilsa, element şu tomonga uçib ketadi va yopiladi (swipe bilan yopiş: bildirişnoma, karta, varaq); çegaradan ötganda element xiralaşib ogohlantiradi. data-axis — x (standart), y yoki both. Hodisalar: fx-drag-dismiss (bekor qilsa böladi), fx-drag-dismissed, fx-drag-return. Qaytariladigan elementda rezina qarşilik bor. Harakat kamaytirilsa — inersiya va prujina yöq.",
+  "files": [
+    {
+      "path": "foxui/drag.css",
+      "type": "registry:file",
+      "target": "foxui/drag.css",
+      "content": "@layer fx.components {\n  \n  [data-fx-drag] {\n    --fx-drag-x: 0px;\n    --fx-drag-y: 0px;\n    translate: var(--fx-drag-x) var(--fx-drag-y);\n    touch-action: pan-y;\n    user-select: none;\n    -webkit-user-select: none;\n    cursor: grab;\n    transition: translate var(--fx-motion-slow) var(--fx-ease-bounce), opacity var(--fx-motion-base) var(--fx-ease-standard), scale var(--fx-motion-fast) var(--fx-ease-standard), box-shadow var(--fx-motion-fast) var(--fx-ease-standard);\n  }\n  [data-fx-drag][data-axis=\"y\"] { touch-action: pan-x; }\n  [data-fx-drag][data-axis=\"both\"] { touch-action: none; }\n  [data-fx-drag]:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); }\n  \n  [data-fx-drag][data-dragging] { cursor: grabbing; transition: scale var(--fx-motion-fast) var(--fx-ease-standard), box-shadow var(--fx-motion-fast) var(--fx-ease-standard); scale: calc(1 + (1 - var(--fx-motion-press)) / 1.5); box-shadow: var(--fx-shadow-lg); }\n  \n  [data-fx-drag][data-phase=\"glide\"] { transition: translate var(--fx-motion-base) var(--fx-ease-enter); }\n  \n  [data-fx-drag][data-phase=\"dismiss\"] { opacity: 0; transition: translate var(--fx-motion-base) var(--fx-ease-exit), opacity var(--fx-motion-base) var(--fx-ease-exit); pointer-events: none; }\n  \n  [data-fx-drag][data-release=\"dismiss\"][data-armed] { opacity: 0.6; }\n  [data-fx-drag][data-spring=\"soft\"] { transition-timing-function: var(--fx-ease-spring); }\n  \n  .fx-drag-stack { display: grid; gap: var(--fx-space-3); margin: 0; padding: 0; list-style: none; overflow-x: clip; }\n  @media (forced-colors: active) { [data-fx-drag][data-dragging] { outline: var(--fx-border-width-focus) solid Highlight; } }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<p id=\"drag-hint\" class=\"fx-sr-only\">Çapga yoki öngga suring yoki Delete tugmasini bosing — bildirişnoma yopiladi.</p>\n<ul class=\"fx-drag-stack\" aria-label=\"Bildirişnomalar\" style=\"max-inline-size:26rem\">\n  <li class=\"fx-card\" data-fx-drag data-axis=\"x\" data-release=\"dismiss\" tabindex=\"0\" aria-describedby=\"drag-hint\" style=\"display:flex;align-items:start;gap:var(--fx-space-3)\">\n    <div style=\"flex:1;min-inline-size:0\"><h3 class=\"fx-card__title\">Yangi buyurtma #1042</h3><p class=\"fx-card__text\">Dilnoza Karimova · 1 250 000 söm · 2 daqiqa oldin</p></div>\n    <button type=\"button\" class=\"fx-btn\" data-variant=\"ghost\" data-shape=\"icon\" data-size=\"sm\" aria-label=\"Yopiş: Yangi buyurtma #1042\">✕</button>\n  </li>\n  <li class=\"fx-card\" data-fx-drag data-axis=\"x\" data-release=\"dismiss\" tabindex=\"0\" aria-describedby=\"drag-hint\" style=\"display:flex;align-items:start;gap:var(--fx-space-3)\">\n    <div style=\"flex:1;min-inline-size:0\"><h3 class=\"fx-card__title\">Tölov qabul qilindi</h3><p class=\"fx-card__text\">Payme · 480 000 söm · 15 daqiqa oldin</p></div>\n    <button type=\"button\" class=\"fx-btn\" data-variant=\"ghost\" data-shape=\"icon\" data-size=\"sm\" aria-label=\"Yopiş: Tölov qabul qilindi\">✕</button>\n  </li>\n  <li class=\"fx-card\" data-fx-drag data-axis=\"x\" data-release=\"dismiss\" tabindex=\"0\" aria-describedby=\"drag-hint\" style=\"display:flex;align-items:start;gap:var(--fx-space-3)\">\n    <div style=\"flex:1;min-inline-size:0\"><h3 class=\"fx-card__title\">Mijoz izoh qoldirdi</h3><p class=\"fx-card__text\">«Yetkazib beriş vaqtini özgartirsa böladimi?» · 1 soat oldin</p></div>\n    <button type=\"button\" class=\"fx-btn\" data-variant=\"ghost\" data-shape=\"icon\" data-size=\"sm\" aria-label=\"Yopiş: Mijoz izoh qoldirdi\">✕</button>\n  </li>\n</ul>\n<div class=\"fx-card\" data-fx-drag data-axis=\"both\" tabindex=\"0\" aria-label=\"Prujinali karta: suring va qöyib yuboring\" style=\"margin-block-start:var(--fx-space-6);max-inline-size:16rem;text-align:center\">\n  <p class=\"fx-card__title\">Meni suring</p>\n  <p class=\"fx-card__text\">Qöyib yuborsangiz — inersiya bilan davom etib, prujina bilan joyiga qaytadi.</p>\n</div>",
+    "dont": [
+      "Yopişni faqat swipe bilan qoldirmang — har kartada «Yopiş» tugmasi bölsin (klaviatura, ekran öquvçi, siçqonça).",
+      "Saralaş uçun işlatmang — tartib özgarsa sortable.",
+      "Sahifa vertikal aylanadigan joyda data-axis=\"y\" qöymang — scroll bilan töqnaşadi."
+    ],
+    "a11y": "Element tabindex=\"0\" bilan fokuslanadi; strelkalar uni turtib qöyadi (prujina bilan qaytadi), dismiss rejimida Delete yoki Backspace — yopadi. Yopiş usuli aria-describedby orqali aytiladi va har kartada alohida tugma bor. Içidagi tugma va havoladan sudraş boşlanmaydi. Sudraşdan keyingi «click» bekor qilinadi (tasodifiy oçiliş yöq). prefers-reduced-motion va data-fx-motion=\"none\"da inersiya yöq.",
+    "qisqa": "Elementni sudrab surişga imkon beradi. Qöyib yuborilganda u joyiga qaytadi yoki yopiladi.",
+    "category": "action",
+    "layer": "primitive",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Swipe bilan yopiladigan bildirişnoma, taklif yoki karta (mobil).",
+      "Landing sahifada «tirik» fizik karta — prujina his qilinsin."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Röyxat tartibini özgartiriş",
+        "use": "sortable"
+      },
+      {
+        "text": "Pastdan çiquvçi varaq (sheet) yopilişi",
+        "use": "sheet"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": "[data-fx-drag]",
+        "required": true
+      },
+      {
+        "part": "stack",
+        "selector": ".fx-drag-stack"
+      }
+    ],
+    "options": {
+      "axis": {
+        "attr": "data-axis",
+        "default": "x",
+        "values": [
+          {
+            "value": "x"
+          },
+          {
+            "value": "y"
+          },
+          {
+            "value": "both"
+          }
+        ]
+      },
+      "release": {
+        "attr": "data-release",
+        "default": "return",
+        "values": [
+          {
+            "value": "return",
+            "note": "prujina bilan joyiga qaytadi"
+          },
+          {
+            "value": "dismiss",
+            "note": "uzoq/tez surilsa yopiladi"
+          }
+        ]
+      },
+      "spring": {
+        "attr": "data-spring",
+        "default": "bounce",
+        "values": [
+          {
+            "value": "bounce",
+            "note": "sezilarli sakraş"
+          },
+          {
+            "value": "soft",
+            "note": "yumşoq prujina"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "dragging",
+        "trigger": "attribute",
+        "selector": "[data-dragging]"
+      },
+      {
+        "name": "armed",
+        "trigger": "attribute",
+        "selector": "[data-armed]"
+      },
+      {
+        "name": "glide",
+        "trigger": "attribute",
+        "selector": "[data-phase=\"glide\"]"
+      },
+      {
+        "name": "dismiss",
+        "trigger": "attribute",
+        "selector": "[data-phase=\"dismiss\"]"
+      }
+    ],
+    "accessibility": {
+      "keyboard": [
+        {
+          "keys": "← → ↑ ↓",
+          "action": "Elementni turtadi, prujina bilan qaytadi"
+        },
+        {
+          "keys": "Delete / Backspace",
+          "action": "dismiss rejimida — yopadi"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-border-color-focus",
+      "--fx-border-width-focus",
+      "--fx-drag-x",
+      "--fx-drag-y",
+      "--fx-ease-bounce",
+      "--fx-ease-enter",
+      "--fx-ease-exit",
+      "--fx-ease-spring",
+      "--fx-ease-standard",
+      "--fx-motion-base",
+      "--fx-motion-fast",
+      "--fx-motion-press",
+      "--fx-motion-slow",
+      "--fx-shadow-lg",
+      "--fx-space-3"
+    ],
+    "since": "0.29.0",
+    "updated": "0.29.0",
+    "changes": [
+      {
+        "version": "0.29.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "new",
+            "text": "Prujinali sudraş (4.34): inersiya va prujina bilan qaytiş, data-release=\"dismiss\" — swipe bilan yopiş (fx-drag-dismiss hodisasi), klaviaturada strelka va Delete."
+          }
+        ]
+      }
+    ]
+  }
+}

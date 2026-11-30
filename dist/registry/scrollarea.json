@@ -1,0 +1,218 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "scrollarea",
+  "type": "registry:style",
+  "title": "Aylanuvçi maydon",
+  "description": "Çegaralangan aylanuvçi maydon: kontent davom etayotgan çetda yumşoq söniş (data-fade-start/end xulq tomonidan qöyiladi) — «yana bor» işorasi. Vertikal (standart) yoki gorizontal (data-axis=\"x\"). Ingiçka çiziq; siğsa — söniş çiqmaydi. Progressiv xiralik (data-edge=\"blur\"): çetda söniş örniga kontent xiralaşib ostidan ötadi — vertikal maydonda; qöllanmasa oddiy söniş. Uşlab suriş (data-drag, 20.10 — Manbaa'dan): siçqonça bilan sudrab suriladi (5 px çegara, surilgandan keyingi bosiş bekor), çiziq yaşirin, çetdagi söniş qoladi; barmoq va klaviatura özgarmaydi. Sönişsiz (data-fade=\"none\", 21.10 — Manbaa/Ustoz): çetda kesilgan karta özi «davomi bor» deydi; uşlab suriladigan javon (data-drag) uçun standart. Içki çekinişli (padding) gorizontal qatorda scroll-padding-inline'ni şu padding qiymatiga teng bering — aks holda scroll-snap birinçi elementni surib qöyadi. Gorizontal çiziq (Ustoz 29.10): faqat surilayotganda körinadi, 2 soniya jimlikdan keyin yöqoladi (--fx-scroll-hide), joyi saqlanadi — foxui.js har qanday surilgan elementga data-fx-scrolling qöyadi; umumiy qoida _base.css'da (pre, fx-table-scroll, fx-gantt, fx-board, [data-fx-hscroll]), ölçagiç — test-ota SCROLLBAR-01.",
+  "files": [
+    {
+      "path": "foxui/scrollarea.css",
+      "type": "registry:file",
+      "target": "foxui/scrollarea.css",
+      "content": "@layer fx.components {\n  \n  .fx-scrollarea { --_fs: 0%; --_fe: 0%; --_fade: calc(var(--fx-space-8) + var(--fx-space-2)); overflow: auto; scrollbar-width: thin; overscroll-behavior: contain; mask-image: linear-gradient(to bottom, transparent 0, black var(--_fs), black calc(100% - var(--_fe)), transparent 100%); }\n  \n  \n  .fx-scrollarea[data-axis=\"x\"] { overflow-y: hidden; mask-image: none; overscroll-behavior: auto; overscroll-behavior-x: contain; }\n  .fx-scrollarea[data-axis=\"x\"][data-fade=\"auto\"] { mask-image: linear-gradient(to right, transparent 0, black var(--_fs), black calc(100% - var(--_fe)), transparent 100%); }\n  .fx-scrollarea[data-fade-start] { --_fs: var(--_fade); }\n  .fx-scrollarea[data-fade-end] { --_fe: var(--_fade); }\n  \n  .fx-scrollarea:is([data-fade=\"none\"], [data-drag]:not([data-fade])) { mask-image: none; }\n  .fx-scrollarea:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); }\n  \n  .fx-scrollarea[data-axis=\"x\"] { scrollbar-width: thin; scrollbar-color: transparent transparent; }\n  .fx-scrollarea[data-axis=\"x\"][data-fx-scrolling] { scrollbar-color: var(--fx-scrollbar-thumb) transparent; }\n  @supports not (scrollbar-color: auto) {\n    .fx-scrollarea[data-axis=\"x\"]::-webkit-scrollbar { block-size: var(--fx-space-2); background: transparent; }\n    .fx-scrollarea[data-axis=\"x\"]::-webkit-scrollbar-thumb { border-radius: var(--fx-radius-circle); background: transparent; }\n    .fx-scrollarea[data-axis=\"x\"][data-fx-scrolling]::-webkit-scrollbar-thumb { background: var(--fx-scrollbar-thumb); }\n  }\n  \n  .fx-scrollarea[data-drag] { cursor: grab; }\n  \n  .fx-scrollarea[data-dragging] { cursor: grabbing; scroll-snap-type: none !important; user-select: none; }\n  .fx-scrollarea[data-dragging] :is(a, img, button) { pointer-events: none; }\n  \n  @supports (backdrop-filter: blur(1px)) {\n    @media not (prefers-reduced-transparency: reduce) {\n      .fx-scrollarea[data-edge=\"blur\"]:not([data-axis=\"x\"]) { mask-image: none; }\n      .fx-scrollarea[data-edge=\"blur\"]:not([data-axis=\"x\"])::before,\n      .fx-scrollarea[data-edge=\"blur\"]:not([data-axis=\"x\"])::after {\n        content: \"\";\n        display: block;\n        position: sticky;\n        z-index: var(--fx-z-raised);\n        block-size: var(--_fade);\n        pointer-events: none;\n        backdrop-filter: blur(var(--fx-space-1));\n        opacity: 0;\n        transition: opacity var(--fx-motion-fast) var(--fx-ease-standard);\n      }\n      .fx-scrollarea[data-edge=\"blur\"]:not([data-axis=\"x\"])::before { inset-block-start: 0; margin-block-end: calc(var(--_fade) * -1); mask-image: linear-gradient(to bottom, black 20%, transparent); }\n      .fx-scrollarea[data-edge=\"blur\"]:not([data-axis=\"x\"])::after { inset-block-end: 0; margin-block-start: calc(var(--_fade) * -1); mask-image: linear-gradient(to top, black 20%, transparent); }\n      .fx-scrollarea[data-edge=\"blur\"][data-fade-start]::before,\n      .fx-scrollarea[data-edge=\"blur\"][data-fade-end]::after { opacity: 1; }\n    }\n  }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div class=\"fx-scrollarea\" data-fx-scrollarea aria-label=\"Oxirgi buyurtmalar\" role=\"region\" style=\"max-block-size: 9rem; max-inline-size: 22rem\">\n  <p>Buyurtma #1040 — yetkazib berilmoqda.</p>\n  <p>Buyurtma #1041 — tayyorlanmoqda.</p>\n  <p>Buyurtma #1042 — tölov kutilmoqda.</p>\n  <p>Buyurtma #1043 — yakunlandi.</p>\n  <p>Buyurtma #1044 — yetkazib berilmoqda.</p>\n  <p>Buyurtma #1045 — tayyorlanmoqda.</p>\n  <p>Buyurtma #1046 — tölov kutilmoqda.</p>\n  <p>Buyurtma #1047 — yakunlandi.</p>\n  <p>Buyurtma #1048 — yetkazib berilmoqda.</p>\n  <p>Buyurtma #1049 — tayyorlanmoqda.</p>\n</div>\n<div class=\"fx-scrollarea\" data-fx-scrollarea data-edge=\"blur\" aria-label=\"Bugungi vazifalar\" role=\"region\" style=\"max-block-size: 9rem; max-inline-size: 22rem; margin-block-start: var(--fx-space-4)\">\n  <p>09:00 — Jasur Qodirovga qönğiroq.</p>\n  <p>10:30 — «Baraka» MChJ bilan uçraşuv.</p>\n  <p>12:00 — Hisob-faktura yuboriş.</p>\n  <p>14:00 — Yangi mijozlar röyxatini tekşiriş.</p>\n  <p>15:30 — Ğolib Ergashevga taklif.</p>\n  <p>17:00 — Kunlik hisobot.</p>\n</div>",
+    "dont": [
+      "Maydonga balandlik/kenglik çegarasini bermasdan işlatmang — aylantiriş bölmaydi.",
+      "Sönişni yagona işora qilib qöymang: uzun röyxatda hisoblagiç ham yozing.",
+      "Gorizontal lentaga (chip, toifa, kartalar qatori) scroll-snap qöymang — qöyib yuborilganda qator orqaga tortib, «tormoz» bölib tuyuladi. Snap faqat bir surişda bitta slayd ötadigan joyda — fx-carousel (FX-SNAP-01)."
+    ],
+    "a11y": "Aylantiriladigan bölsa tabindex=0 (klaviatura ↑ ↓ bilan aylantiradi) va role=region + aria-label; söniş bezak, mazmun yaşirilmaydi.",
+    "qisqa": "Siğmagan mazmunni surib körişga imkon beradi. Xira çet mazmun davom etayotganini bildiradi.",
+    "category": "layout",
+    "layer": "primitive",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Çeklangan balandlikdagi röyxat, panel yoki jadval uzun bölib, qolgani borligini bildiriş kerak bölganda."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Butun sahifa aylantiriş",
+        "use": "layout"
+      },
+      {
+        "text": "Köp sahifali ma'lumot",
+        "use": "pagination"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-scrollarea",
+        "required": true
+      }
+    ],
+    "options": {
+      "axis": {
+        "attr": "data-axis",
+        "default": "y",
+        "values": [
+          {
+            "value": "y",
+            "selector": ".fx-scrollarea"
+          },
+          {
+            "value": "x"
+          }
+        ]
+      },
+      "edge": {
+        "attr": "data-edge",
+        "default": "fade",
+        "values": [
+          {
+            "value": "fade"
+          },
+          {
+            "value": "blur",
+            "note": "progressiv xiralik, faqat vertikal"
+          }
+        ]
+      },
+      "drag": {
+        "attr": "data-drag",
+        "default": "",
+        "values": [
+          {
+            "value": "true",
+            "selector": ".fx-scrollarea[data-drag]",
+            "description": "Siçqonça bilan uşlab suriş, çiziq yaşirin (gorizontal qatorlar, javonlar)"
+          }
+        ]
+      },
+      "fade": {
+        "attr": "data-fade",
+        "default": "auto",
+        "values": [
+          {
+            "value": "auto",
+            "note": "çetda söniş — faqat tik aylanişda standart; gorizontalda (data-axis=\"x\") faqat data-fade=\"auto\" bilan (Ustoz 21.10: gorizontal surişda söniş yöq)"
+          },
+          {
+            "value": "none",
+            "note": "sönişsiz — kesilib turgan karta özi davomi borligini bildiradi (Apple javonlari kabi); data-drag uçun standart"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "fade-start",
+        "trigger": "attribute",
+        "selector": "[data-fade-start]"
+      },
+      {
+        "name": "fade-end",
+        "trigger": "attribute",
+        "selector": "[data-fade-end]"
+      },
+      {
+        "name": "focus",
+        "trigger": "interaction",
+        "selector": ":focus-visible"
+      },
+      {
+        "name": "dragging",
+        "trigger": "attribute",
+        "selector": ".fx-scrollarea[data-dragging]"
+      }
+    ],
+    "accessibility": {
+      "role": "region",
+      "keyboard": [
+        {
+          "keys": "↑ ↓ / PageUp PageDown",
+          "action": "Aylantiradi (fokus maydonda)"
+        },
+        {
+          "keys": "← →",
+          "action": "Gorizontal maydonda aylantiradi"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-border-color-focus",
+      "--fx-border-width-focus",
+      "--fx-ease-standard",
+      "--fx-motion-fast",
+      "--fx-radius-circle",
+      "--fx-scrollbar-thumb",
+      "--fx-space-1",
+      "--fx-space-2",
+      "--fx-space-8",
+      "--fx-z-raised"
+    ],
+    "since": "0.24.0",
+    "updated": "0.101.1",
+    "changes": [
+      {
+        "version": "0.101.1",
+        "date": "2026-10-29",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Ota qoida (Ustoz): yonga suriladigan joylarda — kod bloki, jadval örami, gantt, doska, gorizontal fx-scrollarea — aylantiriş çiziği doim oçiq turmaydi: faqat surilayotganda körinadi, töxtagaç ~0,8 s da yöqoladi; joyi saqlanadi, sahifa sakramaydi. Siçqonça bilan tortib suriş (data-drag) avvalgidek. Körinişi özgaradi: sync qilgan loyihalarda bu joylarda çiziq yaşirinadi. Yangi gorizontal öram — data-fx-hscroll. Ota qoidalar ölçagiçida yangi qoida SCROLLBAR-01."
+          }
+        ]
+      },
+      {
+        "version": "0.62.1",
+        "date": "2026-10-21",
+        "items": [
+          {
+            "type": "new",
+            "text": "Aylanuvçi maydon: data-fade=\"none\" — çetda söniş yöq (kesilib turgan karta özi «davomi bor» deydi, Apple javonlari kabi); uşlab suriladigan javon (data-drag) uçun standart, kerak bölsa data-fade=\"auto\""
+          },
+          {
+            "type": "fixed",
+            "text": "Aylanuvçi maydon: scroll-snap va içki çekiniş birinçi elementni 1–2 px sursa ham çap çet bekorga sönmaydi (4 px çegara); pasportga «padding bölsa — scroll-padding-inline» qoidasi"
+          }
+        ]
+      },
+      {
+        "version": "0.56.2",
+        "date": "2026-10-20",
+        "items": [
+          {
+            "type": "fixed",
+            "text": "data-drag: sudraş paytida scroll-snap-type: none !important — bola loyihaning qatlamsiz scroll-snap qoidasi qatorni sakratmaydi (Fox MB)"
+          }
+        ]
+      },
+      {
+        "version": "0.56.0",
+        "date": "2026-10-20",
+        "items": [
+          {
+            "type": "new",
+            "text": "fx-scrollarea data-drag: siçqonça bilan uşlab suriş (5 px çegara, surilgandan keyingi bosiş bekor), aylantiriş çiziği yaşirin, çetdagi söniş qoladi; barmoq va klaviatura özgarmaydi — Manbaa javonlaridan (Ustoz: «hamma joyga rels qöyavermasdan»)"
+          }
+        ]
+      },
+      {
+        "version": "0.28.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Progressiv xiralik: çetda söniş örniga kontent xiralaşib ostidan ötadi (data-edge=\"blur\")"
+          }
+        ]
+      },
+      {
+        "version": "0.24.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Aylanuvçi maydon: çetlarda söniş"
+          }
+        ]
+      }
+    ]
+  }
+}

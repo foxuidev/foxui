@@ -1,0 +1,213 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "image",
+  "type": "registry:style",
+  "title": "Rasm",
+  "description": "Nisbati belgilangan rasm: yuklangunça xira joy (blur yoki kulrang), yuklanmasa zaxira holat («Rasm yuklanmadi»), ixtiyoriy imzo. Nisbat (CLS yöq) — data-ratio. Xulq ildizga data-state=\"loading|loaded|error\" qöyadi. Xira joy rasmi — ildizda --fx-image-blur: url(...).",
+  "files": [
+    {
+      "path": "foxui/image.css",
+      "type": "registry:file",
+      "target": "foxui/image.css",
+      "content": "@layer fx.components {\n  \n  .fx-image { --fx-image-blur: none; display: grid; gap: var(--fx-space-2); margin: 0; }\n  .fx-image__frame { position: relative; overflow: hidden; border-radius: var(--fx-radius-surface); background-color: var(--fx-bg-muted); background-image: var(--fx-image-blur); background-size: cover; background-position: center; }\n  .fx-image__frame > img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; transition: filter var(--fx-motion-slow) var(--fx-ease-standard), scale var(--fx-motion-slow) var(--fx-ease-standard), opacity var(--fx-motion-base) var(--fx-ease-standard); }\n  .fx-image[data-ratio=\"1/1\"] .fx-image__frame { aspect-ratio: 1 / 1; }\n  .fx-image[data-ratio=\"4/3\"] .fx-image__frame { aspect-ratio: 4 / 3; }\n  .fx-image[data-ratio=\"3/2\"] .fx-image__frame { aspect-ratio: 3 / 2; }\n  .fx-image[data-ratio=\"16/9\"] .fx-image__frame { aspect-ratio: 16 / 9; }\n  .fx-image[data-ratio=\"3/4\"] .fx-image__frame { aspect-ratio: 3 / 4; }\n  .fx-image[data-ratio=\"9/16\"] .fx-image__frame { aspect-ratio: 9 / 16; }\n  .fx-image[data-ratio=\"4/5\"] .fx-image__frame { aspect-ratio: 4 / 5; }\n  .fx-image[data-ratio=\"5/4\"] .fx-image__frame { aspect-ratio: 5 / 4; }\n  \n  .fx-image[data-size] { flex: none; inline-size: var(--_w); }\n  .fx-image[data-size=\"xs\"] { --_w: var(--fx-space-12); }\n  .fx-image[data-size=\"sm\"] { --_w: calc(var(--fx-space-12) * 1.5); }\n  .fx-image[data-size=\"md\"] { --_w: calc(var(--fx-space-12) * 3); }\n  .fx-image[data-size=\"xs\"] .fx-image__frame, .fx-image[data-size=\"sm\"] .fx-image__frame { border-radius: var(--fx-radius-control); }\n  .fx-image[data-size=\"xs\"] .fx-image__fallback, .fx-image[data-size=\"sm\"] .fx-image__fallback { padding: 0; font-size: 0; }\n  .fx-image[data-ratio] .fx-image__frame > img { position: absolute; inset: 0; }\n  .fx-image[data-fit=\"contain\"] .fx-image__frame > img { object-fit: contain; }\n  .fx-image[data-state=\"loading\"] .fx-image__frame > img { opacity: 0; }\n  .fx-image[data-placeholder=\"blur\"][data-state=\"loading\"] .fx-image__frame { filter: blur(calc(var(--fx-space-1) * 2)); scale: 1.04; }\n  .fx-image[data-placeholder=\"blur\"][data-state=\"loaded\"] .fx-image__frame { transition: filter var(--fx-motion-slow) var(--fx-ease-standard), scale var(--fx-motion-slow) var(--fx-ease-standard); }\n  .fx-image__fallback { display: none; position: absolute; inset: 0; place-content: center; justify-items: center; gap: var(--fx-space-2); padding: var(--fx-space-4); text-align: center; background: var(--fx-bg-muted); color: var(--fx-text-secondary); font-size: var(--fx-font-size-sm); }\n  .fx-image__fallback::before { content: \"\"; inline-size: var(--fx-size-icon-lg); block-size: var(--fx-size-icon-lg); background: currentColor; mask: center / contain no-repeat url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='4' width='18' height='16' rx='2' fill='none' stroke='black' stroke-width='1.6'/%3E%3Ccircle cx='9' cy='10' r='1.6' fill='black'/%3E%3Cpath d='M4 18l5-5 4 4 3-3 4 4' fill='none' stroke='black' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cpath d='M3 3l18 18' stroke='black' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E\"); }\n  .fx-image[data-state=\"error\"] .fx-image__fallback { display: grid; }\n  .fx-image[data-state=\"error\"] .fx-image__frame > img { visibility: hidden; }\n  .fx-image__caption { color: var(--fx-text-secondary); font-size: var(--fx-font-size-sm); line-height: 1.5; }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<figure class=\"fx-image\" data-ratio=\"16/9\" data-placeholder=\"blur\" data-fx-image style=\"max-inline-size: 28rem\">\n  <div class=\"fx-image__frame\">\n    <img src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20640%20400%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23e8875a%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23c2410c%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22640%22%20height%3D%22400%22%20fill%3D%22url(%23g)%22%2F%3E%3Ctext%20x%3D%22320%22%20y%3D%22214%22%20font-family%3D%22sans-serif%22%20font-size%3D%2244%22%20text-anchor%3D%22middle%22%20fill%3D%22white%22%3EBozor%3C%2Ftext%3E%3C%2Fsvg%3E\" alt=\"Çorsu bozoridagi yangi mevalar rastasi\" loading=\"lazy\">\n    <div class=\"fx-image__fallback\" role=\"img\" aria-label=\"Rasm yuklanmadi\">Rasm yuklanmadi</div>\n  </div>\n  <figcaption class=\"fx-image__caption\">Çorsu bozori, ertalabki savdo</figcaption>\n</figure>\n<figure class=\"fx-image\" data-ratio=\"4/3\" data-fx-image style=\"max-inline-size: 16rem\">\n  <div class=\"fx-image__frame\">\n    <img src=\"/yoq-rasm.jpg\" alt=\"Ombor içki körinişi\">\n    <div class=\"fx-image__fallback\">Rasm yuklanmadi</div>\n  </div>\n</figure>\n<div style=\"display: flex; align-items: center; gap: var(--fx-space-3)\">\n  <figure class=\"fx-image\" data-size=\"sm\" data-ratio=\"4/3\"><div class=\"fx-image__frame\"><img src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20640%20400%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23e8875a%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23c2410c%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22640%22%20height%3D%22400%22%20fill%3D%22url(%23g)%22%2F%3E%3Ctext%20x%3D%22320%22%20y%3D%22214%22%20font-family%3D%22sans-serif%22%20font-size%3D%2244%22%20text-anchor%3D%22middle%22%20fill%3D%22white%22%3EBozor%3C%2Ftext%3E%3C%2Fsvg%3E\" alt=\"Muqova\"></div></figure>\n  <span>Çorsu bozori — kiçik muqova (data-size=\"sm\", 4/3)</span>\n</div>",
+    "dont": [
+      "Alt matnni böş qoldirmang (bezak rasmida alt=\"\" böladi, mazmunli rasmda ta'rif).",
+      "Nisbatsiz rasm qöymang — yuklanganda sahifa sakramasin."
+    ],
+    "a11y": "Mazmunli rasmda alt şart; zaxira holat yozuv bilan (rangga tayanmaydi); imzo figcaption.",
+    "qisqa": "Rasm uçun oldindan joy ajratadi va u yuklanmasa, örnida xabar körsatadi.",
+    "category": "display",
+    "layer": "molecule",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Rasm sahifada joy egallaşi, yuklanişi sekin bölişi yoki yuklanmay qolişi mumkin bölganda."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Odam yoki guruh surati",
+        "use": "avatar"
+      },
+      {
+        "text": "Bir neçta rasm töri",
+        "use": "gallery"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-image",
+        "required": true
+      },
+      {
+        "part": "frame",
+        "selector": ".fx-image__frame",
+        "required": true
+      },
+      {
+        "part": "fallback",
+        "selector": ".fx-image__fallback"
+      },
+      {
+        "part": "caption",
+        "selector": ".fx-image__caption"
+      }
+    ],
+    "options": {
+      "ratio": {
+        "attr": "data-ratio",
+        "default": "auto",
+        "values": [
+          {
+            "value": "auto"
+          },
+          {
+            "value": "1/1"
+          },
+          {
+            "value": "4/3"
+          },
+          {
+            "value": "3/2"
+          },
+          {
+            "value": "16/9"
+          },
+          {
+            "value": "3/4"
+          },
+          {
+            "value": "9/16",
+            "note": "vertikal video muqovasi (reels)"
+          },
+          {
+            "value": "4/5",
+            "note": "portfolio va ijtimoiy tarmoq muqovasi (Fox RX 29.10)"
+          },
+          {
+            "value": "5/4"
+          }
+        ]
+      },
+      "placeholder": {
+        "attr": "data-placeholder",
+        "default": "none",
+        "values": [
+          {
+            "value": "none"
+          },
+          {
+            "value": "blur",
+            "note": "yuklangunça xira"
+          }
+        ]
+      },
+      "fit": {
+        "attr": "data-fit",
+        "default": "cover",
+        "values": [
+          {
+            "value": "cover"
+          },
+          {
+            "value": "contain"
+          }
+        ]
+      },
+      "size": {
+        "attr": "data-size",
+        "default": "auto",
+        "values": [
+          {
+            "value": "auto",
+            "note": "konteyner kengligida"
+          },
+          {
+            "value": "xs",
+            "note": "48 px — röyxatdagi logo"
+          },
+          {
+            "value": "sm",
+            "note": "72 px — qator muqovasi, formadagi kiçik köriniş"
+          },
+          {
+            "value": "md",
+            "note": "144 px — tahrir formasidagi muqova"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "loading",
+        "trigger": "attribute",
+        "selector": "[data-state=\"loading\"]"
+      },
+      {
+        "name": "loaded",
+        "trigger": "attribute",
+        "selector": "[data-state=\"loaded\"]"
+      },
+      {
+        "name": "error",
+        "trigger": "attribute",
+        "selector": "[data-state=\"error\"]"
+      }
+    ],
+    "cssProperties": [
+      {
+        "name": "--fx-image-blur",
+        "type": "<image>",
+        "note": "Xira joy: kiçik rasm url(...) — asosiy rasm yuklangunça fon"
+      }
+    ],
+    "accessibility": {
+      "role": "img",
+      "keyboard": []
+    },
+    "tokens": [
+      "--fx-bg-muted",
+      "--fx-ease-standard",
+      "--fx-font-size-sm",
+      "--fx-motion-base",
+      "--fx-motion-slow",
+      "--fx-radius-control",
+      "--fx-radius-surface",
+      "--fx-size-icon-lg",
+      "--fx-space-1",
+      "--fx-space-12",
+      "--fx-space-2",
+      "--fx-space-4",
+      "--fx-text-secondary"
+    ],
+    "since": "0.24.0",
+    "updated": "0.101.2",
+    "changes": [
+      {
+        "version": "0.101.2",
+        "date": "2026-10-29",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Rasm (fx-image) nisbatlari: 4/5 (portfolio va ijtimoiy tarmoq muqovasi) va 5/4."
+          }
+        ]
+      },
+      {
+        "version": "0.24.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Rasm: nisbat, blur xira joy, yuklanmasa zaxira holat, imzo"
+          }
+        ]
+      }
+    ]
+  }
+}

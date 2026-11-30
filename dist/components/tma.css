@@ -1,0 +1,13 @@
+@layer fx.components {
+  
+  :root[data-fx-tma-on] body {
+    padding-block-start: calc(var(--tg-safe-area-inset-top, 0px) + var(--tg-content-safe-area-inset-top, 0px));
+    padding-block-end: calc(var(--tg-safe-area-inset-bottom, 0px) + var(--tg-content-safe-area-inset-bottom, 0px) + var(--fx-space-4));
+    padding-inline: calc(var(--tg-safe-area-inset-left, 0px) + var(--tg-content-safe-area-inset-left, 0px)) calc(var(--tg-safe-area-inset-right, 0px) + var(--tg-content-safe-area-inset-right, 0px));
+    background: var(--fx-bg-page);
+    overscroll-behavior-y: contain;
+  }
+  :root[data-fx-tma-on] form[data-fx-tma-main] :is(button[type="submit"], button:not([type]), input[type="submit"]):not([data-fx-tma-qoldir]) { display: none; }
+  :root[data-fx-tma-on] [data-fx-tma-yashir] { display: none; }
+  :root:not([data-fx-tma-on]) [data-fx-tma-only] { display: none; }
+}

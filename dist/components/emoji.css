@@ -1,0 +1,4 @@
+@layer fx.components {
+  
+  .fx-emoji { display: inline-block; inline-size: 1.25em; block-size: 1.25em; margin-inline: 0.05em; vertical-align: -0.25em; object-fit: contain; }
+}

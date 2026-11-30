@@ -1,0 +1,155 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "print",
+  "type": "registry:style",
+  "title": "Bosma qatlami",
+  "description": "Çop etiş (Ctrl+P) uçun global qatlam (4.14): navigatsiya, tugmalar, toast va suzuvçi oynalar yaşirinadi, ilova karkasi bitta ustunga yoyiladi, soyalar öçadi, jadval sarlavhasi har betda takrorlanadi, qator va kartalar betda bölinmaydi. data-print bilan boşqariladi: hide · only (faqat bosmada) · break-before / break-after (yangi bet) · avoid · urls (taşqi havola manzili qavsda). .fx-print — bosmaga tayyor hujjat örami (hisob-faktura, dalolatnoma, hisobot): sarlavha, rekvizitlar, amallar (bosmada yaşirin) va yakun.",
+  "files": [
+    {
+      "path": "foxui/print.css",
+      "type": "registry:file",
+      "target": "foxui/print.css",
+      "content": "@layer fx.components {\n  \n  .fx-print { display: grid; gap: var(--fx-space-5); max-inline-size: calc(var(--fx-popover-width) * 2.4); margin-inline: auto; padding: var(--fx-space-8); border: var(--fx-border-width-default) solid var(--fx-border-color-surface); border-radius: var(--fx-radius-surface); background: var(--fx-bg-surface); color: var(--fx-text-primary); font-size: var(--fx-font-size-sm); }\n  .fx-print__head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--fx-space-4); padding-block-end: var(--fx-space-4); border-block-end: var(--fx-border-width-default) solid var(--fx-border-color-default); }\n  .fx-print__title { margin: 0; font-size: var(--fx-font-size-xl); font-weight: var(--fx-font-weight-bold); }\n  .fx-print__meta { margin: 0; color: var(--fx-text-secondary); font-variant-numeric: tabular-nums; }\n  .fx-print__foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--fx-space-3); padding-block-start: var(--fx-space-4); border-block-start: var(--fx-border-width-default) solid var(--fx-border-color-default); color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); }\n  .fx-print__actions { display: flex; justify-content: flex-end; gap: var(--fx-space-2); }\n  \n  [data-print=\"only\"] { display: none; }\n\n  @media print {\n    \n    @page { margin: 1.5cm; }\n    :root { print-color-adjust: exact; -webkit-print-color-adjust: exact; }\n    body { background: none; }\n    \n    [data-print=\"hide\"],\n    .fx-print__actions,\n    .fx-shell__side, .fx-shell__top, .fx-shell__rail, .fx-shell__aside,\n    .fx-site-header, .fx-site-footer, .fx-skip-link,\n    .fx-toast, .fx-fab, .fx-backtotop, .fx-quickexit, .fx-floatwin, .fx-menubar, .fx-tour, .fx-tour__beacon,\n    :is(main, .fx-print) .fx-btn:not([data-print=\"show\"]) { display: none !important; }\n    [data-print=\"only\"] { display: revert; }\n    \n    .fx-shell, .fx-shell[data-variant] { display: block; min-block-size: 0; block-size: auto; overflow: visible; padding: 0; background: none; }\n    .fx-shell__main { padding: 0; overflow: visible; border: 0; box-shadow: none; }\n    \n    .fx-print { max-inline-size: none; padding: 0; border: 0; border-radius: 0; }\n    .fx-card, .fx-print, .fx-elevation, .fx-dialog { box-shadow: none !important; }\n    \n    [data-print=\"break-before\"] { break-before: page; }\n    [data-print=\"break-after\"] { break-after: page; }\n    [data-print=\"avoid\"], tr, img, svg, figure, .fx-card, .fx-stat, .fx-callout { break-inside: avoid; }\n    h1, h2, h3, h4, .fx-print__title { break-after: avoid; }\n    p { orphans: 3; widows: 3; }\n    \n    thead { display: table-header-group; }\n    tfoot { display: table-footer-group; }\n    \n    :is(.fx-prose, [data-print=\"urls\"]) a[href^=\"http\"]:not(.fx-btn)::after { content: \" (\" attr(href) \")\"; color: var(--fx-text-secondary); font-size: var(--fx-font-size-xs); word-break: break-all; }\n  }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<article class=\"fx-print\" aria-labelledby=\"hf-t\">\n  <header class=\"fx-print__head\">\n    <div>\n      <h1 class=\"fx-print__title\" id=\"hf-t\">Hisob-faktura № 2026-0412</h1>\n      <p class=\"fx-print__meta\">18 oktyabr 2026 · Tölov muddati: 25 oktyabr 2026</p>\n    </div>\n    <div class=\"fx-print__actions\">\n      <button class=\"fx-btn\" data-variant=\"outline\" type=\"button\">PDF yuklab oliş</button>\n      <button class=\"fx-btn\" data-variant=\"primary\" type=\"button\" onclick=\"print()\">Çop etiş</button>\n    </div>\n  </header>\n  <dl class=\"fx-dl\" data-print=\"avoid\">\n    <dt>Sotuvçi</dt><dd>«Çorsu Savdo» MChJ, STIR 305 112 448</dd>\n    <dt>Xaridor</dt><dd>«Ğallaorol Agro» fermer xöjaligi</dd>\n  </dl>\n  <table class=\"fx-table\">\n    <thead><tr><th>Xizmat</th><th>Soni</th><th>Narxi</th><th>Jami</th></tr></thead>\n    <tbody>\n      <tr><td>CRM obunasi (oylik)</td><td>5 kişi</td><td>120 000 söm</td><td>600 000 söm</td></tr>\n      <tr><td>Ma'lumot köçiriş</td><td>1 marta</td><td>450 000 söm</td><td>450 000 söm</td></tr>\n    </tbody>\n    <tfoot><tr><th colspan=\"3\">Jami</th><th>1 050 000 söm</th></tr></tfoot>\n  </table>\n  <p data-print=\"urls\">Tölov tartibi: <a class=\"fx-link\" href=\"https://misol.uz/tolov\">tölov sahifasi</a>.</p>\n  <p data-print=\"only\">Rahbar: ____________ Dilnoza Rahimova  ·  M.Ö.</p>\n  <footer class=\"fx-print__foot\"><span>Savollar: +998 90 123 45 67</span><span>1 / 1</span></footer>\n</article>",
+    "dont": [
+      "Bosmada muhim ma'lumotni tugma içida qoldirmang — tugmalar yaşirinadi (zarur bölsa data-print=\"show\").",
+      "Har bloka break-before qöymang — faqat mantiqiy yangi bölim (yangi hujjat, ilova) uçun.",
+      "Rangga tayanadigan holatni bosmaga çiqarmang — oq-qora printerda yöqoladi; yonida matn bölsin."
+    ],
+    "a11y": "Bosma qatlami ekrandagi tartibga tegmaydi. data-print=\"only\" qismi ekranda display: none — ekran oʻquvchi ham oʻqimaydi, shuning uchun unga faqat bosmaga xos narsa (imzo joyi, muhr) yoziladi.",
+    "qisqa": "Sahifani çop etişga moslaydi. Keraksiz tugmalarni yaşiradi va jadval sarlavhasini takrorlaydi.",
+    "category": "layout",
+    "layer": "primitive",
+    "implementation": "css",
+    "whenToUse": [
+      "Hisob-faktura, dalolatnoma, hisobot, buyurtma varaqasi — foydalanuvçi çop etadi yoki PDF saqlaydi.",
+      "Har qanday ilova sahifasi: global qatlam navigatsiyani özi yaşiradi, qöşimça iş şart emas."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Ekranda çiroyli hujjat matni (maqola)",
+        "use": "prose"
+      },
+      {
+        "text": "Faylni serverda PDF qilib yuboriş",
+        "use": "share"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-print",
+        "required": true
+      },
+      {
+        "part": "head",
+        "selector": ".fx-print__head"
+      },
+      {
+        "part": "title",
+        "selector": ".fx-print__title"
+      },
+      {
+        "part": "meta",
+        "selector": ".fx-print__meta"
+      },
+      {
+        "part": "actions (bosmada yaşirin)",
+        "selector": ".fx-print__actions"
+      },
+      {
+        "part": "foot",
+        "selector": ".fx-print__foot"
+      }
+    ],
+    "options": {
+      "print": {
+        "attr": "data-print",
+        "default": "none",
+        "values": [
+          {
+            "value": "none"
+          },
+          {
+            "value": "hide",
+            "note": "bosmada yöq"
+          },
+          {
+            "value": "only",
+            "note": "faqat bosmada"
+          },
+          {
+            "value": "show",
+            "note": "tugma bölsa ham bosmada qoladi"
+          },
+          {
+            "value": "break-before",
+            "note": "oldidan yangi bet"
+          },
+          {
+            "value": "break-after",
+            "note": "keyin yangi bet"
+          },
+          {
+            "value": "avoid",
+            "note": "betda bölinmaydi"
+          },
+          {
+            "value": "urls",
+            "note": "taşqi havola manzili qavsda"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "print",
+        "trigger": "media",
+        "selector": "@media print"
+      }
+    ],
+    "accessibility": {
+      "role": null,
+      "keyboard": []
+    },
+    "tokens": [
+      "--fx-bg-surface",
+      "--fx-border-color-default",
+      "--fx-border-color-surface",
+      "--fx-border-width-default",
+      "--fx-font-size-sm",
+      "--fx-font-size-xl",
+      "--fx-font-size-xs",
+      "--fx-font-weight-bold",
+      "--fx-popover-width",
+      "--fx-radius-surface",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-space-5",
+      "--fx-space-8",
+      "--fx-text-primary",
+      "--fx-text-secondary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.29.0",
+    "updated": "0.29.0",
+    "changes": [
+      {
+        "version": "0.29.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "new",
+            "text": "Bosma qatlami (4.14): çop etişda navigatsiya, tugmalar va suzuvçi qatlamlar yaşirinadi, karkas bitta ustunga yoyiladi, jadval sarlavhasi har betda takrorlanadi; data-print — hide · only · break-before/after · avoid · urls; .fx-print — hisob-faktura kabi hujjat örami."
+          }
+        ]
+      }
+    ]
+  }
+}

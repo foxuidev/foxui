@@ -1,0 +1,259 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pricing",
+  "type": "registry:style",
+  "title": "Narx jadvali",
+  "description": "Obuna narxlari bölimi (4.169, #56) — FoxUI obunasining özi uçun ham: sarlavha, oylik/yillik almaştirgiç (radio guruh, JS'siz — narxlar [data-period] böyiça almaşadi, plita prujina bilan sirpanadi), tarif kartalari (nom, izoh, narx, CTA, ✓/— imkoniyatlar), tavsiya tarif (data-featured: brend çegarasi, «Eng ommabop» belgisi, data-fx=\"beam\" bilan çegara nuri), şartlar qatori (1 litsenziya = 1 kişi, 3 qurilma; lifetime yöq) va taqqoslaş jadvali (fx-table). Narx hali belgilanmagan bölsa — .fx-pricing__amount[data-soon] («Narx — tez kunda»).",
+  "files": [
+    {
+      "path": "foxui/pricing.css",
+      "type": "registry:file",
+      "target": "foxui/pricing.css",
+      "content": "@layer fx.components {\n  \n  \n  .fx-pricing { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--fx-space-10); }\n  .fx-pricing__head { display: grid; justify-items: center; gap: var(--fx-space-3); max-inline-size: calc(var(--fx-dialog-width) * 1.5); margin-inline: auto; text-align: center; }\n  .fx-pricing__eyebrow { margin: 0; color: var(--fx-text-brand); font-size: var(--fx-font-size-sm); font-weight: var(--fx-font-weight-semibold); }\n  .fx-pricing__title { margin: 0; font-family: var(--fx-font-family-display); font-size-adjust: var(--fx-font-adjust-display); font-size: var(--fx-font-size-display-sm); font-weight: var(--fx-font-weight-semibold); line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; }\n  .fx-pricing__text { margin: 0; color: var(--fx-text-secondary); font-size: var(--fx-font-size-md); text-wrap: pretty; }\n  \n  .fx-pricing__toggle {\n    position: relative;\n    display: inline-grid;\n    grid-auto-flow: column;\n    grid-auto-columns: 1fr;\n    margin: var(--fx-space-3) 0 0;\n    padding: var(--fx-space-1);\n    border: 0;\n    border-radius: calc(var(--fx-radius-control) + var(--fx-space-1));\n    background: var(--fx-bg-muted);\n  }\n  .fx-pricing__toggle::before {\n    content: \"\";\n    position: absolute;\n    inset-block: var(--fx-space-1);\n    inset-inline-start: var(--fx-space-1);\n    inline-size: calc(50% - var(--fx-space-1));\n    border-radius: var(--fx-radius-control);\n    background: var(--fx-bg-surface);\n    box-shadow: var(--fx-shadow-sm);\n    transition: translate var(--fx-motion-slow) var(--fx-ease-spring);\n  }\n  .fx-pricing__toggle:has(input[value=\"year\"]:checked)::before { translate: 100% 0; }\n  .fx-pricing__toggle:dir(rtl):has(input[value=\"year\"]:checked)::before { translate: -100% 0; }\n  .fx-pricing__period {\n    position: relative;\n    z-index: 1;\n    display: inline-flex;\n    align-items: center;\n    justify-content: center;\n    gap: var(--fx-space-2);\n    min-block-size: var(--fx-control-h-sm);\n    padding-inline: var(--fx-space-4);\n    border-radius: var(--fx-radius-control);\n    color: var(--fx-text-secondary);\n    font-size: var(--fx-font-size-sm);\n    font-weight: var(--fx-font-weight-medium);\n    white-space: nowrap;\n    cursor: pointer;\n    transition: color var(--fx-motion-fast) var(--fx-ease-standard);\n  }\n  .fx-pricing__period > input { position: absolute; opacity: 0; pointer-events: none; }\n  .fx-pricing__period:has(input:checked) { color: var(--fx-text-primary); }\n  .fx-pricing__period:has(input:focus-visible) { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: calc(var(--fx-border-width-focus) * -1); }\n  .fx-pricing__save { padding: 0 var(--fx-space-2); border-radius: var(--fx-radius-badge); background: var(--fx-bg-success-subtle); color: var(--fx-fg-success); font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-semibold); }\n  \n  .fx-pricing__plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--fx-popover-width) * 0.92)), 1fr)); align-items: stretch; gap: var(--fx-space-4); margin: 0; padding: 0; list-style: none; }\n  .fx-pricing__plan {\n    position: relative;\n    display: flex;\n    flex-direction: column;\n    gap: var(--fx-space-5);\n    padding: var(--fx-space-6);\n    border: var(--fx-border-width-default) solid var(--fx-border-color-surface);\n    border-radius: var(--fx-radius-overlay);\n    background: var(--fx-bg-surface);\n    box-shadow: var(--fx-shadow-sm);\n  }\n  .fx-pricing__plan[data-featured] { border-color: color-mix(in oklab, var(--fx-bg-brand-solid) 55%, var(--fx-border-color-surface)); box-shadow: var(--fx-shadow-lg); }\n  .fx-pricing__plan[data-featured]::before { content: \"\"; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: radial-gradient(ellipse 80% 50% at 50% 0%, color-mix(in oklab, var(--fx-bg-brand-solid) 10%, transparent), transparent); }\n  .fx-pricing__plan[data-featured] { isolation: isolate; background: var(--fx-bg-surface); }\n  .fx-pricing__top { display: grid; gap: var(--fx-space-2); }\n  .fx-pricing__name { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--fx-space-2); margin: 0; font-size: var(--fx-font-size-lg); font-weight: var(--fx-font-weight-semibold); }\n  .fx-pricing__badge { padding: calc(var(--fx-space-1) / 2) var(--fx-space-2); border-radius: var(--fx-radius-badge); background: var(--fx-bg-brand-solid); color: var(--fx-text-on-brand); font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-semibold); }\n  .fx-pricing__desc { margin: 0; color: var(--fx-text-secondary); font-size: var(--fx-font-size-sm); text-wrap: pretty; }\n  .fx-pricing__price { display: grid; gap: var(--fx-space-1); margin: 0; min-block-size: calc(var(--fx-space-12) * 1.5); align-content: start; }\n  .fx-pricing__price > [data-period] { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--fx-space-1) var(--fx-space-2); }\n  .fx-pricing [data-period=\"year\"] { display: none; }\n  .fx-pricing:has(.fx-pricing__toggle input[value=\"year\"]:checked) [data-period=\"year\"] { display: flex; }\n  .fx-pricing:has(.fx-pricing__toggle input[value=\"year\"]:checked) [data-period=\"month\"] { display: none; }\n  .fx-pricing__amount { font-family: var(--fx-font-family-display); font-size-adjust: var(--fx-font-adjust-display); font-size: var(--fx-font-size-display-sm); font-weight: var(--fx-font-weight-semibold); line-height: 1.1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }\n  .fx-pricing__amount[data-soon] { color: var(--fx-text-secondary); font-size: var(--fx-font-size-xl); }\n  .fx-pricing__per { color: var(--fx-text-tertiary); font-size: var(--fx-font-size-sm); }\n  .fx-pricing__sub { flex-basis: 100%; color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); }\n  .fx-pricing__cta { box-sizing: border-box; inline-size: 100%; }\n  .fx-pricing__features { display: grid; gap: var(--fx-space-3); margin: 0; padding: var(--fx-space-5) 0 0; border-block-start: var(--fx-border-width-default) solid var(--fx-border-color-default); list-style: none; font-size: var(--fx-font-size-sm); }\n  .fx-pricing__features > li { display: flex; gap: var(--fx-space-2); }\n  .fx-pricing__features > li::before { content: \"\"; flex: none; inline-size: var(--fx-size-icon-md); block-size: var(--fx-size-icon-md); background: var(--fx-text-brand); mask: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.2 3.2L15 6.5' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E\") center / contain no-repeat; }\n  .fx-pricing__features > li[data-off] { color: var(--fx-text-tertiary); }\n  .fx-pricing__features > li[data-off]::before { background: var(--fx-text-disabled); mask: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 10h8' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E\") center / contain no-repeat; }\n  .fx-pricing__features-title { flex-basis: 100%; color: var(--fx-text-primary); font-weight: var(--fx-font-weight-semibold); }\n  .fx-pricing__features > li.fx-pricing__features-title::before { display: none; }\n  \n  .fx-pricing__note { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--fx-space-2) var(--fx-space-5); margin: 0; padding: 0; list-style: none; color: var(--fx-text-secondary); font-size: var(--fx-font-size-sm); text-align: center; }\n  .fx-pricing__note > li { display: inline-flex; align-items: center; gap: var(--fx-space-2); }\n  .fx-pricing__note > li + li::before { content: \"\"; inline-size: var(--fx-space-1); block-size: var(--fx-space-1); border-radius: var(--fx-radius-circle); background: var(--fx-border-color-strong); margin-inline-end: var(--fx-space-3); }\n  \n  .fx-pricing__compare { inline-size: 100%; }\n  \n  @media (max-width: 599.98px) { .fx-pricing__compare :is(th, td) { padding-inline: var(--fx-space-2); overflow-wrap: anywhere; } }\n  .fx-pricing__compare :is(th, td):not(:first-child) { text-align: center; }\n  .fx-pricing__compare thead th:not(:first-child) { font-size: var(--fx-font-size-sm); }\n  .fx-pricing__yes { color: var(--fx-fg-success); font-weight: var(--fx-font-weight-semibold); }\n  .fx-pricing__no { color: var(--fx-text-tertiary); }\n  @media (max-width: 599.98px) { .fx-pricing__toggle { box-sizing: border-box; inline-size: 100%; } }\n  @media (forced-colors: active) { .fx-pricing__plan[data-featured] { border-color: Highlight; } .fx-pricing__toggle::before { border: var(--fx-border-width-default) solid CanvasText; } }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<section class=\"fx-pricing\" aria-labelledby=\"pr-t\" data-fx-effects>\n  <header class=\"fx-pricing__head\">\n    <p class=\"fx-pricing__eyebrow\">Narxlar</p>\n    <h2 class=\"fx-pricing__title\" id=\"pr-t\">Bitta obuna — hamma loyihangizga</h2>\n    <p class=\"fx-pricing__text\">Oylik yoki yillik tölaysiz. Obuna tugasa ham yuklab olingan versiyalar sizda qoladi.</p>\n    <fieldset class=\"fx-pricing__toggle\"><legend class=\"fx-sr-only\">Tölov davri</legend><label class=\"fx-pricing__period\"><input type=\"radio\" name=\"pr-davr\" value=\"month\" checked>Oylik</label><label class=\"fx-pricing__period\"><input type=\"radio\" name=\"pr-davr\" value=\"year\">Yillik <span class=\"fx-pricing__save\">tejamkor</span></label></fieldset>\n  </header>\n  <ul class=\"fx-pricing__plans\">\n    <li class=\"fx-pricing__plan\">\n      <div class=\"fx-pricing__top\"><h3 class=\"fx-pricing__name\">Oçiq yadro</h3><p class=\"fx-pricing__desc\">Boşlaş va sinab köriş uçun — npm'dagi bepul paket.</p></div>\n      <p class=\"fx-pricing__price\"><span data-period=\"month\"><strong class=\"fx-pricing__amount\">0 söm</strong><span class=\"fx-pricing__per\">doim bepul</span></span><span data-period=\"year\"><strong class=\"fx-pricing__amount\">0 söm</strong><span class=\"fx-pricing__per\">doim bepul</span></span></p>\n      <a class=\"fx-btn fx-pricing__cta\" href=\"#\">npm'dan örnatiş</a>\n      <ul class=\"fx-pricing__features\"><li>Tokenlar va asosiy komponentlar</li><li>CLI: init, add, check</li><li>Kontrast va ʻ qöriqçisi</li><li data-off>MCP orqali AI agent</li><li data-off>Yangilaniş taklifi va yangi bloklar</li></ul>\n    </li>\n    <li class=\"fx-pricing__plan\" data-featured data-fx=\"beam\">\n      <div class=\"fx-pricing__top\"><h3 class=\"fx-pricing__name\">Pro<span class=\"fx-pricing__badge\">Eng ommabop</span></h3><p class=\"fx-pricing__desc\">Bitta mutaxassis uçun — hamma komponent, naqş va AI agent.</p></div>\n      <p class=\"fx-pricing__price\"><span data-period=\"month\"><strong class=\"fx-pricing__amount\" data-soon>Narx — tez kunda</strong><span class=\"fx-pricing__per\">/ oy</span></span><span data-period=\"year\"><strong class=\"fx-pricing__amount\" data-soon>Narx — tez kunda</strong><span class=\"fx-pricing__per\">/ yil</span><span class=\"fx-pricing__sub\">Yillik tölovda oylikdan arzonroq</span></span></p>\n      <a class=\"fx-btn fx-pricing__cta\" data-variant=\"primary\" href=\"#\">Röyxatga yoziliş</a>\n      <ul class=\"fx-pricing__features\"><li>Oçiq yadrodagi hammasi</li><li>Hamma komponent va marketing naqşlari</li><li>MCP orqali AI agent</li><li>npx foxui update — yangilaniş taklifi</li><li>Komponent sörovi — 1 haftada</li></ul>\n    </li>\n    <li class=\"fx-pricing__plan\">\n      <div class=\"fx-pricing__top\"><h3 class=\"fx-pricing__name\">Jamoa</h3><p class=\"fx-pricing__desc\">Studiya va jamoalar uçun — bir neçta litsenziya, bitta hisob.</p></div>\n      <p class=\"fx-pricing__price\"><span data-period=\"month\"><strong class=\"fx-pricing__amount\" data-soon>Narx — tez kunda</strong><span class=\"fx-pricing__per\">/ oy, har kişi</span></span><span data-period=\"year\"><strong class=\"fx-pricing__amount\" data-soon>Narx — tez kunda</strong><span class=\"fx-pricing__per\">/ yil, har kişi</span></span></p>\n      <a class=\"fx-btn fx-pricing__cta\" href=\"#\">Biz bilan boğlaning</a>\n      <ul class=\"fx-pricing__features\"><li>Pro tarifidagi hammasi</li><li>Litsenziyalarni boşqariş</li><li>Umumiy hisob-kitob</li><li>Ustuvor yordam</li></ul>\n    </li>\n  </ul>\n  <ul class=\"fx-pricing__note\"><li>1 litsenziya = 1 kişi, 3 qurilma</li><li>Umrbod (lifetime) litsenziya yöq</li><li>Obuna tugasa ham yuklab olinganlar sizda qoladi</li></ul>\n  <table class=\"fx-table fx-pricing__compare\"><caption class=\"fx-sr-only\">Tariflarni taqqoslaş</caption><thead><tr><th scope=\"col\">Imkoniyat</th><th scope=\"col\">Oçiq yadro</th><th scope=\"col\">Pro</th><th scope=\"col\">Jamoa</th></tr></thead><tbody><tr><th scope=\"row\">Komponentlar</th><td>asosiy</td><td>hammasi</td><td>hammasi</td></tr><tr><th scope=\"row\">MCP orqali AI agent</th><td><span class=\"fx-pricing__no\" aria-hidden=\"true\">—</span><span class=\"fx-sr-only\">yöq</span></td><td><span class=\"fx-pricing__yes\" aria-hidden=\"true\">✓</span><span class=\"fx-sr-only\">bor</span></td><td><span class=\"fx-pricing__yes\" aria-hidden=\"true\">✓</span><span class=\"fx-sr-only\">bor</span></td></tr><tr><th scope=\"row\">Yangilaniş taklifi</th><td><span class=\"fx-pricing__no\" aria-hidden=\"true\">—</span><span class=\"fx-sr-only\">yöq</span></td><td><span class=\"fx-pricing__yes\" aria-hidden=\"true\">✓</span><span class=\"fx-sr-only\">bor</span></td><td><span class=\"fx-pricing__yes\" aria-hidden=\"true\">✓</span><span class=\"fx-sr-only\">bor</span></td></tr><tr><th scope=\"row\">Komponent sörovi</th><td><span class=\"fx-pricing__no\" aria-hidden=\"true\">—</span><span class=\"fx-sr-only\">yöq</span></td><td>1 hafta</td><td>1 hafta, ustuvor</td></tr><tr><th scope=\"row\">Qurilmalar</th><td>çeksiz</td><td>3</td><td>har kişiga 3</td></tr></tbody></table>\n</section>",
+    "dont": [
+      "Uçtadan ortiq tarif körsatmang — tanlaş qiyinlaşadi.",
+      "Yillik narxni oylikka bölib, «/ oy» deb aldamang — davr aniq yozilsin.",
+      "Tavsiya tarifni faqat rang bilan ajratmang — «Eng ommabop» sözi ham bölsin.",
+      "Narx belgilanmagan bölsa, öylab topilgan raqam qöymang — «Narx — tez kunda»."
+    ],
+    "a11y": "Davr almaştirgiçi — fieldset + legend, içida radio tugmalar: ← → bilan almaşadi, ekran öquvçi «Oylik, 1 dan 2» deydi. Yaşirilgan davr narxi display: none — oʻqilmaydi. Tariflar roʻyxat (ul/li), nomlar h3. Taqqoslash jadvalida ✓/— belgilari aria-hidden, yonida «bor» / «yoʻq» (.fx-sr-only); jadval caption bilan.",
+    "qisqa": "Obuna tariflarining narxi va imkoniyatlarini soliştiradi. Oylik va yillik narxni köriş mumkin.",
+    "category": "display",
+    "layer": "pattern",
+    "implementation": "css",
+    "whenToUse": [
+      "Obuna yoki tarifli mahsulotning narx sahifasi va landing bölimi.",
+      "Tariflar orasidagi farqni jadval bilan körsatiş."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Kabinetdagi joriy tarif va hisob-fakturalar",
+        "use": "plan"
+      },
+      {
+        "text": "Bitta mahsulot narxi",
+        "use": "stat"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-pricing",
+        "required": true
+      },
+      {
+        "part": "head",
+        "selector": ".fx-pricing__head"
+      },
+      {
+        "part": "eyebrow",
+        "selector": ".fx-pricing__eyebrow"
+      },
+      {
+        "part": "title",
+        "selector": ".fx-pricing__title"
+      },
+      {
+        "part": "text",
+        "selector": ".fx-pricing__text"
+      },
+      {
+        "part": "toggle (davr)",
+        "selector": ".fx-pricing__toggle"
+      },
+      {
+        "part": "period (radio yorliği)",
+        "selector": ".fx-pricing__period"
+      },
+      {
+        "part": "save (tejaş belgisi)",
+        "selector": ".fx-pricing__save"
+      },
+      {
+        "part": "plans",
+        "selector": ".fx-pricing__plans",
+        "required": true
+      },
+      {
+        "part": "plan",
+        "selector": ".fx-pricing__plan",
+        "required": true
+      },
+      {
+        "part": "top",
+        "selector": ".fx-pricing__top"
+      },
+      {
+        "part": "name",
+        "selector": ".fx-pricing__name",
+        "required": true
+      },
+      {
+        "part": "badge",
+        "selector": ".fx-pricing__badge"
+      },
+      {
+        "part": "desc",
+        "selector": ".fx-pricing__desc"
+      },
+      {
+        "part": "price",
+        "selector": ".fx-pricing__price",
+        "required": true
+      },
+      {
+        "part": "amount",
+        "selector": ".fx-pricing__amount"
+      },
+      {
+        "part": "per",
+        "selector": ".fx-pricing__per"
+      },
+      {
+        "part": "sub",
+        "selector": ".fx-pricing__sub"
+      },
+      {
+        "part": "cta",
+        "selector": ".fx-pricing__cta"
+      },
+      {
+        "part": "features",
+        "selector": ".fx-pricing__features"
+      },
+      {
+        "part": "note (şartlar)",
+        "selector": ".fx-pricing__note"
+      },
+      {
+        "part": "compare (jadval)",
+        "selector": ".fx-pricing__compare"
+      }
+    ],
+    "options": {
+      "period": {
+        "attr": "data-period",
+        "default": "month",
+        "values": [
+          {
+            "value": "month",
+            "note": "oylik narx"
+          },
+          {
+            "value": "year",
+            "note": "yillik narx"
+          }
+        ]
+      },
+      "featured": {
+        "attr": "data-featured",
+        "default": "off",
+        "selector": ".fx-pricing__plan",
+        "values": [
+          {
+            "value": "on",
+            "note": "tavsiya tarif",
+            "selector": ".fx-pricing__plan[data-featured]"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "yillik tanlangan",
+        "trigger": "attribute",
+        "selector": "input[value=\"year\"]:checked"
+      },
+      {
+        "name": "focus",
+        "trigger": "interaction",
+        "selector": ":focus-visible"
+      }
+    ],
+    "accessibility": {
+      "apg": "radio",
+      "role": "radiogroup",
+      "keyboard": [
+        {
+          "keys": "← →",
+          "action": "Oylik va yillik orasida"
+        },
+        {
+          "keys": "Tab",
+          "action": "Davr tanlagiçidan tarif tugmalariga"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-brand-solid",
+      "--fx-bg-muted",
+      "--fx-bg-success-subtle",
+      "--fx-bg-surface",
+      "--fx-border-color-default",
+      "--fx-border-color-focus",
+      "--fx-border-color-strong",
+      "--fx-border-color-surface",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-control-h-sm",
+      "--fx-dialog-width",
+      "--fx-ease-spring",
+      "--fx-ease-standard",
+      "--fx-fg-success",
+      "--fx-font-adjust-display",
+      "--fx-font-family-display",
+      "--fx-font-size-display-sm",
+      "--fx-font-size-lg",
+      "--fx-font-size-md",
+      "--fx-font-size-sm",
+      "--fx-font-size-xl",
+      "--fx-font-size-xs",
+      "--fx-font-weight-medium",
+      "--fx-font-weight-semibold",
+      "--fx-motion-fast",
+      "--fx-motion-slow",
+      "--fx-popover-width",
+      "--fx-radius-badge",
+      "--fx-radius-circle",
+      "--fx-radius-control",
+      "--fx-radius-overlay",
+      "--fx-shadow-lg",
+      "--fx-shadow-sm",
+      "--fx-size-icon-md",
+      "--fx-space-1",
+      "--fx-space-10",
+      "--fx-space-12",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-space-5",
+      "--fx-space-6",
+      "--fx-text-brand",
+      "--fx-text-disabled",
+      "--fx-text-on-brand",
+      "--fx-text-primary",
+      "--fx-text-secondary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.28.0",
+    "updated": "0.28.0",
+    "changes": [
+      {
+        "version": "0.28.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "new",
+            "text": "Narx jadvali: oylik/yillik almaştirgiç (JS'siz), tavsiya tarif, taqqoslaş"
+          }
+        ]
+      }
+    ]
+  }
+}

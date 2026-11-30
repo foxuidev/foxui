@@ -1,0 +1,162 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "checkpoint",
+  "type": "registry:style",
+  "title": "AI checkpoint",
+  "description": "AI suhbati yoki agent lentasidagi «şu nuqtaga qaytiş» belgisi (4.204). Ajratuvçi çiziq ustida tabletka: bayroq, nom va vaqt, qisqa meta («3 fayl, 12 qator») va «Şu nuqtaga qaytiş» tugmasi. Bosilganda bekor qilinadigan «fx-checkpoint-restore» hodisasi {id, after} çiqadi — ilova fayl va ma'lumotlarni şu holatga qaytaradi; töxtatilmasa belgidan keyingi yozuvlar [data-reverted] (xira, kulrang, inert — bosilmaydi) böladi, belgi data-state=\"restored\" va tugma «Qaytarişni bekor qiliş»ga aylanadi (fx-checkpoint-undo). Lentada bir vaqtda bitta belgi qaytarilgan böladi. Natija jonli hududda aytiladi. data-variant: line (standart) yoki compact (çiziqsiz tabletka).",
+  "files": [
+    {
+      "path": "foxui/checkpoint.css",
+      "type": "registry:file",
+      "target": "foxui/checkpoint.css",
+      "content": "@layer fx.components {\n  \n  .fx-checkpoint { display: flex; align-items: center; gap: var(--fx-space-2); margin-block: var(--fx-space-2); color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); }\n  .fx-checkpoint::before, .fx-checkpoint::after { content: \"\"; flex: 1 1 var(--fx-space-6); border-block-start: var(--fx-border-width-default) dashed var(--fx-border-color-default); }\n  .fx-checkpoint__pill { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--fx-space-1) var(--fx-space-2); max-inline-size: 100%; padding: calc(var(--fx-space-1) / 2) calc(var(--fx-space-1) / 2) calc(var(--fx-space-1) / 2) var(--fx-space-3); border: var(--fx-border-width-default) solid var(--fx-border-color-default); border-radius: min(var(--fx-radius-pill), calc(var(--fx-control-h-md) / 2)); background: var(--fx-bg-surface); transition: border-color var(--fx-motion-base) var(--fx-ease-standard), background-color var(--fx-motion-base) var(--fx-ease-standard); }\n  .fx-checkpoint__icon { display: inline-grid; color: var(--fx-text-secondary); }\n  .fx-checkpoint__icon > svg { inline-size: var(--fx-size-icon-sm); block-size: var(--fx-size-icon-sm); }\n  .fx-checkpoint__label { color: var(--fx-text-secondary); font-weight: var(--fx-font-weight-medium); white-space: nowrap; }\n  .fx-checkpoint__label > time { font-variant-numeric: tabular-nums; }\n  .fx-checkpoint__meta { color: var(--fx-text-tertiary); white-space: nowrap; }\n  .fx-checkpoint__restore {\n    min-block-size: var(--fx-control-h-sm);\n    padding: 0 var(--fx-space-3);\n    border: 0;\n    border-radius: var(--fx-radius-pill);\n    background: var(--fx-bg-subtle);\n    color: var(--fx-text-primary);\n    font: inherit;\n    font-size: var(--fx-font-size-xs);\n    font-weight: var(--fx-font-weight-medium);\n    cursor: pointer;\n    transition: background-color var(--fx-motion-fast) var(--fx-ease-standard), scale var(--fx-motion-fast) var(--fx-ease-standard);\n  }\n  .fx-checkpoint__restore::before { content: \"↶ \"; }\n  .fx-checkpoint__restore:hover { background: var(--fx-bg-muted); }\n  .fx-checkpoint__restore:active { scale: var(--fx-motion-press); }\n  .fx-checkpoint__restore:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-default); }\n  \n  .fx-checkpoint[data-state=\"restored\"]::before, .fx-checkpoint[data-state=\"restored\"]::after { border-block-start-style: solid; border-block-start-color: var(--fx-bg-brand-solid); }\n  .fx-checkpoint[data-state=\"restored\"] .fx-checkpoint__pill { border-color: var(--fx-bg-brand-solid); background: var(--fx-bg-brand-subtle); }\n  .fx-checkpoint[data-state=\"restored\"] :is(.fx-checkpoint__icon, .fx-checkpoint__label) { color: var(--fx-text-brand); }\n  .fx-checkpoint[data-state=\"restored\"] .fx-checkpoint__restore::before { content: \"↷ \"; }\n  :where(.fx-checkpoint[data-state=\"restored\"] ~ [data-reverted]) { opacity: 0.45; filter: grayscale(1); transition: opacity var(--fx-motion-base) var(--fx-ease-standard); }\n  .fx-checkpoint[data-state=\"restored\"] ~ [data-reverted]:last-child::after { content: \"Shu nuqtadan keyingi yozuvlar bekor qilindi\"; display: block; margin-block-start: var(--fx-space-2); color: var(--fx-text-secondary); font-size: var(--fx-font-size-xs); font-style: italic; }\n  .fx-checkpoint[data-variant=\"compact\"] { justify-content: center; }\n  .fx-checkpoint[data-variant=\"compact\"]::before, .fx-checkpoint[data-variant=\"compact\"]::after { display: none; }\n  @media (max-width: 599.98px) { .fx-checkpoint__meta { display: none; } }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div class=\"fx-conversation__log\" role=\"log\" aria-label=\"Agent suhbati\" style=\"display: grid; gap: var(--fx-space-3)\">\n  <div class=\"fx-message\" data-role=\"user\"><div class=\"fx-message__body\">Narx bölimiga yillik tarif qöş.</div></div>\n  <div class=\"fx-message\"><span class=\"fx-avatar\" data-color=\"purple\" role=\"img\" aria-label=\"Mister Fox\">MF</span><div class=\"fx-message__meta\"><span class=\"fx-message__name\">Mister Fox</span><span class=\"fx-ai-label\">AI</span></div><div class=\"fx-message__body\"><p>Qöşdim: <code>pricing.html</code> va <code>pricing.css</code> yangilandi, oylik/yillik almaştirgiç işlaydi.</p></div></div>\n  <div class=\"fx-checkpoint\" data-fx-checkpoint data-id=\"cp-1\" role=\"group\" aria-label=\"Checkpoint, 14:32\"><span class=\"fx-checkpoint__pill\"><span class=\"fx-checkpoint__icon\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 21V4M5 4h11l-2 4 2 4H5\"/></svg></span><span class=\"fx-checkpoint__label\">Checkpoint · <time datetime=\"2026-10-18T14:32:00+05:00\">14:32</time></span><span class=\"fx-checkpoint__meta\">2 fayl, 48 qator</span><button class=\"fx-checkpoint__restore\" type=\"button\" data-checkpoint=\"restore\">Şu nuqtaga qaytiş</button></span></div>\n  <div class=\"fx-message\" data-role=\"user\"><div class=\"fx-message__body\">Endi hamma narxlarni dollarga ötkaz.</div></div>\n  <div class=\"fx-message\"><span class=\"fx-avatar\" data-color=\"purple\" role=\"img\" aria-label=\"Mister Fox\">MF</span><div class=\"fx-message__meta\"><span class=\"fx-message__name\">Mister Fox</span><span class=\"fx-ai-label\">AI</span></div><div class=\"fx-message__body\"><p>Bajarildi: 6 ta narx dollarga ötkazildi, söm olib taşlandi.</p></div></div>\n  <div class=\"fx-checkpoint\" data-fx-checkpoint data-id=\"cp-2\" role=\"group\" aria-label=\"Checkpoint, 14:37\"><span class=\"fx-checkpoint__pill\"><span class=\"fx-checkpoint__icon\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 21V4M5 4h11l-2 4 2 4H5\"/></svg></span><span class=\"fx-checkpoint__label\">Checkpoint · <time datetime=\"2026-10-18T14:37:00+05:00\">14:37</time></span><span class=\"fx-checkpoint__meta\">1 fayl, 6 qator</span><button class=\"fx-checkpoint__restore\" type=\"button\" data-checkpoint=\"restore\">Şu nuqtaga qaytiş</button></span></div>\n  <div class=\"fx-message\" data-role=\"user\"><div class=\"fx-message__body\">Yöq, sömda qolsin edi…</div></div>\n</div>",
+    "dont": [
+      "Har xabarga checkpoint qöymang — faqat fayl, ma'lumot yoki holat özgargan nuqtalarda.",
+      "Qaytarişni jimgina qilmang — keyingi yozuvlar körinib tursin (xira) va «bekor qiliş» imkoni bölsin.",
+      "Qaytarib bölmaydigan taşqi amallarni (yuborilgan email, tölov) checkpoint bilan «qaytdi» deb körsatmang — buni oçiq yozing."
+    ],
+    "a11y": "Belgi role=\"group\" aria-label («Checkpoint, 14:32»), vaqt <time datetime>. Tugma aria-pressed bilan (qaytarilgan holat) va matni holatga qarab özgaradi. Bekor qilingan yozuvlar inert — Tab ularga tuşmaydi, ekran öquvçi ham ötkazib yuboradi; natija aria-live orqali aytiladi («keyingi 3 ta yozuv bekor qilindi»). Holat rang bilan birga çiziq turi, ikon (↶/↷) va söz bilan.",
+    "qisqa": "AI suhbatida oldingi holatga qaytiş mumkin bölgan nuqtani belgilaydi.",
+    "category": "action",
+    "layer": "molecule",
+    "implementation": "css+js",
+    "whenToUse": [
+      "AI agent fayl yoki ma'lumotni özgartiradigan suhbatlarda (kod yordamçisi, hujjat tahriri).",
+      "Uzun AI sessiyasida tajriba qilib, keyin oldingi holatga qaytiş kerak bölganda."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Sana yoki bölim ajratuvçisi",
+        "use": "divider"
+      },
+      {
+        "text": "Bitta amalni bekor qiliş",
+        "use": "toast"
+      },
+      {
+        "text": "Versiyalar tarixi",
+        "use": "timeline"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root (role=group)",
+        "selector": ".fx-checkpoint",
+        "required": true
+      },
+      {
+        "part": "pill",
+        "selector": ".fx-checkpoint__pill",
+        "required": true
+      },
+      {
+        "part": "icon",
+        "selector": ".fx-checkpoint__icon"
+      },
+      {
+        "part": "label (vaqt bilan)",
+        "selector": ".fx-checkpoint__label",
+        "required": true
+      },
+      {
+        "part": "meta",
+        "selector": ".fx-checkpoint__meta"
+      },
+      {
+        "part": "restore (tugma)",
+        "selector": ".fx-checkpoint__restore",
+        "required": true
+      }
+    ],
+    "options": {
+      "variant": {
+        "attr": "data-variant",
+        "default": "line",
+        "values": [
+          {
+            "value": "line"
+          },
+          {
+            "value": "compact",
+            "note": "chiziqsiz"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "restored",
+        "trigger": "attribute",
+        "selector": "[data-state=\"restored\"]"
+      },
+      {
+        "name": "reverted (keyingi yozuvlar)",
+        "trigger": "attribute",
+        "selector": "[data-reverted]"
+      }
+    ],
+    "accessibility": {
+      "apg": "button",
+      "role": "group",
+      "keyboard": [
+        {
+          "keys": "Enter, Space",
+          "action": "Şu nuqtaga qaytadi / qaytarişni bekor qiladi"
+        },
+        {
+          "keys": "Tab",
+          "action": "Bekor qilingan yozuvlar ötkazib yuboriladi (inert)"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-brand-solid",
+      "--fx-bg-brand-subtle",
+      "--fx-bg-muted",
+      "--fx-bg-subtle",
+      "--fx-bg-surface",
+      "--fx-border-color-default",
+      "--fx-border-color-focus",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-control-h-md",
+      "--fx-control-h-sm",
+      "--fx-ease-standard",
+      "--fx-font-size-xs",
+      "--fx-font-weight-medium",
+      "--fx-motion-base",
+      "--fx-motion-fast",
+      "--fx-motion-press",
+      "--fx-radius-pill",
+      "--fx-size-icon-sm",
+      "--fx-space-1",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-6",
+      "--fx-text-brand",
+      "--fx-text-primary",
+      "--fx-text-secondary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.29.0",
+    "updated": "0.29.0",
+    "changes": [
+      {
+        "version": "0.29.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "new",
+            "text": "AI checkpoint: «Şu nuqtaga qaytiş» — keyingi yozuvlar bekor (inert), qaytarişni bekor qiliş, ilova uçun hodisa (4.204)"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,169 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sessionwarn",
+  "type": "registry:style",
+  "title": "Sessiya tugaşi ogohlantirişi",
+  "description": "Xavfsizlik uçun sessiya muddati tugaşidan oldingi ogohlantiriş (4.197): modal alertdialog (fx-dialog ustida) data-warn soniya (standart 120) qolganda özi oçiladi — soat belgisi, katta teskari sanoq, qolgan vaqt çiziği va ikki tugma: «Davom etiş» (asosiy, autofocus, Esc ham şu) va «Çiqiş». data-timeout — sessiya muddati (soniya); ogohlantirişgaça foydalanuvçi faolligi taymerni qayta boşlaydi (data-activity=\"off\" — faqat server muddati). 30 soniyadan kam qolganda data-state=\"urgent\". Tugaganda .fx-sessionwarn__expired körinadi va «fx-sessionwarn-expired» hodisasi çiqadi. Hodisalar: fx-sessionwarn-extend (ilova sessiyani serverda uzaytiradi), fx-sessionwarn-signout (data-signout-url bölsa — öşa manzilga). Dasturiy: el.fxSession.reset() / .warn(soniya).",
+  "files": [
+    {
+      "path": "foxui/sessionwarn.css",
+      "type": "registry:file",
+      "target": "foxui/sessionwarn.css",
+      "content": "@layer fx.components {\n  \n  .fx-sessionwarn { --fx-sessionwarn-left: 100%; text-align: center; }\n  .fx-sessionwarn__main, .fx-sessionwarn__expired { display: grid; justify-items: center; gap: var(--fx-space-3); }\n  .fx-sessionwarn__main[hidden], .fx-sessionwarn__expired[hidden] { display: none; }\n  .fx-sessionwarn__expired:focus { outline: none; }\n  .fx-sessionwarn__icon { display: grid; place-items: center; inline-size: calc(var(--fx-control-h-lg) * 1.2); block-size: calc(var(--fx-control-h-lg) * 1.2); border-radius: var(--fx-radius-circle); background: var(--fx-bg-warning-subtle); color: var(--fx-fg-warning); }\n  .fx-sessionwarn__icon > svg { inline-size: var(--fx-size-icon-lg); block-size: var(--fx-size-icon-lg); }\n  .fx-sessionwarn__expired .fx-sessionwarn__icon { background: var(--fx-bg-muted); color: var(--fx-text-secondary); }\n  .fx-sessionwarn__text { margin: 0; color: var(--fx-text-secondary); font-size: var(--fx-font-size-sm); text-wrap: pretty; }\n  .fx-sessionwarn__time {\n    display: block;\n    margin-block: var(--fx-space-1);\n    color: var(--fx-text-primary);\n    font-family: var(--fx-font-family-mono);\n    font-size-adjust: var(--fx-font-adjust-mono);\n    font-size: var(--fx-font-size-display-md);\n    font-weight: var(--fx-font-weight-semibold);\n    font-variant-numeric: tabular-nums;\n    line-height: var(--fx-line-height-tight);\n    transition: color var(--fx-motion-base) var(--fx-ease-standard);\n  }\n  .fx-sessionwarn__bar { inline-size: 100%; block-size: var(--fx-space-1); overflow: hidden; border-radius: var(--fx-radius-pill); background: var(--fx-bg-muted); }\n  .fx-sessionwarn__bar::before { content: \"\"; display: block; inline-size: var(--fx-sessionwarn-left); block-size: 100%; border-radius: inherit; background: var(--fx-fg-warning); transition: inline-size var(--fx-motion-slower) linear, background-color var(--fx-motion-base) var(--fx-ease-standard); }\n  .fx-sessionwarn[data-state=\"urgent\"] .fx-sessionwarn__time { color: var(--fx-text-error); }\n  .fx-sessionwarn[data-state=\"urgent\"] .fx-sessionwarn__bar::before { background: var(--fx-fg-error); }\n  .fx-sessionwarn .fx-dialog__actions { justify-content: center; inline-size: 100%; margin-block-start: var(--fx-space-3); }\n  @media (max-width: 599.98px) {\n    .fx-sessionwarn .fx-dialog__actions { flex-direction: column-reverse; }\n    .fx-sessionwarn .fx-dialog__actions > .fx-btn { inline-size: 100%; }\n  }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<button class=\"fx-btn\" type=\"button\" data-sessionwarn-open=\"sw1\">Ogohlantirişni körsatiş (namuna)</button>\n<dialog class=\"fx-dialog fx-sessionwarn\" id=\"sw1\" data-fx-sessionwarn data-timeout=\"900\" data-warn=\"120\" data-signout-url=\"#chiqish\" role=\"alertdialog\" closedby=\"none\" aria-labelledby=\"sw1-t\" aria-describedby=\"sw1-d\" data-size=\"sm\">\n  <div class=\"fx-sessionwarn__main\">\n    <span class=\"fx-sessionwarn__icon\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"><circle cx=\"12\" cy=\"13\" r=\"8\"/><path d=\"M12 9v4l2.5 2M9 2h6\"/></svg></span>\n    <h2 class=\"fx-dialog__title\" id=\"sw1-t\">Sessiya tugayapti</h2>\n    <p class=\"fx-sessionwarn__text\" id=\"sw1-d\">Xavfsizlik uçun faolsiz qolgan hisobdan avtomatik çiqasiz. Saqlanmagan özgarişlar yöqolişi mumkin.</p>\n    <span class=\"fx-sessionwarn__time\" aria-hidden=\"true\">2:00</span>\n    <span class=\"fx-sessionwarn__bar\" aria-hidden=\"true\"></span>\n    <div class=\"fx-dialog__actions\"><button class=\"fx-btn\" type=\"button\" data-sessionwarn=\"signout\">Çiqiş</button><button class=\"fx-btn\" type=\"button\" data-variant=\"primary\" data-sessionwarn=\"extend\" autofocus>Davom etiş</button></div>\n  </div>\n  <div class=\"fx-sessionwarn__expired\" hidden>\n    <span class=\"fx-sessionwarn__icon\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"><rect x=\"5\" y=\"11\" width=\"14\" height=\"10\" rx=\"2\"/><path d=\"M8 11V8a4 4 0 0 1 8 0v3\"/></svg></span>\n    <h2 class=\"fx-dialog__title\">Sessiya tugadi</h2>\n    <p class=\"fx-sessionwarn__text\">Xavfsizlik uçun tizimdan çiqdingiz. Davom etiş uçun qayta kiring.</p>\n    <div class=\"fx-dialog__actions\"><a class=\"fx-btn\" data-variant=\"primary\" href=\"#kirish\">Qayta kiriş</a></div>\n  </div>\n</dialog>",
+    "dont": [
+      "Ogohlantirişsiz çiqarib yubormang — kamida 2 daqiqa oldin ayting (WCAG 2.2.1).",
+      "Har soniyani ekran öquvçiga aytmang — faqat oçilganda, har daqiqada va oxirgi 20 soniyada.",
+      "Taşqariga bosiş bilan yopiladigan qilmang — tanlov aniq bölsin; Esc esa «Davom etiş» deb hisoblanadi.",
+      "Muddat tugagaç ma'lumotni jimgina taşlab yubormang — iloji bölsa qoralamani saqlang va buni ayting."
+    ],
+    "a11y": "<dialog role=\"alertdialog\" closedby=\"none\" aria-labelledby aria-describedby> — modal: fokus tuzoği brauzerda, oçilganda fokus «Davom etiş»da (autofocus), yopilganda çaqirgan elementga qaytadi. Esc = Davom etiş (WCAG 2.2.1 — vaqtni uzaytiriş oson). Körinadigan sanoq aria-hidden, alohida aria-live=\"assertive\" hudud faqat har daqiqada, 20 soniyada va tugaganda gapiradi. Şoşilinç holat rang bilan birga raqam va sözda.",
+    "qisqa": "Sessiya tugayotganini oldindan aytadi va işni davom ettiriş yoki çiqişni taklif qiladi.",
+    "category": "overlay",
+    "layer": "pattern",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Bank, davlat xizmati, CRM va admin panellarida sessiya muddati bor bölsa.",
+      "Uzun forma töldirilayotgan, ma'lumot yöqolişi mumkin bölgan sahifalar."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Aksiya yoki taklif tugaşiga sanoq",
+        "use": "countdown"
+      },
+      {
+        "text": "Oddiy tasdiq oynasi",
+        "use": "dialog"
+      },
+      {
+        "text": "Internet uzilgani haqida xabar",
+        "use": "offline"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root (dialog.fx-dialog)",
+        "selector": ".fx-sessionwarn",
+        "required": true
+      },
+      {
+        "part": "main",
+        "selector": ".fx-sessionwarn__main",
+        "required": true
+      },
+      {
+        "part": "icon",
+        "selector": ".fx-sessionwarn__icon"
+      },
+      {
+        "part": "text",
+        "selector": ".fx-sessionwarn__text"
+      },
+      {
+        "part": "time (sanoq)",
+        "selector": ".fx-sessionwarn__time",
+        "required": true
+      },
+      {
+        "part": "bar",
+        "selector": ".fx-sessionwarn__bar"
+      },
+      {
+        "part": "expired",
+        "selector": ".fx-sessionwarn__expired"
+      }
+    ],
+    "options": {
+      "activity": {
+        "attr": "data-activity",
+        "default": "on",
+        "values": [
+          {
+            "value": "off",
+            "note": "faollik taymerni qayta boşlamaydi",
+            "selector": ".fx-sessionwarn"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "warning",
+        "trigger": "attribute",
+        "selector": "[data-state=\"warning\"]"
+      },
+      {
+        "name": "urgent (≤ 30 s)",
+        "trigger": "attribute",
+        "selector": "[data-state=\"urgent\"]"
+      },
+      {
+        "name": "expired",
+        "trigger": "attribute",
+        "selector": "[data-state=\"expired\"]"
+      }
+    ],
+    "accessibility": {
+      "apg": "alertdialog",
+      "role": "alertdialog",
+      "keyboard": [
+        {
+          "keys": "Enter, Space",
+          "action": "Fokusdagi tugma (oçilganda — «Davom etiş»)"
+        },
+        {
+          "keys": "Esc",
+          "action": "Davom etiş — sessiya uzaytiriladi"
+        },
+        {
+          "keys": "Tab",
+          "action": "Ikki tugma orasida (fokus oyna içida)"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-muted",
+      "--fx-bg-warning-subtle",
+      "--fx-control-h-lg",
+      "--fx-ease-standard",
+      "--fx-fg-error",
+      "--fx-fg-warning",
+      "--fx-font-adjust-mono",
+      "--fx-font-family-mono",
+      "--fx-font-size-display-md",
+      "--fx-font-size-sm",
+      "--fx-font-weight-semibold",
+      "--fx-line-height-tight",
+      "--fx-motion-base",
+      "--fx-motion-slower",
+      "--fx-radius-circle",
+      "--fx-radius-pill",
+      "--fx-sessionwarn-left",
+      "--fx-size-icon-lg",
+      "--fx-space-1",
+      "--fx-space-3",
+      "--fx-text-error",
+      "--fx-text-primary",
+      "--fx-text-secondary"
+    ],
+    "since": "0.29.0",
+    "updated": "0.29.0",
+    "changes": [
+      {
+        "version": "0.29.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "new",
+            "text": "Sessiya tugaşi ogohlantirişi: 2 daqiqa qolganda taymerli dialog, «Davom etiş» (Esc ham) / «Çiqiş», faollik taymerni yangilaydi, ekran öquvçiga har daqiqada (4.197)"
+          }
+        ]
+      }
+    ]
+  }
+}

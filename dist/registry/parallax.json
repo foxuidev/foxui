@@ -1,0 +1,114 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "parallax",
+  "type": "registry:style",
+  "title": "Parallaks qatlamlar",
+  "description": "Sahifa aylantirilganda qatlamlar turli tezlikda siljiydi: har [data-fx-parallax] element öz tezligida — slow, standart, fast yoki reverse (teskari). data-axis=\"x\" — gorizontal qatorlar (qöşni qatorlar teskari yönalişda sirpanadi). JS'siz: scroll-driven animatsiya (animation-timeline: view()), şuning uçun asosiy oqimni band qilmaydi. Siljiş masofasi --fx-motion-shift-lg tokenidan; harakat kamaytirilsa, data-fx-motion=\"none\" yoki brauzer qöllamasa — qatlamlar joyida turadi. .fx-parallax — çetidan çiqqanini kesuvçi konteyner.",
+  "files": [
+    {
+      "path": "foxui/parallax.css",
+      "type": "registry:file",
+      "target": "foxui/parallax.css",
+      "content": "@layer fx.components {\n  \n  .fx-parallax { position: relative; overflow: clip; min-inline-size: 0; max-inline-size: 100%; }\n  .fx-parallax__row { display: flex; gap: var(--fx-space-4); inline-size: max-content; }\n  [data-fx-parallax] { --_depth: 1; --_dist: calc(var(--fx-motion-shift-lg) * 3); }\n  [data-fx-parallax=\"slow\"] { --_depth: 0.5; }\n  [data-fx-parallax=\"fast\"] { --_depth: 2; }\n  [data-fx-parallax=\"reverse\"] { --_depth: -1; }\n  @supports (animation-timeline: view()) {\n    @media (prefers-reduced-motion: no-preference) {\n      [data-fx-parallax] {\n        animation: fx-parallax-y linear both;\n        animation-duration: auto;\n        animation-timeline: view();\n        animation-range: cover;\n        will-change: translate;\n      }\n      [data-fx-parallax][data-axis=\"x\"] { animation-name: fx-parallax-x; --_dist: calc(var(--fx-motion-shift-lg) * 8); }\n      [data-fx-motion=\"none\"] [data-fx-parallax], [data-fx-parallax][data-fx-motion=\"none\"] { animation: none; }\n    }\n  }\n  @keyframes fx-parallax-y { from { translate: 0 calc(var(--_dist) * var(--_depth)); } to { translate: 0 calc(var(--_dist) * var(--_depth) * -1); } }\n  @keyframes fx-parallax-x { from { translate: calc(var(--_dist) * var(--_depth) * -1) 0; } to { translate: calc(var(--_dist) * var(--_depth)) 0; } }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<section class=\"fx-parallax\" aria-label=\"Loyihalar lentasi\" style=\"display:grid;gap:var(--fx-space-4);padding-block:var(--fx-space-8)\">\n  <div class=\"fx-parallax__row\" data-fx-parallax data-axis=\"x\"><div class=\"fx-card\" style=\"inline-size:15rem;block-size:10rem;padding:var(--fx-space-4);display:flex;align-items:end;background:linear-gradient(150deg, var(--fx-bg-category-blue-subtle), var(--fx-bg-category-purple))\"><strong>Samarqand Grand</strong></div><div class=\"fx-card\" style=\"inline-size:15rem;block-size:10rem;padding:var(--fx-space-4);display:flex;align-items:end;background:linear-gradient(150deg, var(--fx-bg-category-green-subtle), var(--fx-bg-category-blue))\"><strong>Tong maktabi</strong></div><div class=\"fx-card\" style=\"inline-size:15rem;block-size:10rem;padding:var(--fx-space-4);display:flex;align-items:end;background:linear-gradient(150deg, var(--fx-bg-category-coral-subtle), var(--fx-bg-category-yellow))\"><strong>Zarafşon Tekstil</strong></div><div class=\"fx-card\" style=\"inline-size:15rem;block-size:10rem;padding:var(--fx-space-4);display:flex;align-items:end;background:linear-gradient(150deg, var(--fx-bg-category-pink-subtle), var(--fx-bg-category-purple))\"><strong>Mehr klinikasi</strong></div><div class=\"fx-card\" style=\"inline-size:15rem;block-size:10rem;padding:var(--fx-space-4);display:flex;align-items:end;background:linear-gradient(150deg, var(--fx-bg-category-yellow-subtle), var(--fx-bg-category-green))\"><strong>Boğ kafe</strong></div><div class=\"fx-card\" style=\"inline-size:15rem;block-size:10rem;padding:var(--fx-space-4);display:flex;align-items:end;background:linear-gradient(150deg, var(--fx-bg-category-purple-subtle), var(--fx-bg-category-pink))\"><strong>Navoiy kitob</strong></div></div>\n  <div class=\"fx-parallax__row\" data-fx-parallax=\"reverse\" data-axis=\"x\"><div class=\"fx-card\" style=\"inline-size:15rem;block-size:10rem;padding:var(--fx-space-4);display:flex;align-items:end;background:linear-gradient(150deg, var(--fx-bg-category-pink-subtle), var(--fx-bg-category-purple))\"><strong>Mehr klinikasi</strong></div><div class=\"fx-card\" style=\"inline-size:15rem;block-size:10rem;padding:var(--fx-space-4);display:flex;align-items:end;background:linear-gradient(150deg, var(--fx-bg-category-yellow-subtle), var(--fx-bg-category-green))\"><strong>Boğ kafe</strong></div><div class=\"fx-card\" style=\"inline-size:15rem;block-size:10rem;padding:var(--fx-space-4);display:flex;align-items:end;background:linear-gradient(150deg, var(--fx-bg-category-purple-subtle), var(--fx-bg-category-pink))\"><strong>Navoiy kitob</strong></div><div class=\"fx-card\" style=\"inline-size:15rem;block-size:10rem;padding:var(--fx-space-4);display:flex;align-items:end;background:linear-gradient(150deg, var(--fx-bg-category-blue-subtle), var(--fx-bg-category-purple))\"><strong>Samarqand Grand</strong></div><div class=\"fx-card\" style=\"inline-size:15rem;block-size:10rem;padding:var(--fx-space-4);display:flex;align-items:end;background:linear-gradient(150deg, var(--fx-bg-category-green-subtle), var(--fx-bg-category-blue))\"><strong>Tong maktabi</strong></div><div class=\"fx-card\" style=\"inline-size:15rem;block-size:10rem;padding:var(--fx-space-4);display:flex;align-items:end;background:linear-gradient(150deg, var(--fx-bg-category-coral-subtle), var(--fx-bg-category-yellow))\"><strong>Zarafşon Tekstil</strong></div></div>\n</section>\n<section class=\"fx-parallax\" aria-label=\"Galereya\" style=\"display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--fx-space-4);padding-block:var(--fx-space-12);margin-block-start:var(--fx-space-6)\">\n  <div data-fx-parallax=\"slow\" style=\"display:grid;gap:var(--fx-space-4)\"><div class=\"fx-card\" style=\"block-size:12rem;padding:var(--fx-space-4);display:flex;align-items:end;background:linear-gradient(150deg, var(--fx-bg-category-blue-subtle), var(--fx-bg-category-purple))\"><strong>Samarqand Grand</strong></div><div class=\"fx-card\" style=\"block-size:12rem;padding:var(--fx-space-4);display:flex;align-items:end;background:linear-gradient(150deg, var(--fx-bg-category-green-subtle), var(--fx-bg-category-blue))\"><strong>Tong maktabi</strong></div><div class=\"fx-card\" style=\"block-size:12rem;padding:var(--fx-space-4);display:flex;align-items:end;background:linear-gradient(150deg, var(--fx-bg-category-coral-subtle), var(--fx-bg-category-yellow))\"><strong>Zarafşon Tekstil</strong></div></div>\n  <div data-fx-parallax=\"fast\" style=\"display:grid;gap:var(--fx-space-4)\"><div class=\"fx-card\" style=\"block-size:12rem;padding:var(--fx-space-4);display:flex;align-items:end;background:linear-gradient(150deg, var(--fx-bg-category-green-subtle), var(--fx-bg-category-blue))\"><strong>Tong maktabi</strong></div><div class=\"fx-card\" style=\"block-size:12rem;padding:var(--fx-space-4);display:flex;align-items:end;background:linear-gradient(150deg, var(--fx-bg-category-coral-subtle), var(--fx-bg-category-yellow))\"><strong>Zarafşon Tekstil</strong></div><div class=\"fx-card\" style=\"block-size:12rem;padding:var(--fx-space-4);display:flex;align-items:end;background:linear-gradient(150deg, var(--fx-bg-category-pink-subtle), var(--fx-bg-category-purple))\"><strong>Mehr klinikasi</strong></div></div>\n  <div data-fx-parallax=\"reverse\" style=\"display:grid;gap:var(--fx-space-4)\"><div class=\"fx-card\" style=\"block-size:12rem;padding:var(--fx-space-4);display:flex;align-items:end;background:linear-gradient(150deg, var(--fx-bg-category-coral-subtle), var(--fx-bg-category-yellow))\"><strong>Zarafşon Tekstil</strong></div><div class=\"fx-card\" style=\"block-size:12rem;padding:var(--fx-space-4);display:flex;align-items:end;background:linear-gradient(150deg, var(--fx-bg-category-pink-subtle), var(--fx-bg-category-purple))\"><strong>Mehr klinikasi</strong></div><div class=\"fx-card\" style=\"block-size:12rem;padding:var(--fx-space-4);display:flex;align-items:end;background:linear-gradient(150deg, var(--fx-bg-category-yellow-subtle), var(--fx-bg-category-green))\"><strong>Boğ kafe</strong></div></div>\n</section>",
+    "dont": [
+      "Matn abzatslarini parallaks qilmang — öqiş qiyinlaşadi; faqat rasm, karta va bezak qatlamlari.",
+      "Bitta ekranda uçtadan ortiq tezlik işlatmang — tartibsiz körinadi.",
+      "Muhim tugma yoki formani siljiydigan qatlamga qöymang."
+    ],
+    "a11y": "Faqat köriniş: DOM tartibi, fokus va ekran öquvçi özgarmaydi. prefers-reduced-motion va data-fx-motion=\"none\"da siljiş yöq. Gorizontal qatorlar konteynerda kesiladi — kesilgan kartalar havola bölsa, ular fokusda körinmay qolişi mumkin: lentadagi kartalarni bezak sifatida işlating yoki röyxatni boşqa joyda ham bering.",
+    "qisqa": "Sahifa surilganda matn va fon kabi qatlamlarni bir-biridan farqli tezlikda siljitadi.",
+    "category": "layout",
+    "layer": "primitive",
+    "implementation": "css",
+    "whenToUse": [
+      "Landing hero ostidagi loyihalar lentasi (Hero Parallax).",
+      "Rasm galereyasi ustunlari turli tezlikda — çuqurlik hissi."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Blok körinişga kirganda bir marta paydo bölişi",
+        "use": "motion"
+      },
+      {
+        "text": "Logotiplar uzluksiz aylanişi",
+        "use": "marquee"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "layer",
+        "selector": "[data-fx-parallax]",
+        "required": true
+      },
+      {
+        "part": "container",
+        "selector": ".fx-parallax"
+      },
+      {
+        "part": "row",
+        "selector": ".fx-parallax__row"
+      }
+    ],
+    "options": {
+      "speed": {
+        "attr": "data-fx-parallax",
+        "default": "normal",
+        "values": [
+          {
+            "value": "slow",
+            "note": "0,5×"
+          },
+          {
+            "value": "fast",
+            "note": "2×"
+          },
+          {
+            "value": "reverse",
+            "note": "teskari yönaliş"
+          }
+        ]
+      },
+      "axis": {
+        "attr": "data-axis",
+        "default": "y",
+        "values": [
+          {
+            "value": "y"
+          },
+          {
+            "value": "x",
+            "note": "gorizontal, masofa kattaroq"
+          }
+        ]
+      }
+    },
+    "states": [],
+    "accessibility": {
+      "keyboard": []
+    },
+    "tokens": [
+      "--fx-motion-shift-lg",
+      "--fx-space-4"
+    ],
+    "since": "0.29.0",
+    "updated": "0.29.0",
+    "changes": [
+      {
+        "version": "0.29.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "new",
+            "text": "Parallaks qatlamlar (4.38): data-fx-parallax (slow · fast · reverse, data-axis=\"x\"), JS'siz scroll-driven animatsiya; harakat kamaytirilsa joyida."
+          }
+        ]
+      }
+    ]
+  }
+}

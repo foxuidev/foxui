@@ -1,0 +1,190 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "flag",
+  "type": "registry:style",
+  "title": "Mamlakat bayroği",
+  "description": "Sodda geometrik bayroqlar (4.145) — telefon kodi (+998), til va valyuta tanlagiçlari, mijoz mamlakati ustuni uçun. Faqat CSS gradientlar: rasm yuklanmaydi, inline SVG va emoji yöq (emoji bayroq Windows'da «UZ» harflari bölib çiqadi). Çizma 4:3; data-shape=\"circle\" — avatar va til tugmasi uçun doira. 12 mamlakat: Özbekiston, Qozoğiston, Rossiya, Turkiya, AQSh, BAA, Xitoy, Koreya, Tojikiston, Qirğiziston, Germaniya, Yaponiya. Mayda detallar (yulduz, gerb) nuqta yoki halqaga soddalaştirilgan — 16–24 px'da baribir körinmaydi.",
+  "files": [
+    {
+      "path": "foxui/flag.css",
+      "type": "registry:file",
+      "target": "foxui/flag.css",
+      "content": "@layer fx.components {\n  \n  .fx-flag {\n    --_h: var(--fx-size-icon-md);\n    --_r: var(--fx-color-red-600);\n    --_w: var(--fx-color-white);\n    --_b: var(--fx-color-blue-700);\n    --_g: var(--fx-color-green-600);\n    --_y: var(--fx-color-amber-300);\n    --_k: var(--fx-color-black);\n    --_c: color-mix(in oklab, var(--fx-color-blue-600) 65%, var(--fx-color-green-600));\n    --_s: color-mix(in oklab, var(--fx-color-blue-300) 60%, var(--fx-color-blue-600));\n    display: inline-block;\n    flex: none;\n    block-size: var(--_h);\n    aspect-ratio: 4 / 3;\n    border-radius: calc(var(--fx-radius-badge) / 2);\n    background: var(--fx-bg-muted);\n    outline: var(--fx-border-width-default) solid var(--fx-border-color-default);\n    outline-offset: calc(var(--fx-border-width-default) * -1);\n    background-repeat: no-repeat;\n    vertical-align: middle;\n    overflow: hidden;\n  }\n  .fx-flag[data-size=\"sm\"] { --_h: var(--fx-size-icon-sm); }\n  .fx-flag[data-size=\"lg\"] { --_h: var(--fx-size-icon-lg); }\n  .fx-flag[data-size=\"xl\"] { --_h: var(--fx-space-12); border-radius: var(--fx-radius-badge); }\n  \n  .fx-flag[data-shape=\"circle\"] { aspect-ratio: 1; border-radius: var(--fx-radius-circle); background-size: 133.34% 100%; background-position: center; }\n\n  \n  .fx-flag[data-country=\"uz\"] { background-image:\n    radial-gradient(7.5% 10% at 17% 16.5%, var(--_c) 96%, transparent 100%),\n    radial-gradient(8.5% 11.3% at 13.5% 16.5%, var(--_w) 96%, transparent 100%),\n    radial-gradient(1.6% 2.1% at 32% 9%, var(--_w) 90%, transparent), radial-gradient(1.6% 2.1% at 38% 9%, var(--_w) 90%, transparent), radial-gradient(1.6% 2.1% at 44% 9%, var(--_w) 90%, transparent),\n    radial-gradient(1.6% 2.1% at 35% 17%, var(--_w) 90%, transparent), radial-gradient(1.6% 2.1% at 41% 17%, var(--_w) 90%, transparent),\n    linear-gradient(to bottom, var(--_c) 0 32%, var(--_r) 32% 34%, var(--_w) 34% 66%, var(--_r) 66% 68%, var(--_g) 68%); }\n  \n  .fx-flag[data-country=\"kz\"] { background-image:\n    radial-gradient(11% 14.7% at 52% 44%, var(--_y) 96%, transparent 100%),\n    radial-gradient(16% 21.3% at 52% 44%, transparent 78%, var(--_y) 80% 90%, transparent 92%),\n    linear-gradient(to right, transparent 0 6%, var(--_y) 6% 9%, transparent 9%),\n    linear-gradient(var(--_s), var(--_s)); }\n  \n  .fx-flag[data-country=\"ru\"] { background-image: linear-gradient(to bottom, var(--_w) 0 33.34%, var(--fx-color-blue-600) 33.34% 66.67%, var(--_r) 66.67%); }\n  \n  .fx-flag[data-country=\"tr\"] { background-image:\n    radial-gradient(10% 13.3% at 41% 50%, var(--_r) 96%, transparent 100%),\n    radial-gradient(12.5% 16.7% at 37% 50%, var(--_w) 96%, transparent 100%),\n    radial-gradient(4% 5.3% at 57% 50%, var(--_w) 92%, transparent 100%),\n    linear-gradient(var(--_r), var(--_r)); }\n  \n  .fx-flag[data-country=\"us\"] {\n    background-image:\n      radial-gradient(circle, var(--_w) 0 28%, transparent 34%),\n      linear-gradient(var(--fx-color-blue-900), var(--fx-color-blue-900)),\n      repeating-linear-gradient(to bottom, var(--_r) 0 7.693%, var(--_w) 7.693% 15.386%);\n    background-size: 8% 10.77%, 40% 53.85%, 100% 100%;\n    background-position: 0 0, 0 0, 0 0;\n    background-repeat: repeat, no-repeat, no-repeat;\n  }\n  .fx-flag[data-country=\"us\"][data-shape=\"circle\"] { background-size: 10.67% 10.77%, 53.34% 53.85%, 133.34% 100%; background-position: 0 0, 0 0, center; }\n  \n  .fx-flag[data-country=\"ae\"] { background-image: linear-gradient(to right, var(--_r) 0 25%, transparent 25%), linear-gradient(to bottom, var(--_g) 0 33.34%, var(--_w) 33.34% 66.67%, var(--_k) 66.67%); }\n  \n  .fx-flag[data-country=\"cn\"] { background-image:\n    radial-gradient(7% 9.3% at 17% 25%, var(--_y) 92%, transparent 100%),\n    radial-gradient(2.4% 3.2% at 33% 10%, var(--_y) 90%, transparent), radial-gradient(2.4% 3.2% at 40% 20%, var(--_y) 90%, transparent),\n    radial-gradient(2.4% 3.2% at 40% 35%, var(--_y) 90%, transparent), radial-gradient(2.4% 3.2% at 33% 45%, var(--_y) 90%, transparent),\n    linear-gradient(var(--_r), var(--_r)); }\n  \n  .fx-flag[data-country=\"kr\"] { background-image:\n    radial-gradient(18% 24% at 50% 50%, transparent 96%, var(--_w) 100%),\n    linear-gradient(to bottom, transparent 26%, var(--_r) 26% 50%, var(--fx-color-blue-700) 50% 74%, transparent 74%),\n    linear-gradient(35deg, transparent 0 13%, var(--_k) 13% 19%, transparent 19% 81%, var(--_k) 81% 87%, transparent 87%),\n    linear-gradient(-35deg, transparent 0 13%, var(--_k) 13% 19%, transparent 19% 81%, var(--_k) 81% 87%, transparent 87%),\n    linear-gradient(var(--_w), var(--_w));\n    background-size: 100% 100%, 36% 100%, 100% 100%, 100% 100%, 100% 100%; background-position: 0 0, 50% 0, 0 0, 0 0, 0 0; }\n  .fx-flag[data-country=\"kr\"][data-shape=\"circle\"] { background-size: 133.34% 100%, 48% 100%, 133.34% 100%, 133.34% 100%, 133.34% 100%; background-position: center, 50% 0, center, center, center; }\n  \n  .fx-flag[data-country=\"tj\"] { background-image: radial-gradient(6% 8% at 50% 50%, var(--_y) 92%, transparent 100%), linear-gradient(to bottom, var(--_r) 0 28.6%, var(--_w) 28.6% 71.4%, var(--_g) 71.4%); }\n  \n  .fx-flag[data-country=\"kg\"] { background-image:\n    radial-gradient(9% 12% at 50% 50%, var(--_r) 60%, var(--_y) 64% 96%, transparent 100%),\n    repeating-conic-gradient(from 0deg at 50% 50%, var(--_y) 0 5deg, transparent 5deg 9deg),\n    linear-gradient(var(--_r), var(--_r));\n    background-size: 100% 100%, 40% 53.3%, 100% 100%; background-position: 0 0, 50% 50%, 0 0; }\n  \n  .fx-flag[data-country=\"de\"] { background-image: linear-gradient(to bottom, var(--_k) 0 33.34%, var(--_r) 33.34% 66.67%, var(--fx-color-amber-300) 66.67%); }\n  \n  .fx-flag[data-country=\"jp\"] { background-image: radial-gradient(22.5% 30% at 50% 50%, var(--_r) 96%, transparent 100%), linear-gradient(var(--_w), var(--_w)); }\n\n  \n  .fx-flag-label { display: inline-flex; align-items: center; gap: var(--fx-space-2); color: var(--fx-text-primary); font-size: var(--fx-font-size-sm); font-variant-numeric: tabular-nums; }\n  .fx-flag-label__code { color: var(--fx-text-tertiary); }\n  @media (forced-colors: active) { .fx-flag { forced-color-adjust: none; } }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<ul aria-label=\"Telefon kodlari\" style=\"display:grid;gap:var(--fx-space-2);list-style:none;padding:0;margin:0\">\n  <li class=\"fx-flag-label\"><span class=\"fx-flag\" data-country=\"uz\" role=\"img\" aria-label=\"Özbekiston\"></span>Özbekiston <span class=\"fx-flag-label__code\">+998</span></li>\n  <li class=\"fx-flag-label\"><span class=\"fx-flag\" data-country=\"kz\" role=\"img\" aria-label=\"Qozoğiston\"></span>Qozoğiston <span class=\"fx-flag-label__code\">+7</span></li>\n  <li class=\"fx-flag-label\"><span class=\"fx-flag\" data-country=\"ru\" role=\"img\" aria-label=\"Rossiya\"></span>Rossiya <span class=\"fx-flag-label__code\">+7</span></li>\n  <li class=\"fx-flag-label\"><span class=\"fx-flag\" data-country=\"tr\" role=\"img\" aria-label=\"Turkiya\"></span>Turkiya <span class=\"fx-flag-label__code\">+90</span></li>\n  <li class=\"fx-flag-label\"><span class=\"fx-flag\" data-country=\"us\" role=\"img\" aria-label=\"AQSh\"></span>AQSh <span class=\"fx-flag-label__code\">+1</span></li>\n  <li class=\"fx-flag-label\"><span class=\"fx-flag\" data-country=\"ae\" role=\"img\" aria-label=\"BAA\"></span>BAA <span class=\"fx-flag-label__code\">+971</span></li>\n  <li class=\"fx-flag-label\"><span class=\"fx-flag\" data-country=\"cn\" role=\"img\" aria-label=\"Xitoy\"></span>Xitoy <span class=\"fx-flag-label__code\">+86</span></li>\n  <li class=\"fx-flag-label\"><span class=\"fx-flag\" data-country=\"kr\" role=\"img\" aria-label=\"Koreya Respublikasi\"></span>Koreya Respublikasi <span class=\"fx-flag-label__code\">+82</span></li>\n  <li class=\"fx-flag-label\"><span class=\"fx-flag\" data-country=\"tj\" role=\"img\" aria-label=\"Tojikiston\"></span>Tojikiston <span class=\"fx-flag-label__code\">+992</span></li>\n  <li class=\"fx-flag-label\"><span class=\"fx-flag\" data-country=\"kg\" role=\"img\" aria-label=\"Qirğiziston\"></span>Qirğiziston <span class=\"fx-flag-label__code\">+996</span></li>\n  <li class=\"fx-flag-label\"><span class=\"fx-flag\" data-country=\"de\" role=\"img\" aria-label=\"Germaniya\"></span>Germaniya <span class=\"fx-flag-label__code\">+49</span></li>\n  <li class=\"fx-flag-label\"><span class=\"fx-flag\" data-country=\"jp\" role=\"img\" aria-label=\"Yaponiya\"></span>Yaponiya <span class=\"fx-flag-label__code\">+81</span></li>\n</ul>\n<p class=\"fx-flag-label\"><span class=\"fx-flag\" data-country=\"uz\" data-size=\"xl\" role=\"img\" aria-label=\"Özbekiston\"></span><span class=\"fx-flag\" data-country=\"uz\" data-size=\"lg\" data-shape=\"circle\" role=\"img\" aria-label=\"Özbekiston\"></span><span class=\"fx-flag\" data-country=\"tr\" data-size=\"lg\" data-shape=\"circle\" role=\"img\" aria-label=\"Turkiya\"></span><span class=\"fx-flag\" data-country=\"us\" data-size=\"sm\" role=\"img\" aria-label=\"AQSh\"></span></p>",
+    "dont": [
+      "Bayroqni yolğiz qoldirmang — yonida mamlakat nomi yoki kodi bölsin (bayroqlar öxşaş: Rossiya va Sloveniya, Indoneziya va Polşa).",
+      "Til tanlagiçda bayroqni til belgisi qilmang (ingliz tili ≠ AQSh) — til nomini yozing, bayroq faqat qöşimça.",
+      "Röyxatda yöq mamlakat uçun boşqa bayroqni qöymang — data-country notöğri bölsa neytral kulrang törtburçak çiqadi."
+    ],
+    "a11y": "Mazmunli bayroq: role=\"img\" + aria-label (mamlakat nomi). Yonida nom yozilgan bölsa — aria-hidden=\"true\" (takrorlanmasin).",
+    "qisqa": "Til yoki telefon kodi tanlanganda mamlakatni bayroği bilan tanitadi.",
+    "category": "display",
+    "layer": "primitive",
+    "implementation": "css",
+    "whenToUse": [
+      "Telefon raqami maydonida mamlakat kodi (+998) yonida.",
+      "Mijozlar jadvalida mamlakat ustuni, valyuta va til tanlagiç."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Brend yoki kompaniya logotipi",
+        "use": "avatar"
+      },
+      {
+        "text": "Telefon raqami kiritiş (kod tanlaş bilan)",
+        "use": "phone"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-flag",
+        "required": true
+      },
+      {
+        "part": "label",
+        "selector": ".fx-flag-label"
+      },
+      {
+        "part": "code",
+        "selector": ".fx-flag-label__code"
+      }
+    ],
+    "options": {
+      "country": {
+        "attr": "data-country",
+        "default": null,
+        "values": [
+          {
+            "value": "uz",
+            "note": "Özbekiston"
+          },
+          {
+            "value": "kz",
+            "note": "Qozoğiston"
+          },
+          {
+            "value": "ru",
+            "note": "Rossiya"
+          },
+          {
+            "value": "tr",
+            "note": "Turkiya"
+          },
+          {
+            "value": "us",
+            "note": "AQSh"
+          },
+          {
+            "value": "ae",
+            "note": "BAA"
+          },
+          {
+            "value": "cn",
+            "note": "Xitoy"
+          },
+          {
+            "value": "kr",
+            "note": "Koreya Respublikasi"
+          },
+          {
+            "value": "tj",
+            "note": "Tojikiston"
+          },
+          {
+            "value": "kg",
+            "note": "Qirğiziston"
+          },
+          {
+            "value": "de",
+            "note": "Germaniya"
+          },
+          {
+            "value": "jp",
+            "note": "Yaponiya"
+          }
+        ]
+      },
+      "size": {
+        "attr": "data-size",
+        "default": "md",
+        "values": [
+          {
+            "value": "sm"
+          },
+          {
+            "value": "md"
+          },
+          {
+            "value": "lg"
+          },
+          {
+            "value": "xl"
+          }
+        ]
+      },
+      "shape": {
+        "attr": "data-shape",
+        "default": "rect",
+        "values": [
+          {
+            "value": "rect",
+            "note": "4:3"
+          },
+          {
+            "value": "circle",
+            "note": "doira, çetlari kesiladi"
+          }
+        ]
+      }
+    },
+    "states": [],
+    "accessibility": {
+      "role": "img",
+      "keyboard": []
+    },
+    "tokens": [
+      "--fx-bg-muted",
+      "--fx-border-color-default",
+      "--fx-border-width-default",
+      "--fx-color-amber-300",
+      "--fx-color-black",
+      "--fx-color-blue-300",
+      "--fx-color-blue-600",
+      "--fx-color-blue-700",
+      "--fx-color-blue-900",
+      "--fx-color-green-600",
+      "--fx-color-red-600",
+      "--fx-color-white",
+      "--fx-font-size-sm",
+      "--fx-radius-badge",
+      "--fx-radius-circle",
+      "--fx-size-icon-lg",
+      "--fx-size-icon-md",
+      "--fx-size-icon-sm",
+      "--fx-space-12",
+      "--fx-space-2",
+      "--fx-text-primary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.29.0",
+    "updated": "0.29.0",
+    "changes": [
+      {
+        "version": "0.29.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "new",
+            "text": "Mamlakat bayroqlari (4.145): 12 ta sodda geometrik bayroq faqat CSS'da (Özbekiston, Qozoğiston, Rossiya, Turkiya, AQSh, BAA, Xitoy, Koreya va boşqalar), törtburçak va doira."
+          }
+        ]
+      }
+    ]
+  }
+}

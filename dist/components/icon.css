@@ -1,0 +1,45 @@
+@layer fx.components {
+  
+  .fx-icon { flex: none; inline-size: var(--fx-size-icon-md); block-size: var(--fx-size-icon-md); fill: none; stroke: currentColor; color: inherit; vertical-align: middle; }
+  .fx-icon[data-size="sm"] { inline-size: var(--fx-size-icon-sm); block-size: var(--fx-size-icon-sm); }
+  .fx-icon[data-size="lg"] { inline-size: var(--fx-size-icon-lg); block-size: var(--fx-size-icon-lg); }
+  .fx-icon[data-size="xl"] { inline-size: calc(var(--fx-size-icon-lg) * 1.5); block-size: calc(var(--fx-size-icon-lg) * 1.5); }
+  .fx-icon[data-size="em"] { inline-size: 1.25em; block-size: 1.25em; }
+  .fx-icon[data-tone="muted"] { color: var(--fx-text-tertiary); }
+  .fx-icon[data-tone="secondary"] { color: var(--fx-text-secondary); }
+  .fx-icon[data-tone="brand"] { color: var(--fx-text-brand); }
+  .fx-icon[data-tone="info"] { color: var(--fx-fg-info); }
+  .fx-icon[data-tone="success"] { color: var(--fx-fg-success); }
+  .fx-icon[data-tone="warning"] { color: var(--fx-fg-warning); }
+  .fx-icon[data-tone="error"] { color: var(--fx-fg-error); }
+  
+  .fx-icon[data-filled], .fx-icon.fx-on { fill: currentColor; }
+  
+  .fx-icon[data-weight="light"], [data-icon-weight="light"] { --fx-icon-stroke: 5.2%; }
+  .fx-icon[data-weight="regular"], [data-icon-weight="regular"] { --fx-icon-stroke: 7.3%; }
+  .fx-icon[data-weight="bold"], [data-icon-weight="bold"] { --fx-icon-stroke: 10.4%; }
+  .fx-icon[data-weight], [data-icon-weight] .fx-icon { stroke-width: var(--fx-icon-stroke, 7.3%); }
+  .fx-icon[data-weight] :is(path, line, polyline, circle, rect, ellipse, polygon),
+  [data-icon-weight] .fx-icon :is(path, line, polyline, circle, rect, ellipse, polygon) { stroke-width: var(--fx-icon-stroke, 7.3%); }
+  .fx-icon[data-grade="high"] { stroke: currentColor; stroke-width: 2.5%; stroke-linejoin: round; }
+  .fx-icon[data-grade="low"] { stroke: var(--fx-bg-surface); stroke-width: 2%; stroke-linejoin: round; }
+  .fx-icon[data-fill="auto"] .fx-icon__fill, .fx-icon[data-fill="on"] .fx-icon__line { display: none; }
+  .fx-icon[data-fill="on"] .fx-icon__fill,
+  :is([aria-pressed="true"], [aria-selected="true"], [aria-current]:not([aria-current="false"]), [aria-checked="true"], .fx-on) .fx-icon[data-fill="auto"] .fx-icon__fill,
+  .fx-icon[data-fill="auto"].fx-on .fx-icon__fill { display: inline; }
+  :is([aria-pressed="true"], [aria-selected="true"], [aria-current]:not([aria-current="false"]), [aria-checked="true"], .fx-on) .fx-icon[data-fill="auto"] .fx-icon__line,
+  .fx-icon[data-fill="auto"].fx-on .fx-icon__line { display: none; }
+  @media (forced-colors: active) { .fx-icon[data-grade="low"] { stroke: none; } }
+  
+  .fx-icon:is([data-container="tile"], [data-container="circle"]) { box-sizing: content-box; padding: calc(var(--fx-size-icon-md) * 0.41); border-radius: var(--fx-radius-control); background: var(--fx-bg-muted); }
+  .fx-icon[data-container="circle"] { border-radius: var(--fx-radius-circle); }
+  .fx-icon:is([data-container="tile"], [data-container="circle"])[data-size="sm"] { padding: calc(var(--fx-size-icon-sm) * 0.41); }
+  .fx-icon:is([data-container="tile"], [data-container="circle"])[data-size="lg"] { padding: calc(var(--fx-size-icon-lg) * 0.41); }
+  .fx-icon:is([data-container="tile"], [data-container="circle"])[data-size="xl"] { padding: calc(var(--fx-size-icon-lg) * 1.5 * 0.41); }
+  .fx-icon:is([data-container="tile"], [data-container="circle"])[data-tone="brand"] { background: var(--fx-bg-brand-subtle); }
+  .fx-icon:is([data-container="tile"], [data-container="circle"])[data-tone="info"] { background: var(--fx-bg-info-subtle); }
+  .fx-icon:is([data-container="tile"], [data-container="circle"])[data-tone="success"] { background: var(--fx-bg-success-subtle); }
+  .fx-icon:is([data-container="tile"], [data-container="circle"])[data-tone="warning"] { background: var(--fx-bg-warning-subtle); }
+  .fx-icon:is([data-container="tile"], [data-container="circle"])[data-tone="error"] { background: var(--fx-bg-error-subtle); }
+  @media (forced-colors: active) { .fx-icon:is([data-container="tile"], [data-container="circle"]) { border: var(--fx-border-width-default) solid CanvasText; } }
+}

@@ -1,0 +1,183 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "row",
+  "type": "registry:style",
+  "title": "Iş qatori",
+  "description": "Vazifa yoki murojaat qatori: boşida ustuvorlik — hover yoki fokusda örnida checkbox çiqadi (bitta katak, ikki rol); bittasi tanlansa — hamma qatorda checkbox. ID (mono), holat, sarlavha, oxirida yorliq, muddat (keçikkan — qizil), bajaruvçi. Guruhlar yiğiladi.",
+  "files": [
+    {
+      "path": "foxui/row.css",
+      "type": "registry:file",
+      "target": "foxui/row.css",
+      "content": "@layer fx.components {\n  \n  .fx-rows { display: grid; margin: 0; padding: 0; list-style: none; }\n  .fx-row {\n    display: grid; grid-template-columns: auto auto auto minmax(0, 1fr) auto; align-items: center; gap: var(--fx-space-3);\n    min-block-size: calc(var(--fx-control-h-md) + var(--fx-space-1)); padding-inline: var(--fx-space-3);\n    border-block-end: var(--fx-border-width-default) solid var(--fx-border-color-default);\n    color: var(--fx-text-primary); font-size: var(--fx-font-size-sm); text-decoration: none;\n    transition: background-color var(--fx-motion-fast) var(--fx-ease-standard);\n  }\n  .fx-row:hover, .fx-row:focus-within { background: var(--fx-bg-subtle); }\n  .fx-row:active { background: var(--fx-bg-muted); }\n  .fx-row[aria-current], .fx-row:has(.fx-row__sel input:checked) { background: var(--fx-bg-brand-subtle); }\n  .fx-row__lead { display: grid; place-items: center; inline-size: var(--fx-size-icon-md); }\n  .fx-row__lead > * { grid-area: 1 / 1; }\n  .fx-row__sel { opacity: 0; transition: opacity var(--fx-motion-fast) var(--fx-ease-standard); }\n  .fx-row:is(:hover, :focus-within) .fx-row__sel, .fx-rows:has(.fx-row__sel input:checked) .fx-row__sel { opacity: 1; }\n  .fx-row:is(:hover, :focus-within) .fx-row__lead > .fx-prio, .fx-rows:has(.fx-row__sel input:checked) .fx-row__lead > .fx-prio { opacity: 0; }\n  .fx-row__id { color: var(--fx-text-tertiary); font-family: var(--fx-font-family-mono); font-size-adjust: var(--fx-font-adjust-mono); font-size: var(--fx-font-size-xs); white-space: nowrap; }\n  .fx-row__title { overflow: hidden; color: inherit; text-decoration: none; text-overflow: ellipsis; white-space: nowrap; }\n  .fx-row__title:hover { text-decoration: underline; }\n  .fx-row__title::after { content: \"\"; position: absolute; inset: 0; } \n  .fx-row { position: relative; }\n  .fx-row :is(.fx-row__sel, .fx-row__end a, .fx-row__end button) { position: relative; z-index: 1; }\n  .fx-row__end { display: flex; align-items: center; gap: var(--fx-space-3); color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); white-space: nowrap; }\n  .fx-row__end > svg { inline-size: var(--fx-size-icon-sm); block-size: var(--fx-size-icon-sm); fill: currentColor; }\n  .fx-row__due { display: inline-flex; align-items: center; gap: var(--fx-space-1); }\n  .fx-row__due > svg { inline-size: var(--fx-size-icon-sm); block-size: var(--fx-size-icon-sm); fill: currentColor; }\n  .fx-row__due[data-tone=\"late\"] { color: var(--fx-fg-error); font-weight: var(--fx-font-weight-medium); }\n  .fx-row__due[data-tone=\"soon\"] { color: var(--fx-text-primary); font-weight: var(--fx-font-weight-medium); }\n  .fx-row[data-state=\"done\"] .fx-row__title, .fx-row[data-state=\"cancelled\"] .fx-row__title { color: var(--fx-text-tertiary); }\n  .fx-row[data-state=\"cancelled\"] .fx-row__title { text-decoration: line-through; }\n  \n  .fx-rows__group > summary { display: flex; align-items: center; gap: var(--fx-space-2); min-block-size: var(--fx-control-h-sm); padding-inline: var(--fx-space-3); background: var(--fx-bg-subtle); color: var(--fx-text-secondary); font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-semibold); list-style: none; cursor: pointer; }\n  .fx-rows__group > summary::-webkit-details-marker { display: none; }\n  .fx-rows__group > summary::before { content: \"\"; inline-size: var(--fx-size-icon-sm); block-size: var(--fx-size-icon-sm); background: currentColor; mask: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M6 4l4 4-4 4' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E\") center / contain no-repeat; transition: rotate var(--fx-motion-fast) var(--fx-ease-standard); }\n  .fx-rows__group[open] > summary::before { rotate: 90deg; }\n  .fx-rows__count { color: var(--fx-text-tertiary); font-weight: var(--fx-font-weight-regular); }\n  @media (max-width: 599.98px) { .fx-row { grid-template-columns: auto auto minmax(0, 1fr) auto; } .fx-row__id { display: none; } }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<details class=\"fx-rows__group\" open><summary><span class=\"fx-flow\" data-state=\"progress\" aria-hidden=\"true\"></span>Jarayonda <span class=\"fx-rows__count\">2</span></summary>\n<ul class=\"fx-rows\" id=\"vazifalar\">\n  <li class=\"fx-row\"><span class=\"fx-row__lead\"><span class=\"fx-prio\" data-level=\"urgent\" role=\"img\" aria-label=\"Şoşilinç\"><i></i></span><label class=\"fx-check fx-row__sel\"><input type=\"checkbox\" aria-label=\"Tanlaş: FX-214\"><span class=\"fx-check__box\"></span></label></span><span class=\"fx-row__id\">FX-214</span><span class=\"fx-flow\" data-state=\"progress\" role=\"img\" aria-label=\"Jarayonda\"></span><a class=\"fx-row__title\" href=\"#\">Grafik tooltipi klaviaturada</a><span class=\"fx-row__end\"><span class=\"fx-badge\" data-color=\"blue\">Komponent</span><span class=\"fx-row__due\" data-tone=\"late\">Keça</span><span class=\"fx-avatar\" data-size=\"sm\" data-color=\"purple\" role=\"img\" aria-label=\"Mister Fox\">MF</span></span></li>\n  <li class=\"fx-row\"><span class=\"fx-row__lead\"><span class=\"fx-prio\" data-level=\"2\" role=\"img\" aria-label=\"Örta\"><i></i></span><label class=\"fx-check fx-row__sel\"><input type=\"checkbox\" aria-label=\"Tanlaş: FX-219\"><span class=\"fx-check__box\"></span></label></span><span class=\"fx-row__id\">FX-219</span><span class=\"fx-flow\" data-state=\"review\" role=\"img\" aria-label=\"Tekşiruvda\"></span><a class=\"fx-row__title\" href=\"#\">Doska: klaviatura bilan sudraş</a><span class=\"fx-row__end\"><span class=\"fx-row__due\" data-tone=\"soon\">Bugun</span><span class=\"fx-avatar\" data-size=\"sm\" data-color=\"yellow\" role=\"img\" aria-label=\"Guli\">GU</span></span></li>\n</ul></details>",
+    "dont": [
+      "Qatorga köp amal tugmasi qöymang — hover amallar yoki menyu.",
+      "Sarlavhani ikki qatorga ötkazmang — bitta qator, töliq nom tafsilot panelida."
+    ],
+    "a11y": "Sarlavha — havola (butun qator bosiladi); checkbox aria-label bilan; ustuvorlik va holat role=img + aria-label.",
+    "qisqa": "Vazifa yoki murojaatning holati, muddati va bajaruvçisini bitta qatorda körsatadi.",
+    "category": "data",
+    "layer": "molecule",
+    "implementation": "css",
+    "whenToUse": [
+      "Vazifalar, murojaatlar, xatolar röyxati — tez skanerlaş va ommaviy tanlaş."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Köp ustunli, saralanadigan ma'lumot",
+        "use": "table"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "list",
+        "selector": ".fx-rows",
+        "required": true
+      },
+      {
+        "part": "row",
+        "selector": ".fx-row",
+        "required": true
+      },
+      {
+        "part": "lead",
+        "selector": ".fx-row__lead"
+      },
+      {
+        "part": "select",
+        "selector": ".fx-row__sel"
+      },
+      {
+        "part": "id",
+        "selector": ".fx-row__id"
+      },
+      {
+        "part": "title",
+        "selector": ".fx-row__title",
+        "required": true
+      },
+      {
+        "part": "end",
+        "selector": ".fx-row__end"
+      },
+      {
+        "part": "due",
+        "selector": ".fx-row__due"
+      },
+      {
+        "part": "group",
+        "selector": ".fx-rows__group"
+      },
+      {
+        "part": "count",
+        "selector": ".fx-rows__count"
+      }
+    ],
+    "options": {
+      "state": {
+        "attr": "data-state",
+        "default": "open",
+        "values": [
+          {
+            "value": "open"
+          },
+          {
+            "value": "done"
+          },
+          {
+            "value": "cancelled"
+          }
+        ]
+      },
+      "due": {
+        "attr": "data-tone",
+        "selector": ".fx-row__due",
+        "default": "normal",
+        "values": [
+          {
+            "value": "normal"
+          },
+          {
+            "value": "soon"
+          },
+          {
+            "value": "late"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "hover",
+        "trigger": "interaction",
+        "selector": ":hover"
+      },
+      {
+        "name": "current",
+        "trigger": "attribute",
+        "selector": "[aria-current]"
+      }
+    ],
+    "accessibility": {
+      "apg": "listbox",
+      "role": "list",
+      "keyboard": [
+        {
+          "keys": "Tab",
+          "action": "Sarlavha va checkbox böylab"
+        },
+        {
+          "keys": "Space",
+          "action": "Belgilaydi"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-brand-subtle",
+      "--fx-bg-muted",
+      "--fx-bg-subtle",
+      "--fx-border-color-default",
+      "--fx-border-width-default",
+      "--fx-control-h-md",
+      "--fx-control-h-sm",
+      "--fx-ease-standard",
+      "--fx-fg-error",
+      "--fx-font-adjust-mono",
+      "--fx-font-family-mono",
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-font-weight-medium",
+      "--fx-font-weight-regular",
+      "--fx-font-weight-semibold",
+      "--fx-motion-fast",
+      "--fx-size-icon-md",
+      "--fx-size-icon-sm",
+      "--fx-space-1",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-text-primary",
+      "--fx-text-secondary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.22.0",
+    "updated": "0.22.0",
+    "changes": [
+      {
+        "version": "0.22.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Iş qatori: ustuvorlik ↔ checkbox, ID, holat, muddat, guruhlar"
+          }
+        ]
+      }
+    ]
+  }
+}

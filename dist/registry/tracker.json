@@ -1,0 +1,190 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tracker",
+  "type": "registry:style",
+  "title": "Tracker (uptime)",
+  "description": "Kunlar böyiça holat çiziqçalari (4.129): har kun — bitta tor ustun; işladi, qisman uziliş, töxtadi va ma'lumot yöq — rang bilan birga şakl (yaxlit, kesik, qisqa-çiziqli, xira) bilan farqlanadi. Hover va fokusda tafsilot, tepada umumiy foiz. Server, integratsiya, tölov şlyuzi holati uçun.",
+  "files": [
+    {
+      "path": "foxui/tracker.css",
+      "type": "registry:file",
+      "target": "foxui/tracker.css",
+      "content": "@layer fx.components {\n  \n  .fx-tracker { display: grid; gap: var(--fx-space-2); min-inline-size: 0; font-size: var(--fx-font-size-sm); }\n  .fx-tracker__head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--fx-space-3); }\n  .fx-tracker__title { color: var(--fx-text-primary); font-weight: var(--fx-font-weight-medium); }\n  .fx-tracker__summary { color: var(--fx-text-secondary); font-variant-numeric: tabular-nums; }\n  .fx-tracker__bars { position: relative; display: flex; align-items: flex-end; gap: calc(var(--fx-space-1) / 2); block-size: var(--fx-control-h-sm); margin: 0; padding: 0; list-style: none; }\n  .fx-tracker__bar { --_c: var(--fx-fg-success); flex: 1 1 0; min-inline-size: calc(var(--fx-space-1) / 2); block-size: 100%; border-radius: calc(var(--fx-radius-badge) / 4); background: var(--_c); cursor: default; transition: opacity var(--fx-motion-fast) var(--fx-ease-standard), scale var(--fx-motion-fast) var(--fx-ease-standard); transform-origin: bottom; }\n  .fx-tracker__bar[data-status=\"warn\"] { --_c: var(--fx-fg-warning); background: linear-gradient(var(--_c) 0 42%, transparent 42% 58%, var(--_c) 58%); }\n  .fx-tracker__bar[data-status=\"down\"] { --_c: var(--fx-fg-error); block-size: 70%; background: repeating-linear-gradient(135deg, var(--_c) 0 3px, color-mix(in oklab, var(--_c) 55%, transparent) 3px 5px); }\n  .fx-tracker__bar[data-status=\"none\"] { --_c: var(--fx-viz-track); block-size: 40%; }\n  .fx-tracker__bars:has(.fx-tracker__bar:is(:hover, :focus-visible)) .fx-tracker__bar:not(:hover, :focus-visible) { opacity: 0.55; }\n  .fx-tracker__bar:is(:hover, :focus-visible) { scale: 1 1.08; }\n  .fx-tracker__bar:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-default); }\n  .fx-tracker__axis { display: flex; justify-content: space-between; color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); font-variant-numeric: tabular-nums; }\n  .fx-tracker__tip { position: absolute; z-index: 2; inset-block-end: calc(100% + var(--fx-space-2)); inline-size: max-content; max-inline-size: calc(var(--fx-popover-width) * 0.8); padding: var(--fx-space-2) var(--fx-space-3); border: var(--fx-border-width-default) solid var(--fx-border-color-surface); border-radius: var(--fx-radius-control); background: var(--fx-bg-surface); box-shadow: var(--fx-shadow-md); color: var(--fx-text-primary); font-size: var(--fx-font-size-xs); pointer-events: none; }\n  .fx-tracker__tip[hidden] { display: none; }\n  \n  .fx-tracker__legend { display: flex; flex-wrap: wrap; gap: var(--fx-space-1) var(--fx-space-4); margin: 0; padding: 0; list-style: none; color: var(--fx-text-secondary); font-size: var(--fx-font-size-xs); }\n  .fx-tracker__legend > li { display: inline-flex; align-items: center; gap: var(--fx-space-2); }\n  .fx-tracker__legend .fx-tracker__bar { flex: none; inline-size: var(--fx-space-2); block-size: var(--fx-space-3); }\n  .fx-tracker[data-size=\"sm\"] .fx-tracker__bars { block-size: var(--fx-space-6); }\n  @media (forced-colors: active) { .fx-tracker__bar { forced-color-adjust: none; background: CanvasText; } .fx-tracker__bar[data-status=\"none\"] { background: GrayText; } }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div class=\"fx-tracker\" data-fx-tracker>\n  <div class=\"fx-tracker__head\"><span class=\"fx-tracker__title\" id=\"trk1\">Tölov şlyuzi</span><span class=\"fx-tracker__summary\">99,6 % işlagan · 30 kun</span></div>\n  <ol class=\"fx-tracker__bars\" aria-labelledby=\"trk1\">\n    <li class=\"fx-tracker__bar\" data-status=\"ok\" aria-label=\"19-sen: işladi, 100 %\"></li>\n    <li class=\"fx-tracker__bar\" data-status=\"ok\" aria-label=\"20-sen: işladi, 100 %\"></li>\n    <li class=\"fx-tracker__bar\" data-status=\"ok\" aria-label=\"21-sen: işladi, 100 %\"></li>\n    <li class=\"fx-tracker__bar\" data-status=\"ok\" aria-label=\"22-sen: işladi, 100 %\"></li>\n    <li class=\"fx-tracker__bar\" data-status=\"ok\" aria-label=\"23-sen: işladi, 100 %\"></li>\n    <li class=\"fx-tracker__bar\" data-status=\"ok\" aria-label=\"24-sen: işladi, 100 %\"></li>\n    <li class=\"fx-tracker__bar\" data-status=\"ok\" aria-label=\"25-sen: işladi, 100 %\"></li>\n    <li class=\"fx-tracker__bar\" data-status=\"warn\" aria-label=\"26-sen: qisman uziliş, 98,6 %\"></li>\n    <li class=\"fx-tracker__bar\" data-status=\"ok\" aria-label=\"27-sen: işladi, 100 %\"></li>\n    <li class=\"fx-tracker__bar\" data-status=\"ok\" aria-label=\"28-sen: işladi, 100 %\"></li>\n    <li class=\"fx-tracker__bar\" data-status=\"ok\" aria-label=\"29-sen: işladi, 100 %\"></li>\n    <li class=\"fx-tracker__bar\" data-status=\"ok\" aria-label=\"30-sen: işladi, 100 %\"></li>\n    <li class=\"fx-tracker__bar\" data-status=\"ok\" aria-label=\"1-okt: işladi, 100 %\"></li>\n    <li class=\"fx-tracker__bar\" data-status=\"ok\" aria-label=\"2-okt: işladi, 100 %\"></li>\n    <li class=\"fx-tracker__bar\" data-status=\"ok\" aria-label=\"3-okt: işladi, 100 %\"></li>\n    <li class=\"fx-tracker__bar\" data-status=\"down\" aria-label=\"4-okt: töxtadi, 91,2 %\"></li>\n    <li class=\"fx-tracker__bar\" data-status=\"warn\" aria-label=\"5-okt: qisman uziliş, 98,6 %\"></li>\n    <li class=\"fx-tracker__bar\" data-status=\"ok\" aria-label=\"6-okt: işladi, 100 %\"></li>\n    <li class=\"fx-tracker__bar\" data-status=\"ok\" aria-label=\"7-okt: işladi, 100 %\"></li>\n    <li class=\"fx-tracker__bar\" data-status=\"ok\" aria-label=\"8-okt: işladi, 100 %\"></li>\n    <li class=\"fx-tracker__bar\" data-status=\"ok\" aria-label=\"9-okt: işladi, 100 %\"></li>\n    <li class=\"fx-tracker__bar\" data-status=\"ok\" aria-label=\"10-okt: işladi, 100 %\"></li>\n    <li class=\"fx-tracker__bar\" data-status=\"warn\" aria-label=\"11-okt: qisman uziliş, 98,6 %\"></li>\n    <li class=\"fx-tracker__bar\" data-status=\"ok\" aria-label=\"12-okt: işladi, 100 %\"></li>\n    <li class=\"fx-tracker__bar\" data-status=\"ok\" aria-label=\"13-okt: işladi, 100 %\"></li>\n    <li class=\"fx-tracker__bar\" data-status=\"ok\" aria-label=\"14-okt: işladi, 100 %\"></li>\n    <li class=\"fx-tracker__bar\" data-status=\"ok\" aria-label=\"15-okt: işladi, 100 %\"></li>\n    <li class=\"fx-tracker__bar\" data-status=\"ok\" aria-label=\"16-okt: işladi, 100 %\"></li>\n    <li class=\"fx-tracker__bar\" data-status=\"ok\" aria-label=\"17-okt: işladi, 100 %\"></li>\n    <li class=\"fx-tracker__bar\" data-status=\"none\" aria-label=\"18-okt: bugun, ma'lumot yiğilmoqda\"></li>\n  </ol>\n  <div class=\"fx-tracker__axis\" aria-hidden=\"true\"><span>30 kun oldin</span><span>Bugun</span></div>\n  <ul class=\"fx-tracker__legend\"><li><span class=\"fx-tracker__bar\" data-status=\"ok\"></span>Işladi</li><li><span class=\"fx-tracker__bar\" data-status=\"warn\"></span>Qisman uziliş</li><li><span class=\"fx-tracker__bar\" data-status=\"down\"></span>Töxtadi</li><li><span class=\"fx-tracker__bar\" data-status=\"none\"></span>Ma'lumot yöq</li></ul>\n</div>",
+    "dont": [
+      "Holatni faqat rang bilan bermang — har ustunda aria-label matni va pastda kalit (legend) bölsin.",
+      "90 kundan köp ustun bermang — ustun juda ingiçkalaşadi; uzun davr uçun chart (bar).",
+      "Tepada umumiy foizni (summary) tuşirib qoldirmang — asosiy javob şu."
+    ],
+    "a11y": "Röyxat (ol) sarlavhaga aria-labelledby bilan boğlangan; har ustun role=img + aria-label (sana va holat). Bitta Tab nuqtasi, ← → Home End; maslahat role=tooltip va aria-describedby.",
+    "qisqa": "Xizmat qaysi kunlari işlagani yoki uzilganini hamda jami qança vaqt işlaganini körsatadi.",
+    "category": "data",
+    "layer": "molecule",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Xizmat yoki integratsiyaning kunlik holatini qisqa körsatiş (uptime, sinxronizatsiya, tölov şlyuzi)."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Miqdorlar özgarişi vaqt böyiça",
+        "use": "chart"
+      },
+      {
+        "text": "Kunlar böyiça ziçlik (yil kalendari)",
+        "use": "heatmap"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-tracker",
+        "required": true
+      },
+      {
+        "part": "head",
+        "selector": ".fx-tracker__head"
+      },
+      {
+        "part": "title",
+        "selector": ".fx-tracker__title"
+      },
+      {
+        "part": "summary",
+        "selector": ".fx-tracker__summary"
+      },
+      {
+        "part": "bars",
+        "selector": ".fx-tracker__bars",
+        "required": true
+      },
+      {
+        "part": "bar",
+        "selector": ".fx-tracker__bar",
+        "required": true
+      },
+      {
+        "part": "axis",
+        "selector": ".fx-tracker__axis"
+      },
+      {
+        "part": "legend",
+        "selector": ".fx-tracker__legend"
+      },
+      {
+        "part": "tooltip",
+        "selector": ".fx-tracker__tip"
+      }
+    ],
+    "options": {
+      "status": {
+        "attr": "data-status",
+        "selector": ".fx-tracker__bar",
+        "default": "ok",
+        "values": [
+          {
+            "value": "ok",
+            "note": "yaxlit"
+          },
+          {
+            "value": "warn",
+            "note": "örtasi kesik"
+          },
+          {
+            "value": "down",
+            "note": "qisqa, qiya çiziqli"
+          },
+          {
+            "value": "none",
+            "note": "xira, past"
+          }
+        ]
+      },
+      "size": {
+        "attr": "data-size",
+        "default": "md",
+        "values": [
+          {
+            "value": "sm"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "hover",
+        "trigger": "interaction",
+        "selector": ".fx-tracker__bar:hover"
+      },
+      {
+        "name": "focus",
+        "trigger": "interaction",
+        "selector": ".fx-tracker__bar:focus-visible"
+      }
+    ],
+    "accessibility": {
+      "role": "img",
+      "keyboard": [
+        {
+          "keys": "Tab",
+          "action": "Kunlar qatoriga kiradi (oxirgi kunga)"
+        },
+        {
+          "keys": "← →, Home, End",
+          "action": "Kunlar böylab yuradi, maslahat çiqadi"
+        },
+        {
+          "keys": "Esc",
+          "action": "Maslahatni yopadi"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-surface",
+      "--fx-border-color-focus",
+      "--fx-border-color-surface",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-control-h-sm",
+      "--fx-ease-standard",
+      "--fx-fg-error",
+      "--fx-fg-success",
+      "--fx-fg-warning",
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-font-weight-medium",
+      "--fx-motion-fast",
+      "--fx-popover-width",
+      "--fx-radius-badge",
+      "--fx-radius-control",
+      "--fx-shadow-md",
+      "--fx-space-1",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-space-6",
+      "--fx-text-primary",
+      "--fx-text-secondary",
+      "--fx-text-tertiary",
+      "--fx-viz-track"
+    ],
+    "since": "0.28.0",
+    "updated": "0.28.0",
+    "changes": [
+      {
+        "version": "0.28.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "new",
+            "text": "Uptime / tracker çiziqçalari: kunlik holat şakl va söz bilan, klaviatura va maslahat"
+          }
+        ]
+      }
+    ]
+  }
+}

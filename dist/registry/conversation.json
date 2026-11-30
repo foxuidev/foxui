@@ -1,0 +1,151 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "conversation",
+  "type": "registry:style",
+  "title": "Suhbat oqimi",
+  "description": "Xabarlar lentasi (role=\"log\"): pastda bölsangiz yangi xabar va oqim matni avtomatik pastga tuşadi; yuqoriga çiqsangiz joyingiz saqlanadi va «↓ Yangi xabar» tugmasi (yangi xabarlar soni bilan) çiqadi. Pastda composer uçun joy. AI (72ch ustun) va messenjer variantlari.",
+  "files": [
+    {
+      "path": "foxui/conversation.css",
+      "type": "registry:file",
+      "target": "foxui/conversation.css",
+      "content": "@layer fx.components {\n  \n  .fx-conversation { position: relative; display: grid; grid-template-rows: minmax(0, 1fr) auto; min-block-size: 0; block-size: 100%; }\n  .fx-conversation__log {\n    grid-area: 1 / 1;\n    display: flex;\n    flex-direction: column;\n    gap: var(--fx-space-6);\n    min-block-size: 0;\n    padding-block: var(--fx-space-6);\n    padding-inline: max(var(--fx-space-4), calc((100% - 72ch) / 2));\n    overflow: hidden auto;\n    overscroll-behavior: contain;\n  }\n  .fx-conversation__log:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: calc(var(--fx-border-width-focus) * -1); }\n  .fx-conversation__log > .fx-message { inline-size: 100%; max-inline-size: none; }\n  .fx-conversation__log > .fx-message[data-role=\"user\"] { max-inline-size: 72ch; }\n  .fx-conversation[data-variant=\"messenger\"] .fx-conversation__log { gap: 0; padding-inline: var(--fx-space-4); }\n  .fx-conversation[data-variant=\"messenger\"] .fx-conversation__log > .fx-message[data-variant=\"bubble\"] { inline-size: auto; max-inline-size: min(78%, 64ch); }\n  .fx-conversation__empty { display: grid; justify-items: center; gap: var(--fx-space-3); margin-block: auto; text-align: center; color: var(--fx-text-secondary); font-size: var(--fx-font-size-sm); }\n  .fx-conversation__empty > h2 { margin: 0; color: var(--fx-text-primary); font-size: var(--fx-font-size-xl); font-weight: var(--fx-font-weight-semibold); }\n  .fx-conversation__jump {\n    grid-area: 1 / 1;\n    z-index: 1;\n    align-self: end;\n    justify-self: center;\n    display: inline-flex;\n    align-items: center;\n    gap: var(--fx-space-2);\n    margin-block-end: var(--fx-space-3);\n    padding: var(--fx-space-2) var(--fx-space-4);\n    border: var(--fx-border-width-default) solid var(--fx-border-color-default);\n    border-radius: var(--fx-radius-circle);\n    background: var(--fx-bg-surface);\n    color: var(--fx-text-primary);\n    box-shadow: var(--fx-shadow-md);\n    font: inherit;\n    font-size: var(--fx-font-size-sm);\n    cursor: pointer;\n    animation: fx-conversation-jump var(--fx-motion-base) var(--fx-ease-enter);\n    transition: background-color var(--fx-motion-fast) var(--fx-ease-standard), scale var(--fx-motion-instant) var(--fx-ease-standard);\n  }\n  .fx-conversation__jump:hover { background: var(--fx-bg-subtle); }\n  .fx-conversation__jump:active { scale: var(--fx-motion-press); }\n  .fx-conversation__jump:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-default); }\n  .fx-conversation__jump > svg { inline-size: var(--fx-size-icon-sm); block-size: var(--fx-size-icon-sm); fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }\n  .fx-conversation__jump [data-count]:not(:empty) { min-inline-size: var(--fx-size-icon-md); padding-inline: var(--fx-space-1); border-radius: var(--fx-radius-circle); background: var(--fx-bg-brand-solid); color: var(--fx-text-on-brand); font-size: var(--fx-font-size-xs); font-variant-numeric: tabular-nums; text-align: center; }\n  @keyframes fx-conversation-jump { from { opacity: 0; translate: 0 var(--fx-motion-shift-sm); } }\n  .fx-conversation__foot { grid-area: 2 / 1; padding: var(--fx-space-2) max(var(--fx-space-4), calc((100% - 72ch) / 2)) var(--fx-space-4); }\n  .fx-conversation[data-variant=\"messenger\"] .fx-conversation__foot { padding-inline: var(--fx-space-4); }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div class=\"fx-conversation\" id=\"cv1\" data-fx-conversation style=\"block-size: 34rem\">\n  <div class=\"fx-conversation__log\" role=\"log\" aria-live=\"polite\" aria-label=\"Suhbat\" tabindex=\"0\">\n    <div class=\"fx-message-divider\" data-type=\"date\"><span>Bugun</span></div>\n    <div class=\"fx-message\" data-role=\"user\"><div class=\"fx-message__body\">Nofaol mijozlarni arxivga köçir va oktabr hisobotini qayta hisobla.</div></div>\n    <div class=\"fx-message\">\n      <span class=\"fx-avatar\" data-color=\"purple\" role=\"img\" aria-label=\"Mister Fox\">MF</span>\n      <div class=\"fx-message__meta\"><span class=\"fx-message__name\">Mister Fox</span><span class=\"fx-ai-label\">AI</span><time>09:14</time></div>\n      <div class=\"fx-message__body\">\n        <details class=\"fx-reasoning\" data-fx-reasoning data-state=\"done\"><summary><svg data-fx-icon=\"spark\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z\"/></svg><span class=\"fx-reasoning__label\">8 soniya öyladi</span><svg data-fx-icon=\"chev\" class=\"fx-reasoning__chev\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M9 6l6 6-6 6\"/></svg></summary><div class=\"fx-reasoning__body\"><p>12 ta yozuv 2 yildan beri özgarmagan. Avval arxivlayman, keyin hisoblayman.</p></div></details>\n        <p>Tayyor: 12 ta nofaol mijoz arxivga köçirildi, oktabr tuşumi 1 284 500 000 söm<span class=\"fx-cite\"><a class=\"fx-cite__pill\" href=\"#cv-src\" aria-describedby=\"cv-c1\">1</a><span class=\"fx-cite__card\" id=\"cv-c1\" role=\"tooltip\"><span class=\"fx-cite__site\"><span class=\"fx-cite__fav\" aria-hidden=\"true\">M</span>moliya.example.uz</span><span class=\"fx-cite__title\">Oktabr oyi savdo hisoboti</span></span></span>.</p>\n        <div class=\"fx-msgactions\" role=\"toolbar\" aria-label=\"Javob amallari\" data-fx-msgactions data-reveal=\"hover\"><button type=\"button\" class=\"fx-msgactions__btn\" data-action=\"copy\" aria-label=\"Nusxalaş\"><svg data-fx-icon=\"copy\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V6a2 2 0 0 1 2-2h9\"/></svg><svg data-fx-icon=\"check\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12l5 5 9-10\"/></svg></button><button type=\"button\" class=\"fx-msgactions__btn\" data-action=\"retry\" aria-label=\"Qayta yaratiş\"><svg data-fx-icon=\"retry\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5\"/></svg></button><button type=\"button\" class=\"fx-msgactions__btn\" data-action=\"like\" aria-pressed=\"false\" aria-label=\"Yoqdi\"><svg data-fx-icon=\"up\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M7 11v9H4v-9h3zM7 11l4-7c1.5 0 2.5 1 2.5 2.5V9H19a2 2 0 0 1 2 2.3l-1 6A2 2 0 0 1 18 19H7\"/></svg></button><button type=\"button\" class=\"fx-msgactions__btn\" data-action=\"dislike\" aria-pressed=\"false\" aria-label=\"Yoqmadi\"><svg data-fx-icon=\"down\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><g transform=\"rotate(180 12 12)\"><path d=\"M7 11v9H4v-9h3zM7 11l4-7c1.5 0 2.5 1 2.5 2.5V9H19a2 2 0 0 1 2 2.3l-1 6A2 2 0 0 1 18 19H7\"/></g></svg></button><span class=\"fx-msgactions__status\" role=\"status\"></span></div>\n      </div>\n    </div>\n    <div class=\"fx-message\">\n      <span class=\"fx-avatar\" data-color=\"purple\" role=\"img\" aria-label=\"Mister Fox\">MF</span>\n      <div class=\"fx-message__meta\"><span class=\"fx-message__name\">Mister Fox</span></div>\n      <div class=\"fx-message__body\"><span class=\"fx-thinking\" role=\"status\"><svg data-fx-icon=\"spark\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z\"/></svg><span class=\"fx-shimmer-text\">Öylayapti…</span></span></div>\n    </div>\n  </div>\n  <button type=\"button\" class=\"fx-conversation__jump\" hidden><svg data-fx-icon=\"arrowdown\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12l7 7 7-7\"/></svg><span>Yangi xabar</span><span data-count></span></button>\n  <div class=\"fx-conversation__foot\"><form class=\"fx-composer\" data-fx-composer aria-label=\"Mister Foxga xabar\"><div class=\"fx-composer__row\"><textarea class=\"fx-composer__input\" rows=\"1\" placeholder=\"Mister Foxga yozing…\" aria-label=\"Xabar\"></textarea><button type=\"button\" class=\"fx-composer__send\" aria-label=\"Ovoz yoziş\" data-label-mic=\"Ovoz yoziş\" data-label-send=\"Yuboriş\" data-label-stop=\"Töxtatiş\"><svg data-fx-icon=\"mic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"9\" y=\"3\" width=\"6\" height=\"11\" rx=\"3\"/><path d=\"M5 11a7 7 0 0 0 14 0M12 18v3\"/></svg><svg data-fx-icon=\"send\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 19V5M5 12l7-7 7 7\"/></svg><svg data-fx-icon=\"stop\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"7\" y=\"7\" width=\"10\" height=\"10\" rx=\"2\"/></svg></button></div></form></div>\n</div>",
+    "dont": [
+      "Oqimli (hali yozilayotgan) xabarga aria-busy=\"true\" bering — ekran öqigiç butun matnni takrorlamasin.",
+      "Foydalanuvçi yuqoriga çiqqanda oqimni majburan pastga tortmang — JS buni qilmaydi.",
+      "Log elementini tabindex'siz qoldirmang — klaviatura bilan aylantiriş uçun fokus kerak."
+    ],
+    "a11y": "role=\"log\" aria-live=\"polite\" tabindex=\"0\" + aria-label. «Yangi xabar» tugmasi — oddiy tugma, foydalanuvçi yuqorida bölgandagina körinadi. Oqim paytida aria-busy bilan töliq takrorlaş oldi olinadi. Reduced-motion'da pastga sakraş silliq emas.",
+    "qisqa": "Xabarlarni ketma-ket körsatadi. Eski xabarlarni öqiyotganda yangilari haqida belgi beradi.",
+    "category": "layout",
+    "layer": "pattern",
+    "implementation": "css+js",
+    "whenToUse": [
+      "AI çat yoki messenjer sahifasining xabarlar örni."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Statik izohlar röyxati",
+        "use": "list"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-conversation",
+        "required": true
+      },
+      {
+        "part": "log",
+        "selector": ".fx-conversation__log",
+        "required": true
+      },
+      {
+        "part": "empty",
+        "selector": ".fx-conversation__empty"
+      },
+      {
+        "part": "jump",
+        "selector": ".fx-conversation__jump"
+      },
+      {
+        "part": "foot",
+        "selector": ".fx-conversation__foot"
+      }
+    ],
+    "options": {
+      "variant": {
+        "attr": "data-variant",
+        "default": "ai",
+        "values": [
+          {
+            "value": "messenger",
+            "note": "Töliq kenglik, pufakçalar öz oraliği bilan."
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "at-bottom",
+        "trigger": "attribute",
+        "selector": "[data-at-bottom]"
+      },
+      {
+        "name": "focus",
+        "trigger": "interaction",
+        "selector": ":focus-visible"
+      }
+    ],
+    "accessibility": {
+      "apg": "feed",
+      "role": "log",
+      "keyboard": [
+        {
+          "keys": "Tab",
+          "action": "Lentaga, söng “Yangi xabar” tugmasiga"
+        },
+        {
+          "keys": "↑ ↓, PageUp/PageDown",
+          "action": "Aylantiriş"
+        },
+        {
+          "keys": "Enter",
+          "action": "“Yangi xabar” — pastga"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-brand-solid",
+      "--fx-bg-subtle",
+      "--fx-bg-surface",
+      "--fx-border-color-default",
+      "--fx-border-color-focus",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-ease-enter",
+      "--fx-ease-standard",
+      "--fx-font-size-sm",
+      "--fx-font-size-xl",
+      "--fx-font-size-xs",
+      "--fx-font-weight-semibold",
+      "--fx-motion-base",
+      "--fx-motion-fast",
+      "--fx-motion-instant",
+      "--fx-motion-press",
+      "--fx-motion-shift-sm",
+      "--fx-radius-circle",
+      "--fx-shadow-md",
+      "--fx-size-icon-md",
+      "--fx-size-icon-sm",
+      "--fx-space-1",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-space-6",
+      "--fx-text-on-brand",
+      "--fx-text-primary",
+      "--fx-text-secondary"
+    ],
+    "since": "0.23.0",
+    "updated": "0.23.0",
+    "changes": [
+      {
+        "version": "0.23.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Suhbat oqimi: avto-pastga, «Yangi xabar» tugmasi"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,235 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "searchresults",
+  "type": "registry:style",
+  "title": "Qidiruv natijalari sahifasi",
+  "description": "Sayt yoki ilova böyiça qidiruv natijalari sahifasi (4.196): katta qidiruv maydoni (sörov saqlangan), xulosa («narx» böyiça 48 ta natija), imlo taklifi («Balki … demoqçimisiz?»), qamrov yorliqlari (soni bilan, aria-current) va saralaş; çapda fx-facets, öngda natijalar. Har natija: joylaşuv yöli, sarlavha havolasi (körilgan havola biroz sönadi), parça — mos sözlar <mark> bilan (fon + qalin). Eng mos natija data-type=\"best\" bilan kartada. Natija yöq bölsa — .fx-searchresults__none: tekşiriş maslahatlari va maşhur sahifalar havolalari. Pastda fx-pagination. Qidiruv mexanizmi ilovada; naqş tuzilma va holatlarni beradi.",
+  "files": [
+    {
+      "path": "foxui/searchresults.css",
+      "type": "registry:file",
+      "target": "foxui/searchresults.css",
+      "content": "@layer fx.components {\n  \n  .fx-searchresults { display: grid; grid-template-columns: minmax(0, calc(var(--fx-space-12) * 5.5)) minmax(0, 1fr); align-items: start; gap: var(--fx-space-6) var(--fx-space-10); }\n  .fx-searchresults__top { grid-column: 1 / -1; display: grid; gap: var(--fx-space-3); }\n  .fx-searchresults__form { display: flex; gap: var(--fx-space-2); max-inline-size: calc(var(--fx-dialog-width) * 1.6); }\n  .fx-searchresults__form > .fx-search { flex: 1 1 auto; min-inline-size: 0; }\n  .fx-searchresults__summary { margin: 0; color: var(--fx-text-secondary); font-size: var(--fx-font-size-sm); font-variant-numeric: tabular-nums; }\n  .fx-searchresults__summary > b { color: var(--fx-text-primary); font-weight: var(--fx-font-weight-semibold); }\n  .fx-searchresults__suggest { margin: 0; color: var(--fx-text-secondary); font-size: var(--fx-font-size-sm); }\n  .fx-searchresults__suggest a { color: var(--fx-text-brand); font-weight: var(--fx-font-weight-semibold); font-style: italic; }\n  .fx-searchresults__bar { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--fx-space-3); border-block-end: var(--fx-border-width-default) solid var(--fx-border-color-default); }\n  .fx-searchresults__scopes { display: flex; flex-wrap: wrap; gap: var(--fx-space-1); margin: 0; padding: 0; list-style: none; }\n  .fx-searchresults__scope {\n    display: inline-flex;\n    align-items: center;\n    gap: var(--fx-space-2);\n    min-block-size: var(--fx-size-min-target);\n    padding: var(--fx-space-2) var(--fx-space-3);\n    border-block-end: var(--fx-border-width-focus) solid transparent;\n    margin-block-end: calc(var(--fx-border-width-default) * -1);\n    color: var(--fx-text-secondary);\n    font-size: var(--fx-font-size-sm);\n    font-weight: var(--fx-font-weight-medium);\n    text-decoration: none;\n    transition: color var(--fx-motion-fast) var(--fx-ease-standard), border-color var(--fx-motion-fast) var(--fx-ease-standard);\n  }\n  .fx-searchresults__scope:hover { color: var(--fx-text-primary); }\n  .fx-searchresults__scope[aria-current] { border-block-end-color: var(--fx-bg-brand-solid); color: var(--fx-text-primary); font-weight: var(--fx-font-weight-semibold); }\n  .fx-searchresults__scope:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: calc(var(--fx-border-width-focus) * -1); border-radius: var(--fx-radius-control); }\n  .fx-searchresults__scope > span { color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-regular); font-variant-numeric: tabular-nums; }\n  .fx-searchresults__sort { display: flex; align-items: center; gap: var(--fx-space-2); padding-block: var(--fx-space-1); color: var(--fx-text-secondary); font-size: var(--fx-font-size-sm); }\n  .fx-searchresults__main { display: grid; gap: var(--fx-space-6); min-inline-size: 0; }\n  .fx-searchresults__list { display: grid; gap: var(--fx-space-6); margin: 0; padding: 0; list-style: none; }\n  .fx-searchresults__item { display: grid; gap: var(--fx-space-1); max-inline-size: 72ch; }\n  .fx-searchresults__path { display: flex; flex-wrap: wrap; align-items: center; gap: var(--fx-space-1); margin: 0; padding: 0; list-style: none; color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); }\n  .fx-searchresults__path > li + li::before { content: \"›\"; margin-inline-end: var(--fx-space-1); }\n  .fx-searchresults__title { margin: 0; font-size: var(--fx-font-size-lg); font-weight: var(--fx-font-weight-semibold); line-height: var(--fx-line-height-snug); }\n  .fx-searchresults__link { color: var(--fx-text-brand); text-decoration: none; }\n  .fx-searchresults__link:hover { text-decoration: underline; text-underline-offset: 0.2em; }\n  .fx-searchresults__link:visited { color: color-mix(in oklab, var(--fx-text-brand) 70%, var(--fx-text-secondary)); }\n  .fx-searchresults__link:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); border-radius: var(--fx-radius-badge); }\n  .fx-searchresults__snippet { margin: 0; color: var(--fx-text-secondary); font-size: var(--fx-font-size-sm); line-height: var(--fx-line-height-relaxed); }\n  \n  .fx-searchresults :is(.fx-searchresults__snippet, .fx-searchresults__title) mark { padding: 0 calc(var(--fx-space-1) / 2); border-radius: var(--fx-radius-badge); background: var(--fx-bg-warning-subtle); color: var(--fx-text-primary); font-weight: var(--fx-font-weight-semibold); }\n  .fx-searchresults__meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--fx-space-1) var(--fx-space-3); color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); }\n  .fx-searchresults__item[data-type=\"best\"] { padding: var(--fx-space-4); border: var(--fx-border-width-default) solid var(--fx-border-color-surface); border-radius: var(--fx-radius-surface); background: var(--fx-bg-surface); box-shadow: var(--fx-shadow-sm); }\n  .fx-searchresults__none { display: grid; gap: var(--fx-space-4); padding: var(--fx-space-8); border: var(--fx-border-width-default) dashed var(--fx-border-color-strong); border-radius: var(--fx-radius-surface); }\n  .fx-searchresults__none[hidden] { display: none; }\n  .fx-searchresults__none-title { margin: 0; color: var(--fx-text-primary); font-size: var(--fx-font-size-lg); font-weight: var(--fx-font-weight-semibold); }\n  .fx-searchresults__none ul { display: grid; gap: var(--fx-space-1); margin: 0; padding-inline-start: var(--fx-space-5); color: var(--fx-text-secondary); font-size: var(--fx-font-size-sm); }\n  .fx-searchresults__popular { display: flex; flex-wrap: wrap; gap: var(--fx-space-2); margin: 0; padding: 0; list-style: none; }\n  @media (max-width: 839.98px) {\n    .fx-searchresults { grid-template-columns: minmax(0, 1fr); }\n  }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div class=\"fx-searchresults\">\n  <div class=\"fx-searchresults__top\">\n    <form class=\"fx-searchresults__form\" role=\"search\" aria-label=\"Sayt böyiça qidiruv\"><label class=\"fx-search\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><circle cx=\"9\" cy=\"9\" r=\"5.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"m13.5 13.5 3.5 3.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg><input class=\"fx-search__input\" type=\"search\" name=\"q\" value=\"narx jadvali\" aria-label=\"Qidiruv sörovi\"></label><button class=\"fx-btn\" data-variant=\"primary\" type=\"submit\">Qidiriş</button></form>\n    <p class=\"fx-searchresults__summary\" role=\"status\">«<b>narx jadvali</b>» böyiça <b>48</b> ta natija</p>\n    <p class=\"fx-searchresults__suggest\">Balki <a href=\"#\">narxlar jadvali</a> demoqçimisiz?</p>\n  </div>\n  <div class=\"fx-searchresults__bar\">\n    <ul class=\"fx-searchresults__scopes\" aria-label=\"Qamrov\"><li><a class=\"fx-searchresults__scope\" href=\"#\" aria-current=\"page\">Hammasi <span>48</span></a></li><li><a class=\"fx-searchresults__scope\" href=\"#\">Komponentlar <span>12</span></a></li><li><a class=\"fx-searchresults__scope\" href=\"#\">Hujjatlar <span>27</span></a></li><li><a class=\"fx-searchresults__scope\" href=\"#\">Blog <span>9</span></a></li></ul>\n    <label class=\"fx-searchresults__sort\">Saralaş: <span class=\"fx-select-wrap\"><select class=\"fx-select\"><option>Eng mos</option><option>Eng yangi</option></select></span></label>\n  </div>\n  <aside class=\"fx-facets\" data-fx-facets aria-label=\"Natijalarni filtrlaş\">\n    <div class=\"fx-facets__head\"><h2 class=\"fx-facets__title\">Filtrlar</h2><button class=\"fx-facets__clear\" type=\"button\" data-facets-clear hidden>Tozalaş (<span data-facets-count>0</span>)</button></div>\n    <details class=\"fx-facets__group\" open><summary class=\"fx-facets__legend\">Turi <span class=\"fx-facets__badge\" hidden></span></summary><div class=\"fx-facets__body\"><ul class=\"fx-facets__list\" aria-label=\"Turi\"><li><label class=\"fx-facets__option\"><span class=\"fx-check\"><input type=\"checkbox\" name=\"tur\" value=\"naqsh\"><span class=\"fx-check__box\"></span></span><span class=\"fx-facets__label\">Naqş</span><span class=\"fx-facets__count\">8</span></label></li><li><label class=\"fx-facets__option\"><span class=\"fx-check\"><input type=\"checkbox\" name=\"tur\" value=\"komponent\"><span class=\"fx-check__box\"></span></span><span class=\"fx-facets__label\">Komponent</span><span class=\"fx-facets__count\">4</span></label></li><li><label class=\"fx-facets__option\"><span class=\"fx-check\"><input type=\"checkbox\" name=\"tur\" value=\"qollanma\"><span class=\"fx-check__box\"></span></span><span class=\"fx-facets__label\">Qöllanma</span><span class=\"fx-facets__count\">21</span></label></li></ul></div></details>\n    <details class=\"fx-facets__group\" open><summary class=\"fx-facets__legend\">Versiya <span class=\"fx-facets__badge\" hidden></span></summary><div class=\"fx-facets__body\"><ul class=\"fx-facets__list\" aria-label=\"Versiya\"><li><label class=\"fx-facets__option\"><span class=\"fx-check\"><input type=\"checkbox\" name=\"v\" value=\"028\"><span class=\"fx-check__box\"></span></span><span class=\"fx-facets__label\">0.28</span><span class=\"fx-facets__count\">31</span></label></li><li><label class=\"fx-facets__option\"><span class=\"fx-check\"><input type=\"checkbox\" name=\"v\" value=\"027\"><span class=\"fx-check__box\"></span></span><span class=\"fx-facets__label\">0.27</span><span class=\"fx-facets__count\">17</span></label></li></ul></div></details>\n  </aside>\n  <div class=\"fx-searchresults__main\">\n    <ol class=\"fx-searchresults__list\">\n      <li class=\"fx-searchresults__item\" data-type=\"best\"><ol class=\"fx-searchresults__path\" aria-label=\"Joylaşuv\"><li>foxui.dev</li><li>Atom</li><li>Naqşlar</li></ol><h3 class=\"fx-searchresults__title\"><a class=\"fx-searchresults__link\" href=\"#\">Narx jadvali — <mark>fx-pricing</mark></a></h3><p class=\"fx-searchresults__snippet\">Oylik/yillik almaştirgiç, «eng ommabop» belgisi va xususiyatlarni taqqoslaş <mark>jadvali</mark>. <mark>Narx</mark> sömda, yillikda tejov foizi bilan.</p><div class=\"fx-searchresults__meta\"><span class=\"fx-badge\" data-size=\"sm\">Naqş</span><span>0.28 dan beri</span></div></li>\n      <li class=\"fx-searchresults__item\"><ol class=\"fx-searchresults__path\" aria-label=\"Joylaşuv\"><li>foxui.dev</li><li>Blog</li></ol><h3 class=\"fx-searchresults__title\"><a class=\"fx-searchresults__link\" href=\"#\">0.28: 100 ta yangi naqş va «Işxona»</a></h3><p class=\"fx-searchresults__snippet\">…xato sahifalari, <mark>narx jadvali</mark>, FAQ va CTA bölimlari — marketing saytini bir kunda yiğiş uçun…</p><div class=\"fx-searchresults__meta\"><span class=\"fx-badge\" data-size=\"sm\">Blog</span><time datetime=\"2026-10-14\">14-oktabr 2026</time></div></li>\n      <li class=\"fx-searchresults__item\"><ol class=\"fx-searchresults__path\" aria-label=\"Joylaşuv\"><li>foxui.dev</li><li>Hujjat</li><li>Tokenlar</li></ol><h3 class=\"fx-searchresults__title\"><a class=\"fx-searchresults__link\" href=\"#\">Raqamlar va valyuta: söm formatlaş</a></h3><p class=\"fx-searchresults__snippet\"><mark>Narx</mark>ni «1 200 000 söm» körinişida çiqariş, <mark>jadval</mark> ustunlarida raqamlarni öngga tekislaş va tabular-nums.</p><div class=\"fx-searchresults__meta\"><span class=\"fx-badge\" data-size=\"sm\">Qöllanma</span><time datetime=\"2026-10-02\">2-oktabr 2026</time></div></li>\n    </ol>\n    <div class=\"fx-searchresults__none\" hidden><p class=\"fx-searchresults__none-title\">«narx jadvalli» böyiça heç narsa topilmadi</p><ul><li>Imloni tekşiring yoki qisqaroq söz yozing.</li><li>Filtrlarni tozalang — natijalar toraygan bölişi mumkin.</li><li>Ö va Ğ harflarini apostrofsiz yozsangiz ham topiladi.</li></ul><ul class=\"fx-searchresults__popular\" aria-label=\"Maşhur sahifalar\"><li><a class=\"fx-chip\" href=\"#\">Tugma</a></li><li><a class=\"fx-chip\" href=\"#\">Jadval</a></li><li><a class=\"fx-chip\" href=\"#\">Örnatiş</a></li></ul></div>\n    <nav class=\"fx-pagination\" aria-label=\"Natija sahifalari\"><a class=\"fx-pagination__page\" aria-disabled=\"true\" aria-label=\"Oldingi\">‹</a><a class=\"fx-pagination__page\" href=\"#\" aria-current=\"page\">1</a><a class=\"fx-pagination__page\" href=\"#\">2</a><a class=\"fx-pagination__page\" href=\"#\">3</a><a class=\"fx-pagination__page\" href=\"#\" aria-label=\"Keyingi\">›</a></nav>\n  </div>\n</div>",
+    "dont": [
+      "Natija yöq sahifasini böş qoldirmang — imlo taklifi, maslahat va maşhur havolalar bering.",
+      "Moslikni faqat rang bilan ajratmang — <mark> fon va qalin şrift bilan.",
+      "Sörovni maydondan öçirib yubormang — foydalanuvçi uni tuzatib qayta qidiradi.",
+      "Natija parçasini sarlavhani takrorlab yozmang — matndan sörov atrofidagi qismni oling."
+    ],
+    "a11y": "Forma role=\"search\" + aria-label, natijalar soni role=\"status\" — yangi qidiruvdan keyin aytiladi. Natijalar tartibli röyxat (<ol>), har biri h3 havola. Qamrov yorliqlari — havolalar, tanlangani aria-current=\"page\". <mark> ekran öquvçida ham «belgilangan» deb aytiladi (brauzerga boğliq), şuning uçun parça ma'nosi markersiz ham tuşunarli. Faset paneli — fx-facets (aria-label, checkbox'lar).",
+    "qisqa": "Topilgan sahifa va yozuvlarni qisqa parça bilan körsatadi. Natijalarni saralaş mumkin.",
+    "category": "navigation",
+    "layer": "pattern",
+    "implementation": "css",
+    "whenToUse": [
+      "Sayt yoki hujjat böyiça töliq qidiruv sahifasi.",
+      "Katalog, bilim bazasi va yordam markazi qidiruvi."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Tezkor buyruq va sahifaga ötiş (Ctrl+K)",
+        "use": "command"
+      },
+      {
+        "text": "Jadval ustidagi filtr qatori",
+        "use": "filterbar"
+      },
+      {
+        "text": "Faqat qidiruv maydoni",
+        "use": "search"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-searchresults",
+        "required": true
+      },
+      {
+        "part": "top",
+        "selector": ".fx-searchresults__top"
+      },
+      {
+        "part": "form (role=search)",
+        "selector": ".fx-searchresults__form",
+        "required": true
+      },
+      {
+        "part": "summary (role=status)",
+        "selector": ".fx-searchresults__summary",
+        "required": true
+      },
+      {
+        "part": "suggest («Balki…»)",
+        "selector": ".fx-searchresults__suggest"
+      },
+      {
+        "part": "bar",
+        "selector": ".fx-searchresults__bar"
+      },
+      {
+        "part": "scopes",
+        "selector": ".fx-searchresults__scopes"
+      },
+      {
+        "part": "scope",
+        "selector": ".fx-searchresults__scope"
+      },
+      {
+        "part": "sort",
+        "selector": ".fx-searchresults__sort"
+      },
+      {
+        "part": "main",
+        "selector": ".fx-searchresults__main",
+        "required": true
+      },
+      {
+        "part": "list (ol)",
+        "selector": ".fx-searchresults__list",
+        "required": true
+      },
+      {
+        "part": "item",
+        "selector": ".fx-searchresults__item",
+        "required": true
+      },
+      {
+        "part": "path",
+        "selector": ".fx-searchresults__path"
+      },
+      {
+        "part": "title (h3)",
+        "selector": ".fx-searchresults__title"
+      },
+      {
+        "part": "link",
+        "selector": ".fx-searchresults__link"
+      },
+      {
+        "part": "snippet (mark bilan)",
+        "selector": ".fx-searchresults__snippet"
+      },
+      {
+        "part": "meta",
+        "selector": ".fx-searchresults__meta"
+      },
+      {
+        "part": "none (natija yöq)",
+        "selector": ".fx-searchresults__none"
+      },
+      {
+        "part": "none-title",
+        "selector": ".fx-searchresults__none-title"
+      },
+      {
+        "part": "popular",
+        "selector": ".fx-searchresults__popular"
+      }
+    ],
+    "options": {
+      "type": {
+        "attr": "data-type",
+        "default": "default",
+        "selector": ".fx-searchresults__item",
+        "values": [
+          {
+            "value": "best",
+            "note": "eng mos natija kartada"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "current scope",
+        "trigger": "attribute",
+        "selector": ".fx-searchresults__scope[aria-current]"
+      },
+      {
+        "name": "visited",
+        "trigger": "interaction",
+        "selector": ":visited"
+      },
+      {
+        "name": "no results",
+        "trigger": "attribute",
+        "selector": ".fx-searchresults__none:not([hidden])"
+      }
+    ],
+    "accessibility": {
+      "apg": "landmarks",
+      "role": "search",
+      "keyboard": [
+        {
+          "keys": "Enter (maydonda)",
+          "action": "Qidiradi"
+        },
+        {
+          "keys": "Tab",
+          "action": "Maydon → qamrov → saralaş → filtrlar → natijalar → sahifalar"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-brand-solid",
+      "--fx-bg-surface",
+      "--fx-bg-warning-subtle",
+      "--fx-border-color-default",
+      "--fx-border-color-focus",
+      "--fx-border-color-strong",
+      "--fx-border-color-surface",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-dialog-width",
+      "--fx-ease-standard",
+      "--fx-font-size-lg",
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-font-weight-medium",
+      "--fx-font-weight-regular",
+      "--fx-font-weight-semibold",
+      "--fx-line-height-relaxed",
+      "--fx-line-height-snug",
+      "--fx-motion-fast",
+      "--fx-radius-badge",
+      "--fx-radius-control",
+      "--fx-radius-surface",
+      "--fx-shadow-sm",
+      "--fx-size-min-target",
+      "--fx-space-1",
+      "--fx-space-10",
+      "--fx-space-12",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-space-5",
+      "--fx-space-6",
+      "--fx-space-8",
+      "--fx-text-brand",
+      "--fx-text-primary",
+      "--fx-text-secondary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.29.0",
+    "updated": "0.29.0",
+    "changes": [
+      {
+        "version": "0.29.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "new",
+            "text": "Qidiruv natijalari sahifasi: soni, «Balki … demoqçimisiz?», qamrov yorliqlari, fasetlar, <mark> bilan moslik, eng mos natija, «topilmadi» yordami (4.196)"
+          }
+        ]
+      }
+    ]
+  }
+}

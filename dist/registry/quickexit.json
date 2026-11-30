@@ -1,0 +1,159 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "quickexit",
+  "type": "registry:style",
+  "title": "Tez çiqiş",
+  "description": "Xavfli vaziyatdagi foydalanuvçi uçun «Saytdan tez çiqiş» tugmasi (4.165, GOV.UK «Exit this page»): bir bosiş yoki Shift'ni 3 marta bosiş bilan sahifa darhol neytral saytga almaşadi (location.replace — «Orqaga» bu sahifaga qaytarmaydi), ötiş paytida mazmun parda bilan yopiladi. Shift hisobi nuqtalarda va ekran öquvçiga aytiladi; orada boşqa tugma bosilsa hisob yangidan boşlanadi (katta harf yoziş çiqarib yubormaydi). Joylaşuv: sticky (standart sahifa tepasida yopişqoq) · fixed · inline.",
+  "files": [
+    {
+      "path": "foxui/quickexit.css",
+      "type": "registry:file",
+      "target": "foxui/quickexit.css",
+      "content": "@layer fx.components {\n  \n  .fx-quickexit { display: grid; justify-items: end; gap: var(--fx-space-1); font-size: var(--fx-font-size-sm); }\n  .fx-quickexit[data-placement=\"sticky\"] { position: sticky; inset-block-start: var(--fx-space-3); z-index: var(--fx-z-sticky); margin-inline-start: auto; inline-size: fit-content; }\n  .fx-quickexit[data-placement=\"fixed\"] { position: fixed; inset-block-start: var(--fx-space-3); inset-inline-end: var(--fx-space-3); z-index: var(--fx-z-toast); }\n  .fx-quickexit[data-placement=\"inline\"] { justify-items: start; }\n  .fx-quickexit__btn {\n    display: inline-flex;\n    align-items: center;\n    gap: var(--fx-space-2);\n    min-block-size: var(--fx-control-h-md);\n    padding-inline: var(--fx-space-4);\n    border: 0;\n    border-radius: var(--fx-radius-control);\n    background: var(--fx-bg-error-solid);\n    color: var(--fx-text-on-error);\n    box-shadow: var(--fx-elevation-2);\n    font: inherit;\n    font-weight: var(--fx-font-weight-semibold);\n    text-decoration: none;\n    cursor: pointer;\n    transition: scale var(--fx-motion-instant) var(--fx-ease-standard), box-shadow var(--fx-motion-fast) var(--fx-ease-standard);\n  }\n  .fx-quickexit__btn:hover { box-shadow: var(--fx-elevation-3); text-decoration: underline; }\n  .fx-quickexit__btn:active { scale: var(--fx-motion-press); }\n  .fx-quickexit__btn:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); }\n  .fx-quickexit__btn > svg { flex: none; inline-size: var(--fx-size-icon-sm); block-size: var(--fx-size-icon-sm); fill: none; stroke: currentColor; }\n  .fx-quickexit__hint { margin: 0; color: var(--fx-text-secondary); font-size: var(--fx-font-size-xs); }\n  .fx-quickexit__hint kbd { font: inherit; font-weight: var(--fx-font-weight-semibold); }\n  \n  .fx-quickexit__dots { display: inline-flex; gap: var(--fx-space-1); vertical-align: middle; margin-inline-start: var(--fx-space-1); }\n  .fx-quickexit__dots > i { inline-size: var(--fx-size-status-dot-sm); block-size: var(--fx-size-status-dot-sm); border: var(--fx-border-width-default) solid var(--fx-border-color-strong); border-radius: var(--fx-radius-circle); }\n  .fx-quickexit__dots > i[data-on] { border-color: var(--fx-fg-error); background: var(--fx-fg-error); }\n  .fx-quickexit__status { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }\n  \n  .fx-quickexit__overlay { position: fixed; inset: 0; z-index: var(--fx-z-tip); display: grid; place-items: center; background: var(--fx-bg-page); color: var(--fx-text-secondary); font-size: var(--fx-font-size-md); }\n  @media print { .fx-quickexit__overlay { display: none; } }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div class=\"fx-quickexit\" data-fx-quickexit data-placement=\"sticky\">\n  <a class=\"fx-quickexit__btn\" href=\"https://www.google.com/search?q=ob-havo\" rel=\"nofollow noreferrer\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M8 4H4v12h4M12 6l4 4-4 4M16 10H8\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>Saytdan tez çiqiş</a>\n  <p class=\"fx-quickexit__hint\">yoki <kbd>Shift</kbd> tugmasini 3 marta bosing</p>\n</div>\n<section class=\"fx-callout\" aria-labelledby=\"yordam-t\" style=\"margin-block-start: var(--fx-space-4)\">\n  <h2 class=\"fx-callout__title\" id=\"yordam-t\">Işonç telefoni — keça-kunduz</h2>\n  <p>Oiladagi zöravonlik böyiça maslahat — bepul va maxfiy. Kimdir yoningizga kelsa — «Saytdan tez çiqiş» tugmasini bosing.</p>\n</section>",
+    "dont": [
+      "Oddiy saytga qöymang — faqat zöravonlik, işonç telefoni, tibbiy/psixologik yordam, huquqiy maslahat sahifalari.",
+      "Neytral manzil sifatida «yordam» mavzusidagi saytni bermang — ob-havo, yangiliklar, qidiruv.",
+      "Tugmani menyu içiga yaşirmang — har sahifada bir joyda, körinib tursin.",
+      "Bu tugma tarixni öçiradi deb va'da bermang — sahifada «brauzer tarixini qanday tozalaş» yöriqnomasi ham bölsin."
+    ],
+    "a11y": "Oddiy havola — JS'siz ham neytral saytga olib boradi. Shift hisobi role=status orqali aytiladi («Shift 2 marta bosildi — çiqiş uçun yana 1 marta»). Rang yolğiz emas: tugmada aniq yozuv va ikon.",
+    "qisqa": "Xavfli vaziyatda betaraf saytga bir bosişda ötiş uçun tezkor tugma.",
+    "category": "action",
+    "layer": "molecule",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Zöravonlik, işonç telefoni, tibbiy yoki psixologik yordam sahifalari — foydalanuvçini kimdir kuzatayotgan bölişi mumkin."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Oddiy «çiqiş» (hisobdan)",
+        "use": "button"
+      },
+      {
+        "text": "Sahifani tark etişdan oldin ogohlantiriş",
+        "use": "dialog"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-quickexit",
+        "required": true
+      },
+      {
+        "part": "button",
+        "selector": ".fx-quickexit__btn",
+        "required": true
+      },
+      {
+        "part": "hint",
+        "selector": ".fx-quickexit__hint"
+      },
+      {
+        "part": "dots (Shift hisobi)",
+        "selector": ".fx-quickexit__dots"
+      },
+      {
+        "part": "status (ekran öquvçi)",
+        "selector": ".fx-quickexit__status"
+      },
+      {
+        "part": "overlay (çiqiş pardasi)",
+        "selector": ".fx-quickexit__overlay"
+      }
+    ],
+    "options": {
+      "placement": {
+        "attr": "data-placement",
+        "default": "sticky",
+        "values": [
+          {
+            "value": "sticky",
+            "note": "sahifa tepasida yopişqoq"
+          },
+          {
+            "value": "fixed",
+            "note": "doim öng tepada"
+          },
+          {
+            "value": "inline",
+            "note": "oqimda"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "counting",
+        "trigger": "attribute",
+        "selector": ".fx-quickexit__dots > i[data-on]"
+      }
+    ],
+    "accessibility": {
+      "role": "link",
+      "keyboard": [
+        {
+          "keys": "Enter",
+          "action": "Darhol neytral saytga ötadi"
+        },
+        {
+          "keys": "Shift × 3 (5 soniya ichida)",
+          "action": "Sahifaning istalgan joyidan çiqiş"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-error-solid",
+      "--fx-bg-page",
+      "--fx-border-color-focus",
+      "--fx-border-color-strong",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-control-h-md",
+      "--fx-ease-standard",
+      "--fx-elevation-2",
+      "--fx-elevation-3",
+      "--fx-fg-error",
+      "--fx-font-size-md",
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-font-weight-semibold",
+      "--fx-motion-fast",
+      "--fx-motion-instant",
+      "--fx-motion-press",
+      "--fx-radius-circle",
+      "--fx-radius-control",
+      "--fx-size-icon-sm",
+      "--fx-size-status-dot-sm",
+      "--fx-space-1",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-text-on-error",
+      "--fx-text-secondary",
+      "--fx-z-sticky",
+      "--fx-z-tip",
+      "--fx-z-toast"
+    ],
+    "since": "0.29.0",
+    "updated": "0.29.0",
+    "changes": [
+      {
+        "version": "0.29.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "new",
+            "text": "Tez çiqiş (4.165, GOV.UK): bir bosiş yoki Shift ×3 bilan sahifa darhol neytral saytga almaşadi (location.replace), ötişda mazmun parda bilan yopiladi."
+          }
+        ]
+      }
+    ]
+  }
+}

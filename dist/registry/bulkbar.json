@@ -1,0 +1,168 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "bulkbar",
+  "type": "registry:style",
+  "title": "Ommaviy panel",
+  "description": "Röyxat yoki jadvalda qator belgilanganda pastda yopişib çiqadigan qora kapsula: «N ta tanlandi» chipi, ikonli amallar, xavfli amal — doim qizğiş, × — bekor qiliş. Esc ham bekor qiladi.",
+  "files": [
+    {
+      "path": "foxui/bulkbar.css",
+      "type": "registry:file",
+      "target": "foxui/bulkbar.css",
+      "content": "@layer fx.components {\n  \n  .fx-bulkbar {\n    --_bb-bg: light-dark(var(--fx-color-black), var(--fx-color-neutral-700));\n    --_bb-fg: var(--fx-color-neutral-50);\n    --_bb-hover: color-mix(in oklab, var(--fx-color-white) 12%, transparent);\n    --_bb-h: var(--fx-space-8);\n    position: sticky; inset-block-end: var(--fx-space-4); z-index: 5; display: flex; align-items: center; gap: var(--fx-space-1);\n    box-sizing: border-box; inline-size: max-content; max-inline-size: 100%; margin-inline: auto; padding: calc(var(--fx-space-1) * 1.5);\n    overflow-x: auto; scrollbar-width: none; border-radius: var(--fx-radius-pill); background: var(--_bb-bg); color: var(--_bb-fg);\n    box-shadow: var(--fx-shadow-lg); font-size: var(--fx-font-size-sm); font-weight: var(--fx-font-weight-medium); line-height: 20px; white-space: nowrap;\n    transition: opacity var(--fx-motion-exit-fast) var(--fx-ease-exit), translate var(--fx-motion-exit-fast) var(--fx-ease-exit), display var(--fx-motion-exit-fast) allow-discrete;\n  }\n  .fx-bulkbar::-webkit-scrollbar { display: none; }\n  .fx-bulkbar[hidden] { opacity: 0; translate: 0 var(--fx-motion-shift-md); }\n  @starting-style { .fx-bulkbar:not([hidden]) { opacity: 0; translate: 0 var(--fx-motion-shift-md); } }\n  :root:has(.fx-bulkbar:not([hidden])) { scroll-padding-block-end: calc(var(--fx-space-12) * 2); }\n\n  \n  .fx-bulkbar__count {\n    \n    display: inline-block; flex: none; block-size: var(--_bb-h); line-height: var(--_bb-h); padding-inline: var(--fx-space-3);\n    border-radius: var(--fx-radius-pill); background: var(--fx-color-white); color: var(--fx-color-black);\n    font-weight: var(--fx-font-weight-medium); font-variant-numeric: tabular-nums;\n  }\n  .fx-bulkbar__sum { padding-inline: var(--fx-space-2); color: color-mix(in oklab, var(--_bb-fg) 70%, transparent); font-variant-numeric: tabular-nums; }\n  .fx-bulkbar__sep { flex: none; align-self: stretch; inline-size: var(--fx-border-width-default); margin-block: var(--fx-space-1); background: color-mix(in oklab, var(--_bb-fg) 25%, transparent); }\n\n  \n  :is(.fx-bulkbar__btn, .fx-bulkbar .fx-btn) {\n    display: inline-flex; flex: none; align-items: center; gap: calc(var(--fx-space-1) * 1.5); block-size: var(--_bb-h); min-block-size: 0;\n    padding: 0 var(--fx-space-3); border: 0; border-radius: var(--fx-radius-pill); background: transparent; color: var(--_bb-fg);\n    font: inherit; font-weight: var(--fx-font-weight-regular); text-decoration: none; cursor: pointer;\n    transition: background-color var(--fx-motion-exit-fast) var(--fx-ease-exit), color var(--fx-motion-exit-fast) var(--fx-ease-exit);\n  }\n  :is(.fx-bulkbar__btn, .fx-bulkbar .fx-btn):is(:hover, :focus-visible) { background: var(--_bb-hover); color: var(--fx-color-white); }\n  :is(.fx-bulkbar__btn, .fx-bulkbar .fx-btn, .fx-bulkbar__close) > svg { flex: none; inline-size: var(--fx-size-icon-sm); block-size: var(--fx-size-icon-sm); fill: currentColor; }\n\n  \n  :is(.fx-bulkbar__btn, .fx-bulkbar .fx-btn)[data-tone=\"danger\"] {\n    --_bb-danger: light-dark(color-mix(in oklab, var(--fx-color-red-300) 60%, var(--fx-color-red-600)), color-mix(in oklab, var(--fx-color-red-300) 55%, var(--fx-color-red-50)));\n    --_bb-danger-hover: light-dark(var(--fx-color-red-300), color-mix(in oklab, var(--fx-color-red-300) 25%, var(--fx-color-red-50)));\n    background: color-mix(in oklab, var(--fx-color-red-600) 20%, transparent); color: var(--_bb-danger);\n  }\n  :is(.fx-bulkbar__btn, .fx-bulkbar .fx-btn)[data-tone=\"danger\"]:not([aria-disabled=\"true\"]):is(:hover, :focus-visible) {\n    background: color-mix(in oklab, var(--fx-color-red-600) 34%, transparent); color: var(--_bb-danger-hover);\n  }\n\n  \n  :is(.fx-bulkbar__close, .fx-bulkbar .fx-btn[data-shape=\"icon\"]) {\n    display: inline-grid; flex: none; place-items: center; inline-size: var(--_bb-h); block-size: var(--_bb-h); padding: 0; border: 0;\n    border-radius: var(--fx-radius-circle); background: transparent; color: var(--_bb-fg); cursor: pointer;\n    transition: background-color var(--fx-motion-exit-fast) var(--fx-ease-exit);\n  }\n  :is(.fx-bulkbar__close, .fx-bulkbar .fx-btn[data-shape=\"icon\"]):is(:hover, :focus-visible) { background: var(--_bb-hover); color: var(--fx-color-white); }\n\n  .fx-bulkbar [aria-disabled=\"true\"] { opacity: .5; pointer-events: none; }\n\n  @media (width < 600px) {\n    .fx-bulkbar { inline-size: auto; margin-inline: 0; }\n  }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div class=\"fx-table-scroll\">\n<table class=\"fx-table\" id=\"bb-list\" data-fx-table>\n  <thead><tr>\n    <th class=\"fx-table__check\"><label class=\"fx-check\"><input type=\"checkbox\" aria-label=\"Hammasini tanlaş\" data-select-all><span class=\"fx-check__box\"></span></label></th>\n    <th>Nomi</th><th data-type=\"nowrap\">Özgartirildi</th><th data-type=\"num\">Hajmi</th>\n  </tr></thead>\n  <tbody>\n    <tr><td class=\"fx-table__check\"><label class=\"fx-check\"><input type=\"checkbox\" aria-label=\"Tanlaş: Jamoa surati.png\" checked><span class=\"fx-check__box\"></span></label></td><td>Jamoa surati.png</td><td data-type=\"nowrap\">Bugun, 10:24</td><td data-type=\"num\">2,4 MB</td></tr>\n    <tr><td class=\"fx-table__check\"><label class=\"fx-check\"><input type=\"checkbox\" aria-label=\"Tanlaş: Şartnoma.pdf\" checked><span class=\"fx-check__box\"></span></label></td><td>Şartnoma.pdf</td><td data-type=\"nowrap\">Keça, 18:02</td><td data-type=\"num\">640 KB</td></tr>\n    <tr><td class=\"fx-table__check\"><label class=\"fx-check\"><input type=\"checkbox\" aria-label=\"Tanlaş: Materiallar.zip\"><span class=\"fx-check__box\"></span></label></td><td>Materiallar.zip</td><td data-type=\"nowrap\">12-noyabr</td><td data-type=\"num\">18,1 MB</td></tr>\n    <tr><td class=\"fx-table__check\"><label class=\"fx-check\"><input type=\"checkbox\" aria-label=\"Tanlaş: Haftalik eslatma.md\"><span class=\"fx-check__box\"></span></label></td><td>Haftalik eslatma.md</td><td data-type=\"nowrap\">10-noyabr</td><td data-type=\"num\">4 KB</td></tr>\n  </tbody>\n</table>\n</div>\n<div class=\"fx-bulkbar\" role=\"group\" aria-label=\"Tanlanganlar bilan amallar\" data-fx-bulkbar=\"#bb-list\" hidden><span class=\"fx-bulkbar__count\" role=\"status\"><span data-count>0</span> ta tanlandi</span><button class=\"fx-bulkbar__btn\" type=\"button\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-download-simple\"/></svg>ZIP qilib yuklab oliş</button><button class=\"fx-bulkbar__btn\" type=\"button\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-arrow-right\"/></svg>Köçiriş</button><button class=\"fx-bulkbar__btn\" type=\"button\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-clipboard-text\"/></svg>Kesiş</button><button class=\"fx-bulkbar__btn\" type=\"button\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-file-zip\"/></svg>Arxivlaş</button><button class=\"fx-bulkbar__btn\" type=\"button\" data-tone=\"danger\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-trash\"/></svg>Savatga ötkaziş</button><button class=\"fx-bulkbar__close\" type=\"button\" data-clear aria-label=\"Tanlovni bekor qiliş\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-x\"/></svg></button></div>",
+    "dont": [
+      "Oddiy amal 2–4 tadan köp bölmasin — eng köp işlatiladiganlari; qolgani «Yana» menyusida.",
+      "Xavfli amal (faqat öçiriş yoki savatga) — bittadan köp emas, 2–4 oddiy amal soniga kirmaydi; oxirida, × dan oldin va doim qizğiş (data-tone=\"danger\").",
+      "Panelni jadvaldan uzib, sahifa çetiga qotirmang — u röyxat ostida, oqimda turadi va faqat jadval ekrandan baland bölsa pastga yopişadi."
+    ],
+    "a11y": "Panel role=\"group\" va aria-label bilan; son role=\"status\" — jonli yangilanadi; × tugmasi aria-label bilan; Esc tanlovni bekor qiladi.",
+    "qisqa": "Jadvalda tanlangan qatorlar sonini va ularga birgalikda qöllaş mumkin bölgan amallarni körsatadi.",
+    "category": "action",
+    "layer": "molecule",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Röyxat yoki jadvalda bir neçta qator tanlanganda amallar (fayl brauzeri, poçta, CRM, vazifalar)."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Jadval içidagi tepadagi panel",
+        "use": "table"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-bulkbar",
+        "required": true
+      },
+      {
+        "part": "count",
+        "selector": ".fx-bulkbar__count",
+        "required": true
+      },
+      {
+        "part": "action",
+        "selector": ".fx-bulkbar__btn"
+      },
+      {
+        "part": "danger",
+        "selector": "[data-tone=\"danger\"]"
+      },
+      {
+        "part": "close",
+        "selector": ".fx-bulkbar__close"
+      },
+      {
+        "part": "sum",
+        "selector": ".fx-bulkbar__sum"
+      },
+      {
+        "part": "separator",
+        "selector": ".fx-bulkbar__sep"
+      }
+    ],
+    "options": {
+      "tone": {
+        "attr": "data-tone",
+        "default": "",
+        "values": [
+          {
+            "value": "danger",
+            "note": "Amal tugmasiga (.fx-bulkbar__btn): qaytariş qiyin amal — doim qizğiş."
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "hidden",
+        "trigger": "attribute",
+        "selector": "[hidden]"
+      },
+      {
+        "name": "hover",
+        "trigger": "interaction",
+        "selector": ":hover"
+      },
+      {
+        "name": "focus",
+        "trigger": "interaction",
+        "selector": ":focus-visible"
+      },
+      {
+        "name": "disabled",
+        "trigger": "attribute",
+        "selector": "[aria-disabled=\"true\"]"
+      }
+    ],
+    "accessibility": {
+      "role": "group",
+      "keyboard": [
+        {
+          "keys": "Esc",
+          "action": "Tanlovni bekor qiladi"
+        },
+        {
+          "keys": "Tab",
+          "action": "Amallar va × böylab"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-border-width-default",
+      "--fx-color-black",
+      "--fx-color-neutral-50",
+      "--fx-color-neutral-700",
+      "--fx-color-red-300",
+      "--fx-color-red-50",
+      "--fx-color-red-600",
+      "--fx-color-white",
+      "--fx-ease-exit",
+      "--fx-font-size-sm",
+      "--fx-font-weight-medium",
+      "--fx-font-weight-regular",
+      "--fx-motion-exit-fast",
+      "--fx-motion-shift-md",
+      "--fx-radius-circle",
+      "--fx-radius-pill",
+      "--fx-shadow-lg",
+      "--fx-size-icon-sm",
+      "--fx-space-1",
+      "--fx-space-12",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-space-8"
+    ],
+    "since": "0.22.0",
+    "updated": "0.208.0",
+    "changes": [
+      {
+        "version": "0.208.0",
+        "date": "2026-11-22",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Qator belgilanganda çiqadigan panel qayta çizildi: qora kapsula, «N ta tanlandi» — oq chip, amallar ikon bilan, xavfli amal (öçiriş, savatga) doim qizğiş, × — doira. Qoronğida kapsula grafitga oçiladi, telefonda butun en va gorizontal surilish. Yangi qismlar: .fx-bulkbar__btn, .fx-bulkbar__close, data-tone=\"danger\"; eski belgi (içidagi .fx-btn) ham yangi körinişda."
+          }
+        ]
+      },
+      {
+        "version": "0.22.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Suzuvçi ommaviy panel: son, summa, amallar, Esc"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,271 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "composer",
+  "type": "registry:style",
+  "title": "Yoziş paneli (composer)",
+  "description": "AI çat va messenjer uçun BITTA yoziş paneli: biriktiriş tugmasi, avto-ösuvçi maydon, ixtiyoriy emoji, matn bölmasa mikrofon — matn paydo bölsa yuboriş (ikon animatsiyali almaşadi), oqim ketayotganda «Töxtatiş». Tepada javob/tahrir qatori, @eslatma takliflari menyusi, ovoz yoziş holati (brend nuqta, mono taymer) va bloklangan holat (qulf + sabab). Enter yuboradi, Shift+Enter — yangi qator, Esc — javobni bekor qiladi; yuborilganda fx-send hodisasi çiqadi.",
+  "files": [
+    {
+      "path": "foxui/composer.css",
+      "type": "registry:file",
+      "target": "foxui/composer.css",
+      "content": "@layer fx.components {\n  \n  .fx-composer {\n    position: relative;\n    display: grid;\n    gap: var(--fx-space-2);\n    padding: var(--fx-space-2);\n    border: var(--fx-border-width-default) solid var(--fx-border-color-field);\n    border-radius: var(--fx-radius-surface);\n    background: var(--fx-bg-field);\n    box-shadow: var(--fx-shadow-sm);\n    transition: border-color var(--fx-motion-fast) var(--fx-ease-standard), background-color var(--fx-motion-fast) var(--fx-ease-standard);\n  }\n  \n  .fx-composer:focus-within { border-color: var(--fx-border-color-strong); }\n  .fx-composer__row { display: flex; align-items: flex-end; gap: var(--fx-space-1); min-inline-size: 0; }\n  .fx-composer__input {\n    flex: 1;\n    min-inline-size: 0;\n    box-sizing: border-box;\n    min-block-size: var(--fx-control-h-md);\n    max-block-size: calc(1.5em * 6 + var(--fx-space-2) * 2); \n    margin: 0;\n    padding: var(--fx-space-2);\n    border: 0;\n    background: transparent;\n    color: var(--fx-text-primary);\n    font: inherit;\n    font-size: var(--fx-font-size-md);\n    line-height: 1.5;\n    resize: none;\n    field-sizing: content;\n    outline: none;\n  }\n  .fx-composer__input::placeholder { color: var(--fx-text-tertiary); }\n  .fx-composer__btn, .fx-composer__send {\n    flex: none;\n    display: grid;\n    place-items: center;\n    inline-size: var(--fx-control-h-md);\n    block-size: var(--fx-control-h-md);\n    padding: 0;\n    border: 0;\n    border-radius: var(--fx-radius-control);\n    background: transparent;\n    color: var(--fx-text-secondary);\n    font: inherit;\n    cursor: pointer;\n    transition: background-color var(--fx-motion-fast) var(--fx-ease-standard), color var(--fx-motion-fast) var(--fx-ease-standard), scale var(--fx-motion-instant) var(--fx-ease-standard);\n  }\n  .fx-composer__btn:hover { background: var(--fx-bg-muted); color: var(--fx-text-primary); }\n  .fx-composer__btn:active, .fx-composer__send:active { scale: var(--fx-motion-press); }\n  .fx-composer :is(.fx-composer__btn, .fx-composer__send, .fx-composer__ctx-close, .fx-composer__rec-cancel):focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-default); }\n  .fx-composer__btn:disabled, .fx-composer__send:disabled { color: var(--fx-text-disabled); cursor: not-allowed; }\n  .fx-composer__btn > svg, .fx-composer__ctx-close > svg { inline-size: var(--fx-size-icon-lg); block-size: var(--fx-size-icon-lg); fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }\n\n  \n  .fx-composer__send > svg { grid-area: 1 / 1; inline-size: var(--fx-size-icon-lg); block-size: var(--fx-size-icon-lg); fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; opacity: 0; scale: 0.5; rotate: -60deg; transition: opacity var(--fx-motion-fast) var(--fx-ease-standard), scale var(--fx-motion-base) var(--fx-ease-spring), rotate var(--fx-motion-base) var(--fx-ease-spring); }\n  .fx-composer__send > [data-fx-icon=\"stop\"] { fill: currentColor; stroke: none; }\n  .fx-composer__send > [data-fx-icon=\"mic\"] { opacity: 1; scale: 1; rotate: 0deg; }\n  .fx-composer:is([data-filled], [data-recording]) .fx-composer__send > [data-fx-icon=\"mic\"] { opacity: 0; scale: 0.5; rotate: 60deg; }\n  .fx-composer:is([data-filled], [data-recording]) .fx-composer__send > [data-fx-icon=\"send\"] { opacity: 1; scale: 1; rotate: 0deg; }\n  .fx-composer[data-streaming] .fx-composer__send > :is([data-fx-icon=\"mic\"], [data-fx-icon=\"send\"]) { opacity: 0; scale: 0.5; rotate: 60deg; }\n  \n  .fx-composer[data-voice=\"off\"] .fx-composer__send > [data-fx-icon=\"send\"] { opacity: 1; scale: 1; rotate: 0deg; }\n  .fx-composer[data-voice=\"off\"] .fx-composer__send > [data-fx-icon=\"mic\"] { display: none; }\n  .fx-composer[data-voice=\"off\"]:not([data-filled]) .fx-composer__send { color: var(--fx-text-tertiary); cursor: default; }\n  .fx-composer[data-streaming] .fx-composer__send > [data-fx-icon=\"stop\"] { opacity: 1; scale: 1; rotate: 0deg; }\n  .fx-composer:is([data-filled], [data-recording], [data-streaming]) .fx-composer__send { background: var(--fx-bg-brand-solid); color: var(--fx-text-on-brand); }\n  .fx-composer:is([data-filled], [data-recording], [data-streaming]) .fx-composer__send:hover { background: var(--fx-bg-brand-solid-hover); }\n  .fx-composer:not(:is([data-filled], [data-recording], [data-streaming])) .fx-composer__send:hover { background: var(--fx-bg-muted); color: var(--fx-text-primary); }\n  .fx-composer:not(:is([data-filled], [data-recording], [data-streaming])) .fx-composer__send:active { background: var(--fx-bg-pressed); }\n\n  \n  .fx-composer__ctx { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--fx-space-2); padding: var(--fx-space-1) var(--fx-space-1) var(--fx-space-1) var(--fx-space-3); border-inline-start: calc(var(--fx-border-width-focus) * 1.25) solid var(--fx-text-brand); border-radius: var(--fx-radius-control); background: var(--fx-bg-subtle); animation: fx-composer-in var(--fx-motion-base) var(--fx-ease-enter); }\n  .fx-composer__ctx > svg { inline-size: var(--fx-size-icon-sm); block-size: var(--fx-size-icon-sm); fill: none; stroke: var(--fx-text-brand); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }\n  .fx-composer__ctx[data-kind=\"reply\"] > [data-fx-icon=\"edit\"], .fx-composer__ctx[data-kind=\"edit\"] > [data-fx-icon=\"reply\"] { display: none; }\n  .fx-composer__ctx-body { display: grid; min-inline-size: 0; font-size: var(--fx-font-size-xs); }\n  .fx-composer__ctx-author { color: var(--fx-text-brand); font-weight: var(--fx-font-weight-semibold); }\n  .fx-composer__ctx-text { overflow: hidden; color: var(--fx-text-secondary); text-overflow: ellipsis; white-space: nowrap; }\n  .fx-composer__ctx-close { display: grid; place-items: center; inline-size: var(--fx-size-min-target); block-size: var(--fx-size-min-target); padding: 0; border: 0; border-radius: var(--fx-radius-circle); background: transparent; color: var(--fx-text-tertiary); cursor: pointer; }\n  .fx-composer__ctx-close:hover { background: var(--fx-bg-muted); color: var(--fx-text-primary); }\n  .fx-composer__ctx-close:active { background: var(--fx-bg-pressed); }\n  @keyframes fx-composer-in { from { opacity: 0; translate: 0 var(--fx-motion-shift-sm); } }\n\n  .fx-composer__attachments { display: flex; flex-wrap: wrap; gap: var(--fx-space-2); padding-inline: var(--fx-space-1); }\n  .fx-composer__attachments:not(:has(*)) { display: none; }\n  .fx-composer__foot { display: flex; align-items: center; justify-content: space-between; gap: var(--fx-space-3); padding-inline: var(--fx-space-2); color: var(--fx-text-secondary); font-size: var(--fx-font-size-xs); }\n\n  \n  .fx-composer__mention { position: absolute; inset-inline: 0; inset-block-end: calc(100% + var(--fx-space-2)); z-index: 1; display: grid; max-block-size: calc(var(--fx-space-12) * 4); margin: 0; padding: var(--fx-space-1); overflow-y: auto; list-style: none; border: var(--fx-border-width-default) solid var(--fx-border-color-surface); border-radius: var(--fx-radius-overlay); background: var(--fx-bg-surface); box-shadow: var(--fx-shadow-lg); animation: fx-composer-in var(--fx-motion-base) var(--fx-ease-enter); }\n  .fx-composer__mention[hidden] { display: none; }\n  .fx-composer__mention [role=\"option\"] { display: flex; align-items: baseline; gap: var(--fx-space-2); padding: var(--fx-space-2) var(--fx-space-3); border-radius: var(--fx-radius-control); font-size: var(--fx-font-size-sm); cursor: pointer; }\n  .fx-composer__mention [role=\"option\"][hidden] { display: none; }\n  .fx-composer__mention [role=\"option\"]:hover { background: var(--fx-bg-muted); }\n  .fx-composer__mention [role=\"option\"]:active { background: var(--fx-bg-pressed); }\n  .fx-composer__mention [role=\"option\"][data-active] { background: var(--fx-bg-brand-subtle); }\n  .fx-composer__mention-name { color: var(--fx-text-primary); font-weight: var(--fx-font-weight-medium); }\n  .fx-composer__mention-role { color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); }\n\n  \n  .fx-composer__rec { display: none; flex: 1; align-items: center; gap: var(--fx-space-3); min-inline-size: 0; padding-inline: var(--fx-space-2); }\n  .fx-composer[data-recording] .fx-composer__rec { display: flex; }\n  .fx-composer[data-recording] .fx-composer__row > :not(.fx-composer__rec, .fx-composer__send) { display: none; }\n  .fx-composer__rec-dot { flex: none; inline-size: var(--fx-size-status-dot); block-size: var(--fx-size-status-dot); border-radius: var(--fx-radius-circle); background: var(--fx-text-brand); animation: fx-pulse var(--fx-duration-pulse) var(--fx-ease-standard) infinite; }\n  .fx-composer__rec-time { font-family: var(--fx-font-family-mono); font-size-adjust: var(--fx-font-adjust-mono); font-size: var(--fx-font-size-sm); font-variant-numeric: tabular-nums; color: var(--fx-text-primary); }\n  .fx-composer__rec-label { flex: 1; color: var(--fx-text-secondary); font-size: var(--fx-font-size-sm); }\n  .fx-composer__rec-cancel { padding: var(--fx-space-1) var(--fx-space-3); border: 0; border-radius: var(--fx-radius-control); background: transparent; color: var(--fx-text-secondary); font: inherit; font-size: var(--fx-font-size-sm); cursor: pointer; }\n  .fx-composer__rec-cancel:hover { background: var(--fx-bg-muted); color: var(--fx-text-primary); }\n  .fx-composer__rec-cancel:active { background: var(--fx-bg-pressed); }\n  @media (prefers-reduced-motion: reduce) { .fx-composer__rec-dot { animation: none; } }\n\n  \n  .fx-composer__lock { display: none; align-items: center; gap: var(--fx-space-3); padding: var(--fx-space-2) var(--fx-space-3); color: var(--fx-text-secondary); font-size: var(--fx-font-size-sm); }\n  .fx-composer__lock > svg { flex: none; inline-size: var(--fx-size-icon-md); block-size: var(--fx-size-icon-md); fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }\n  .fx-composer[data-locked] { background: var(--fx-bg-muted); box-shadow: none; }\n  .fx-composer[data-locked] .fx-composer__lock { display: flex; }\n  .fx-composer[data-locked] > :not(.fx-composer__lock) { display: none; }\n\n  \n  .fx-composer[data-variant=\"messenger\"] { gap: var(--fx-space-1); border-color: transparent; border-radius: var(--fx-radius-overlay); background: var(--fx-bg-muted); box-shadow: none; }\n  .fx-composer[data-variant=\"messenger\"]:focus-within { border-color: var(--fx-border-color-default); }\n  .fx-composer[data-variant=\"messenger\"] .fx-composer__send { border-radius: var(--fx-radius-circle); }\n  .fx-composer[data-variant=\"messenger\"] .fx-composer__input { font-size: var(--fx-font-size-sm); }\n  .fx-composer[data-variant=\"messenger\"] .fx-composer__ctx { background: var(--fx-bg-surface); }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<form class=\"fx-composer\" id=\"ai-composer\" data-fx-composer aria-label=\"Mister Foxga xabar\">\n  <div class=\"fx-composer__ctx\" data-kind=\"reply\" hidden><svg data-fx-icon=\"reply\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M9 14L4 9l5-5M4 9h10a6 6 0 0 1 6 6v3\"/></svg><svg data-fx-icon=\"edit\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4\"/></svg><span class=\"fx-composer__ctx-body\"><span class=\"fx-composer__ctx-author\"></span><span class=\"fx-composer__ctx-text\"></span></span><button type=\"button\" class=\"fx-composer__ctx-close\" aria-label=\"Javob yoki tahrirni bekor qiliş\"><svg data-fx-icon=\"x\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 6l12 12M18 6L6 18\"/></svg></button></div>\n  <div class=\"fx-composer__attachments\"><div class=\"fx-attachment\" data-fx-attachment><span class=\"fx-attachment__thumb\" aria-hidden=\"true\">PDF</span><span class=\"fx-attachment__name\">oktabr-hisobot.pdf</span><span class=\"fx-attachment__meta\">1,2 MB</span><button type=\"button\" class=\"fx-attachment__remove\" aria-label=\"oktabr-hisobot.pdf ni olib taşlaş\"><svg data-fx-icon=\"x\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 6l12 12M18 6L6 18\"/></svg></button></div></div>\n  <div class=\"fx-composer__row\">\n    <input type=\"file\" multiple hidden>\n    <button type=\"button\" class=\"fx-composer__btn\" data-composer-attach aria-label=\"Fayl biriktiriş\"><svg data-fx-icon=\"clip\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M21 12.5l-8.5 8.5a5 5 0 0 1-7-7l9-9a3.3 3.3 0 0 1 4.7 4.7l-9 9a1.7 1.7 0 0 1-2.4-2.4l8.3-8.3\"/></svg></button>\n    <textarea class=\"fx-composer__input\" rows=\"1\" placeholder=\"Mister Foxga yozing…\" aria-label=\"Xabar\"></textarea>\n    <div class=\"fx-composer__rec\"><span class=\"fx-composer__rec-dot\" aria-hidden=\"true\"></span><span class=\"fx-composer__rec-time\" role=\"timer\" aria-label=\"Yozuv vaqti\">0:00</span><span class=\"fx-composer__rec-label\">Ovoz yozilmoqda…</span><button type=\"button\" class=\"fx-composer__rec-cancel\">Bekor qiliş</button></div>\n    <button type=\"button\" class=\"fx-composer__send\" aria-label=\"Ovoz yoziş\" data-label-mic=\"Ovoz yoziş\" data-label-send=\"Yuboriş\" data-label-stop=\"Töxtatiş\"><svg data-fx-icon=\"mic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"9\" y=\"3\" width=\"6\" height=\"11\" rx=\"3\"/><path d=\"M5 11a7 7 0 0 0 14 0M12 18v3\"/></svg><svg data-fx-icon=\"send\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 19V5M5 12l7-7 7 7\"/></svg><svg data-fx-icon=\"stop\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"7\" y=\"7\" width=\"10\" height=\"10\" rx=\"2\"/></svg></button>\n  </div>\n  <ul class=\"fx-composer__mention\" id=\"ai-m\" role=\"listbox\" aria-label=\"Eslatma takliflari\" hidden>\n    <li role=\"option\" id=\"ai-m1\" data-value=\"dilnoza\"><span class=\"fx-composer__mention-name\">Dilnoza</span><span class=\"fx-composer__mention-role\">dizayner</span></li>\n    <li role=\"option\" id=\"ai-m2\" data-value=\"doniyor\"><span class=\"fx-composer__mention-name\">Doniyor</span><span class=\"fx-composer__mention-role\">dasturçi</span></li>\n    <li role=\"option\" id=\"ai-m3\" data-value=\"mister-fox\"><span class=\"fx-composer__mention-name\">Mister Fox</span><span class=\"fx-composer__mention-role\">agent</span></li>\n  </ul>\n  <div class=\"fx-composer__foot\"><span>Enter — yuboriş · Shift+Enter — yangi qator</span><span class=\"fx-context-meter\" role=\"meter\" aria-label=\"Kontekst\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"48\" style=\"--fx-meter-value: 48%\"><span class=\"fx-context-meter__ring\" aria-hidden=\"true\"></span><span class=\"fx-context-meter__value\">48 %</span></span></div>\n  <div class=\"fx-composer__lock\" role=\"status\"><svg data-fx-icon=\"lock\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"5\" y=\"11\" width=\"14\" height=\"9\" rx=\"2\"/><path d=\"M8 11V8a4 4 0 0 1 8 0v3\"/></svg><span>Yoziş bloklangan.</span></div>\n</form>\n<form class=\"fx-composer\" id=\"msn-composer\" data-variant=\"messenger\" data-fx-composer aria-label=\"Dilnozaga xabar\">\n  <div class=\"fx-composer__ctx\" data-kind=\"reply\"><svg data-fx-icon=\"reply\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M9 14L4 9l5-5M4 9h10a6 6 0 0 1 6 6v3\"/></svg><svg data-fx-icon=\"edit\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4\"/></svg><span class=\"fx-composer__ctx-body\"><span class=\"fx-composer__ctx-author\">Dilnoza</span><span class=\"fx-composer__ctx-text\">Maketni ertaga ertalab yuboraman, kelişdikmi?</span></span><button type=\"button\" class=\"fx-composer__ctx-close\" aria-label=\"Javob yoki tahrirni bekor qiliş\"><svg data-fx-icon=\"x\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 6l12 12M18 6L6 18\"/></svg></button></div>\n  <div class=\"fx-composer__row\">\n    <button type=\"button\" class=\"fx-composer__btn\" data-composer-attach aria-label=\"Fayl biriktiriş\"><svg data-fx-icon=\"clip\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M21 12.5l-8.5 8.5a5 5 0 0 1-7-7l9-9a3.3 3.3 0 0 1 4.7 4.7l-9 9a1.7 1.7 0 0 1-2.4-2.4l8.3-8.3\"/></svg></button>\n    <textarea class=\"fx-composer__input\" rows=\"1\" placeholder=\"Xabar\" aria-label=\"Xabar\"></textarea>\n    <button type=\"button\" class=\"fx-composer__btn\" data-composer-emoji aria-label=\"Emoji\"><svg data-fx-icon=\"smile\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M8.5 14a4.5 4.5 0 0 0 7 0M9 9.5v.01M15 9.5v.01\"/></svg></button>\n    <div class=\"fx-composer__rec\"><span class=\"fx-composer__rec-dot\" aria-hidden=\"true\"></span><span class=\"fx-composer__rec-time\" role=\"timer\" aria-label=\"Yozuv vaqti\">0:00</span><span class=\"fx-composer__rec-label\">Ovoz yozilmoqda…</span><button type=\"button\" class=\"fx-composer__rec-cancel\">Bekor qiliş</button></div>\n    <button type=\"button\" class=\"fx-composer__send\" aria-label=\"Ovoz yoziş\" data-label-mic=\"Ovoz yoziş\" data-label-send=\"Yuboriş\" data-label-stop=\"Töxtatiş\"><svg data-fx-icon=\"mic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"9\" y=\"3\" width=\"6\" height=\"11\" rx=\"3\"/><path d=\"M5 11a7 7 0 0 0 14 0M12 18v3\"/></svg><svg data-fx-icon=\"send\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 19V5M5 12l7-7 7 7\"/></svg><svg data-fx-icon=\"stop\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"7\" y=\"7\" width=\"10\" height=\"10\" rx=\"2\"/></svg></button>\n  </div>\n  <ul class=\"fx-composer__mention\" id=\"msn-m\" role=\"listbox\" aria-label=\"Eslatma takliflari\" hidden>\n    <li role=\"option\" id=\"msn-m1\" data-value=\"dilnoza\"><span class=\"fx-composer__mention-name\">Dilnoza</span><span class=\"fx-composer__mention-role\">dizayner</span></li>\n    <li role=\"option\" id=\"msn-m2\" data-value=\"doniyor\"><span class=\"fx-composer__mention-name\">Doniyor</span><span class=\"fx-composer__mention-role\">dasturçi</span></li>\n    <li role=\"option\" id=\"msn-m3\" data-value=\"mister-fox\"><span class=\"fx-composer__mention-name\">Mister Fox</span><span class=\"fx-composer__mention-role\">agent</span></li>\n  </ul>\n</form>\n<form class=\"fx-composer\" data-variant=\"messenger\" data-locked aria-label=\"Yoziş bloklangan\">\n  <div class=\"fx-composer__lock\" role=\"status\"><svg data-fx-icon=\"lock\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"5\" y=\"11\" width=\"14\" height=\"9\" rx=\"2\"/><path d=\"M8 11V8a4 4 0 0 1 8 0v3\"/></svg><span>Bu kanalda faqat administratorlar yozadi.</span></div>\n</form>",
+    "dont": [
+      "AI çat va messenjer uçun ikkita alohida panel yasamang — data-variant=\"messenger\" yetadi.",
+      "Yuboriş tugmasini matn bölmaganda ham “yuboriş” deb qoldirmang — mikrofon bölmasa ham aria-label holatga qarab özgarsin (JS buni qiladi).",
+      "Ovoz yozişni qizil bilan körsatmang — brend nuqta pulsatsiyasi va vaqt matni yetadi.",
+      "Bloklangan holatda sababni yaşirmang — qulf yonida söz bilan yozing."
+    ],
+    "a11y": "Maydon — oddiy textarea (aria-label şart); @menyu oçilganda textarea vaqtinça role=\"combobox\" + aria-activedescendant böladi. Yuboriş tugmasining aria-label'i holatga qarab özgaradi (Ovoz yoziş / Yuboriş / Töxtatiş). Ovoz yoziş boşlanganda va bekor qilinganda role=\"status\" orqali e'lon qilinadi; taymer — role=\"timer\". Bloklangan sabab role=\"status\".",
+    "qisqa": "Suhbatda xabar yoziş, fayl biriktiriş va javob yuboriş uçun bitta panel.",
+    "category": "input",
+    "layer": "compound",
+    "implementation": "css+js",
+    "whenToUse": [
+      "AI agent bilan suhbatda prompt kiritiş.",
+      "Messenjer va izohlar oqimida xabar yoziş."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Bir qatorli qidiruv yoki filtr",
+        "use": "search"
+      },
+      {
+        "text": "Oddiy forma maydoni (sarlavha, tavsif)",
+        "use": "input"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-composer",
+        "required": true
+      },
+      {
+        "part": "ctx",
+        "selector": ".fx-composer__ctx"
+      },
+      {
+        "part": "ctx-author",
+        "selector": ".fx-composer__ctx-author"
+      },
+      {
+        "part": "ctx-text",
+        "selector": ".fx-composer__ctx-text"
+      },
+      {
+        "part": "ctx-close",
+        "selector": ".fx-composer__ctx-close"
+      },
+      {
+        "part": "attachments",
+        "selector": ".fx-composer__attachments"
+      },
+      {
+        "part": "row",
+        "selector": ".fx-composer__row",
+        "required": true
+      },
+      {
+        "part": "input",
+        "selector": ".fx-composer__input",
+        "required": true
+      },
+      {
+        "part": "btn",
+        "selector": ".fx-composer__btn"
+      },
+      {
+        "part": "send",
+        "selector": ".fx-composer__send",
+        "required": true
+      },
+      {
+        "part": "foot",
+        "selector": ".fx-composer__foot"
+      },
+      {
+        "part": "mention",
+        "selector": ".fx-composer__mention"
+      },
+      {
+        "part": "mention-name",
+        "selector": ".fx-composer__mention-name"
+      },
+      {
+        "part": "mention-role",
+        "selector": ".fx-composer__mention-role"
+      },
+      {
+        "part": "rec",
+        "selector": ".fx-composer__rec"
+      },
+      {
+        "part": "rec-dot",
+        "selector": ".fx-composer__rec-dot"
+      },
+      {
+        "part": "rec-time",
+        "selector": ".fx-composer__rec-time"
+      },
+      {
+        "part": "rec-cancel",
+        "selector": ".fx-composer__rec-cancel"
+      },
+      {
+        "part": "lock",
+        "selector": ".fx-composer__lock"
+      }
+    ],
+    "options": {
+      "variant": {
+        "attr": "data-variant",
+        "default": "ai",
+        "values": [
+          {
+            "value": "messenger",
+            "note": "Töldirilgan quduq, çegara va soyasiz; yuboriş tugmasi — doira."
+          }
+        ]
+      },
+      "voice": {
+        "attr": "data-voice",
+        "default": "on",
+        "values": [
+          {
+            "value": "off",
+            "note": "faqat matn — izoh, agentga xat: mikrofon yöq, doim yuboriş belgisi"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "filled",
+        "trigger": "attribute",
+        "selector": "[data-filled]"
+      },
+      {
+        "name": "recording",
+        "trigger": "attribute",
+        "selector": "[data-recording]"
+      },
+      {
+        "name": "streaming",
+        "trigger": "attribute",
+        "selector": "[data-streaming]"
+      },
+      {
+        "name": "locked",
+        "trigger": "attribute",
+        "selector": "[data-locked]"
+      },
+      {
+        "name": "focus",
+        "trigger": "interaction",
+        "selector": ":focus-within",
+        "description": "Fokus halqasi yöq — çegara bir poğona quyuqlaşadi (messenger: nozik çegara paydo böladi); maydon 6 qatorgacha ösadi, yon tugmalar pastki qatorda qoladi."
+      }
+    ],
+    "accessibility": {
+      "role": null,
+      "keyboard": [
+        {
+          "keys": "Enter",
+          "action": "Yuboradi (fx-send)"
+        },
+        {
+          "keys": "Shift+Enter",
+          "action": "Yangi qator"
+        },
+        {
+          "keys": "Esc",
+          "action": "Javob/tahrirni, @menyuni yoki ovoz yozişni bekor qiladi"
+        },
+        {
+          "keys": "↑ (maydon boʻsh)",
+          "action": "fx-edit-last — oxirgi xabarni tahrirlaş"
+        },
+        {
+          "keys": "@ + ↑ ↓, Enter/Tab",
+          "action": "Eslatma tanlaş"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-brand-solid",
+      "--fx-bg-brand-solid-hover",
+      "--fx-bg-brand-subtle",
+      "--fx-bg-field",
+      "--fx-bg-muted",
+      "--fx-bg-pressed",
+      "--fx-bg-subtle",
+      "--fx-bg-surface",
+      "--fx-border-color-default",
+      "--fx-border-color-field",
+      "--fx-border-color-focus",
+      "--fx-border-color-strong",
+      "--fx-border-color-surface",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-control-h-md",
+      "--fx-duration-pulse",
+      "--fx-ease-enter",
+      "--fx-ease-spring",
+      "--fx-ease-standard",
+      "--fx-font-adjust-mono",
+      "--fx-font-family-mono",
+      "--fx-font-size-md",
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-font-weight-medium",
+      "--fx-font-weight-semibold",
+      "--fx-motion-base",
+      "--fx-motion-fast",
+      "--fx-motion-instant",
+      "--fx-motion-press",
+      "--fx-motion-shift-sm",
+      "--fx-radius-circle",
+      "--fx-radius-control",
+      "--fx-radius-overlay",
+      "--fx-radius-surface",
+      "--fx-shadow-lg",
+      "--fx-shadow-sm",
+      "--fx-size-icon-lg",
+      "--fx-size-icon-md",
+      "--fx-size-icon-sm",
+      "--fx-size-min-target",
+      "--fx-size-status-dot",
+      "--fx-space-1",
+      "--fx-space-12",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-text-brand",
+      "--fx-text-disabled",
+      "--fx-text-on-brand",
+      "--fx-text-primary",
+      "--fx-text-secondary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.23.0",
+    "updated": "0.23.0",
+    "changes": [
+      {
+        "version": "0.23.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Yoziş paneli — AI çat va messenjer uçun bitta: mikrofon ↔ yuboriş ↔ töxtatiş, javob/tahrir qatori, @eslatma, ovoz yoziş, bloklangan holat"
+          }
+        ]
+      }
+    ]
+  }
+}

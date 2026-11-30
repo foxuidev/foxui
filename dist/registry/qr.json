@@ -1,0 +1,167 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "qr",
+  "type": "registry:style",
+  "title": "QR kod",
+  "description": "Boğliqliksiz QR kod (4.143): matn yoki havola SVG içida çiziladi — öz kodlovçisi (bayt rejimi, UTF-8, xato tuzatiş M, 213 baytgaça), eng yaxşi niqob avtomatik. Doim yoruğ fonda qoronği modullar; markazda ixtiyoriy logo; holatlar: eskirgan (xira + «Yangilaş»), yuklanmoqda, xato. Tölov havolasi, Telegram bot, ilovaga kiriş uçun.",
+  "files": [
+    {
+      "path": "foxui/qr.css",
+      "type": "registry:file",
+      "target": "foxui/qr.css",
+      "content": "@layer fx.components {\n  \n  .fx-qr { position: relative; display: inline-grid; justify-items: center; gap: var(--fx-space-2); margin: 0; inline-size: var(--fx-qr-size, calc(var(--fx-control-h-lg) * 4)); max-inline-size: 100%; color: var(--fx-text-secondary); font-size: var(--fx-font-size-xs); text-align: center; }\n  .fx-qr__code { position: relative; display: grid; place-items: center; inline-size: 100%; aspect-ratio: 1; box-sizing: border-box; border: var(--fx-border-width-default) solid var(--fx-border-color-surface); border-radius: var(--fx-radius-surface); background: var(--fx-bg-static-light); overflow: hidden; }\n  .fx-qr__code > svg { display: block; inline-size: 100%; block-size: 100%; transition: filter var(--fx-motion-base) var(--fx-ease-standard), opacity var(--fx-motion-base) var(--fx-ease-standard); }\n  .fx-qr__modules { fill: var(--fx-text-on-static-light); }\n  .fx-qr__logo { position: absolute; display: grid; place-items: center; inline-size: 20%; aspect-ratio: 1; box-sizing: border-box; padding: calc(var(--fx-space-1) / 2); border-radius: var(--fx-radius-badge); background: var(--fx-bg-static-light); color: var(--fx-text-on-static-light); }\n  .fx-qr__logo > :is(svg, img) { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 1; object-fit: contain; }\n  .fx-qr__caption { max-inline-size: 100%; overflow-wrap: anywhere; }\n  .fx-qr__overlay { position: absolute; inset: 0; display: none; place-content: center; justify-items: center; gap: var(--fx-space-2); padding: var(--fx-space-3); color: var(--fx-text-on-static-light); font-size: var(--fx-font-size-sm); font-weight: var(--fx-font-weight-medium); }\n  .fx-qr:is([data-state=\"expired\"], [data-state=\"loading\"], [data-state=\"error\"]) .fx-qr__code > svg { filter: blur(var(--fx-space-1)); opacity: 0.25; }\n  .fx-qr:is([data-state=\"expired\"], [data-state=\"error\"]) .fx-qr__overlay { display: grid; }\n  .fx-qr[data-state=\"loading\"] .fx-qr__code { background: var(--fx-bg-muted); animation: fx-pulse var(--fx-duration-pulse) var(--fx-ease-standard) infinite; }\n  .fx-qr[data-state=\"loading\"] .fx-qr__logo { display: none; }\n  @media (prefers-reduced-motion: reduce) { .fx-qr[data-state=\"loading\"] .fx-qr__code { animation: none; } }\n  .fx-qr[data-size=\"sm\"] { --fx-qr-size: calc(var(--fx-control-h-lg) * 2.5); }\n  .fx-qr[data-size=\"lg\"] { --fx-qr-size: calc(var(--fx-control-h-lg) * 6); }\n  @media (forced-colors: active) { .fx-qr__code { forced-color-adjust: none; } }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<figure class=\"fx-qr\" data-fx-qr data-value=\"https://foxui.dev/tolov/214\" data-label=\"Tölov havolasi QR kodi: buyurtma №214\">\n  <div class=\"fx-qr__code\"><span class=\"fx-qr__logo\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"6\" fill=\"currentColor\"/></svg></span></div>\n  <figcaption class=\"fx-qr__caption\">Buyurtma №214 · 1 200 000 söm</figcaption>\n</figure>\n<figure class=\"fx-qr\" data-fx-qr data-size=\"sm\" data-state=\"expired\" data-value=\"https://t.me/foxui_bot?start=kirish-8841\">\n  <div class=\"fx-qr__code\"><div class=\"fx-qr__overlay\"><span>QR eskirdi</span><button class=\"fx-btn\" data-size=\"sm\" type=\"button\" data-qr-refresh>Yangilaş</button></div></div>\n  <figcaption class=\"fx-qr__caption\">Telegram orqali kiriş</figcaption>\n</figure>",
+    "dont": [
+      "Kodni qoronği fonda yoruğ modullar bilan bermang — skanerlar yomon öqiydi; komponent fonni özi yoruğ qiladi.",
+      "Logoni 20 % endan katta qilmang — xato tuzatiş (M) kötara olmaydi.",
+      "213 baytdan uzun matn bermang — qisqa havola işlating.",
+      "QRni yagona yöl qilmang — yonida havola yoki kodni matn bilan bering."
+    ],
+    "a11y": "SVG role=img va aria-label (data-label yoki «QR kod: <qiymat>»); yonida figcaption matni. Eskirgan holatda «Yangilaş» oddiy tugma.",
+    "qisqa": "Havola yoki matnni telefon kamerasi bilan öqiladigan QR kodga aylantiradi.",
+    "category": "display",
+    "layer": "molecule",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Telefon bilan skanerlanadigan havola: tölov, Telegram bot, ilovaga kiriş, Wi-Fi."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Kompyuterda bosiladigan havola",
+        "use": "link"
+      },
+      {
+        "text": "Nusxa olinadigan kod yoki kalit",
+        "use": "copy"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-qr",
+        "required": true
+      },
+      {
+        "part": "code",
+        "selector": ".fx-qr__code",
+        "required": true
+      },
+      {
+        "part": "modules",
+        "selector": ".fx-qr__modules"
+      },
+      {
+        "part": "logo",
+        "selector": ".fx-qr__logo"
+      },
+      {
+        "part": "overlay",
+        "selector": ".fx-qr__overlay"
+      },
+      {
+        "part": "caption",
+        "selector": ".fx-qr__caption"
+      }
+    ],
+    "options": {
+      "size": {
+        "attr": "data-size",
+        "default": "md",
+        "values": [
+          {
+            "value": "sm"
+          },
+          {
+            "value": "md"
+          },
+          {
+            "value": "lg"
+          }
+        ]
+      },
+      "state": {
+        "attr": "data-state",
+        "default": null,
+        "values": [
+          {
+            "value": "expired",
+            "note": "xira + .fx-qr__overlay"
+          },
+          {
+            "value": "loading"
+          },
+          {
+            "value": "error",
+            "note": "matn juda uzun"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "expired",
+        "trigger": "attribute",
+        "selector": "[data-state=\"expired\"]"
+      },
+      {
+        "name": "loading",
+        "trigger": "attribute",
+        "selector": "[data-state=\"loading\"]"
+      }
+    ],
+    "cssProperties": [
+      {
+        "name": "--fx-qr-size",
+        "description": "Kod eni (standart — kontrol balandligi × 4)"
+      }
+    ],
+    "accessibility": {
+      "role": "img",
+      "keyboard": [
+        {
+          "keys": "Tab, Enter",
+          "action": "Eskirgan holatda «Yangilaş» tugmasi"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-muted",
+      "--fx-bg-static-light",
+      "--fx-border-color-surface",
+      "--fx-border-width-default",
+      "--fx-control-h-lg",
+      "--fx-duration-pulse",
+      "--fx-ease-standard",
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-font-weight-medium",
+      "--fx-motion-base",
+      "--fx-radius-badge",
+      "--fx-radius-surface",
+      "--fx-space-1",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-text-on-static-light",
+      "--fx-text-secondary"
+    ],
+    "since": "0.28.0",
+    "updated": "0.28.0",
+    "changes": [
+      {
+        "version": "0.28.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "new",
+            "text": "QR kod: boğliqliksiz kodlovçi, logo joyi, eskirgan holat"
+          }
+        ]
+      }
+    ]
+  }
+}

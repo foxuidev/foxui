@@ -1,0 +1,184 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "otp",
+  "type": "registry:style",
+  "title": "OTP / PIN kod",
+  "description": "Bir martalik kod yoki PIN: har belgi alohida katakda. Yozilganda keyingi katakka ötadi, Backspace böş katakda orqaga qaytaradi, qöyiş (paste) va SMS-avto-töldiriş hamma kataklarga taqsimlanadi. Raqam yoki harf-raqam, yaşirin (●), 4/6 katak, ajratgiç, xato (silkiniş) va «Qayta yuboriş» taymeri.",
+  "files": [
+    {
+      "path": "foxui/otp.css",
+      "type": "registry:file",
+      "target": "foxui/otp.css",
+      "content": "@layer fx.components {\n  \n  .fx-otp { --_h: var(--fx-control-h-md); display: grid; justify-items: start; gap: var(--fx-space-2); }\n  .fx-otp[data-size=\"lg\"] { --_h: var(--fx-control-h-lg); }\n  .fx-otp__cells { display: flex; align-items: center; gap: var(--fx-space-2); }\n  .fx-otp__cell {\n    box-sizing: border-box;\n    inline-size: var(--_h);\n    block-size: var(--_h);\n    padding: 0;\n    font: inherit;\n    font-size: var(--fx-font-size-lg);\n    font-weight: var(--fx-font-weight-semibold);\n    font-variant-numeric: tabular-nums;\n    text-align: center;\n    color: var(--fx-text-primary);\n    background: var(--fx-bg-field);\n    border: var(--fx-border-width-default) solid var(--fx-border-color-field);\n    border-radius: calc(var(--fx-knob-pill) * var(--_h) / 2 + (1 - var(--fx-knob-pill)) * var(--fx-radius-control));\n    caret-color: transparent;\n    transition: border-color var(--fx-motion-fast) var(--fx-ease-standard), background-color var(--fx-motion-fast) var(--fx-ease-standard), scale var(--fx-motion-instant) var(--fx-ease-standard);\n  }\n  .fx-otp__cell:hover { border-color: var(--fx-border-color-strong); }\n  .fx-otp__cell:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: calc(var(--fx-border-width-default) * -1); background: var(--fx-bg-surface); }\n  .fx-otp__cell[data-filled] { border-color: var(--fx-border-color-strong); }\n  .fx-otp__cell:disabled { background: var(--fx-bg-muted); color: var(--fx-text-disabled); cursor: not-allowed; }\n  .fx-otp[data-state=\"complete\"] .fx-otp__cell { border-color: var(--fx-border-color-focus); }\n  .fx-otp[data-state=\"error\"] .fx-otp__cell { border-color: var(--fx-border-color-error); animation: fx-shake var(--fx-motion-slow) var(--fx-ease-standard); }\n  .fx-otp__sep { flex: none; inline-size: var(--fx-space-3); block-size: var(--fx-border-width-focus); border-radius: var(--fx-radius-circle); background: var(--fx-border-color-strong); }\n  .fx-otp__msg { margin: 0; font-size: var(--fx-font-size-xs); color: var(--fx-text-tertiary); }\n  .fx-otp[data-state=\"error\"] .fx-otp__msg { color: var(--fx-text-error); }\n  .fx-otp__resend { padding: 0; border: 0; background: none; font: inherit; font-size: var(--fx-font-size-sm); font-weight: var(--fx-font-weight-semibold); color: var(--fx-text-brand); text-decoration: underline; text-underline-offset: var(--fx-space-1); cursor: pointer; font-variant-numeric: tabular-nums; }\n  .fx-otp__resend:disabled { color: var(--fx-text-tertiary); text-decoration: none; cursor: default; font-weight: var(--fx-font-weight-regular); }\n  .fx-otp__resend:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); border-radius: var(--fx-radius-control); }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<span class=\"fx-label\" id=\"otp1-l\">Tasdiqlaş kodi</span>\n<div class=\"fx-otp\" data-fx-otp id=\"otp1\">\n  <div class=\"fx-otp__cells\" role=\"group\" aria-labelledby=\"otp1-l\" aria-describedby=\"otp1-m\">\n    <input class=\"fx-otp__cell\"><input class=\"fx-otp__cell\"><input class=\"fx-otp__cell\">\n    <span class=\"fx-otp__sep\" aria-hidden=\"true\"></span>\n    <input class=\"fx-otp__cell\"><input class=\"fx-otp__cell\"><input class=\"fx-otp__cell\">\n  </div>\n  <input type=\"hidden\" name=\"kod\" data-otp-value>\n  <p class=\"fx-otp__msg\" id=\"otp1-m\" aria-live=\"polite\">6 xonali kod SMS orqali yuborildi.</p>\n  <button class=\"fx-otp__resend\" type=\"button\" data-resend data-seconds=\"30\">Qayta yuboriş</button>\n</div>",
+    "dont": [
+      "Kod uçun bitta uzun input + letter-spacing qilmang — katakka mos tuşmaydi.",
+      "Xatoni faqat rang bilan bildirmang — .fx-otp__msg matni ham özgarsin.",
+      "PIN/parolni oçiq körsatmang — data-mask bilan yaşiring."
+    ],
+    "a11y": "Kataklar role=\"group\" içida, guruh nomi aria-labelledby bilan; har katak «1-belgi, 6 tadan» nomini oladi. Birinçi katak autocomplete=\"one-time-code\" (SMS-avto-töldiriş). Xato matni aria-live. Taymer har soniya aytilmaydi.",
+    "qisqa": "Bir martalik tasdiq yoki PIN kodining har bir belgisini alohida katakka kiritişga yordam beradi.",
+    "category": "input",
+    "layer": "molecule",
+    "implementation": "css+js",
+    "whenToUse": [
+      "SMS, email yoki ilova orqali kelgan qisqa kodni kiritiş; PIN."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Uzun parol yoki token",
+        "use": "input"
+      },
+      {
+        "text": "Sana yoki raqam diapazoni",
+        "use": "number"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-otp",
+        "required": true
+      },
+      {
+        "part": "cells",
+        "selector": ".fx-otp__cells",
+        "required": true
+      },
+      {
+        "part": "cell",
+        "selector": ".fx-otp__cell",
+        "required": true
+      },
+      {
+        "part": "separator",
+        "selector": ".fx-otp__sep"
+      },
+      {
+        "part": "message",
+        "selector": ".fx-otp__msg"
+      },
+      {
+        "part": "resend",
+        "selector": ".fx-otp__resend"
+      }
+    ],
+    "options": {
+      "size": {
+        "attr": "data-size",
+        "default": "md",
+        "values": [
+          {
+            "value": "lg"
+          }
+        ],
+        "selector": ".fx-otp"
+      },
+      "state": {
+        "attr": "data-state",
+        "default": "—",
+        "values": [
+          {
+            "value": "complete",
+            "note": "barça kataklar töldi (xulq qöyadi)"
+          },
+          {
+            "value": "error",
+            "note": "muallif qöyadi — silkinadi"
+          }
+        ],
+        "selector": ".fx-otp"
+      }
+    },
+    "states": [
+      {
+        "name": "filled",
+        "trigger": "attribute",
+        "selector": "[data-filled]"
+      },
+      {
+        "name": "focus",
+        "trigger": "interaction",
+        "selector": ":focus-visible"
+      },
+      {
+        "name": "disabled",
+        "trigger": "attribute",
+        "selector": ":disabled"
+      }
+    ],
+    "accessibility": {
+      "role": "group",
+      "keyboard": [
+        {
+          "keys": "0–9 / harf",
+          "action": "Belgini yozadi va keyingi katakka ötadi"
+        },
+        {
+          "keys": "Backspace",
+          "action": "Katakni tozalaydi; böş bölsa oldingisiga qaytib tozalaydi"
+        },
+        {
+          "keys": "← →, Home, End",
+          "action": "Kataklar orasida yuriş"
+        },
+        {
+          "keys": "Ctrl+V",
+          "action": "Kodni kataklarga taqsimlaydi"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-field",
+      "--fx-bg-muted",
+      "--fx-bg-surface",
+      "--fx-border-color-error",
+      "--fx-border-color-field",
+      "--fx-border-color-focus",
+      "--fx-border-color-strong",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-control-h-lg",
+      "--fx-control-h-md",
+      "--fx-ease-standard",
+      "--fx-font-size-lg",
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-font-weight-regular",
+      "--fx-font-weight-semibold",
+      "--fx-knob-pill",
+      "--fx-motion-fast",
+      "--fx-motion-instant",
+      "--fx-motion-slow",
+      "--fx-radius-circle",
+      "--fx-radius-control",
+      "--fx-space-1",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-text-brand",
+      "--fx-text-disabled",
+      "--fx-text-error",
+      "--fx-text-primary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.22.0",
+    "updated": "0.22.0",
+    "changes": [
+      {
+        "version": "0.22.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "OTP / PIN kod: katakli kiritiş, avto-ötiş, paste va SMS-avto-töldiriş, xato silkinişi, «Qayta yuboriş» taymeri"
+          }
+        ]
+      }
+    ]
+  }
+}

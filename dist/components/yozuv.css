@@ -1,0 +1,7 @@
+@layer fx.components {
+  
+  .fx-yozuv .fx-segment__item { white-space: nowrap; }
+  .fx-yozuv__label-short { display: none; }
+  .fx-yozuv[data-variant="short"] .fx-yozuv__label { display: none; }
+  .fx-yozuv[data-variant="short"] .fx-yozuv__label-short { display: inline; }
+}

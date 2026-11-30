@@ -1,0 +1,9 @@
+@layer fx.components {
+  
+  .fx-toploader { position: fixed; inset: 0 0 auto; z-index: 60; block-size: calc(var(--fx-border-width-focus) * 1.5); overflow: hidden; pointer-events: none;background: none; }
+  .fx-toploader[hidden] { display: none; }
+  .fx-toploader__bar { display: block; block-size: 100%; inline-size: var(--_value, 40%); background: var(--fx-bg-brand-solid); transition: inline-size var(--fx-motion-base) var(--fx-ease-standard); }
+  .fx-toploader:not([data-state="determinate"]) .fx-toploader__bar { inline-size: 40%; animation: fx-toploader var(--fx-duration-indeterminate) var(--fx-ease-standard) infinite; }
+  @keyframes fx-toploader { from { translate: -100% 0; } to { translate: 250% 0; } }
+  @media (prefers-reduced-motion: reduce) { .fx-toploader:not([data-state="determinate"]) .fx-toploader__bar { inline-size: 100%; animation: fx-pulse var(--fx-duration-pulse) var(--fx-ease-standard) infinite; } }
+}

@@ -1,0 +1,93 @@
+@layer fx.components {
+  
+  .fx-tabs { display: flex; gap: var(--fx-space-6); overflow-x: auto; scrollbar-width: none; border-block-end: var(--fx-border-width-default) solid var(--fx-border-color-default); }
+  
+  a.fx-tabs__tab { text-decoration: none; }
+  .fx-tabs__tab {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--fx-space-2);
+    flex: none;
+    padding-block: var(--fx-space-3);
+    border: 0;
+    background: transparent;
+    color: var(--fx-text-secondary);
+    font: inherit;
+    font-size: var(--fx-font-size-sm);
+    font-weight: var(--fx-font-weight-medium);
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .fx-tabs__tab::after { content: ""; position: absolute; inset: auto 0 calc(var(--fx-border-width-default) * -1); block-size: var(--fx-border-width-focus); border-radius: var(--fx-border-width-focus); background: transparent; transition: background-color var(--fx-motion-fast) var(--fx-ease-standard); }
+  .fx-tabs__tab:hover { color: var(--fx-text-primary); }
+  .fx-tabs__tab:is([aria-selected="true"], [aria-current="page"]) { color: var(--fx-text-primary); }
+  .fx-tabs__tab:is([aria-selected="true"], [aria-current="page"])::after { background: var(--fx-bg-brand-solid); }
+  .fx-tabs__tab:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: calc(var(--fx-border-width-focus) * -1); border-radius: var(--fx-radius-badge); }
+  .fx-tabs__panel { padding-block: var(--fx-space-5); }
+  
+  .fx-tabs-bar { display: flex; align-items: center; gap: var(--fx-space-4); border-block-end: var(--fx-border-width-default) solid var(--fx-border-color-default); }
+  .fx-tabs-bar > .fx-tabs { flex: 1 1 auto; min-inline-size: 0; border-block-end: 0; }
+  .fx-tabs-bar .fx-tabs__tab { block-size: var(--fx-control-h-sm); padding-block: 0; }
+  .fx-tabs-bar__end { display: flex; flex: none; align-items: center; gap: var(--fx-space-2); }
+  .fx-tabs-bar__end > :is(.fx-btn, .fx-segment) { --_h: var(--fx-control-h-sm); block-size: var(--fx-control-h-sm); }
+  
+  .fx-tabs__panel[aria-busy="false"] { animation: fx-tabs-ochil var(--fx-duration-base) var(--fx-ease-standard); }
+  @keyframes fx-tabs-ochil { from { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .fx-tabs__panel[aria-busy="false"] { animation: none; } }
+  .fx-tabs__error { display: flex; flex-wrap: wrap; align-items: center; gap: var(--fx-space-3); color: var(--fx-text-secondary); }
+  .fx-tabs__panel:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); border-radius: var(--fx-radius-badge); }
+  
+  @supports (anchor-name: --a) and (anchor-scope: --a) {
+    .fx-tabs { position: relative; anchor-scope: --fx-tab; }
+    .fx-tabs__tab:is([aria-selected="true"], [aria-current="page"]) { anchor-name: --fx-tab; }
+    .fx-tabs__tab:is([aria-selected="true"], [aria-current="page"])::after { background: transparent; }
+    .fx-tabs:has(:is([aria-selected="true"], [aria-current="page"]))::after {
+      content: ""; position: absolute; position-anchor: --fx-tab;
+      inset-inline: anchor(left) anchor(right); inset-block: auto 0;
+      block-size: var(--fx-border-width-focus); border-radius: var(--fx-border-width-focus); background: var(--fx-bg-brand-solid);
+      transition: inset-inline var(--fx-motion-slow) var(--fx-ease-spring);
+    }
+  }
+  
+  .fx-tabs__icon { flex: none; inline-size: var(--fx-size-icon-sm); block-size: var(--fx-size-icon-sm); }
+  .fx-tabs[data-variant="pill"] { gap: var(--fx-space-1); border-block-end: 0; }
+  .fx-tabs[data-variant="pill"] .fx-tabs__tab { padding-inline: var(--fx-space-3); border-radius: var(--fx-radius-nav); transition: background-color var(--fx-motion-fast) var(--fx-ease-standard), color var(--fx-motion-fast) var(--fx-ease-standard); }
+  .fx-tabs[data-variant="pill"] .fx-tabs__tab::after, .fx-tabs[data-variant="enclosed"] .fx-tabs__tab::after { content: none; }
+  .fx-tabs[data-variant="pill"]:has(:is([aria-selected="true"], [aria-current="page"]))::after, .fx-tabs[data-variant="enclosed"]:has(:is([aria-selected="true"], [aria-current="page"]))::after, .fx-tabs[data-orientation="vertical"][data-variant="pill"]:has(:is([aria-selected="true"], [aria-current="page"]))::after { content: none; }
+  .fx-tabs[data-variant="pill"] .fx-tabs__tab:hover { background: var(--fx-bg-subtle); }
+  .fx-tabs[data-variant="pill"] .fx-tabs__tab:active { background: var(--fx-bg-muted); }
+  .fx-tabs[data-variant="pill"] .fx-tabs__tab:is([aria-selected="true"], [aria-current="page"]) { background: var(--fx-bg-muted); }
+  .fx-tabs[data-variant="pill"] .fx-tabs__tab:focus-visible, .fx-tabs[data-variant="enclosed"] .fx-tabs__tab:focus-visible { outline-offset: 0; }
+  .fx-tabs[data-variant="enclosed"] { gap: var(--fx-space-1); }
+  .fx-tabs[data-variant="enclosed"] .fx-tabs__tab { padding-inline: var(--fx-space-4); border: var(--fx-border-width-default) solid transparent; border-block-end: 0; border-start-start-radius: var(--fx-radius-nav); border-start-end-radius: var(--fx-radius-nav); }
+  .fx-tabs[data-variant="enclosed"] .fx-tabs__tab:is([aria-selected="true"], [aria-current="page"]) { background: var(--fx-bg-surface); border-color: var(--fx-border-color-default); margin-block-end: calc(var(--fx-border-width-default) * -1); padding-block-end: calc(var(--fx-space-3) + var(--fx-border-width-default)); }
+  
+  .fx-tabs[data-orientation="vertical"] { flex-direction: column; gap: var(--fx-space-1); overflow-x: visible; overflow-y: auto; border-block-end: 0; border-inline-end: var(--fx-border-width-default) solid var(--fx-border-color-default); }
+  .fx-tabs[data-orientation="vertical"] .fx-tabs__tab { padding-block: var(--fx-space-2); padding-inline: var(--fx-space-4); justify-content: flex-start; }
+  .fx-tabs[data-orientation="vertical"] .fx-tabs__tab::after { inset: 0 calc(var(--fx-border-width-default) * -1) 0 auto; inline-size: var(--fx-border-width-focus); block-size: auto; }
+  @supports (anchor-name: --a) and (anchor-scope: --a) {
+    .fx-tabs[data-orientation="vertical"]:has(:is([aria-selected="true"], [aria-current="page"]))::after { inset-inline: auto 0; inset-block: anchor(top) anchor(bottom); inline-size: var(--fx-border-width-focus); block-size: auto; transition: inset-block var(--fx-motion-slow) var(--fx-ease-spring); }
+  }
+  .fx-tabs[data-orientation="vertical"][data-variant="pill"] { border-inline-end: 0; }
+  .fx-tabs[data-orientation="vertical"][data-variant="pill"] .fx-tabs__tab { padding-inline: var(--fx-space-3); }
+  
+  .fx-tabs__item { display: inline-flex; align-items: center; flex: none; gap: var(--fx-space-1); }
+  .fx-tabs__close { display: inline-grid; place-items: center; flex: none; inline-size: var(--fx-size-icon-md); block-size: var(--fx-size-icon-md); padding: 0; border: 0; border-radius: var(--fx-radius-badge); background: transparent; color: var(--fx-text-tertiary); cursor: pointer; transition: background-color var(--fx-motion-fast) var(--fx-ease-standard), color var(--fx-motion-fast) var(--fx-ease-standard); }
+  .fx-tabs__close:hover { background: var(--fx-bg-muted); color: var(--fx-text-primary); }
+  .fx-tabs__close:active { background: var(--fx-bg-pressed); }
+  .fx-tabs__close:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); }
+  .fx-tabs__close > svg { inline-size: var(--fx-size-icon-sm); block-size: var(--fx-size-icon-sm); }
+  
+  .fx-tabs__wrap { display: flex; align-items: stretch; gap: var(--fx-space-1); min-inline-size: 0; }
+  .fx-tabs__wrap > .fx-tabs { flex: 1 1 auto; min-inline-size: 0; scroll-behavior: smooth; }
+  .fx-tabs__scroll { display: inline-grid; place-items: center; flex: none; align-self: center; inline-size: var(--fx-size-icon-lg); block-size: var(--fx-size-icon-lg); padding: 0; border: 0; border-radius: var(--fx-radius-nav); background: transparent; color: var(--fx-text-secondary); cursor: pointer; }
+  .fx-tabs__scroll:hover { background: var(--fx-bg-muted); color: var(--fx-text-primary); }
+  .fx-tabs__scroll:active { background: var(--fx-bg-pressed); }
+  .fx-tabs__scroll:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); }
+  .fx-tabs__scroll[hidden] { display: none; }
+  .fx-tabs__scroll > svg { inline-size: var(--fx-size-icon-sm); block-size: var(--fx-size-icon-sm); }
+  .fx-tabs__scroll[data-dir="prev"] > svg { scale: -1 1; }
+  
+}

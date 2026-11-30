@@ -1,0 +1,25 @@
+@layer fx.components {
+  
+  .fx-loading { position: relative; }
+  .fx-loading__overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: none;
+    place-content: center;
+    justify-items: center;
+    gap: var(--fx-space-2);
+    background: color-mix(in oklab, var(--fx-bg-page) 88%, transparent);
+    border-radius: inherit;
+    color: var(--fx-text-secondary);
+    font-size: var(--fx-font-size-sm);
+    opacity: 0;
+    transition: opacity var(--fx-motion-exit-fast) var(--fx-ease-exit), display var(--fx-motion-exit-fast) allow-discrete;
+  }
+  .fx-loading[aria-busy="true"] > .fx-loading__overlay { display: grid; opacity: 1; transition-duration: var(--fx-motion-base); transition-timing-function: var(--fx-ease-enter); }
+  @starting-style { .fx-loading[aria-busy="true"] > .fx-loading__overlay { opacity: 0; } }
+  .fx-loading[data-variant="blur"] > .fx-loading__overlay { backdrop-filter: blur(var(--fx-space-1)); }
+  .fx-loading[data-scope="page"] > .fx-loading__overlay { position: fixed; z-index: 50; border-radius: 0; }
+  .fx-loading__text { margin: 0; }
+  .fx-loading[aria-busy="true"] > .fx-loading__content { user-select: none; }
+}

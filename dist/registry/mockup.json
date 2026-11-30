@@ -1,0 +1,241 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "mockup",
+  "type": "registry:style",
+  "title": "Qurilma ramkasi",
+  "description": "Skrinşot yoki jonli HTML'ni brauzer (manzil qatori va uçta nuqta) yoki telefon (haqiqiy nisbatdagi grafit ramka, titan qirra, yon tugmalar, Dynamic Island; ixtiyoriy holat qatori va uy çiziği — .fx-mockup__status) ramkasida körsatiş (4.75) — landing, hujjat va taqdimot uçun. Ramka faqat CSS: rasm faylisiz, ranglar mavzudan, yoruğ va qoronğida moslaşadi. Ekran içiga img, video yoki FoxUI bloklari qöyiladi; brauzer nisbati 16:10 (data-ratio=\"auto\" — kontent balandligi), telefon 9:19,5 (data-ratio=\"auto\" — kontent balandligi, lekin telefon nisbatidan qisqa emas). data-size=\"real\" — ekran aynan 390 px: jonli sahifani iframe'da 1:1 körsatiş uçun (hujjat saytining Mobile körinişi). data-frame=\"none\" — telefon ramkasiz (ilova töliq enda, sirt çegarali karta); data-frame=\"desktop\" — ramka faqat kompyuterda (≥ 840 px), planşet va telefonda ramkasiz. Balandlik — --fx-mockup-h.",
+  "files": [
+    {
+      "path": "foxui/mockup.css",
+      "type": "registry:file",
+      "target": "foxui/mockup.css",
+      "content": "@layer fx.components {\n  \n  .fx-mockup { --_frame: var(--fx-bg-muted); --_edge: var(--fx-border-color-strong); display: grid; gap: var(--fx-space-2); margin: 0; min-inline-size: 0; }\n  .fx-mockup__screen { position: relative; overflow: hidden; background: var(--fx-bg-page); }\n  .fx-mockup__screen > :is(img, video) { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; object-position: top; }\n  .fx-mockup > figcaption { color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); text-align: center; }\n  \n  .fx-mockup[data-device=\"browser\"] .fx-mockup__frame { overflow: hidden; border: var(--fx-border-width-default) solid var(--fx-border-color-surface); border-radius: var(--fx-radius-surface); background: var(--fx-bg-surface); box-shadow: var(--fx-shadow-lg); }\n  .fx-mockup__bar { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: var(--fx-space-3); padding: var(--fx-space-2) var(--fx-space-3); border-block-end: var(--fx-border-width-default) solid var(--fx-border-color-default); background: var(--_frame); }\n  .fx-mockup__dots { display: flex; gap: calc(var(--fx-space-1) * 1.5); }\n  .fx-mockup__dots::before, .fx-mockup__dots::after, .fx-mockup__dots > i { content: \"\"; inline-size: var(--fx-space-3); aspect-ratio: 1; border-radius: var(--fx-radius-circle); background: color-mix(in oklab, var(--fx-text-primary) 18%, transparent); }\n  .fx-mockup__dots::before { order: -1; }\n  \n  .fx-mockup[data-dots=\"rang\"] .fx-mockup__dots::before { background: color-mix(in oklab, var(--fx-color-red-600) 45%, var(--fx-color-red-300)); }\n  .fx-mockup[data-dots=\"rang\"] .fx-mockup__dots > i { background: var(--fx-color-amber-300); }\n  .fx-mockup[data-dots=\"rang\"] .fx-mockup__dots::after { background: color-mix(in oklab, var(--fx-color-green-600) 55%, var(--fx-color-green-300)); }\n  \n  .fx-mockup__actions { display: flex; align-items: center; justify-self: end; gap: var(--fx-space-1); }\n  .fx-mockup__url { justify-self: center; inline-size: min(100%, calc(var(--fx-space-12) * 9)); overflow: hidden; padding: var(--fx-space-1) var(--fx-space-3); border-radius: var(--fx-radius-control); background: var(--fx-bg-surface); color: var(--fx-text-secondary); font-size: var(--fx-font-size-xs); text-align: center; text-overflow: ellipsis; white-space: nowrap; }\n  .fx-mockup__url::before { content: \"\\1F512\\FE0E\"; margin-inline-end: var(--fx-space-1); font-size: calc(var(--fx-font-size-xs) * 0.85); opacity: 0.6; }\n  .fx-mockup[data-device=\"browser\"] .fx-mockup__screen { aspect-ratio: var(--_ratio, 16 / 10); }\n  .fx-mockup[data-device=\"browser\"][data-ratio=\"auto\"] .fx-mockup__screen { aspect-ratio: auto; }\n  \n  .fx-mockup[data-device=\"phone\"] {\n    --_sw: calc(var(--fx-space-12) * 6); --_bz: calc(var(--_sw) * 0.0282);\n    --_body: color-mix(in oklab, var(--fx-color-black) 94%, var(--fx-color-white)); --_btn: color-mix(in oklab, var(--fx-color-black) 78%, var(--fx-color-white));\n    --_edge-c: color-mix(in oklab, var(--fx-color-black) 52%, var(--fx-color-white)); --_edge-w: var(--fx-border-width-focus);\n    inline-size: min(100%, calc(var(--_sw) + var(--_bz) * 2)); margin-inline: auto; }\n  \n  .fx-mockup[data-device=\"phone\"][data-size=\"real\"] { --_sw: calc(var(--fx-space-12) * 8.125); }\n  .fx-mockup[data-device=\"phone\"] .fx-mockup__frame {\n    position: relative; container-type: inline-size; box-sizing: border-box;\n    inline-size: 100%; \n    padding: calc(var(--_bz) - var(--_edge-w)); border: var(--_edge-w) solid var(--_edge-c); border-radius: calc(var(--_sw) * 0.141 + var(--_bz)); background: var(--_body);\n    box-shadow: var(--fx-shadow-lg);\n  }\n  \n  .fx-mockup[data-device=\"phone\"] .fx-mockup__frame::before, .fx-mockup[data-device=\"phone\"] .fx-mockup__frame::after { content: \"\"; position: absolute; inline-size: calc(var(--_bz) * 0.27); }\n  .fx-mockup[data-device=\"phone\"] .fx-mockup__frame::before { inset-inline-start: calc(var(--_bz) * -0.45); inset-block-start: calc(var(--_sw) * 0.333); block-size: calc(var(--_sw) * 0.436); border-start-start-radius: calc(var(--_bz) * 0.2); border-end-start-radius: calc(var(--_bz) * 0.2);\n    background: linear-gradient(var(--_btn) 0 15.3%, transparent 15.3% 29.4%, var(--_btn) 29.4% 61.2%, transparent 61.2% 68.2%, var(--_btn) 68.2%); }\n  .fx-mockup[data-device=\"phone\"] .fx-mockup__frame::after { inset-inline-end: calc(var(--_bz) * -0.45); inset-block-start: calc(var(--_sw) * 0.513); block-size: calc(var(--_sw) * 0.246); border-start-end-radius: calc(var(--_bz) * 0.2); border-end-end-radius: calc(var(--_bz) * 0.2); background: var(--_btn); }\n  .fx-mockup[data-device=\"phone\"] .fx-mockup__screen { container-type: inline-size; aspect-ratio: 9 / 19.5; border-radius: 14.1cqi; }\n  \n  .fx-mockup[data-device=\"phone\"][data-ratio=\"auto\"] .fx-mockup__screen { aspect-ratio: auto; min-block-size: calc(var(--_sw) * 19.5 / 9); }\n  .fx-mockup__screen > iframe { display: block; inline-size: 100%; border: 0; }\n  .fx-mockup[data-device=\"phone\"] .fx-mockup__screen::before { content: \"\"; position: absolute; z-index: 3; inset-block-start: 2.82cqi; inset-inline-start: 50%; inline-size: 31.8cqi; block-size: 9.23cqi; translate: -50% 0; border-radius: var(--fx-radius-pill); background: var(--fx-color-black); }\n  .fx-mockup[data-device=\"phone\"][data-notch=\"none\"] .fx-mockup__screen::before { display: none; }\n  .fx-mockup[data-device=\"phone\"] .fx-mockup__bar { display: none; }\n  \n  .fx-mockup__status { display: none; }\n  .fx-mockup[data-device=\"phone\"] .fx-mockup__status { position: absolute; z-index: 2; inset-block-start: 0; inset-inline: 0; display: flex; align-items: center; justify-content: space-between; block-size: 13.85cqi; padding-inline: 11.3cqi 7.7cqi; color: var(--fx-text-primary); font-family: var(--fx-font-family-sans); font-size: 4.36cqi; font-weight: var(--fx-font-weight-semibold); line-height: 1; letter-spacing: -0.01em; pointer-events: none; }\n  .fx-mockup[data-device=\"phone\"] .fx-mockup__status::before { content: \"9:41\"; font-variant-numeric: tabular-nums; }\n  .fx-mockup[data-device=\"phone\"] .fx-mockup__status::after { content: \"\"; inline-size: 18.2cqi; block-size: 3.33cqi; background: currentColor; mask: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 71 13'%3E%3Crect y='8.5' width='3' height='4' rx='1'/%3E%3Crect x='5' y='6' width='3' height='6.5' rx='1'/%3E%3Crect x='10' y='3.5' width='3' height='9' rx='1'/%3E%3Crect x='15' y='1' width='3' height='11.5' rx='1'/%3E%3Cpath transform='translate(23 .5)' d='M8 11.5 5.6 9.1a3.4 3.4 0 0 1 4.8 0zM3.4 6.9a6.5 6.5 0 0 1 9.2 0l1.5-1.5a8.6 8.6 0 0 0-12.2 0zM.6 4.1a10.5 10.5 0 0 1 14.8 0L16 3.4A11.4 11.4 0 0 0 0 3.4z'/%3E%3Cg transform='translate(44 0)'%3E%3Crect x='.5' y='.5' width='23' height='12' rx='3.8' fill='none' stroke='%23000' opacity='.4'/%3E%3Crect x='2' y='2' width='20' height='9' rx='2.5'/%3E%3Cpath d='M25 4.5v4a2 2 0 0 0 0-4z' opacity='.45'/%3E%3C/g%3E%3C/svg%3E\") center / contain no-repeat; }\n  .fx-mockup[data-device=\"phone\"] .fx-mockup__screen:has(> .fx-mockup__status)::after { content: \"\"; position: absolute; z-index: 2; inset-block-end: 2.05cqi; inset-inline-start: 50%; inline-size: 34.4cqi; block-size: 1.28cqi; translate: -50% 0; border-radius: var(--fx-radius-pill); background: var(--fx-text-primary); pointer-events: none; }\n  \n  :where(.fx-mockup[data-device=\"phone\"]) { --fx-mockup-h: min(100svh, calc(var(--fx-space-12) * 8.125 * 19.5 / 9)); } \n  .fx-mockup[data-device=\"phone\"][data-frame=\"none\"] { inline-size: 100%; }\n  .fx-mockup[data-device=\"phone\"][data-frame=\"none\"] .fx-mockup__frame { padding: 0; overflow: hidden; border: var(--fx-border-width-default) solid var(--fx-border-color-surface); border-radius: var(--fx-radius-surface); background: var(--fx-bg-surface); box-shadow: none; }\n  .fx-mockup[data-device=\"phone\"][data-frame=\"none\"] :is(.fx-mockup__frame, .fx-mockup__screen)::before,\n  .fx-mockup[data-device=\"phone\"][data-frame=\"none\"] :is(.fx-mockup__frame, .fx-mockup__screen)::after,\n  .fx-mockup[data-device=\"phone\"][data-frame=\"none\"] .fx-mockup__status { display: none; }\n  .fx-mockup[data-device=\"phone\"][data-frame=\"none\"] .fx-mockup__screen { aspect-ratio: auto; min-block-size: 0; border-radius: 0; block-size: var(--fx-mockup-h); }\n  .fx-mockup[data-device=\"phone\"][data-frame=\"none\"][data-ratio=\"auto\"] .fx-mockup__screen { block-size: auto; }\n  @media (max-width: 839.98px) {\n    .fx-mockup[data-device=\"phone\"][data-frame=\"desktop\"] { inline-size: 100%; }\n    .fx-mockup[data-device=\"phone\"][data-frame=\"desktop\"] .fx-mockup__frame { padding: 0; overflow: hidden; border: var(--fx-border-width-default) solid var(--fx-border-color-surface); border-radius: var(--fx-radius-surface); background: var(--fx-bg-surface); box-shadow: none; }\n    .fx-mockup[data-device=\"phone\"][data-frame=\"desktop\"] :is(.fx-mockup__frame, .fx-mockup__screen)::before,\n    .fx-mockup[data-device=\"phone\"][data-frame=\"desktop\"] :is(.fx-mockup__frame, .fx-mockup__screen)::after,\n    .fx-mockup[data-device=\"phone\"][data-frame=\"desktop\"] .fx-mockup__status { display: none; }\n    .fx-mockup[data-device=\"phone\"][data-frame=\"desktop\"] .fx-mockup__screen { aspect-ratio: auto; min-block-size: 0; border-radius: 0; block-size: var(--fx-mockup-h); }\n    .fx-mockup[data-device=\"phone\"][data-frame=\"desktop\"][data-ratio=\"auto\"] .fx-mockup__screen { block-size: auto; }\n  }\n  .fx-mockup[data-shadow=\"none\"] .fx-mockup__frame { box-shadow: none; }\n  @media (forced-colors: active) { .fx-mockup__frame { border-color: CanvasText; } }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div style=\"display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:var(--fx-space-8);align-items:center\">\n<figure class=\"fx-mockup\" data-device=\"browser\">\n  <div class=\"fx-mockup__frame\">\n    <div class=\"fx-mockup__bar\" aria-hidden=\"true\"><span class=\"fx-mockup__dots\"><i></i></span><span class=\"fx-mockup__url\">crm.savdo.uz/bitimlar</span><span></span></div>\n    <div class=\"fx-mockup__screen\"><div style=\"display:grid;grid-template-columns:auto 1fr;block-size:100%;font-size:var(--fx-font-size-xs)\"><div style=\"display:grid;align-content:start;gap:var(--fx-space-2);padding:var(--fx-space-3);background:var(--fx-bg-surface);border-inline-end:var(--fx-border-width-default) solid var(--fx-border-color-default)\"><strong>Savdo CRM</strong><span>Boş sahifa</span><span style=\"color:var(--fx-text-brand);font-weight:var(--fx-font-weight-semibold)\">Bitimlar</span><span>Mijozlar</span><span>Hisobotlar</span></div><div style=\"display:grid;align-content:start;gap:var(--fx-space-3);padding:var(--fx-space-4)\"><strong style=\"font-size:var(--fx-font-size-md)\">Bitimlar · oktyabr</strong><div style=\"display:grid;grid-template-columns:repeat(3,1fr);gap:var(--fx-space-2)\"><div class=\"fx-card\" style=\"padding:var(--fx-space-3)\">Yangi<br><b style=\"font-size:var(--fx-font-size-lg)\">48</b></div><div class=\"fx-card\" style=\"padding:var(--fx-space-3)\">Muzokara<br><b style=\"font-size:var(--fx-font-size-lg)\">17</b></div><div class=\"fx-card\" style=\"padding:var(--fx-space-3)\">Yutildi<br><b style=\"font-size:var(--fx-font-size-lg)\">9</b></div></div><div class=\"fx-progress\" style=\"--fx-progress-value:64%\" role=\"progressbar\" aria-valuenow=\"64\" aria-label=\"Oylik reja\"></div><span style=\"color:var(--fx-text-tertiary)\">Oylik reja: 64 % · 312 mln söm</span></div></div></div>\n  </div>\n  <figcaption>CRM: bitimlar paneli</figcaption>\n</figure>\n<figure class=\"fx-mockup\" data-device=\"phone\">\n  <div class=\"fx-mockup__frame\"><div class=\"fx-mockup__screen\"><span class=\"fx-mockup__status\" aria-hidden=\"true\"></span><div style=\"display:grid;align-content:start;gap:var(--fx-space-3);padding:calc(var(--fx-space-12) + var(--fx-space-2)) var(--fx-space-4) var(--fx-space-4);block-size:100%;font-size:var(--fx-font-size-xs)\"><strong style=\"font-size:var(--fx-font-size-lg)\">Salom, Dilnoza</strong><div class=\"fx-card\" style=\"padding:var(--fx-space-3)\">Bugungi tuşum<br><b style=\"font-size:var(--fx-font-size-xl)\">4,2 mln söm</b></div><div class=\"fx-card\" style=\"padding:var(--fx-space-3)\">Yangi buyurtmalar: <b>12</b></div><div class=\"fx-card\" style=\"padding:var(--fx-space-3)\">Kuryerda: <b>5</b></div></div></div></div>\n  <figcaption>Dökon ilovasi</figcaption>\n</figure>\n</div>",
+    "dont": [
+      "Muhim matnni faqat skrinşot içida bermang — alt yoki figcaption yozing.",
+      "Ramkani içki ilova oynasi (haqiqiy UI) sifatida işlatmang — bu namoyiş uçun.",
+      "Bitta ekranda 3 tadan köp ramka qöymang.",
+      "Skrinşot ustiga .fx-mockup__status qöşmang — skrinşotda holat qatori özi bor, ikkita bölib qoladi.",
+      "Telefon ramkasini grid'ning auto (yoki min-content) ustuniga qöymang — ramka container (container-type: inline-size), öz kontentidan en olmaydi va ustun nolga yaqin torayadi; ustunga aniq en bering (masalan, minmax(0, 1fr) yoki aniq qiymat).",
+      "Telefonda ramkani loyihada qölda öçirmang (padding, ::before/::after, holat qatori) — data-frame=\"desktop\" bor."
+    ],
+    "a11y": "figure + figcaption; ramka bezaklari (nuqtalar, manzil qatori) aria-hidden. Içidagi rasmga mazmunli alt; jonli HTML bölsa — undagi tugmalar haqiqiy bölmasa, inert yoki aria-hidden qöying.",
+    "qisqa": "Skrinşot yoki jonli namunani telefon yoki brauzer ramkasi içida körsatadi.",
+    "category": "display",
+    "layer": "molecule",
+    "implementation": "css",
+    "whenToUse": [
+      "Landing hero blokida mahsulot skrinşoti.",
+      "Hujjatda «telefonda qanday körinadi» namunasi.",
+      "Landing'da jonli ilova namunasi: kompyuterda telefon ramkasida, telefonda töliq enda (data-frame=\"desktop\")."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Oddiy rasm",
+        "use": "image"
+      },
+      {
+        "text": "Oldin/keyin soliştiriş",
+        "use": "compare"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-mockup",
+        "required": true
+      },
+      {
+        "part": "frame",
+        "selector": ".fx-mockup__frame",
+        "required": true
+      },
+      {
+        "part": "bar",
+        "selector": ".fx-mockup__bar"
+      },
+      {
+        "part": "dots",
+        "selector": ".fx-mockup__dots"
+      },
+      {
+        "part": "url",
+        "selector": ".fx-mockup__url"
+      },
+      {
+        "part": "actions",
+        "selector": ".fx-mockup__actions"
+      },
+      {
+        "part": "screen",
+        "selector": ".fx-mockup__screen",
+        "required": true
+      },
+      {
+        "part": "status",
+        "selector": ".fx-mockup__status",
+        "note": "ixtiyoriy, faqat phone: vaqt, aloqa, Wi-Fi, batareya + pastda uy çiziği; aria-hidden"
+      }
+    ],
+    "options": {
+      "device": {
+        "attr": "data-device",
+        "default": "browser",
+        "values": [
+          {
+            "value": "browser"
+          },
+          {
+            "value": "phone"
+          }
+        ]
+      },
+      "ratio": {
+        "attr": "data-ratio",
+        "default": "16/10",
+        "values": [
+          {
+            "value": "auto",
+            "note": "kontent balandligi; telefonda — nisbatdan qisqa emas"
+          }
+        ]
+      },
+      "notch": {
+        "attr": "data-notch",
+        "default": "island",
+        "values": [
+          {
+            "value": "none"
+          }
+        ]
+      },
+      "frame": {
+        "attr": "data-frame",
+        "default": "device",
+        "values": [
+          {
+            "value": "none",
+            "note": "faqat phone: ramkasiz — bezaklar öçadi, ekran sirt çegarali karta, balandlik --fx-mockup-h"
+          },
+          {
+            "value": "desktop",
+            "note": "faqat phone: ramka faqat kompyuterda (≥ 840 px), planşet va telefonda ramkasiz"
+          }
+        ]
+      },
+      "shadow": {
+        "attr": "data-shadow",
+        "default": "lg",
+        "values": [
+          {
+            "value": "none"
+          }
+        ]
+      },
+      "size": {
+        "attr": "data-size",
+        "default": "md",
+        "values": [
+          {
+            "value": "real",
+            "note": "faqat phone: ekran aynan 390 px (iframe'da jonli sahifa 1:1)"
+          }
+        ]
+      },
+      "dots": {
+        "attr": "data-dots",
+        "default": "",
+        "values": [
+          {
+            "value": "rang",
+            "note": "qizil · sariq · yaşil nuqtalar (palitra tokenlaridan, yoruğ va qoronğida bir xil)"
+          }
+        ]
+      }
+    },
+    "states": [],
+    "accessibility": {
+      "keyboard": []
+    },
+    "tokens": [
+      "--fx-bg-muted",
+      "--fx-bg-page",
+      "--fx-bg-surface",
+      "--fx-border-color-default",
+      "--fx-border-color-strong",
+      "--fx-border-color-surface",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-color-amber-300",
+      "--fx-color-black",
+      "--fx-color-green-300",
+      "--fx-color-green-600",
+      "--fx-color-red-300",
+      "--fx-color-red-600",
+      "--fx-color-white",
+      "--fx-font-family-sans",
+      "--fx-font-size-xs",
+      "--fx-font-weight-semibold",
+      "--fx-mockup-h",
+      "--fx-radius-circle",
+      "--fx-radius-control",
+      "--fx-radius-pill",
+      "--fx-radius-surface",
+      "--fx-shadow-lg",
+      "--fx-space-1",
+      "--fx-space-12",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-text-primary",
+      "--fx-text-secondary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.29.0",
+    "updated": "0.199.0",
+    "changes": [
+      {
+        "version": "0.199.0",
+        "date": "2026-11-20",
+        "items": [
+          {
+            "type": "new",
+            "text": "Telefon ramkasiz körinişi: data-frame=\"none\" — doim, data-frame=\"desktop\" — qurilma ramkasi faqat kompyuterda, planşet va telefonda ilova töliq enda (sirt çegarali karta). Balandlik --fx-mockup-h bilan sozlanadi."
+          },
+          {
+            "type": "improved",
+            "text": "Pasport: telefon ramkasini grid'ning auto ustuniga qöymang — ramka öz kontentidan en olmaydi; ustunga aniq en bering."
+          }
+        ]
+      },
+      {
+        "version": "0.193.0",
+        "date": "2026-11-19",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Qurilma ramkasi telefonda endi haqiqiy nisbatda: grafit ingiçka ramka, titan qirra, yon tugmalar, ekran içida Dynamic Island, burçak 55 (390 px ekranda). Ramka va kesik yoruğ/qoronğida bir xil — qurilma jismoniy narsa."
+          },
+          {
+            "type": "new",
+            "text": "Holat qatori .fx-mockup__status (vaqt, aloqa, Wi-Fi, batareya; u bor ekranda pastda uy çiziği) — jonli HTML uçun, skrinşotga qöşilmaydi. data-size=\"real\" — ekran aynan 390 px (iframe'da jonli sahifa 1:1), data-ratio=\"auto\" telefonda ham: balandlik kontentdan, lekin nisbatdan qisqa emas."
+          }
+        ]
+      },
+      {
+        "version": "0.29.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "new",
+            "text": "Qurilma ramkasi — skrinşot yoki jonli HTML brauzer (manzil qatori) yoki telefon ramkasida, faqat CSS."
+          }
+        ]
+      }
+    ]
+  }
+}

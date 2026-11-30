@@ -1,0 +1,114 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "section-head",
+  "type": "registry:style",
+  "title": "Bölim sarlavhasi",
+  "description": "Sahifa içidagi bölim: sarlavha, izoh, öngda amallar, ixtiyoriy pastki çiziq. Sarlavha darajasi (h2/h3) mazmunga qarab tanlanadi.",
+  "files": [
+    {
+      "path": "foxui/section-head.css",
+      "type": "registry:file",
+      "target": "foxui/section-head.css",
+      "content": "@layer fx.components {\n  \n  .fx-section-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--fx-space-4); flex-wrap: wrap; }\n  .fx-section-head__text { display: grid; gap: calc(var(--fx-space-1) / 2); min-inline-size: 0; flex: 1 1 auto; }\n  .fx-section-head__title { margin: 0; font-size: var(--fx-font-size-lg); font-weight: var(--fx-font-weight-semibold); color: var(--fx-text-primary); }\n  .fx-section-head__desc { margin: 0; font-size: var(--fx-font-size-sm); color: var(--fx-text-secondary); }\n  .fx-section-head__actions { flex: none; display: flex; align-items: center; gap: var(--fx-space-2); flex-wrap: wrap; }\n  .fx-section-head[data-divider] { padding-block-end: var(--fx-space-4); border-block-end: var(--fx-border-width-default) solid var(--fx-border-color-default); }\n  .fx-section-head[data-size=\"sm\"] .fx-section-head__title { font-size: var(--fx-font-size-md); }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<header class=\"fx-section-head\" data-divider>\n  <div class=\"fx-section-head__text\"><h2 class=\"fx-section-head__title\">Jamoa a'zolari</h2><p class=\"fx-section-head__desc\">Kim nima qila olişini boşqaring.</p></div>\n  <div class=\"fx-section-head__actions\"><button class=\"fx-btn\" type=\"button\">Taklif qiliş</button></div>\n</header>",
+    "dont": [
+      "Sahifaning boş sarlavhasi (h1) uçun işlatmang — page-header.",
+      "Sarlavha darajasini köriniş uçun tanlamang."
+    ],
+    "a11y": "Haqiqiy <h2>/<h3>; daraja oldingi sarlavhadan 1 poğonadan köp sakramasin.",
+    "qisqa": "Sahifa içidagi bölim nomi, izohi va unga tegişli amallarni bir qatorda körsatadi.",
+    "category": "layout",
+    "layer": "molecule",
+    "implementation": "css",
+    "whenToUse": [
+      "Bir sahifada bir neçta bölim; har bölimning öz amali."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Sahifa boşi (h1, breadcrumbs)",
+        "use": "page-header"
+      },
+      {
+        "text": "Kartaning içki sarlavhasi",
+        "use": "card"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-section-head",
+        "required": true
+      },
+      {
+        "part": "text",
+        "selector": ".fx-section-head__text"
+      },
+      {
+        "part": "title",
+        "selector": ".fx-section-head__title",
+        "required": true
+      },
+      {
+        "part": "desc",
+        "selector": ".fx-section-head__desc"
+      },
+      {
+        "part": "actions",
+        "selector": ".fx-section-head__actions"
+      }
+    ],
+    "options": {
+      "size": {
+        "attr": "data-size",
+        "default": "md",
+        "values": [
+          {
+            "value": "sm"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "divider",
+        "trigger": "attribute",
+        "selector": "[data-divider]"
+      }
+    ],
+    "accessibility": {
+      "keyboard": []
+    },
+    "tokens": [
+      "--fx-border-color-default",
+      "--fx-border-width-default",
+      "--fx-font-size-lg",
+      "--fx-font-size-md",
+      "--fx-font-size-sm",
+      "--fx-font-weight-semibold",
+      "--fx-space-1",
+      "--fx-space-2",
+      "--fx-space-4",
+      "--fx-text-primary",
+      "--fx-text-secondary"
+    ],
+    "since": "0.22.0",
+    "updated": "0.22.0",
+    "changes": [
+      {
+        "version": "0.22.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Bölim sarlavhasi: sarlavha, izoh, amallar"
+          }
+        ]
+      }
+    ]
+  }
+}

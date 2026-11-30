@@ -1,0 +1,12 @@
+@layer fx.components {
+  
+  .fx-linkpreview { inline-size: min(100vw - var(--fx-space-8), calc(var(--fx-space-12) * 6.5)); padding: var(--fx-space-2); }
+  .fx-linkpreview__shot { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 1.91 / 1; object-fit: cover; border-radius: var(--fx-radius-control); background: var(--fx-bg-muted); }
+  .fx-linkpreview__body { display: grid; gap: var(--fx-space-1); padding: 0 var(--fx-space-2) var(--fx-space-1); }
+  .fx-linkpreview__title { margin: 0; font-size: var(--fx-font-size-sm); font-weight: var(--fx-font-weight-semibold); line-height: var(--fx-line-height-snug); }
+  .fx-linkpreview__desc { display: -webkit-box; margin: 0; overflow: hidden; color: var(--fx-text-secondary); font-size: var(--fx-font-size-xs); -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .fx-linkpreview__domain { display: inline-flex; align-items: center; gap: var(--fx-space-1); color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); }
+  .fx-linkpreview__domain > svg { inline-size: var(--fx-size-icon-sm); block-size: var(--fx-size-icon-sm); fill: currentColor; }
+  .fx-linkpreview[data-size="sm"] { inline-size: min(100vw - var(--fx-space-8), calc(var(--fx-space-12) * 4.5)); }
+  .fx-linkpreview[data-size="sm"] .fx-linkpreview__desc { display: none; }
+}

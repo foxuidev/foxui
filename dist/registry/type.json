@@ -1,0 +1,299 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "type",
+  "type": "registry:style",
+  "title": "Tipografiya rollari",
+  "description": "Tipografiya rol şkalasi (4.1–4.5): display · headline · title · body · label, har biri lg/md/sm. Rol ölçam, qator balandligi (--fx-line-height-*), vazn va harf oraliğini (--fx-tracking-*) birga beradi — komponent alohida font-size tanlamaydi, rolni tanlaydi. Display va headline sarlavha şriftida (data-fx-font) va moslaşuv bilan; data-fluid=\"on\" — ekran eniga silliq moslaşuvçi ölçam (clamp: 20→24, 24→36, 30→48, 36→72 px). Katta display ölçamlari: display-lg 48, display-xl 60, display-2xl 72.",
+  "files": [
+    {
+      "path": "foxui/type.css",
+      "type": "registry:file",
+      "target": "foxui/type.css",
+      "content": "@layer fx.components {\n  \n  .fx-type {\n    --_size: var(--fx-type-body-md-size);\n    --_lh: var(--fx-type-body-md-line-height);\n    --_w: var(--fx-type-body-md-weight);\n    --_tr: var(--fx-type-body-md-tracking);\n    margin: 0;\n    font-size: var(--_size);\n    line-height: var(--_lh);\n    font-weight: var(--_w);\n    letter-spacing: var(--_tr);\n    text-wrap: pretty;\n  }\n  .fx-type[data-role=\"display-lg\"] { --_size: var(--fx-type-display-lg-size); --_lh: var(--fx-type-display-lg-line-height); --_w: var(--fx-type-display-lg-weight); --_tr: var(--fx-type-display-lg-tracking); }\n  .fx-type[data-role=\"display-md\"] { --_size: var(--fx-type-display-md-size); --_lh: var(--fx-type-display-md-line-height); --_w: var(--fx-type-display-md-weight); --_tr: var(--fx-type-display-md-tracking); }\n  .fx-type[data-role=\"display-sm\"] { --_size: var(--fx-type-display-sm-size); --_lh: var(--fx-type-display-sm-line-height); --_w: var(--fx-type-display-sm-weight); --_tr: var(--fx-type-display-sm-tracking); }\n  .fx-type[data-role=\"headline-lg\"] { --_size: var(--fx-type-headline-lg-size); --_lh: var(--fx-type-headline-lg-line-height); --_w: var(--fx-type-headline-lg-weight); --_tr: var(--fx-type-headline-lg-tracking); }\n  .fx-type[data-role=\"headline-md\"] { --_size: var(--fx-type-headline-md-size); --_lh: var(--fx-type-headline-md-line-height); --_w: var(--fx-type-headline-md-weight); --_tr: var(--fx-type-headline-md-tracking); }\n  .fx-type[data-role=\"headline-sm\"] { --_size: var(--fx-type-headline-sm-size); --_lh: var(--fx-type-headline-sm-line-height); --_w: var(--fx-type-headline-sm-weight); --_tr: var(--fx-type-headline-sm-tracking); }\n  .fx-type[data-role=\"title-lg\"] { --_size: var(--fx-type-title-lg-size); --_lh: var(--fx-type-title-lg-line-height); --_w: var(--fx-type-title-lg-weight); --_tr: var(--fx-type-title-lg-tracking); }\n  .fx-type[data-role=\"title-md\"] { --_size: var(--fx-type-title-md-size); --_lh: var(--fx-type-title-md-line-height); --_w: var(--fx-type-title-md-weight); --_tr: var(--fx-type-title-md-tracking); }\n  .fx-type[data-role=\"title-sm\"] { --_size: var(--fx-type-title-sm-size); --_lh: var(--fx-type-title-sm-line-height); --_w: var(--fx-type-title-sm-weight); --_tr: var(--fx-type-title-sm-tracking); }\n  .fx-type[data-role=\"body-lg\"] { --_size: var(--fx-type-body-lg-size); --_lh: var(--fx-type-body-lg-line-height); --_w: var(--fx-type-body-lg-weight); --_tr: var(--fx-type-body-lg-tracking); }\n  .fx-type[data-role=\"body-md\"] { --_size: var(--fx-type-body-md-size); --_lh: var(--fx-type-body-md-line-height); --_w: var(--fx-type-body-md-weight); --_tr: var(--fx-type-body-md-tracking); }\n  .fx-type[data-role=\"body-sm\"] { --_size: var(--fx-type-body-sm-size); --_lh: var(--fx-type-body-sm-line-height); --_w: var(--fx-type-body-sm-weight); --_tr: var(--fx-type-body-sm-tracking); }\n  .fx-type[data-role=\"label-lg\"] { --_size: var(--fx-type-label-lg-size); --_lh: var(--fx-type-label-lg-line-height); --_w: var(--fx-type-label-lg-weight); --_tr: var(--fx-type-label-lg-tracking); }\n  .fx-type[data-role=\"label-md\"] { --_size: var(--fx-type-label-md-size); --_lh: var(--fx-type-label-md-line-height); --_w: var(--fx-type-label-md-weight); --_tr: var(--fx-type-label-md-tracking); }\n  .fx-type[data-role=\"label-sm\"] { --_size: var(--fx-type-label-sm-size); --_lh: var(--fx-type-label-sm-line-height); --_w: var(--fx-type-label-sm-weight); --_tr: var(--fx-type-label-sm-tracking); }\n\n  \n  .fx-type:is([data-role^=\"display\"], [data-role^=\"headline\"]) { font-family: var(--fx-font-family-display); font-size-adjust: var(--fx-font-adjust-display); text-wrap: balance; }\n  \n  .fx-type[data-fluid=\"on\"]:is([data-role=\"display-lg\"]) { --_size: var(--fx-font-size-fluid-xl); }\n  .fx-type[data-fluid=\"on\"]:is([data-role=\"display-md\"]) { --_size: var(--fx-font-size-fluid-lg); }\n  .fx-type[data-fluid=\"on\"]:is([data-role=\"display-sm\"], [data-role=\"headline-lg\"]) { --_size: var(--fx-font-size-fluid-md); }\n  .fx-type[data-fluid=\"on\"]:is([data-role=\"headline-md\"], [data-role=\"headline-sm\"]) { --_size: var(--fx-font-size-fluid-sm); }\n  \n  .fx-type[data-case=\"upper\"] { text-transform: uppercase; }\n  \n  .fx-type[data-tone=\"secondary\"] { color: var(--fx-text-secondary); }\n  .fx-type[data-tone=\"tertiary\"] { color: var(--fx-text-tertiary); }\n  .fx-type[data-tone=\"brand\"] { color: var(--fx-text-brand); }\n  \n  .fx-type[data-leading=\"tight\"] { --_lh: var(--fx-line-height-tight); }\n  .fx-type[data-leading=\"snug\"] { --_lh: var(--fx-line-height-snug); }\n  .fx-type[data-leading=\"normal\"] { --_lh: var(--fx-line-height-normal); }\n  .fx-type[data-leading=\"relaxed\"] { --_lh: var(--fx-line-height-relaxed); }\n  .fx-type[data-tracking=\"tight\"] { --_tr: var(--fx-tracking-tight); }\n  .fx-type[data-tracking=\"normal\"] { --_tr: var(--fx-tracking-normal); }\n  .fx-type[data-tracking=\"wide\"] { --_tr: var(--fx-tracking-wide); }\n  .fx-type[data-tracking=\"wider\"] { --_tr: var(--fx-tracking-wider); }\n  \n  .fx-type[data-numeric] { font-family: var(--fx-font-family-numeric); font-size-adjust: var(--fx-font-adjust-numeric); font-variant-numeric: tabular-nums; }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<p class=\"fx-type\" data-role=\"label-sm\" data-case=\"upper\" data-tone=\"brand\">Yangi imkoniyat</p>\n<h1 class=\"fx-type\" data-role=\"display-md\" data-fluid=\"on\">Mijozlar bilan işlaş endi bitta oynada</h1>\n<p class=\"fx-type\" data-role=\"body-lg\" data-tone=\"secondary\">Buyurtmalar, qönğiroqlar va tölovlar — hammasi bir joyda. Jamoangiz har bir mijozning tarixini köradi.</p>\n<h2 class=\"fx-type\" data-role=\"headline-sm\">Oktabr hisoboti</h2>\n<h3 class=\"fx-type\" data-role=\"title-md\">Toşkent filiali</h3>\n<p class=\"fx-type\" data-role=\"body-md\">Ötgan oyga nisbatan sotuvlar 12 % oşdi, qaytarilgan buyurtmalar kamaydi.</p>\n<p class=\"fx-type\" data-role=\"display-sm\" data-numeric>48 750 000 söm</p>\n<span class=\"fx-type\" data-role=\"label-md\" data-tone=\"tertiary\">Yangilandi: bugun, 14:20</span>",
+    "dont": [
+      "Rol içida font-size yoki line-height'ni qölda yozmang — kerak bölsa data-leading / data-tracking bilan almaştiring.",
+      "Vizual rolni semantik daraja örniga işlatmang: sahifada h1 bitta, rol esa istalgan bölişi mumkin.",
+      "Display rolini oddiy ilova ekranida (CRM, jadval) işlatmang — u landing va hero uçun."
+    ],
+    "a11y": "Rol faqat köriniş: sarlavha darajasi h1–h6 bilan beriladi. Fluid ölçamda rem qismi bor — brauzer kattalaştirişi (200 %) işlaydi.",
+    "qisqa": "Sarlavha, asosiy matn va yorliqqa mos yozuv ölçami, qalinlik va oraliqni birga belgilaydi.",
+    "category": "display",
+    "layer": "primitive",
+    "implementation": "css",
+    "whenToUse": [
+      "Yangi komponent yoki sahifa matni — ölçam, qator balandligi va vaznni bitta rol bilan beriş.",
+      "Hero va landing sarlavhasi (display, data-fluid=\"on\")."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Mavjud h1–h4 sarlavha uslubi yetarli bölsa",
+        "use": "heading"
+      },
+      {
+        "text": "Uzun maqola matni",
+        "use": "prose"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-type",
+        "required": true
+      }
+    ],
+    "options": {
+      "role": {
+        "attr": "data-role",
+        "default": "body-md",
+        "values": [
+          {
+            "value": "display-lg",
+            "note": "60 px, hero"
+          },
+          {
+            "value": "display-md",
+            "note": "48 px"
+          },
+          {
+            "value": "display-sm",
+            "note": "36 px"
+          },
+          {
+            "value": "headline-lg",
+            "note": "30 px, sahifa sarlavhasi"
+          },
+          {
+            "value": "headline-md",
+            "note": "24 px"
+          },
+          {
+            "value": "headline-sm",
+            "note": "20 px, bölim"
+          },
+          {
+            "value": "title-lg",
+            "note": "18 px, dialog/panel"
+          },
+          {
+            "value": "title-md",
+            "note": "16 px, karta"
+          },
+          {
+            "value": "title-sm",
+            "note": "14 px"
+          },
+          {
+            "value": "body-lg",
+            "note": "16 px"
+          },
+          {
+            "value": "body-md",
+            "note": "14 px, standart"
+          },
+          {
+            "value": "body-sm",
+            "note": "12 px"
+          },
+          {
+            "value": "label-lg",
+            "note": "14 px, tugma"
+          },
+          {
+            "value": "label-md",
+            "note": "12 px, ustun boşi"
+          },
+          {
+            "value": "label-sm",
+            "note": "12 px, keng oraliq — eyebrow"
+          }
+        ]
+      },
+      "fluid": {
+        "attr": "data-fluid",
+        "default": "off",
+        "values": [
+          {
+            "value": "off"
+          },
+          {
+            "value": "on",
+            "note": "faqat display va headline rollarida"
+          }
+        ]
+      },
+      "case": {
+        "attr": "data-case",
+        "default": "none",
+        "values": [
+          {
+            "value": "none"
+          },
+          {
+            "value": "upper",
+            "note": "eyebrow"
+          }
+        ]
+      },
+      "tone": {
+        "attr": "data-tone",
+        "default": "primary",
+        "values": [
+          {
+            "value": "primary"
+          },
+          {
+            "value": "secondary"
+          },
+          {
+            "value": "tertiary"
+          },
+          {
+            "value": "brand"
+          }
+        ]
+      },
+      "leading": {
+        "attr": "data-leading",
+        "default": "rol",
+        "values": [
+          {
+            "value": "tight"
+          },
+          {
+            "value": "snug"
+          },
+          {
+            "value": "normal"
+          },
+          {
+            "value": "relaxed"
+          }
+        ]
+      },
+      "tracking": {
+        "attr": "data-tracking",
+        "default": "rol",
+        "values": [
+          {
+            "value": "tight"
+          },
+          {
+            "value": "normal"
+          },
+          {
+            "value": "wide"
+          },
+          {
+            "value": "wider"
+          }
+        ]
+      }
+    },
+    "states": [],
+    "accessibility": {
+      "role": "none",
+      "keyboard": []
+    },
+    "tokens": [
+      "--fx-font-adjust-display",
+      "--fx-font-adjust-numeric",
+      "--fx-font-family-display",
+      "--fx-font-family-numeric",
+      "--fx-font-size-fluid-lg",
+      "--fx-font-size-fluid-md",
+      "--fx-font-size-fluid-sm",
+      "--fx-font-size-fluid-xl",
+      "--fx-line-height-normal",
+      "--fx-line-height-relaxed",
+      "--fx-line-height-snug",
+      "--fx-line-height-tight",
+      "--fx-text-brand",
+      "--fx-text-secondary",
+      "--fx-text-tertiary",
+      "--fx-tracking-normal",
+      "--fx-tracking-tight",
+      "--fx-tracking-wide",
+      "--fx-tracking-wider",
+      "--fx-type-body-lg-line-height",
+      "--fx-type-body-lg-size",
+      "--fx-type-body-lg-tracking",
+      "--fx-type-body-lg-weight",
+      "--fx-type-body-md-line-height",
+      "--fx-type-body-md-size",
+      "--fx-type-body-md-tracking",
+      "--fx-type-body-md-weight",
+      "--fx-type-body-sm-line-height",
+      "--fx-type-body-sm-size",
+      "--fx-type-body-sm-tracking",
+      "--fx-type-body-sm-weight",
+      "--fx-type-display-lg-line-height",
+      "--fx-type-display-lg-size",
+      "--fx-type-display-lg-tracking",
+      "--fx-type-display-lg-weight",
+      "--fx-type-display-md-line-height",
+      "--fx-type-display-md-size",
+      "--fx-type-display-md-tracking",
+      "--fx-type-display-md-weight",
+      "--fx-type-display-sm-line-height",
+      "--fx-type-display-sm-size",
+      "--fx-type-display-sm-tracking",
+      "--fx-type-display-sm-weight",
+      "--fx-type-headline-lg-line-height",
+      "--fx-type-headline-lg-size",
+      "--fx-type-headline-lg-tracking",
+      "--fx-type-headline-lg-weight",
+      "--fx-type-headline-md-line-height",
+      "--fx-type-headline-md-size",
+      "--fx-type-headline-md-tracking",
+      "--fx-type-headline-md-weight",
+      "--fx-type-headline-sm-line-height",
+      "--fx-type-headline-sm-size",
+      "--fx-type-headline-sm-tracking",
+      "--fx-type-headline-sm-weight",
+      "--fx-type-label-lg-line-height",
+      "--fx-type-label-lg-size",
+      "--fx-type-label-lg-tracking",
+      "--fx-type-label-lg-weight",
+      "--fx-type-label-md-line-height",
+      "--fx-type-label-md-size",
+      "--fx-type-label-md-tracking",
+      "--fx-type-label-md-weight",
+      "--fx-type-label-sm-line-height",
+      "--fx-type-label-sm-size",
+      "--fx-type-label-sm-tracking",
+      "--fx-type-label-sm-weight",
+      "--fx-type-title-lg-line-height",
+      "--fx-type-title-lg-size",
+      "--fx-type-title-lg-tracking",
+      "--fx-type-title-lg-weight",
+      "--fx-type-title-md-line-height",
+      "--fx-type-title-md-size",
+      "--fx-type-title-md-tracking",
+      "--fx-type-title-md-weight",
+      "--fx-type-title-sm-line-height",
+      "--fx-type-title-sm-size",
+      "--fx-type-title-sm-tracking",
+      "--fx-type-title-sm-weight"
+    ],
+    "since": "0.28.0",
+    "updated": "0.28.0",
+    "changes": [
+      {
+        "version": "0.28.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "new",
+            "text": "Tipografiya rol şkalasi: display/headline/title/body/label × lg/md/sm, qator balandligi va harf oraliği tokenlari, katta display va fluid ölçamlar"
+          }
+        ]
+      }
+    ]
+  }
+}

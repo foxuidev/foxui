@@ -1,0 +1,306 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "dialog",
+  "type": "registry:style",
+  "title": "Dialog",
+  "description": "Tasdiq va qisqa formalar uçun modal oyna. Native <dialog> + showModal(). Tasdiqlaş varianti (alertdialog, closedby=none), «yozib tasdiqlang» (matn mos kelsagina tugma yoqiladi), ölçamlar sm/lg/töliq ekran, uzun mazmunda yopişqoq sarlavha/amallar. Ustma-ust (4.154): data-stack'li dialog ustida ikkinçisi oçilsa, pastdagisi kiçrayib orqaga ketadi, parda ikki qavat qoraymaydi. Sudraladigan (data-draggable): sarlavha qatoridan siçqonça/barmoq bilan yoki .fx-dialog__grip tutqiçi + strelkalar; yopilganda markazga qaytadi. Forma oynasi (Ustoz 02.11): yopiş — sarlavha qatorida öngda ✕ (.fx-dialog__close, value=\"cancel\"), pastda bitta galoçkali asosiy tugma; matnli «Bekor qiliş» shart emas. Guruh maydoni — <fieldset class=\"fx-field\"> ramkasiz.",
+  "files": [
+    {
+      "path": "foxui/dialog.css",
+      "type": "registry:file",
+      "target": "foxui/dialog.css",
+      "content": "@layer fx.components {\n  \n  .fx-dialog {\n    inline-size: min(100% - var(--fx-space-8), var(--fx-dialog-width));\n    padding: var(--fx-space-6);\n    \n    max-inline-size: calc(100% - var(--fx-space-8) - var(--fx-space-6) * 2 - var(--fx-border-width-default) * 2);\n    border: var(--fx-border-width-default) solid var(--fx-border-color-surface);\n    border-radius: var(--fx-radius-overlay);\n    background: var(--fx-bg-surface);\n    color: var(--fx-text-primary);\n    box-shadow: var(--fx-shadow-lg);\n  }\n  .fx-dialog::backdrop { background: color-mix(in oklab, var(--fx-bg-overlay) 50%, transparent); }\n  .fx-dialog__title { margin: 0; font-size: var(--fx-font-size-lg); font-weight: var(--fx-font-weight-semibold); }\n  .fx-dialog__body { margin-block: var(--fx-space-3) var(--fx-space-6); color: var(--fx-text-secondary); font-size: var(--fx-font-size-sm); }\n  .fx-dialog__actions { display: flex; justify-content: flex-end; gap: var(--fx-space-3); }\n  \n  .fx-dialog { opacity: 0; scale: var(--fx-motion-scale-enter); translate: 0 var(--fx-motion-shift-md); transition: opacity var(--fx-motion-exit-base) var(--fx-ease-exit), scale var(--fx-motion-exit-base) var(--fx-ease-exit), translate var(--fx-motion-exit-base) var(--fx-ease-exit), display var(--fx-motion-exit-base) allow-discrete, overlay var(--fx-motion-exit-base) allow-discrete; }\n  .fx-dialog[open] { opacity: 1; scale: 1; translate: 0 0; transition-duration: var(--fx-motion-base); transition-timing-function: var(--fx-ease-emphasized); }\n  @starting-style { .fx-dialog[open] { opacity: 0; scale: var(--fx-motion-scale-enter); translate: 0 var(--fx-motion-shift-md); } }\n  .fx-dialog::backdrop { opacity: 0; transition: opacity var(--fx-motion-exit-base) var(--fx-ease-exit), display var(--fx-motion-exit-base) allow-discrete, overlay var(--fx-motion-exit-base) allow-discrete; }\n  .fx-dialog[open]::backdrop { opacity: 1; transition-duration: var(--fx-motion-base); transition-timing-function: var(--fx-ease-enter); }\n  @starting-style { .fx-dialog[open]::backdrop { opacity: 0; } }\n  \n  .fx-dialog[data-variant=\"alert\"] { inline-size: min(100% - var(--fx-space-8), calc(var(--fx-dialog-width) * 0.85)); }\n  .fx-dialog[data-variant=\"alert\"] .fx-dialog__title { display: flex; align-items: center; gap: var(--fx-space-2); }\n  .fx-dialog[data-variant=\"alert\"] .fx-dialog__title::before { content: \"\"; flex: none; inline-size: var(--fx-size-status-dot); block-size: var(--fx-size-status-dot); background: var(--fx-fg-error); rotate: 45deg; scale: 0.85; }\n  \n  .fx-dialog__confirm { display: grid; gap: var(--fx-space-2); margin-block-start: var(--fx-space-4); }\n  .fx-dialog__confirm-label { color: var(--fx-text-primary); font-size: var(--fx-font-size-sm); }\n  .fx-dialog__confirm-label code { font-weight: var(--fx-font-weight-semibold); }\n  \n  .fx-dialog[data-size=\"sm\"] { inline-size: min(100% - var(--fx-space-8), calc(var(--fx-dialog-width) * 0.75)); }\n  .fx-dialog[data-size=\"lg\"] { inline-size: min(100% - var(--fx-space-8), calc(var(--fx-dialog-width) * 1.5)); }\n  \n  .fx-dialog[data-size=\"xl\"] { inline-size: min(100% - var(--fx-space-8), calc(var(--fx-dialog-width) * 2.4)); max-block-size: calc(100dvh - var(--fx-space-8) - var(--fx-space-6) * 2); overflow: auto; overscroll-behavior: contain; }\n  .fx-dialog[data-size=\"full\"] { inline-size: 100%; max-inline-size: none; block-size: 100%; max-block-size: none; border: 0; border-radius: 0; }\n  \n  @media (max-width: 599.98px) {\n    .fx-dialog:not([data-size=\"sm\"], [data-variant=\"alert\"], [role=\"alertdialog\"], [data-mobile=\"modal\"]) { box-sizing: border-box; inline-size: 100%; max-inline-size: 100%; block-size: 100dvh; max-block-size: 100dvh; margin: 0; padding: 0 var(--fx-space-4); border: 0; border-radius: 0; box-shadow: none; overflow: auto; overscroll-behavior: contain; }\n    .fx-dialog:not([data-size=\"sm\"], [data-variant=\"alert\"], [role=\"alertdialog\"], [data-mobile=\"modal\"])::backdrop { background: var(--fx-bg-surface); }\n    .fx-dialog:not([data-size=\"sm\"], [data-variant=\"alert\"], [role=\"alertdialog\"], [data-mobile=\"modal\"]) :is(.fx-dialog__head, .fx-dialog > .fx-dialog__title) { position: sticky; inset-block-start: 0; z-index: 2; margin-inline: calc(var(--fx-space-4) * -1); padding: var(--fx-space-3) var(--fx-space-4); background: var(--fx-bg-surface); border-block-end: var(--fx-border-width-default) solid var(--fx-border-color-default); }\n    .fx-dialog:not([data-size=\"sm\"], [data-variant=\"alert\"], [role=\"alertdialog\"], [data-mobile=\"modal\"]) :is(.fx-dialog__head, .fx-dialog > .fx-dialog__title) + * { margin-block-start: var(--fx-space-4); }\n    .fx-dialog:not([data-size=\"sm\"], [data-variant=\"alert\"], [role=\"alertdialog\"], [data-mobile=\"modal\"]) .fx-dialog__actions { position: sticky; inset-block-end: 0; z-index: 2; margin-inline: calc(var(--fx-space-4) * -1); padding: var(--fx-space-3) var(--fx-space-4) calc(var(--fx-space-3) + env(safe-area-inset-bottom, 0px)); background: var(--fx-bg-surface); border-block-start: var(--fx-border-width-default) solid var(--fx-border-color-default); }\n    .fx-dialog:not([data-size=\"sm\"], [data-variant=\"alert\"], [role=\"alertdialog\"], [data-mobile=\"modal\"]) > :last-child:not(.fx-dialog__actions, form) { margin-block-end: var(--fx-space-6); }\n    .fx-dialog:not([data-size=\"sm\"], [data-variant=\"alert\"], [role=\"alertdialog\"], [data-mobile=\"modal\"]) .fx-page-header__title { font-size: var(--fx-font-size-2xl); }\n  }\n  \n  .fx-dialog[data-scroll] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; max-block-size: calc(100dvh - var(--fx-space-8)); }\n  .fx-dialog[data-scroll] .fx-dialog__body { overflow: auto; margin-block-end: 0; padding-block: var(--fx-space-3); border-block: var(--fx-border-width-default) solid var(--fx-border-color-default); }\n  .fx-dialog[data-scroll] .fx-dialog__actions { padding-block-start: var(--fx-space-4); }\n  \n  .fx-dialog[data-stack][open][data-behind] { scale: 0.94; translate: 0 calc(var(--fx-space-6) * -1); pointer-events: none; }\n  .fx-dialog[data-stack][open][data-behind=\"2\"] { scale: 0.88; translate: 0 calc(var(--fx-space-10) * -1.2); }\n  .fx-dialog[data-stack][open][data-behind]::after { content: \"\"; position: absolute; inset: 0; border-radius: inherit; background: color-mix(in oklab, var(--fx-bg-overlay) 8%, transparent); pointer-events: none; }\n  .fx-dialog[data-stack][data-behind] { overflow: hidden; }\n  .fx-dialog[data-over]::backdrop { background: color-mix(in oklab, var(--fx-bg-overlay) 18%, transparent); }\n  \n  .fx-dialog[data-draggable][open]:not([data-behind]) { translate: var(--_dx, 0px) var(--_dy, 0px); }\n  .fx-dialog[data-draggable][data-dragging] { transition: none; user-select: none; }\n  .fx-dialog[data-draggable] .fx-dialog__title { cursor: grab; touch-action: none; user-select: none; }\n  .fx-dialog[data-draggable][data-dragging] .fx-dialog__title { cursor: grabbing; }\n  .fx-dialog__head { display: flex; align-items: center; gap: var(--fx-space-2); }\n  .fx-dialog__head > .fx-dialog__title { flex: 1; min-inline-size: 0; }\n  .fx-dialog__grip { display: inline-grid; place-items: center; flex: none; inline-size: var(--fx-control-h-sm); block-size: var(--fx-control-h-sm); margin-inline-start: calc(var(--fx-space-2) * -1); padding: 0; border: 0; border-radius: var(--fx-radius-nav); background: transparent; color: var(--fx-text-tertiary); cursor: grab; touch-action: none; }\n  .fx-dialog__grip:hover { background: var(--fx-bg-muted); color: var(--fx-text-primary); }\n  \n  .fx-dialog__close { display: inline-grid; place-items: center; flex: none; inline-size: var(--fx-control-h-sm); block-size: var(--fx-control-h-sm); margin-inline: auto calc(var(--fx-space-2) * -1); margin-block: calc(var(--fx-space-1) * -1); padding: 0; border: 0; border-radius: var(--fx-radius-circle); background: transparent; color: var(--fx-text-secondary); cursor: pointer; }\n  .fx-dialog__close:hover { background: var(--fx-bg-muted); color: var(--fx-text-primary); }\n  .fx-dialog__close:active { background: var(--fx-bg-pressed); }\n  .fx-dialog__close:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: calc(var(--fx-border-width-focus) * -1); }\n  .fx-dialog__close > svg { inline-size: var(--fx-size-icon-sm); block-size: var(--fx-size-icon-sm); }\n  .fx-dialog__actions > .fx-btn { justify-content: center; text-align: center; }\n  .fx-dialog__grip:active { background: var(--fx-bg-pressed); }\n  .fx-dialog__grip:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: calc(var(--fx-border-width-focus) * -1); }\n  .fx-dialog__grip > svg { inline-size: var(--fx-size-icon-sm); block-size: var(--fx-size-icon-sm); fill: none; stroke: currentColor; }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<dialog class=\"fx-dialog\" id=\"d1\">\n  <h2 class=\"fx-dialog__title\">Öçirilsinmi?</h2>\n  <p class=\"fx-dialog__body\">Bu amalni qaytarib bölmaydi.</p>\n  <form method=\"dialog\" class=\"fx-dialog__actions\">\n    <button class=\"fx-btn\">Bekor qiliş</button>\n    <button class=\"fx-btn\" data-variant=\"danger\">Öçiriş</button>\n  </form>\n</dialog>\n<button class=\"fx-btn\" commandfor=\"d1\" command=\"show-modal\">Oçiş</button>\n<dialog class=\"fx-dialog\" id=\"d2\" data-variant=\"alert\" role=\"alertdialog\" closedby=\"none\" aria-labelledby=\"d2t\" data-fx-dialog>\n  <h2 class=\"fx-dialog__title\" id=\"d2t\">Loyiha butunlay öçiriladi</h2>\n  <div class=\"fx-dialog__body\">\n    Hamma ariza va hujjatlar yöqoladi, qaytarib bölmaydi.\n    <div class=\"fx-dialog__confirm\">\n      <label class=\"fx-dialog__confirm-label\" for=\"d2i\">Tasdiqlaş uçun <code>crm-demo</code> deb yozing</label>\n      <input class=\"fx-input\" id=\"d2i\" autocomplete=\"off\" data-fx-dialog-match=\"crm-demo\">\n    </div>\n  </div>\n  <form method=\"dialog\" class=\"fx-dialog__actions\">\n    <button class=\"fx-btn\" autofocus>Bekor qiliş</button>\n    <button class=\"fx-btn\" data-variant=\"danger\" data-fx-dialog-confirm disabled>Öçiriş</button>\n  </form>\n</dialog>\n<button class=\"fx-btn\" data-variant=\"danger\" commandfor=\"d2\" command=\"show-modal\">Loyihani öçiriş</button>\n<!-- Ustma-ust (4.154): mijoz kartasi ustida «Yangi kontakt» -->\n<dialog class=\"fx-dialog\" id=\"d3\" data-fx-dialog data-stack aria-labelledby=\"d3t\">\n  <h2 class=\"fx-dialog__title\" id=\"d3t\">Mijoz: «Ğallaorol Agro»</h2>\n  <div class=\"fx-dialog__body\">Mas'ul şaxs körsatilmagan. Kontakt qöşing yoki röyxatdan tanlang.</div>\n  <form method=\"dialog\" class=\"fx-dialog__actions\">\n    <button class=\"fx-btn\" value=\"cancel\">Yopiş</button>\n    <button class=\"fx-btn\" data-variant=\"primary\" type=\"button\" commandfor=\"d4\" command=\"show-modal\">Yangi kontakt</button>\n  </form>\n</dialog>\n<dialog class=\"fx-dialog\" id=\"d4\" data-fx-dialog data-size=\"sm\" aria-labelledby=\"d4t\">\n  <h2 class=\"fx-dialog__title\" id=\"d4t\">Yangi kontakt</h2>\n  <div class=\"fx-dialog__body\"><label class=\"fx-label\" for=\"d4i\">Ism</label><input class=\"fx-input\" id=\"d4i\" value=\"Jasur Qodirov\"></div>\n  <form method=\"dialog\" class=\"fx-dialog__actions\"><button class=\"fx-btn\">Bekor qiliş</button><button class=\"fx-btn\" data-variant=\"primary\">Saqlaş</button></form>\n</dialog>\n<button class=\"fx-btn\" commandfor=\"d3\" command=\"show-modal\">Mijoz kartasi (ustma-ust)</button>\n<!-- Sudraladigan (4.154) -->\n<dialog class=\"fx-dialog\" id=\"d5\" data-fx-dialog data-draggable aria-labelledby=\"d5t\">\n  <div class=\"fx-dialog__head\"><button class=\"fx-dialog__grip\" type=\"button\" aria-label=\"Oynani suriş (strelkalar)\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M7 5h.01M13 5h.01M7 10h.01M13 10h.01M7 15h.01M13 15h.01\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button><h2 class=\"fx-dialog__title\" id=\"d5t\">Kurs kalkulyatori</h2></div>\n  <div class=\"fx-dialog__body\">1 USD = 12 650 söm. Oynani sarlavhasidan surib, ostidagi jadvalni köring.</div>\n  <form method=\"dialog\" class=\"fx-dialog__actions\"><button class=\"fx-btn\">Yopiş</button></form>\n</dialog>\n<button class=\"fx-btn\" commandfor=\"d5\" command=\"show-modal\">Sudraladigan oyna</button>\n<!-- Keng oyna (xl): karta yoki buyurtma tafsiloti -->\n<button class=\"fx-btn\" type=\"button\" commandfor=\"dlg-xl\" command=\"show-modal\" data-fx-commandfor>Keng oyna</button>\n<dialog class=\"fx-dialog\" id=\"dlg-xl\" data-size=\"xl\" aria-labelledby=\"dlg-xl-h\">\n  <h2 class=\"fx-dialog__title\" id=\"dlg-xl-h\">Buyurtma №412 — Brending va logo</h2>\n  <div class=\"fx-dialog__body\"><p>Keng oyna kartaning bosqiçlari, holat va moliya bloklarini bir qatorga siğdiradi; balandlik ekranga siğadi, içi aylanadi.</p></div>\n  <div class=\"fx-dialog__actions\"><button class=\"fx-btn\" type=\"button\" commandfor=\"dlg-xl\" command=\"close\" data-fx-commandfor>Yopiş</button></div>\n</dialog>\n<button class=\"fx-btn\" type=\"button\" commandfor=\"d6\" command=\"show-modal\" data-fx-commandfor>Forma oynasi</button>\n<dialog class=\"fx-dialog\" id=\"d6\" aria-labelledby=\"d6-h\"><form method=\"dialog\" style=\"display:grid;gap:var(--fx-space-4)\"><div class=\"fx-dialog__head\"><h2 class=\"fx-dialog__title\" id=\"d6-h\">Tölovni tahrirlaş</h2><button class=\"fx-dialog__close\" type=\"submit\" value=\"cancel\" formnovalidate aria-label=\"Yopiş\"><svg viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z\"/></svg></button></div><label class=\"fx-field\"><span class=\"fx-label\">Summa</span><input class=\"fx-input\" name=\"summa\" value=\"5 000 000\"></label><fieldset class=\"fx-field\"><legend class=\"fx-label\">Usul</legend><div class=\"fx-chip-group\" role=\"radiogroup\" aria-label=\"Usul\"><label class=\"fx-chip\"><input type=\"radio\" name=\"usul\" value=\"naqd\">Naqd</label><label class=\"fx-chip\"><input type=\"radio\" name=\"usul\" value=\"karta\" checked>Karta</label><label class=\"fx-chip\"><input type=\"radio\" name=\"usul\" value=\"bank\">Bank</label></div></fieldset><div class=\"fx-dialog__actions\"><button class=\"fx-btn\" data-variant=\"primary\" value=\"ok\"><svg viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z\"/></svg>Saqlaş</button></div></form></dialog>",
+    "dont": [
+      "Dialog içida yana dialog oçmang — zarur bölsa faqat data-stack bilan va 2 qavatdan oşirmang.",
+      "Tasdiqlaş dialogida fokus «Öçiriş»da boşlanmasin — xavfsiz tugmada (autofocus).",
+      "«Yozib tasdiqlang»ni har kiçik amalga qöymang — faqat qaytmas, katta yöqotişda."
+    ],
+    "a11y": "Sarlavha aria-labelledby bilan; yopilganda fokus oçgan tugmaga qaytadi (brauzer özi). Ustma-ust: pastdagi dialog inert (brauzerning top-layer'i), yuqorisi yopilganda fokus uni oçgan tugmaga qaytadi. Sudraş klaviaturada .fx-dialog__grip orqali.",
+    "qisqa": "Tasdiq söraladigan yoki qisqa forma töldiriladigan alohida oyna.",
+    "category": "overlay",
+    "layer": "compound",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Tasdiq va qisqa forma — foydalanuvçi javobisiz davom etib bölmaydi."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Qisqa ma'lumot tugma yonida",
+        "use": "popover"
+      },
+      {
+        "text": "Amal natijasi haqida xabar",
+        "use": "toast"
+      },
+      {
+        "text": "Tugma yonida tezkor tasdiq (modalsiz)",
+        "use": "popover"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-dialog",
+        "required": true
+      },
+      {
+        "part": "title",
+        "selector": ".fx-dialog__title",
+        "required": true
+      },
+      {
+        "part": "body",
+        "selector": ".fx-dialog__body"
+      },
+      {
+        "part": "actions",
+        "selector": ".fx-dialog__actions"
+      },
+      {
+        "part": "confirm",
+        "selector": ".fx-dialog__confirm"
+      },
+      {
+        "part": "confirm-label",
+        "selector": ".fx-dialog__confirm-label"
+      },
+      {
+        "part": "head (sarlavha qatori)",
+        "selector": ".fx-dialog__head"
+      },
+      {
+        "part": "grip (sudraş tutqiçi)",
+        "selector": ".fx-dialog__grip"
+      },
+      {
+        "part": "close",
+        "selector": ".fx-dialog__close"
+      }
+    ],
+    "options": {
+      "variant": {
+        "attr": "data-variant",
+        "default": "default",
+        "values": [
+          {
+            "value": "alert",
+            "note": "role=alertdialog, closedby=none"
+          }
+        ]
+      },
+      "size": {
+        "attr": "data-size",
+        "default": "md",
+        "values": [
+          {
+            "value": "sm"
+          },
+          {
+            "value": "lg"
+          },
+          {
+            "value": "xl",
+            "note": "Keng oyna (~1150 px) — karta, buyurtma, batafsil ma'lumot; balandlik ekranga siğadi, içi aylanadi"
+          },
+          {
+            "value": "full",
+            "note": "mobil: butun ekran"
+          }
+        ]
+      },
+      "scroll": {
+        "attr": "data-scroll",
+        "default": null,
+        "values": [
+          {
+            "value": "on",
+            "note": "data-scroll — tana aylanadi, sarlavha/amallar qoladi",
+            "selector": ".fx-dialog[data-scroll]"
+          }
+        ]
+      },
+      "stack": {
+        "attr": "data-stack",
+        "default": "off",
+        "values": [
+          {
+            "value": "off"
+          },
+          {
+            "value": "on",
+            "selector": "[data-stack]",
+            "note": "ustiga dialog oçilsa orqaga ketadi"
+          }
+        ]
+      },
+      "draggable": {
+        "attr": "data-draggable",
+        "default": "off",
+        "values": [
+          {
+            "value": "off"
+          },
+          {
+            "value": "on",
+            "selector": "[data-draggable]",
+            "note": "sarlavhadan suriladi"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "behind",
+        "trigger": "attribute",
+        "selector": "[data-behind]"
+      },
+      {
+        "name": "over",
+        "trigger": "attribute",
+        "selector": "[data-over]"
+      },
+      {
+        "name": "dragging",
+        "trigger": "attribute",
+        "selector": "[data-dragging]"
+      }
+    ],
+    "accessibility": {
+      "apg": "dialog-modal",
+      "role": "dialog",
+      "keyboard": [
+        {
+          "keys": "Esc",
+          "action": "Yopadi"
+        },
+        {
+          "keys": "Tab",
+          "action": "Fokus oyna içida aylanadi"
+        },
+        {
+          "keys": "Strelkalar (tutqichda)",
+          "action": "Sudraladigan oynani suradi; Shift bilan — 4 barobar"
+        },
+        {
+          "keys": "Home (tutqichda)",
+          "action": "Oynani markazga qaytaradi"
+        }
+      ],
+      "aria": [
+        "aria-labelledby → sarlavha.",
+        "Tasdiqlaş variantida role=\"alertdialog\" va aria-labelledby; closedby=\"none\" — Esc yopmaydi, «Bekor qiliş» bor."
+      ]
+    },
+    "tokens": [
+      "--fx-bg-muted",
+      "--fx-bg-overlay",
+      "--fx-bg-pressed",
+      "--fx-bg-surface",
+      "--fx-border-color-default",
+      "--fx-border-color-focus",
+      "--fx-border-color-surface",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-control-h-sm",
+      "--fx-dialog-width",
+      "--fx-ease-emphasized",
+      "--fx-ease-enter",
+      "--fx-ease-exit",
+      "--fx-fg-error",
+      "--fx-font-size-2xl",
+      "--fx-font-size-lg",
+      "--fx-font-size-sm",
+      "--fx-font-weight-semibold",
+      "--fx-motion-base",
+      "--fx-motion-exit-base",
+      "--fx-motion-scale-enter",
+      "--fx-motion-shift-md",
+      "--fx-radius-circle",
+      "--fx-radius-nav",
+      "--fx-radius-overlay",
+      "--fx-shadow-lg",
+      "--fx-size-icon-sm",
+      "--fx-size-status-dot",
+      "--fx-space-1",
+      "--fx-space-10",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-space-6",
+      "--fx-space-8",
+      "--fx-text-primary",
+      "--fx-text-secondary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.1.0",
+    "updated": "0.124.1",
+    "changes": [
+      {
+        "version": "0.124.1",
+        "date": "2026-10-31",
+        "items": [
+          {
+            "type": "new",
+            "text": "fx-dialog data-size=\"xl\" — keng oyna (~1150 px): karta yoki buyurtma tafsiloti uçun; balandlik ekranga siğadi, içi aylanadi. lg (720) tor, full — juda katta bölgan joyga (Ustoz, Fox RX)."
+          }
+        ]
+      },
+      {
+        "version": "0.101.3",
+        "date": "2026-10-29",
+        "items": [
+          {
+            "type": "fixed",
+            "text": "Dialog (fxConfirm ham) telefonda ekrandan çiqmaydi — 390 px'da 406 px bölib qolardi; kompyuterda körinişi özgarmadi (Fox RX)."
+          }
+        ]
+      },
+      {
+        "version": "0.29.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Ustma-ust va sudraladigan dialog (4.154): data-stack — ustiga ikkinçisi oçilsa pastdagisi kiçrayib orqaga ketadi (fxConfirm ham qavat), data-draggable — sarlavhadan yoki tutqiç + strelkalar bilan suriladi."
+          }
+        ]
+      },
+      {
+        "version": "0.28.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Dasturiy dialoglar: fxConfirm(), fxPrompt(), fxAlert()"
+          }
+        ]
+      },
+      {
+        "version": "0.22.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Tasdiqlaş dialogi, «yozib tasdiqlang», ölçamlar, yopişqoq sarlavha/amallar"
+          }
+        ]
+      },
+      {
+        "version": "0.1.0",
+        "date": "2026-10-11",
+        "items": [
+          {
+            "type": "new",
+            "text": "Dialog"
+          }
+        ]
+      }
+    ]
+  }
+}

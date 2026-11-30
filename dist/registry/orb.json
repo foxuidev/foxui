@@ -1,0 +1,207 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "orb",
+  "type": "registry:style",
+  "title": "Şar (orb)",
+  "description": "AI yordamçining abstrakt «yuzi» — nurli şar: yuz, qöl, köz yöq, şuning uçun çizgi xatosi bölmaydi. Bitta rangdan (standart — brend, data-color — 6 toifa rangi, AI yordamçida — saytning brend rangi) töq yadro, uçta suzuvçi rang tölqini va şişasimon yaltiroq yasaladi. Holatlar: tinç (sekin nafas), öylayapti (tölqinlar tezlaşadi va içkariga buraladi), gapiryapti (urib turadi), menejerga ulaş (bir marta çaqnaydi). Içida ovoz tölqinlari — data-fx-orb bilan canvas lentalar (JS ~2 KB; JS bölmasa yoki harakat kamaytirilsa — gradient şar); AI yordamçida data-face=\"orb\" bilan.",
+  "files": [
+    {
+      "path": "foxui/orb.css",
+      "type": "registry:file",
+      "target": "foxui/orb.css",
+      "content": "@layer fx.components {\n  \n  .fx-orb {\n    --_o: var(--fx-bg-brand-solid);\n    --_t: 1;\n    position: relative;\n    display: inline-block;\n    flex: none;\n    inline-size: var(--fx-size-avatar-md);\n    aspect-ratio: 1;\n    container-type: inline-size;\n    border-radius: var(--fx-radius-circle);\n    overflow: hidden;\n    isolation: isolate;\n    \n    clip-path: circle(50%);\n    \n    --_w1: oklch(from var(--_o) 0.78 max(c, 0.2) h);\n    --_w2: oklch(from var(--_o) 0.72 max(c, 0.24) calc(h - 35));\n    --_w3: oklch(from var(--_o) 0.74 max(c, 0.22) calc(h - 70));\n    --_k1: oklch(from var(--_o) 0.42 max(c, 0.16) calc(h - 35));\n    --_k2: oklch(from var(--_o) 0.2 max(c, 0.1) calc(h - 50));\n    background: radial-gradient(circle at 50% 50%, var(--_k1), var(--_k2) 78%);\n    animation: fx-orb-breath calc(var(--fx-duration-pulse) * 2.5 * var(--_t)) var(--fx-ease-standard) infinite;\n  }\n  .fx-orb[data-color=\"coral\"] { --_o: var(--fx-bg-category-coral); }\n  .fx-orb[data-color=\"pink\"] { --_o: var(--fx-bg-category-pink); }\n  .fx-orb[data-color=\"blue\"] { --_o: var(--fx-bg-category-blue); }\n  .fx-orb[data-color=\"green\"] { --_o: var(--fx-bg-category-green); }\n  .fx-orb[data-color=\"yellow\"] { --_o: var(--fx-bg-category-yellow); }\n  .fx-orb[data-color=\"purple\"] { --_o: var(--fx-bg-category-purple); }\n  .fx-orb[data-size=\"sm\"] { inline-size: var(--fx-size-avatar-sm); }\n  .fx-orb[data-size=\"lg\"] { inline-size: var(--fx-size-avatar-lg); }\n  .fx-orb[data-size=\"xl\"] { inline-size: calc(var(--fx-size-avatar-lg) * 2); }\n  \n  .fx-orb__wave { position: absolute; inset: -20%; border-radius: var(--fx-radius-circle); filter: blur(7cqi); mix-blend-mode: screen; animation: fx-orb-spin calc(var(--fx-duration-pulse) * 5 * var(--_t)) linear infinite; }\n  .fx-orb__wave:nth-child(1) { background: radial-gradient(ellipse 60% 44% at 32% 36%, var(--_w1) 0 18%, transparent 62%); }\n  .fx-orb__wave:nth-child(2) { background: radial-gradient(ellipse 46% 58% at 68% 56%, var(--_w2) 0 16%, transparent 62%); animation-duration: calc(var(--fx-duration-pulse) * 7 * var(--_t)); animation-direction: reverse; }\n  .fx-orb__wave:nth-child(3) { background: radial-gradient(ellipse 54% 40% at 46% 74%, var(--_w3) 0 14%, transparent 60%); animation-duration: calc(var(--fx-duration-pulse) * 9 * var(--_t)); }\n  \n  .fx-orb__lines { position: absolute; inset: 0; z-index: 1; inline-size: 100%; block-size: 100%; border-radius: inherit; mix-blend-mode: screen; }\n  .fx-orb::after { z-index: 2; }\n  \n  .fx-orb::after { content: \"\"; position: absolute; inset: 0; border-radius: inherit; background: radial-gradient(circle at 50% 50%, transparent 60%, color-mix(in oklab, var(--_w1) 30%, transparent) 70%, transparent 74%), radial-gradient(circle at 36% 28%, color-mix(in oklab, var(--fx-bg-static-light) 28%, transparent) 0 6%, transparent 26%); pointer-events: none; }\n  \n  .fx-orb[data-state=\"thinking\"] { --_t: 0.35; }\n  .fx-orb[data-state=\"thinking\"] .fx-orb__wave { scale: 0.8; transition: scale var(--fx-motion-slow) var(--fx-ease-standard); }\n  .fx-orb[data-state=\"talking\"] { --_t: 0.6; animation: fx-orb-talk calc(var(--fx-duration-pulse) / 4) var(--fx-ease-standard) 4; }\n  .fx-orb[data-state=\"handoff\"] { animation: fx-orb-flash var(--fx-duration-slower) var(--fx-ease-standard) 1; }\n  @keyframes fx-orb-spin { to { rotate: 1turn; } }\n  @keyframes fx-orb-breath { 50% { scale: 1.04; } }\n  @keyframes fx-orb-talk { 50% { scale: 1.08; } }\n  @keyframes fx-orb-flash { 40% { filter: brightness(1.6) saturate(1.3); scale: 1.08; } }\n  @media (prefers-reduced-motion: reduce) { .fx-orb, .fx-orb__wave { animation: none; } }\n  @media (forced-colors: active) { .fx-orb { background: CanvasText; } .fx-orb__wave, .fx-orb::after { display: none; } }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<span class=\"fx-orb\" data-fx-orb data-size=\"xl\" role=\"img\" aria-label=\"Guli, tinç\"><span class=\"fx-orb__wave\"></span><span class=\"fx-orb__wave\"></span><span class=\"fx-orb__wave\"></span></span>\n<span class=\"fx-orb\" data-fx-orb data-size=\"xl\" data-state=\"thinking\" role=\"img\" aria-label=\"Guli öylayapti\"><span class=\"fx-orb__wave\"></span><span class=\"fx-orb__wave\"></span><span class=\"fx-orb__wave\"></span></span>\n<span class=\"fx-orb\" data-fx-orb data-size=\"lg\" data-color=\"coral\" role=\"img\" aria-label=\"Guli, koral rangda\"><span class=\"fx-orb__wave\"></span><span class=\"fx-orb__wave\"></span><span class=\"fx-orb__wave\"></span></span>\n<span class=\"fx-orb\" data-fx-orb role=\"img\" aria-label=\"Guli\"><span class=\"fx-orb__wave\"></span><span class=\"fx-orb__wave\"></span><span class=\"fx-orb__wave\"></span></span>\n<span class=\"fx-orb\" data-fx-orb data-size=\"sm\" role=\"img\" aria-label=\"Guli\"><span class=\"fx-orb__wave\"></span><span class=\"fx-orb__wave\"></span><span class=\"fx-orb__wave\"></span></span>",
+    "dont": [
+      "Şarni bezak uçun hamma joyga qöymang — u AI yordamçi yoki ovozli kiritiş belgisi.",
+      "Holatni faqat harakat bilan bildirmang — aria-label yoki yonidagi matnda holat söz bilan bölsin."
+    ],
+    "a11y": "role=\"img\" + aria-label (ism va holat). prefers-reduced-motion'da harakat töxtaydi, şar rangli doira bölib qoladi; forced-colors'da — tizim rangi.",
+    "qisqa": "AI yordamçi kutayotgani, öylayotgani yoki gapirayotganini nurli şar harakati bilan bildiradi.",
+    "category": "display",
+    "layer": "primitive",
+    "implementation": "css+js",
+    "whenToUse": [
+      "AI yordamçi, ovozli yordamçi yoki «tirik» agentning belgisi — personaj çizilmagan joyda.",
+      "Agent öylayotgani yoki javob berayotganini körsatiş."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Odam yoki agentning harfli belgisi",
+        "use": "avatar"
+      },
+      {
+        "text": "Oddiy yuklaniş",
+        "use": "loading"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-orb",
+        "required": true
+      },
+      {
+        "part": "wave",
+        "selector": ".fx-orb__wave",
+        "required": true
+      },
+      {
+        "part": "lines",
+        "selector": ".fx-orb__lines"
+      }
+    ],
+    "options": {
+      "color": {
+        "attr": "data-color",
+        "default": "brand",
+        "values": [
+          {
+            "value": "coral"
+          },
+          {
+            "value": "pink"
+          },
+          {
+            "value": "blue"
+          },
+          {
+            "value": "green"
+          },
+          {
+            "value": "yellow"
+          },
+          {
+            "value": "purple"
+          }
+        ]
+      },
+      "size": {
+        "attr": "data-size",
+        "default": "md",
+        "values": [
+          {
+            "value": "sm",
+            "note": "22"
+          },
+          {
+            "value": "lg",
+            "note": "56"
+          },
+          {
+            "value": "xl",
+            "note": "112"
+          }
+        ]
+      },
+      "state": {
+        "attr": "data-state",
+        "default": "idle",
+        "values": [
+          {
+            "value": "thinking",
+            "note": "öylayapti — tölqinlar tezlaşadi"
+          },
+          {
+            "value": "talking",
+            "note": "gapiryapti — 4 marta urib turadi"
+          },
+          {
+            "value": "handoff",
+            "note": "menejerga ulaş — bir marta çaqnaydi"
+          }
+        ]
+      }
+    },
+    "states": [
+      "idle",
+      "thinking",
+      "talking",
+      "handoff"
+    ],
+    "accessibility": {
+      "role": "img",
+      "keyboard": []
+    },
+    "tokens": [
+      "--fx-bg-brand-solid",
+      "--fx-bg-category-blue",
+      "--fx-bg-category-coral",
+      "--fx-bg-category-green",
+      "--fx-bg-category-pink",
+      "--fx-bg-category-purple",
+      "--fx-bg-category-yellow",
+      "--fx-bg-static-light",
+      "--fx-duration-pulse",
+      "--fx-duration-slower",
+      "--fx-ease-standard",
+      "--fx-motion-slow",
+      "--fx-radius-circle",
+      "--fx-size-avatar-lg",
+      "--fx-size-avatar-md",
+      "--fx-size-avatar-sm"
+    ],
+    "since": "0.26.0",
+    "updated": "0.99.5",
+    "changes": [
+      {
+        "version": "0.99.5",
+        "date": "2026-10-26",
+        "items": [
+          {
+            "type": "fixed",
+            "text": "Shar (AI yordamçi yuzi) doira bölib kesiladi — clip-path: circle(50%), ovoz canvas'i ham yumaloq. Ba'zi kompyuterlarda (Windows Chrome, GPU) xira rang tölqinlari doiradan çiqib, töq fonda atrofida oq kvadrat körinardi (Ustoz, Guli — hamma saytlarda)."
+          }
+        ]
+      },
+      {
+        "version": "0.27.1",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Şar 0.26.1 körinişiga qaytdi: yorqin rangli şar va içida Siri kabi çiziqli ovoz tölqinlari («ipak lenta» varianti olib taşlandi — Ustoz tanlovi)"
+          }
+        ]
+      },
+      {
+        "version": "0.27.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Şar yangi körinişda: qop-qora şişa şar, rangli hoşiya va diagonal ipak lenta (ötkir qirra + yumşoq nur buluti), rang çapdan öngga oqadi; holatlarga qarab lenta tölqinlanadi, tezlaşadi, ovozdek tebranadi"
+          }
+        ]
+      },
+      {
+        "version": "0.26.1",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Şar: içida Siri kabi ovoz tölqinlari — brend ranglaridagi lentalar (canvas, ~2 KB JS); tinçda past, öylaganda tez, gapirganda baland va notekis. Körinmasa çizmaydi; JS bölmasa yoki harakat kamaytirilsa — gradient şar"
+          },
+          {
+            "type": "improved",
+            "text": "Şar ranglari yorqinroq va tozaroq: yadro brend tusida (qora emas), tölqinlar yoruğroq va töyinganroq, ton bir tomonga siljiydi — iliq brendda yaşil «kir» çiqmaydi"
+          }
+        ]
+      },
+      {
+        "version": "0.26.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Şar (orb): Siri kabi abstrakt AI belgisi — qoronği yadro, brenddan yasalgan uçta yorqin tölqin; holatlar: tinç, öylayapti, gapiryapti, menejerga ulaş. Faqat CSS"
+          }
+        ]
+      }
+    ]
+  }
+}

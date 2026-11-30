@@ -1,0 +1,185 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "command",
+  "type": "registry:style",
+  "title": "Buyruqlar oynasi",
+  "description": "Ctrl/⌘+K: hamma sahifa va amalni bir joydan qidiriş. Native <dialog> tepada, qidiruv maydoni, guruhlangan variantlar, böş holat, pastda maslahat. Xulq foxui.js'da. Içma-iç sahifalar (variant bosilsa içiga kiradi, Backspace/Esc — orqaga) va «Oxirgi» tanlanganlar ham bor.",
+  "files": [
+    {
+      "path": "foxui/command.css",
+      "type": "registry:file",
+      "target": "foxui/command.css",
+      "content": "@layer fx.components {\n  \n  .fx-command { inline-size: min(100vw - var(--fx-space-8), calc(var(--fx-dialog-width) * 1.25)); max-block-size: min(70dvh, calc(var(--fx-dialog-width) * 1.1)); margin: calc(var(--fx-space-12) * 2) auto auto; padding: 0; border: var(--fx-border-width-default) solid var(--fx-border-color-surface); border-radius: var(--fx-radius-overlay); background: var(--fx-bg-surface); color: var(--fx-text-primary); box-shadow: var(--fx-shadow-lg); overflow: hidden; }\n  .fx-command[open] { display: flex; flex-direction: column; }\n  \n  .fx-command { opacity: 0; scale: var(--fx-motion-scale-enter); transition: opacity var(--fx-motion-exit-fast) var(--fx-ease-exit), scale var(--fx-motion-exit-fast) var(--fx-ease-exit), display var(--fx-motion-exit-fast) allow-discrete, overlay var(--fx-motion-exit-fast) allow-discrete; }\n  .fx-command[open] { opacity: 1; scale: 1; transition-duration: var(--fx-motion-base); transition-timing-function: var(--fx-ease-enter); }\n  @starting-style { .fx-command[open] { opacity: 0; scale: var(--fx-motion-scale-enter); } }\n\n  .fx-command::backdrop { background: color-mix(in oklab, var(--fx-bg-overlay) 30%, transparent); }\n  .fx-command__input { flex: none; inline-size: 100%; block-size: var(--fx-control-h-lg); padding-inline: var(--fx-space-5); box-sizing: border-box; border: 0; border-block-end: var(--fx-border-width-default) solid var(--fx-border-color-default); background: transparent; color: var(--fx-text-primary); font: inherit; font-size: var(--fx-font-size-md); }\n  .fx-command__input:focus { outline: none; }\n  .fx-command__input::placeholder { color: var(--fx-text-tertiary); }\n  .fx-command__foot { flex: none; display: flex; gap: var(--fx-space-4); padding: var(--fx-space-2) var(--fx-space-4); border-block-start: var(--fx-border-width-default) solid var(--fx-border-color-default); color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); }\n  \n  .fx-command__crumbs { flex: none; display: flex; flex-wrap: wrap; gap: var(--fx-space-1); padding: var(--fx-space-3) var(--fx-space-5) 0; }\n  .fx-command__crumbs[hidden] { display: none; }\n  .fx-command__crumb { padding: calc(var(--fx-space-1) / 2) var(--fx-space-2); border-radius: var(--fx-radius-badge); background: var(--fx-bg-muted); color: var(--fx-text-secondary); font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-medium); }\n  .fx-command__crumb + .fx-command__crumb::before { content: \"› \"; color: var(--fx-text-tertiary); }\n  \n  .fx-option[data-page]::after { content: \"›\"; margin-inline-start: auto; color: var(--fx-text-tertiary); }\n  .fx-option__hint + .fx-option__hint { margin-inline-start: var(--fx-space-2); }\n  .fx-listbox__group[hidden] { display: none; }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<button class=\"fx-btn\" data-fx-command-open=\"cmd\">Qidiriş <kbd class=\"fx-kbd\">⌘K</kbd></button>\n<dialog class=\"fx-command\" id=\"cmd\" aria-label=\"Buyruqlar\" data-fx-command>\n  <div class=\"fx-command__crumbs\" hidden></div>\n  <input class=\"fx-command__input\" placeholder=\"Sahifa yoki amalni yozing\" role=\"combobox\" aria-expanded=\"true\" aria-controls=\"cmd-list\" autocomplete=\"off\">\n  <ul class=\"fx-listbox\" role=\"listbox\" id=\"cmd-list\">\n    <li class=\"fx-listbox__group\" role=\"presentation\" data-fx-recent>Oxirgilar</li>\n    <li class=\"fx-listbox__group\" role=\"presentation\">Sahifalar</li>\n    <li class=\"fx-option\" role=\"option\" id=\"c1\"><a href=\"#\" tabindex=\"-1\" style=\"color:inherit;text-decoration:none\">Arizalar</a></li>\n    <li class=\"fx-option\" role=\"option\" id=\"c2\" data-keywords=\"mijoz crm\"><a href=\"#\" tabindex=\"-1\" style=\"color:inherit;text-decoration:none\">Mijozlar</a></li>\n    <li class=\"fx-listbox__group\" role=\"presentation\">Amallar</li>\n    <li class=\"fx-option\" role=\"option\" id=\"c3\">Yangi ariza <span class=\"fx-option__hint\">N</span></li>\n    <li class=\"fx-option\" role=\"option\" id=\"c4\">Qoronği rejim</li>\n    <li class=\"fx-option\" role=\"option\" id=\"c5\" data-page=\"tema\" data-keywords=\"rang mavzu\">Mavzuni özgartiriş…</li>\n    <li class=\"fx-option\" role=\"option\" id=\"c6\" data-parent=\"tema\">Moviy mavzu</li>\n    <li class=\"fx-option\" role=\"option\" id=\"c7\" data-parent=\"tema\">Yaşil mavzu</li>\n    <li class=\"fx-listbox__empty\" hidden>Heç narsa topilmadi</li>\n  </ul>\n  <div class=\"fx-command__foot\"><span>↑ ↓ tanlaş</span><span>Enter oçiş</span><span>Esc yopiş</span></div>\n</dialog>",
+    "dont": [
+      "Har bir tugmani buyruqlar oynasiga qöymang — sahifalar va tez-tez amallar.",
+      "Sahifa içida sahifa içida sahifa qilmang — ikki bosqiçdan çuqur bölsa, tuzilmani qayta öylang."
+    ],
+    "a11y": "Input role=\"combobox\" + aria-controls; faol variant aria-activedescendant; Esc — dialog.",
+    "qisqa": "Sahifalar va tezkor amallarni bitta oynadan qidirib topiş va oçişga yordam beradi.",
+    "category": "navigation",
+    "layer": "compound",
+    "implementation": "js",
+    "whenToUse": [
+      "Köp bölimli ilovada tez ötiş va amallar."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Röyxat içida qidiriş",
+        "use": "search"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-command",
+        "required": true
+      },
+      {
+        "part": "input",
+        "selector": ".fx-command__input",
+        "required": true
+      },
+      {
+        "part": "foot",
+        "selector": ".fx-command__foot"
+      },
+      {
+        "part": "crumbs",
+        "selector": ".fx-command__crumbs"
+      },
+      {
+        "part": "crumb",
+        "selector": ".fx-command__crumb"
+      }
+    ],
+    "options": {},
+    "states": [
+      {
+        "name": "open",
+        "trigger": "attribute",
+        "selector": "[open]"
+      }
+    ],
+    "accessibility": {
+      "apg": "combobox",
+      "role": "dialog",
+      "keyboard": [
+        {
+          "keys": "Ctrl/⌘ + K",
+          "action": "Oçadi / yopadi"
+        },
+        {
+          "keys": "/",
+          "action": "Oçadi — dialogda data-hotkey=\"/\" bölsa; yoziş maydonida turganda emas"
+        },
+        {
+          "keys": "↑ ↓",
+          "action": "Variant"
+        },
+        {
+          "keys": "Enter",
+          "action": "Oçadi"
+        },
+        {
+          "keys": "Esc",
+          "action": "Yopadi"
+        },
+        {
+          "keys": "Backspace (boʻsh maydonda), Esc (sahifa ichida)",
+          "action": "Bir sahifa orqaga"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-muted",
+      "--fx-bg-overlay",
+      "--fx-bg-surface",
+      "--fx-border-color-default",
+      "--fx-border-color-surface",
+      "--fx-border-width-default",
+      "--fx-control-h-lg",
+      "--fx-dialog-width",
+      "--fx-ease-enter",
+      "--fx-ease-exit",
+      "--fx-font-size-md",
+      "--fx-font-size-xs",
+      "--fx-font-weight-medium",
+      "--fx-motion-base",
+      "--fx-motion-exit-fast",
+      "--fx-motion-scale-enter",
+      "--fx-radius-badge",
+      "--fx-radius-overlay",
+      "--fx-shadow-lg",
+      "--fx-space-1",
+      "--fx-space-12",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-space-5",
+      "--fx-space-8",
+      "--fx-text-primary",
+      "--fx-text-secondary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.15.0",
+    "updated": "0.207.0",
+    "changes": [
+      {
+        "version": "0.207.0",
+        "date": "2026-11-22",
+        "items": [
+          {
+            "type": "new",
+            "text": "Buyruqlar oynasi «/» tugmasi bilan ham oçiladi — dialogga data-hotkey=\"/\" qöying (yoziş maydonida turganda işlamaydi). Ctrl/⌘ + K avvalgiday."
+          }
+        ]
+      },
+      {
+        "version": "0.44.3",
+        "date": "2026-10-19",
+        "items": [
+          {
+            "type": "fixed",
+            "text": "Buyruqlar oynasi (qidiruv) taşqariga bosilganda yopiladi — avval faqat Esc yopardi (Ustoz)"
+          }
+        ]
+      },
+      {
+        "version": "0.34.0",
+        "date": "2026-10-19",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Buyruqlar oynasi: natijalar saralanadi — nomi sözdan boşlangani birinçi, keyin nomida bor, keyin faqat kalit sözda"
+          }
+        ]
+      },
+      {
+        "version": "0.23.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Içma-iç sahifalar va «Oxirgilar»"
+          }
+        ]
+      },
+      {
+        "version": "0.15.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Buyruqlar oynasi — Ctrl/⌘+K, qidiruv, guruhlar, ↑ ↓ Enter; ʻ belgisiz yozilsa ham topadi («qorong» → «Qoronği»)"
+          }
+        ]
+      }
+    ]
+  }
+}

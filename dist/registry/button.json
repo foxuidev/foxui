@@ -1,0 +1,447 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button",
+  "type": "registry:style",
+  "title": "Tugma",
+  "description": "Amal tugmasi. Variantlar: primary (bölimda bitta), secondary, ghost, danger, link. Faqat ikonka (data-shape=\"icon\" + aria-label), töliq en, bosilgan holat (aria-pressed), yuklaniş (aria-busy — matn joyida qoladi, ustida aylana). Qöşimça: xs/xl ölçam, tonal, outline, danger-ghost/outline variantlari; guruh (fx-btn-group) va split; menyu chevron (fx-btn__chev); ikon almaşinuvi (fx-btn__on/off); matn bilan yuklaniş (data-loading=\"text\"); içki halqa (data-focus=\"inset\"). Holatli tugma (data-state=\"success|error\"): yuklanişdan keyin qisqa ✓ yoki ✕ belgisi (data-state-label bilan söz ham), ~1,6 s dan keyin özi asl körinişga qaytadi; xatoda yengil silkiniş.",
+  "files": [
+    {
+      "path": "foxui/button.css",
+      "type": "registry:file",
+      "target": "foxui/button.css",
+      "content": "@layer fx.components {\n  .fx-btn {\n    \n    box-sizing: border-box;\n    padding-block: 0;\n    --_h: var(--fx-control-h-md);\n    --_fg: var(--fx-text-primary);\n    position: relative;\n    display: inline-flex;\n    align-items: center;\n    justify-content: center;\n    gap: var(--fx-space-2);\n    block-size: var(--_h);\n    padding-inline: var(--fx-space-4);\n    \n    border: var(--fx-border-width-default) solid color-mix(in oklab, var(--fx-border-color-strong) calc(var(--fx-knob-outline) * 100%), transparent);\n    \n    border-radius: calc(var(--fx-knob-pill) * var(--_h) / 2 + (1 - var(--fx-knob-pill)) * var(--fx-radius-control));\n    font: inherit;\n    font-size: var(--fx-font-size-sm);\n    font-weight: var(--fx-font-weight-medium);\n    line-height: 1;\n    white-space: nowrap;\n    text-decoration: none;\n    cursor: pointer;\n    background: color-mix(in oklab, var(--fx-bg-muted) calc(var(--fx-knob-field-fill) * 100%), var(--fx-bg-surface));\n    color: var(--_fg);\n    transition: background-color var(--fx-motion-fast) var(--fx-ease-standard),\n      border-radius var(--fx-motion-base) var(--fx-ease-standard),\n      block-size var(--fx-motion-base) var(--fx-ease-standard),\n      scale var(--fx-motion-instant) var(--fx-ease-standard);\n  }\n  .fx-btn:hover { background: color-mix(in oklab, var(--fx-bg-muted-hover) calc((0.5 + var(--fx-knob-field-fill) * 0.5) * 100%), var(--fx-bg-surface)); }\n  .fx-btn:active:not(:disabled, [aria-disabled=\"true\"], [aria-busy=\"true\"]) { scale: var(--fx-motion-press); }\n  \n  .fx-btn:active:not(:disabled, [aria-disabled=\"true\"], [aria-busy=\"true\"]) { background: var(--fx-bg-pressed); }\n  .fx-btn[data-variant=\"primary\"]:active:not(:disabled, [aria-disabled=\"true\"], [aria-busy=\"true\"]) { background: var(--fx-bg-brand-solid-active); }\n  .fx-btn[data-variant=\"danger\"]:active:not(:disabled, [aria-disabled=\"true\"], [aria-busy=\"true\"]) { background: var(--fx-bg-error-solid-active); }\n  .fx-btn[data-variant=\"tonal\"]:active:not(:disabled, [aria-disabled=\"true\"], [aria-busy=\"true\"]) { background: var(--fx-bg-brand-subtle-active); }\n  .fx-btn[data-variant=\"outline\"]:active:not(:disabled, [aria-disabled=\"true\"], [aria-busy=\"true\"]) { background: var(--fx-bg-brand-subtle-hover); }\n  .fx-btn:is([data-variant=\"danger-ghost\"], [data-variant=\"danger-outline\"]):active:not(:disabled, [aria-disabled=\"true\"], [aria-busy=\"true\"]) { background: var(--fx-bg-error-subtle-active); }\n  .fx-btn[data-variant=\"link\"]:active { background: transparent; }\n  .fx-btn:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); }\n  .fx-btn > svg { flex: none; inline-size: var(--fx-size-icon-md); block-size: var(--fx-size-icon-md); }\n  .fx-btn[data-variant=\"primary\"] { --_fg: var(--fx-text-on-brand); background: var(--fx-bg-brand-solid); border-color: transparent; }\n  .fx-btn[data-variant=\"primary\"]:hover { background: var(--fx-bg-brand-solid-hover); }\n  .fx-btn[data-variant=\"ghost\"] { background: transparent; border-color: transparent; }\n  .fx-btn[data-variant=\"ghost\"]:hover { background: var(--fx-bg-muted); }\n  .fx-btn[data-variant=\"ghost\"]:active { background: var(--fx-bg-pressed); }\n  .fx-btn[data-variant=\"danger\"] { --_fg: var(--fx-text-on-error); background: var(--fx-bg-error-solid); border-color: transparent; }\n  .fx-btn[data-variant=\"danger\"]:hover { background: var(--fx-bg-error-solid-hover); }\n  \n  .fx-btn[data-variant=\"link\"] { --_h: auto; --_fg: var(--fx-text-brand); padding: 0; border-color: transparent; background: transparent; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: var(--fx-space-1); }\n  \n  .fx-btn[data-variant=\"link\"]::before { content: \"\"; position: absolute; inset-inline: 0; inset-block: calc(var(--fx-space-1) * -1); }\n  .fx-btn[data-variant=\"link\"]:hover { background: transparent; text-decoration-color: currentColor; }\n  .fx-btn[data-size=\"sm\"] { --_h: var(--fx-control-h-sm); padding-inline: var(--fx-space-3); }\n  .fx-btn[data-size=\"lg\"] { --_h: var(--fx-control-h-lg); padding-inline: var(--fx-space-5); font-size: var(--fx-font-size-md); }\n  \n  \n  .fx-btn[data-shape=\"icon\"] { inline-size: var(--_h); padding-inline: 0; flex: none; }\n  \n  .fx-btn[data-shape=\"icon\"] > svg { inline-size: calc(var(--_h) * 0.55); block-size: calc(var(--_h) * 0.55); inline-size: round(calc(var(--_h) * 0.55), 1px); block-size: round(calc(var(--_h) * 0.55), 1px); }\n  @media (max-width: 839.98px) {\n    .fx-btn[data-label=\"collapse\"] > svg { inline-size: calc(var(--_h) * 0.55); block-size: calc(var(--_h) * 0.55); inline-size: round(calc(var(--_h) * 0.55), 1px); block-size: round(calc(var(--_h) * 0.55), 1px); }\n    .fx-btn[data-label=\"collapse\"] { inline-size: var(--_h); padding-inline: 0; flex: none; gap: 0; }\n    .fx-btn[data-label=\"collapse\"] > :not(svg) { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }\n  }\n  .fx-btn[data-width=\"full\"] { inline-size: 100%; }\n  \n  @media (max-width: 599.98px) {\n    form > .fx-btn:is([type=\"submit\"], :not([type])):not([data-shape=\"icon\"], [data-width], .fx-search__go), \n    form > div > .fx-btn:only-child:is([type=\"submit\"], :not([type])):not([data-shape=\"icon\"], [data-width]) { inline-size: 100%; }\n  }\n  \n  .fx-btn[aria-pressed=\"true\"] { background: var(--fx-bg-brand-subtle); color: var(--fx-text-brand); border-color: transparent; }\n  .fx-btn:disabled, .fx-btn[aria-disabled=\"true\"] { --_fg: var(--fx-text-disabled); cursor: not-allowed; background: var(--fx-bg-muted); border-color: transparent; }\n  \n  .fx-btn[aria-busy=\"true\"] { color: transparent; cursor: progress; }\n  .fx-btn[aria-busy=\"true\"]::after {\n    content: \"\";\n    position: absolute;\n    inset: 0;\n    margin: auto;\n    inline-size: var(--fx-size-icon-sm);\n    block-size: var(--fx-size-icon-sm);\n    border: var(--fx-border-width-focus) solid var(--_fg);\n    border-inline-end-color: transparent;\n    border-radius: var(--fx-radius-circle);\n    animation: fx-spin var(--fx-duration-spin) linear infinite;\n  }\n  @media (prefers-reduced-motion: reduce) {\n    .fx-btn[aria-busy=\"true\"]::after { animation: fx-pulse var(--fx-duration-pulse) var(--fx-ease-standard) infinite; }\n    .fx-btn:active { scale: none; }\n  }\n  \n  .fx-btn > svg:last-child:not(:first-child) { transition: translate var(--fx-motion-fast) var(--fx-ease-spring); }\n  .fx-btn:hover > svg:last-child:not(:first-child) { translate: calc(var(--fx-space-1) / 2 * var(--fx-knob-motion-lift)) 0; }\n\n  \n  \n  .fx-btn[data-size=\"xs\"] { --_h: var(--fx-size-min-target); padding-inline: var(--fx-space-2); font-size: var(--fx-font-size-xs); gap: var(--fx-space-1); }\n  .fx-btn[data-size=\"xl\"] { --_h: calc(var(--fx-control-h-lg) * 1.2); padding-inline: var(--fx-space-6); font-size: var(--fx-font-size-lg); }\n  \n  .fx-btn[data-variant=\"tonal\"] { --_fg: var(--fx-text-brand); background: var(--fx-bg-brand-subtle); border-color: transparent; }\n  .fx-btn[data-variant=\"tonal\"]:hover { background: var(--fx-bg-brand-subtle-hover); }\n  \n  .fx-btn[data-variant=\"outline\"] { --_fg: var(--fx-text-brand); background: transparent; border-color: currentColor; }\n  .fx-btn[data-variant=\"outline\"]:hover { background: var(--fx-bg-brand-subtle); }\n  \n  .fx-btn[data-variant=\"danger-ghost\"] { --_fg: var(--fx-fg-error); background: transparent; border-color: transparent; }\n  .fx-btn[data-variant=\"danger-ghost\"]:hover { background: var(--fx-bg-error-subtle); }\n  .fx-btn[data-variant=\"danger-outline\"] { --_fg: var(--fx-fg-error); background: transparent; border-color: currentColor; }\n  .fx-btn[data-variant=\"danger-outline\"]:hover { background: var(--fx-bg-error-subtle); }\n  .fx-btn:is([data-variant=\"tonal\"], [data-variant=\"outline\"], [data-variant=\"danger-ghost\"], [data-variant=\"danger-outline\"]):is(:disabled, [aria-disabled=\"true\"]) { --_fg: var(--fx-text-disabled); background: var(--fx-bg-muted); border-color: transparent; }\n  \n  .fx-btn__chev { flex: none; inline-size: var(--fx-size-icon-sm); block-size: var(--fx-size-icon-sm); transition: rotate var(--fx-motion-fast) var(--fx-ease-standard); }\n  .fx-btn:hover > svg.fx-btn__chev:last-child:not(:first-child) { translate: none; }\n  .fx-btn[aria-expanded=\"true\"] .fx-btn__chev { rotate: 180deg; }\n  \n  .fx-btn > :is(.fx-kbd, .fx-badge) { margin-inline-end: calc(var(--fx-space-1) * -1); }\n  .fx-btn > .fx-kbd { background: transparent; color: inherit; opacity: 0.8; }\n  \n  .fx-btn__on { display: none; }\n  .fx-btn[aria-pressed=\"true\"] > .fx-btn__on { display: inline-block; }\n  .fx-btn[aria-pressed=\"true\"] > .fx-btn__off { display: none; }\n  \n  .fx-btn[aria-busy=\"true\"][data-loading=\"text\"] { color: var(--_fg); }\n  .fx-btn[aria-busy=\"true\"][data-loading=\"text\"]::after { position: static; margin: 0; flex: none; order: -1; }\n  \n  a.fx-btn[aria-disabled=\"true\"] { pointer-events: none; }\n  \n  .fx-btn[data-focus=\"inset\"]:focus-visible { outline-offset: calc(var(--fx-border-width-focus) * -1); }\n  \n  .fx-btn:is([data-size=\"xs\"], [data-size=\"sm\"], [data-shape=\"icon\"])::before { content: \"\"; position: absolute; inset: calc(var(--fx-space-1) * -1); }\n\n  \n  .fx-btn-group { display: inline-flex; isolation: isolate; }\n  .fx-btn-group > .fx-btn { border-radius: 0; }\n  .fx-btn-group > .fx-btn:first-child { border-start-start-radius: calc(var(--fx-knob-pill) * var(--_h) / 2 + (1 - var(--fx-knob-pill)) * var(--fx-radius-control)); border-end-start-radius: calc(var(--fx-knob-pill) * var(--_h) / 2 + (1 - var(--fx-knob-pill)) * var(--fx-radius-control)); }\n  .fx-btn-group > .fx-btn:last-child { border-start-end-radius: calc(var(--fx-knob-pill) * var(--_h) / 2 + (1 - var(--fx-knob-pill)) * var(--fx-radius-control)); border-end-end-radius: calc(var(--fx-knob-pill) * var(--_h) / 2 + (1 - var(--fx-knob-pill)) * var(--fx-radius-control)); }\n  .fx-btn-group > .fx-btn + .fx-btn { margin-inline-start: calc(var(--fx-border-width-default) * -1); }\n  .fx-btn-group > .fx-btn:is(:hover, :focus-visible, [aria-pressed=\"true\"]) { z-index: 1; }\n  \n  .fx-btn-group > .fx-btn:is([data-variant=\"primary\"], [data-variant=\"danger\"]) + .fx-btn:is([data-variant=\"primary\"], [data-variant=\"danger\"]) { border-inline-start: var(--fx-border-width-default) solid color-mix(in oklab, var(--_fg) 35%, transparent); }\n  .fx-btn-group > .fx-btn[data-shape=\"icon\"] { inline-size: auto; padding-inline: var(--fx-space-2); }\n  .fx-btn-group[data-orientation=\"vertical\"] { flex-direction: column; }\n  .fx-btn-group[data-orientation=\"vertical\"] > .fx-btn:is(:first-child, :last-child) { border-radius: 0; }\n  .fx-btn-group[data-orientation=\"vertical\"] > .fx-btn:first-child { border-start-start-radius: var(--fx-radius-control); border-start-end-radius: var(--fx-radius-control); }\n  .fx-btn-group[data-orientation=\"vertical\"] > .fx-btn:last-child { border-end-start-radius: var(--fx-radius-control); border-end-end-radius: var(--fx-radius-control); }\n  .fx-btn-group[data-orientation=\"vertical\"] > .fx-btn + .fx-btn { margin-inline-start: 0; margin-block-start: calc(var(--fx-border-width-default) * -1); }\n  .fx-btn-group[data-fill] { display: flex; }\n  .fx-btn-group[data-fill] > .fx-btn { flex: 1; }\n\n  \n  .fx-btn:is([data-state=\"success\"], [data-state=\"error\"]):not([aria-busy=\"true\"]) { --_sbg: var(--fx-bg-success-subtle); --_sfg: var(--fx-fg-success); animation: fx-btn-state var(--fx-duration-pulse) linear both; }\n  .fx-btn[data-state=\"error\"]:not([aria-busy=\"true\"]) { --_sbg: var(--fx-bg-error-subtle); --_sfg: var(--fx-fg-error); animation: fx-btn-state var(--fx-duration-pulse) linear both, fx-btn-shake var(--fx-motion-slow) var(--fx-ease-standard); }\n  .fx-btn:is([data-state=\"success\"], [data-state=\"error\"]):not([aria-busy=\"true\"])::after {\n    content: \"✓\";\n    position: absolute;\n    inset: 0;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    gap: var(--fx-space-1);\n    color: var(--_sfg);\n    font-weight: var(--fx-font-weight-semibold);\n    pointer-events: none;\n    animation: fx-btn-state-mark var(--fx-duration-pulse) var(--fx-ease-standard) both;\n  }\n  .fx-btn[data-state=\"error\"]:not([aria-busy=\"true\"])::after { content: \"✕\"; }\n  .fx-btn[data-state=\"success\"][data-state-label]:not([aria-busy=\"true\"])::after { content: \"✓ \" attr(data-state-label); }\n  .fx-btn[data-state=\"error\"][data-state-label]:not([aria-busy=\"true\"])::after { content: \"✕ \" attr(data-state-label); }\n  @keyframes fx-btn-state { 0%, 85% { color: transparent; background-color: var(--_sbg); border-color: transparent; } }\n  @keyframes fx-btn-state-mark { 0% { opacity: 0; scale: calc(1 - (1 - var(--fx-motion-scale-enter)) * 6); } 12%, 85% { opacity: 1; scale: 1; } 100% { opacity: 0; } }\n  @keyframes fx-btn-shake { 25% { translate: calc(var(--fx-motion-shift-sm) * -1) 0; } 50% { translate: var(--fx-motion-shift-sm) 0; } 75% { translate: calc(var(--fx-motion-shift-sm) * -0.5) 0; } }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<button class=\"fx-btn\" data-variant=\"primary\">Saqlaş</button>\n<button class=\"fx-btn\">Bekor qiliş</button>\n<button class=\"fx-btn\" data-variant=\"ghost\" data-size=\"sm\">Yana</button>\n<button class=\"fx-btn\" data-variant=\"danger\">Öçiriş</button>\n<button class=\"fx-btn\" data-variant=\"link\">Barçasini köriş</button>\n<button class=\"fx-btn\" data-variant=\"primary\" aria-busy=\"true\">Yuborilmoqda</button>\n<button class=\"fx-btn\" data-shape=\"icon\" aria-label=\"Qidiriş\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"><circle cx=\"11\" cy=\"11\" r=\"6.5\"/><path d=\"m16 16 4 4\"/></svg></button>\n<button class=\"fx-btn\" aria-pressed=\"true\">Sevimli</button>\n<div class=\"fx-btn-group\"><button class=\"fx-btn\" aria-pressed=\"true\">Kun</button><button class=\"fx-btn\">Hafta</button><button class=\"fx-btn\">Oy</button></div>\n<div class=\"fx-btn-group\" role=\"group\" aria-label=\"Saqlaş\"><button class=\"fx-btn\" data-variant=\"primary\">Saqlaş</button><button class=\"fx-btn\" data-variant=\"primary\" data-shape=\"icon\" aria-label=\"Boşqa variantlar\" aria-haspopup=\"menu\" aria-expanded=\"false\"><svg class=\"fx-btn__chev\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M4 6l4 4 4-4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button></div>\n<button class=\"fx-btn\" data-variant=\"tonal\">Tonal</button>\n<button class=\"fx-btn\" data-variant=\"outline\" data-size=\"xs\">Outline</button>\n<button class=\"fx-btn\" data-variant=\"danger-ghost\" data-size=\"sm\">Öçiriş</button>\n<button class=\"fx-btn\" data-variant=\"primary\" aria-busy=\"true\" data-loading=\"text\">Saqlanmoqda…</button>\n<a class=\"fx-btn\" href=\"#\" aria-disabled=\"true\" tabindex=\"-1\">Havola-tugma</a>\n<button class=\"fx-btn\" data-variant=\"primary\" data-state=\"success\" data-state-label=\"Saqlandi\">Saqlaş</button>\n<button class=\"fx-btn\" data-state=\"error\" data-state-label=\"Yuborilmadi\">Yuboriş</button>",
+    "dont": [
+      "Bir bölimda ikkita primary tugma qöymang.",
+      "Faqat ikonkali tugmani aria-label'siz qoldirmang.",
+      "Yuklanayotganda tugma matnini «...» ga almaştirmang — aria-busy qöying.",
+      "Guruhdagi tugmalar orasiga qölda oraliq qöymang — fx-btn-group çegarani birlaştiradi.",
+      "Natija holatini faqat rang bilan bildirmang va doimiy qoldirmang — data-state qisqa tasdiq; xato sababi forma yonida yozilsin."
+    ],
+    "a11y": "Faqat ikonka bölsa — aria-label majburiy.",
+    "qisqa": "Formani yuboriş, özgarişlarni saqlaş yoki biror yozuvni öçiriş kabi amallarni boşlaydi.",
+    "category": "action",
+    "layer": "molecule",
+    "implementation": "css-native",
+    "whenToUse": [
+      "Amalni bajariş: saqlaş, yuboriş, öçiriş, oynani oçiş."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Boşqa sahifaga ötiş",
+        "use": "link"
+      },
+      {
+        "text": "Bir neçta holatdan birini tanlaş",
+        "use": "tabs"
+      }
+    ],
+    "content": [
+      "Fe'l bilan boşlang: «Saqlaş», «Yuboriş».",
+      "Köpi bilan 3 söz."
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-btn",
+        "required": true
+      },
+      {
+        "part": "group",
+        "selector": ".fx-btn-group"
+      },
+      {
+        "part": "chevron",
+        "selector": ".fx-btn__chev"
+      },
+      {
+        "part": "icon-on",
+        "selector": ".fx-btn__on"
+      },
+      {
+        "part": "icon-off",
+        "selector": ".fx-btn__off"
+      }
+    ],
+    "options": {
+      "variant": {
+        "attr": "data-variant",
+        "default": "secondary",
+        "values": [
+          {
+            "value": "secondary"
+          },
+          {
+            "value": "primary",
+            "note": "Bölimda bitta (WDS «Komponentlar»)."
+          },
+          {
+            "value": "ghost"
+          },
+          {
+            "value": "danger",
+            "note": "Qaytarib bölmaydigan amal."
+          },
+          {
+            "value": "link",
+            "note": "Amal, lekin matn körinişida. Sahifaga ötiş — fx-link."
+          },
+          {
+            "value": "tonal",
+            "note": "Brend rangining oç foni."
+          },
+          {
+            "value": "outline"
+          },
+          {
+            "value": "danger-ghost",
+            "note": "Jadval içidagi «Öçiriş»."
+          },
+          {
+            "value": "danger-outline"
+          }
+        ]
+      },
+      "size": {
+        "attr": "data-size",
+        "default": "md",
+        "values": [
+          {
+            "value": "xs"
+          },
+          {
+            "value": "sm"
+          },
+          {
+            "value": "md"
+          },
+          {
+            "value": "lg"
+          },
+          {
+            "value": "xl"
+          }
+        ]
+      },
+      "shape": {
+        "attr": "data-shape",
+        "default": "text",
+        "values": [
+          {
+            "value": "text"
+          },
+          {
+            "value": "icon",
+            "note": "aria-label şart."
+          }
+        ]
+      },
+      "width": {
+        "attr": "data-width",
+        "default": "auto",
+        "values": [
+          {
+            "value": "auto"
+          },
+          {
+            "value": "full"
+          }
+        ]
+      },
+      "loading": {
+        "attr": "data-loading",
+        "default": "spinner",
+        "values": [
+          {
+            "value": "spinner",
+            "note": "Matn yaşirinadi.",
+            "nom": "Faqat aylana",
+            "farq": "Matn yaşirinadi, örnida aylana — tugma eni sakramaydi.",
+            "ai": "Saqlaş tugmasi bosilgaç aria-busy=\"true\" qöy: matn yaşirinsin, markazda aylana, tugma eni özgarmasin; javob kelgaç aria-busy olib taşlansin."
+          },
+          {
+            "value": "text",
+            "note": "Matn qoladi, aylana oldida.",
+            "nom": "Aylana va matn",
+            "farq": "Aylana matn oldida, yozuv körinib turadi.",
+            "ai": "Saqlaş tugmasi bosilgaç aria-busy=\"true\" va data-loading=\"text\" qöy, yozuvni «Saqlanmoqda» ga almaştir: aylana matn oldida tursin; javob kelgaç asl yozuv qaytsin."
+          }
+        ],
+        "sahna": "<button class=\"fx-btn\" type=\"button\">Bekor qiliş</button>\n<button class=\"fx-btn\" data-variant=\"primary\" type=\"button\" aria-busy=\"true\" data-karta>Saqlanmoqda</button>"
+      },
+      "focus": {
+        "attr": "data-focus",
+        "default": "outside",
+        "values": [
+          {
+            "value": "outside"
+          },
+          {
+            "value": "inset",
+            "note": "Qirqiladigan konteyner/guruh içida."
+          }
+        ]
+      },
+      "orientation": {
+        "attr": "data-orientation",
+        "selector": ".fx-btn-group",
+        "default": "horizontal",
+        "values": [
+          {
+            "value": "horizontal"
+          },
+          {
+            "value": "vertical"
+          }
+        ]
+      },
+      "state": {
+        "attr": "data-state",
+        "default": "idle",
+        "values": [
+          {
+            "value": "idle"
+          },
+          {
+            "value": "success",
+            "note": "✓, ~1,6 s dan keyin qaytadi"
+          },
+          {
+            "value": "error",
+            "note": "✕ + silkiniş"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "hover",
+        "trigger": "interaction",
+        "selector": ":hover"
+      },
+      {
+        "name": "focus",
+        "trigger": "interaction",
+        "selector": ":focus-visible"
+      },
+      {
+        "name": "disabled",
+        "trigger": "attribute",
+        "selector": "[aria-disabled=\"true\"], :disabled"
+      },
+      {
+        "name": "pressed",
+        "trigger": "attribute",
+        "selector": "[aria-pressed=\"true\"]"
+      },
+      {
+        "name": "loading",
+        "trigger": "attribute",
+        "selector": "[aria-busy=\"true\"]",
+        "announce": "Yuklanmoqda"
+      },
+      {
+        "name": "success",
+        "trigger": "attribute",
+        "selector": "[data-state=\"success\"]",
+        "announce": "Bajarildi"
+      },
+      {
+        "name": "error",
+        "trigger": "attribute",
+        "selector": "[data-state=\"error\"]",
+        "announce": "Xato"
+      }
+    ],
+    "accessibility": {
+      "apg": "button",
+      "role": "button",
+      "keyboard": [
+        {
+          "keys": "Enter, Space",
+          "action": "Bosiladi"
+        }
+      ],
+      "aria": [
+        "Faqat ikonka bölsa — aria-label."
+      ]
+    },
+    "tokens": [
+      "--fx-bg-brand-solid",
+      "--fx-bg-brand-solid-active",
+      "--fx-bg-brand-solid-hover",
+      "--fx-bg-brand-subtle",
+      "--fx-bg-brand-subtle-active",
+      "--fx-bg-brand-subtle-hover",
+      "--fx-bg-error-solid",
+      "--fx-bg-error-solid-active",
+      "--fx-bg-error-solid-hover",
+      "--fx-bg-error-subtle",
+      "--fx-bg-error-subtle-active",
+      "--fx-bg-muted",
+      "--fx-bg-muted-hover",
+      "--fx-bg-pressed",
+      "--fx-bg-success-subtle",
+      "--fx-bg-surface",
+      "--fx-border-color-focus",
+      "--fx-border-color-strong",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-control-h-lg",
+      "--fx-control-h-md",
+      "--fx-control-h-sm",
+      "--fx-duration-pulse",
+      "--fx-duration-spin",
+      "--fx-ease-spring",
+      "--fx-ease-standard",
+      "--fx-fg-error",
+      "--fx-fg-success",
+      "--fx-font-size-lg",
+      "--fx-font-size-md",
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-font-weight-medium",
+      "--fx-font-weight-semibold",
+      "--fx-knob-field-fill",
+      "--fx-knob-motion-lift",
+      "--fx-knob-outline",
+      "--fx-knob-pill",
+      "--fx-motion-base",
+      "--fx-motion-fast",
+      "--fx-motion-instant",
+      "--fx-motion-press",
+      "--fx-motion-scale-enter",
+      "--fx-motion-shift-sm",
+      "--fx-motion-slow",
+      "--fx-radius-circle",
+      "--fx-radius-control",
+      "--fx-size-icon-md",
+      "--fx-size-icon-sm",
+      "--fx-size-min-target",
+      "--fx-space-1",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-space-5",
+      "--fx-space-6",
+      "--fx-text-brand",
+      "--fx-text-disabled",
+      "--fx-text-on-brand",
+      "--fx-text-on-error",
+      "--fx-text-primary"
+    ],
+    "since": "0.1.0",
+    "updated": "0.95.0",
+    "changes": [
+      {
+        "version": "0.95.0",
+        "date": "2026-10-25",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Tugmaning hamma varianti bosilganda rang bilan javob beradi (avval faqat kiçrayardi); ikkinçi darajali töldirilgan tugmaning hover holati Aylana va Momiq uslubida körinmasdi — endi bir poğona."
+          }
+        ]
+      },
+      {
+        "version": "0.59.0",
+        "date": "2026-10-20",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Tugma: faqat ikonli tugmada ikon balandlikning ~55 %i; telefonda formaning yuboriş tugmasi maydonlar enida"
+          }
+        ]
+      },
+      {
+        "version": "0.37.3",
+        "date": "2026-10-19",
+        "items": [
+          {
+            "type": "fixed",
+            "text": "Faqat ikon körinadigan tugma (telefonda yozuvi yaşirinadigan qidiruv va sozlamalar ham) endi aniq doira yoki kvadrat — oval emas. Yangi data-label=\"collapse\": tor ekranda yozuvni yaşirib, tugmani ikon şakliga keltiradi"
+          }
+        ]
+      },
+      {
+        "version": "0.36.0",
+        "date": "2026-10-19",
+        "items": [
+          {
+            "type": "fixed",
+            "text": "Ikkinçi darajali tugma «Çegara» öqiga böysunadi: çiziqli — çiziq, çiziqsiz — töldirilgan fon, gibrid — sahifada çiziqsiz, karta içida çiziq"
+          }
+        ]
+      },
+      {
+        "version": "0.34.0",
+        "date": "2026-10-19",
+        "items": [
+          {
+            "type": "fixed",
+            "text": "Tugma, segment va chip: <button> va <a> bilan bir xil quti (avval 44 va 46 px, matn 1 px siljigan edi)"
+          }
+        ]
+      },
+      {
+        "version": "0.28.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Holatli tugma: yuklanişdan keyin ✓ yoki ✕ belgisi, özi asl körinişga qaytadi"
+          }
+        ]
+      },
+      {
+        "version": "0.22.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Tugma: guruh va split, menyu chevron, xs/xl, tonal/outline/danger-ghost, ikon almaşinuvi, matn bilan yuklaniş, içki fokus halqasi, kengaytirilgan bosiş maydoni"
+          }
+        ]
+      },
+      {
+        "version": "0.21.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Bosiliş şkalasi tokenda (calm'da yöq); oxirgi ikonka hover'da oldinga turtiladi (expressive)"
+          }
+        ]
+      },
+      {
+        "version": "0.8.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Tugma: yuklaniş (aria-busy — eni özgarmaydi), faqat ikonka, töliq en, bosilgan holat (aria-pressed), link varianti, bosilganda yengil siqiliş"
+          },
+          {
+            "type": "fixed",
+            "text": "Xavfli (danger) tugma matni mavzuga boğliq edi va ba'zi mavzularda öqilmasdi — endi alohida xato juftligi (--fx-bg-error-solid / --fx-text-on-error), kontrast qöriqçisida."
+          }
+        ]
+      },
+      {
+        "version": "0.1.0",
+        "date": "2026-10-11",
+        "items": [
+          {
+            "type": "new",
+            "text": "Tugma"
+          }
+        ]
+      }
+    ]
+  }
+}

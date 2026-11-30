@@ -1,0 +1,233 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "gridlist",
+  "type": "registry:style",
+  "title": "Kartalar töri",
+  "description": "Kartalar töri (4.138, GridList): fayl menejeri, galereya, şablon tanlaş. Klaviaturada ← ↑ → ↓ joylaşuv böyiça yuradi (ustunlar soni ekran eniga qarab özgarsa ham), Home/End; Böşliq — tanlaş, Shift+strelka — oraliq, Ctrl+A — hammasi, Esc — tozalaş. Enter — karta amallariga kiradi (Oçiş, Yuklab oliş; Tab ular orasida, Esc qaytaradi), amali yöq kartada — «oçiş» hodisasi. data-select=\"multiple|single|none\". Tanlangan karta — brend çegara va ✓ doira; holat yonidagi «N ta tanlandi» qatorida.",
+  "files": [
+    {
+      "path": "foxui/gridlist.css",
+      "type": "registry:file",
+      "target": "foxui/gridlist.css",
+      "content": "@layer fx.components {\n  \n  .fx-gridlist {\n    --_min: calc(var(--fx-space-12) * 4);\n    display: grid;\n    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--_min)), 1fr));\n    gap: var(--fx-space-3);\n    margin: 0;\n    padding: 0;\n    list-style: none;\n  }\n  .fx-gridlist[data-size=\"sm\"] { --_min: calc(var(--fx-space-12) * 3); gap: var(--fx-space-2); }\n  .fx-gridlist[data-size=\"lg\"] { --_min: calc(var(--fx-space-12) * 5.5); }\n  \n  .fx-gridlist[data-size=\"xs\"] { --_min: calc(var(--fx-space-12) * 1.875); gap: var(--fx-space-2); }\n  .fx-gridlist[data-size=\"xs\"] .fx-gridlist__media { aspect-ratio: 1; background: transparent; color: var(--fx-text-primary); }\n  \n  .fx-gridlist[data-size=\"xs\"] .fx-gridlist__title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; white-space: normal; text-overflow: clip; overflow-wrap: anywhere; font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-regular); line-height: var(--fx-line-height-tight); color: var(--fx-text-secondary); text-align: center; }\n  .fx-gridlist__item {\n    position: relative;\n    display: grid;\n    align-content: start;\n    gap: var(--fx-space-2);\n    min-inline-size: 0;\n    padding: var(--fx-space-2);\n    border: var(--fx-border-width-default) solid var(--fx-border-color-surface);\n    border-radius: var(--fx-radius-surface);\n    background: var(--fx-bg-surface);\n    color: var(--fx-text-primary);\n    cursor: default;\n    transition: border-color var(--fx-motion-fast) var(--fx-ease-standard), box-shadow var(--fx-motion-fast) var(--fx-ease-standard), scale var(--fx-motion-instant) var(--fx-ease-standard);\n  }\n  .fx-gridlist__item:hover { border-color: var(--fx-border-color-strong); box-shadow: var(--fx-shadow-sm); }\n  .fx-gridlist__item:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); }\n  .fx-gridlist__item:active { scale: var(--fx-motion-press); }\n  .fx-gridlist__item[aria-selected=\"true\"] { border-color: var(--fx-bg-brand-solid); background: var(--fx-bg-brand-subtle); }\n  .fx-gridlist__item[aria-disabled=\"true\"] { opacity: 0.55; cursor: not-allowed; }\n  \n  .fx-gridlist__check { position: absolute; inset-block-start: var(--fx-space-3); inset-inline-start: var(--fx-space-3); z-index: 1; display: grid; place-items: center; inline-size: var(--fx-size-checkbox); block-size: var(--fx-size-checkbox); box-sizing: border-box; border: var(--fx-border-width-focus) solid var(--fx-border-color-strong); border-radius: var(--fx-radius-circle); background: var(--fx-bg-surface); color: var(--fx-text-on-brand); font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-bold); pointer-events: none; }\n  .fx-gridlist__item[aria-selected=\"true\"] .fx-gridlist__check { border-color: transparent; background: var(--fx-bg-brand-solid); }\n  .fx-gridlist__item[aria-selected=\"true\"] .fx-gridlist__check::before { content: \"✓\"; }\n  .fx-gridlist[data-select=\"none\"] .fx-gridlist__check { display: none; }\n  .fx-gridlist__media { display: grid; place-items: center; aspect-ratio: 4 / 3; overflow: hidden; border-radius: calc(var(--fx-radius-surface) - var(--fx-space-1)); background: var(--fx-bg-muted); color: var(--fx-text-secondary); font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-semibold); letter-spacing: 0.04em; text-transform: uppercase; }\n  .fx-gridlist__media > img { inline-size: 100%; block-size: 100%; object-fit: cover; }\n  .fx-gridlist__body { display: grid; gap: calc(var(--fx-space-1) / 2); min-inline-size: 0; padding-inline: var(--fx-space-1); }\n  .fx-gridlist__title { overflow: hidden; font-size: var(--fx-font-size-sm); font-weight: var(--fx-font-weight-medium); text-overflow: ellipsis; white-space: nowrap; }\n  .fx-gridlist__meta { color: var(--fx-text-secondary); font-size: var(--fx-font-size-xs); font-variant-numeric: tabular-nums; }\n  .fx-gridlist__actions { display: flex; gap: var(--fx-space-1); padding-inline: var(--fx-space-1); }\n  .fx-gridlist__actions > :focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-default); }\n  .fx-gridlist__status { margin: 0; color: var(--fx-text-secondary); font-size: var(--fx-font-size-xs); }\n  .fx-gridlist__status:empty { display: none; }\n  @media (forced-colors: active) { .fx-gridlist__item[aria-selected=\"true\"] { outline: var(--fx-border-width-focus) solid Highlight; } }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<p class=\"fx-gridlist__status\" data-fx-gridlist-status=\"gl1\" aria-live=\"polite\"></p>\n<ul class=\"fx-gridlist\" id=\"gl1\" style=\"inline-size:100%\" data-fx-gridlist data-select=\"multiple\" aria-label=\"Mijoz hujjatlari — Aziz Karimov\">\n  <li class=\"fx-gridlist__item\" data-value=\"shartnoma-2026-045\">\n    <div class=\"fx-gridlist__media\" aria-hidden=\"true\">PDF</div>\n    <div class=\"fx-gridlist__body\"><span class=\"fx-gridlist__title\">Şartnoma №045 — Samarqand Savdo.pdf</span><span class=\"fx-gridlist__meta\">1,2 MB · 17-okt</span></div>\n    <div class=\"fx-gridlist__actions\"><button type=\"button\" class=\"fx-btn\" data-variant=\"ghost\" data-size=\"sm\">Oçiş</button><button type=\"button\" class=\"fx-btn\" data-variant=\"ghost\" data-size=\"sm\">Yuklab oliş</button></div>\n  </li>\n  <li class=\"fx-gridlist__item\" data-value=\"hisobot-q3\" aria-selected=\"true\">\n    <div class=\"fx-gridlist__media\" aria-hidden=\"true\">XLSX</div>\n    <div class=\"fx-gridlist__body\"><span class=\"fx-gridlist__title\">3-çorak hisoboti.xlsx</span><span class=\"fx-gridlist__meta\">840 KB · 15-okt</span></div>\n    <div class=\"fx-gridlist__actions\"><button type=\"button\" class=\"fx-btn\" data-variant=\"ghost\" data-size=\"sm\">Oçiş</button><button type=\"button\" class=\"fx-btn\" data-variant=\"ghost\" data-size=\"sm\">Yuklab oliş</button></div>\n  </li>\n  <li class=\"fx-gridlist__item\" data-value=\"logo\">\n    <div class=\"fx-gridlist__media\" aria-hidden=\"true\">PNG</div>\n    <div class=\"fx-gridlist__body\"><span class=\"fx-gridlist__title\">Logo — yangi variant.png</span><span class=\"fx-gridlist__meta\">312 KB · 14-okt</span></div>\n    <div class=\"fx-gridlist__actions\"><button type=\"button\" class=\"fx-btn\" data-variant=\"ghost\" data-size=\"sm\">Oçiş</button><button type=\"button\" class=\"fx-btn\" data-variant=\"ghost\" data-size=\"sm\">Yuklab oliş</button></div>\n  </li>\n  <li class=\"fx-gridlist__item\" data-value=\"taklif\">\n    <div class=\"fx-gridlist__media\" aria-hidden=\"true\">DOCX</div>\n    <div class=\"fx-gridlist__body\"><span class=\"fx-gridlist__title\">Tijoriy taklif — Tong Maktabi.docx</span><span class=\"fx-gridlist__meta\">96 KB · 12-okt</span></div>\n    <div class=\"fx-gridlist__actions\"><button type=\"button\" class=\"fx-btn\" data-variant=\"ghost\" data-size=\"sm\">Oçiş</button><button type=\"button\" class=\"fx-btn\" data-variant=\"ghost\" data-size=\"sm\">Yuklab oliş</button></div>\n  </li>\n  <li class=\"fx-gridlist__item\" data-value=\"prays\">\n    <div class=\"fx-gridlist__media\" aria-hidden=\"true\">PDF</div>\n    <div class=\"fx-gridlist__body\"><span class=\"fx-gridlist__title\">Prays-list, oktyabr.pdf</span><span class=\"fx-gridlist__meta\">2,4 MB · 10-okt</span></div>\n    <div class=\"fx-gridlist__actions\"><button type=\"button\" class=\"fx-btn\" data-variant=\"ghost\" data-size=\"sm\">Oçiş</button><button type=\"button\" class=\"fx-btn\" data-variant=\"ghost\" data-size=\"sm\">Yuklab oliş</button></div>\n  </li>\n  <li class=\"fx-gridlist__item\" data-value=\"video\">\n    <div class=\"fx-gridlist__media\" aria-hidden=\"true\">MP4</div>\n    <div class=\"fx-gridlist__body\"><span class=\"fx-gridlist__title\">Mahsulot taqdimoti.mp4</span><span class=\"fx-gridlist__meta\">48 MB · 2-okt</span></div>\n    <div class=\"fx-gridlist__actions\"><button type=\"button\" class=\"fx-btn\" data-variant=\"ghost\" data-size=\"sm\">Oçiş</button><button type=\"button\" class=\"fx-btn\" data-variant=\"ghost\" data-size=\"sm\">Yuklab oliş</button></div>\n  </li>\n</ul>\n<ul class=\"fx-gridlist\" data-fx-gridlist data-select=\"single\" data-size=\"sm\" aria-label=\"Taklif şabloni\" style=\"margin-block-start:var(--fx-space-6)\">\n  <li class=\"fx-gridlist__item\" data-value=\"oddiy\"><div class=\"fx-gridlist__media\" aria-hidden=\"true\">Aa</div><div class=\"fx-gridlist__body\"><span class=\"fx-gridlist__title\">Oddiy</span><span class=\"fx-gridlist__meta\">1 sahifa</span></div></li>\n  <li class=\"fx-gridlist__item\" data-value=\"jadval\" aria-selected=\"true\"><div class=\"fx-gridlist__media\" aria-hidden=\"true\">▦</div><div class=\"fx-gridlist__body\"><span class=\"fx-gridlist__title\">Narxlar jadvali</span><span class=\"fx-gridlist__meta\">2 sahifa</span></div></li>\n  <li class=\"fx-gridlist__item\" data-value=\"taqdimot\"><div class=\"fx-gridlist__media\" aria-hidden=\"true\">▶</div><div class=\"fx-gridlist__body\"><span class=\"fx-gridlist__title\">Taqdimot</span><span class=\"fx-gridlist__meta\">8 slayd</span></div></li>\n  <li class=\"fx-gridlist__item\" data-value=\"shartnoma\" aria-disabled=\"true\"><div class=\"fx-gridlist__media\" aria-hidden=\"true\">§</div><div class=\"fx-gridlist__body\"><span class=\"fx-gridlist__title\">Şartnoma</span><span class=\"fx-gridlist__meta\">Pro tarifda</span></div></li>\n</ul>",
+    "dont": [
+      "Har kartaga 3 tadan köp amal qöymang — qolganini «…» menyusiga.",
+      "Kartani faqat rang bilan tanlangan qilmang — ✓ belgisi va «N ta tanlandi» matni bor.",
+      "Jadvalga xos ma'lumotni (köp ustun, saralaş) kartaga solmang — datagrid yoki table."
+    ],
+    "a11y": "role=\"grid\" (köp tanlovda aria-multiselectable), har karta role=\"row\" + aria-selected + aria-label (nom, hajm), içi bitta role=\"gridcell\". Bitta Tab bekati (roving tabindex); karta içidagi tugmalar tabindex=-1 — Enter bilan kiriladi (APG grid: navigatsiya → interaksiya rejimi).",
+    "qisqa": "Fayl va şablonlarni karta körinişida joylaydi. Klaviatura bilan tanlaş va oçiş mumkin.",
+    "category": "data",
+    "layer": "compound",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Fayl menejeri, media galereya, hujjatlar papkasi.",
+      "Rasmli şablon yoki mahsulot tanlaş."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Köp ustunli ma'lumot",
+        "use": "datagrid"
+      },
+      {
+        "text": "Faqat körsatiladigan kartalar (tanlovsiz)",
+        "use": "card"
+      },
+      {
+        "text": "Rasm köriş (kattalaştiriş)",
+        "use": "lightbox"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-gridlist",
+        "required": true
+      },
+      {
+        "part": "item",
+        "selector": ".fx-gridlist__item",
+        "required": true
+      },
+      {
+        "part": "check",
+        "selector": ".fx-gridlist__check"
+      },
+      {
+        "part": "media",
+        "selector": ".fx-gridlist__media"
+      },
+      {
+        "part": "body",
+        "selector": ".fx-gridlist__body"
+      },
+      {
+        "part": "title",
+        "selector": ".fx-gridlist__title",
+        "required": true
+      },
+      {
+        "part": "meta",
+        "selector": ".fx-gridlist__meta"
+      },
+      {
+        "part": "actions",
+        "selector": ".fx-gridlist__actions"
+      },
+      {
+        "part": "status",
+        "selector": ".fx-gridlist__status"
+      }
+    ],
+    "options": {
+      "select": {
+        "attr": "data-select",
+        "default": "multiple",
+        "values": [
+          {
+            "value": "multiple"
+          },
+          {
+            "value": "single",
+            "selector": ".fx-gridlist__item[aria-selected=\"true\"]"
+          },
+          {
+            "value": "none"
+          }
+        ]
+      },
+      "size": {
+        "attr": "data-size",
+        "default": "md",
+        "values": [
+          {
+            "value": "xs"
+          },
+          {
+            "value": "sm"
+          },
+          {
+            "value": "md"
+          },
+          {
+            "value": "lg"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "selected",
+        "trigger": "attribute",
+        "selector": "[aria-selected=\"true\"]"
+      },
+      {
+        "name": "focus",
+        "trigger": "interaction",
+        "selector": ":focus-visible"
+      },
+      {
+        "name": "disabled",
+        "trigger": "attribute",
+        "selector": "[aria-disabled=\"true\"]"
+      }
+    ],
+    "accessibility": {
+      "apg": "grid",
+      "role": "grid",
+      "keyboard": [
+        {
+          "keys": "← → ↑ ↓",
+          "action": "Qöşni karta (joylaşuv böyiça)"
+        },
+        {
+          "keys": "Home / End",
+          "action": "Birinçi / oxirgi karta"
+        },
+        {
+          "keys": "Boʻshliq",
+          "action": "Tanlaş / bekor qiliş"
+        },
+        {
+          "keys": "Shift + strelka",
+          "action": "Tanlovni kengaytiriş (köp tanlov)"
+        },
+        {
+          "keys": "Ctrl+A",
+          "action": "Hammasini tanlaş"
+        },
+        {
+          "keys": "Esc",
+          "action": "Tanlovni tozalaş; amallardan kartaga qaytiş"
+        },
+        {
+          "keys": "Enter",
+          "action": "Karta amallariga kiriş (yöq bölsa — oçiş)"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-brand-solid",
+      "--fx-bg-brand-subtle",
+      "--fx-bg-muted",
+      "--fx-bg-surface",
+      "--fx-border-color-focus",
+      "--fx-border-color-strong",
+      "--fx-border-color-surface",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-ease-standard",
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-font-weight-bold",
+      "--fx-font-weight-medium",
+      "--fx-font-weight-regular",
+      "--fx-font-weight-semibold",
+      "--fx-line-height-tight",
+      "--fx-motion-fast",
+      "--fx-motion-instant",
+      "--fx-motion-press",
+      "--fx-radius-circle",
+      "--fx-radius-surface",
+      "--fx-shadow-sm",
+      "--fx-size-checkbox",
+      "--fx-space-1",
+      "--fx-space-12",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-text-on-brand",
+      "--fx-text-primary",
+      "--fx-text-secondary"
+    ],
+    "since": "0.29.0",
+    "updated": "0.198.0",
+    "changes": [
+      {
+        "version": "0.198.0",
+        "date": "2026-11-19",
+        "items": [
+          {
+            "type": "new",
+            "text": "Ixçam ölçam (data-size=\"xs\"): ikon va belgi galereyasi uçun — telefonda 4–5, keng ekranda 12+ ustun, media kvadrat, nomi kiçik va markazda."
+          }
+        ]
+      },
+      {
+        "version": "0.29.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "new",
+            "text": "Kartalar töri (4.138): fayl menejeri va galereya uçun — ← ↑ → ↓ joylaşuv böyiça, tanlaş (Böşliq, Shift, Ctrl+A), karta amallariga Enter bilan kiriş."
+          }
+        ]
+      }
+    ]
+  }
+}

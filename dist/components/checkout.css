@@ -1,0 +1,45 @@
+@layer fx.components {
+  
+  .fx-checkout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, calc(var(--fx-space-12) * 8)); gap: var(--fx-space-8); align-items: start; color: var(--fx-text-primary); }
+  .fx-checkout__main { display: grid; gap: var(--fx-space-8); min-inline-size: 0; transition: opacity var(--fx-motion-fast) var(--fx-ease-standard); }
+  .fx-checkout__section { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--fx-space-4); margin: 0; padding: 0; border: 0; min-inline-size: 0; }
+  
+  .fx-checkout__title { float: inline-start; inline-size: 100%; display: flex; align-items: center; gap: var(--fx-space-3); margin: 0; padding: 0; font-size: var(--fx-font-size-lg); font-weight: var(--fx-font-weight-semibold); }
+  .fx-checkout__step { display: grid; place-items: center; inline-size: var(--fx-control-h-sm); block-size: var(--fx-control-h-sm); border-radius: var(--fx-radius-circle); background: var(--fx-text-primary); color: var(--fx-bg-page); font-size: var(--fx-font-size-sm); font-variant-numeric: tabular-nums; }
+  .fx-checkout__row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--fx-space-12) * 4)), 1fr)); gap: var(--fx-space-4); }
+  .fx-checkout__options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--fx-space-12) * 4.5)), 1fr)); gap: var(--fx-space-3); }
+  
+  .fx-checkout__option { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--fx-space-1) var(--fx-space-3); align-items: start; padding: var(--fx-space-4); border: var(--fx-border-width-default) solid var(--fx-border-color-default); border-radius: var(--fx-radius-control); background: var(--fx-bg-surface); cursor: pointer; transition: border-color var(--fx-motion-fast) var(--fx-ease-standard), background-color var(--fx-motion-fast) var(--fx-ease-standard); }
+  .fx-checkout__option:hover { border-color: var(--fx-border-color-strong); }
+  .fx-checkout__option:has(:checked) { border-color: var(--fx-text-primary); outline: var(--fx-border-width-default) solid var(--fx-text-primary); outline-offset: calc(var(--fx-border-width-default) * -2); }
+  .fx-checkout__option:has(:focus-visible) { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); }
+  .fx-checkout__option-name { font-weight: var(--fx-font-weight-medium); }
+  .fx-checkout__option-desc { grid-column: 2 / -1; color: var(--fx-text-secondary); font-size: var(--fx-font-size-xs); }
+  .fx-checkout__option-price { font-size: var(--fx-font-size-sm); font-weight: var(--fx-font-weight-medium); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  
+  .fx-checkout__card { display: grid; gap: var(--fx-space-4); padding: var(--fx-space-4); border-radius: var(--fx-radius-control); background: var(--fx-bg-subtle); }
+  .fx-checkout__section:not(:has([data-pay="card"]:checked)) .fx-checkout__card { display: none; }
+  
+  .fx-checkout__summary { position: sticky; inset-block-start: var(--fx-space-4); display: grid; gap: var(--fx-space-4); padding: var(--fx-space-5); border: var(--fx-border-width-default) solid var(--fx-border-color-surface); border-radius: var(--fx-radius-surface); background: var(--fx-bg-surface); }
+  .fx-checkout__summary-title { margin: 0; font-size: var(--fx-font-size-md); font-weight: var(--fx-font-weight-semibold); }
+  .fx-checkout__items { display: grid; gap: var(--fx-space-3); margin: 0; padding: 0; list-style: none; }
+  .fx-checkout__item { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--fx-space-3); align-items: center; font-size: var(--fx-font-size-sm); }
+  .fx-checkout__thumb { position: relative; display: grid; place-items: center; inline-size: var(--fx-control-h-lg); block-size: var(--fx-control-h-lg); border-radius: var(--fx-radius-control); background: var(--fx-bg-muted); color: var(--fx-text-tertiary); }
+  .fx-checkout__thumb > svg { inline-size: var(--fx-size-icon-md); block-size: var(--fx-size-icon-md); }
+  .fx-checkout__qty { position: absolute; inset-block-start: calc(var(--fx-space-1) * -1.5); inset-inline-end: calc(var(--fx-space-1) * -1.5); display: grid; place-items: center; min-inline-size: var(--fx-space-5); block-size: var(--fx-space-5); padding-inline: var(--fx-space-1); box-sizing: border-box; border-radius: var(--fx-radius-circle); background: var(--fx-text-secondary); color: var(--fx-bg-page); font-size: var(--fx-font-size-xs); font-variant-numeric: tabular-nums; line-height: 1; }
+  .fx-checkout__name { display: grid; min-inline-size: 0; }
+  .fx-checkout__meta { color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); }
+  .fx-checkout__price { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .fx-checkout__totals { display: grid; gap: var(--fx-space-2); margin: 0; padding-block-start: var(--fx-space-4); border-block-start: var(--fx-border-width-default) solid var(--fx-border-color-default); font-size: var(--fx-font-size-sm); }
+  .fx-checkout__totals > div { display: flex; justify-content: space-between; gap: var(--fx-space-3); }
+  .fx-checkout__totals dt { color: var(--fx-text-secondary); }
+  .fx-checkout__totals dd { margin: 0; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .fx-checkout__totals > [data-type="discount"] dd { color: var(--fx-fg-success); }
+  .fx-checkout__totals > [data-type="total"] { padding-block-start: var(--fx-space-2); border-block-start: var(--fx-border-width-default) solid var(--fx-border-color-default); font-size: var(--fx-font-size-md); font-weight: var(--fx-font-weight-semibold); }
+  .fx-checkout__totals > [data-type="total"] dt { color: var(--fx-text-primary); }
+  .fx-checkout__secure { display: flex; align-items: center; justify-content: center; gap: var(--fx-space-2); margin: 0; color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); text-align: center; }
+  .fx-checkout__secure > svg { inline-size: var(--fx-size-icon-sm); block-size: var(--fx-size-icon-sm); }
+  
+  .fx-checkout[data-state="submitting"] .fx-checkout__main { opacity: 0.55; pointer-events: none; }
+  @media (max-width: 839.98px) { .fx-checkout { grid-template-columns: minmax(0, 1fr); } .fx-checkout__summary { position: static; order: -1; } }
+}

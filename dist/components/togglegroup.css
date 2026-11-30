@@ -1,0 +1,21 @@
+@layer fx.components {
+  
+  .fx-togglegroup { --_h: var(--fx-control-h-md); display: inline-flex; border: var(--fx-border-width-default) solid var(--fx-border-color-default); border-radius: calc(var(--fx-knob-pill) * var(--_h) / 2 + (1 - var(--fx-knob-pill)) * var(--fx-radius-control)); background: var(--fx-bg-surface); overflow: hidden; }
+  .fx-togglegroup__item { position: relative; display: inline-grid; place-items: center; grid-auto-flow: column; gap: var(--fx-space-2); block-size: calc(var(--_h) - var(--fx-border-width-default) * 2); min-inline-size: calc(var(--_h) - var(--fx-border-width-default) * 2); padding-inline: var(--fx-space-3); margin: 0; border: 0; background: transparent; color: var(--fx-text-secondary); font: inherit; font-size: var(--fx-font-size-sm); font-weight: var(--fx-font-weight-medium); white-space: nowrap; cursor: pointer; transition: background-color var(--fx-motion-fast) var(--fx-ease-standard), color var(--fx-motion-fast) var(--fx-ease-standard), scale var(--fx-motion-instant) var(--fx-ease-standard); }
+  
+  .fx-togglegroup__item:not(:has(> svg:only-child)) { min-inline-size: calc(var(--_h) * 1.3); }
+  .fx-togglegroup__item + .fx-togglegroup__item { border-inline-start: var(--fx-border-width-default) solid var(--fx-border-color-default); }
+  .fx-togglegroup__item > svg { inline-size: var(--fx-size-icon-md); block-size: var(--fx-size-icon-md); }
+  
+  .fx-togglegroup__item > svg:only-child { inline-size: max(var(--fx-size-icon-md), calc(var(--_h) * 0.5)); block-size: max(var(--fx-size-icon-md), calc(var(--_h) * 0.5)); }
+  .fx-togglegroup__item > input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+  .fx-togglegroup__item:hover { background: var(--fx-bg-subtle); color: var(--fx-text-primary); }
+  .fx-togglegroup__item:is([aria-pressed="true"], :has(> input:checked)) { background: var(--fx-text-primary); color: var(--fx-bg-page); }
+  .fx-togglegroup__item:active { scale: var(--fx-motion-press); }
+  .fx-togglegroup__item:is(:focus-visible, :has(> input:focus-visible)) { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: calc(var(--fx-border-width-focus) * -1); z-index: 1; }
+  .fx-togglegroup__item:is(:disabled, :has(> input:disabled)) { color: var(--fx-text-disabled); cursor: not-allowed; }
+  .fx-togglegroup[data-size="sm"] { --_h: var(--fx-control-h-sm); }
+  .fx-togglegroup[data-size="lg"] { --_h: var(--fx-control-h-lg); }
+  .fx-togglegroup[data-fill] { display: flex; }
+  .fx-togglegroup[data-fill] > .fx-togglegroup__item { flex: 1; }
+}

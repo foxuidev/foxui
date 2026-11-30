@@ -1,0 +1,128 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tilt",
+  "type": "registry:style",
+  "title": "3D egiliş karta",
+  "description": "Kursorga qarab karta perspektivada egiladi: kursor turgan tomon pastga botadi, içidagi [data-depth] qismlar (1, 2, 3) turli masofaga oldinga çiqadi — qatlamli çuqurlik hissi. data-fx-tilt=\"glare\" — kursor ortidan yumşoq yaltiraş; data-max — eng katta burçak (standart 10°). Çiqişda karta prujina bilan tekislanadi. Faqat siçqonçada işlaydi: barmoq va klaviaturada karta tekis, hamma kontent öz joyida. Harakat kamaytirilsa, calm yoki none rejimda egilmaydi.",
+  "files": [
+    {
+      "path": "foxui/tilt.css",
+      "type": "registry:file",
+      "target": "foxui/tilt.css",
+      "content": "@layer fx.components {\n  \n  [data-fx-tilt] {\n    --fx-tilt-x: 0deg;\n    --fx-tilt-y: 0deg;\n    --fx-tilt-gx: 50%;\n    --fx-tilt-gy: 50%;\n    --_lift: 0;\n    --_persp: calc(var(--fx-space-12) * 20);\n    transform: perspective(var(--_persp)) rotateX(var(--fx-tilt-x)) rotateY(var(--fx-tilt-y));\n    transform-style: preserve-3d;\n    transition: transform var(--fx-motion-slower) var(--fx-ease-spring), box-shadow var(--fx-motion-base) var(--fx-ease-standard);\n    will-change: transform;\n  }\n  [data-fx-tilt][data-tilting] { --_lift: 1; transition: transform var(--fx-motion-fast) var(--fx-ease-standard), box-shadow var(--fx-motion-base) var(--fx-ease-standard); box-shadow: var(--fx-shadow-lg); }\n  \n  [data-fx-tilt] [data-depth] { transform: translateZ(calc(var(--fx-space-4) * var(--_lift))); transition: transform var(--fx-motion-slow) var(--fx-ease-spring); }\n  [data-fx-tilt] [data-depth=\"2\"] { transform: translateZ(calc(var(--fx-space-8) * var(--_lift))); }\n  [data-fx-tilt] [data-depth=\"3\"] { transform: translateZ(calc(var(--fx-space-12) * var(--_lift))); }\n  \n  [data-fx-tilt=\"glare\"] { position: relative; isolation: isolate; }\n  [data-fx-tilt=\"glare\"]::after {\n    content: \"\";\n    position: absolute;\n    inset: 0;\n    z-index: 1;\n    border-radius: inherit;\n    background: radial-gradient(circle at var(--fx-tilt-gx) var(--fx-tilt-gy), color-mix(in oklab, var(--fx-bg-static-light) 55%, transparent), transparent 60%);\n    mix-blend-mode: soft-light;\n    opacity: 0;\n    pointer-events: none;\n    transition: opacity var(--fx-motion-base) var(--fx-ease-standard);\n  }\n  [data-fx-tilt=\"glare\"][data-tilting]::after { opacity: 1; }\n  @media (forced-colors: active) { [data-fx-tilt] { transform: none; } [data-fx-tilt=\"glare\"]::after { display: none; } }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div style=\"display:flex;flex-wrap:wrap;gap:var(--fx-space-6);padding:var(--fx-space-6);box-sizing:border-box;max-inline-size:100%\">\n  <article class=\"fx-card\" data-fx-tilt style=\"inline-size:18rem\">\n    <span class=\"fx-badge\" data-tone=\"brand\" data-depth style=\"justify-self:start\">Yangi</span>\n    <h3 class=\"fx-card__title\" data-depth=\"2\">FoxUI Pro</h3>\n    <p class=\"fx-card__text\" data-depth>212 komponent, 8 mavzu va MCP orqali AI agent — bitta obunada.</p>\n    <div data-depth=\"3\" style=\"block-size:8rem;border-radius:var(--fx-radius-control);background:linear-gradient(135deg, var(--fx-bg-category-blue), var(--fx-bg-category-purple))\"></div>\n    <a class=\"fx-btn\" data-variant=\"primary\" href=\"#\" data-depth=\"2\" style=\"justify-self:start\">Batafsil</a>\n  </article>\n  <article class=\"fx-card\" data-fx-tilt=\"glare\" data-max=\"14\" style=\"inline-size:18rem;background:linear-gradient(160deg, var(--fx-bg-category-coral), var(--fx-bg-category-pink));color:var(--fx-text-on-category)\">\n    <p class=\"fx-card__text\" data-depth style=\"color:inherit\">Sovğa kartasi</p>\n    <h3 class=\"fx-card__title\" data-depth=\"3\" style=\"font-size:var(--fx-font-size-display-sm);color:inherit\">500 000 söm</h3>\n    <p class=\"fx-card__text\" data-depth=\"2\" style=\"color:inherit\">Boğ kafe · 2026-yil oxirigaça</p>\n  </article>\n</div>",
+    "dont": [
+      "Matni köp kartaga qöymang — egilganda öqiş qiyin; mahsulot, sovğa yoki tarif kartasi uçun.",
+      "Bir törda hamma kartani egiluvçi qilmang — bitta-ikkita urğu.",
+      "data-max'ni 15° dan oşirmang — boş aylanadi."
+    ],
+    "a11y": "Faqat bezak: DOM, fokus tartibi va matn özgarmaydi; karta içidagi havola va tugmalar odatdagidek bosiladi. Barmoq, qalam va klaviaturada egiliş yöq. prefers-reduced-motion, data-fx-motion=\"calm\" va \"none\"da öçiq; forced-colors'da tekis.",
+    "qisqa": "Kursor siljiganda karta egiladi. Içidagi qismlar turli masofaga siljib, çuqurlik beradi.",
+    "category": "display",
+    "layer": "primitive",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Landing sahifadagi mahsulot yoki tarif kartasi — «qölga olib köriş» hissi.",
+      "Sovğa kartasi, sertifikat, çipta körinişi."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Oddiy ma'lumot kartasi",
+        "use": "card"
+      },
+      {
+        "text": "Kursor nuri (egilişsiz)",
+        "use": "effects"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": "[data-fx-tilt]",
+        "required": true
+      },
+      {
+        "part": "layer",
+        "selector": "[data-depth]"
+      }
+    ],
+    "options": {
+      "tilt": {
+        "attr": "data-fx-tilt",
+        "default": "plain",
+        "values": [
+          {
+            "value": "plain",
+            "note": "faqat egiliş (atribut qiymatsiz)"
+          },
+          {
+            "value": "glare",
+            "note": "+ yaltiraş"
+          }
+        ]
+      },
+      "depth": {
+        "attr": "data-depth",
+        "default": "1",
+        "selector": "[data-depth]",
+        "values": [
+          {
+            "value": "1"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "3"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "tilting",
+        "trigger": "attribute",
+        "selector": "[data-tilting]"
+      }
+    ],
+    "accessibility": {
+      "keyboard": []
+    },
+    "tokens": [
+      "--fx-bg-static-light",
+      "--fx-ease-spring",
+      "--fx-ease-standard",
+      "--fx-motion-base",
+      "--fx-motion-fast",
+      "--fx-motion-slow",
+      "--fx-motion-slower",
+      "--fx-shadow-lg",
+      "--fx-space-12",
+      "--fx-space-4",
+      "--fx-space-8",
+      "--fx-tilt-gx",
+      "--fx-tilt-gy",
+      "--fx-tilt-x",
+      "--fx-tilt-y"
+    ],
+    "since": "0.29.0",
+    "updated": "0.29.0",
+    "changes": [
+      {
+        "version": "0.29.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "new",
+            "text": "3D egiliş karta (4.53): kursorga qarab perspektivada egiliş, [data-depth] qatlamlari oldinga çiqadi, data-fx-tilt=\"glare\" — kursor ortidan yaltiraş; faqat siçqonçada."
+          }
+        ]
+      }
+    ]
+  }
+}

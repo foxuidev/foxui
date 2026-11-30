@@ -1,0 +1,123 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "trust",
+  "type": "registry:style",
+  "title": "Işonç tamğalari",
+  "description": "Marketplace sotuvçisining işonç zinapoyasi: telefon tasdiqlangan, video tasdiq, soliq ma'lumoti, «Işonçli», «Birinçi qöl», «Tasdiqlangan dökon». Uç körinişi: odatiy (ikon + yozuv), ixçam data-variant=\"icon\" (faqat ikon, yozuv ekran öqiydiganga, izoh title'da) va izohli data-variant=\"detail\" (nima tekşirilgani bilan).",
+  "files": [
+    {
+      "path": "foxui/trust.css",
+      "type": "registry:file",
+      "target": "foxui/trust.css",
+      "content": "@layer fx.components {\n  \n  .fx-trust { display: flex; flex-wrap: wrap; gap: var(--fx-space-2); margin: 0; padding: 0; list-style: none; }\n  .fx-trust__item { display: inline-flex; align-items: center; gap: var(--fx-space-1); min-block-size: var(--fx-space-6); padding: var(--fx-space-1) var(--fx-space-2); border-radius: var(--fx-radius-badge); background: var(--fx-bg-muted); color: var(--fx-text-secondary); font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-medium); line-height: var(--fx-line-height-snug); }\n  .fx-trust__item > svg { flex: none; inline-size: var(--fx-size-icon-sm); block-size: var(--fx-size-icon-sm); }\n  .fx-trust__item[data-tone=\"success\"] { background: var(--fx-bg-success-subtle); color: var(--fx-fg-success); }\n  .fx-trust__item[data-tone=\"info\"] { background: var(--fx-bg-info-subtle); color: var(--fx-fg-info); }\n  .fx-trust__item[data-tone=\"brand\"] { background: var(--fx-bg-brand-subtle); color: var(--fx-text-brand); }\n  .fx-trust__izoh { display: none; }\n  \n  .fx-trust[data-variant=\"icon\"] { gap: var(--fx-space-1); }\n  .fx-trust[data-variant=\"icon\"] .fx-trust__item { inline-size: var(--fx-space-6); padding: 0; justify-content: center; border-radius: var(--fx-radius-circle); }\n  .fx-trust[data-variant=\"icon\"] .fx-trust__t { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }\n  \n  .fx-trust[data-variant=\"detail\"] { display: grid; gap: var(--fx-space-2); }\n  .fx-trust[data-variant=\"detail\"] .fx-trust__item { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; column-gap: var(--fx-space-3); padding: var(--fx-space-3); border-radius: var(--fx-radius-control); font-size: var(--fx-font-size-sm); }\n  .fx-trust[data-variant=\"detail\"] .fx-trust__item > svg { inline-size: var(--fx-size-icon-md); block-size: var(--fx-size-icon-md); }\n  .fx-trust[data-variant=\"detail\"] .fx-trust__izoh { display: block; grid-column: 2; color: var(--fx-text-secondary); font-weight: var(--fx-font-weight-regular); }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<ul class=\"fx-trust\" aria-label=\"Işonç belgilari\"><li class=\"fx-trust__item\" data-tone=\"success\" title=\"SMS kod bilan tasdiqlangan\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-phone\"/></svg><span class=\"fx-trust__t\">Telefon tasdiqlangan</span><span class=\"fx-trust__izoh\">SMS kod bilan tasdiqlangan</span></li><li class=\"fx-trust__item\" data-tone=\"success\" title=\"Dökon video orqali körsatilgan\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-video-camera\"/></svg><span class=\"fx-trust__t\">Video tasdiq</span><span class=\"fx-trust__izoh\">Dökon video orqali körsatilgan</span></li><li class=\"fx-trust__item\" data-tone=\"info\" title=\"STIR va guvohnoma tekşirilgan\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-receipt\"/></svg><span class=\"fx-trust__t\">Soliq ma'lumoti</span><span class=\"fx-trust__izoh\">STIR va guvohnoma tekşirilgan</span></li><li class=\"fx-trust__item\" data-tone=\"brand\" title=\"6 oydan beri şikoyatsiz\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-shield-check\"/></svg><span class=\"fx-trust__t\">Işonçli</span><span class=\"fx-trust__izoh\">6 oydan beri şikoyatsiz</span></li><li class=\"fx-trust__item\" title=\"Işlab çiqaruvçi yoki rasmiy diler\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-hand-palm\"/></svg><span class=\"fx-trust__t\">Birinçi qöl</span><span class=\"fx-trust__izoh\">Işlab çiqaruvçi yoki rasmiy diler</span></li><li class=\"fx-trust__item\" data-tone=\"brand\" title=\"Barça tekşiruvlardan ötgan\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-seal-check-fill\"/></svg><span class=\"fx-trust__t\">Tasdiqlangan dökon</span><span class=\"fx-trust__izoh\">Barça tekşiruvlardan ötgan</span></li></ul>\n<ul class=\"fx-trust\" data-variant=\"icon\" aria-label=\"Işonç belgilari\"><li class=\"fx-trust__item\" data-tone=\"success\" title=\"SMS kod bilan tasdiqlangan\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-phone\"/></svg><span class=\"fx-trust__t\">Telefon tasdiqlangan</span><span class=\"fx-trust__izoh\">SMS kod bilan tasdiqlangan</span></li><li class=\"fx-trust__item\" data-tone=\"success\" title=\"Dökon video orqali körsatilgan\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-video-camera\"/></svg><span class=\"fx-trust__t\">Video tasdiq</span><span class=\"fx-trust__izoh\">Dökon video orqali körsatilgan</span></li><li class=\"fx-trust__item\" data-tone=\"info\" title=\"STIR va guvohnoma tekşirilgan\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-receipt\"/></svg><span class=\"fx-trust__t\">Soliq ma'lumoti</span><span class=\"fx-trust__izoh\">STIR va guvohnoma tekşirilgan</span></li><li class=\"fx-trust__item\" data-tone=\"brand\" title=\"6 oydan beri şikoyatsiz\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-shield-check\"/></svg><span class=\"fx-trust__t\">Işonçli</span><span class=\"fx-trust__izoh\">6 oydan beri şikoyatsiz</span></li><li class=\"fx-trust__item\" title=\"Işlab çiqaruvçi yoki rasmiy diler\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-hand-palm\"/></svg><span class=\"fx-trust__t\">Birinçi qöl</span><span class=\"fx-trust__izoh\">Işlab çiqaruvçi yoki rasmiy diler</span></li><li class=\"fx-trust__item\" data-tone=\"brand\" title=\"Barça tekşiruvlardan ötgan\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-seal-check-fill\"/></svg><span class=\"fx-trust__t\">Tasdiqlangan dökon</span><span class=\"fx-trust__izoh\">Barça tekşiruvlardan ötgan</span></li></ul>\n<ul class=\"fx-trust\" data-variant=\"detail\" aria-label=\"Işonç belgilari\" style=\"max-inline-size:26rem\"><li class=\"fx-trust__item\" data-tone=\"success\" title=\"SMS kod bilan tasdiqlangan\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-phone\"/></svg><span class=\"fx-trust__t\">Telefon tasdiqlangan</span><span class=\"fx-trust__izoh\">SMS kod bilan tasdiqlangan</span></li><li class=\"fx-trust__item\" data-tone=\"success\" title=\"Dökon video orqali körsatilgan\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-video-camera\"/></svg><span class=\"fx-trust__t\">Video tasdiq</span><span class=\"fx-trust__izoh\">Dökon video orqali körsatilgan</span></li><li class=\"fx-trust__item\" data-tone=\"info\" title=\"STIR va guvohnoma tekşirilgan\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-receipt\"/></svg><span class=\"fx-trust__t\">Soliq ma'lumoti</span><span class=\"fx-trust__izoh\">STIR va guvohnoma tekşirilgan</span></li><li class=\"fx-trust__item\" data-tone=\"brand\" title=\"6 oydan beri şikoyatsiz\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-shield-check\"/></svg><span class=\"fx-trust__t\">Işonçli</span><span class=\"fx-trust__izoh\">6 oydan beri şikoyatsiz</span></li><li class=\"fx-trust__item\" title=\"Işlab çiqaruvçi yoki rasmiy diler\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-hand-palm\"/></svg><span class=\"fx-trust__t\">Birinçi qöl</span><span class=\"fx-trust__izoh\">Işlab çiqaruvçi yoki rasmiy diler</span></li><li class=\"fx-trust__item\" data-tone=\"brand\" title=\"Barça tekşiruvlardan ötgan\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-seal-check-fill\"/></svg><span class=\"fx-trust__t\">Tasdiqlangan dökon</span><span class=\"fx-trust__izoh\">Barça tekşiruvlardan ötgan</span></li></ul>",
+    "dont": [
+      "Tamğani faqat rang bilan bildirmang — har birida ikon va yozuv bor (ixçamda yozuv ekran öqiydiganga).",
+      "Tekşirilmagan narsaga tamğa bermang — har tamğa ortida tekşiruv bölişi kerak (izohda yoziladi).",
+      "Kartada 3 tadan köp tamğa — ixçam variantni işlating."
+    ],
+    "a11y": "Röyxat — <ul aria-label>, har tamğa matni ekran öqiydiganga (ixçamda ham). Izoh title'da va detail variantida matn bölib.",
+    "qisqa": "Dökon yoki sotuvçi haqida qaysi ma'lumotlar tasdiqlanganini tamğa bilan körsatadi.",
+    "category": "display",
+    "layer": "molecule",
+    "implementation": "css",
+    "whenToUse": [
+      "Dökon sahifasi, taklif kartasi va mahsulot kartasidagi sotuvçi işonç belgilari."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Holat yoki son belgisi",
+        "use": "badge"
+      },
+      {
+        "text": "Mahsulot belgisi (çegirma, yangi)",
+        "use": "product"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-trust",
+        "required": true
+      },
+      {
+        "part": "item",
+        "selector": ".fx-trust__item",
+        "required": true
+      },
+      {
+        "part": "label",
+        "selector": ".fx-trust__t",
+        "required": true
+      },
+      {
+        "part": "note",
+        "selector": ".fx-trust__izoh"
+      }
+    ],
+    "options": {
+      "variant": {
+        "attr": "data-variant",
+        "default": "label",
+        "values": [
+          {
+            "value": "icon",
+            "note": "Faqat ikon"
+          },
+          {
+            "value": "detail",
+            "note": "Ikon, yozuv va izoh"
+          }
+        ]
+      }
+    },
+    "states": [],
+    "accessibility": {
+      "role": "list",
+      "keyboard": []
+    },
+    "tokens": [
+      "--fx-bg-brand-subtle",
+      "--fx-bg-info-subtle",
+      "--fx-bg-muted",
+      "--fx-bg-success-subtle",
+      "--fx-fg-info",
+      "--fx-fg-success",
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-font-weight-medium",
+      "--fx-font-weight-regular",
+      "--fx-line-height-snug",
+      "--fx-radius-badge",
+      "--fx-radius-circle",
+      "--fx-radius-control",
+      "--fx-size-icon-md",
+      "--fx-size-icon-sm",
+      "--fx-space-1",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-6",
+      "--fx-text-brand",
+      "--fx-text-secondary"
+    ],
+    "since": "0.115.0",
+    "updated": "0.115.0",
+    "changes": [
+      {
+        "version": "0.115.0",
+        "date": "2026-10-31",
+        "items": [
+          {
+            "type": "new",
+            "text": "fx-trust — sotuvçi işonç tamğalari (telefon, video, soliq, işonçli, birinçi qöl, tasdiqlangan): ikon + yozuv, data-variant=\"icon\" (ixçam, yozuv ekran öqiydiganga) va \"detail\" (izoh bilan). Rang yolğiz belgi emas — har birida yozuv bor."
+          }
+        ]
+      }
+    ]
+  }
+}

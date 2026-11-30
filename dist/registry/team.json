@@ -1,0 +1,240 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "team",
+  "type": "registry:style",
+  "title": "Jamoa bölimi",
+  "description": "Marketing saytining «Jamoa» sahifasi yoki bölimi (4.177): sarlavha bloki, a'zolar töri — rasm (yoki pastel fonda boş harflar), ism, lavozim, qisqa bio va ijtimoiy havolalar — hamda oxirida «Bizga qöşiling» kartasi (karyera sahifasiga). Rasm hover'da biroz kattalaşib rangga kiradi. data-layout: grid (standart — katta kartalar) yoki compact (doira rasm, markazda — 10+ kişilik jamoa yoki maslahat kengaşi uçun).",
+  "files": [
+    {
+      "path": "foxui/team.css",
+      "type": "registry:file",
+      "target": "foxui/team.css",
+      "content": "@layer fx.components {\n  \n  .fx-team { display: grid; gap: var(--fx-space-10); }\n  .fx-team__head { display: grid; justify-items: center; gap: var(--fx-space-3); max-inline-size: calc(var(--fx-dialog-width) * 1.4); margin-inline: auto; text-align: center; }\n  .fx-team__eyebrow { margin: 0; color: var(--fx-text-brand); font-size: var(--fx-font-size-sm); font-weight: var(--fx-font-weight-semibold); }\n  .fx-team__title { margin: 0; font-family: var(--fx-font-family-display); font-size-adjust: var(--fx-font-adjust-display); font-size: var(--fx-font-size-display-sm); font-weight: var(--fx-font-weight-semibold); line-height: var(--fx-line-height-tight); letter-spacing: -0.02em; text-wrap: balance; color: var(--fx-text-primary); }\n  .fx-team__text { margin: 0; color: var(--fx-text-secondary); font-size: var(--fx-font-size-md); text-wrap: pretty; }\n  .fx-team__list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--fx-space-12) * 5)), 1fr)); gap: var(--fx-space-8) var(--fx-space-6); margin: 0; padding: 0; list-style: none; }\n  .fx-team__member { display: grid; align-content: start; gap: var(--fx-space-1); min-inline-size: 0; }\n  .fx-team__photo {\n    display: grid;\n    place-items: center;\n    aspect-ratio: 4 / 5;\n    margin-block-end: var(--fx-space-3);\n    overflow: hidden;\n    border-radius: var(--fx-radius-surface);\n    background: var(--fx-bg-muted);\n    color: var(--fx-text-on-category);\n    font-family: var(--fx-font-family-display);\n    font-size-adjust: var(--fx-font-adjust-display);\n    font-size: var(--fx-font-size-display-md);\n    font-weight: var(--fx-font-weight-semibold);\n  }\n  .fx-team__photo > img { inline-size: 100%; block-size: 100%; object-fit: cover; filter: grayscale(0.2); transition: filter var(--fx-motion-base) var(--fx-ease-standard), scale var(--fx-motion-slow) var(--fx-ease-standard); }\n  .fx-team__member:hover .fx-team__photo > img { filter: none; scale: 1.03; }\n  .fx-team__photo[data-color=\"yellow\"] { background: var(--fx-bg-category-yellow); }\n  .fx-team__photo[data-color=\"pink\"] { background: var(--fx-bg-category-pink); }\n  .fx-team__photo[data-color=\"blue\"] { background: var(--fx-bg-category-blue); }\n  .fx-team__photo[data-color=\"coral\"] { background: var(--fx-bg-category-coral); }\n  .fx-team__photo[data-color=\"green\"] { background: var(--fx-bg-category-green); }\n  .fx-team__photo[data-color=\"purple\"] { background: var(--fx-bg-category-purple); }\n  .fx-team__name { margin: 0; color: var(--fx-text-primary); font-size: var(--fx-font-size-lg); font-weight: var(--fx-font-weight-semibold); }\n  .fx-team__role { margin: 0; color: var(--fx-text-brand); font-size: var(--fx-font-size-sm); font-weight: var(--fx-font-weight-medium); }\n  .fx-team__bio { margin: var(--fx-space-1) 0 0; color: var(--fx-text-secondary); font-size: var(--fx-font-size-sm); text-wrap: pretty; }\n  .fx-team__links { display: flex; flex-wrap: wrap; gap: var(--fx-space-1); margin: var(--fx-space-2) 0 0; padding: 0; list-style: none; }\n  .fx-team__link {\n    display: inline-grid;\n    place-items: center;\n    min-inline-size: var(--fx-size-min-target);\n    min-block-size: var(--fx-size-min-target);\n    padding: 0 var(--fx-space-2);\n    border-radius: var(--fx-radius-control);\n    color: var(--fx-text-tertiary);\n    font-size: var(--fx-font-size-xs);\n    font-weight: var(--fx-font-weight-medium);\n    text-decoration: none;\n    transition: color var(--fx-motion-fast) var(--fx-ease-standard), background-color var(--fx-motion-fast) var(--fx-ease-standard);\n  }\n  .fx-team__link:hover { background: var(--fx-bg-subtle); color: var(--fx-text-primary); }\n  .fx-team__link:active { background: var(--fx-bg-muted); }\n  .fx-team__link:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: calc(var(--fx-border-width-focus) * -1); }\n  .fx-team__link > svg { inline-size: var(--fx-size-icon-sm); block-size: var(--fx-size-icon-sm); }\n  \n  .fx-team__join {\n    display: grid;\n    align-content: center;\n    justify-items: start;\n    gap: var(--fx-space-3);\n    padding: var(--fx-space-6);\n    border: var(--fx-border-width-default) dashed var(--fx-border-color-strong);\n    border-radius: var(--fx-radius-surface);\n    background: var(--fx-bg-subtle);\n  }\n  .fx-team__join-title { margin: 0; font-size: var(--fx-font-size-lg); font-weight: var(--fx-font-weight-semibold); color: var(--fx-text-primary); }\n  .fx-team__join-text { margin: 0; color: var(--fx-text-secondary); font-size: var(--fx-font-size-sm); }\n\n  \n  .fx-team[data-layout=\"compact\"] .fx-team__list { grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--fx-space-12) * 3.5)), 1fr)); gap: var(--fx-space-6) var(--fx-space-4); }\n  .fx-team[data-layout=\"compact\"] .fx-team__member { justify-items: center; text-align: center; }\n  .fx-team[data-layout=\"compact\"] .fx-team__photo { inline-size: calc(var(--fx-space-12) * 2); aspect-ratio: 1; border-radius: var(--fx-radius-circle); font-size: var(--fx-font-size-xl); }\n  .fx-team[data-layout=\"compact\"] .fx-team__name { font-size: var(--fx-font-size-md); }\n  .fx-team[data-layout=\"compact\"] .fx-team__links { justify-content: center; }\n  .fx-team[data-layout=\"compact\"] .fx-team__join { justify-items: center; text-align: center; }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<section class=\"fx-team\" aria-labelledby=\"tm-t\">\n  <header class=\"fx-team__head\"><p class=\"fx-team__eyebrow\">Jamoa</p><h2 class=\"fx-team__title\" id=\"tm-t\">FoxUI'ni kim quryapti</h2><p class=\"fx-team__text\">Toşkentdagi kiçik jamoa: dizayn, kod va qöllab-quvvatlaş — bir stolda.</p></header>\n  <ul class=\"fx-team__list\">\n    <li class=\"fx-team__member\"><span class=\"fx-team__photo\" data-color=\"purple\" aria-hidden=\"true\">RS</span><h3 class=\"fx-team__name\">Rahim Sadiy</h3><p class=\"fx-team__role\">Asosçi, mahsulot</p><p class=\"fx-team__bio\">Ön yildan beri raqamli mahsulotlar dizayni bilan şuğullanadi.</p><ul class=\"fx-team__links\"><li><a class=\"fx-team__link\" href=\"#\" aria-label=\"Rahim Sadiy — Telegram\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 4 3 11l6 2 2 6 3-4 5 4z\"/></svg></a></li><li><a class=\"fx-team__link\" href=\"#\" aria-label=\"Rahim Sadiy — LinkedIn\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"3\"/><path d=\"M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7\"/></svg></a></li></ul></li>\n    <li class=\"fx-team__member\"><span class=\"fx-team__photo\" data-color=\"green\" aria-hidden=\"true\">DY</span><h3 class=\"fx-team__name\">Dilnoza Yusupova</h3><p class=\"fx-team__role\">Dizayn tizimi muhandisi</p><p class=\"fx-team__bio\">Tokenlar, mavzular va kontrast qöriqçisi uning qölidan ötadi.</p><ul class=\"fx-team__links\"><li><a class=\"fx-team__link\" href=\"#\" aria-label=\"Dilnoza Yusupova — Telegram\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 4 3 11l6 2 2 6 3-4 5 4z\"/></svg></a></li><li><a class=\"fx-team__link\" href=\"#\" aria-label=\"Dilnoza Yusupova — LinkedIn\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"3\"/><path d=\"M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7\"/></svg></a></li></ul></li>\n    <li class=\"fx-team__member\"><span class=\"fx-team__photo\" data-color=\"blue\" aria-hidden=\"true\">JT</span><h3 class=\"fx-team__name\">Jasur Toshpoʻlatov</h3><p class=\"fx-team__role\">Front-end</p><p class=\"fx-team__bio\">Komponent xulqlari, klaviatura va brauzer sinovlari.</p><ul class=\"fx-team__links\"><li><a class=\"fx-team__link\" href=\"#\" aria-label=\"Jasur Toshpoʻlatov — Telegram\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 4 3 11l6 2 2 6 3-4 5 4z\"/></svg></a></li><li><a class=\"fx-team__link\" href=\"#\" aria-label=\"Jasur Toshpoʻlatov — LinkedIn\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"3\"/><path d=\"M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7\"/></svg></a></li></ul></li>\n    <li class=\"fx-team__join\"><h3 class=\"fx-team__join-title\">Bizga qöşiling</h3><p class=\"fx-team__join-text\">3 ta oçiq vakansiya — masofaviy ham mumkin.</p><a class=\"fx-btn\" href=\"#\">Vakansiyalar</a></li>\n  </ul>\n</section>\n<section class=\"fx-team\" data-layout=\"compact\" aria-labelledby=\"tm-t2\" style=\"margin-block-start: var(--fx-space-12)\">\n  <header class=\"fx-team__head\"><h2 class=\"fx-team__title\" id=\"tm-t2\">Maslahat kengaşi</h2></header>\n  <ul class=\"fx-team__list\">\n    <li class=\"fx-team__member\"><span class=\"fx-team__photo\" data-color=\"yellow\" aria-hidden=\"true\">AK</span><h3 class=\"fx-team__name\">Aziz Karimov</h3><p class=\"fx-team__role\">«Ipak Yöli Savdo», CTO</p></li>\n    <li class=\"fx-team__member\"><span class=\"fx-team__photo\" data-color=\"pink\" aria-hidden=\"true\">MN</span><h3 class=\"fx-team__name\">Malika Nazarova</h3><p class=\"fx-team__role\">UX tadqiqotçi</p></li>\n    <li class=\"fx-team__member\"><span class=\"fx-team__photo\" data-color=\"coral\" aria-hidden=\"true\">BT</span><h3 class=\"fx-team__name\">Bobur Toshmatov</h3><p class=\"fx-team__role\">«Mehr Klinikasi», IT rahbar</p></li>\n    <li class=\"fx-team__member\"><span class=\"fx-team__photo\" data-color=\"green\" aria-hidden=\"true\">SO</span><h3 class=\"fx-team__name\">Sardor Olimov</h3><p class=\"fx-team__role\">Mustaqil dasturçi</p></li>\n  </ul>\n</section>",
+    "dont": [
+      "Rasmlarni har xil nisbat va fonda qöymang — bir xil kesim (4:5) va bir xil yoruğlik.",
+      "Bio'ni CV'ga aylantirmang — bir-ikki jumla, odamning nima qilişi.",
+      "Ijtimoiy havolani belgisiz (faqat ikon) aria-label'siz qoldirmang."
+    ],
+    "a11y": "Röyxat <ul>, har a'zo — h3 (ism) bilan; rasm bezak bölsa aria-hidden, haqiqiy rasm bölsa alt=\"\" (ism allaqaçon matnda). Ikonli havolalar aria-label bilan («Dilnoza Yusupova — Telegram»), bosiş maydoni kamida --fx-size-min-target.",
+    "qisqa": "Jamoa a'zolarini surati, lavozimi va qisqa taniştiruv matni bilan körsatadi.",
+    "category": "layout",
+    "layer": "pattern",
+    "implementation": "css",
+    "whenToUse": [
+      "«Biz haqimizda» va «Jamoa» sahifalari.",
+      "Landing'da işonç uçun — mahsulot ortidagi odamlar."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Ilova içidagi a'zolar röyxati va rollar",
+        "use": "members"
+      },
+      {
+        "text": "Bitta odam haqida qisqa ma'lumot",
+        "use": "persona"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-team",
+        "required": true
+      },
+      {
+        "part": "head",
+        "selector": ".fx-team__head"
+      },
+      {
+        "part": "eyebrow",
+        "selector": ".fx-team__eyebrow"
+      },
+      {
+        "part": "title",
+        "selector": ".fx-team__title"
+      },
+      {
+        "part": "text",
+        "selector": ".fx-team__text"
+      },
+      {
+        "part": "list",
+        "selector": ".fx-team__list",
+        "required": true
+      },
+      {
+        "part": "member",
+        "selector": ".fx-team__member",
+        "required": true
+      },
+      {
+        "part": "photo (img yoki boş harflar)",
+        "selector": ".fx-team__photo"
+      },
+      {
+        "part": "name (h3)",
+        "selector": ".fx-team__name",
+        "required": true
+      },
+      {
+        "part": "role",
+        "selector": ".fx-team__role"
+      },
+      {
+        "part": "bio",
+        "selector": ".fx-team__bio"
+      },
+      {
+        "part": "links",
+        "selector": ".fx-team__links"
+      },
+      {
+        "part": "link",
+        "selector": ".fx-team__link"
+      },
+      {
+        "part": "join card",
+        "selector": ".fx-team__join"
+      },
+      {
+        "part": "join title",
+        "selector": ".fx-team__join-title"
+      },
+      {
+        "part": "join text",
+        "selector": ".fx-team__join-text"
+      }
+    ],
+    "options": {
+      "layout": {
+        "attr": "data-layout",
+        "default": "grid",
+        "values": [
+          {
+            "value": "grid",
+            "note": "katta kartalar 4:5"
+          },
+          {
+            "value": "compact",
+            "note": "doira rasm, markazda"
+          }
+        ]
+      },
+      "color": {
+        "attr": "data-color",
+        "default": "none",
+        "selector": ".fx-team__photo",
+        "values": [
+          {
+            "value": "yellow"
+          },
+          {
+            "value": "pink"
+          },
+          {
+            "value": "blue"
+          },
+          {
+            "value": "coral"
+          },
+          {
+            "value": "green"
+          },
+          {
+            "value": "purple"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "hover (rasm rangga kiradi)",
+        "trigger": "interaction",
+        "selector": ".fx-team__member:hover"
+      },
+      {
+        "name": "focus",
+        "trigger": "interaction",
+        "selector": ":focus-visible"
+      }
+    ],
+    "accessibility": {
+      "apg": "landmarks",
+      "role": "region",
+      "keyboard": [
+        {
+          "keys": "Tab",
+          "action": "Ijtimoiy havolalar va «Vakansiyalar» tugmasi böylab"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-category-blue",
+      "--fx-bg-category-coral",
+      "--fx-bg-category-green",
+      "--fx-bg-category-pink",
+      "--fx-bg-category-purple",
+      "--fx-bg-category-yellow",
+      "--fx-bg-muted",
+      "--fx-bg-subtle",
+      "--fx-border-color-focus",
+      "--fx-border-color-strong",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-dialog-width",
+      "--fx-ease-standard",
+      "--fx-font-adjust-display",
+      "--fx-font-family-display",
+      "--fx-font-size-display-md",
+      "--fx-font-size-display-sm",
+      "--fx-font-size-lg",
+      "--fx-font-size-md",
+      "--fx-font-size-sm",
+      "--fx-font-size-xl",
+      "--fx-font-size-xs",
+      "--fx-font-weight-medium",
+      "--fx-font-weight-semibold",
+      "--fx-line-height-tight",
+      "--fx-motion-base",
+      "--fx-motion-fast",
+      "--fx-motion-slow",
+      "--fx-radius-circle",
+      "--fx-radius-control",
+      "--fx-radius-surface",
+      "--fx-size-icon-sm",
+      "--fx-size-min-target",
+      "--fx-space-1",
+      "--fx-space-10",
+      "--fx-space-12",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-space-6",
+      "--fx-space-8",
+      "--fx-text-brand",
+      "--fx-text-on-category",
+      "--fx-text-primary",
+      "--fx-text-secondary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.29.0",
+    "updated": "0.29.0",
+    "changes": [
+      {
+        "version": "0.29.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "new",
+            "text": "Jamoa bölimi: rasm yoki pastel boş harflar, lavozim, bio, ijtimoiy havolalar va «Bizga qöşiling» kartasi; grid/compact (4.177)"
+          }
+        ]
+      }
+    ]
+  }
+}

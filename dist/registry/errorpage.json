@@ -1,0 +1,192 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "errorpage",
+  "type": "registry:style",
+  "title": "Xato sahifalari töplami",
+  "description": "Töliq xato sahifasi şabloni (4.183): tepada sayt belgisi va kiriş, markazda naqşli fon ustida ulkan kod (404, 500, 503 — tepadan pastga sönuvçi, holat rangida), ostida fx-result (sarlavha, izoh, tugmalar — 500/503/offline holatlari result'da), qidiruv maydoni va foydali havolalar kartalari, pastda ingiçka footer (xato kodi, «xato haqida xabar beriş»). data-status kodning rangini beradi; data-size=\"block\" — hujjat içida namuna sifatida.",
+  "files": [
+    {
+      "path": "foxui/errorpage.css",
+      "type": "registry:file",
+      "target": "foxui/errorpage.css",
+      "content": "@layer fx.components {\n  \n  .fx-errorpage { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; min-block-size: 100dvh; background: var(--fx-bg-page); color: var(--fx-text-primary); }\n  .fx-errorpage[data-size=\"block\"] { min-block-size: calc(var(--fx-space-12) * 14); overflow: hidden; border: var(--fx-border-width-default) solid var(--fx-border-color-default); border-radius: var(--fx-radius-overlay); }\n  .fx-errorpage__bar { display: flex; align-items: center; justify-content: space-between; gap: var(--fx-space-4); padding: var(--fx-space-4) var(--fx-space-6); }\n  .fx-errorpage__main { position: relative; isolation: isolate; display: grid; align-content: center; justify-items: center; gap: var(--fx-space-6); padding: var(--fx-space-10) var(--fx-space-6) var(--fx-space-12); overflow: hidden; }\n  .fx-errorpage__main > .fx-bg { z-index: -1; }\n  \n  .fx-errorpage__code {\n    margin: 0 0 calc(var(--fx-space-3) * -1);\n    font-family: var(--fx-font-family-display);\n    font-size-adjust: var(--fx-font-adjust-display);\n    font-size: clamp(calc(var(--fx-font-size-display-md) * 2.5), 22vw, calc(var(--fx-font-size-display-md) * 5));\n    font-weight: var(--fx-font-weight-semibold);\n    font-variant-numeric: tabular-nums;\n    line-height: 0.9;\n    letter-spacing: -0.06em;\n    background: linear-gradient(to bottom, var(--fx-text-primary) 10%, color-mix(in oklab, var(--fx-text-primary) 8%, transparent) 85%) text;\n    color: transparent;\n    user-select: none;\n    animation: fx-errorpage-in calc(var(--fx-motion-slower) * 1.6) var(--fx-ease-emphasized) both;\n  }\n  .fx-errorpage[data-status=\"500\"] .fx-errorpage__code { background-image: linear-gradient(to bottom, var(--fx-fg-error) 10%, color-mix(in oklab, var(--fx-fg-error) 6%, transparent) 85%); }\n  .fx-errorpage[data-status=\"503\"] .fx-errorpage__code { background-image: linear-gradient(to bottom, var(--fx-fg-warning) 10%, color-mix(in oklab, var(--fx-fg-warning) 6%, transparent) 85%); }\n  .fx-errorpage__main > .fx-result { padding: 0; }\n  .fx-errorpage__search { display: flex; gap: var(--fx-space-2); inline-size: 100%; max-inline-size: var(--fx-dialog-width); }\n  .fx-errorpage__search > :first-child { flex: 1 1 auto; }\n  .fx-errorpage__links { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--fx-popover-width) * 0.62)), 1fr)); gap: var(--fx-space-3); inline-size: 100%; max-inline-size: calc(var(--fx-dialog-width) * 1.7); margin: 0; padding: 0; list-style: none; }\n  .fx-errorpage__link {\n    display: grid;\n    gap: calc(var(--fx-space-1) / 2);\n    block-size: 100%;\n    box-sizing: border-box;\n    padding: var(--fx-space-4);\n    border: var(--fx-border-width-default) solid var(--fx-border-color-surface);\n    border-radius: var(--fx-radius-surface);\n    background: var(--fx-bg-surface);\n    color: inherit;\n    text-align: start;\n    text-decoration: none;\n    transition: border-color var(--fx-motion-fast) var(--fx-ease-standard), translate var(--fx-motion-base) var(--fx-ease-enter), box-shadow var(--fx-motion-base) var(--fx-ease-standard);\n  }\n  .fx-errorpage__link:hover { border-color: var(--fx-border-color-strong); box-shadow: var(--fx-shadow-sm); translate: 0 calc(var(--fx-motion-lift) * var(--fx-knob-motion-lift)); }\n  .fx-errorpage__link:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); }\n  .fx-errorpage__link-title { font-size: var(--fx-font-size-sm); font-weight: var(--fx-font-weight-semibold); }\n  .fx-errorpage__link-title::after { content: \" →\"; color: var(--fx-text-tertiary); }\n  .fx-errorpage__link-text { color: var(--fx-text-secondary); font-size: var(--fx-font-size-xs); }\n  .fx-errorpage__footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--fx-space-2) var(--fx-space-6); padding: var(--fx-space-4) var(--fx-space-6); border-block-start: var(--fx-border-width-default) solid var(--fx-border-color-default); color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); }\n  .fx-errorpage__footer a { color: inherit; }\n  @keyframes fx-errorpage-in { from { opacity: 0; translate: 0 var(--fx-motion-shift-lg); filter: blur(calc(var(--fx-space-2) * var(--fx-knob-motion))); } }\n  @media (forced-colors: active) { .fx-errorpage__code { color: CanvasText; background: none; } }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div class=\"fx-errorpage\" data-size=\"block\" data-status=\"404\">\n  <header class=\"fx-errorpage__bar\"><a class=\"fx-site-header__brand\" href=\"#\" style=\"color:inherit;text-decoration:none;display:inline-flex;gap:var(--fx-space-2);align-items:center;font-weight:var(--fx-font-weight-semibold)\"><svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"6\" fill=\"currentColor\"/></svg>Çorsu</a><a class=\"fx-btn\" data-variant=\"ghost\" data-size=\"sm\" href=\"#\">Kiriş</a></header>\n  <main class=\"fx-errorpage__main\">\n    <div class=\"fx-bg\" data-pattern=\"dots\" data-glow aria-hidden=\"true\"></div>\n    <p class=\"fx-errorpage__code\" aria-hidden=\"true\">404</p>\n    <div class=\"fx-result\" data-status=\"404\">\n      <h1 class=\"fx-result__title\">Bu sahifa topilmadi</h1>\n      <p class=\"fx-result__text\">Manzil özgargan yoki sahifa öçirilgan bölişi mumkin. Qidirib köring yoki quyidagi bölimlardan birini tanlang.</p>\n    </div>\n    <form class=\"fx-errorpage__search\" role=\"search\" action=\"#\"><label class=\"fx-sr-only\" for=\"ep-q\">Saytdan qidiriş</label><input class=\"fx-input\" id=\"ep-q\" type=\"search\" placeholder=\"Masalan: narxlar, hujjatlar\"><button class=\"fx-btn\" data-variant=\"primary\" type=\"submit\">Qidiriş</button></form>\n    <ul class=\"fx-errorpage__links\">\n      <li><a class=\"fx-errorpage__link\" href=\"#\"><span class=\"fx-errorpage__link-title\">Boş sahifa</span><span class=\"fx-errorpage__link-text\">Yangiliklar va asosiy bölimlar</span></a></li>\n      <li><a class=\"fx-errorpage__link\" href=\"#\"><span class=\"fx-errorpage__link-title\">Hujjatlar</span><span class=\"fx-errorpage__link-text\">Örnatiş va komponentlar</span></a></li>\n      <li><a class=\"fx-errorpage__link\" href=\"#\"><span class=\"fx-errorpage__link-title\">Yordam</span><span class=\"fx-errorpage__link-text\">Savol yozing — 1 iş kunida javob</span></a></li>\n    </ul>\n  </main>\n  <footer class=\"fx-errorpage__footer\"><span>© 2026 Çorsu</span><span>Xato kodi: 404 · <a href=\"#\">Xato haqida xabar beriş</a></span></footer>\n</div>",
+    "dont": [
+      "Xato sahifasida navigatsiyani yöq qilmang — foydalanuvçi qayerga borişni bilsin.",
+      "Hazil bilan muammoni yaşirmang — nima bölgani va nima qiliş kerakligi aniq yozilsin.",
+      "500 sahifada texnik tafsilot (stack trace) körsatmang — sörov raqami yetarli."
+    ],
+    "a11y": "Bitta <main> va h1 (fx-result__title). Ulkan kod bezak (aria-hidden) — kod söz bilan sarlavha yoki footer'da. Qidiruv — role=\"search\", maydonga yorliq. Havolalar aniq nom bilan, fokus halqasi kartada. Kiriş animatsiyasi prefers-reduced-motion'da yöq.",
+    "qisqa": "Sahifa oçilmaganda nima bölganini tuşuntiradi va foydali havolalarni körsatadi.",
+    "category": "feedback",
+    "layer": "pattern",
+    "implementation": "css",
+    "whenToUse": [
+      "Saytning 404, 500, 503 va oflayn sahifalari — bitta şablondan.",
+      "Ruxsat yöq (403) sahifasi — kiriş tugmasi bilan."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Sahifa içidagi kiçik natija bloki",
+        "use": "result"
+      },
+      {
+        "text": "Röyxat böş",
+        "use": "empty"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-errorpage",
+        "required": true
+      },
+      {
+        "part": "bar",
+        "selector": ".fx-errorpage__bar"
+      },
+      {
+        "part": "main",
+        "selector": ".fx-errorpage__main",
+        "required": true
+      },
+      {
+        "part": "code (ulkan raqam)",
+        "selector": ".fx-errorpage__code"
+      },
+      {
+        "part": "search",
+        "selector": ".fx-errorpage__search"
+      },
+      {
+        "part": "links",
+        "selector": ".fx-errorpage__links"
+      },
+      {
+        "part": "link",
+        "selector": ".fx-errorpage__link"
+      },
+      {
+        "part": "link-title",
+        "selector": ".fx-errorpage__link-title"
+      },
+      {
+        "part": "link-text",
+        "selector": ".fx-errorpage__link-text"
+      },
+      {
+        "part": "footer",
+        "selector": ".fx-errorpage__footer"
+      }
+    ],
+    "options": {
+      "status": {
+        "attr": "data-status",
+        "default": "404",
+        "values": [
+          {
+            "value": "500",
+            "note": "kod xato rangida"
+          },
+          {
+            "value": "503",
+            "note": "kod ogohlantiriş rangida"
+          }
+        ]
+      },
+      "size": {
+        "attr": "data-size",
+        "default": "page",
+        "values": [
+          {
+            "value": "block",
+            "note": "hujjat içida namuna"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "hover",
+        "trigger": "interaction",
+        "selector": ":hover"
+      },
+      {
+        "name": "focus",
+        "trigger": "interaction",
+        "selector": ":focus-visible"
+      }
+    ],
+    "accessibility": {
+      "role": "main",
+      "keyboard": [
+        {
+          "keys": "Tab",
+          "action": "Qidiruv, havolalar va tugmalar orasida"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-page",
+      "--fx-bg-surface",
+      "--fx-border-color-default",
+      "--fx-border-color-focus",
+      "--fx-border-color-strong",
+      "--fx-border-color-surface",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-dialog-width",
+      "--fx-ease-emphasized",
+      "--fx-ease-enter",
+      "--fx-ease-standard",
+      "--fx-fg-error",
+      "--fx-fg-warning",
+      "--fx-font-adjust-display",
+      "--fx-font-family-display",
+      "--fx-font-size-display-md",
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-font-weight-semibold",
+      "--fx-knob-motion",
+      "--fx-knob-motion-lift",
+      "--fx-motion-base",
+      "--fx-motion-fast",
+      "--fx-motion-lift",
+      "--fx-motion-shift-lg",
+      "--fx-motion-slower",
+      "--fx-popover-width",
+      "--fx-radius-overlay",
+      "--fx-radius-surface",
+      "--fx-shadow-sm",
+      "--fx-space-1",
+      "--fx-space-10",
+      "--fx-space-12",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-space-6",
+      "--fx-text-primary",
+      "--fx-text-secondary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.28.0",
+    "updated": "0.28.0",
+    "changes": [
+      {
+        "version": "0.28.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "new",
+            "text": "Xato sahifalari şabloni: ulkan kod, qidiruv, foydali havolalar"
+          }
+        ]
+      }
+    ]
+  }
+}

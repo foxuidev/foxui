@@ -1,0 +1,184 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "markdown",
+  "type": "registry:style",
+  "title": "Markdown muharrir",
+  "description": "Markdown muharrir: «Yoziş / Köriş» tablari, formatlaş paneli (qalin, qiya, sarlavha, havola, kod, iqtibos, röyxatlar, vazifalar, @eslatish), Ctrl+B/I/K, röyxatni Enter bilan davom ettiriş, @ bilan odamni tanlaş (fx-mention), rasm/faylni taşlaş, joylaş yoki biriktiriş. «Köriş» xavfsiz HTML çizadi.",
+  "files": [
+    {
+      "path": "foxui/markdown.css",
+      "type": "registry:file",
+      "target": "foxui/markdown.css",
+      "content": "@layer fx.components {\n  \n  .fx-markdown { display: grid; border: var(--fx-border-width-default) solid var(--fx-border-color-field); border-radius: var(--fx-radius-field-multiline); background: var(--fx-bg-field); color: var(--fx-text-primary); transition: border-color var(--fx-motion-fast) var(--fx-ease-standard); }\n  .fx-markdown:focus-within { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: calc(var(--fx-border-width-default) * -1); }\n  .fx-markdown[data-over] { border-style: dashed; border-color: var(--fx-border-color-focus); background: var(--fx-bg-brand-subtle); }\n  .fx-markdown__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--fx-space-2); padding: var(--fx-space-1) var(--fx-space-2); border-block-end: var(--fx-border-width-default) solid var(--fx-border-color-default); }\n  .fx-markdown__bar > .fx-tabs { overflow: visible; }\n  .fx-markdown__tool { display: grid; place-items: center; inline-size: var(--fx-control-h-sm); block-size: var(--fx-control-h-sm); padding: 0; border: 0; border-radius: var(--fx-radius-control); background: transparent; color: var(--fx-text-secondary); font: inherit; font-size: var(--fx-font-size-sm); cursor: pointer; transition: background-color var(--fx-motion-fast) var(--fx-ease-standard), scale var(--fx-motion-instant) var(--fx-ease-standard); }\n  .fx-markdown__tool > svg { inline-size: var(--fx-size-icon-md); block-size: var(--fx-size-icon-md); }\n  .fx-markdown__tool:hover:not(:disabled) { background: var(--fx-bg-muted); color: var(--fx-text-primary); }\n  .fx-markdown__tool:active:not(:disabled) { scale: var(--fx-motion-press); }\n  .fx-markdown__tool:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: calc(var(--fx-border-width-focus) * -1); }\n  .fx-markdown__tool:disabled { color: var(--fx-text-disabled); cursor: default; }\n  .fx-markdown__panel { min-inline-size: 0; }\n  .fx-markdown__panel[hidden] { display: none; }\n  .fx-markdown__panel .fx-mention { display: block; }\n  .fx-markdown__input { display: block; inline-size: 100%; min-block-size: calc(var(--fx-control-h-md) * 3.5); box-sizing: border-box; padding: var(--fx-space-3) var(--fx-space-4); border: 0; background: transparent; color: var(--fx-text-primary); font: inherit; font-family: var(--fx-font-family-mono); font-size-adjust: var(--fx-font-adjust-mono); font-size: var(--fx-font-size-sm); line-height: 1.6; resize: vertical; field-sizing: content; max-block-size: calc(var(--fx-control-h-md) * 12); }\n  .fx-markdown__input:focus { outline: none; }\n  .fx-markdown__input::placeholder { color: var(--fx-text-tertiary); font-family: var(--fx-font-family-sans); font-size-adjust: var(--fx-font-adjust-sans); }\n  .fx-markdown__preview { min-block-size: calc(var(--fx-control-h-md) * 3.5); max-inline-size: none; padding: var(--fx-space-3) var(--fx-space-4); }\n  .fx-markdown__preview > :first-child { margin-block-start: 0; }\n  .fx-markdown__preview:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: calc(var(--fx-border-width-focus) * -1); }\n  .fx-markdown__empty { color: var(--fx-text-tertiary); font-style: italic; }\n  .fx-markdown__mention { padding: 0 calc(var(--fx-space-1) / 2); border-radius: var(--fx-radius-badge); background: var(--fx-bg-brand-subtle); color: var(--fx-text-brand); font-weight: var(--fx-font-weight-medium); }\n  .fx-markdown__preview img { max-inline-size: 100%; border-radius: var(--fx-radius-control); }\n  .fx-markdown__task { list-style: none; margin-inline-start: calc(var(--fx-space-5) * -1); }\n  .fx-markdown__task::before { content: \"☐ \"; }\n  .fx-markdown__task[data-done]::before { content: \"☑ \"; }\n  .fx-markdown__task[data-done] { color: var(--fx-text-secondary); text-decoration: line-through; }\n  .fx-markdown__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--fx-space-2); padding: var(--fx-space-2) var(--fx-space-3); border-block-start: var(--fx-border-width-default) dashed var(--fx-border-color-default); color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); }\n  .fx-markdown__attach { display: inline-flex; align-items: center; gap: var(--fx-space-1); color: var(--fx-text-secondary); cursor: pointer; }\n  .fx-markdown__attach:hover { color: var(--fx-text-primary); }\n  .fx-markdown__attach:has(:focus-visible) { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); border-radius: var(--fx-radius-badge); }\n  .fx-markdown__attach > input { position: absolute; inline-size: 1px; block-size: 1px; opacity: 0; }\n  .fx-markdown__attach > svg { inline-size: var(--fx-size-icon-sm); block-size: var(--fx-size-icon-sm); }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div class=\"fx-markdown\" data-fx-markdown>\n  <div class=\"fx-markdown__bar\">\n    <div class=\"fx-tabs\" role=\"tablist\" aria-label=\"Muharrir rejimi\" data-variant=\"pill\" data-fx-tabs>\n      <button class=\"fx-tabs__tab\" role=\"tab\" id=\"md-t1\" aria-controls=\"md-p1\" aria-selected=\"true\">Yoziş</button>\n      <button class=\"fx-tabs__tab\" role=\"tab\" id=\"md-t2\" aria-controls=\"md-p2\" aria-selected=\"false\">Köriş</button>\n    </div>\n    <div class=\"fx-toolbar\" data-variant=\"flat\" role=\"toolbar\" aria-label=\"Formatlaş\" aria-controls=\"md-in\" data-fx-toolbar><button class=\"fx-markdown__tool\" data-md=\"bold\" aria-label=\"Qalin (Ctrl+B)\" title=\"Qalin (Ctrl+B)\"><b aria-hidden=\"true\">B</b></button><button class=\"fx-markdown__tool\" data-md=\"italic\" aria-label=\"Qiya (Ctrl+I)\" title=\"Qiya (Ctrl+I)\"><i aria-hidden=\"true\">I</i></button><button class=\"fx-markdown__tool\" data-md=\"heading\" aria-label=\"Sarlavha\" title=\"Sarlavha\"><b aria-hidden=\"true\">H</b></button><button class=\"fx-markdown__tool\" data-md=\"link\" aria-label=\"Havola (Ctrl+K)\" title=\"Havola (Ctrl+K)\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M8.5 11.5a3 3 0 0 0 4.2 0l2.6-2.6a3 3 0 0 0-4.2-4.2l-.9.9M11.5 8.5a3 3 0 0 0-4.2 0l-2.6 2.6a3 3 0 0 0 4.2 4.2l.9-.9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button><button class=\"fx-markdown__tool\" data-md=\"code\" aria-label=\"Kod\" title=\"Kod\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M7 6l-4 4 4 4M13 6l4 4-4 4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button><button class=\"fx-markdown__tool\" data-md=\"quote\" aria-label=\"Iqtibos\" title=\"Iqtibos\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M4 6h12M4 10h8M4 14h10\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button><button class=\"fx-markdown__tool\" data-md=\"ul\" aria-label=\"Röyxat\" title=\"Röyxat\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M8 6h9M8 10h9M8 14h9M4 6h.01M4 10h.01M4 14h.01\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button><button class=\"fx-markdown__tool\" data-md=\"ol\" aria-label=\"Raqamli röyxat\" title=\"Raqamli röyxat\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M8 6h9M8 10h9M8 14h9M3.5 5l1-1v4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button><button class=\"fx-markdown__tool\" data-md=\"task\" aria-label=\"Vazifalar röyxati\" title=\"Vazifalar röyxati\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M3 5.5l1.5 1.5L7 4.5M9 6h8M3 12h4v4H3zM9 14h8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button><button class=\"fx-markdown__tool\" data-md=\"mention\" aria-label=\"Odamni eslatiş (@)\" title=\"Odamni eslatiş (@)\"><span aria-hidden=\"true\">@</span></button></div>\n  </div>\n  <div class=\"fx-markdown__panel\" role=\"tabpanel\" id=\"md-p1\" aria-labelledby=\"md-t1\">\n    <div class=\"fx-mention\" data-fx-mention>\n      <textarea class=\"fx-markdown__input\" id=\"md-in\" aria-label=\"Izoh matni (Markdown)\" role=\"combobox\" aria-expanded=\"false\" aria-controls=\"md-ml\" aria-autocomplete=\"list\" placeholder=\"Bitim boʻyicha izoh yozing… (@ bilan hamkasbni eslating)\">### Uchrashuv natijasi\nMijoz **yillik tarif**ga qiziqdi, narxni _chegirma bilan_ soʻradi.\n\n- [x] Taklifnoma yuborildi\n- [ ] Shartnoma loyihasi — @dilnoza\n- [ ] Juma kuni qayta qoʻngʻiroq\n\nBatafsil: [narxlar jadvali](https://misol.uz/narxlar)</textarea>\n      <div class=\"fx-mention__popup\" hidden><ul class=\"fx-listbox\" role=\"listbox\" id=\"md-ml\" aria-label=\"Hamkasblar\"><li class=\"fx-option\" role=\"option\" id=\"md-m1\" data-value=\"dilnoza\">Dilnoza Rahimova</li><li class=\"fx-option\" role=\"option\" id=\"md-m2\" data-value=\"bobur\">Bobur Toshmatov</li><li class=\"fx-option\" role=\"option\" id=\"md-m3\" data-value=\"madina\">Madina Yusupova</li><li class=\"fx-listbox__empty\" hidden>Topilmadi</li></ul></div>\n    </div>\n  </div>\n  <div class=\"fx-markdown__panel\" role=\"tabpanel\" id=\"md-p2\" aria-labelledby=\"md-t2\" tabindex=\"0\" hidden><div class=\"fx-markdown__preview fx-prose\" data-size=\"sm\"></div></div>\n  <div class=\"fx-markdown__foot\"><span>Markdown qöllanadi · rasmni taşlang yoki joylang · Ctrl+Enter — yuboriş</span><label class=\"fx-markdown__attach\"><input type=\"file\" multiple><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M13.5 7.5l-5 5a2 2 0 0 1-2.8-2.8l5.5-5.5a3.5 3.5 0 0 1 5 5l-5.7 5.7a5 5 0 0 1-7-7L8 4.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>Fayl biriktiriş</label></div>\n</div>",
+    "dont": [
+      "Preview'da foydalanuvçi matnini ekranlamasdan innerHTML qilmang — xulq avval hammasini ekranlaydi, keyin faqat ruxsat etilgan teglarni yaratadi.",
+      "Formatlaş tugmalarini ikonkasiz va nomsiz qoldirmang — har birida aria-label va title (tugmalar birikmasi bilan).",
+      "Oddiy foydalanuvçilar uçun (mijoz formasi) markdown bermang — oddiy textarea yetarli."
+    ],
+    "a11y": "Rejim — APG tabs (← →), formatlaş paneli — APG toolbar (bitta Tab nuqtasi, ← → Home End). Har tugmada aria-label. Textarea role=combobox (@ eslatiş röyxati). «Köriş» paneli tabindex=0, vazifa bandlari sr-only «Bajarilgan:» matni bilan. Köriş rejimida formatlaş tugmalari öçiriladi.",
+    "qisqa": "Markdown matnini yoziş, tartiblaş va tayyor körinişini oldindan körişga imkon beradi.",
+    "category": "input",
+    "layer": "compound",
+    "implementation": "css+js",
+    "whenToUse": [
+      "CRM izohlari, vazifa tavsifi, içki hujjat, changelog yozuvi.",
+      "Dasturçilar va içki jamoa uçun formatlangan matn."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Oddiy foydalanuvçiga körinadigan formatlaş (WYSIWYG)",
+        "use": "richtext"
+      },
+      {
+        "text": "Bir-ikki qatorli izoh",
+        "use": "input"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-markdown",
+        "required": true
+      },
+      {
+        "part": "bar",
+        "selector": ".fx-markdown__bar"
+      },
+      {
+        "part": "tool",
+        "selector": ".fx-markdown__tool"
+      },
+      {
+        "part": "panel",
+        "selector": ".fx-markdown__panel",
+        "required": true
+      },
+      {
+        "part": "input",
+        "selector": ".fx-markdown__input",
+        "required": true
+      },
+      {
+        "part": "preview",
+        "selector": ".fx-markdown__preview"
+      },
+      {
+        "part": "empty",
+        "selector": ".fx-markdown__empty"
+      },
+      {
+        "part": "mention",
+        "selector": ".fx-markdown__mention"
+      },
+      {
+        "part": "task",
+        "selector": ".fx-markdown__task"
+      },
+      {
+        "part": "foot",
+        "selector": ".fx-markdown__foot"
+      },
+      {
+        "part": "attach",
+        "selector": ".fx-markdown__attach"
+      }
+    ],
+    "options": {},
+    "states": [
+      {
+        "name": "over",
+        "trigger": "attribute",
+        "selector": "[data-over]"
+      },
+      {
+        "name": "focus",
+        "trigger": "interaction",
+        "selector": ":focus-within"
+      }
+    ],
+    "accessibility": {
+      "apg": "toolbar",
+      "role": "group",
+      "keyboard": [
+        {
+          "keys": "Ctrl/⌘+B, Ctrl/⌘+I, Ctrl/⌘+K",
+          "action": "Qalin, qiya, havola"
+        },
+        {
+          "keys": "Enter (roʻyxat bandida)",
+          "action": "Keyingi bandni boşlaydi; böş bandda röyxatni tugatadi"
+        },
+        {
+          "keys": "Ctrl/⌘+Enter",
+          "action": "Yuboriş hodisasi"
+        },
+        {
+          "keys": "← → (tablarda / panelda)",
+          "action": "Rejim yoki vositani almaştiradi"
+        },
+        {
+          "keys": "@",
+          "action": "Hamkasblar röyxati (↑ ↓, Enter)"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-brand-subtle",
+      "--fx-bg-field",
+      "--fx-bg-muted",
+      "--fx-border-color-default",
+      "--fx-border-color-field",
+      "--fx-border-color-focus",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-control-h-md",
+      "--fx-control-h-sm",
+      "--fx-ease-standard",
+      "--fx-font-adjust-mono",
+      "--fx-font-adjust-sans",
+      "--fx-font-family-mono",
+      "--fx-font-family-sans",
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-font-weight-medium",
+      "--fx-motion-fast",
+      "--fx-motion-instant",
+      "--fx-motion-press",
+      "--fx-radius-badge",
+      "--fx-radius-control",
+      "--fx-radius-field-multiline",
+      "--fx-size-icon-md",
+      "--fx-size-icon-sm",
+      "--fx-space-1",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-space-5",
+      "--fx-text-brand",
+      "--fx-text-disabled",
+      "--fx-text-primary",
+      "--fx-text-secondary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.28.0",
+    "updated": "0.28.0",
+    "changes": [
+      {
+        "version": "0.28.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "new",
+            "text": "Markdown muharrir: Yoziş/Köriş, formatlaş paneli, @eslatish, fayl taşlaş"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,187 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "gradientpicker",
+  "type": "registry:style",
+  "title": "Gradient tanlagiç",
+  "description": "Gradient yasaş (4.107): banner, kartoçka foni, prezentatsiya sarlavhasi uçun. Töxtaş nuqtalari yölakda — bosib qöşiladi (şu joydagi rang bilan), sudraladi yoki klaviaturada suriladi (← →, Shift — 10 %), Delete öçiradi (kamida 2 ta). Tanlangan nuqta rangi — tizimning rang tanlagiçi, örni — son maydoni. Çiziqli / radial, burçak — knob (data-type=\"angle\"). Natija — tayyor CSS matni (nusxa oliş uçun) va yaşirin input.",
+  "files": [
+    {
+      "path": "foxui/gradientpicker.css",
+      "type": "registry:file",
+      "target": "foxui/gradientpicker.css",
+      "content": "@layer fx.components {\n  \n  .fx-gradientpicker { --_g: var(--fx-bg-muted); display: grid; gap: var(--fx-space-3); inline-size: min(100%, calc(var(--fx-popover-width) * 1.25)); }\n  .fx-gradientpicker__preview { block-size: calc(var(--fx-space-12) * 2.5); border: var(--fx-border-width-default) solid var(--fx-border-color-default); border-radius: var(--fx-radius-control); background: var(--_g); }\n  \n  .fx-gradientpicker__track { --_k: var(--fx-size-checkbox); position: relative; block-size: var(--fx-space-6); margin-inline: calc(var(--_k) / 2); border-radius: var(--fx-radius-badge); background: var(--_line, var(--fx-bg-muted)); cursor: copy; touch-action: none; }\n  .fx-gradientpicker__stop {\n    --_c: var(--fx-bg-muted);\n    position: absolute;\n    inset-block-start: 50%;\n    inset-inline-start: calc(var(--_pos, 0) * 1%);\n    inline-size: var(--_k);\n    block-size: calc(var(--_k) * 1.4);\n    translate: -50% -50%;\n    padding: 0;\n    border: var(--fx-border-width-focus) solid var(--fx-bg-surface);\n    border-radius: var(--fx-radius-badge);\n    background: var(--_c);\n    box-shadow: var(--fx-shadow-md);\n    cursor: grab;\n    transition: scale var(--fx-motion-instant) var(--fx-ease-standard);\n  }\n  .fx-gradientpicker__stop:active { cursor: grabbing; scale: var(--fx-motion-press); }\n  \n  .fx-gradientpicker__stop[aria-selected=\"true\"] { outline: var(--fx-border-width-focus) solid var(--fx-text-primary); z-index: 1; }\n  .fx-gradientpicker__stop[aria-selected=\"true\"]::after { content: \"\"; position: absolute; inset-block-start: 100%; inset-inline-start: 50%; translate: -50% var(--fx-space-1); border: var(--fx-space-1) solid transparent; border-block-start-color: var(--fx-text-primary); }\n  .fx-gradientpicker__stop:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); }\n  .fx-gradientpicker__row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--fx-space-3); }\n  .fx-gradientpicker__color { inline-size: var(--fx-control-h-md); block-size: var(--fx-control-h-md); padding: calc(var(--fx-space-1) / 2); border: var(--fx-border-width-default) solid var(--fx-border-color-field); border-radius: var(--fx-radius-control); background: var(--fx-bg-field); cursor: pointer; }\n  .fx-gradientpicker__color:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-default); }\n  .fx-gradientpicker__pos { inline-size: calc(var(--fx-space-12) * 1.75); }\n  .fx-gradientpicker__label { display: grid; gap: calc(var(--fx-space-1) / 2); color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); }\n  .fx-gradientpicker__angle[hidden] { display: none; }\n  .fx-gradientpicker__css { inline-size: 100%; font-family: var(--fx-font-family-mono); font-size-adjust: var(--fx-font-adjust-mono); font-size: var(--fx-font-size-xs); }\n  .fx-gradientpicker__hint { color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div class=\"fx-gradientpicker\" data-fx-gradientpicker data-name=\"banner_fon\" data-type=\"linear\" data-angle=\"135\" data-stops=\"#e8590c 0, #f59f00 45, #7048e8 100\">\n  <div class=\"fx-gradientpicker__preview\" role=\"img\" aria-label=\"Gradient körinişi\"></div>\n  <div class=\"fx-gradientpicker__track\" role=\"group\" aria-label=\"Töxtaş nuqtalari — yölakni bosib yangisini qöşing\"></div>\n  <div class=\"fx-gradientpicker__row\">\n    <label class=\"fx-gradientpicker__label\">Rang<input type=\"color\" class=\"fx-gradientpicker__color\" aria-label=\"Tanlangan nuqta rangi\"></label>\n    <label class=\"fx-gradientpicker__label\">Örni, %<input class=\"fx-input fx-gradientpicker__pos\" data-size=\"sm\" type=\"number\" min=\"0\" max=\"100\" inputmode=\"numeric\" aria-label=\"Tanlangan nuqta örni, foiz\"></label>\n    <div class=\"fx-segment\" data-size=\"sm\" role=\"group\" aria-label=\"Gradient turi\"><button type=\"button\" class=\"fx-segment__item\" data-gtype=\"linear\">Çiziqli</button><button type=\"button\" class=\"fx-segment__item\" data-gtype=\"radial\">Radial</button></div>\n    <div class=\"fx-gradientpicker__angle\"><div class=\"fx-knob\" data-fx-knob data-size=\"sm\" aria-label=\"Gradient burçagi\"></div></div>\n  </div>\n  <input class=\"fx-input fx-gradientpicker__css\" data-size=\"sm\" readonly aria-label=\"CSS qiymati\">\n  <p class=\"fx-gradientpicker__hint\">Nuqta: sudrang yoki ← →, Delete — öçiriş (kamida 2 ta).</p>\n</div>",
+    "dont": [
+      "Matn ostidagi gradientni kontrastsiz qoldirmang — eng oç nuqtada ham matn öqilsin.",
+      "Interfeys holatlarini (xato, muvaffaqiyat) gradient bilan bildirmang — tokenlar bor.",
+      "5 tadan köp nuqta qöyişni tavsiya qilmang — «kamalak» köriniş çiqadi."
+    ],
+    "a11y": "Har nuqta role=\"slider\" (aria-valuenow — foiz, aria-valuetext — «#E8590C, 45 %», aria-label — «Töxtaş nuqtasi 2 / 3»), tanlangan nuqta aria-selected va qalin halqa + uçburçak (rangdan qat'i nazar). Tur tugmalari aria-pressed. Köriniş role=\"img\".",
+    "qisqa": "Fon uçun ranglarni tanlaş va ular qaysi joyda bir-biriga ötişini belgilaşga imkon beradi.",
+    "category": "input",
+    "layer": "compound",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Konstruktor / CMS'da banner yoki kartoçka foni.",
+      "Mavzu muharririda brend gradienti."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Bitta rang tanlaş",
+        "use": "colorpicker"
+      },
+      {
+        "text": "Tayyor ranglardan tanlaş",
+        "use": "swatch"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-gradientpicker",
+        "required": true
+      },
+      {
+        "part": "preview",
+        "selector": ".fx-gradientpicker__preview"
+      },
+      {
+        "part": "track",
+        "selector": ".fx-gradientpicker__track",
+        "required": true
+      },
+      {
+        "part": "stop",
+        "selector": ".fx-gradientpicker__stop",
+        "required": true
+      },
+      {
+        "part": "row",
+        "selector": ".fx-gradientpicker__row"
+      },
+      {
+        "part": "color",
+        "selector": ".fx-gradientpicker__color"
+      },
+      {
+        "part": "position",
+        "selector": ".fx-gradientpicker__pos"
+      },
+      {
+        "part": "label",
+        "selector": ".fx-gradientpicker__label"
+      },
+      {
+        "part": "angle",
+        "selector": ".fx-gradientpicker__angle"
+      },
+      {
+        "part": "css",
+        "selector": ".fx-gradientpicker__css"
+      },
+      {
+        "part": "hint",
+        "selector": ".fx-gradientpicker__hint"
+      }
+    ],
+    "options": {
+      "type": {
+        "attr": "data-type",
+        "default": "linear",
+        "values": [
+          {
+            "value": "linear",
+            "selector": ".fx-gradientpicker__angle",
+            "note": "burçak bilan"
+          },
+          {
+            "value": "radial",
+            "selector": ".fx-gradientpicker__angle[hidden]",
+            "note": "doira, markazdan"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "selected-stop",
+        "trigger": "attribute",
+        "selector": "[aria-selected=\"true\"]"
+      },
+      {
+        "name": "focus",
+        "trigger": "interaction",
+        "selector": ":focus-visible"
+      }
+    ],
+    "accessibility": {
+      "apg": "slider-multithumb",
+      "role": "slider",
+      "keyboard": [
+        {
+          "keys": "Tab",
+          "action": "Tanlangan nuqta → rang → örin → tur → burçak"
+        },
+        {
+          "keys": "← → / ↑ ↓",
+          "action": "Nuqtani 1 % suradi (Shift — 10 %)"
+        },
+        {
+          "keys": "Home / End",
+          "action": "Nuqtani 0 / 100 % ga"
+        },
+        {
+          "keys": "Delete / Backspace",
+          "action": "Nuqtani öçiradi (kamida 2 ta qoladi)"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-field",
+      "--fx-bg-muted",
+      "--fx-bg-surface",
+      "--fx-border-color-default",
+      "--fx-border-color-field",
+      "--fx-border-color-focus",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-control-h-md",
+      "--fx-ease-standard",
+      "--fx-font-adjust-mono",
+      "--fx-font-family-mono",
+      "--fx-font-size-xs",
+      "--fx-motion-instant",
+      "--fx-motion-press",
+      "--fx-popover-width",
+      "--fx-radius-badge",
+      "--fx-radius-control",
+      "--fx-shadow-md",
+      "--fx-size-checkbox",
+      "--fx-space-1",
+      "--fx-space-12",
+      "--fx-space-3",
+      "--fx-space-6",
+      "--fx-text-primary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.29.0",
+    "updated": "0.29.0",
+    "changes": [
+      {
+        "version": "0.29.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "new",
+            "text": "Gradient tanlagiç (4.107): töxtaş nuqtalari (qöşiş, sudraş, ← →, Delete), rang va örin, çiziqli / radial, burçak knob bilan, tayyor CSS matni."
+          }
+        ]
+      }
+    ]
+  }
+}

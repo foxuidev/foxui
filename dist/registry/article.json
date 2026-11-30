@@ -1,0 +1,268 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "article",
+  "type": "registry:style",
+  "title": "Maqola sahifasi",
+  "description": "Blog maqolasi sahifasi (4.178): tepada ortga havola va toifa, sarlavha, lid, muallif qatori (avatar, ism, sana, öqiş vaqti) va muqova; ostida uç ustun — çapda yopişqoq ulaşiş tugmalari (Telegram, Facebook, X, havolani nusxalaş — data-fx-copy), markazda matn (fx-prose, 68 belgi kenglik), öngda mundarija (fx-toc — öqilayotgan bölimni belgilaydi). Oxirida teglar, muallif kartasi va «Öxşaş maqolalar» (fx-blog kartalari). Ixtiyoriy tepada öqiş çiziği — fx-scroll-progress. Tor ekranda mundarija matn tepasida yiğiladigan blok, ulaşiş — matn ostida qator; çop etişda faqat matn qoladi.",
+  "files": [
+    {
+      "path": "foxui/article.css",
+      "type": "registry:file",
+      "target": "foxui/article.css",
+      "content": "@layer fx.components {\n  \n  .fx-article { display: grid; gap: var(--fx-space-8); }\n  .fx-article__header { display: grid; justify-items: center; gap: var(--fx-space-4); max-inline-size: calc(var(--fx-dialog-width) * 1.7); margin-inline: auto; text-align: center; }\n  .fx-article__kicker { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--fx-space-2) var(--fx-space-4); margin: 0; font-size: var(--fx-font-size-sm); }\n  .fx-article__back { color: var(--fx-text-secondary); text-decoration: none; }\n  .fx-article__back::before { content: \"← \"; }\n  .fx-article__back:hover { color: var(--fx-text-primary); }\n  .fx-article__category { color: var(--fx-text-brand); font-weight: var(--fx-font-weight-semibold); text-decoration: none; }\n  .fx-article__title { margin: 0; font-family: var(--fx-font-family-display); font-size-adjust: var(--fx-font-adjust-display); font-size: clamp(var(--fx-font-size-display-sm), calc(var(--fx-font-size-display-sm) + 1.6vw), var(--fx-font-size-display-lg)); font-weight: var(--fx-font-weight-semibold); line-height: var(--fx-line-height-tight); letter-spacing: -0.025em; text-wrap: balance; color: var(--fx-text-primary); }\n  .fx-article__lead { margin: 0; color: var(--fx-text-secondary); font-size: var(--fx-font-size-lg); line-height: var(--fx-line-height-relaxed); text-wrap: pretty; }\n  .fx-article__byline { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--fx-space-3); color: var(--fx-text-secondary); font-size: var(--fx-font-size-sm); }\n  .fx-article__byline > :is(time, span):not(.fx-avatar)::before { content: \"·\"; margin-inline-end: var(--fx-space-3); color: var(--fx-text-tertiary); }\n  .fx-article__author { color: var(--fx-text-primary); font-weight: var(--fx-font-weight-semibold); text-decoration: none; }\n  .fx-article__cover { margin: 0; overflow: hidden; aspect-ratio: 21 / 9; border-radius: var(--fx-radius-surface); background: var(--fx-bg-muted); }\n  .fx-article__cover > img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }\n  .fx-article__cover[data-color=\"purple\"] { background: var(--fx-bg-category-purple); }\n  .fx-article__cover[data-color=\"blue\"] { background: var(--fx-bg-category-blue); }\n  .fx-article__cover[data-color=\"green\"] { background: var(--fx-bg-category-green); }\n  .fx-article__cover[data-color=\"yellow\"] { background: var(--fx-bg-category-yellow); }\n  .fx-article__caption { margin-block-start: calc(var(--fx-space-6) * -1); color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); text-align: center; }\n  .fx-article__layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 68ch) minmax(0, 1fr); align-items: start; gap: var(--fx-space-8); }\n  .fx-article__share { position: sticky; inset-block-start: calc(var(--fx-size-topbar) + var(--fx-space-6)); justify-self: end; display: grid; gap: var(--fx-space-2); margin: 0; padding: 0; list-style: none; }\n  .fx-article__share-label { margin: 0 0 var(--fx-space-1); color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); }\n  .fx-article__share-btn {\n    display: grid;\n    place-items: center;\n    inline-size: var(--fx-control-h-md);\n    block-size: var(--fx-control-h-md);\n    border: var(--fx-border-width-default) solid var(--fx-border-color-default);\n    border-radius: var(--fx-radius-control);\n    background: var(--fx-bg-surface);\n    color: var(--fx-text-secondary);\n    text-decoration: none;\n    cursor: pointer;\n    transition: color var(--fx-motion-fast) var(--fx-ease-standard), border-color var(--fx-motion-fast) var(--fx-ease-standard), scale var(--fx-motion-fast) var(--fx-ease-standard);\n  }\n  .fx-article__share-btn:hover { border-color: var(--fx-border-color-strong); color: var(--fx-text-primary); }\n  .fx-article__share-btn:active { scale: var(--fx-motion-press); }\n  .fx-article__share-btn:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); }\n  .fx-article__share-btn > svg { inline-size: calc(var(--fx-control-h-md) * 0.5); block-size: calc(var(--fx-control-h-md) * 0.5); } \n  \n  .fx-article__share-btn > [data-fx-icon=\"check\"], .fx-article__share-btn[data-state=\"copied\"] > [data-fx-icon=\"copy\"] { display: none; }\n  .fx-article__share-btn[data-state=\"copied\"] { border-color: var(--fx-fg-success); color: var(--fx-fg-success); }\n  .fx-article__share-btn[data-state=\"copied\"] > [data-fx-icon=\"check\"] { display: block; }\n  .fx-article__body { grid-column: 2; min-inline-size: 0; }\n  .fx-article__body :is(h2, h3)[id] { scroll-margin-block-start: calc(var(--fx-size-topbar) + var(--fx-space-4)); }\n  .fx-article__aside { position: sticky; inset-block-start: calc(var(--fx-size-topbar) + var(--fx-space-6)); min-inline-size: 0; }\n  .fx-article__aside > summary { display: none; }\n  .fx-article__tags { display: flex; flex-wrap: wrap; gap: var(--fx-space-2); margin: 0; padding: 0; list-style: none; }\n  .fx-article__tags a { text-decoration: none; }\n  .fx-article__footer { display: grid; gap: var(--fx-space-6); max-inline-size: 68ch; font-size: var(--fx-font-size-md); inline-size: 100%; margin-inline: auto; padding-block-start: var(--fx-space-6); border-block-start: var(--fx-border-width-default) solid var(--fx-border-color-default); }\n  .fx-article__bio { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--fx-space-1) var(--fx-space-4); padding: var(--fx-space-5); border-radius: var(--fx-radius-surface); background: var(--fx-bg-subtle); }\n  .fx-article__bio > .fx-avatar { grid-row: span 3; }\n  .fx-article__bio-name { margin: 0; font-size: var(--fx-font-size-md); font-weight: var(--fx-font-weight-semibold); }\n  .fx-article__bio-role { margin: 0; color: var(--fx-text-brand); font-size: var(--fx-font-size-sm); }\n  .fx-article__bio-text { margin: 0; color: var(--fx-text-secondary); font-size: var(--fx-font-size-sm); }\n  .fx-article__related { display: grid; gap: var(--fx-space-6); padding-block-start: var(--fx-space-8); border-block-start: var(--fx-border-width-default) solid var(--fx-border-color-default); }\n  .fx-article__related-title { margin: 0; font-size: var(--fx-font-size-xl); font-weight: var(--fx-font-weight-semibold); }\n  @media (max-width: 839.98px) {\n    .fx-article__layout { grid-template-columns: minmax(0, 1fr); max-inline-size: 68ch; margin-inline: auto; gap: var(--fx-space-6); }\n    .fx-article__body { grid-column: auto; }\n    .fx-article__aside { position: static; order: -1; padding: var(--fx-space-3) var(--fx-space-4); border: var(--fx-border-width-default) solid var(--fx-border-color-default); border-radius: var(--fx-radius-surface); }\n    .fx-article__aside > summary { display: list-item; color: var(--fx-text-primary); font-size: var(--fx-font-size-sm); font-weight: var(--fx-font-weight-semibold); cursor: pointer; }\n    .fx-article__aside > summary:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-space-1); border-radius: var(--fx-radius-badge); }\n    .fx-article__aside[open] > summary { margin-block-end: var(--fx-space-3); }\n    .fx-article__aside .fx-toc__title { display: none; }\n    .fx-article__share { position: static; order: 2; justify-self: start; display: flex; flex-wrap: wrap; align-items: center; }\n    .fx-article__share-label { margin: 0 var(--fx-space-2) 0 0; }\n  }\n  @media print {\n    .fx-article__share, .fx-article__aside, .fx-article__related { display: none; }\n    .fx-article__layout { display: block; }\n  }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<article class=\"fx-article\" aria-labelledby=\"ar-t\">\n  <header class=\"fx-article__header\">\n    <p class=\"fx-article__kicker\"><a class=\"fx-article__back\" href=\"#\">Blog</a><a class=\"fx-article__category\" href=\"#\">Qöllanma</a></p>\n    <h1 class=\"fx-article__title\" id=\"ar-t\">Tokenlar bilan mavzu yasaş: bitta HEX'dan butun palitragaça</h1>\n    <p class=\"fx-article__lead\">Brend rangingizni bergan holda kontrast qöriqçisidan ötadigan yoruğ va qoronği mavzuni qanday oliş mumkin — qadamma-qadam, kod bilan.</p>\n    <div class=\"fx-article__byline\"><span class=\"fx-avatar\" data-size=\"sm\" data-color=\"green\" aria-hidden=\"true\">DY</span><a class=\"fx-article__author\" href=\"#\">Dilnoza Yusupova</a><time datetime=\"2026-10-16\">16-oktabr 2026</time><span>9 daqiqa öqiş</span></div>\n  </header>\n  <figure class=\"fx-article__cover\" data-color=\"purple\" aria-hidden=\"true\"></figure>\n  <div class=\"fx-article__layout\">\n    <ul class=\"fx-article__share\" aria-label=\"Ulaşiş\">\n      <li class=\"fx-article__share-label\" aria-hidden=\"true\">Ulaşiş</li>\n      <li><a class=\"fx-article__share-btn\" href=\"https://t.me/share/url?url=https%3A%2F%2Ffoxui.dev%2Fblog%2Ftokenlar\" target=\"_blank\" rel=\"noopener\" aria-label=\"Telegram'da ulaşiş\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 4 3 11l6 2 2 6 3-4 5 4z\"/></svg></a></li>\n      <li><a class=\"fx-article__share-btn\" href=\"https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Ffoxui.dev%2Fblog%2Ftokenlar\" target=\"_blank\" rel=\"noopener\" aria-label=\"Facebook'da ulaşiş\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15 3h-2a4 4 0 0 0-4 4v3H7v4h2v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h2z\"/></svg></a></li>\n      <li><a class=\"fx-article__share-btn\" href=\"https://x.com/intent/post?url=https%3A%2F%2Ffoxui.dev%2Fblog%2Ftokenlar\" target=\"_blank\" rel=\"noopener\" aria-label=\"X'da ulaşiş\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 4l16 16M20 4 4 20\"/></svg></a></li>\n      <li><button class=\"fx-article__share-btn\" type=\"button\" data-fx-copy data-copy=\"https://foxui.dev/blog/tokenlar\" aria-label=\"Havolani nusxalaş\"><svg data-fx-icon=\"copy\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V6a2 2 0 0 1 2-2h9\"/></svg><svg data-fx-icon=\"check\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m5 12 5 5L20 7\"/></svg><span class=\"fx-copy__status fx-sr-only\" role=\"status\"></span></button></li>\n    </ul>\n    <div class=\"fx-article__body fx-prose\">\n      <p>Har bir mijoz brendida bitta-ikkita rang böladi, interfeysga esa önlab rang kerak: fon, çiziq, xato, ogohlantiriş, grafik ranglari. Ularni qölda tanlaş — kontrastni buzişning eng tez yöli.</p>\n      <h2 id=\"ar-1\">1. Brend rangidan şkala</h2>\n      <p>Generator bitta HEX'dan 50–950 poğonali şkala yasaydi va har poğonani OKLCH'da tekislaydi.</p>\n      <pre><code>node scripts/theme.mjs --name zarafshon --brand \"#0f766e\"</code></pre>\n      <h2 id=\"ar-2\">2. Kontrast qöriqçisi</h2>\n      <p>Build har mavzu × yoruğ/qoronği juftini WCAG AA böyiça tekşiradi. Matn 4,5:1 dan past bölsa — build töxtaydi.</p>\n      <h2 id=\"ar-3\">3. Sahifaga ulaş</h2>\n      <p>Mavzu bitta atribut bilan tanlanadi: <code>data-fx-theme=\"zarafshon\"</code>. Komponentlar özgarmaydi.</p>\n    </div>\n    <details class=\"fx-article__aside\" open>\n      <summary>Mundarija</summary>\n      <nav class=\"fx-toc\" aria-label=\"Maqola mundarijasi\" data-fx-toc><p class=\"fx-toc__title\">Şu maqolada</p><ul class=\"fx-toc__list\"><li><a class=\"fx-toc__link\" href=\"#ar-1\">Brend rangidan şkala</a></li><li><a class=\"fx-toc__link\" href=\"#ar-2\">Kontrast qöriqçisi</a></li><li><a class=\"fx-toc__link\" href=\"#ar-3\">Sahifaga ulaş</a></li></ul></nav>\n    </details>\n  </div>\n  <footer class=\"fx-article__footer\">\n    <ul class=\"fx-article__tags\" aria-label=\"Teglar\"><li><a class=\"fx-chip\" href=\"#\">tokenlar</a></li><li><a class=\"fx-chip\" href=\"#\">mavzular</a></li><li><a class=\"fx-chip\" href=\"#\">kontrast</a></li></ul>\n    <div class=\"fx-article__bio\"><span class=\"fx-avatar\" data-size=\"lg\" data-color=\"green\" aria-hidden=\"true\">DY</span><p class=\"fx-article__bio-name\">Dilnoza Yusupova</p><p class=\"fx-article__bio-role\">Dizayn tizimi muhandisi, FoxUI</p><p class=\"fx-article__bio-text\">Tokenlar, mavzular va kontrast qöriqçisi ustida işlaydi. Toşkentda yaşaydi.</p></div>\n  </footer>\n  <section class=\"fx-article__related fx-blog\" aria-labelledby=\"ar-rel\">\n    <h2 class=\"fx-article__related-title\" id=\"ar-rel\">Öxşaş maqolalar</h2>\n    <ul class=\"fx-blog__list\">\n      <li class=\"fx-blog__post\"><div class=\"fx-blog__cover\" data-color=\"yellow\" aria-hidden=\"true\"></div><div class=\"fx-blog__content\"><a class=\"fx-blog__category\" href=\"#\">Relizlar</a><h3 class=\"fx-blog__post-title\"><a class=\"fx-blog__link\" href=\"#\">0.28: 100 ta yangi naqş va «Işxona»</a></h3><div class=\"fx-blog__byline\"><span class=\"fx-blog__author\"><span><time datetime=\"2026-10-14\">14-oktabr 2026</time> · 5 daq öqiş</span></span></div></div></li>\n      <li class=\"fx-blog__post\"><div class=\"fx-blog__cover\" data-color=\"green\" aria-hidden=\"true\"></div><div class=\"fx-blog__content\"><a class=\"fx-blog__category\" href=\"#\">Qöllanma</a><h3 class=\"fx-blog__post-title\"><a class=\"fx-blog__link\" href=\"#\">Klaviatura bilan işlaş: har komponentda nimani tekşiramiz</a></h3><div class=\"fx-blog__byline\"><span class=\"fx-blog__author\"><span><time datetime=\"2026-10-02\">2-oktabr 2026</time> · 6 daq öqiş</span></span></div></div></li>\n    </ul>\n  </section>\n</article>",
+    "dont": [
+      "Matnni 68–75 belgidan keng qilmang — uzun qatorni öqiş qiyin; markaziy ustun şuni uşlab turadi.",
+      "Ulaşiş tugmalarini ikon bilan aria-label'siz qoldirmang va ularni sahifa böylab «suzuvçi» qilib matn ustiga çiqarmang.",
+      "Mundarijani 2–3 bölimli qisqa maqolaga qöymang — 4+ sarlavha bölganda foydali."
+    ],
+    "a11y": "<article aria-labelledby> + h1; matndagi h2’lar id bilan — mundarija (<nav aria-label>, fx-toc: aria-current) ularga olib boradi. Ulaşiş — röyxat (<ul aria-label=\"Ulaşiş\">), har tugma aria-label bilan, yangi oynada oçiladi (rel=\"noopener\"); «Nusxalaş» — fx-copy: natija role=\"status\" orqali aytiladi. Tor ekranda mundarija <details>/<summary> — Enter/Space bilan oçiladi. Avatar aria-hidden (ism matnda), sana <time datetime>.",
+    "qisqa": "Maqolani muqova, muallif ma'lumoti va mundarija bilan öqiş uçun taqdim etadi.",
+    "category": "layout",
+    "layer": "pattern",
+    "implementation": "css",
+    "whenToUse": [
+      "Blog maqolasi, yangilik, keys va qöllanma sahifasi.",
+      "Hujjat saytidagi uzun maqola (mundarija bilan)."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Maqolalar röyxati",
+        "use": "blog"
+      },
+      {
+        "text": "Huquqiy, raqamlangan hujjat",
+        "use": "legal"
+      },
+      {
+        "text": "Faqat matn uslubi kerak (sahifa tuzilmasisiz)",
+        "use": "prose"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-article",
+        "required": true
+      },
+      {
+        "part": "header",
+        "selector": ".fx-article__header",
+        "required": true
+      },
+      {
+        "part": "kicker",
+        "selector": ".fx-article__kicker"
+      },
+      {
+        "part": "back",
+        "selector": ".fx-article__back"
+      },
+      {
+        "part": "category",
+        "selector": ".fx-article__category"
+      },
+      {
+        "part": "title (h1)",
+        "selector": ".fx-article__title",
+        "required": true
+      },
+      {
+        "part": "lead",
+        "selector": ".fx-article__lead"
+      },
+      {
+        "part": "byline",
+        "selector": ".fx-article__byline"
+      },
+      {
+        "part": "author",
+        "selector": ".fx-article__author"
+      },
+      {
+        "part": "cover",
+        "selector": ".fx-article__cover"
+      },
+      {
+        "part": "caption",
+        "selector": ".fx-article__caption"
+      },
+      {
+        "part": "layout (3 ustun)",
+        "selector": ".fx-article__layout",
+        "required": true
+      },
+      {
+        "part": "share",
+        "selector": ".fx-article__share"
+      },
+      {
+        "part": "share-label",
+        "selector": ".fx-article__share-label"
+      },
+      {
+        "part": "share-btn",
+        "selector": ".fx-article__share-btn"
+      },
+      {
+        "part": "body (fx-prose)",
+        "selector": ".fx-article__body",
+        "required": true
+      },
+      {
+        "part": "aside (details + fx-toc)",
+        "selector": ".fx-article__aside"
+      },
+      {
+        "part": "footer",
+        "selector": ".fx-article__footer"
+      },
+      {
+        "part": "tags",
+        "selector": ".fx-article__tags"
+      },
+      {
+        "part": "bio",
+        "selector": ".fx-article__bio"
+      },
+      {
+        "part": "bio-name",
+        "selector": ".fx-article__bio-name"
+      },
+      {
+        "part": "bio-role",
+        "selector": ".fx-article__bio-role"
+      },
+      {
+        "part": "bio-text",
+        "selector": ".fx-article__bio-text"
+      },
+      {
+        "part": "related (fx-blog)",
+        "selector": ".fx-article__related"
+      },
+      {
+        "part": "related-title",
+        "selector": ".fx-article__related-title"
+      }
+    ],
+    "options": {
+      "color": {
+        "attr": "data-color",
+        "default": "none",
+        "selector": ".fx-article__cover",
+        "values": [
+          {
+            "value": "purple"
+          },
+          {
+            "value": "blue"
+          },
+          {
+            "value": "green"
+          },
+          {
+            "value": "yellow"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "copied (havola nusxalandi)",
+        "trigger": "attribute",
+        "selector": ".fx-article__share-btn[data-state=\"copied\"]"
+      },
+      {
+        "name": "current section",
+        "trigger": "attribute",
+        "selector": ".fx-toc__link[aria-current]"
+      },
+      {
+        "name": "print",
+        "trigger": "media",
+        "selector": "@media print"
+      }
+    ],
+    "accessibility": {
+      "apg": "landmarks",
+      "role": "article",
+      "keyboard": [
+        {
+          "keys": "Tab",
+          "action": "Ortga havola → toifa → muallif → ulaşiş tugmalari → matn havolalari → mundarija"
+        },
+        {
+          "keys": "Enter, Space (tor ekranda)",
+          "action": "Mundarijani oçadi / yopadi"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-category-blue",
+      "--fx-bg-category-green",
+      "--fx-bg-category-purple",
+      "--fx-bg-category-yellow",
+      "--fx-bg-muted",
+      "--fx-bg-subtle",
+      "--fx-bg-surface",
+      "--fx-border-color-default",
+      "--fx-border-color-focus",
+      "--fx-border-color-strong",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-control-h-md",
+      "--fx-dialog-width",
+      "--fx-ease-standard",
+      "--fx-fg-success",
+      "--fx-font-adjust-display",
+      "--fx-font-family-display",
+      "--fx-font-size-display-lg",
+      "--fx-font-size-display-sm",
+      "--fx-font-size-lg",
+      "--fx-font-size-md",
+      "--fx-font-size-sm",
+      "--fx-font-size-xl",
+      "--fx-font-size-xs",
+      "--fx-font-weight-semibold",
+      "--fx-line-height-relaxed",
+      "--fx-line-height-tight",
+      "--fx-motion-fast",
+      "--fx-motion-press",
+      "--fx-radius-badge",
+      "--fx-radius-control",
+      "--fx-radius-surface",
+      "--fx-size-topbar",
+      "--fx-space-1",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-space-5",
+      "--fx-space-6",
+      "--fx-space-8",
+      "--fx-text-brand",
+      "--fx-text-primary",
+      "--fx-text-secondary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.29.0",
+    "updated": "0.29.0",
+    "changes": [
+      {
+        "version": "0.29.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "new",
+            "text": "Maqola sahifasi: lid, muallif, muqova, yopişqoq ulaşiş va mundarija, muallif kartasi, teglar va öxşaş maqolalar (4.178)"
+          }
+        ]
+      }
+    ]
+  }
+}

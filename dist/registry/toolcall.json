@@ -1,0 +1,187 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toolcall",
+  "type": "registry:style",
+  "title": "Vosita çaqiruvi kartasi",
+  "description": "Agent çaqirgan bitta vosita: nomi (mono), vaqti, holati (şakl + söz) va oçilsa kiriş (JSON) hamda natija. Holatlar: navbatda, bajarilmoqda, ruxsat kutmoqda, bajarildi, xato.",
+  "files": [
+    {
+      "path": "foxui/toolcall.css",
+      "type": "registry:file",
+      "target": "foxui/toolcall.css",
+      "content": "@layer fx.components {\n  \n  .fx-toolcall { border: var(--fx-border-width-default) solid var(--fx-border-color-default); border-radius: var(--fx-radius-overlay); background: var(--fx-bg-surface); font-size: var(--fx-font-size-sm); }\n  .fx-toolcall[data-state=\"waiting\"] { border-color: var(--fx-fg-warning); }\n  .fx-toolcall[data-state=\"error\"] { border-color: var(--fx-border-color-error); }\n  .fx-toolcall > summary { display: flex; align-items: center; gap: var(--fx-space-3); padding: var(--fx-space-2) var(--fx-space-3); border-radius: inherit; list-style: none; cursor: pointer; user-select: none; }\n  .fx-toolcall > summary::-webkit-details-marker { display: none; }\n  .fx-toolcall > summary:hover { background: var(--fx-bg-subtle); }\n  .fx-toolcall > summary:active { background: var(--fx-bg-muted); }\n  .fx-toolcall > summary:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: calc(var(--fx-border-width-focus) * -1); }\n  .fx-toolcall > summary > svg { flex: none; inline-size: var(--fx-size-icon-md); block-size: var(--fx-size-icon-md); fill: none; stroke: var(--fx-text-secondary); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }\n  .fx-toolcall__name { flex: 1; min-inline-size: 0; overflow: hidden; color: var(--fx-text-primary); font-family: var(--fx-font-family-mono); font-size-adjust: var(--fx-font-adjust-mono); font-size: var(--fx-font-size-sm); text-overflow: ellipsis; white-space: nowrap; }\n  .fx-toolcall__time { color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); font-variant-numeric: tabular-nums; }\n  .fx-toolcall__chev { transition: rotate var(--fx-motion-base) var(--fx-ease-standard); }\n  .fx-toolcall[open] .fx-toolcall__chev { rotate: 90deg; }\n  .fx-toolcall__status { display: inline-flex; align-items: center; gap: var(--fx-space-1); padding: var(--fx-space-1) var(--fx-space-2); border-radius: var(--fx-radius-badge); background: var(--fx-bg-muted); color: var(--fx-text-secondary); font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-medium); line-height: 1; white-space: nowrap; }\n  .fx-toolcall__status::before { content: \"\"; flex: none; box-sizing: border-box; inline-size: var(--fx-size-status-dot); block-size: var(--fx-size-status-dot); border-radius: var(--fx-radius-circle); background: currentColor; }\n  .fx-toolcall[data-state=\"pending\"] .fx-toolcall__status::before { background: transparent; border: var(--fx-border-width-default) dashed currentColor; }\n  .fx-toolcall[data-state=\"running\"] .fx-toolcall__status { background: var(--fx-bg-brand-subtle); color: var(--fx-text-brand); }\n  .fx-toolcall[data-state=\"running\"] .fx-toolcall__status::before { background: transparent; border: var(--fx-border-width-focus) solid currentColor; animation: fx-pulse var(--fx-duration-pulse) var(--fx-ease-standard) infinite; }\n  .fx-toolcall[data-state=\"waiting\"] .fx-toolcall__status { background: var(--fx-bg-warning-subtle); color: var(--fx-fg-warning); }\n  .fx-toolcall[data-state=\"waiting\"] .fx-toolcall__status::before { border-radius: var(--fx-radius-badge); background: transparent; border: var(--fx-border-width-focus) solid currentColor; }\n  .fx-toolcall[data-state=\"done\"] .fx-toolcall__status { background: var(--fx-bg-success-subtle); color: var(--fx-fg-success); }\n  .fx-toolcall[data-state=\"done\"] .fx-toolcall__status::before { border-radius: 0; background: currentColor; mask: center / contain no-repeat url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3L13 4.5' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E\"); }\n  .fx-toolcall[data-state=\"error\"] .fx-toolcall__status { background: var(--fx-bg-error-subtle); color: var(--fx-fg-error); }\n  .fx-toolcall[data-state=\"error\"] .fx-toolcall__status::before { rotate: 45deg; scale: 0.85; border-radius: 0; }\n  .fx-toolcall__body { display: grid; gap: var(--fx-space-3); padding: var(--fx-space-3); border-block-start: var(--fx-border-width-default) solid var(--fx-border-color-default); }\n  .fx-toolcall__section { display: grid; gap: var(--fx-space-1); min-inline-size: 0; }\n  .fx-toolcall__label { color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-medium); }\n  .fx-toolcall__body pre { margin: 0; padding: var(--fx-space-2) var(--fx-space-3); overflow-x: auto; border-radius: var(--fx-radius-badge); background: var(--fx-bg-muted); color: var(--fx-text-primary); font-family: var(--fx-font-family-mono); font-size-adjust: var(--fx-font-adjust-mono); font-size: var(--fx-font-size-xs); line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }\n  .fx-toolcall__error { margin: 0; color: var(--fx-text-error); }\n  @media (prefers-reduced-motion: reduce) { .fx-toolcall[data-state=\"running\"] .fx-toolcall__status::before { animation: none; } }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div style=\"display:grid;grid-template-columns:minmax(0,1fr);gap:var(--fx-space-3);inline-size:100%;max-inline-size:26rem\">\n<details class=\"fx-toolcall\" data-state=\"done\" open>\n  <summary><svg data-fx-icon=\"wrench\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M14.7 6.3a4 4 0 0 0-5.4 5.1L3 17.7 6.3 21l6.3-6.3a4 4 0 0 0 5.1-5.4l-2.6 2.6-2.4-.6-.6-2.4z\"/></svg><span class=\"fx-toolcall__name\">crm.mijozlar.qidirish</span><time class=\"fx-toolcall__time\">0,8 s</time><span class=\"fx-toolcall__status\">Bajarildi</span><svg data-fx-icon=\"chev\" class=\"fx-toolcall__chev\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M9 6l6 6-6 6\"/></svg></summary>\n  <div class=\"fx-toolcall__body\"><div class=\"fx-toolcall__section\"><span class=\"fx-toolcall__label\">Kiriş</span><pre>{ \"holat\": \"faol\", \"oxirgi_faollik\": \"&gt; 2 yil\" }</pre></div><div class=\"fx-toolcall__section\"><span class=\"fx-toolcall__label\">Natija</span><pre>12 ta yozuv topildi</pre></div></div>\n</details>\n<details class=\"fx-toolcall\" data-state=\"running\">\n  <summary><svg data-fx-icon=\"wrench\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M14.7 6.3a4 4 0 0 0-5.4 5.1L3 17.7 6.3 21l6.3-6.3a4 4 0 0 0 5.1-5.4l-2.6 2.6-2.4-.6-.6-2.4z\"/></svg><span class=\"fx-toolcall__name\">hisobot.qayta_hisoblash</span><time class=\"fx-toolcall__time\">3 s</time><span class=\"fx-toolcall__status\">Bajarilmoqda</span><svg data-fx-icon=\"chev\" class=\"fx-toolcall__chev\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M9 6l6 6-6 6\"/></svg></summary>\n  <div class=\"fx-toolcall__body\"><div class=\"fx-toolcall__section\"><span class=\"fx-toolcall__label\">Kiriş</span><pre>{ \"oy\": \"2026-10\" }</pre></div></div>\n</details>\n<details class=\"fx-toolcall\" data-state=\"waiting\">\n  <summary><svg data-fx-icon=\"wrench\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M14.7 6.3a4 4 0 0 0-5.4 5.1L3 17.7 6.3 21l6.3-6.3a4 4 0 0 0 5.1-5.4l-2.6 2.6-2.4-.6-.6-2.4z\"/></svg><span class=\"fx-toolcall__name\">crm.yozuvlar.oʻchirish</span><time class=\"fx-toolcall__time\"></time><span class=\"fx-toolcall__status\">Ruxsat kutmoqda</span><svg data-fx-icon=\"chev\" class=\"fx-toolcall__chev\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M9 6l6 6-6 6\"/></svg></summary>\n  <div class=\"fx-toolcall__body\"><div class=\"fx-toolcall__section\"><span class=\"fx-toolcall__label\">Kiriş</span><pre>{ \"yozuvlar\": 12 }</pre></div></div>\n</details>\n<details class=\"fx-toolcall\" data-state=\"error\">\n  <summary><svg data-fx-icon=\"wrench\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M14.7 6.3a4 4 0 0 0-5.4 5.1L3 17.7 6.3 21l6.3-6.3a4 4 0 0 0 5.1-5.4l-2.6 2.6-2.4-.6-.6-2.4z\"/></svg><span class=\"fx-toolcall__name\">eksport.pdf</span><time class=\"fx-toolcall__time\">1,4 s</time><span class=\"fx-toolcall__status\">Xato</span><svg data-fx-icon=\"chev\" class=\"fx-toolcall__chev\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M9 6l6 6-6 6\"/></svg></summary>\n  <div class=\"fx-toolcall__body\"><p class=\"fx-toolcall__error\">Fayl yozib bölmadi: disk töla.</p></div>\n</details>\n<details class=\"fx-toolcall\" data-state=\"pending\">\n  <summary><svg data-fx-icon=\"wrench\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M14.7 6.3a4 4 0 0 0-5.4 5.1L3 17.7 6.3 21l6.3-6.3a4 4 0 0 0 5.1-5.4l-2.6 2.6-2.4-.6-.6-2.4z\"/></svg><span class=\"fx-toolcall__name\">xabar.telegram</span><time class=\"fx-toolcall__time\"></time><span class=\"fx-toolcall__status\">Navbatda</span><svg data-fx-icon=\"chev\" class=\"fx-toolcall__chev\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M9 6l6 6-6 6\"/></svg></summary>\n  <div class=\"fx-toolcall__body\"><div class=\"fx-toolcall__section\"><span class=\"fx-toolcall__label\">Kiriş</span><pre>{ \"kanal\": \"mijozlar\" }</pre></div></div>\n</details>\n</div>",
+    "dont": [
+      "Holatni faqat rang bilan bermang — status yorliğidagi söz şart.",
+      "Maxfiy kalit va parolni kiriş/natijada körsatmang.",
+      "Uzun natijani kartaga töliq yoymang — pre içida aylanadi, ixçamlang."
+    ],
+    "a11y": "Native <details>; holat — matnli yorliq (rang yolğiz emas). Xato matni .fx-toolcall__error. “Ruxsat kutmoqda” holatida karta içiga .fx-approval qöying.",
+    "qisqa": "Agent qaysi vositani işlatgani, amal holati va qanday natija qaytganini körsatadi.",
+    "category": "display",
+    "layer": "compound",
+    "implementation": "css",
+    "whenToUse": [
+      "AI agent qaysi vositani qanday kiriş bilan çaqirganini körsatiş."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Bosqiçma-bosqiç umumiy jarayon",
+        "use": "trace"
+      },
+      {
+        "text": "Kod bloki",
+        "use": "code"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-toolcall",
+        "required": true
+      },
+      {
+        "part": "name",
+        "selector": ".fx-toolcall__name",
+        "required": true
+      },
+      {
+        "part": "time",
+        "selector": ".fx-toolcall__time"
+      },
+      {
+        "part": "status",
+        "selector": ".fx-toolcall__status",
+        "required": true
+      },
+      {
+        "part": "chev",
+        "selector": ".fx-toolcall__chev"
+      },
+      {
+        "part": "body",
+        "selector": ".fx-toolcall__body"
+      },
+      {
+        "part": "section",
+        "selector": ".fx-toolcall__section"
+      },
+      {
+        "part": "label",
+        "selector": ".fx-toolcall__label"
+      },
+      {
+        "part": "error",
+        "selector": ".fx-toolcall__error"
+      }
+    ],
+    "options": {
+      "state": {
+        "attr": "data-state",
+        "default": "done",
+        "values": [
+          {
+            "value": "pending",
+            "note": "Navbatda"
+          },
+          {
+            "value": "running",
+            "note": "Bajarilmoqda"
+          },
+          {
+            "value": "waiting",
+            "note": "Ruxsat kutmoqda"
+          },
+          {
+            "value": "error",
+            "note": "Xato"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "open",
+        "trigger": "attribute",
+        "selector": "[open]"
+      },
+      {
+        "name": "hover",
+        "trigger": "interaction",
+        "selector": ":hover"
+      },
+      {
+        "name": "focus",
+        "trigger": "interaction",
+        "selector": ":focus-visible"
+      }
+    ],
+    "accessibility": {
+      "apg": "disclosure",
+      "role": null,
+      "keyboard": [
+        {
+          "keys": "Enter, Space",
+          "action": "Tafsilotni oçadi / yopadi"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-brand-subtle",
+      "--fx-bg-error-subtle",
+      "--fx-bg-muted",
+      "--fx-bg-subtle",
+      "--fx-bg-success-subtle",
+      "--fx-bg-surface",
+      "--fx-bg-warning-subtle",
+      "--fx-border-color-default",
+      "--fx-border-color-error",
+      "--fx-border-color-focus",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-duration-pulse",
+      "--fx-ease-standard",
+      "--fx-fg-error",
+      "--fx-fg-success",
+      "--fx-fg-warning",
+      "--fx-font-adjust-mono",
+      "--fx-font-family-mono",
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-font-weight-medium",
+      "--fx-motion-base",
+      "--fx-radius-badge",
+      "--fx-radius-circle",
+      "--fx-radius-overlay",
+      "--fx-size-icon-md",
+      "--fx-size-status-dot",
+      "--fx-space-1",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-text-brand",
+      "--fx-text-error",
+      "--fx-text-primary",
+      "--fx-text-secondary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.23.0",
+    "updated": "0.23.0",
+    "changes": [
+      {
+        "version": "0.23.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Vosita çaqiruvi kartasi — 5 holat"
+          }
+        ]
+      }
+    ]
+  }
+}

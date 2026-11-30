@@ -1,0 +1,216 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "captcha",
+  "type": "registry:style",
+  "title": "Captcha ramkasi",
+  "description": "«Men robot emasman» (4.110, #27): uçinçi tomon captcha'si (Cloudflare Turnstile, reCAPTCHA, hCaptcha yoki öz serveringiz) uçun FoxUI ramkasi — forma içida begona körinmaydi, holatlar hamma provayderda bir xil: böş → «Tekşirilmoqda…» (halqa) → ✓ «Tasdiqlandi» / ! xato / ⟳ «Muddati tugadi». Belgi bosilganda «fx-captcha-verify» hodisasi çiqadi — integratsiya vidjetni .fx-captcha__slot'ga çaqiradi va natijani done(token) yoki fail(matn) bilan qaytaradi. Token yaşirin inputda; tasdiqsiz forma yuborilmaydi. data-expires — tokenning amal muddati (soniya). data-mode=\"invisible\" — körinmas tekşiruv uçun faqat xabar qatori.",
+  "files": [
+    {
+      "path": "foxui/captcha.css",
+      "type": "registry:file",
+      "target": "foxui/captcha.css",
+      "content": "@layer fx.components {\n  \n  .fx-captcha {\n    display: grid;\n    grid-template-columns: minmax(0, 1fr) auto;\n    align-items: center;\n    gap: var(--fx-space-2) var(--fx-space-4);\n    box-sizing: border-box; \n    inline-size: min(100%, var(--fx-popover-width));\n    padding: var(--fx-space-3) var(--fx-space-4);\n    border: var(--fx-border-width-default) solid var(--fx-border-color-field);\n    border-radius: var(--fx-radius-control);\n    background: var(--fx-bg-subtle);\n    color: var(--fx-text-primary);\n    font-size: var(--fx-font-size-sm);\n  }\n  .fx-captcha__check { display: inline-flex; align-items: center; gap: var(--fx-space-3); min-block-size: var(--fx-size-min-target); padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; }\n  .fx-captcha__check:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); border-radius: var(--fx-radius-badge); }\n  .fx-captcha__box {\n    flex: none;\n    display: grid;\n    place-items: center;\n    box-sizing: border-box;\n    inline-size: var(--fx-size-control-sm);\n    block-size: var(--fx-size-control-sm);\n    border: var(--fx-border-width-focus) solid var(--fx-border-color-strong);\n    border-radius: calc(var(--fx-size-control-sm) * var(--fx-radius-checkbox-ratio));\n    background: var(--fx-bg-field);\n    color: var(--fx-text-on-brand);\n    font-weight: var(--fx-font-weight-bold);\n    transition: background-color var(--fx-motion-fast) var(--fx-ease-standard), border-color var(--fx-motion-fast) var(--fx-ease-standard), scale var(--fx-motion-instant) var(--fx-ease-standard);\n  }\n  .fx-captcha__check:hover .fx-captcha__box { border-color: var(--fx-text-secondary); }\n  .fx-captcha__check:active .fx-captcha__box { scale: var(--fx-motion-press); }\n  .fx-captcha__brand { display: grid; justify-items: end; gap: calc(var(--fx-space-1) / 2); color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); text-align: end; }\n  .fx-captcha__brand a { color: inherit; }\n  .fx-captcha__slot { grid-column: 1 / -1; }\n  .fx-captcha__slot:empty { display: none; }\n  .fx-captcha__msg { grid-column: 1 / -1; margin: 0; font-size: var(--fx-font-size-xs); color: var(--fx-text-secondary); }\n  .fx-captcha__msg:empty { display: none; }\n  \n  .fx-captcha[data-state=\"loading\"] .fx-captcha__box { border-color: color-mix(in oklab, var(--fx-bg-brand-solid) 25%, transparent); border-block-start-color: var(--fx-bg-brand-solid); border-radius: var(--fx-radius-circle); background: transparent; animation: fx-spin var(--fx-duration-spin) linear infinite; }\n  .fx-captcha[data-state=\"loading\"] .fx-captcha__check { cursor: progress; }\n  \n  .fx-captcha[data-state=\"verified\"] .fx-captcha__box { border-color: transparent; background: var(--fx-fg-success); }\n  .fx-captcha[data-state=\"verified\"] .fx-captcha__box::before { content: \"✓\"; }\n  .fx-captcha[data-state=\"verified\"] .fx-captcha__check { cursor: default; }\n  \n  .fx-captcha[data-state=\"error\"] { border-color: var(--fx-border-color-error); }\n  .fx-captcha[data-state=\"error\"] .fx-captcha__box { border-color: var(--fx-border-color-error); color: var(--fx-text-error); }\n  .fx-captcha[data-state=\"error\"] .fx-captcha__box::before { content: \"!\"; }\n  .fx-captcha[data-state=\"error\"] .fx-captcha__msg { color: var(--fx-text-error); }\n  .fx-captcha[data-state=\"expired\"] .fx-captcha__box { color: var(--fx-text-secondary); }\n  .fx-captcha[data-state=\"expired\"] .fx-captcha__box::before { content: \"⟳\"; }\n  \n  .fx-captcha[data-mode=\"invisible\"] { grid-template-columns: minmax(0, 1fr); background: transparent; border-style: dashed; }\n  .fx-captcha[data-mode=\"invisible\"] .fx-captcha__brand { justify-items: start; text-align: start; }\n  .fx-captcha[data-size=\"compact\"] { grid-template-columns: minmax(0, 1fr); inline-size: auto; justify-self: start; }\n  .fx-captcha[data-size=\"compact\"] .fx-captcha__brand { justify-items: start; text-align: start; }\n  .fx-captcha[aria-disabled=\"true\"] { opacity: 0.6; pointer-events: none; }\n  @media (prefers-reduced-motion: reduce) { .fx-captcha[data-state=\"loading\"] .fx-captcha__box { animation: fx-pulse var(--fx-duration-pulse) var(--fx-ease-standard) infinite; } }\n  @media (forced-colors: active) { .fx-captcha__box { border-color: ButtonText; } }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<form class=\"fx-card\" style=\"padding:var(--fx-space-6);display:grid;gap:var(--fx-space-4);max-inline-size:26rem\" onsubmit=\"event.preventDefault()\">\n  <label class=\"fx-field\"><span class=\"fx-label\">Telefon</span><input class=\"fx-input\" type=\"tel\" value=\"+998 90 123 45 67\" autocomplete=\"tel\"></label>\n  <div class=\"fx-captcha\" data-fx-captcha data-name=\"captcha_token\" data-demo data-expires=\"120\">\n    <button type=\"button\" class=\"fx-captcha__check\"><span class=\"fx-captcha__box\" aria-hidden=\"true\"></span><span>Men robot emasman</span></button>\n    <span class=\"fx-captcha__brand\"><span>Bot himoyasi</span><a href=\"#\">Maxfiylik · Şartlar</a></span>\n    <div class=\"fx-captcha__slot\"></div>\n    <p class=\"fx-captcha__msg\" aria-live=\"polite\"></p>\n  </div>\n  <button class=\"fx-btn\" data-variant=\"primary\" type=\"submit\">SMS kod yuboriş</button>\n</form>\n<div style=\"display:grid;gap:var(--fx-space-3);margin-block-start:var(--fx-space-4)\">\n  <div class=\"fx-captcha\" data-fx-captcha data-state=\"verified\"><button type=\"button\" class=\"fx-captcha__check\"><span class=\"fx-captcha__box\" aria-hidden=\"true\"></span><span>Men robot emasman</span></button><span class=\"fx-captcha__brand\"><span>Bot himoyasi</span><a href=\"#\">Maxfiylik · Şartlar</a></span><p class=\"fx-captcha__msg\" aria-live=\"polite\"></p></div>\n  <div class=\"fx-captcha\" data-fx-captcha data-state=\"error\"><button type=\"button\" class=\"fx-captcha__check\"><span class=\"fx-captcha__box\" aria-hidden=\"true\"></span><span>Men robot emasman</span></button><span class=\"fx-captcha__brand\"><span>Bot himoyasi</span><a href=\"#\">Maxfiylik · Şartlar</a></span><p class=\"fx-captcha__msg\" aria-live=\"polite\"></p></div>\n  <div class=\"fx-captcha\" data-fx-captcha data-state=\"expired\" data-size=\"compact\"><button type=\"button\" class=\"fx-captcha__check\"><span class=\"fx-captcha__box\" aria-hidden=\"true\"></span><span>Men robot emasman</span></button><span class=\"fx-captcha__brand\"><span>Bot himoyasi</span><a href=\"#\">Maxfiylik · Şartlar</a></span><p class=\"fx-captcha__msg\" aria-live=\"polite\"></p></div>\n  <div class=\"fx-captcha\" data-fx-captcha data-mode=\"invisible\" data-state=\"loading\"><span class=\"fx-captcha__brand\"><span>Sahifa bot himoyasi bilan tekşirilmoqda</span></span><p class=\"fx-captcha__msg\" aria-live=\"polite\"></p></div>\n</div>",
+    "dont": [
+      "Har formaga captcha qöymang — faqat SMS yuboriş, röyxatdan ötiş, parolni tiklaş kabi suiiste'mol qilinadigan joyga.",
+      "Rasmli «svetoforni toping» captcha'sini asosiy yöl qilmang — köriş qiyin odam uçun tösiq; körinmas tekşiruv yoki audio muqobil bölsin.",
+      "Muddati tugagan tokenni jimgina yubormang — holat «Muddati tugadi» deb aytilsin."
+    ],
+    "a11y": "Belgi — role=\"checkbox\" (aria-checked: false / mixed — tekşirilmoqda / true), ildizda aria-busy. Holat matni .fx-captcha__msg içida (aria-live). Tasdiqlangandan keyin belgi aria-disabled. Rang yolğiz emas: ✓, !, ⟳ va matn.",
+    "qisqa": "Formada foydalanuvçining robot emasligini tasdiqlaş oynasi va natijasini körsatadi.",
+    "category": "input",
+    "layer": "molecule",
+    "implementation": "css+js",
+    "whenToUse": [
+      "SMS kod yuboriş, röyxatdan ötiş, parolni tiklaş, oçiq aloqa formasi.",
+      "Bir xil körinişda turli captcha provayderlarini almaştiriş."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Oddiy rozilik belgisi",
+        "use": "check"
+      },
+      {
+        "text": "SMS orqali tasdiqlaş kodi",
+        "use": "otp"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-captcha",
+        "required": true
+      },
+      {
+        "part": "check",
+        "selector": ".fx-captcha__check"
+      },
+      {
+        "part": "box",
+        "selector": ".fx-captcha__box"
+      },
+      {
+        "part": "brand",
+        "selector": ".fx-captcha__brand"
+      },
+      {
+        "part": "slot",
+        "selector": ".fx-captcha__slot"
+      },
+      {
+        "part": "message",
+        "selector": ".fx-captcha__msg"
+      }
+    ],
+    "options": {
+      "state": {
+        "attr": "data-state",
+        "default": "idle",
+        "values": [
+          {
+            "value": "idle"
+          },
+          {
+            "value": "loading",
+            "note": "Tekşirilmoqda…"
+          },
+          {
+            "value": "verified",
+            "note": "✓ Tasdiqlandi"
+          },
+          {
+            "value": "error",
+            "note": "! xato matni"
+          },
+          {
+            "value": "expired",
+            "note": "⟳ Muddati tugadi"
+          }
+        ]
+      },
+      "mode": {
+        "attr": "data-mode",
+        "default": "checkbox",
+        "values": [
+          {
+            "value": "checkbox"
+          },
+          {
+            "value": "invisible",
+            "note": "körinmas tekşiruv — faqat xabar"
+          }
+        ]
+      },
+      "size": {
+        "attr": "data-size",
+        "default": "normal",
+        "values": [
+          {
+            "value": "normal"
+          },
+          {
+            "value": "compact",
+            "note": "tor ustun — brend pastda"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "loading",
+        "trigger": "attribute",
+        "selector": "[data-state=\"loading\"]"
+      },
+      {
+        "name": "verified",
+        "trigger": "attribute",
+        "selector": "[data-state=\"verified\"]"
+      },
+      {
+        "name": "error",
+        "trigger": "attribute",
+        "selector": "[data-state=\"error\"]"
+      },
+      {
+        "name": "expired",
+        "trigger": "attribute",
+        "selector": "[data-state=\"expired\"]"
+      },
+      {
+        "name": "disabled",
+        "trigger": "attribute",
+        "selector": "[aria-disabled=\"true\"]"
+      }
+    ],
+    "accessibility": {
+      "apg": "checkbox",
+      "role": "checkbox",
+      "keyboard": [
+        {
+          "keys": "Boʻshliq / Enter",
+          "action": "Tekşiruvni boşlaydi"
+        },
+        {
+          "keys": "Tab",
+          "action": "Belgi → brend havolalari"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-brand-solid",
+      "--fx-bg-field",
+      "--fx-bg-subtle",
+      "--fx-border-color-error",
+      "--fx-border-color-field",
+      "--fx-border-color-focus",
+      "--fx-border-color-strong",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-duration-pulse",
+      "--fx-duration-spin",
+      "--fx-ease-standard",
+      "--fx-fg-success",
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-font-weight-bold",
+      "--fx-motion-fast",
+      "--fx-motion-instant",
+      "--fx-motion-press",
+      "--fx-popover-width",
+      "--fx-radius-badge",
+      "--fx-radius-checkbox-ratio",
+      "--fx-radius-circle",
+      "--fx-radius-control",
+      "--fx-size-control-sm",
+      "--fx-size-min-target",
+      "--fx-space-1",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-text-error",
+      "--fx-text-on-brand",
+      "--fx-text-primary",
+      "--fx-text-secondary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.29.0",
+    "updated": "0.29.0",
+    "changes": [
+      {
+        "version": "0.29.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "new",
+            "text": "Captcha ramkasi (4.110): uçinçi tomon captcha'si uçun bir xil «Men robot emasman» — tekşirilmoqda / tasdiqlandi / xato / muddati tugadi holatlari, token yaşirin inputda."
+          }
+        ]
+      }
+    ]
+  }
+}

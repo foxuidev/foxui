@@ -1,0 +1,127 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "copy",
+  "type": "registry:style",
+  "title": "Nusxa tugmasi",
+  "description": "Bir bosişda matn clipboard'ga yoziladi: nusxa ikoni ✓ ga yumşoq almaşadi (2 soniya), natija e'lon qilinadi. data-copy-target — element, data-copy — matn.",
+  "files": [
+    {
+      "path": "foxui/copy.css",
+      "type": "registry:file",
+      "target": "foxui/copy.css",
+      "content": "@layer fx.components {\n  \n  .fx-copy { position: relative; display: inline-grid; place-items: center; flex: none; inline-size: var(--fx-control-h-sm); block-size: var(--fx-control-h-sm); padding: 0; border: 0; border-radius: var(--fx-radius-control); background: transparent; color: var(--fx-text-secondary); font: inherit; cursor: pointer; transition: background-color var(--fx-motion-fast) var(--fx-ease-standard), color var(--fx-motion-fast) var(--fx-ease-standard), scale var(--fx-motion-instant) var(--fx-ease-standard); }\n  .fx-copy:hover { background: var(--fx-bg-muted); color: var(--fx-text-primary); }\n  .fx-copy:active { scale: var(--fx-motion-press); }\n  .fx-copy:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-default); }\n  .fx-copy > svg { grid-area: 1 / 1; inline-size: var(--fx-size-icon-md); block-size: var(--fx-size-icon-md); transition: opacity var(--fx-motion-fast) var(--fx-ease-standard), scale var(--fx-motion-base) var(--fx-ease-spring); }\n  .fx-copy > [data-fx-icon=\"check\"] { opacity: 0; scale: 0.5; }\n  .fx-copy[data-state=\"copied\"] { color: var(--fx-fg-success); }\n  .fx-copy[data-state=\"copied\"] > [data-fx-icon=\"copy\"] { opacity: 0; scale: 0.5; }\n  .fx-copy[data-state=\"copied\"] > [data-fx-icon=\"check\"] { opacity: 1; scale: 1; }\n  .fx-copy[data-state=\"error\"] { color: var(--fx-fg-error); }\n  .fx-copy__status { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }\n  \n  .fx-copy[data-variant=\"text\"] { inline-size: auto; padding-inline: var(--fx-space-3); gap: var(--fx-space-2); grid-auto-flow: column; font-size: var(--fx-font-size-xs); }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<span class=\"fx-code-inline\" id=\"kalit1\">fx_live_9a2b</span>\n<button class=\"fx-copy\" type=\"button\" data-fx-copy data-copy-target=\"#kalit1\" aria-label=\"Kalitni nusxalaş\"><svg data-fx-icon=\"copy\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V6a2 2 0 0 1 2-2h9\"/></svg><svg data-fx-icon=\"check\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"M5 12l5 5 9-10\"/></svg><span class=\"fx-copy__status\" role=\"status\"></span></button>",
+    "dont": [
+      "Maxfiy kalitni sahifada oldindan oçib qöymang — faqat egasiga körsating.",
+      "Tugmaga aria-label bering (ikon-tugma)."
+    ],
+    "a11y": "Ikon-tugma: aria-label. Natija .fx-copy__status (role=status) orqali «Nusxalandi» deb e'lon qilinadi; holat faqat ikon rangiga tayanmaydi (✓ shakli).",
+    "qisqa": "Matndan bir bosişda nusxa oladi va nusxalanganini belgi bilan bildiradi.",
+    "category": "action",
+    "layer": "primitive",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Kod, kalit, havola, buyruqni nusxalaş."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Oddiy amal tugmasi",
+        "use": "button"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-copy",
+        "required": true
+      },
+      {
+        "part": "status",
+        "selector": ".fx-copy__status"
+      }
+    ],
+    "options": {
+      "variant": {
+        "attr": "data-variant",
+        "default": "icon",
+        "values": [
+          {
+            "value": "text"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "copied",
+        "trigger": "attribute",
+        "selector": "[data-state=\"copied\"]"
+      },
+      {
+        "name": "error",
+        "trigger": "attribute",
+        "selector": "[data-state=\"error\"]"
+      },
+      {
+        "name": "hover",
+        "trigger": "interaction",
+        "selector": ":hover"
+      },
+      {
+        "name": "focus",
+        "trigger": "interaction",
+        "selector": ":focus-visible"
+      }
+    ],
+    "accessibility": {
+      "role": "button",
+      "keyboard": [
+        {
+          "keys": "Enter, Space",
+          "action": "Matnni nusxalaydi"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-muted",
+      "--fx-border-color-focus",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-control-h-sm",
+      "--fx-ease-spring",
+      "--fx-ease-standard",
+      "--fx-fg-error",
+      "--fx-fg-success",
+      "--fx-font-size-xs",
+      "--fx-motion-base",
+      "--fx-motion-fast",
+      "--fx-motion-instant",
+      "--fx-motion-press",
+      "--fx-radius-control",
+      "--fx-size-icon-md",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-text-primary",
+      "--fx-text-secondary"
+    ],
+    "since": "0.22.0",
+    "updated": "0.22.0",
+    "changes": [
+      {
+        "version": "0.22.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Nusxa tugmasi: ikon ✓ ga yumşoq almaşadi, natija e'lon qilinadi"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+@layer fx.components {
+  
+  .fx-statstrip { display: flex; flex-wrap: wrap; align-items: stretch; gap: var(--fx-space-3) var(--fx-space-8); margin: 0; padding-block: var(--fx-space-4); border-block: var(--fx-border-width-default) solid var(--fx-border-color-default); }
+  .fx-statstrip__item { display: grid; align-content: start; gap: var(--fx-space-1); min-inline-size: 0; margin: 0; }
+  .fx-statstrip__label { color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-medium); }
+  .fx-statstrip__value { margin: 0; font-family: var(--fx-font-family-numeric); font-size-adjust: var(--fx-font-adjust-numeric); font-size: var(--fx-font-size-xl); font-weight: var(--fx-font-weight-medium); font-variant-numeric: tabular-nums; line-height: 1.1; color: var(--fx-text-primary); }
+  .fx-statstrip__item[data-tone="error"] .fx-statstrip__value { color: var(--fx-fg-error); }
+  .fx-statstrip__item[data-tone="warning"] .fx-statstrip__value { color: var(--fx-fg-warning); }
+  .fx-statstrip__hint { color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); }
+  .fx-statstrip__aging { flex: 1 1 calc(var(--fx-popover-width) * 0.7); display: grid; align-content: start; gap: var(--fx-space-2); min-inline-size: 0; }
+}

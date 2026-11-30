@@ -1,0 +1,178 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "alert",
+  "type": "registry:style",
+  "title": "Ogohlantiriş",
+  "description": "Bölim yoki sahifadagi muhim xabar: töla tusli yuza, holat belgisi (şakl), sarlavha, matn, bitta havola, ixtiyoriy yopiş. Ohanglar: neytral, info, success, warning, error, brand. Kengaytma: .fx-alert__icon (ikon slot — şakl-belgi örniga ikon).",
+  "files": [
+    {
+      "path": "foxui/alert.css",
+      "type": "registry:file",
+      "target": "foxui/alert.css",
+      "content": "@layer fx.components {\n  \n  .fx-alert {\n    --_bg: var(--fx-bg-muted);\n    --_fg: var(--fx-text-secondary);\n    display: grid;\n    grid-template-columns: auto minmax(0, 1fr) auto;\n    align-items: start;\n    gap: var(--fx-space-1) var(--fx-space-3);\n    padding: var(--fx-space-4);\n    border-radius: var(--fx-radius-surface);\n    background: var(--_bg);\n    color: var(--fx-text-primary);\n    font-size: var(--fx-font-size-sm);\n    line-height: 1.5;\n  }\n  .fx-alert::before { content: \"\"; grid-row: span 2; margin-block-start: calc(var(--fx-space-1) * 0.75); inline-size: var(--fx-size-status-dot); block-size: var(--fx-size-status-dot); border-radius: var(--fx-radius-badge); background: var(--_fg); }\n  .fx-alert[data-tone=\"info\"] { --_bg: var(--fx-bg-info-subtle); --_fg: var(--fx-fg-info); }\n  .fx-alert[data-tone=\"info\"]::before { border-radius: var(--fx-radius-circle); }\n  .fx-alert[data-tone=\"success\"] { --_bg: var(--fx-bg-success-subtle); --_fg: var(--fx-fg-success); }\n  .fx-alert[data-tone=\"success\"]::before { border-radius: var(--fx-radius-circle); }\n  .fx-alert[data-tone=\"warning\"] { --_bg: var(--fx-bg-warning-subtle); --_fg: var(--fx-fg-warning); }\n  .fx-alert[data-tone=\"warning\"]::before { clip-path: polygon(50% 0, 100% 100%, 0 100%); border-radius: 0; }\n  .fx-alert[data-tone=\"error\"] { --_bg: var(--fx-bg-error-subtle); --_fg: var(--fx-fg-error); }\n  .fx-alert[data-tone=\"error\"]::before { rotate: 45deg; scale: 0.85; border-radius: 0; }\n  .fx-alert[data-tone=\"brand\"] { --_bg: var(--fx-bg-brand-subtle); --_fg: var(--fx-text-brand); }\n  .fx-alert__title { margin: 0; grid-column: 2; font-weight: var(--fx-font-weight-semibold); }\n  .fx-alert__text { margin: 0; grid-column: 2; color: var(--fx-text-secondary); }\n  .fx-alert__list { grid-column: 2; margin: var(--fx-space-1) 0 0; padding-inline-start: var(--fx-space-4); color: var(--fx-text-secondary); }\n  .fx-alert__list a { color: inherit; text-decoration: underline; text-underline-offset: calc(var(--fx-space-1) * 0.75); }\n  .fx-alert__action { grid-column: 2; justify-self: start; margin-block-start: var(--fx-space-1); color: var(--_fg); font-weight: var(--fx-font-weight-semibold); text-decoration: underline; text-underline-offset: calc(var(--fx-space-1) * 0.75); }\n  \n  button.fx-alert__action { padding: 0; border: 0; background: none; font: inherit; font-weight: var(--fx-font-weight-semibold); cursor: pointer; }\n  .fx-alert__close { grid-column: 3; grid-row: 1; inline-size: var(--fx-size-min-target); block-size: var(--fx-size-min-target); margin: calc(var(--fx-space-1) * -1); padding: 0; border: 0; border-radius: var(--fx-radius-badge); background: transparent; color: var(--fx-text-secondary); font: inherit; font-size: var(--fx-font-size-lg); line-height: 1; cursor: pointer; }\n  .fx-alert__close:hover { color: var(--fx-text-primary); }\n  .fx-alert__close:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); }\n  .fx-alert[data-layout=\"compact\"] { padding: var(--fx-space-2) var(--fx-space-3); align-items: center; }\n  .fx-alert[data-layout=\"compact\"]::before { grid-row: auto; margin: 0; }\n  \n  .fx-alert__icon { grid-row: span 2; flex: none; inline-size: var(--fx-size-icon-md); block-size: var(--fx-size-icon-md); color: var(--_fg); }\n  .fx-alert:has(> .fx-alert__icon)::before { content: none; }\n  .fx-alert > .fx-alert__icon { margin-block-start: calc(var(--fx-space-1) / 2); }\n  @media (forced-colors: active) { .fx-alert { border: var(--fx-border-width-default) solid CanvasText; } }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div class=\"fx-alert\" data-tone=\"warning\" role=\"status\">\n  <p class=\"fx-alert__title\">Obuna 3 kundan keyin tugaydi</p>\n  <p class=\"fx-alert__text\">Yangilanişlar va MCP töxtaydi; yuklab olingan versiyalar qoladi.</p>\n  <a class=\"fx-alert__action\" href=\"#\">Uzaytiriş</a>\n  <button class=\"fx-alert__close\" type=\"button\" aria-label=\"Yopiş\">×</button>\n</div>\n<div class=\"fx-alert\" data-tone=\"info\" data-layout=\"compact\"><p class=\"fx-alert__title\">Yangi versiya bor: 0.10.0</p></div>\n<div class=\"fx-alert\" data-tone=\"info\" role=\"status\"><svg class=\"fx-alert__icon\" viewBox=\"0 0 20 20\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"10\" r=\"8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><path d=\"M10 9v5M10 6.2v.1\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"/></svg><p class=\"fx-alert__title\">Yangilaniş tayyor</p><p class=\"fx-alert__text\">Sahifani yangilang.</p></div>",
+    "dont": [
+      "Bir bölimda ikkitadan ortiq ogohlantiriş qöymang.",
+      "Çap rangli çiziq qöşmang — butun yuza tusli."
+    ],
+    "a11y": "Darhol öqilişi kerak bölsa role=\"alert\", aks holda role=\"status\". Yopiş tugmasida aria-label.",
+    "qisqa": "Sahifadagi muhim xabarni ajratib körsatadi va kerak bölsa keyingi qadamga yönaltiradi.",
+    "category": "feedback",
+    "layer": "molecule",
+    "implementation": "css",
+    "whenToUse": [
+      "Sahifa yoki bölim haqidagi muhim, doimiy xabar."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Amal natijasi (vaqtinçalik)",
+        "use": "toast"
+      },
+      {
+        "text": "Maydon xatosi",
+        "use": "input"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-alert",
+        "required": true
+      },
+      {
+        "part": "title",
+        "selector": ".fx-alert__title",
+        "required": true
+      },
+      {
+        "part": "text",
+        "selector": ".fx-alert__text"
+      },
+      {
+        "part": "action",
+        "selector": ".fx-alert__action"
+      },
+      {
+        "part": "list",
+        "selector": ".fx-alert__list"
+      },
+      {
+        "part": "close",
+        "selector": ".fx-alert__close"
+      },
+      {
+        "part": "icon",
+        "selector": ".fx-alert__icon"
+      }
+    ],
+    "options": {
+      "tone": {
+        "attr": "data-tone",
+        "default": "neutral",
+        "values": [
+          {
+            "value": "neutral"
+          },
+          {
+            "value": "info"
+          },
+          {
+            "value": "success"
+          },
+          {
+            "value": "warning"
+          },
+          {
+            "value": "error"
+          },
+          {
+            "value": "brand"
+          }
+        ]
+      },
+      "layout": {
+        "attr": "data-layout",
+        "default": "default",
+        "values": [
+          {
+            "value": "default"
+          },
+          {
+            "value": "compact"
+          }
+        ]
+      }
+    },
+    "states": [],
+    "accessibility": {
+      "apg": "alert",
+      "role": "status",
+      "keyboard": [
+        {
+          "keys": "Tab, Enter",
+          "action": "Havola va yopiş tugmasi"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-brand-subtle",
+      "--fx-bg-error-subtle",
+      "--fx-bg-info-subtle",
+      "--fx-bg-muted",
+      "--fx-bg-success-subtle",
+      "--fx-bg-warning-subtle",
+      "--fx-border-color-focus",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-fg-error",
+      "--fx-fg-info",
+      "--fx-fg-success",
+      "--fx-fg-warning",
+      "--fx-font-size-lg",
+      "--fx-font-size-sm",
+      "--fx-font-weight-semibold",
+      "--fx-radius-badge",
+      "--fx-radius-circle",
+      "--fx-radius-surface",
+      "--fx-size-icon-md",
+      "--fx-size-min-target",
+      "--fx-size-status-dot",
+      "--fx-space-1",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-text-brand",
+      "--fx-text-primary",
+      "--fx-text-secondary"
+    ],
+    "since": "0.10.0",
+    "updated": "0.22.0",
+    "changes": [
+      {
+        "version": "0.22.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Alert içida xatolar röyxati"
+          }
+        ]
+      },
+      {
+        "version": "0.10.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Ogohlantiriş — töla tusli yuza, holat şakli, sarlavha, matn, bitta havola, yopiş; ixçam köriniş"
+          }
+        ]
+      }
+    ]
+  }
+}

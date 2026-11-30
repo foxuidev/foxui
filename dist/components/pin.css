@@ -1,0 +1,13 @@
+@layer fx.components {
+  
+  .fx-pin { display: inline-grid; place-items: center; flex: none; inline-size: var(--fx-control-h-sm); block-size: var(--fx-control-h-sm); padding: 0; border: 0; border-radius: var(--fx-radius-circle); background: transparent; color: var(--fx-text-tertiary); cursor: pointer; transition: color var(--fx-motion-fast) var(--fx-ease-standard), background-color var(--fx-motion-fast) var(--fx-ease-standard), scale var(--fx-motion-instant) var(--fx-ease-standard); }
+  .fx-pin > svg { inline-size: var(--fx-size-icon-md); block-size: var(--fx-size-icon-md); }
+  .fx-pin > svg + svg { display: none; }
+  .fx-pin:hover { background: var(--fx-bg-muted); color: var(--fx-text-primary); }
+  .fx-pin:active { scale: var(--fx-motion-press); }
+  .fx-pin:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-default); }
+  .fx-pin[aria-pressed="true"] { color: var(--fx-fg-warning); }
+  .fx-pin[aria-pressed="true"] > svg:first-child { display: none; }
+  .fx-pin[aria-pressed="true"] > svg + svg { display: block; }
+  .fx-pin[aria-busy="true"] { opacity: 0.6; pointer-events: none; }
+}

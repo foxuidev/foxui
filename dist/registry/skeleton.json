@@ -1,0 +1,217 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "skeleton",
+  "type": "registry:style",
+  "title": "Skelet (karkas)",
+  "description": "Yuklanayotgan ma'lumot örnida kulrang şakllar (karkas): qator (standart), sarlavha, doira, blok, kvadrat, rasm, tugma; kompozitlar — .fx-skeleton-group (paragraf), .fx-skeleton-row (avatar+qatorlar; data-type=table, data-cols), .fx-skeleton-card. 24.10: 300 ms qoidasi — kontent şu vaqt içida kelsa skelet umuman körinmaydi (CSS, JS'siz; data-delay=\"0\" — darhol); yaltiraş (data-anim=\"shimmer\") faqat transform bilan, butun guruhga ham beriladi; .fx-skeleton-zone — skelet va kontent bitta katakda, aria-busy almaşganda joy siljimaydi. Jonli namuna: /namuna/karkas/.",
+  "files": [
+    {
+      "path": "foxui/skeleton.css",
+      "type": "registry:file",
+      "target": "foxui/skeleton.css",
+      "content": "@layer fx.components {\n  \n  \n  .fx-skeleton { display: block; block-size: var(--fx-font-size-sm); border-radius: var(--fx-radius-badge); background: var(--fx-bg-muted); animation: fx-skeleton-kech var(--fx-skeleton-kech, var(--fx-duration-instant)) var(--fx-ease-standard) var(--fx-skeleton-delay, var(--fx-duration-delay-skeleton)) backwards, fx-pulse var(--fx-duration-pulse) var(--fx-ease-standard) infinite; }\n  .fx-skeleton-card, .fx-skeleton-zone__fallback, .fx-skeleton-tana { animation: fx-skeleton-kech var(--fx-skeleton-kech, var(--fx-duration-instant)) var(--fx-ease-standard) var(--fx-skeleton-delay, var(--fx-duration-delay-skeleton)) backwards; }\n  [data-delay=\"0\"]:is(.fx-skeleton, .fx-skeleton-card, .fx-skeleton-zone, .fx-skeleton-group, .fx-skeleton-row) { --fx-skeleton-delay: 0s; --fx-skeleton-kech: 0s; }\n  @keyframes fx-skeleton-kech { from, to { visibility: hidden; } }\n  .fx-skeleton[data-shape=\"title\"] { block-size: var(--fx-font-size-xl); inline-size: 60%; }\n  .fx-skeleton[data-shape=\"circle\"] { inline-size: var(--fx-size-avatar-md); block-size: var(--fx-size-avatar-md); border-radius: var(--fx-radius-circle); }\n  .fx-skeleton[data-shape=\"block\"] { block-size: calc(var(--fx-space-12) * 2); border-radius: var(--fx-radius-surface); }\n  \n  :is(.fx-skeleton[data-anim=\"shimmer\"], [data-anim=\"shimmer\"] .fx-skeleton) { position: relative; overflow: hidden; animation-name: fx-skeleton-kech; }\n  :is(.fx-skeleton[data-anim=\"shimmer\"], [data-anim=\"shimmer\"] .fx-skeleton)::after { content: \"\"; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--fx-bg-surface) 70%, transparent), transparent); transform: translateX(-100%); animation: fx-skeleton-shimmer var(--fx-duration-shimmer) var(--fx-ease-standard) infinite; }\n  @keyframes fx-skeleton-shimmer { to { transform: translateX(100%); } }\n  @media (prefers-reduced-motion: reduce) {\n    .fx-skeleton { animation-name: fx-skeleton-kech; }\n    :is(.fx-skeleton[data-anim=\"shimmer\"], [data-anim=\"shimmer\"] .fx-skeleton)::after { content: none; }\n  }\n  \n  .fx-skeleton[data-shape=\"square\"] { inline-size: var(--fx-size-avatar-md); block-size: var(--fx-size-avatar-md); border-radius: calc(var(--fx-size-avatar-md) * var(--fx-radius-avatar-ratio)); }\n  .fx-skeleton[data-shape=\"image\"] { aspect-ratio: 16 / 9; block-size: auto; border-radius: var(--fx-radius-surface); }\n  .fx-skeleton[data-shape=\"button\"] { inline-size: calc(var(--fx-space-12) * 2); block-size: var(--fx-control-h-md); border-radius: var(--fx-radius-control); }\n  \n  .fx-skeleton-group { display: grid; gap: var(--fx-space-2); min-inline-size: 0; }\n  .fx-skeleton-group > .fx-skeleton:last-child:not(:only-child) { inline-size: 65%; }\n  \n  .fx-skeleton-row { display: flex; align-items: center; gap: var(--fx-space-3); }\n  .fx-skeleton-row > .fx-skeleton-group { flex: 1; }\n  \n  .fx-skeleton-row[data-type=\"table\"] { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--fx-space-4); padding-block: var(--fx-space-3); border-block-end: var(--fx-border-width-default) solid var(--fx-border-color-default); }\n  .fx-skeleton-row[data-type=\"table\"][data-cols=\"3\"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }\n  .fx-skeleton-row[data-type=\"table\"][data-cols=\"5\"] { grid-template-columns: repeat(5, minmax(0, 1fr)); }\n  .fx-skeleton-row[data-type=\"table\"][data-cols=\"6\"] { grid-template-columns: repeat(6, minmax(0, 1fr)); }\n  \n  .fx-skeleton-card { display: grid; gap: var(--fx-space-3); padding: var(--fx-space-5); border: var(--fx-border-width-default) solid var(--fx-border-color-surface); border-radius: var(--fx-radius-surface); background: var(--fx-bg-surface); }\n  \n  .fx-skeleton-zone { display: grid; position: relative; min-inline-size: 0; }\n  \n  .fx-skeleton-tana { display: grid; gap: var(--fx-space-3); padding-block: var(--fx-space-6); }\n  .fx-skeleton-zone > :is(.fx-skeleton-zone__fallback, .fx-skeleton-zone__content) { grid-area: 1 / 1; min-inline-size: 0; }\n  \n  .fx-skeleton-zone:has(> .fx-skeleton-zone__content:not(:empty)) > .fx-skeleton-zone__fallback { position: absolute; inset: 0; overflow: hidden; }\n  .fx-skeleton-zone[aria-busy=\"true\"] > .fx-skeleton-zone__content { visibility: hidden; }\n  .fx-skeleton-zone:not([aria-busy=\"true\"]) > .fx-skeleton-zone__fallback { display: none; }\n  .fx-skeleton-zone[aria-busy=\"false\"] > .fx-skeleton-zone__content { animation: fx-skeleton-ochil var(--fx-duration-base) var(--fx-ease-standard); }\n  @keyframes fx-skeleton-ochil { from { opacity: 0; } }\n  @media (prefers-reduced-motion: reduce) { .fx-skeleton-zone[aria-busy=\"false\"] > .fx-skeleton-zone__content { animation: none; } }\n  @media (forced-colors: active) { .fx-skeleton { background: GrayText; forced-color-adjust: none; } }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<!-- Karta röyxati: guruhga data-anim=\"shimmer\" — hamma şakl yaltiraydi -->\n<div class=\"fx-skeleton-card\" data-anim=\"shimmer\" aria-hidden=\"true\" style=\"max-width:320px\"><span class=\"fx-skeleton\" data-shape=\"image\"></span><span class=\"fx-skeleton\" data-shape=\"title\"></span><div class=\"fx-skeleton-group\"><span class=\"fx-skeleton\"></span><span class=\"fx-skeleton\"></span></div></div>\n\n<!-- Profil: avatar + qatorlar -->\n<div class=\"fx-skeleton-row\" data-anim=\"shimmer\" aria-hidden=\"true\"><span class=\"fx-skeleton\" data-shape=\"circle\"></span><div class=\"fx-skeleton-group\"><span class=\"fx-skeleton\" data-shape=\"title\"></span><span class=\"fx-skeleton\"></span></div></div>\n\n<!-- Jadval qatorlari -->\n<div data-anim=\"shimmer\" aria-hidden=\"true\"><div class=\"fx-skeleton-row\" data-type=\"table\"><span class=\"fx-skeleton\"></span><span class=\"fx-skeleton\"></span><span class=\"fx-skeleton\"></span><span class=\"fx-skeleton\"></span></div><div class=\"fx-skeleton-row\" data-type=\"table\"><span class=\"fx-skeleton\"></span><span class=\"fx-skeleton\"></span><span class=\"fx-skeleton\"></span><span class=\"fx-skeleton\"></span></div></div>\n\n<!-- Zona: kontent kelguncha skelet (300 ms dan keyin), keyin joy siljimasdan almaşadi. JS faqat aria-busy'ni \"false\" qiladi -->\n<div class=\"fx-skeleton-zone\" aria-busy=\"true\" aria-label=\"Mijozlar\">\n  <div class=\"fx-skeleton-zone__fallback\" data-anim=\"shimmer\" aria-hidden=\"true\"><div class=\"fx-skeleton-group\"><span class=\"fx-skeleton\" data-shape=\"title\"></span><span class=\"fx-skeleton\"></span><span class=\"fx-skeleton\"></span></div></div>\n  <div class=\"fx-skeleton-zone__content\">…kelgan kontent…</div>\n</div>",
+    "dont": [
+      "Skelet keçikişini olib taşlamang (data-delay=\"0\" faqat namuna sahifasida) — 300 ms dan qisqa yuklanişda lipillaydi.",
+      "Skelet öliçami kontentnikidan farq qilmasin — almaşganda sahifa siljiydi (CLS).",
+      "Butun sahifaga bitta spinner örniga skelet qöying, lekin tuzilmasi noma'lum kutişga — spinner."
+    ],
+    "a11y": "Konteynerda aria-busy=\"true\" va aria-label; tugagaç \"false\" yoki olib taşlang. Şakllar aria-hidden.",
+    "qisqa": "Mazmun yuklanayotganda keyin paydo böladigan matn va rasmlar joyini kulrang şakllarda körsatadi.",
+    "category": "feedback",
+    "layer": "molecule",
+    "implementation": "css",
+    "whenToUse": [
+      "Sahifa yoki blok tuzilmasi ma'lum, ma'lumot hali kelmagan."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Tugma içidagi kutiş",
+        "use": "button"
+      },
+      {
+        "text": "Tuzilmasi noma'lum kutiş",
+        "use": "spinner"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-skeleton",
+        "required": true
+      },
+      {
+        "part": "group",
+        "selector": ".fx-skeleton-group"
+      },
+      {
+        "part": "row",
+        "selector": ".fx-skeleton-row"
+      },
+      {
+        "part": "card",
+        "selector": ".fx-skeleton-card"
+      },
+      {
+        "part": "zone",
+        "selector": ".fx-skeleton-zone"
+      },
+      {
+        "part": "fallback",
+        "selector": ".fx-skeleton-zone__fallback"
+      },
+      {
+        "part": "content",
+        "selector": ".fx-skeleton-zone__content"
+      },
+      {
+        "part": "tana",
+        "selector": ".fx-skeleton-tana"
+      }
+    ],
+    "options": {
+      "shape": {
+        "attr": "data-shape",
+        "default": "line",
+        "values": [
+          {
+            "value": "line"
+          },
+          {
+            "value": "title"
+          },
+          {
+            "value": "circle"
+          },
+          {
+            "value": "block"
+          },
+          {
+            "value": "square"
+          },
+          {
+            "value": "image"
+          },
+          {
+            "value": "button"
+          }
+        ]
+      },
+      "anim": {
+        "attr": "data-anim",
+        "default": "pulse",
+        "values": [
+          {
+            "value": "pulse"
+          },
+          {
+            "value": "shimmer",
+            "note": "yoruğlik tasmasi ötadi (transform, GPU); guruh, karta yoki zonaga ham beriladi"
+          }
+        ]
+      },
+      "delay": {
+        "attr": "data-delay",
+        "default": "300ms",
+        "values": [
+          {
+            "value": "0",
+            "note": "24.10 — darhol (faqat namuna sahifasi); standart — --fx-duration-delay-skeleton"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "loading",
+        "trigger": "attribute",
+        "selector": "[aria-busy=\"true\"]"
+      },
+      {
+        "name": "loaded",
+        "trigger": "attribute",
+        "selector": "[aria-busy=\"false\"]"
+      }
+    ],
+    "accessibility": {
+      "keyboard": []
+    },
+    "tokens": [
+      "--fx-bg-muted",
+      "--fx-bg-surface",
+      "--fx-border-color-default",
+      "--fx-border-color-surface",
+      "--fx-border-width-default",
+      "--fx-control-h-md",
+      "--fx-duration-base",
+      "--fx-duration-delay-skeleton",
+      "--fx-duration-instant",
+      "--fx-duration-pulse",
+      "--fx-duration-shimmer",
+      "--fx-ease-standard",
+      "--fx-font-size-sm",
+      "--fx-font-size-xl",
+      "--fx-radius-avatar-ratio",
+      "--fx-radius-badge",
+      "--fx-radius-circle",
+      "--fx-radius-control",
+      "--fx-radius-surface",
+      "--fx-size-avatar-md",
+      "--fx-skeleton-delay",
+      "--fx-skeleton-kech",
+      "--fx-space-12",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-space-5",
+      "--fx-space-6"
+    ],
+    "since": "0.10.0",
+    "updated": "0.93.0",
+    "changes": [
+      {
+        "version": "0.93.0",
+        "date": "2026-10-24",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Skelet (karkas): kontent 300 ms içida kelsa skelet umuman körinmaydi — lipillamaydi (yangi token --fx-duration-delay-skeleton, JS'siz; Astro Server Islands fallback'i ham şunday ishlaydi); data-delay=\"0\" — darhol. Bu standart — hamma skeletga tegişli."
+          },
+          {
+            "type": "improved",
+            "text": "Skelet yaltiraşi (data-anim=\"shimmer\") endi faqat transform bilan — GPU'da, qayta çizilmaydi; guruh, karta yoki zonaga bir marta beriladi. Harakat kamaytirilsa — tekis."
+          },
+          {
+            "type": "new",
+            "text": "Skelet zonasi .fx-skeleton-zone: skelet va kontent bitta katakda, aria-busy almaşganda joy siljimaydi (kontent bor bölsa skelet aynan uning öliçamida ustida). Namuna — /namuna/karkas/ (karta röyxati, jadval, profil, tez va sekin javob)."
+          }
+        ]
+      },
+      {
+        "version": "0.21.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Yaltiraş varianti (data-anim=\"shimmer\")"
+          }
+        ]
+      },
+      {
+        "version": "0.10.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Skelet — qator, sarlavha, doira, blok; faqat xira pulsatsiya"
+          }
+        ]
+      }
+    ]
+  }
+}

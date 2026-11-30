@@ -1,0 +1,215 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "facets",
+  "type": "registry:style",
+  "title": "Faset filtr paneli",
+  "description": "Röyxat yonidagi guruhlangan filtrlar (4.167): har guruh yiğiladi, har variantda natijalar soni, uzun röyxatda «Yana N ta» va guruh içida qidiruv, guruh sarlavhasida tanlanganlar soni, yuqorida «Tozalaş». Natijasi 0 variant xira. CRM röyxati, katalog, hisobotlar uçun. Daraxt: li içida yana ul.fx-facets__list (ota → bola). Boğliq qisqariş: li[data-bog=\"guruh:qiymat\"] — öşa guruhda tanlov bölsa, faqat mos variantlar körinadi. data-submit=\"auto\" — özgarişdan 300 ms keyin forma yuboriladi (input form=\"\" bilan ham), [data-facets-apply] yaşiriladi; data-mobile=\"yigiq\" — tor ekranda guruhlar yiğiq. Admin andozasida: royxat({ faset }) (Fox RX 29.10).",
+  "files": [
+    {
+      "path": "foxui/facets.css",
+      "type": "registry:file",
+      "target": "foxui/facets.css",
+      "content": "@layer fx.components {\n  \n  .fx-facets { display: grid; align-content: start; gap: var(--fx-space-1); min-inline-size: 0; inline-size: 100%; max-inline-size: calc(var(--fx-nav-width) * 1.1); font-size: var(--fx-font-size-sm); }\n  .fx-facets__head { display: flex; align-items: center; justify-content: space-between; gap: var(--fx-space-2); padding-block-end: var(--fx-space-2); }\n  .fx-facets__title { margin: 0; font-size: var(--fx-font-size-md); font-weight: var(--fx-font-weight-semibold); }\n  .fx-facets__clear { min-block-size: var(--fx-size-icon-lg); padding: var(--fx-space-1) var(--fx-space-2); border: 0; border-radius: var(--fx-radius-badge); background: transparent; color: var(--fx-text-secondary); font: inherit; font-size: var(--fx-font-size-xs); text-decoration: underline; text-underline-offset: var(--fx-space-1); cursor: pointer; }\n  .fx-facets__clear:hover { color: var(--fx-text-primary); }\n  .fx-facets__clear[hidden] { display: none; }\n  .fx-facets__clear:focus-visible, .fx-facets__more:focus-visible, .fx-facets__legend:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: calc(var(--fx-border-width-focus) * -1); }\n  .fx-facets__group { border-block-start: var(--fx-border-width-default) solid var(--fx-border-color-default); }\n  .fx-facets__legend { display: flex; align-items: center; gap: var(--fx-space-2); padding: var(--fx-space-3) 0; border-radius: var(--fx-radius-control); color: var(--fx-text-primary); font-weight: var(--fx-font-weight-semibold); list-style: none; cursor: pointer; }\n  .fx-facets__legend::-webkit-details-marker { display: none; }\n  .fx-facets__legend::after { content: \"\"; margin-inline-start: auto; inline-size: var(--fx-size-icon-sm); block-size: var(--fx-size-icon-sm); background: var(--fx-text-tertiary); mask: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E\") center / contain no-repeat; transition: rotate var(--fx-motion-fast) var(--fx-ease-standard); }\n  .fx-facets__group[open] > .fx-facets__legend::after { rotate: 180deg; }\n  .fx-facets__badge { display: inline-grid; place-items: center; min-inline-size: var(--fx-size-icon-sm); padding-inline: var(--fx-space-1); box-sizing: border-box; border-radius: var(--fx-radius-circle); background: var(--fx-bg-brand-solid); color: var(--fx-text-on-brand); font-size: calc(var(--fx-font-size-xs) * 0.9); font-variant-numeric: tabular-nums; line-height: var(--fx-size-icon-sm); }\n  .fx-facets__badge[hidden] { display: none; }\n  .fx-facets__body { display: grid; gap: var(--fx-space-1); padding-block-end: var(--fx-space-3); }\n  .fx-facets__search { margin-block-end: var(--fx-space-1); }\n  .fx-facets__list { display: grid; gap: calc(var(--fx-space-1) / 2); margin: 0; padding: 0; list-style: none; }\n  .fx-facets__list > li[hidden] { display: none; }\n  \n  .fx-facets__list .fx-facets__list { margin-block-start: calc(var(--fx-space-1) / 2); padding-inline-start: var(--fx-space-6); }\n  .fx-facets__list li[hidden] { display: none; }\n  .fx-facets__apply { justify-self: start; margin-block-start: var(--fx-space-2); }\n  .fx-facets__option { display: flex; align-items: center; gap: var(--fx-space-2); min-block-size: var(--fx-size-min-target); padding-inline: var(--fx-space-1); border-radius: var(--fx-radius-control); cursor: pointer; }\n  .fx-facets__option:hover { background: var(--fx-bg-subtle); }\n  .fx-facets__option:active { background: var(--fx-bg-muted); }\n  .fx-facets__option .fx-check { flex: none; }\n  .fx-facets__label { flex: 1; min-inline-size: 0; overflow: hidden; color: var(--fx-text-primary); text-overflow: ellipsis; white-space: nowrap; }\n  .fx-facets__count { flex: none; color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); font-variant-numeric: tabular-nums; }\n  .fx-facets__option[data-empty]:not(:has(:checked)) { opacity: 0.5; }\n  .fx-facets__option:has(:checked) .fx-facets__label { font-weight: var(--fx-font-weight-medium); }\n  .fx-facets__more { justify-self: start; min-block-size: var(--fx-size-icon-lg); padding: var(--fx-space-1); border: 0; border-radius: var(--fx-radius-badge); background: transparent; color: var(--fx-text-brand); font: inherit; font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-medium); cursor: pointer; }\n  .fx-facets__more[hidden] { display: none; }\n  .fx-facets__none { margin: 0; color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); }\n  .fx-facets__none[hidden] { display: none; }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<aside class=\"fx-facets\" data-fx-facets aria-label=\"Bitimlar filtri\">\n  <div class=\"fx-facets__head\"><h2 class=\"fx-facets__title\">Filtrlar</h2><button class=\"fx-facets__clear\" type=\"button\" data-facets-clear hidden>Tozalaş (<span data-facets-count>0</span>)</button></div>\n  <details class=\"fx-facets__group\" open>\n    <summary class=\"fx-facets__legend\">Bosqiç <span class=\"fx-facets__badge\" hidden></span></summary>\n    <div class=\"fx-facets__body\">\n    <ul class=\"fx-facets__list\" aria-label=\"Bosqiç\">\n      <li><label class=\"fx-facets__option\"><span class=\"fx-check\"><input type=\"checkbox\" name=\"bosqich\" value=\"yangi\"><span class=\"fx-check__box\"></span></span><span class=\"fx-facets__label\">Yangi lid</span><span class=\"fx-facets__count\">48</span></label></li>\n      <li><label class=\"fx-facets__option\"><span class=\"fx-check\"><input type=\"checkbox\" name=\"bosqich\" value=\"aloqa\"><span class=\"fx-check__box\"></span></span><span class=\"fx-facets__label\">Aloqa</span><span class=\"fx-facets__count\">31</span></label></li>\n      <li><label class=\"fx-facets__option\"><span class=\"fx-check\"><input type=\"checkbox\" name=\"bosqich\" value=\"taklif\" checked><span class=\"fx-check__box\"></span></span><span class=\"fx-facets__label\">Taklif</span><span class=\"fx-facets__count\">19</span></label></li>\n      <li><label class=\"fx-facets__option\"><span class=\"fx-check\"><input type=\"checkbox\" name=\"bosqich\" value=\"muzokara\"><span class=\"fx-check__box\"></span></span><span class=\"fx-facets__label\">Muzokara</span><span class=\"fx-facets__count\">7</span></label></li>\n      <li><label class=\"fx-facets__option\"><span class=\"fx-check\"><input type=\"checkbox\" name=\"bosqich\" value=\"yutildi\"><span class=\"fx-check__box\"></span></span><span class=\"fx-facets__label\">Yutildi</span><span class=\"fx-facets__count\">5</span></label></li>\n    </ul></div>\n  </details>\n  <details class=\"fx-facets__group\" open data-limit=\"4\">\n    <summary class=\"fx-facets__legend\">Şahar <span class=\"fx-facets__badge\" hidden></span></summary>\n    <div class=\"fx-facets__body\"><input class=\"fx-input fx-facets__search\" data-size=\"sm\" type=\"search\" placeholder=\"Şahar qidiriş\" aria-label=\"Şahar qidiriş\">\n    <ul class=\"fx-facets__list\" aria-label=\"Şahar\">\n      <li><label class=\"fx-facets__option\"><span class=\"fx-check\"><input type=\"checkbox\" name=\"shahar\" value=\"tsh\"><span class=\"fx-check__box\"></span></span><span class=\"fx-facets__label\">Toşkent</span><span class=\"fx-facets__count\">64</span></label></li>\n      <li><label class=\"fx-facets__option\"><span class=\"fx-check\"><input type=\"checkbox\" name=\"shahar\" value=\"smq\"><span class=\"fx-check__box\"></span></span><span class=\"fx-facets__label\">Samarqand</span><span class=\"fx-facets__count\">22</span></label></li>\n      <li><label class=\"fx-facets__option\"><span class=\"fx-check\"><input type=\"checkbox\" name=\"shahar\" value=\"bux\"><span class=\"fx-check__box\"></span></span><span class=\"fx-facets__label\">Buxoro</span><span class=\"fx-facets__count\">11</span></label></li>\n      <li><label class=\"fx-facets__option\"><span class=\"fx-check\"><input type=\"checkbox\" name=\"shahar\" value=\"nam\"><span class=\"fx-check__box\"></span></span><span class=\"fx-facets__label\">Namangan</span><span class=\"fx-facets__count\">9</span></label></li>\n      <li><label class=\"fx-facets__option\"><span class=\"fx-check\"><input type=\"checkbox\" name=\"shahar\" value=\"and\"><span class=\"fx-check__box\"></span></span><span class=\"fx-facets__label\">Andijon</span><span class=\"fx-facets__count\">6</span></label></li>\n      <li><label class=\"fx-facets__option\"><span class=\"fx-check\"><input type=\"checkbox\" name=\"shahar\" value=\"far\"><span class=\"fx-check__box\"></span></span><span class=\"fx-facets__label\">Farğona</span><span class=\"fx-facets__count\">4</span></label></li>\n      <li><label class=\"fx-facets__option\"><span class=\"fx-check\"><input type=\"checkbox\" name=\"shahar\" value=\"xor\"><span class=\"fx-check__box\"></span></span><span class=\"fx-facets__label\">Xorazm</span><span class=\"fx-facets__count\">2</span></label></li>\n      <li><label class=\"fx-facets__option\"><span class=\"fx-check\"><input type=\"checkbox\" name=\"shahar\" value=\"nuk\"><span class=\"fx-check__box\"></span></span><span class=\"fx-facets__label\">Nukus</span><span class=\"fx-facets__count\">0</span></label></li>\n    </ul></div>\n  </details>\n  <details class=\"fx-facets__group\" open>\n    <summary class=\"fx-facets__legend\">Mas'ul <span class=\"fx-facets__badge\" hidden></span></summary>\n    <div class=\"fx-facets__body\">\n    <ul class=\"fx-facets__list\" aria-label=\"Mas'ul\">\n      <li><label class=\"fx-facets__option\"><span class=\"fx-check\"><input type=\"checkbox\" name=\"masul\" value=\"aziz\"><span class=\"fx-check__box\"></span></span><span class=\"fx-facets__label\">Aziz Karimov</span><span class=\"fx-facets__count\">28</span></label></li>\n      <li><label class=\"fx-facets__option\"><span class=\"fx-check\"><input type=\"checkbox\" name=\"masul\" value=\"dilnoza\"><span class=\"fx-check__box\"></span></span><span class=\"fx-facets__label\">Dilnoza Yusupova</span><span class=\"fx-facets__count\">21</span></label></li>\n      <li><label class=\"fx-facets__option\"><span class=\"fx-check\"><input type=\"checkbox\" name=\"masul\" value=\"bobur\"><span class=\"fx-check__box\"></span></span><span class=\"fx-facets__label\">Bobur Rahimov</span><span class=\"fx-facets__count\">14</span></label></li>\n    </ul></div>\n  </details>\n</aside>",
+    "dont": [
+      "Har variant yonidagi sonni olib taşlamang — foydalanuvçi böş natijaga tuşmasin.",
+      "Guruhda 5–7 dan köp variantni birdaniga körsatmang — data-limit va qidiruv bering.",
+      "Tor ekranda çap ustun sifatida qoldirmang — filterbar «Filtrlar» varaği (sheet) içiga oling."
+    ],
+    "a11y": "Guruh — details/summary (Enter/Böş joy bilan yiğiladi), variantlar — haqiqiy checkbox yorliği bilan; badge'da aria-label («2 ta tanlangan»); «Yana N ta» tugmasi aria-expanded va aria-controls bilan.",
+    "qisqa": "Katalog yoki röyxatni toifa, narx kabi guruhlangan filtrlar bilan toraytiradi.",
+    "category": "input",
+    "layer": "pattern",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Köp maydonli röyxat yoki katalogni bir neçta mezon böyiça toraytiriş (bosqiç, şahar, mas'ul)."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "2–3 tezkor filtr",
+        "use": "filterbar"
+      },
+      {
+        "text": "Murakkab şartlar (VA/YOKI)",
+        "use": "filterbar"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-facets",
+        "required": true
+      },
+      {
+        "part": "head",
+        "selector": ".fx-facets__head"
+      },
+      {
+        "part": "title",
+        "selector": ".fx-facets__title"
+      },
+      {
+        "part": "clear",
+        "selector": ".fx-facets__clear"
+      },
+      {
+        "part": "group",
+        "selector": ".fx-facets__group",
+        "required": true
+      },
+      {
+        "part": "legend",
+        "selector": ".fx-facets__legend",
+        "required": true
+      },
+      {
+        "part": "badge",
+        "selector": ".fx-facets__badge"
+      },
+      {
+        "part": "body",
+        "selector": ".fx-facets__body"
+      },
+      {
+        "part": "search",
+        "selector": ".fx-facets__search"
+      },
+      {
+        "part": "list",
+        "selector": ".fx-facets__list",
+        "required": true
+      },
+      {
+        "part": "option",
+        "selector": ".fx-facets__option",
+        "required": true
+      },
+      {
+        "part": "label",
+        "selector": ".fx-facets__label"
+      },
+      {
+        "part": "count",
+        "selector": ".fx-facets__count"
+      },
+      {
+        "part": "more",
+        "selector": ".fx-facets__more"
+      },
+      {
+        "part": "none",
+        "selector": ".fx-facets__none"
+      }
+    ],
+    "options": {
+      "limit": {
+        "attr": "data-limit",
+        "default": null,
+        "values": [
+          {
+            "value": "son",
+            "selector": ".fx-facets__more",
+            "note": "guruhda şunça variant, qolgani «Yana N ta» ostida"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "empty-option",
+        "trigger": "attribute",
+        "selector": "[data-empty]"
+      },
+      {
+        "name": "checked",
+        "trigger": "interaction",
+        "selector": ":has(:checked)"
+      }
+    ],
+    "accessibility": {
+      "apg": "disclosure",
+      "role": "group",
+      "keyboard": [
+        {
+          "keys": "Tab",
+          "action": "Guruh sarlavhasi, variantlar, «Yana», «Tozalaş» böylab"
+        },
+        {
+          "keys": "Enter / Boʻsh joy",
+          "action": "Guruhni yiğadi/oçadi, variantni belgilaydi"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-brand-solid",
+      "--fx-bg-muted",
+      "--fx-bg-subtle",
+      "--fx-border-color-default",
+      "--fx-border-color-focus",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-ease-standard",
+      "--fx-font-size-md",
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-font-weight-medium",
+      "--fx-font-weight-semibold",
+      "--fx-motion-fast",
+      "--fx-nav-width",
+      "--fx-radius-badge",
+      "--fx-radius-circle",
+      "--fx-radius-control",
+      "--fx-size-icon-lg",
+      "--fx-size-icon-sm",
+      "--fx-size-min-target",
+      "--fx-space-1",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-6",
+      "--fx-text-brand",
+      "--fx-text-on-brand",
+      "--fx-text-primary",
+      "--fx-text-secondary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.28.0",
+    "updated": "0.102.1",
+    "changes": [
+      {
+        "version": "0.102.1",
+        "date": "2026-10-29",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Faset filtr (avto qöllaş): sahifa yangilangaç fokus oxirgi belgilangan variantga qaytadi, natija soni ekran öquvçiga aytiladi (aria-live), guruh tepasida yaşirin izoh «Tanlaş röyxatni darhol yangilaydi» — klaviatura va ekran öquvçi foydalanuvçisi joyini yöqotmaydi (WCAG 3.2.2, Oqil)."
+          }
+        ]
+      },
+      {
+        "version": "0.102.0",
+        "date": "2026-10-29",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Faset filtr: daraxt (ota → bola variantlar), boğliq qisqariş (data-bog — masalan industriya tanlansa, faqat şu industriya teglari), avto qöllaş (data-submit=\"auto\"), tor ekranda yiğiq guruhlar (data-mobile=\"yigiq\")."
+          }
+        ]
+      },
+      {
+        "version": "0.28.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "new",
+            "text": "Faset filtr paneli: sonlar, «Yana N ta», qidiruv, tozalaş"
+          }
+        ]
+      }
+    ]
+  }
+}

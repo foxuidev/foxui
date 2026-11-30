@@ -1,0 +1,181 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "cursor",
+  "type": "registry:style",
+  "title": "Maxsus kursor",
+  "description": "Hudud içida kursorga belgi yoki yorliq ergaşadi: portfolio kartalari ustida «Loyihani köriş →» pufagi yoki jamoaviy doskadagi kabi ismli strelka. .fx-cursor__pointer içiga istalgan belgi qöyiladi (.fx-cursor__arrow, .fx-cursor__label); data-variant=\"bubble\" — pufak kursor markazida; data-color — toifa rangi. data-native=\"hide\" — tizim kursori yaşiriladi (faqat belgi aniq körinadigan joyda), data-follow=\"exact\" — keçikişsiz ergaşiş. Belgi berilmasa — data-label matni bilan pufak özi yaratiladi. Faqat siçqonçada; barmoq, klaviatura va harakat kamaytirilganda belgi yöq.",
+  "files": [
+    {
+      "path": "foxui/cursor.css",
+      "type": "registry:file",
+      "target": "foxui/cursor.css",
+      "content": "@layer fx.components {\n  \n  .fx-cursor { --fx-cursor-x: 0px; --fx-cursor-y: 0px; position: relative; }\n  .fx-cursor[data-native=\"hide\"][data-active] { cursor: none; }\n  .fx-cursor[data-native=\"hide\"][data-active] :is(a, button, [role=\"button\"]) { cursor: none; }\n  .fx-cursor__pointer {\n    position: absolute;\n    left: 0;\n    top: 0;\n    z-index: var(--fx-z-raised);\n    display: inline-flex;\n    align-items: start;\n    gap: calc(var(--fx-space-1) / 2);\n    translate: var(--fx-cursor-x) var(--fx-cursor-y);\n    pointer-events: none;\n    opacity: 0;\n    scale: 0.6;\n    transform-origin: 0 0;\n    transition: translate var(--fx-motion-fast) var(--fx-ease-enter), opacity var(--fx-motion-fast) var(--fx-ease-standard), scale var(--fx-motion-base) var(--fx-ease-spring);\n    will-change: translate;\n  }\n  .fx-cursor[data-active] > .fx-cursor__pointer { opacity: 1; scale: 1; }\n  \n  .fx-cursor[data-follow=\"exact\"] > .fx-cursor__pointer { transition: opacity var(--fx-motion-fast) var(--fx-ease-standard), scale var(--fx-motion-base) var(--fx-ease-spring); }\n  \n  .fx-cursor__arrow { flex: none; color: color-mix(in oklab, var(--_c, var(--fx-bg-brand-solid)) 75%, var(--fx-text-primary)); fill: currentColor; stroke: var(--fx-bg-surface); stroke-width: 1.5; inline-size: var(--fx-size-icon-lg); block-size: var(--fx-size-icon-lg); filter: drop-shadow(0 0 calc(var(--fx-space-1) / 2) color-mix(in oklab, var(--fx-text-primary) 25%, transparent)); }\n  \n  .fx-cursor__label {\n    margin-block-start: var(--fx-space-4);\n    padding: var(--fx-space-1) var(--fx-space-3);\n    border-radius: var(--fx-radius-pill);\n    background: var(--_c, var(--fx-bg-brand-solid));\n    color: var(--fx-text-on-brand);\n    font-size: var(--fx-font-size-sm);\n    font-weight: var(--fx-font-weight-medium);\n    white-space: nowrap;\n    box-shadow: var(--fx-shadow-md);\n  }\n  .fx-cursor__pointer[data-color=\"pink\"] { --_c: var(--fx-bg-category-pink); }\n  .fx-cursor__pointer[data-color=\"blue\"] { --_c: var(--fx-bg-category-blue); }\n  .fx-cursor__pointer[data-color=\"green\"] { --_c: var(--fx-bg-category-green); }\n  .fx-cursor__pointer[data-color=\"purple\"] { --_c: var(--fx-bg-category-purple); }\n  .fx-cursor__pointer:is([data-color=\"pink\"], [data-color=\"blue\"], [data-color=\"green\"], [data-color=\"purple\"]) .fx-cursor__label { color: var(--fx-text-on-category); }\n  \n  .fx-cursor__pointer[data-variant=\"bubble\"] { translate: calc(var(--fx-cursor-x) - 50%) calc(var(--fx-cursor-y) - 50%); }\n  .fx-cursor__pointer[data-variant=\"bubble\"] .fx-cursor__label { margin: 0; padding: var(--fx-space-2) var(--fx-space-4); }\n  .fx-cursor[data-pressed] > .fx-cursor__pointer { scale: var(--fx-motion-press); }\n  @media (forced-colors: active) { .fx-cursor__pointer { display: none; } .fx-cursor[data-native=\"hide\"] { cursor: auto; } }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div class=\"fx-cursor\" data-fx-cursor data-native=\"hide\" style=\"display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:var(--fx-space-4);padding:var(--fx-space-6);border-radius:var(--fx-radius-surface);background:var(--fx-bg-subtle)\">\n  <a class=\"fx-card\" href=\"#\" style=\"text-decoration:none;color:inherit\"><h3 class=\"fx-card__title\">Samarqand Grand</h3><p class=\"fx-card__text\">Mehmonxona sayti · 2026</p></a>\n  <a class=\"fx-card\" href=\"#\" style=\"text-decoration:none;color:inherit\"><h3 class=\"fx-card__title\">Tong maktabi</h3><p class=\"fx-card__text\">LMS · 2026</p></a>\n  <span class=\"fx-cursor__pointer\" data-variant=\"bubble\"><span class=\"fx-cursor__label\">Loyihani köriş →</span></span>\n</div>\n<div class=\"fx-cursor\" data-fx-cursor data-native=\"hide\" style=\"margin-block-start:var(--fx-space-4);block-size:12rem;border:var(--fx-border-width-default) dashed var(--fx-border-color-default);border-radius:var(--fx-radius-surface);display:grid;place-items:center;color:var(--fx-text-secondary)\">\n  <p style=\"margin:0\">Jamoaviy doska: kursorni şu yerga olib keling</p>\n  <span class=\"fx-cursor__pointer\" data-color=\"pink\"><svg class=\"fx-cursor__arrow\" viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M3 2l14 6.5-6 1.8L8.2 16.5z\"/></svg><span class=\"fx-cursor__label\">Dilnoza</span></span>\n</div>",
+    "dont": [
+      "Belgi içiga muhim ma'lumot qöymang — u faqat bezak (aria-hidden); havola nomi özi aniq bölsin.",
+      "Forma, matn tahrirlaş yoki jadval ustida tizim kursorini yaşirmang — kiritiş nuqtasi yöqoladi.",
+      "Butun sahifaga qöymang — faqat kiçik hudud (galereya, hero, doska)."
+    ],
+    "a11y": "Belgi aria-hidden va pointer-events yöq — bosiş, fokus va öqiş tartibi özgarmaydi. Klaviatura foydalanuvçisi havolalarni odatdagidek fokus halqasi bilan köradi. Barmoq, (pointer: coarse) va prefers-reduced-motion'da belgi çiqmaydi va tizim kursori yaşirinmaydi; forced-colors'da öçiq.",
+    "qisqa": "Karta yoki rasm ustida kursor bilan birga siljiydigan belgi yoki yozuvni körsatadi.",
+    "category": "display",
+    "layer": "primitive",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Portfolio yoki galereya: karta ustida «Köriş →» pufagi.",
+      "Jamoaviy iş namoyişi (hamkasb kursori), landing hero."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Element haqida qisqa izoh",
+        "use": "tip"
+      },
+      {
+        "text": "Kursor nuri (yoruğlik)",
+        "use": "effects"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-cursor",
+        "required": true
+      },
+      {
+        "part": "pointer",
+        "selector": ".fx-cursor__pointer",
+        "required": true
+      },
+      {
+        "part": "arrow",
+        "selector": ".fx-cursor__arrow"
+      },
+      {
+        "part": "label",
+        "selector": ".fx-cursor__label"
+      }
+    ],
+    "options": {
+      "native": {
+        "attr": "data-native",
+        "default": "show",
+        "values": [
+          {
+            "value": "show"
+          },
+          {
+            "value": "hide",
+            "note": "tizim kursori yaşirinadi"
+          }
+        ]
+      },
+      "follow": {
+        "attr": "data-follow",
+        "default": "smooth",
+        "values": [
+          {
+            "value": "smooth"
+          },
+          {
+            "value": "exact"
+          }
+        ]
+      },
+      "variant": {
+        "attr": "data-variant",
+        "default": "arrow",
+        "selector": ".fx-cursor__pointer",
+        "values": [
+          {
+            "value": "arrow"
+          },
+          {
+            "value": "bubble"
+          }
+        ]
+      },
+      "color": {
+        "attr": "data-color",
+        "default": "brand",
+        "selector": ".fx-cursor__pointer",
+        "values": [
+          {
+            "value": "pink"
+          },
+          {
+            "value": "blue"
+          },
+          {
+            "value": "green"
+          },
+          {
+            "value": "purple"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "active",
+        "trigger": "attribute",
+        "selector": "[data-active]"
+      },
+      {
+        "name": "pressed",
+        "trigger": "attribute",
+        "selector": "[data-pressed]"
+      }
+    ],
+    "accessibility": {
+      "keyboard": []
+    },
+    "tokens": [
+      "--fx-bg-brand-solid",
+      "--fx-bg-category-blue",
+      "--fx-bg-category-green",
+      "--fx-bg-category-pink",
+      "--fx-bg-category-purple",
+      "--fx-bg-surface",
+      "--fx-cursor-x",
+      "--fx-cursor-y",
+      "--fx-ease-enter",
+      "--fx-ease-spring",
+      "--fx-ease-standard",
+      "--fx-font-size-sm",
+      "--fx-font-weight-medium",
+      "--fx-motion-base",
+      "--fx-motion-fast",
+      "--fx-motion-press",
+      "--fx-radius-pill",
+      "--fx-shadow-md",
+      "--fx-size-icon-lg",
+      "--fx-space-1",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-text-on-brand",
+      "--fx-text-on-category",
+      "--fx-text-primary",
+      "--fx-z-raised"
+    ],
+    "since": "0.29.0",
+    "updated": "0.29.0",
+    "changes": [
+      {
+        "version": "0.29.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "new",
+            "text": "Maxsus kursor (4.59): hudud içida kursorga pufak yoki ismli strelka ergaşadi; tizim kursorini yaşiriş ixtiyoriy, faqat siçqonçada."
+          }
+        ]
+      }
+    ]
+  }
+}

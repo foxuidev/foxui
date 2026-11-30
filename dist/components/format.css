@@ -1,0 +1,13 @@
+@layer fx.components {
+  
+  .fx-format { white-space: nowrap; }
+  .fx-format:is([data-type="number"], [data-type="compact"], [data-type="currency"], [data-type="percent"], [data-type="bytes"], [data-type="unit"]),
+  .fx-format:not([data-type]) { font-variant-numeric: tabular-nums; }
+  .fx-format:is([data-type="date"], [data-type="time"], [data-type="datetime"]) { font-variant-numeric: tabular-nums; }
+  .fx-format[data-type="relative"] { color: var(--fx-text-tertiary); }
+  .fx-format[data-type="relative"][title] { text-decoration: underline dotted; text-decoration-color: var(--fx-border-color-strong); text-underline-offset: 0.2em; cursor: help; }
+  
+  .fx-format[data-sign][data-trend="up"] { color: var(--fx-fg-success); }
+  .fx-format[data-sign][data-trend="down"] { color: var(--fx-fg-error); }
+  .fx-format[data-weight="bold"] { font-weight: var(--fx-font-weight-bold); }
+}

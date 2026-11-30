@@ -1,0 +1,186 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "result",
+  "type": "registry:style",
+  "title": "Natija sahifasi",
+  "description": "Jarayon yoki sahifa natijasi: muvaffaqiyat, xato, ogohlantiriş, 404, 403, server xatosi (500), texnik işlar (503) va internet yöq (offline). Belgi şakli (yoki katta kod) + sarlavha + bitta qator izoh + keyingi qadam; 500/503/offline'da ixtiyoriy meta qator (sörov raqami, taxminiy tugaş vaqti, oxirgi saqlaş). «Böş holat»dan farqi: kattaroq, sahifaning özi. Töliq sahifa şabloni — errorpage.",
+  "files": [
+    {
+      "path": "foxui/result.css",
+      "type": "registry:file",
+      "target": "foxui/result.css",
+      "content": "@layer fx.components {\n  \n  .fx-result { display: grid; justify-items: center; gap: var(--fx-space-3); padding: var(--fx-space-12) var(--fx-space-6); text-align: center; }\n  .fx-result__art { display: grid; place-items: center; inline-size: calc(var(--fx-space-12) * 1.5); block-size: calc(var(--fx-space-12) * 1.5); border-radius: var(--fx-radius-circle); background: var(--fx-bg-muted); color: var(--fx-text-secondary); font-size: var(--fx-font-size-display-sm); font-weight: var(--fx-font-weight-semibold); line-height: 1; }\n  .fx-result__art > svg { inline-size: var(--fx-size-icon-lg); block-size: var(--fx-size-icon-lg); }\n  .fx-result__code { margin: 0; color: var(--fx-text-tertiary); font-size: var(--fx-font-size-display-md); font-weight: var(--fx-font-weight-semibold); font-variant-numeric: tabular-nums; line-height: 1; }\n  .fx-result__title { margin: 0; color: var(--fx-text-primary); font-size: var(--fx-font-size-xl); font-weight: var(--fx-font-weight-semibold); text-wrap: balance; }\n  .fx-result__text { margin: 0; max-inline-size: 48ch; color: var(--fx-text-secondary); font-size: var(--fx-font-size-sm); }\n  .fx-result__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--fx-space-2); margin-block-start: var(--fx-space-3); }\n  .fx-result[data-status=\"success\"] .fx-result__art { background: var(--fx-bg-success-subtle); color: var(--fx-fg-success); }\n  .fx-result[data-status=\"error\"] .fx-result__art { background: var(--fx-bg-error-subtle); color: var(--fx-fg-error); border-radius: var(--fx-radius-surface); }\n  .fx-result[data-status=\"warning\"] .fx-result__art { background: var(--fx-bg-warning-subtle); color: var(--fx-fg-warning); border-radius: var(--fx-radius-surface); }\n  .fx-result[data-status=\"info\"] .fx-result__art { background: var(--fx-bg-info-subtle); color: var(--fx-fg-info); }\n  .fx-result[data-status=\"404\"] .fx-result__art, .fx-result[data-status=\"403\"] .fx-result__art { display: none; }\n  \n  .fx-result[data-status=\"500\"] .fx-result__art, .fx-result[data-status=\"503\"] .fx-result__art, .fx-result[data-status=\"offline\"] .fx-result__art { border-radius: var(--fx-radius-surface); }\n  .fx-result[data-status=\"500\"] .fx-result__art { background: var(--fx-bg-error-subtle); color: var(--fx-fg-error); }\n  .fx-result[data-status=\"503\"] .fx-result__art { background: var(--fx-bg-warning-subtle); color: var(--fx-fg-warning); }\n  .fx-result[data-status=\"offline\"] .fx-result__art { background: var(--fx-bg-muted); color: var(--fx-text-secondary); }\n  .fx-result:is([data-status=\"500\"], [data-status=\"503\"]) .fx-result__code { font-size: var(--fx-font-size-sm); font-weight: var(--fx-font-weight-medium); letter-spacing: 0.08em; }\n  \n  .fx-result__meta { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--fx-space-1) var(--fx-space-2); margin: 0; padding: var(--fx-space-1) var(--fx-space-3); border-radius: var(--fx-radius-badge); background: var(--fx-bg-subtle); color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); font-variant-numeric: tabular-nums; }\n  .fx-result__meta > code { color: var(--fx-text-secondary); font-family: var(--fx-font-family-mono); font-size-adjust: var(--fx-font-adjust-mono); }\n  .fx-result[data-size=\"compact\"] { padding: var(--fx-space-8) var(--fx-space-4); gap: var(--fx-space-2); }\n  .fx-result[data-size=\"compact\"] .fx-result__art { inline-size: var(--fx-space-12); block-size: var(--fx-space-12); font-size: var(--fx-font-size-lg); }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div class=\"fx-result\" data-status=\"success\">\n  <div class=\"fx-result__art\" aria-hidden=\"true\">✓</div>\n  <h1 class=\"fx-result__title\">Ariza yuborildi</h1>\n  <p class=\"fx-result__text\">Menejer 1 iş kuni içida boğlanadi.</p>\n  <div class=\"fx-result__actions\"><a class=\"fx-btn\" data-variant=\"primary\" href=\"#\">Boş sahifaga</a></div>\n</div>\n<div class=\"fx-result\" data-status=\"404\">\n  <p class=\"fx-result__code\">404</p>\n  <h1 class=\"fx-result__title\">Sahifa topilmadi</h1>\n  <p class=\"fx-result__text\">Manzil özgargan yoki sahifa öçirilgan bölişi mumkin.</p>\n  <div class=\"fx-result__actions\"><a class=\"fx-btn\" href=\"#\">Boş sahifaga</a><a class=\"fx-btn\" data-variant=\"ghost\" href=\"#\">Qidiriş</a></div>\n</div>\n<div class=\"fx-result\" data-status=\"500\">\n  <div class=\"fx-result__art\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M12 8v5M12 16.5h.01\"/><path d=\"M10.3 3.9 2.4 17.5A2 2 0 0 0 4.1 20.5h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z\"/></svg></div>\n  <p class=\"fx-result__code\">XATO 500</p>\n  <h1 class=\"fx-result__title\">Serverda nosozlik yuz berdi</h1>\n  <p class=\"fx-result__text\">Kiritgan ma'lumotlaringiz saqlangan. Bir daqiqadan söng qayta urinib köring — muammo davom etsa, quyidagi raqamni yozib yuboring.</p>\n  <p class=\"fx-result__meta\">Sörov raqami: <code>req_8f2c41</code></p>\n  <div class=\"fx-result__actions\"><a class=\"fx-btn\" data-variant=\"primary\" href=\"#\">Qayta uriniş</a><a class=\"fx-btn\" data-variant=\"ghost\" href=\"#\">Yordam markazi</a></div>\n</div>\n<div class=\"fx-result\" data-status=\"503\" data-size=\"compact\">\n  <div class=\"fx-result__art\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-.5-.5-2.5z\"/></svg></div>\n  <p class=\"fx-result__code\">TEXNIK IŞLAR</p>\n  <h1 class=\"fx-result__title\">Sayt yangilanmoqda</h1>\n  <p class=\"fx-result__text\">Hammasi joyida — yangi versiyani örnatyapmiz. Ma'lumotlaringizga tegilmaydi.</p>\n  <p class=\"fx-result__meta\">Taxminiy tugaş: bugun 14:30</p>\n</div>\n<div class=\"fx-result\" data-status=\"offline\" data-size=\"compact\">\n  <div class=\"fx-result__art\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M2 8.8a15 15 0 0 1 4.2-2.6M9.5 5.2A15 15 0 0 1 22 8.8M5 12.5a10 10 0 0 1 3.5-2M15 10.6a10 10 0 0 1 4 1.9M8.5 16a5 5 0 0 1 7 0M12 20h.01M3 3l18 18\"/></svg></div>\n  <h1 class=\"fx-result__title\">Internet yöq</h1>\n  <p class=\"fx-result__text\">Ulanişni tekşiring. Oxirgi körgan sahifalaringiz oflayn ham oçiladi.</p>\n  <div class=\"fx-result__actions\"><button class=\"fx-btn\" type=\"button\">Qayta yuklaş</button></div>\n</div>",
+    "dont": [
+      "«Xato yuz berdi» deb töxtamang — nima qiliş kerakligini ayting.",
+      "404/403 sahifada texnik tafsilot (stack trace) körsatmang.",
+      "Röyxat böş bölsa natija sahifasi emas — böş holat.",
+      "500 sahifada foydalanuvçini aybdor qilmang — «biz tomonda nosozlik» deb, ma'lumot saqlanganini ayting."
+    ],
+    "a11y": "Sarlavha h1 (sahifa bölsa). Belgi aria-hidden; holat sarlavha sözida aytiladi. Dinamik paydo bölsa fokus sarlavhaga.",
+    "qisqa": "Jarayon yakunini qisqa izoh bilan bildiradi va keyin nima qiliş mumkinligini körsatadi.",
+    "category": "feedback",
+    "layer": "pattern",
+    "implementation": "css",
+    "whenToUse": [
+      "Forma/tölov tugagaç natija sahifasi.",
+      "404 va 403 sahifalari.",
+      "Server xatosi (500), texnik işlar (503) va oflayn sahifa — nima bölganini va keyingi qadamni aytiş."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Böş röyxat yoki topilmagan qidiruv",
+        "use": "empty"
+      },
+      {
+        "text": "Qisqa vaqtinçalik xabar",
+        "use": "toast"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-result",
+        "required": true
+      },
+      {
+        "part": "art",
+        "selector": ".fx-result__art"
+      },
+      {
+        "part": "code",
+        "selector": ".fx-result__code"
+      },
+      {
+        "part": "title",
+        "selector": ".fx-result__title",
+        "required": true
+      },
+      {
+        "part": "text",
+        "selector": ".fx-result__text"
+      },
+      {
+        "part": "actions",
+        "selector": ".fx-result__actions"
+      },
+      {
+        "part": "meta",
+        "selector": ".fx-result__meta"
+      }
+    ],
+    "options": {
+      "status": {
+        "attr": "data-status",
+        "default": "info",
+        "values": [
+          {
+            "value": "success"
+          },
+          {
+            "value": "error"
+          },
+          {
+            "value": "warning"
+          },
+          {
+            "value": "404"
+          },
+          {
+            "value": "403"
+          },
+          {
+            "value": "500",
+            "note": "server xatosi"
+          },
+          {
+            "value": "503",
+            "note": "texnik işlar"
+          },
+          {
+            "value": "offline",
+            "note": "internet yöq"
+          }
+        ]
+      },
+      "size": {
+        "attr": "data-size",
+        "default": "default",
+        "values": [
+          {
+            "value": "compact"
+          }
+        ]
+      }
+    },
+    "states": [],
+    "accessibility": {
+      "keyboard": []
+    },
+    "tokens": [
+      "--fx-bg-error-subtle",
+      "--fx-bg-info-subtle",
+      "--fx-bg-muted",
+      "--fx-bg-subtle",
+      "--fx-bg-success-subtle",
+      "--fx-bg-warning-subtle",
+      "--fx-fg-error",
+      "--fx-fg-info",
+      "--fx-fg-success",
+      "--fx-fg-warning",
+      "--fx-font-adjust-mono",
+      "--fx-font-family-mono",
+      "--fx-font-size-display-md",
+      "--fx-font-size-display-sm",
+      "--fx-font-size-lg",
+      "--fx-font-size-sm",
+      "--fx-font-size-xl",
+      "--fx-font-size-xs",
+      "--fx-font-weight-medium",
+      "--fx-font-weight-semibold",
+      "--fx-radius-badge",
+      "--fx-radius-circle",
+      "--fx-radius-surface",
+      "--fx-size-icon-lg",
+      "--fx-space-1",
+      "--fx-space-12",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-space-6",
+      "--fx-space-8",
+      "--fx-text-primary",
+      "--fx-text-secondary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.22.0",
+    "updated": "0.28.0",
+    "changes": [
+      {
+        "version": "0.28.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Yangi holatlar: 500, 503 (texnik işlar), oflayn — meta qatori bilan"
+          }
+        ]
+      },
+      {
+        "version": "0.22.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Natija sahifasi — success, error, warning, info, 404, 403"
+          }
+        ]
+      }
+    ]
+  }
+}

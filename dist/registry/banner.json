@@ -1,0 +1,178 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "banner",
+  "type": "registry:style",
+  "title": "Banner",
+  "description": "Butun kenglikdagi sayt e'loni (texnik işlar, obuna tugadi): holat belgisi (şakl), qisqa matn, bitta havola, yopiş. Yopilgani eslab qolinadi (data-fx-banner=\"kalit\"). Tonlar: neytral, info, warning, error, brand.",
+  "files": [
+    {
+      "path": "foxui/banner.css",
+      "type": "registry:file",
+      "target": "foxui/banner.css",
+      "content": "@layer fx.components {\n  \n  .fx-banner {\n    --_bg: var(--fx-bg-muted);\n    --_fg: var(--fx-text-secondary);\n    display: flex;\n    flex-wrap: wrap;\n    align-items: center;\n    justify-content: center;\n    gap: var(--fx-space-1) var(--fx-space-3);\n    padding: var(--fx-space-2) var(--fx-space-4);\n    background: var(--_bg);\n    color: var(--fx-text-primary);\n    font-size: var(--fx-font-size-sm);\n    line-height: 1.5;\n  }\n  .fx-banner[hidden] { display: none; }\n  .fx-banner[data-sticky] { position: sticky; inset-block-start: 0; z-index: 5; }\n  .fx-banner::before { content: \"\"; flex: none; inline-size: var(--fx-size-status-dot); block-size: var(--fx-size-status-dot); border-radius: var(--fx-radius-badge); background: var(--_fg); }\n  .fx-banner[data-tone=\"info\"] { --_bg: var(--fx-bg-info-subtle); --_fg: var(--fx-fg-info); }\n  .fx-banner[data-tone=\"info\"]::before { border-radius: var(--fx-radius-circle); }\n  .fx-banner[data-tone=\"warning\"] { --_bg: var(--fx-bg-warning-subtle); --_fg: var(--fx-fg-warning); }\n  .fx-banner[data-tone=\"warning\"]::before { clip-path: polygon(50% 0, 100% 100%, 0 100%); border-radius: 0; }\n  .fx-banner[data-tone=\"error\"] { --_bg: var(--fx-bg-error-subtle); --_fg: var(--fx-fg-error); }\n  .fx-banner[data-tone=\"error\"]::before { rotate: 45deg; scale: 0.85; border-radius: 0; }\n  .fx-banner[data-tone=\"brand\"] { --_bg: var(--fx-bg-brand-solid); --_fg: var(--fx-text-on-brand); color: var(--fx-text-on-brand); }\n  .fx-banner[data-tone=\"brand\"]::before { border-radius: var(--fx-radius-circle); }\n  \n  .fx-banner[data-variant=\"slogan\"] { padding-block: var(--fx-space-3); font-size: var(--fx-font-size-md); font-weight: var(--fx-font-weight-semibold); text-align: center; }\n  .fx-banner[data-variant=\"slogan\"]::before { content: none; }\n  .fx-banner__text { margin: 0; min-inline-size: 0; text-wrap: balance; }\n  .fx-banner__action { color: inherit; font-weight: var(--fx-font-weight-semibold); text-decoration: underline; text-underline-offset: calc(var(--fx-space-1) * 0.75); white-space: nowrap; }\n  .fx-banner__action:focus-visible, .fx-banner__close:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); }\n  .fx-banner__close { flex: none; inline-size: var(--fx-size-min-target); block-size: var(--fx-size-min-target); margin-block: calc(var(--fx-space-2) * -1); margin-inline-start: auto; padding: 0; border: 0; border-radius: var(--fx-radius-badge); background: transparent; color: inherit; font: inherit; font-size: var(--fx-font-size-lg); line-height: 1; cursor: pointer; opacity: 0.7; transition: opacity var(--fx-motion-fast) var(--fx-ease-standard); }\n  .fx-banner__close:hover { opacity: 1; }\n  .fx-banner__close:active { scale: var(--fx-motion-press); }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div class=\"fx-banner\" data-tone=\"warning\" data-fx-banner=\"obuna-oktyabr\" role=\"region\" aria-label=\"Obuna e'loni\">\n  <p class=\"fx-banner__text\">Obunangiz 3 kundan keyin tugaydi.</p>\n  <a class=\"fx-banner__action\" href=\"#\">Uzaytiriş</a>\n  <button class=\"fx-banner__close\" type=\"button\" aria-label=\"Yopiş\">×</button>\n</div>\n<div class=\"fx-banner\" data-tone=\"brand\"><p class=\"fx-banner__text\">Yangi: grafiklar oilasi çiqdi.</p><a class=\"fx-banner__action\" href=\"#\">Nima yangi</a></div>\n<!-- Şior tasmasi: saytning eng tepasi, yopilmaydi -->\n<div class=\"fx-banner\" data-variant=\"slogan\" data-tone=\"brand\" role=\"note\"><p class=\"fx-banner__text\">Hamma narsa 1$ yoki bepul — oling</p></div>",
+    "dont": [
+      "Bir sahifada ikkitadan ortiq banner qöymang.",
+      "Bannerda uzun matn yozmang — bir-ikki qator va bitta havola.",
+      "Şaxsiy xabar (amal natijasi) uçun banner emas — toast."
+    ],
+    "a11y": "role=\"region\" + aria-label. Dinamik paydo bölsa role=\"status\" (xavfli bölsa alert). Yopiş tugmasida aria-label.",
+    "qisqa": "Butun saytga oid e'lonni keng satrda körsatadi va batafsil ma'lumotga havola beradi.",
+    "category": "feedback",
+    "layer": "molecule",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Butun sayt yoki ilova uçun muhim e'lon (texnik işlar, obuna holati, yangi reliz)."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Bitta bölim yoki sahifa içidagi xabar",
+        "use": "alert"
+      },
+      {
+        "text": "Amal natijasi",
+        "use": "toast"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-banner",
+        "required": true
+      },
+      {
+        "part": "text",
+        "selector": ".fx-banner__text",
+        "required": true
+      },
+      {
+        "part": "action",
+        "selector": ".fx-banner__action"
+      },
+      {
+        "part": "close",
+        "selector": ".fx-banner__close"
+      }
+    ],
+    "options": {
+      "tone": {
+        "attr": "data-tone",
+        "default": "neutral",
+        "values": [
+          {
+            "value": "neutral"
+          },
+          {
+            "value": "info"
+          },
+          {
+            "value": "warning"
+          },
+          {
+            "value": "error"
+          },
+          {
+            "value": "brand"
+          }
+        ]
+      },
+      "sticky": {
+        "attr": "data-sticky",
+        "default": null,
+        "values": [
+          {
+            "value": "on",
+            "note": "sahifa tepasiga yopişadi",
+            "selector": ".fx-banner[data-sticky]"
+          }
+        ]
+      },
+      "variant": {
+        "attr": "data-variant",
+        "values": [
+          {
+            "value": "slogan",
+            "note": "Şior tasmasi — saytning eng tepasi: belgisiz, yopilmaydi, kattaroq qalin matn",
+            "selector": ".fx-banner[data-variant=\"slogan\"]"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "closed",
+        "trigger": "attribute",
+        "selector": "[hidden]"
+      }
+    ],
+    "accessibility": {
+      "apg": "alert",
+      "role": "region",
+      "keyboard": [
+        {
+          "keys": "Tab, Enter",
+          "action": "Havola va yopiş tugmasi"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-brand-solid",
+      "--fx-bg-error-subtle",
+      "--fx-bg-info-subtle",
+      "--fx-bg-muted",
+      "--fx-bg-warning-subtle",
+      "--fx-border-color-focus",
+      "--fx-border-width-focus",
+      "--fx-ease-standard",
+      "--fx-fg-error",
+      "--fx-fg-info",
+      "--fx-fg-warning",
+      "--fx-font-size-lg",
+      "--fx-font-size-md",
+      "--fx-font-size-sm",
+      "--fx-font-weight-semibold",
+      "--fx-motion-fast",
+      "--fx-motion-press",
+      "--fx-radius-badge",
+      "--fx-radius-circle",
+      "--fx-size-min-target",
+      "--fx-size-status-dot",
+      "--fx-space-1",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-text-on-brand",
+      "--fx-text-primary",
+      "--fx-text-secondary"
+    ],
+    "since": "0.22.0",
+    "updated": "0.121.0",
+    "changes": [
+      {
+        "version": "0.121.0",
+        "date": "2026-10-31",
+        "items": [
+          {
+            "type": "new",
+            "text": "fx-banner data-variant=\"slogan\" — şior tasmasi: saytning eng tepasidagi doimiy qator, belgisiz, yopilmaydi, kattaroq qalin matn."
+          }
+        ]
+      },
+      {
+        "version": "0.22.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Banner — butun kenglikdagi e'lon, yopilganini eslab qoladi"
+          }
+        ]
+      }
+    ]
+  }
+}

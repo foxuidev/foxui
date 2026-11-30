@@ -1,0 +1,244 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "mapmarker",
+  "type": "registry:style",
+  "title": "Xarita markeri",
+  "description": "Xarita ustidagi marker (4.206): MapLibre, Leaflet yoki Yandex xaritasiga HTML marker sifatida qöyiladigan tugma. data-type: pin (standart — tomçi şaklli, içida ikon yoki harf, uçi aniq nuqtaga tegadi), price (narx tabletkasi dumli — kvartira, e'lon, yetkaziş narxi; körilgani data-seen bilan xira), dot (nuqta — «Siz şu yerdasiz», data-pulse bilan tölqin), cluster (yaqin markerlar soni, data-size sm/md/lg — bosilsa xarita yaqinlaşadi). Tanlangan — aria-pressed=\"true\": kattaroq, brend rangida, biroz kötariladi va nom yorliği oçiq qoladi. Hover/fokusda nom yorliği (.fx-mapmarker__tip) çiqadi. Rang data-color (6 pastel). Namuna uçun .fx-mapmarker__map — haqiqiy xaritasiz katak fon; joy --fx-mapmarker-x / --fx-mapmarker-y.",
+  "files": [
+    {
+      "path": "foxui/mapmarker.css",
+      "type": "registry:file",
+      "target": "foxui/mapmarker.css",
+      "content": "@layer fx.components {\n  \n  .fx-mapmarker__map {\n    position: relative;\n    isolation: isolate;\n    overflow: hidden;\n    min-block-size: calc(var(--fx-space-12) * 8);\n    border: var(--fx-border-width-default) solid var(--fx-border-color-surface);\n    border-radius: var(--fx-radius-surface);\n    background:\n      linear-gradient(90deg, var(--fx-viz-grid) var(--fx-border-width-default), transparent 0) 0 0 / calc(var(--fx-space-12) * 1.5) 100%,\n      linear-gradient(var(--fx-viz-grid) var(--fx-border-width-default), transparent 0) 0 0 / 100% calc(var(--fx-space-12) * 1.5),\n      var(--fx-bg-subtle);\n  }\n  .fx-mapmarker {\n    --fx-mapmarker-x: 50%;\n    --fx-mapmarker-y: 50%;\n    --_c: var(--fx-bg-surface);\n    --_ink: var(--fx-text-primary);\n    position: relative;\n    display: inline-grid;\n    place-items: center;\n    padding: 0;\n    border: 0;\n    background: none;\n    color: var(--_ink);\n    font: inherit;\n    cursor: pointer;\n    translate: -50% -100%;\n    transition: scale var(--fx-motion-fast) var(--fx-ease-spring), translate var(--fx-motion-base) var(--fx-ease-spring);\n  }\n  .fx-mapmarker__map > .fx-mapmarker { position: absolute; inset-inline-start: var(--fx-mapmarker-x); inset-block-start: var(--fx-mapmarker-y); }\n  .fx-mapmarker:focus-visible { outline: none; }\n  .fx-mapmarker:focus-visible .fx-mapmarker__body { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); }\n  .fx-mapmarker:hover, .fx-mapmarker:focus-visible { z-index: var(--fx-z-raised); }\n  .fx-mapmarker:active { scale: var(--fx-motion-press); }\n  \n  .fx-mapmarker__body {\n    display: grid;\n    place-items: center;\n    inline-size: var(--fx-control-h-md);\n    block-size: var(--fx-control-h-md);\n    border: var(--fx-border-width-focus) solid var(--fx-bg-surface);\n    border-radius: var(--fx-radius-circle) var(--fx-radius-circle) var(--fx-radius-circle) 0;\n    background: var(--_c);\n    box-shadow: var(--fx-shadow-md);\n    rotate: -45deg;\n    transition: background-color var(--fx-motion-fast) var(--fx-ease-standard), scale var(--fx-motion-base) var(--fx-ease-spring);\n  }\n  .fx-mapmarker__body > * { rotate: 45deg; }\n  .fx-mapmarker__body svg { inline-size: var(--fx-size-icon-sm); block-size: var(--fx-size-icon-sm); }\n  .fx-mapmarker__glyph { font-size: var(--fx-font-size-sm); font-weight: var(--fx-font-weight-semibold); line-height: 1; }\n  .fx-mapmarker[data-color=\"yellow\"] { --_c: var(--fx-bg-category-yellow); --_ink: var(--fx-text-on-category); }\n  .fx-mapmarker[data-color=\"pink\"] { --_c: var(--fx-bg-category-pink); --_ink: var(--fx-text-on-category); }\n  .fx-mapmarker[data-color=\"blue\"] { --_c: var(--fx-bg-category-blue); --_ink: var(--fx-text-on-category); }\n  .fx-mapmarker[data-color=\"coral\"] { --_c: var(--fx-bg-category-coral); --_ink: var(--fx-text-on-category); }\n  .fx-mapmarker[data-color=\"green\"] { --_c: var(--fx-bg-category-green); --_ink: var(--fx-text-on-category); }\n  .fx-mapmarker[data-color=\"purple\"] { --_c: var(--fx-bg-category-purple); --_ink: var(--fx-text-on-category); }\n  \n  .fx-mapmarker[aria-pressed=\"true\"] { --_c: var(--fx-bg-brand-solid); --_ink: var(--fx-text-on-brand); z-index: var(--fx-z-raised); translate: -50% calc(-100% - var(--fx-space-1)); }\n  .fx-mapmarker[aria-pressed=\"true\"] .fx-mapmarker__body { scale: 1.25; }\n  \n  .fx-mapmarker__tip {\n    position: absolute;\n    inset-block-end: calc(100% + var(--fx-space-2));\n    inset-inline-start: 50%;\n    translate: -50% var(--fx-motion-shift-sm);\n    padding: var(--fx-space-1) var(--fx-space-2);\n    border-radius: var(--fx-radius-control);\n    background: var(--fx-bg-surface);\n    color: var(--fx-text-primary);\n    box-shadow: var(--fx-shadow-md);\n    font-size: var(--fx-font-size-xs);\n    font-weight: var(--fx-font-weight-medium);\n    white-space: nowrap;\n    opacity: 0;\n    pointer-events: none;\n    transition: opacity var(--fx-motion-fast) var(--fx-ease-standard), translate var(--fx-motion-fast) var(--fx-ease-standard);\n  }\n  .fx-mapmarker:is(:hover, :focus-visible, [aria-pressed=\"true\"]) .fx-mapmarker__tip { opacity: 1; translate: -50% 0; }\n  .fx-mapmarker__tip > small { display: block; color: var(--fx-text-secondary); font-weight: var(--fx-font-weight-regular); }\n  \n  .fx-mapmarker[data-type=\"price\"] .fx-mapmarker__body { inline-size: auto; block-size: auto; padding: var(--fx-space-1) var(--fx-space-2); border-width: var(--fx-border-width-default); border-color: var(--fx-border-color-surface); border-radius: var(--fx-radius-pill); rotate: none; font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-semibold); font-variant-numeric: tabular-nums; white-space: nowrap; }\n  .fx-mapmarker[data-type=\"price\"] .fx-mapmarker__body > * { rotate: none; }\n  .fx-mapmarker[data-type=\"price\"]::after { content: \"\"; inline-size: var(--fx-space-2); block-size: var(--fx-space-2); margin-block-start: calc(var(--fx-space-1) * -1); background: var(--_c); clip-path: polygon(0 0, 100% 0, 50% 100%); }\n  .fx-mapmarker[data-type=\"price\"][aria-pressed=\"true\"] .fx-mapmarker__body { scale: 1.1; border-color: var(--_c); }\n  .fx-mapmarker[data-type=\"price\"][data-seen] .fx-mapmarker__body { background: var(--fx-bg-muted); color: var(--fx-text-secondary); }\n  \n  .fx-mapmarker[data-type=\"dot\"] { translate: -50% -50%; }\n  .fx-mapmarker[data-type=\"dot\"] .fx-mapmarker__body { inline-size: var(--fx-space-4); block-size: var(--fx-space-4); border-radius: var(--fx-radius-circle); background: var(--fx-fg-info); rotate: none; }\n  .fx-mapmarker[data-pulse]::before { content: \"\"; position: absolute; inset: calc(var(--fx-space-3) * -1); border-radius: var(--fx-radius-circle); background: color-mix(in oklab, var(--fx-fg-info) 25%, transparent); animation: fx-mapmarker-pulse calc(var(--fx-duration-pulse) * max(var(--fx-knob-motion-loop), 0.001)) var(--fx-ease-standard) infinite; }\n  \n  .fx-mapmarker[data-type=\"cluster\"] { translate: -50% -50%; }\n  .fx-mapmarker[data-type=\"cluster\"] .fx-mapmarker__body { inline-size: var(--fx-control-h-md); block-size: var(--fx-control-h-md); border-radius: var(--fx-radius-circle); rotate: none; background: var(--fx-bg-brand-solid); color: var(--fx-text-on-brand); outline: var(--fx-space-1) solid color-mix(in oklab, var(--fx-bg-brand-solid) 25%, transparent); font-size: var(--fx-font-size-sm); font-weight: var(--fx-font-weight-semibold); font-variant-numeric: tabular-nums; }\n  .fx-mapmarker[data-type=\"cluster\"] .fx-mapmarker__body > * { rotate: none; }\n  .fx-mapmarker[data-type=\"cluster\"][data-size=\"sm\"] .fx-mapmarker__body { inline-size: var(--fx-control-h-sm); block-size: var(--fx-control-h-sm); font-size: var(--fx-font-size-xs); }\n  .fx-mapmarker[data-type=\"cluster\"][data-size=\"lg\"] .fx-mapmarker__body { inline-size: var(--fx-control-h-lg); block-size: var(--fx-control-h-lg); outline-width: var(--fx-space-2); }\n  .fx-mapmarker[data-type=\"cluster\"]:hover .fx-mapmarker__body { scale: 1.08; }\n  @keyframes fx-mapmarker-pulse { from { scale: 0.4; opacity: 1; } to { scale: 1.6; opacity: 0; } }\n  @media (prefers-reduced-motion: reduce) { .fx-mapmarker[data-pulse]::before { animation: none; opacity: 0.6; } }\n  @media (forced-colors: active) { .fx-mapmarker__body { border-color: CanvasText; forced-color-adjust: none; } .fx-mapmarker[aria-pressed=\"true\"] .fx-mapmarker__body { background: Highlight; color: HighlightText; } }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div class=\"fx-mapmarker__map\" style=\"inline-size:100%\" role=\"group\" aria-label=\"Toşkent: «Mehr Klinikasi» filiallari xaritasi\">\n  <button class=\"fx-mapmarker\" type=\"button\" data-color=\"green\" aria-pressed=\"false\" aria-label=\"Mehr Klinikasi, Çilonzor filiali\" style=\"--fx-mapmarker-x: 22%; --fx-mapmarker-y: 38%\"><span class=\"fx-mapmarker__body\"><span class=\"fx-mapmarker__glyph\">M</span></span><span class=\"fx-mapmarker__tip\" aria-hidden=\"true\">Çilonzor filiali<small>08:00–20:00 · oçiq</small></span></button>\n  <button class=\"fx-mapmarker\" type=\"button\" data-color=\"blue\" aria-pressed=\"true\" aria-label=\"Mehr Klinikasi, Yunusobod filiali — tanlangan\" style=\"--fx-mapmarker-x: 48%; --fx-mapmarker-y: 30%\"><span class=\"fx-mapmarker__body\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 21V8l8-5 8 5v13M9 21v-6h6v6\"/></svg></span><span class=\"fx-mapmarker__tip\" aria-hidden=\"true\">Yunusobod filiali<small>Boş ofis · 24/7</small></span></button>\n  <button class=\"fx-mapmarker\" type=\"button\" data-color=\"coral\" aria-pressed=\"false\" aria-label=\"Mehr Klinikasi, Mirzo Ulugʻbek filiali\" style=\"--fx-mapmarker-x: 70%; --fx-mapmarker-y: 62%\"><span class=\"fx-mapmarker__body\"><span class=\"fx-mapmarker__glyph\">M</span></span><span class=\"fx-mapmarker__tip\" aria-hidden=\"true\">Mirzo Ulugʻbek filiali<small>Bugun yopiq</small></span></button>\n  <button class=\"fx-mapmarker\" type=\"button\" data-type=\"price\" aria-pressed=\"false\" aria-label=\"Kvartira, 2 xona, oyiga 450 ming söm\" style=\"--fx-mapmarker-x: 35%; --fx-mapmarker-y: 78%\"><span class=\"fx-mapmarker__body\"><span>450 ming</span></span></button>\n  <button class=\"fx-mapmarker\" type=\"button\" data-type=\"price\" aria-pressed=\"false\" aria-label=\"Kvartira, 3 xona, oyiga 1,2 million söm — körilgan\" style=\"--fx-mapmarker-x: 58%; --fx-mapmarker-y: 82%\" data-seen><span class=\"fx-mapmarker__body\"><span>1,2 mln</span></span></button>\n  <button class=\"fx-mapmarker\" type=\"button\" data-type=\"cluster\" data-size=\"lg\" aria-label=\"Sergeli tumanida 24 ta joy — yaqinlaştiriş\" style=\"--fx-mapmarker-x: 84%; --fx-mapmarker-y: 24%\"><span class=\"fx-mapmarker__body\"><span>24</span></span></button>\n  <button class=\"fx-mapmarker\" type=\"button\" data-type=\"cluster\" data-size=\"sm\" aria-label=\"Olmazor tumanida 5 ta joy — yaqinlaştiriş\" style=\"--fx-mapmarker-x: 12%; --fx-mapmarker-y: 72%\"><span class=\"fx-mapmarker__body\"><span>5</span></span></button>\n  <span class=\"fx-mapmarker\" data-type=\"dot\" data-pulse role=\"img\" aria-label=\"Siz şu yerdasiz\" style=\"--fx-mapmarker-x: 52%; --fx-mapmarker-y: 58%\"><span class=\"fx-mapmarker__body\"></span></span>\n</div>",
+    "dont": [
+      "Yuzlab markerni birdaniga çizmang — yaqinlarini cluster'ga yiğing (supercluster va h.k.).",
+      "Tanlanganni faqat rang bilan bildirmang — ölçam, kötariliş va oçiq yorliq ham bor.",
+      "Markerni <div> qilib qöymang — bosiladigan bölsa <button> (Tab, Enter) va aniq aria-label (manzil, narx).",
+      "Narx markerida «söm»ni qisqartirib ma'noni yöqotmang — aria-label'da töliq yozing."
+    ],
+    "a11y": "Har bosiladigan marker — <button> (Tab tartibi, Enter/Space), aria-label'da töliq ma'lumot («Kvartira, 2 xona, oyiga 450 ming söm»); tanlov aria-pressed. Körinadigan yorliq aria-hidden (aria-label takrorlamasin). «Siz şu yerdasiz» nuqtasi role=\"img\" — bosilmaydi. Xarita konteyneri role=\"group\" aria-label. Fokus halqasi marker şakli atrofida; tölqin animatsiyasi harakat kamaytirilganda töxtaydi; yuqori kontrast rejimida tizim ranglari. Xaritada markerlar röyxatini (jadval yoki list) alternativ sifatida ham bering.",
+    "qisqa": "Xaritada manzil, narx yoki yaqin joylar guruhini bosiladigan belgi bilan körsatadi.",
+    "category": "display",
+    "layer": "primitive",
+    "implementation": "css",
+    "whenToUse": [
+      "Filiallar, dökonlar, kvartiralar, kuryer yoki buyurtma joylaşuvini xaritada körsatiş.",
+      "Manzil tanlaş va «Men şu yerdaman» nuqtasi."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Raqamlar böyiça hudud xaritasi (issiqlik)",
+        "use": "heatmap"
+      },
+      {
+        "text": "Oddiy holat nuqtasi",
+        "use": "indicator"
+      },
+      {
+        "text": "Manzillar röyxati",
+        "use": "list"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "map (namuna maydoni)",
+        "selector": ".fx-mapmarker__map"
+      },
+      {
+        "part": "root (button)",
+        "selector": ".fx-mapmarker",
+        "required": true
+      },
+      {
+        "part": "body (şakl)",
+        "selector": ".fx-mapmarker__body",
+        "required": true
+      },
+      {
+        "part": "glyph (harf)",
+        "selector": ".fx-mapmarker__glyph"
+      },
+      {
+        "part": "tip (nom yorliği)",
+        "selector": ".fx-mapmarker__tip"
+      }
+    ],
+    "options": {
+      "type": {
+        "attr": "data-type",
+        "default": "pin",
+        "values": [
+          {
+            "value": "pin"
+          },
+          {
+            "value": "price",
+            "note": "narx tabletkasi"
+          },
+          {
+            "value": "dot",
+            "note": "nuqta"
+          },
+          {
+            "value": "cluster",
+            "note": "son"
+          }
+        ]
+      },
+      "color": {
+        "attr": "data-color",
+        "default": "none",
+        "values": [
+          {
+            "value": "yellow"
+          },
+          {
+            "value": "pink"
+          },
+          {
+            "value": "blue"
+          },
+          {
+            "value": "coral"
+          },
+          {
+            "value": "green"
+          },
+          {
+            "value": "purple"
+          }
+        ]
+      },
+      "size": {
+        "attr": "data-size",
+        "default": "md",
+        "values": [
+          {
+            "value": "sm"
+          },
+          {
+            "value": "md"
+          },
+          {
+            "value": "lg"
+          }
+        ],
+        "selector": "[data-size=\"sm\"]"
+      },
+      "pulse": {
+        "attr": "data-pulse",
+        "default": "off",
+        "values": [
+          {
+            "value": "on",
+            "note": "tölqin (siz şu yerdasiz)",
+            "selector": "[data-pulse]"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "selected",
+        "trigger": "attribute",
+        "selector": "[aria-pressed=\"true\"]"
+      },
+      {
+        "name": "hover / focus (yorliq)",
+        "trigger": "interaction",
+        "selector": ":is(:hover, :focus-visible)"
+      },
+      {
+        "name": "seen (price)",
+        "trigger": "attribute",
+        "selector": "[data-seen]"
+      }
+    ],
+    "accessibility": {
+      "apg": "button",
+      "role": "button",
+      "keyboard": [
+        {
+          "keys": "Tab",
+          "action": "Markerlar orasida (DOM tartibida)"
+        },
+        {
+          "keys": "Enter, Space",
+          "action": "Markerni tanlaydi / cluster'ni yaqinlaştiradi"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-brand-solid",
+      "--fx-bg-category-blue",
+      "--fx-bg-category-coral",
+      "--fx-bg-category-green",
+      "--fx-bg-category-pink",
+      "--fx-bg-category-purple",
+      "--fx-bg-category-yellow",
+      "--fx-bg-muted",
+      "--fx-bg-subtle",
+      "--fx-bg-surface",
+      "--fx-border-color-focus",
+      "--fx-border-color-surface",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-control-h-lg",
+      "--fx-control-h-md",
+      "--fx-control-h-sm",
+      "--fx-duration-pulse",
+      "--fx-ease-spring",
+      "--fx-ease-standard",
+      "--fx-fg-info",
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-font-weight-medium",
+      "--fx-font-weight-regular",
+      "--fx-font-weight-semibold",
+      "--fx-knob-motion-loop",
+      "--fx-mapmarker-x",
+      "--fx-mapmarker-y",
+      "--fx-motion-base",
+      "--fx-motion-fast",
+      "--fx-motion-press",
+      "--fx-motion-shift-sm",
+      "--fx-radius-circle",
+      "--fx-radius-control",
+      "--fx-radius-pill",
+      "--fx-radius-surface",
+      "--fx-shadow-md",
+      "--fx-size-icon-sm",
+      "--fx-space-1",
+      "--fx-space-12",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-text-on-brand",
+      "--fx-text-on-category",
+      "--fx-text-primary",
+      "--fx-text-secondary",
+      "--fx-viz-grid",
+      "--fx-z-raised"
+    ],
+    "since": "0.29.0",
+    "updated": "0.29.0",
+    "changes": [
+      {
+        "version": "0.29.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "new",
+            "text": "Xarita markeri: pin, narx tabletkasi, «siz şu yerdasiz» nuqtasi va cluster; tanlangan holat va nom yorliği (4.206)"
+          }
+        ]
+      }
+    ]
+  }
+}

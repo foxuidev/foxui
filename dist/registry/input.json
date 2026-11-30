@@ -1,0 +1,405 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "input",
+  "type": "registry:style",
+  "title": "Maydon (input, textarea)",
+  "description": "Matn maydoni (input, textarea), yorliq, izoh. Majburiy belgisi (data-required), faqat öqiş, xato (data-invalid) va muvaffaqiyat (data-valid) holati. Input guruhi — oldi/orqa qism (birlik, ikon). Fieldset — guruh sarlavhasi bilan. Kengaytma: lg ölçam, maydon eni (data-width), gorizontal forma (data-layout=\"inline\"), parolni körsatiş va Caps Lock ogohlantirişi, parol kuçliligi, tozalaş tugmasi, belgilar hisoblagiçi, textarea avto-ösişi, kod maydoni (xulq: data-fx-field). Kengaytma: data-variant=filled|borderless|underlined, .fx-field[data-float] (floating label), .fx-input-group__status (loading|valid|invalid), guruh içida .fx-btn.",
+  "files": [
+    {
+      "path": "foxui/input.css",
+      "type": "registry:file",
+      "target": "foxui/input.css",
+      "content": "@layer fx.components {\n  \n  .fx-field { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--fx-space-2); }\n  \n  fieldset.fx-field { min-inline-size: 0; margin: 0; padding: 0; border: 0; }\n  fieldset.fx-field > legend { float: inline-start; inline-size: 100%; margin: 0 0 var(--fx-space-2); padding: 0; }\n  fieldset.fx-field > legend + * { clear: both; }\n  .fx-label { font-size: var(--fx-font-size-sm); font-weight: var(--fx-font-weight-medium); color: var(--fx-text-secondary); }\n  .fx-hint { font-size: var(--fx-font-size-xs); color: var(--fx-text-tertiary); }\n  .fx-field[data-invalid] .fx-hint { color: var(--fx-text-error); }\n  .fx-input, .fx-textarea {\n    --_h: var(--fx-control-h-md);\n    inline-size: 100%;\n    box-sizing: border-box;\n    font: inherit;\n    font-size: var(--fx-font-size-md);\n    color: var(--fx-text-primary);\n    background: var(--fx-bg-field);\n    border: var(--fx-border-width-default) solid var(--fx-border-color-field); \n    transition: border-color var(--fx-motion-fast) var(--fx-ease-standard),\n      border-radius var(--fx-motion-base) var(--fx-ease-standard),\n      block-size var(--fx-motion-base) var(--fx-ease-standard);\n  }\n  .fx-input {\n    block-size: var(--_h);\n    padding-inline: var(--fx-space-4);\n    border-radius: calc(var(--fx-knob-pill) * var(--_h) / 2 + (1 - var(--fx-knob-pill)) * var(--fx-radius-control));\n  }\n  \n  .fx-textarea { min-block-size: calc(var(--_h) * 2); padding: var(--fx-space-3) var(--fx-space-4); border-radius: var(--fx-radius-field-multiline); resize: vertical; }\n  .fx-input::placeholder, .fx-textarea::placeholder { color: var(--fx-text-tertiary); }\n  .fx-input:hover, .fx-textarea:hover { border-color: color-mix(in oklab, var(--fx-border-color-strong) calc((1 - var(--fx-knob-field-fill)) * 100%), transparent); background: color-mix(in oklab, var(--fx-text-primary) calc(var(--fx-knob-field-fill) * 6%), var(--fx-bg-field)); }\n  .fx-input:focus-visible, .fx-textarea:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: calc(var(--fx-border-width-default) * -1); }\n  .fx-field[data-invalid] .fx-input, .fx-field[data-invalid] .fx-textarea { border-color: var(--fx-border-color-error); }\n  .fx-input[data-size=\"sm\"] { --_h: var(--fx-control-h-sm); font-size: var(--fx-font-size-sm); }\n  .fx-input:disabled, .fx-textarea:disabled { background: var(--fx-bg-muted); color: var(--fx-text-disabled); cursor: not-allowed; }\n  \n  .fx-label[data-required]::after { content: \" *\"; color: var(--fx-text-error); }\n  .fx-input:read-only:not(:disabled), .fx-textarea:read-only:not(:disabled) { background: var(--fx-bg-subtle); border-style: dashed; }\n  .fx-field[data-valid] .fx-hint { color: var(--fx-fg-success); }\n  .fx-field:has(:is(input, select, textarea):disabled) .fx-label { color: var(--fx-text-disabled); }\n\n  \n  .fx-fieldset { display: grid; gap: var(--fx-space-3); margin: 0; padding: 0; border: 0; min-inline-size: 0; }\n  \n  \n  legend.fx-legend { float: inline-start; inline-size: 100%; padding: 0; font-size: var(--fx-font-size-sm); font-weight: var(--fx-font-weight-semibold); color: var(--fx-text-primary); }\n  \n  .fx-field[data-invalid] :is(.fx-input, .fx-textarea) { animation: fx-shake var(--fx-motion-slow) var(--fx-ease-standard); }\n  @keyframes fx-shake { 20%, 60% { translate: calc(var(--fx-motion-shift-sm) * -1) 0; } 40%, 80% { translate: var(--fx-motion-shift-sm) 0; } }\n\n  \n  .fx-input[data-size=\"lg\"] { --_h: var(--fx-control-h-lg); }\n  .fx-input[data-size=\"lg\"] { font-size: var(--fx-font-size-lg); }\n  \n  .fx-input[data-width] { max-inline-size: 100%; }\n  .fx-input[data-width=\"xs\"] { inline-size: 10ch; }\n  .fx-input[data-width=\"sm\"] { inline-size: 20ch; }\n  .fx-input[data-width=\"md\"] { inline-size: 32ch; }\n  \n  .fx-field[data-layout=\"inline\"] { grid-template-columns: minmax(0, calc(var(--fx-space-12) * 3)) minmax(0, 1fr); align-items: center; column-gap: var(--fx-space-6); }\n  .fx-field[data-layout=\"inline\"] > :not(.fx-label) { grid-column: 2; }\n  .fx-field[data-layout=\"inline\"] > .fx-label { grid-column: 1; grid-row: 1; }\n  @media (max-width: 599.98px) {\n    .fx-field[data-layout=\"inline\"] { grid-template-columns: minmax(0, 1fr); }\n    .fx-field[data-layout=\"inline\"] > :not(.fx-label), .fx-field[data-layout=\"inline\"] > .fx-label { grid-column: 1; grid-row: auto; }\n  }\n  \n  .fx-field__foot { display: flex; justify-content: space-between; align-items: baseline; gap: var(--fx-space-3); }\n  .fx-counter { flex: none; margin-inline-start: auto; font-size: var(--fx-font-size-xs); color: var(--fx-text-tertiary); font-variant-numeric: tabular-nums; }\n  .fx-counter[data-state=\"near\"] { color: var(--fx-fg-warning); font-weight: var(--fx-font-weight-semibold); }\n  .fx-counter[data-state=\"over\"] { color: var(--fx-text-error); font-weight: var(--fx-font-weight-semibold); }\n  .fx-counter[data-state=\"over\"]::before { content: \"! \"; }\n  \n  .fx-hint[data-caps]:not([hidden])::before { content: \"⇪ \"; }\n  .fx-hint[data-caps] { color: var(--fx-fg-warning); }\n  .fx-hint[data-caps][hidden] { display: none; }\n  \n  .fx-strength { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) auto; align-items: center; gap: var(--fx-space-1) var(--fx-space-1); }\n  .fx-strength__bar { grid-row: 1; block-size: var(--fx-space-1); border-radius: var(--fx-radius-circle); background: var(--fx-bg-muted); transition: background-color var(--fx-motion-base) var(--fx-ease-standard); }\n  .fx-strength__label { grid-column: 5; grid-row: 1; margin-inline-start: var(--fx-space-2); font-size: var(--fx-font-size-xs); color: var(--fx-text-secondary); }\n  .fx-strength[data-level=\"1\"] > .fx-strength__bar:nth-child(-n+1) { background: var(--fx-bg-error-solid); }\n  .fx-strength[data-level=\"2\"] > .fx-strength__bar:nth-child(-n+2) { background: var(--fx-fg-warning); }\n  .fx-strength[data-level=\"3\"] > .fx-strength__bar:nth-child(-n+3) { background: var(--fx-fg-info); }\n  .fx-strength[data-level=\"4\"] > .fx-strength__bar:nth-child(-n+4) { background: var(--fx-fg-success); }\n  \n  .fx-textarea[data-autosize] { field-sizing: content; resize: none; max-block-size: calc(var(--_h) * 2.5); overflow-y: auto; }\n  .fx-textarea[data-autosize][data-rows=\"3\"] { max-block-size: calc(var(--_h) * 1.5); }\n  .fx-textarea[data-autosize][data-rows=\"8\"] { max-block-size: calc(var(--_h) * 4); }\n  \n  .fx-textarea[data-code] { font-family: var(--fx-font-family-mono); font-size-adjust: var(--fx-font-adjust-mono); font-size: var(--fx-font-size-sm); tab-size: 2; white-space: pre; overflow-x: auto; }\n\n  \n  \n  .fx-input[data-variant=\"filled\"] { border-color: transparent; background: var(--fx-bg-muted); }\n  .fx-input[data-variant=\"filled\"]:hover { border-color: transparent; background: color-mix(in oklab, var(--fx-text-primary) 4%, var(--fx-bg-muted)); }\n  .fx-input[data-variant=\"borderless\"] { border-color: transparent; background: transparent; }\n  .fx-input[data-variant=\"borderless\"]:hover { border-color: transparent; background: var(--fx-bg-muted); }\n  .fx-input[data-variant=\"borderless\"]:active { background: var(--fx-bg-pressed); }\n  .fx-input[data-variant=\"underlined\"] { border-color: transparent; border-block-end-color: var(--fx-border-color-strong); border-radius: 0; background: transparent; }\n  .fx-input[data-variant=\"underlined\"]:hover { border-color: transparent; border-block-end-color: var(--fx-text-primary); background: transparent; }\n  .fx-input[data-variant=\"underlined\"]:focus-visible { outline-offset: 0; border-radius: 0; }\n  .fx-field[data-invalid] .fx-input:is([data-variant=\"filled\"], [data-variant=\"borderless\"], [data-variant=\"underlined\"]) { border-color: transparent; border-block-end-color: var(--fx-border-color-error); }\n  \n  .fx-field[data-float] { position: relative; }\n  .fx-field[data-float] > .fx-label { position: absolute; z-index: 1; inset-inline-start: var(--fx-space-4); inset-block-start: calc((var(--fx-control-h-md) + var(--fx-space-2)) / 2); translate: 0 -50%; max-inline-size: calc(100% - var(--fx-space-8)); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--fx-text-tertiary); font-size: var(--fx-font-size-md); font-weight: var(--fx-font-weight-regular); pointer-events: none; transition: inset-block-start var(--fx-motion-fast) var(--fx-ease-standard), translate var(--fx-motion-fast) var(--fx-ease-standard), font-size var(--fx-motion-fast) var(--fx-ease-standard); }\n  .fx-field[data-float] > .fx-input { block-size: calc(var(--_h) + var(--fx-space-2)); padding-block: var(--fx-space-4) 0; }\n  .fx-field[data-float] > .fx-input::placeholder { color: transparent; }\n  .fx-field[data-float]:focus-within > .fx-label, .fx-field[data-float]:has(> .fx-input:not(:placeholder-shown)) > .fx-label { inset-block-start: var(--fx-space-2); translate: 0 0; font-size: var(--fx-font-size-xs); }\n  .fx-field[data-float]:focus-within > .fx-label { color: var(--fx-text-brand); }\n  .fx-field[data-float][data-invalid] > .fx-label { color: var(--fx-text-error); }\n  @media (forced-colors: active) { .fx-input, .fx-textarea { border-color: ButtonText; } .fx-input:focus-visible { outline-color: Highlight; } }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<label class=\"fx-field\">\n  <span class=\"fx-label\" data-required>Email</span>\n  <input class=\"fx-input\" type=\"email\" placeholder=\"siz@misol.uz\">\n  <span class=\"fx-hint\">Tasdiqlaş xati şu manzilga keladi.</span>\n</label>\n<label class=\"fx-field\" data-invalid>\n  <span class=\"fx-label\">Telefon</span>\n  <span class=\"fx-input-group\"><span class=\"fx-input-group__addon\">+998</span><input class=\"fx-input-group__control\" inputmode=\"tel\" value=\"90 12\"></span>\n  <span class=\"fx-hint\">9 ta raqam kiriting.</span>\n</label>\n<label class=\"fx-field\">\n  <span class=\"fx-label\">Summa</span>\n  <span class=\"fx-input-group\"><input class=\"fx-input-group__control\" inputmode=\"decimal\" value=\"250 000\"><span class=\"fx-input-group__addon\">söm</span></span>\n</label>\n<label class=\"fx-field\">\n  <span class=\"fx-label\">Izoh</span>\n  <textarea class=\"fx-textarea\" placeholder=\"Qisqacha yozing\"></textarea>\n</label>\n<div class=\"fx-field\" data-fx-field>\n  <label class=\"fx-label\" for=\"par1\">Parol</label>\n  <span class=\"fx-input-group\">\n    <input class=\"fx-input-group__control\" id=\"par1\" type=\"password\" autocomplete=\"new-password\" aria-describedby=\"par1-h\">\n    <button class=\"fx-input-group__btn\" type=\"button\" data-reveal aria-pressed=\"false\" aria-label=\"Parolni körsatiş\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M2 10s3-5.5 8-5.5S18 10 18 10s-3 5.5-8 5.5S2 10 2 10z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><circle cx=\"10\" cy=\"10\" r=\"2.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/></svg></button>\n  </span>\n  <div class=\"fx-strength\" data-strength><i class=\"fx-strength__bar\"></i><i class=\"fx-strength__bar\"></i><i class=\"fx-strength__bar\"></i><i class=\"fx-strength__bar\"></i><span class=\"fx-strength__label\"></span></div>\n  <span class=\"fx-hint\" id=\"par1-h\">Kamida 8 belgi: harf, raqam va belgi aralaş.</span>\n  <span class=\"fx-hint\" data-caps hidden>Caps Lock yoqilgan</span>\n</div>\n<div class=\"fx-field\" data-fx-field>\n  <label class=\"fx-label\" for=\"qid1\">Qidiruv</label>\n  <span class=\"fx-input-group\">\n    <input class=\"fx-input-group__control\" id=\"qid1\" type=\"text\" value=\"Aziz Karimov\" placeholder=\"Mijoz ismi\">\n    <button class=\"fx-input-group__btn\" type=\"button\" data-clear aria-label=\"Tozalaş\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M5 5l10 10M15 5L5 15\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></button>\n  </span>\n</div>\n<div class=\"fx-field\" data-fx-field>\n  <label class=\"fx-label\" for=\"izo1\">Mijoz izohi</label>\n  <textarea class=\"fx-textarea\" id=\"izo1\" data-autosize maxlength=\"280\" placeholder=\"Nimani yozib qoldirmoqchisiz?\"></textarea>\n  <div class=\"fx-field__foot\"><span class=\"fx-hint\">Faqat jamoa köradi.</span><span class=\"fx-counter\" data-count></span></div>\n</div>\n<div class=\"fx-field\" data-layout=\"inline\">\n  <label class=\"fx-label\" for=\"pin1\">Poçta indeksi</label>\n  <input class=\"fx-input\" id=\"pin1\" data-width=\"xs\" inputmode=\"numeric\" placeholder=\"100000\">\n</div>\n<div class=\"fx-field\" data-float><label class=\"fx-label\" for=\"fl-b2\">Ism</label><input class=\"fx-input\" id=\"fl-b2\" placeholder=\" \" data-variant=\"filled\"></div>",
+    "dont": [
+      "Label örniga faqat placeholder işlatmang.",
+      "Parolni körsatiş tugmasiga faqat ikon bermang — aria-label va aria-pressed şart.",
+      "Belgilar hisoblagiçini limitsiz maydonda bezak uçun qöymang; limit bor bölsa maxlength bering."
+    ],
+    "a11y": "Har maydonning körinadigan label'i bor; xato matni aria-describedby bilan boğlanadi. Parol tugmasi: aria-pressed + aria-label; hisoblagiç aria-hidden, ekran öquvçiga faqat 90% va limitdan oşganda xabar; Esc maydonni tozalaydi.",
+    "qisqa": "Matn kiritiş maydoni. Yorliq, yordamçi matn va xato xabarini maydon bilan birga körsatadi.",
+    "category": "input",
+    "layer": "molecule",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Qisqa matn (input) yoki köp qatorli matn (textarea) kiritiş."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Röyxatdan tanlaş",
+        "use": "select"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "field",
+        "selector": ".fx-field"
+      },
+      {
+        "part": "label",
+        "selector": ".fx-label"
+      },
+      {
+        "part": "input",
+        "selector": ".fx-input",
+        "required": true
+      },
+      {
+        "part": "textarea",
+        "selector": ".fx-textarea"
+      },
+      {
+        "part": "hint",
+        "selector": ".fx-hint"
+      },
+      {
+        "part": "fieldset",
+        "selector": ".fx-fieldset"
+      },
+      {
+        "part": "legend",
+        "selector": ".fx-legend"
+      },
+      {
+        "part": "foot",
+        "selector": ".fx-field__foot"
+      },
+      {
+        "part": "counter",
+        "selector": ".fx-counter"
+      },
+      {
+        "part": "strength",
+        "selector": ".fx-strength"
+      },
+      {
+        "part": "strength-bar",
+        "selector": ".fx-strength__bar"
+      },
+      {
+        "part": "strength-label",
+        "selector": ".fx-strength__label"
+      }
+    ],
+    "options": {
+      "size": {
+        "attr": "data-size",
+        "default": "md",
+        "values": [
+          {
+            "value": "sm"
+          },
+          {
+            "value": "md"
+          },
+          {
+            "value": "lg"
+          }
+        ]
+      },
+      "width": {
+        "attr": "data-width",
+        "default": "toʻliq",
+        "values": [
+          {
+            "value": "xs",
+            "note": "10ch — indeks, kod"
+          },
+          {
+            "value": "sm",
+            "note": "20ch"
+          },
+          {
+            "value": "md",
+            "note": "32ch"
+          }
+        ],
+        "selector": ".fx-input"
+      },
+      "layout": {
+        "attr": "data-layout",
+        "default": "ustma-ust",
+        "values": [
+          {
+            "value": "inline",
+            "note": "yorliq çapda, maydon öngda"
+          }
+        ],
+        "selector": ".fx-field"
+      },
+      "strength-level": {
+        "attr": "data-level",
+        "default": "—",
+        "values": [
+          {
+            "value": "1",
+            "note": "Zaif"
+          },
+          {
+            "value": "2",
+            "note": "Örtaça"
+          },
+          {
+            "value": "3",
+            "note": "Yaxşi"
+          },
+          {
+            "value": "4",
+            "note": "Kuçli"
+          }
+        ],
+        "selector": ".fx-strength"
+      },
+      "rows": {
+        "attr": "data-rows",
+        "default": "5",
+        "values": [
+          {
+            "value": "3"
+          },
+          {
+            "value": "8"
+          }
+        ],
+        "selector": ".fx-textarea[data-autosize]"
+      },
+      "variant": {
+        "attr": "data-variant",
+        "default": null,
+        "values": [
+          {
+            "value": "filled"
+          },
+          {
+            "value": "borderless"
+          },
+          {
+            "value": "underlined"
+          }
+        ]
+      },
+      "float": {
+        "attr": "data-float",
+        "default": null,
+        "values": [
+          {
+            "value": "true",
+            "selector": ".fx-field[data-float]"
+          }
+        ]
+      },
+      "qulf": {
+        "attr": "disabled | readonly",
+        "default": "—",
+        "values": [
+          {
+            "value": "disabled",
+            "selector": ":disabled",
+            "note": "Kulrang, fokussiz, forma bilan yuborilmaydi.",
+            "nom": "Öçirilgan",
+            "farq": "Kulrang, bosib bölmaydi, qiymat forma bilan yuborilmaydi.",
+            "demo": "<article class=\"fx-card\"><div class=\"fx-card__body\"><label class=\"fx-field\">\n  <span class=\"fx-label\">Telefon</span>\n  <input class=\"fx-input\" value=\"+998 90 123 45 67\" disabled>\n  <span class=\"fx-hint\">Raqamni faqat administrator özgartiradi.</span>\n</label></div></article>",
+            "ai": "Tahrirlab bölmaydigan maydonga disabled qöy: kulrang körinsin, fokus olmasin, qiymati forma bilan yuborilmasin; sababini fx-hint bilan yoz."
+          },
+          {
+            "value": "readonly",
+            "selector": ":read-only:not(:disabled)",
+            "note": "Punktir çegara, belgilab copy qilsa böladi, forma bilan yuboriladi.",
+            "nom": "Faqat öqiş",
+            "farq": "Matn aniq, çegara punktir — belgilab copy qilsa böladi.",
+            "demo": "<article class=\"fx-card\"><div class=\"fx-card__body\"><label class=\"fx-field\">\n  <span class=\"fx-label\">Telefon</span>\n  <input class=\"fx-input\" value=\"+998 90 123 45 67\" readonly>\n  <span class=\"fx-hint\">Raqamni faqat administrator özgartiradi.</span>\n</label></div></article>",
+            "ai": "Tahrirlab bölmaydigan, lekin öqiş va copy kerak maydonga readonly qöy: matn aniq qolsin, çegara punktir, qiymat forma bilan yuborilsin; sababini fx-hint bilan yoz."
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "hover",
+        "trigger": "interaction",
+        "selector": ":hover"
+      },
+      {
+        "name": "focus",
+        "trigger": "interaction",
+        "selector": ":focus-visible"
+      },
+      {
+        "name": "invalid",
+        "trigger": "attribute",
+        "selector": "[data-invalid]"
+      },
+      {
+        "name": "disabled",
+        "trigger": "attribute",
+        "selector": ":disabled"
+      },
+      {
+        "name": "readonly",
+        "trigger": "attribute",
+        "selector": ":read-only"
+      },
+      {
+        "name": "valid",
+        "trigger": "attribute",
+        "selector": "[data-valid]"
+      },
+      {
+        "name": "required",
+        "trigger": "attribute",
+        "selector": "[data-required]"
+      },
+      {
+        "name": "autosize",
+        "trigger": "attribute",
+        "selector": "[data-autosize]"
+      },
+      {
+        "name": "code",
+        "trigger": "attribute",
+        "selector": "[data-code]"
+      },
+      {
+        "name": "counter-near",
+        "trigger": "attribute",
+        "selector": "[data-state=\"near\"]"
+      },
+      {
+        "name": "counter-over",
+        "trigger": "attribute",
+        "selector": "[data-state=\"over\"]"
+      },
+      {
+        "name": "pressed",
+        "trigger": "attribute",
+        "selector": "[aria-pressed=\"true\"]"
+      }
+    ],
+    "accessibility": {
+      "role": "textbox",
+      "keyboard": [
+        {
+          "keys": "Enter / Space (tugma)",
+          "action": "Parolni körsatiş/yaşiriş; tozalaş"
+        },
+        {
+          "keys": "Esc",
+          "action": "Maydondagi qiymatni tozalaydi (tozalaş tugmasi bor bölsa)"
+        }
+      ],
+      "aria": [
+        "Label bilan boğlang; xato matni aria-describedby orqali."
+      ]
+    },
+    "tokens": [
+      "--fx-bg-error-solid",
+      "--fx-bg-field",
+      "--fx-bg-muted",
+      "--fx-bg-pressed",
+      "--fx-bg-subtle",
+      "--fx-border-color-error",
+      "--fx-border-color-field",
+      "--fx-border-color-focus",
+      "--fx-border-color-strong",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-control-h-lg",
+      "--fx-control-h-md",
+      "--fx-control-h-sm",
+      "--fx-ease-standard",
+      "--fx-fg-info",
+      "--fx-fg-success",
+      "--fx-fg-warning",
+      "--fx-font-adjust-mono",
+      "--fx-font-family-mono",
+      "--fx-font-size-lg",
+      "--fx-font-size-md",
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-font-weight-medium",
+      "--fx-font-weight-regular",
+      "--fx-font-weight-semibold",
+      "--fx-knob-field-fill",
+      "--fx-knob-pill",
+      "--fx-motion-base",
+      "--fx-motion-fast",
+      "--fx-motion-shift-sm",
+      "--fx-motion-slow",
+      "--fx-radius-circle",
+      "--fx-radius-control",
+      "--fx-radius-field-multiline",
+      "--fx-space-1",
+      "--fx-space-12",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-space-6",
+      "--fx-space-8",
+      "--fx-text-brand",
+      "--fx-text-disabled",
+      "--fx-text-error",
+      "--fx-text-primary",
+      "--fx-text-secondary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.1.0",
+    "updated": "0.113.0",
+    "changes": [
+      {
+        "version": "0.113.0",
+        "date": "2026-10-30",
+        "items": [
+          {
+            "type": "fixed",
+            "text": "fx-input-group içiga xato fx-input qöyilsa ham ramka, fon va fokus halqasi faqat guruhda — ikki qavat ramka yöq. Körinişi özgaradi."
+          }
+        ]
+      },
+      {
+        "version": "0.22.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Parolni körsatiş, Caps Lock ogohlantirişi, parol kuçliligi, tozalaş tugmasi, belgilar hisoblagiçi, textarea avto-ösişi, lg ölçam, maydon eni, gorizontal forma, kod maydoni"
+          }
+        ]
+      },
+      {
+        "version": "0.14.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "fixed",
+            "text": "Maydon yorliği faqat maydonning özi öçiq bölganda xiralaşadi (içidagi öçgan tugma sabab emas)"
+          }
+        ]
+      },
+      {
+        "version": "0.9.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Maydon: majburiy belgisi, faqat öqiş, muvaffaqiyat holati; input guruhi (+998, söm, ikon); fieldset va legend"
+          }
+        ]
+      },
+      {
+        "version": "0.1.0",
+        "date": "2026-10-11",
+        "items": [
+          {
+            "type": "new",
+            "text": "Maydon (input, textarea)"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+@layer fx.components {
+  
+  .fx-sessionwarn { --fx-sessionwarn-left: 100%; text-align: center; }
+  .fx-sessionwarn__main, .fx-sessionwarn__expired { display: grid; justify-items: center; gap: var(--fx-space-3); }
+  .fx-sessionwarn__main[hidden], .fx-sessionwarn__expired[hidden] { display: none; }
+  .fx-sessionwarn__expired:focus { outline: none; }
+  .fx-sessionwarn__icon { display: grid; place-items: center; inline-size: calc(var(--fx-control-h-lg) * 1.2); block-size: calc(var(--fx-control-h-lg) * 1.2); border-radius: var(--fx-radius-circle); background: var(--fx-bg-warning-subtle); color: var(--fx-fg-warning); }
+  .fx-sessionwarn__icon > svg { inline-size: var(--fx-size-icon-lg); block-size: var(--fx-size-icon-lg); }
+  .fx-sessionwarn__expired .fx-sessionwarn__icon { background: var(--fx-bg-muted); color: var(--fx-text-secondary); }
+  .fx-sessionwarn__text { margin: 0; color: var(--fx-text-secondary); font-size: var(--fx-font-size-sm); text-wrap: pretty; }
+  .fx-sessionwarn__time {
+    display: block;
+    margin-block: var(--fx-space-1);
+    color: var(--fx-text-primary);
+    font-family: var(--fx-font-family-mono);
+    font-size-adjust: var(--fx-font-adjust-mono);
+    font-size: var(--fx-font-size-display-md);
+    font-weight: var(--fx-font-weight-semibold);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--fx-line-height-tight);
+    transition: color var(--fx-motion-base) var(--fx-ease-standard);
+  }
+  .fx-sessionwarn__bar { inline-size: 100%; block-size: var(--fx-space-1); overflow: hidden; border-radius: var(--fx-radius-pill); background: var(--fx-bg-muted); }
+  .fx-sessionwarn__bar::before { content: ""; display: block; inline-size: var(--fx-sessionwarn-left); block-size: 100%; border-radius: inherit; background: var(--fx-fg-warning); transition: inline-size var(--fx-motion-slower) linear, background-color var(--fx-motion-base) var(--fx-ease-standard); }
+  .fx-sessionwarn[data-state="urgent"] .fx-sessionwarn__time { color: var(--fx-text-error); }
+  .fx-sessionwarn[data-state="urgent"] .fx-sessionwarn__bar::before { background: var(--fx-fg-error); }
+  .fx-sessionwarn .fx-dialog__actions { justify-content: center; inline-size: 100%; margin-block-start: var(--fx-space-3); }
+  @media (max-width: 599.98px) {
+    .fx-sessionwarn .fx-dialog__actions { flex-direction: column-reverse; }
+    .fx-sessionwarn .fx-dialog__actions > .fx-btn { inline-size: 100%; }
+  }
+}

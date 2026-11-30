@@ -1,0 +1,38 @@
+@layer fx.components {
+  
+  .fx-checkpoint { display: flex; align-items: center; gap: var(--fx-space-2); margin-block: var(--fx-space-2); color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); }
+  .fx-checkpoint::before, .fx-checkpoint::after { content: ""; flex: 1 1 var(--fx-space-6); border-block-start: var(--fx-border-width-default) dashed var(--fx-border-color-default); }
+  .fx-checkpoint__pill { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--fx-space-1) var(--fx-space-2); max-inline-size: 100%; padding: calc(var(--fx-space-1) / 2) calc(var(--fx-space-1) / 2) calc(var(--fx-space-1) / 2) var(--fx-space-3); border: var(--fx-border-width-default) solid var(--fx-border-color-default); border-radius: min(var(--fx-radius-pill), calc(var(--fx-control-h-md) / 2)); background: var(--fx-bg-surface); transition: border-color var(--fx-motion-base) var(--fx-ease-standard), background-color var(--fx-motion-base) var(--fx-ease-standard); }
+  .fx-checkpoint__icon { display: inline-grid; color: var(--fx-text-secondary); }
+  .fx-checkpoint__icon > svg { inline-size: var(--fx-size-icon-sm); block-size: var(--fx-size-icon-sm); }
+  .fx-checkpoint__label { color: var(--fx-text-secondary); font-weight: var(--fx-font-weight-medium); white-space: nowrap; }
+  .fx-checkpoint__label > time { font-variant-numeric: tabular-nums; }
+  .fx-checkpoint__meta { color: var(--fx-text-tertiary); white-space: nowrap; }
+  .fx-checkpoint__restore {
+    min-block-size: var(--fx-control-h-sm);
+    padding: 0 var(--fx-space-3);
+    border: 0;
+    border-radius: var(--fx-radius-pill);
+    background: var(--fx-bg-subtle);
+    color: var(--fx-text-primary);
+    font: inherit;
+    font-size: var(--fx-font-size-xs);
+    font-weight: var(--fx-font-weight-medium);
+    cursor: pointer;
+    transition: background-color var(--fx-motion-fast) var(--fx-ease-standard), scale var(--fx-motion-fast) var(--fx-ease-standard);
+  }
+  .fx-checkpoint__restore::before { content: "↶ "; }
+  .fx-checkpoint__restore:hover { background: var(--fx-bg-muted); }
+  .fx-checkpoint__restore:active { scale: var(--fx-motion-press); }
+  .fx-checkpoint__restore:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-default); }
+  
+  .fx-checkpoint[data-state="restored"]::before, .fx-checkpoint[data-state="restored"]::after { border-block-start-style: solid; border-block-start-color: var(--fx-bg-brand-solid); }
+  .fx-checkpoint[data-state="restored"] .fx-checkpoint__pill { border-color: var(--fx-bg-brand-solid); background: var(--fx-bg-brand-subtle); }
+  .fx-checkpoint[data-state="restored"] :is(.fx-checkpoint__icon, .fx-checkpoint__label) { color: var(--fx-text-brand); }
+  .fx-checkpoint[data-state="restored"] .fx-checkpoint__restore::before { content: "↷ "; }
+  :where(.fx-checkpoint[data-state="restored"] ~ [data-reverted]) { opacity: 0.45; filter: grayscale(1); transition: opacity var(--fx-motion-base) var(--fx-ease-standard); }
+  .fx-checkpoint[data-state="restored"] ~ [data-reverted]:last-child::after { content: "Shu nuqtadan keyingi yozuvlar bekor qilindi"; display: block; margin-block-start: var(--fx-space-2); color: var(--fx-text-secondary); font-size: var(--fx-font-size-xs); font-style: italic; }
+  .fx-checkpoint[data-variant="compact"] { justify-content: center; }
+  .fx-checkpoint[data-variant="compact"]::before, .fx-checkpoint[data-variant="compact"]::after { display: none; }
+  @media (max-width: 599.98px) { .fx-checkpoint__meta { display: none; } }
+}

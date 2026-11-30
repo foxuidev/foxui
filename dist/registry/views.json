@@ -1,0 +1,148 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "views",
+  "type": "registry:style",
+  "title": "Saqlangan körinişlar",
+  "description": "Röyxat sahifasi tepasida tayyor filtrlar qatori: «Hammasi 248 · Muddati ötgan 12 · Mening 31» — bosilsa jadval şu körinişga ötadi. Tab emas (panel yöq, jadval bitta): tugmalar, tanlangani aria-pressed; sonlar alohida belgi. «+» — yangi köriniş saqlaş. Havola bölsa (köriniş manzilda saqlanadi) — tanlangani aria-current=\"page\".",
+  "files": [
+    {
+      "path": "foxui/views.css",
+      "type": "registry:file",
+      "target": "foxui/views.css",
+      "content": "@layer fx.components {\n  \n  .fx-views { display: flex; align-items: center; gap: var(--fx-space-5); overflow-x: auto; scrollbar-width: none; border-block-end: var(--fx-border-width-default) solid var(--fx-border-color-default); }\n  .fx-views__item { text-decoration: none; position: relative; display: inline-flex; align-items: center; gap: var(--fx-space-2); flex: none; padding-block: var(--fx-space-3); border: 0; background: transparent; color: var(--fx-text-secondary); font: inherit; font-size: var(--fx-font-size-sm); font-weight: var(--fx-font-weight-medium); white-space: nowrap; cursor: pointer; }\n  .fx-views__item::after { content: \"\"; position: absolute; inset: auto 0 calc(var(--fx-border-width-default) * -1); block-size: var(--fx-border-width-focus); border-radius: var(--fx-border-width-focus); background: transparent; transition: background-color var(--fx-motion-fast) var(--fx-ease-standard); }\n  .fx-views__item:hover { color: var(--fx-text-primary); }\n  .fx-views__item:is([aria-pressed=\"true\"], [aria-current=\"page\"]) { color: var(--fx-text-primary); }\n  .fx-views__item:is([aria-pressed=\"true\"], [aria-current=\"page\"])::after { background: var(--fx-bg-brand-solid); }\n  .fx-views__item:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: calc(var(--fx-border-width-focus) * -1); border-radius: var(--fx-radius-badge); }\n  .fx-views__count { padding-inline: var(--fx-space-2); border-radius: var(--fx-radius-tag); background: var(--fx-bg-muted); color: var(--fx-text-secondary); font-size: var(--fx-font-size-xs); font-variant-numeric: tabular-nums; }\n  .fx-views__item:is([aria-pressed=\"true\"], [aria-current=\"page\"]) .fx-views__count { background: var(--fx-bg-brand-subtle); color: var(--fx-text-brand); }\n  .fx-views__count[data-tone=\"error\"] { background: var(--fx-bg-error-subtle); color: var(--fx-fg-error); }\n  .fx-views__add { margin-inline-start: auto; color: var(--fx-text-tertiary); }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div class=\"fx-views\" role=\"group\" aria-label=\"Saqlangan körinişlar\">\n  <button class=\"fx-views__item\" type=\"button\" aria-pressed=\"true\">Hammasi <span class=\"fx-views__count\">248</span></button>\n  <button class=\"fx-views__item\" type=\"button\" aria-pressed=\"false\">Muddati ötgan <span class=\"fx-views__count\" data-tone=\"error\">12</span></button>\n  <button class=\"fx-views__item\" type=\"button\" aria-pressed=\"false\">Mening arizalarim <span class=\"fx-views__count\">31</span></button>\n  <button class=\"fx-views__item\" type=\"button\" aria-pressed=\"false\">Tölanmagan <span class=\"fx-views__count\">47</span></button>\n  <button class=\"fx-btn fx-views__add\" data-variant=\"ghost\" data-size=\"sm\" type=\"button\">+ Köriniş saqlaş</button>\n</div>",
+    "dont": [
+      "Panelli bölimlar uçun işlatmang — u fx-tabs.",
+      "5–6 tadan köp körinişni qatorga qöymang — qolganini «Köproq» menyusiga.",
+      "Sonni faqat rang bilan farqlamang (muddati ötgan — qizil son, lekin nomi ham aniq)."
+    ],
+    "a11y": "role=\"group\" + aria-label; tanlangan köriniş aria-pressed=\"true\"; son tugma matnining bir qismi, şuning uçun ekran öquvçi «Muddati ötgan 12» deb öqiydi.",
+    "qisqa": "Saqlangan filtrlar orasida bir bosişda almaştirib, jadvalning kerakli körinişini oçadi.",
+    "category": "navigation",
+    "layer": "molecule",
+    "implementation": "css",
+    "whenToUse": [
+      "Bitta jadvalning tayyor filtrlari (saqlangan körinişlar) orasida tez ötiş."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Har bölimning öz paneli bor",
+        "use": "tabs"
+      },
+      {
+        "text": "2–3 ta variantdan bittasi (filtrsiz)",
+        "use": "segment"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-views",
+        "required": true
+      },
+      {
+        "part": "item",
+        "selector": ".fx-views__item",
+        "required": true
+      },
+      {
+        "part": "count",
+        "selector": ".fx-views__count"
+      },
+      {
+        "part": "add",
+        "selector": ".fx-views__add"
+      }
+    ],
+    "options": {
+      "tone": {
+        "attr": "data-tone",
+        "default": "neutral",
+        "values": [
+          {
+            "value": "error"
+          }
+        ],
+        "selector": ".fx-views__count"
+      }
+    },
+    "states": [
+      {
+        "name": "selected",
+        "trigger": "attribute",
+        "selector": "[aria-pressed=\"true\"]"
+      },
+      {
+        "name": "hover",
+        "trigger": "interaction",
+        "selector": ":hover"
+      }
+    ],
+    "accessibility": {
+      "role": "group",
+      "keyboard": [
+        {
+          "keys": "Tab, Enter, Space",
+          "action": "Körinişni tanlaydi"
+        }
+      ],
+      "aria": [
+        "aria-pressed tanlangan körinişda."
+      ]
+    },
+    "tokens": [
+      "--fx-bg-brand-solid",
+      "--fx-bg-brand-subtle",
+      "--fx-bg-error-subtle",
+      "--fx-bg-muted",
+      "--fx-border-color-default",
+      "--fx-border-color-focus",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-ease-standard",
+      "--fx-fg-error",
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-font-weight-medium",
+      "--fx-motion-fast",
+      "--fx-radius-badge",
+      "--fx-radius-tag",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-5",
+      "--fx-text-brand",
+      "--fx-text-primary",
+      "--fx-text-secondary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.23.0",
+    "updated": "0.96.0",
+    "changes": [
+      {
+        "version": "0.96.0",
+        "date": "2026-10-25",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Köriniş tablari havola ham bölişi mumkin — tanlangani aria-current=\"page\", tagiga çiziq tuşmaydi."
+          }
+        ]
+      },
+      {
+        "version": "0.23.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Saqlangan körinişlar: sonli tugmalar qatori"
+          }
+        ]
+      }
+    ]
+  }
+}

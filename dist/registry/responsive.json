@@ -1,0 +1,238 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "responsive",
+  "type": "registry:style",
+  "title": "Moslaşuv qatlami",
+  "description": "Moslaşuv poydevori. Container queries (4.11): örovçiga fx-cq yoki komponentga data-cq — karta, körsatkiç, röyxat, sozlamalar va grafik kartasi oyna eniga emas, öz joyining eniga qarab qayta tuziladi (tor ustunda, yon varaqda, dashboard plitkasida). Oyna sinflari (4.12): --fx-bp-compact · medium (600) · expanded (840) · large (1200) · xl (1600) tokenlari va data-hide-below / data-hide-above yordamçilari. 12 ustunli tör (4.18): fx-grid data-cols=\"12\" — compact 4, medium 8, expanded 12 ustun; bola data-span / data-span-md / data-span-sm va data-offset. RTL (4.13): data-fx-flip-rtl — yönalişli ikon öngdan-çapga yozuvda közgulanadi; --fx-dir (1 / −1) — siljiş yönalişi uçun.",
+  "files": [
+    {
+      "path": "foxui/responsive.css",
+      "type": "registry:file",
+      "target": "foxui/responsive.css",
+      "content": "@layer fx.components {\n  \n\n  \n  .fx-cq, :is(.fx-card, .fx-stat, .fx-list, .fx-settings, .fx-chartcard)[data-cq] { container-type: inline-size; }\n  .fx-cq[data-cq-name=\"main\"] { container-name: fx-main; }\n\n  \n  @container (max-width: 20rem) {\n    .fx-card__header { flex-direction: column; align-items: stretch; }\n    .fx-card__footer { flex-direction: column; align-items: stretch; }\n    .fx-card__actions > .fx-btn { flex: 1; }\n  }\n  @container (max-width: 30rem) {\n    .fx-card[data-layout=\"horizontal\"] > * { grid-column: 1 / -1; }\n    .fx-card[data-layout=\"horizontal\"] > .fx-card__media { margin: calc(var(--fx-space-5) * -1) calc(var(--fx-space-5) * -1) 0; border-radius: 0; border-start-start-radius: inherit; border-start-end-radius: inherit; }\n  }\n\n  \n  @container (max-width: 12rem) {\n    .fx-stat { padding: var(--fx-space-3) var(--fx-space-4); }\n    .fx-stat__value { font-size: var(--fx-font-size-xl); }\n    .fx-stat__row { flex-direction: column; align-items: stretch; }\n  }\n  @container (min-width: 24rem) {\n    .fx-stat__value { font-size: var(--fx-font-size-display-md); }\n  }\n\n  \n  @container (max-width: 22rem) {\n    \n    :is(.fx-list__item, .fx-list__link) { flex-wrap: wrap; }\n    .fx-list__end { flex-basis: 100%; min-inline-size: 0; box-sizing: border-box; padding-inline-start: calc(var(--fx-control-h-sm) + var(--fx-space-3)); }\n    :is(.fx-list__item, .fx-list__link):not(:has(.fx-list__lead)) > .fx-list__end { padding-inline-start: 0; }\n  }\n\n  \n  @container (max-width: 44rem) {\n    .fx-settings__nav { position: static; display: flex; overflow-x: auto; scrollbar-width: none; }\n    .fx-settings__link { flex: none; }\n    .fx-settings__main { max-inline-size: none; }\n    .fx-settings > :is(.fx-settings__nav, .fx-settings__main) { grid-column: 1 / -1; }\n  }\n  @container (max-width: 32rem) {\n    .fx-settings__row { flex-direction: column; align-items: stretch; gap: var(--fx-space-3); }\n  }\n\n  \n  @container (max-width: 20rem) {\n    .fx-chartcard { padding: var(--fx-space-4); }\n    .fx-chartcard__head { flex-direction: column; align-items: stretch; }\n    .fx-chartcard__actions { justify-content: flex-start; }\n  }\n\n  \n  @media (max-width: 599.98px) { [data-hide-below=\"medium\"], [data-hide-below=\"expanded\"], [data-hide-below=\"large\"], [data-hide-below=\"xl\"] { display: none !important; } }\n  @media (min-width: 600px) and (max-width: 839.98px) { [data-hide-below=\"expanded\"], [data-hide-below=\"large\"], [data-hide-below=\"xl\"] { display: none !important; } }\n  @media (min-width: 840px) and (max-width: 1199.98px) { [data-hide-below=\"large\"], [data-hide-below=\"xl\"] { display: none !important; } }\n  @media (min-width: 1200px) and (max-width: 1599.98px) { [data-hide-below=\"xl\"] { display: none !important; } }\n  @media (min-width: 600px) { [data-hide-above=\"compact\"] { display: none !important; } }\n  @media (min-width: 840px) { [data-hide-above=\"medium\"] { display: none !important; } }\n  @media (min-width: 1200px) { [data-hide-above=\"expanded\"] { display: none !important; } }\n  @media (min-width: 1600px) { [data-hide-above=\"large\"] { display: none !important; } }\n\n  \n  .fx-grid[data-cols=\"12\"] { grid-template-columns: repeat(4, minmax(0, 1fr)); }\n  .fx-grid[data-cols=\"12\"]:not([data-gap]) { --_gap: var(--fx-space-4); }\n  .fx-grid[data-cols=\"12\"] > * { grid-column: 1 / -1; }\n  .fx-grid[data-cols=\"12\"] > [data-span-sm=\"1\"] { grid-column: auto / span 1; }\n  .fx-grid[data-cols=\"12\"] > [data-span-sm=\"2\"] { grid-column: auto / span 2; }\n  .fx-grid[data-cols=\"12\"] > [data-span-sm=\"3\"] { grid-column: auto / span 3; }\n  .fx-grid[data-cols=\"12\"] > [data-span-sm=\"4\"] { grid-column: auto / span 4; }\n  @media (min-width: 600px) {\n    .fx-grid[data-cols=\"12\"] { grid-template-columns: repeat(8, minmax(0, 1fr)); }\n    .fx-grid[data-cols=\"12\"]:not([data-gap]) { --_gap: var(--fx-space-6); }\n    .fx-grid[data-cols=\"12\"] > * { grid-column: 1 / -1; }\n    .fx-grid[data-cols=\"12\"] > [data-span-md=\"1\"] { grid-column: auto / span 1; }\n    .fx-grid[data-cols=\"12\"] > [data-span-md=\"2\"] { grid-column: auto / span 2; }\n    .fx-grid[data-cols=\"12\"] > [data-span-md=\"3\"] { grid-column: auto / span 3; }\n    .fx-grid[data-cols=\"12\"] > [data-span-md=\"4\"] { grid-column: auto / span 4; }\n    .fx-grid[data-cols=\"12\"] > [data-span-md=\"5\"] { grid-column: auto / span 5; }\n    .fx-grid[data-cols=\"12\"] > [data-span-md=\"6\"] { grid-column: auto / span 6; }\n    .fx-grid[data-cols=\"12\"] > [data-span-md=\"7\"] { grid-column: auto / span 7; }\n    .fx-grid[data-cols=\"12\"] > [data-span-md=\"8\"] { grid-column: auto / span 8; }\n  }\n  @media (min-width: 840px) {\n    .fx-grid[data-cols=\"12\"] { grid-template-columns: repeat(12, minmax(0, 1fr)); }\n    .fx-grid[data-cols=\"12\"] > [data-span=\"1\"] { grid-column: auto / span 1; }\n    .fx-grid[data-cols=\"12\"] > [data-span=\"2\"] { grid-column: auto / span 2; }\n    .fx-grid[data-cols=\"12\"] > [data-span=\"3\"] { grid-column: auto / span 3; }\n    .fx-grid[data-cols=\"12\"] > [data-span=\"4\"] { grid-column: auto / span 4; }\n    .fx-grid[data-cols=\"12\"] > [data-span=\"5\"] { grid-column: auto / span 5; }\n    .fx-grid[data-cols=\"12\"] > [data-span=\"6\"] { grid-column: auto / span 6; }\n    .fx-grid[data-cols=\"12\"] > [data-span=\"7\"] { grid-column: auto / span 7; }\n    .fx-grid[data-cols=\"12\"] > [data-span=\"8\"] { grid-column: auto / span 8; }\n    .fx-grid[data-cols=\"12\"] > [data-span=\"9\"] { grid-column: auto / span 9; }\n    .fx-grid[data-cols=\"12\"] > [data-span=\"10\"] { grid-column: auto / span 10; }\n    .fx-grid[data-cols=\"12\"] > [data-span=\"11\"] { grid-column: auto / span 11; }\n    .fx-grid[data-cols=\"12\"] > [data-span=\"12\"] { grid-column: auto / span 12; }\n    .fx-grid[data-cols=\"12\"] > [data-offset=\"1\"] { grid-column-start: 2; }\n    .fx-grid[data-cols=\"12\"] > [data-offset=\"2\"] { grid-column-start: 3; }\n    .fx-grid[data-cols=\"12\"] > [data-offset=\"3\"] { grid-column-start: 4; }\n    .fx-grid[data-cols=\"12\"] > [data-offset=\"4\"] { grid-column-start: 5; }\n    .fx-grid[data-cols=\"12\"] > [data-offset=\"5\"] { grid-column-start: 6; }\n    .fx-grid[data-cols=\"12\"] > [data-offset=\"6\"] { grid-column-start: 7; }\n    .fx-grid[data-cols=\"12\"] > [data-offset=\"7\"] { grid-column-start: 8; }\n    .fx-grid[data-cols=\"12\"] > [data-offset=\"8\"] { grid-column-start: 9; }\n    .fx-grid[data-cols=\"12\"] > [data-offset=\"9\"] { grid-column-start: 10; }\n    .fx-grid[data-cols=\"12\"] > [data-offset=\"10\"] { grid-column-start: 11; }\n    .fx-grid[data-cols=\"12\"] > [data-offset=\"11\"] { grid-column-start: 12; }\n  }\n\n  \n  [data-fx-flip-rtl]:dir(rtl) { scale: -1 1; }\n  \n  :root, [dir] { --fx-dir: 1; }\n  :dir(rtl) { --fx-dir: -1; }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div class=\"fx-grid\" data-cols=\"12\">\n  <div data-span=\"8\" data-span-md=\"5\">\n    <div class=\"fx-cq\">\n      <article class=\"fx-card\"><div class=\"fx-card__header\"><div class=\"fx-card__heading\"><h3 class=\"fx-card__title\">Bitim: «Ofis mebeli»</h3><p class=\"fx-card__text\">Mas'ul: Nodira Yusupova</p></div><div class=\"fx-card__actions\"><button class=\"fx-btn\" data-size=\"sm\">Tahrirlaş</button><button class=\"fx-btn\" data-variant=\"primary\" data-size=\"sm\">Yutildi</button></div></div><p class=\"fx-card__text\">Summa: 18 400 000 söm · bosqiç: muzokara</p></article>\n    </div>\n  </div>\n  <aside data-span=\"4\" data-span-md=\"3\">\n    <div class=\"fx-cq\">\n      <div class=\"fx-stat\"><div class=\"fx-stat__label\">Bu oy tuşum</div><div class=\"fx-stat__value\">126,4 mln</div><div class=\"fx-stat__hint\">+12 % ötgan oyga nisbatan</div></div>\n    </div>\n  </aside>\n  <div data-span=\"6\" data-offset=\"3\">\n    <ul class=\"fx-list\" data-cq>\n      <li class=\"fx-list__item\"><div class=\"fx-list__body\"><span class=\"fx-list__title\">Kamola Saidova</span><span class=\"fx-list__meta\">Qönğiroq qiliş</span></div><span class=\"fx-list__end\">bugun, 15:00</span></li>\n      <li class=\"fx-list__item\"><div class=\"fx-list__body\"><span class=\"fx-list__title\">Öktam Nazarov</span><span class=\"fx-list__meta\">Taklif yuboriş</span></div><span class=\"fx-list__end\">ertaga</span></li>\n    </ul>\n  </div>\n</div>\n<p class=\"fx-text\" data-hide-above=\"compact\">Telefonda: jadval kartalar körinişida.</p>\n<p class=\"fx-text\" data-hide-below=\"expanded\">Kompyuterda: töliq jadval va filtrlar paneli.</p>\n<a class=\"fx-link\" href=\"#\">Keyingi sahifa <svg data-fx-flip-rtl viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" aria-hidden=\"true\"><path d=\"M6 3l5 5-5 5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/></svg></a>",
+    "dont": [
+      "Komponent CSS'iga oyna eni (@media) böyiça tuzilma qoidasi yozmang — u panel yoki yon varaqqa tuşsa buziladi; container query işlating.",
+      "data-cq'ni inline-flex yoki shrink-to-fit joydagi elementga qöymang — inline-size containment uni toraytirib yuboradi; örovçi fx-cq qöying.",
+      "Breakpoint raqamini öylab topmang — faqat --fx-bp-* qiymatlari.",
+      "Logotip, soat, play belgisi, raqamlarni RTL'da közgulamang — faqat yönalişli strelkalar."
+    ],
+    "a11y": "Yaşirilgan (data-hide-*) kontent ekran öquvçidan ham yaşirinadi — muhim ma'lumot har ölçamda biror körinişda bölsin. Container query tartibni özgartiradi, DOM tartibi (va Tab tartibi) özgarmaydi.",
+    "qisqa": "Karta yoki panel joyi torayganda mazmunni şu joyning eniga moslab qayta joylaydi.",
+    "category": "layout",
+    "layer": "primitive",
+    "implementation": "css",
+    "whenToUse": [
+      "Dashboard plitkasi, yon panel, dialog içidagi karta — joy eni oyna enidan farq qiladigan har qanday joy.",
+      "Sahifa maketi 12 ustunli törda (CRM yozuv sahifasi: 8 + 4).",
+      "Özbek, arab yoki fors tilidagi interfeys (RTL) — strelkalarni közgulaş."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Oddiy teng ustunli kartalar töri",
+        "use": "layout"
+      },
+      {
+        "text": "Karkas: rels, yon menyu, tepa panel",
+        "use": "shell"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "container",
+        "selector": ".fx-cq",
+        "required": true
+      },
+      {
+        "part": "grid-12",
+        "selector": ".fx-grid[data-cols=\"12\"]"
+      },
+      {
+        "part": "flip-rtl",
+        "selector": "[data-fx-flip-rtl]"
+      }
+    ],
+    "options": {
+      "cq": {
+        "attr": "data-cq",
+        "default": "off",
+        "values": [
+          {
+            "value": "off"
+          },
+          {
+            "value": "on",
+            "selector": "[data-cq]",
+            "note": "komponentning özi konteyner"
+          }
+        ]
+      },
+      "span": {
+        "attr": "data-span",
+        "default": "12",
+        "values": [
+          {
+            "value": "3"
+          },
+          {
+            "value": "4"
+          },
+          {
+            "value": "6"
+          },
+          {
+            "value": "8"
+          },
+          {
+            "value": "9"
+          },
+          {
+            "value": "12"
+          }
+        ]
+      },
+      "spanMd": {
+        "attr": "data-span-md",
+        "default": "8",
+        "values": [
+          {
+            "value": "2"
+          },
+          {
+            "value": "3"
+          },
+          {
+            "value": "4"
+          },
+          {
+            "value": "5"
+          },
+          {
+            "value": "6"
+          },
+          {
+            "value": "8"
+          }
+        ]
+      },
+      "spanSm": {
+        "attr": "data-span-sm",
+        "default": "4",
+        "values": [
+          {
+            "value": "1"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "3"
+          },
+          {
+            "value": "4"
+          }
+        ]
+      },
+      "offset": {
+        "attr": "data-offset",
+        "default": "0",
+        "values": [
+          {
+            "value": "0"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "3"
+          },
+          {
+            "value": "4"
+          },
+          {
+            "value": "6"
+          }
+        ]
+      },
+      "hideBelow": {
+        "attr": "data-hide-below",
+        "default": "none",
+        "values": [
+          {
+            "value": "none"
+          },
+          {
+            "value": "medium"
+          },
+          {
+            "value": "expanded"
+          },
+          {
+            "value": "large"
+          },
+          {
+            "value": "xl"
+          }
+        ]
+      },
+      "hideAbove": {
+        "attr": "data-hide-above",
+        "default": "none",
+        "values": [
+          {
+            "value": "none"
+          },
+          {
+            "value": "compact"
+          },
+          {
+            "value": "medium"
+          },
+          {
+            "value": "expanded"
+          },
+          {
+            "value": "large"
+          }
+        ]
+      }
+    },
+    "states": [],
+    "accessibility": {
+      "role": "none",
+      "keyboard": []
+    },
+    "tokens": [
+      "--fx-control-h-sm",
+      "--fx-dir",
+      "--fx-font-size-display-md",
+      "--fx-font-size-xl",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-space-5",
+      "--fx-space-6"
+    ],
+    "since": "0.28.0",
+    "updated": "0.28.0",
+    "changes": [
+      {
+        "version": "0.28.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "new",
+            "text": "Container queries (karta, körsatkiç, röyxat, sozlamalar, grafik kartasi), oyna sinflari tokenlari --fx-bp-*, 12 ustunli tör, RTL közgulaş"
+          }
+        ]
+      }
+    ]
+  }
+}

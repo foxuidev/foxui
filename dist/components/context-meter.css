@@ -1,0 +1,11 @@
+@layer fx.components {
+  
+  .fx-context-meter { --fx-meter-value: 0%; --_c: var(--fx-text-brand); display: inline-flex; align-items: center; gap: var(--fx-space-2); color: var(--fx-text-secondary); font-size: var(--fx-font-size-xs); font-variant-numeric: tabular-nums; }
+  .fx-context-meter[data-level="warn"] { --_c: var(--fx-fg-warning); }
+  .fx-context-meter[data-level="full"] { --_c: var(--fx-fg-error); }
+  .fx-context-meter__ring { flex: none; inline-size: var(--fx-size-icon-md); block-size: var(--fx-size-icon-md); border-radius: var(--fx-radius-circle); background: conic-gradient(var(--_c) clamp(0%, var(--fx-meter-value), 100%), var(--fx-bg-muted) 0); mask: radial-gradient(farthest-side, transparent calc(100% - var(--fx-border-width-focus) * 2), currentColor calc(100% - var(--fx-border-width-focus) * 2 + 0.5px)); transition: background var(--fx-motion-slow) var(--fx-ease-standard); }
+  .fx-context-meter__value { color: var(--fx-text-primary); font-weight: var(--fx-font-weight-medium); }
+  .fx-context-meter__note { display: none; color: var(--_c); font-weight: var(--fx-font-weight-medium); }
+  .fx-context-meter__note::before { content: "! "; }
+  .fx-context-meter:is([data-level="warn"], [data-level="full"]) .fx-context-meter__note { display: inline; }
+}

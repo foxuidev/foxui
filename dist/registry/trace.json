@@ -1,0 +1,144 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "trace",
+  "type": "registry:style",
+  "title": "Agent izi",
+  "description": "AI agent bajargan qadamlar: holat belgisi (bajarildi — doira, işlayapti — pulsatsiyali halqa, kutyapti — halqa, xato — romb), nom, vaqt, oçiladigan tafsilot. Kengaytma: içma-iç .fx-trace, .fx-trace__io (kiriş/çiqiş), data-state=skipped, yiğilgan guruh .fx-trace-group.",
+  "files": [
+    {
+      "path": "foxui/trace.css",
+      "type": "registry:file",
+      "target": "foxui/trace.css",
+      "content": "@layer fx.components {\n  \n  .fx-trace { display: grid; margin: 0; padding: 0; list-style: none; }\n  .fx-trace__step { position: relative; display: grid; grid-template-columns: var(--fx-size-icon-md) minmax(0, 1fr) auto; gap: 0 var(--fx-space-3); padding-block: var(--fx-space-2); font-size: var(--fx-font-size-sm); }\n  .fx-trace__step:not(:last-child)::after { content: \"\"; position: absolute; inset-inline-start: calc(var(--fx-size-icon-md) / 2); inset-block: calc(var(--fx-space-2) + var(--fx-size-icon-md)) 0; inline-size: var(--fx-border-width-default); background: var(--fx-border-color-default); }\n  .fx-trace__step::before { content: \"\"; grid-row: 1; align-self: center; justify-self: center; inline-size: var(--fx-size-status-dot); block-size: var(--fx-size-status-dot); border-radius: var(--fx-radius-circle); background: var(--fx-fg-success); }\n  .fx-trace__step[data-state=\"running\"]::before { box-sizing: border-box; background: transparent; border: var(--fx-border-width-focus) solid var(--fx-text-brand); animation: fx-pulse var(--fx-duration-pulse) var(--fx-ease-standard) infinite; }\n  .fx-trace__step[data-state=\"waiting\"]::before { box-sizing: border-box; background: transparent; border: var(--fx-border-width-focus) solid var(--fx-text-tertiary); }\n  .fx-trace__step[data-state=\"error\"]::before { rotate: 45deg; border-radius: 0; scale: 0.85; background: var(--fx-fg-error); }\n  .fx-trace__title { color: var(--fx-text-primary); }\n  .fx-trace__step[data-state=\"waiting\"] .fx-trace__title { color: var(--fx-text-tertiary); }\n  .fx-trace__time { color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); font-variant-numeric: tabular-nums; }\n  .fx-trace__detail { grid-column: 2 / -1; margin-block-start: var(--fx-space-1); color: var(--fx-text-secondary); font-size: var(--fx-font-size-xs); }\n  .fx-trace__detail > summary { cursor: pointer; color: var(--fx-text-tertiary); }\n  .fx-trace__detail pre { margin: var(--fx-space-2) 0 0; padding: var(--fx-space-2) var(--fx-space-3); border-radius: var(--fx-radius-badge); background: var(--fx-bg-muted); font-family: var(--fx-font-family-mono); font-size-adjust: var(--fx-font-adjust-mono); font-size: var(--fx-font-size-xs); white-space: pre-wrap; }\n  @media (prefers-reduced-motion: reduce) { .fx-trace__step[data-state=\"running\"]::before { animation: none; } }\n  \n  .fx-trace__step > .fx-trace { grid-column: 2 / -1; margin-block-start: var(--fx-space-1); padding-inline-start: var(--fx-space-3); border-inline-start: var(--fx-border-width-default) dashed var(--fx-border-color-default); }\n  .fx-trace__step > .fx-trace .fx-trace__step::before { inline-size: var(--fx-size-status-dot-sm); block-size: var(--fx-size-status-dot-sm); }\n  .fx-trace__io { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--fx-space-1) var(--fx-space-3); margin: var(--fx-space-2) 0 0; }\n  .fx-trace__io > dt { color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-semibold); text-transform: uppercase; letter-spacing: 0.06em; }\n  .fx-trace__io > dd { min-inline-size: 0; margin: 0; }\n  .fx-trace__io pre { margin: 0; }\n  .fx-trace__step[data-state=\"skipped\"] .fx-trace__title { color: var(--fx-text-tertiary); text-decoration: line-through; }\n  .fx-trace__step[data-state=\"skipped\"]::before { box-sizing: border-box; background: transparent; border: var(--fx-border-width-default) dashed var(--fx-text-tertiary); }\n  \n  .fx-trace-group__summary { display: flex; align-items: center; gap: var(--fx-space-2); min-block-size: var(--fx-control-h-sm); cursor: pointer; list-style: none; color: var(--fx-text-secondary); font-size: var(--fx-font-size-sm); font-variant-numeric: tabular-nums; }\n  .fx-trace-group__summary::-webkit-details-marker { display: none; }\n  .fx-trace-group__summary::before { content: \"\"; flex: none; inline-size: var(--fx-size-icon-sm); block-size: var(--fx-size-icon-sm); background: currentColor; opacity: 0.55; mask: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E\") center / contain no-repeat; rotate: -90deg; transition: rotate var(--fx-motion-base) var(--fx-ease-standard); }\n  .fx-trace-group[open] > .fx-trace-group__summary::before { rotate: 0deg; }\n  .fx-trace-group__summary:hover { color: var(--fx-text-primary); }\n  .fx-trace-group__summary:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); border-radius: var(--fx-radius-badge); }\n  @media (forced-colors: active) { .fx-trace__step::before { forced-color-adjust: none; background: CanvasText; } .fx-trace__step:not(:last-child)::after { background: ButtonText; } }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<ol class=\"fx-trace\" aria-label=\"Mister Fox qadamlari\">\n  <li class=\"fx-trace__step\" data-state=\"done\"><span class=\"fx-trace__title\"> inventarizatsiyasi</span><time class=\"fx-trace__time\">8 daq</time></li>\n  <li class=\"fx-trace__step\" data-state=\"done\"><span class=\"fx-trace__title\">0.15.0 build va sinovlar</span><time class=\"fx-trace__time\">2 daq</time>\n    <details class=\"fx-trace__detail\"><summary>Tafsilot</summary><pre>build: 43 komponent\\ncheck: toza</pre></details></li>\n  <li class=\"fx-trace__step\" data-state=\"running\"><span class=\"fx-trace__title\">Sayt yönalişlari</span><time class=\"fx-trace__time\">hozir</time></li>\n  <li class=\"fx-trace__step\" data-state=\"waiting\"><span class=\"fx-trace__title\">Ustoz tanlovi</span></li>\n</ol>\n<details class=\"fx-trace-group\"><summary class=\"fx-trace-group__summary\">3 qadam · 12 s</summary><ol class=\"fx-trace\"><li class=\"fx-trace__step\"><span class=\"fx-trace__title\">Qidiriş</span><span class=\"fx-trace__time\">4 s</span></li></ol></details>",
+    "dont": [
+      "Holatni faqat rang bilan bermang — şakl va matn bor."
+    ],
+    "a11y": "<ol aria-label>; holat söz bilan ham (masalan, sr-only «bajarildi»).",
+    "qisqa": "AI agenti bajargan qadamlarni vaqti va holati bilan körsatadi. Tafsilotni oçib öqiş mumkin.",
+    "category": "feedback",
+    "layer": "compound",
+    "implementation": "css",
+    "whenToUse": [
+      "AI agent yoki avtomatik jarayon qadamlarini körsatiş."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Foydalanuvçi töldiradigan bosqiçlar",
+        "use": "steps"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-trace",
+        "required": true
+      },
+      {
+        "part": "step",
+        "selector": ".fx-trace__step",
+        "required": true
+      },
+      {
+        "part": "title",
+        "selector": ".fx-trace__title",
+        "required": true
+      },
+      {
+        "part": "time",
+        "selector": ".fx-trace__time"
+      },
+      {
+        "part": "detail",
+        "selector": ".fx-trace__detail"
+      },
+      {
+        "part": "io",
+        "selector": ".fx-trace__io"
+      },
+      {
+        "part": "group",
+        "selector": ".fx-trace-group"
+      }
+    ],
+    "options": {
+      "state": {
+        "attr": "data-state",
+        "default": "done",
+        "values": [
+          {
+            "value": "done"
+          },
+          {
+            "value": "running"
+          },
+          {
+            "value": "waiting"
+          },
+          {
+            "value": "error"
+          }
+        ]
+      }
+    },
+    "states": [],
+    "accessibility": {
+      "keyboard": [
+        {
+          "keys": "Enter, Space",
+          "action": "Tafsilotni oçadi"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-muted",
+      "--fx-border-color-default",
+      "--fx-border-color-focus",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-control-h-sm",
+      "--fx-duration-pulse",
+      "--fx-ease-standard",
+      "--fx-fg-error",
+      "--fx-fg-success",
+      "--fx-font-adjust-mono",
+      "--fx-font-family-mono",
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-font-weight-semibold",
+      "--fx-motion-base",
+      "--fx-radius-badge",
+      "--fx-radius-circle",
+      "--fx-size-icon-md",
+      "--fx-size-icon-sm",
+      "--fx-size-status-dot",
+      "--fx-size-status-dot-sm",
+      "--fx-space-1",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-text-brand",
+      "--fx-text-primary",
+      "--fx-text-secondary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.16.0",
+    "updated": "0.16.0",
+    "changes": [
+      {
+        "version": "0.16.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Agent izi — qadamlar holati (bajarildi, işlayapti, kutyapti, xato), vaqt, oçiladigan tafsilot (tajriba bosqiçida)"
+          }
+        ]
+      }
+    ]
+  }
+}

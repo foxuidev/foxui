@@ -1,0 +1,36 @@
+@layer fx.components {
+  
+  .fx-site-footer { border-block-start: var(--fx-border-width-default) solid var(--fx-border-color-default); background: var(--fx-bg-page); color: var(--fx-text-secondary); font-size: var(--fx-font-size-sm); }
+  .fx-site-footer__top { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 2fr); gap: var(--fx-space-10); padding: var(--fx-space-10) var(--fx-space-6); }
+  .fx-site-footer__about { display: grid; align-content: start; gap: var(--fx-space-3); }
+  .fx-site-footer__brand { display: inline-flex; align-items: center; gap: var(--fx-space-2); color: var(--fx-text-primary); font-weight: var(--fx-font-weight-semibold); text-decoration: none; }
+  .fx-site-footer__brand > svg { inline-size: var(--fx-size-icon-lg); block-size: var(--fx-size-icon-lg); }
+  .fx-site-footer__text { margin: 0; max-inline-size: 40ch; }
+  .fx-site-footer__social { display: flex; flex-wrap: wrap; gap: var(--fx-space-2); }
+  .fx-site-footer__cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(calc(var(--fx-popover-width) * 0.45), 1fr)); gap: var(--fx-space-8) var(--fx-space-6); }
+  .fx-site-footer__title { margin: 0 0 var(--fx-space-3); color: var(--fx-text-primary); font-size: var(--fx-font-size-sm); font-weight: var(--fx-font-weight-semibold); }
+  .fx-site-footer__links { display: grid; gap: var(--fx-space-2); margin: 0; padding: 0; list-style: none; }
+  .fx-site-footer__links a { color: inherit; text-decoration: none; border-radius: var(--fx-radius-badge); transition: color var(--fx-motion-fast) var(--fx-ease-standard); }
+  .fx-site-footer__links a:hover { color: var(--fx-text-primary); text-decoration: underline; text-underline-offset: calc(var(--fx-space-1) * 0.75); }
+  .fx-site-footer a:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-default); }
+  .fx-site-footer__bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--fx-space-3) var(--fx-space-6); padding: var(--fx-space-4) var(--fx-space-6); border-block-start: var(--fx-border-width-default) solid var(--fx-border-color-default); }
+  .fx-site-footer__legal { display: flex; flex-wrap: wrap; align-items: center; gap: var(--fx-space-1) var(--fx-space-4); margin: 0; }
+  .fx-site-footer__legal a { color: inherit; }
+  .fx-site-footer__slots { display: flex; flex-wrap: wrap; align-items: center; gap: var(--fx-space-3); }
+  
+  .fx-site-footer__group > summary { list-style: none; cursor: default; }
+  .fx-site-footer__group > summary::-webkit-details-marker { display: none; }
+  @media (max-width: 599.98px) {
+    .fx-site-footer__cols:has(> .fx-site-footer__group) { grid-template-columns: minmax(0, 1fr); gap: 0; border-block-start: var(--fx-border-width-default) solid var(--fx-border-color-default); }
+    .fx-site-footer__group { border-block-end: var(--fx-border-width-default) solid var(--fx-border-color-default); }
+    .fx-site-footer__group > summary { display: flex; align-items: center; justify-content: space-between; gap: var(--fx-space-3); min-block-size: var(--fx-size-min-target); margin: 0; padding-block: var(--fx-space-3); cursor: pointer; }
+    .fx-site-footer__group > summary::after { content: ""; flex: none; inline-size: var(--fx-size-icon-md); block-size: var(--fx-size-icon-md); background: currentColor; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 3v10M3 8h10' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat; transition: rotate var(--fx-motion-fast) var(--fx-ease-standard); }
+    .fx-site-footer__group[open] > summary::after { rotate: 45deg; }
+    .fx-site-footer__group > summary:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-default); }
+    .fx-site-footer__group > .fx-site-footer__links { padding-block-end: var(--fx-space-4); }
+  }
+  @media (max-width: 839.98px) {
+    .fx-site-footer__top { grid-template-columns: minmax(0, 1fr); gap: var(--fx-space-8); padding-inline: var(--fx-space-4); }
+    .fx-site-footer__bottom { padding-inline: var(--fx-space-4); }
+  }
+}

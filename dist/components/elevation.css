@@ -1,0 +1,108 @@
+@layer fx.components {
+  
+  .fx-elevation {
+    --_el: var(--fx-elevation-1);
+    --_tint: var(--fx-elevation-tint-1);
+    box-shadow: var(--_el);
+    background-color: var(--_tint);
+    transition: box-shadow var(--fx-motion-base) var(--fx-ease-standard), background-color var(--fx-motion-base) var(--fx-ease-standard), translate var(--fx-motion-base) var(--fx-ease-spring);
+  }
+  .fx-elevation[data-level="0"] { --_el: var(--fx-elevation-0); --_tint: var(--fx-elevation-tint-0); }
+  .fx-elevation[data-level="2"] { --_el: var(--fx-elevation-2); --_tint: var(--fx-elevation-tint-2); }
+  .fx-elevation[data-level="3"] { --_el: var(--fx-elevation-3); --_tint: var(--fx-elevation-tint-3); }
+  .fx-elevation[data-level="4"] { --_el: var(--fx-elevation-4); --_tint: var(--fx-elevation-tint-4); }
+  .fx-elevation[data-level="5"] { --_el: var(--fx-elevation-5); --_tint: var(--fx-elevation-tint-5); }
+  .fx-elevation[data-hover="raise"]:is(:hover, :focus-within) { translate: 0 calc(var(--fx-motion-lift) * var(--fx-knob-motion-lift)); }
+  .fx-elevation[data-hover="raise"]:is([data-level="0"]):is(:hover, :focus-within) { --_el: var(--fx-elevation-1); --_tint: var(--fx-elevation-tint-1); }
+  .fx-elevation[data-hover="raise"]:not([data-level]):is(:hover, :focus-within),
+  .fx-elevation[data-hover="raise"][data-level="1"]:is(:hover, :focus-within) { --_el: var(--fx-elevation-2); --_tint: var(--fx-elevation-tint-2); }
+  .fx-elevation[data-hover="raise"][data-level="2"]:is(:hover, :focus-within) { --_el: var(--fx-elevation-3); --_tint: var(--fx-elevation-tint-3); }
+  .fx-elevation[data-hover="raise"][data-level="3"]:is(:hover, :focus-within) { --_el: var(--fx-elevation-4); --_tint: var(--fx-elevation-tint-4); }
+  
+  :where([data-fx-scheme], [data-fx-theme]) {
+    --fx-elevation-tint-0: var(--fx-bg-surface);
+    --fx-elevation-tint-1: light-dark(var(--fx-bg-surface), color-mix(in oklab, var(--fx-bg-surface), var(--fx-text-primary) 3%));
+    --fx-elevation-tint-2: light-dark(var(--fx-bg-surface), color-mix(in oklab, var(--fx-bg-surface), var(--fx-text-primary) 5%));
+    --fx-elevation-tint-3: light-dark(var(--fx-bg-surface), color-mix(in oklab, var(--fx-bg-surface), var(--fx-text-primary) 8%));
+    --fx-elevation-tint-4: light-dark(var(--fx-bg-surface), color-mix(in oklab, var(--fx-bg-surface), var(--fx-text-primary) 11%));
+    --fx-elevation-tint-5: light-dark(var(--fx-bg-surface), color-mix(in oklab, var(--fx-bg-surface), var(--fx-text-primary) 14%));
+  }
+
+  
+  .fx-material {
+    --_a: 72%;
+    --_blur: var(--fx-space-5);
+    background-color: color-mix(in oklab, var(--fx-bg-surface) var(--_a), transparent);
+    -webkit-backdrop-filter: blur(var(--_blur)) saturate(1.6);
+    backdrop-filter: blur(var(--_blur)) saturate(1.6);
+    border: var(--fx-border-width-default) solid color-mix(in oklab, var(--fx-border-color-default) 60%, transparent);
+  }
+  .fx-material[data-material="thin"] { --_a: 55%; --_blur: var(--fx-space-2); }
+  .fx-material[data-material="thick"] { --_a: 86%; --_blur: var(--fx-space-8); }
+  .fx-material[data-edge="none"] { border-color: transparent; }
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .fx-material { background-color: var(--fx-bg-surface); }
+  }
+  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+    .fx-material { background-color: var(--fx-bg-surface); -webkit-backdrop-filter: none; backdrop-filter: none; border-color: var(--fx-border-color-strong); }
+  }
+  [data-fx-contrast="more"] .fx-material, .fx-material[data-fx-contrast="more"] { background-color: var(--fx-bg-surface); -webkit-backdrop-filter: none; backdrop-filter: none; border-color: var(--fx-border-color-strong); }
+
+  
+  :root, [data-fx-theme], [data-fx-scheme] {
+    --fx-viz-seq-1: color-mix(in oklab, var(--fx-viz-brand) 10%, var(--fx-bg-surface));
+    --fx-viz-seq-2: color-mix(in oklab, var(--fx-viz-brand) 22%, var(--fx-bg-surface));
+    --fx-viz-seq-3: color-mix(in oklab, var(--fx-viz-brand) 36%, var(--fx-bg-surface));
+    --fx-viz-seq-4: color-mix(in oklab, var(--fx-viz-brand) 52%, var(--fx-bg-surface));
+    --fx-viz-seq-5: color-mix(in oklab, var(--fx-viz-brand) 68%, var(--fx-bg-surface));
+    --fx-viz-seq-6: color-mix(in oklab, var(--fx-viz-brand) 84%, var(--fx-bg-surface));
+    --fx-viz-seq-7: var(--fx-viz-brand);
+    --fx-viz-div-1: var(--fx-viz-risk);
+    --fx-viz-div-2: color-mix(in oklab, var(--fx-viz-risk) 66%, var(--fx-bg-surface));
+    --fx-viz-div-3: color-mix(in oklab, var(--fx-viz-risk) 33%, var(--fx-bg-surface));
+    --fx-viz-div-4: color-mix(in oklab, var(--fx-viz-context) 45%, var(--fx-bg-surface));
+    --fx-viz-div-5: color-mix(in oklab, var(--fx-viz-brand) 33%, var(--fx-bg-surface));
+    --fx-viz-div-6: color-mix(in oklab, var(--fx-viz-brand) 66%, var(--fx-bg-surface));
+    --fx-viz-div-7: var(--fx-viz-brand);
+  }
+  
+  .fx-viz-scale { display: grid; grid-template-columns: auto repeat(7, minmax(var(--fx-space-4), 1fr)) auto; align-items: center; gap: calc(var(--fx-space-1) / 2); font-size: var(--fx-font-size-xs); color: var(--fx-text-secondary); font-variant-numeric: tabular-nums; }
+  .fx-viz-scale > i { block-size: var(--fx-space-3); background: var(--_c); }
+  .fx-viz-scale > i:first-of-type { border-start-start-radius: var(--fx-radius-badge); border-end-start-radius: var(--fx-radius-badge); }
+  .fx-viz-scale > i:last-of-type { border-start-end-radius: var(--fx-radius-badge); border-end-end-radius: var(--fx-radius-badge); }
+  .fx-viz-scale__min { padding-inline-end: var(--fx-space-1); }
+  .fx-viz-scale__max { padding-inline-start: var(--fx-space-1); }
+  .fx-viz-scale > i:nth-of-type(1) { --_c: var(--fx-viz-seq-1); }
+  .fx-viz-scale > i:nth-of-type(2) { --_c: var(--fx-viz-seq-2); }
+  .fx-viz-scale > i:nth-of-type(3) { --_c: var(--fx-viz-seq-3); }
+  .fx-viz-scale > i:nth-of-type(4) { --_c: var(--fx-viz-seq-4); }
+  .fx-viz-scale > i:nth-of-type(5) { --_c: var(--fx-viz-seq-5); }
+  .fx-viz-scale > i:nth-of-type(6) { --_c: var(--fx-viz-seq-6); }
+  .fx-viz-scale > i:nth-of-type(7) { --_c: var(--fx-viz-seq-7); }
+  .fx-viz-scale[data-scale="div"] > i:nth-of-type(1) { --_c: var(--fx-viz-div-1); }
+  .fx-viz-scale[data-scale="div"] > i:nth-of-type(2) { --_c: var(--fx-viz-div-2); }
+  .fx-viz-scale[data-scale="div"] > i:nth-of-type(3) { --_c: var(--fx-viz-div-3); }
+  .fx-viz-scale[data-scale="div"] > i:nth-of-type(4) { --_c: var(--fx-viz-div-4); }
+  .fx-viz-scale[data-scale="div"] > i:nth-of-type(5) { --_c: var(--fx-viz-div-5); }
+  .fx-viz-scale[data-scale="div"] > i:nth-of-type(6) { --_c: var(--fx-viz-div-6); }
+  .fx-viz-scale[data-scale="div"] > i:nth-of-type(7) { --_c: var(--fx-viz-div-7); }
+  
+  [data-viz-step] { background-color: var(--_c); }
+  [data-viz-step="seq-1"] { --_c: var(--fx-viz-seq-1); }
+  [data-viz-step="seq-2"] { --_c: var(--fx-viz-seq-2); }
+  [data-viz-step="seq-3"] { --_c: var(--fx-viz-seq-3); }
+  [data-viz-step="seq-4"] { --_c: var(--fx-viz-seq-4); }
+  [data-viz-step="seq-5"] { --_c: var(--fx-viz-seq-5); }
+  [data-viz-step="seq-6"] { --_c: var(--fx-viz-seq-6); }
+  [data-viz-step="seq-7"] { --_c: var(--fx-viz-seq-7); }
+  [data-viz-step="div-1"] { --_c: var(--fx-viz-div-1); }
+  [data-viz-step="div-2"] { --_c: var(--fx-viz-div-2); }
+  [data-viz-step="div-3"] { --_c: var(--fx-viz-div-3); }
+  [data-viz-step="div-4"] { --_c: var(--fx-viz-div-4); }
+  [data-viz-step="div-5"] { --_c: var(--fx-viz-div-5); }
+  [data-viz-step="div-6"] { --_c: var(--fx-viz-div-6); }
+  [data-viz-step="div-7"] { --_c: var(--fx-viz-div-7); }
+  @media (forced-colors: active) {
+    .fx-elevation, .fx-material { border: var(--fx-border-width-default) solid CanvasText; }
+  }
+}

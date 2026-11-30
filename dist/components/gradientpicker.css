@@ -1,0 +1,36 @@
+@layer fx.components {
+  
+  .fx-gradientpicker { --_g: var(--fx-bg-muted); display: grid; gap: var(--fx-space-3); inline-size: min(100%, calc(var(--fx-popover-width) * 1.25)); }
+  .fx-gradientpicker__preview { block-size: calc(var(--fx-space-12) * 2.5); border: var(--fx-border-width-default) solid var(--fx-border-color-default); border-radius: var(--fx-radius-control); background: var(--_g); }
+  
+  .fx-gradientpicker__track { --_k: var(--fx-size-checkbox); position: relative; block-size: var(--fx-space-6); margin-inline: calc(var(--_k) / 2); border-radius: var(--fx-radius-badge); background: var(--_line, var(--fx-bg-muted)); cursor: copy; touch-action: none; }
+  .fx-gradientpicker__stop {
+    --_c: var(--fx-bg-muted);
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: calc(var(--_pos, 0) * 1%);
+    inline-size: var(--_k);
+    block-size: calc(var(--_k) * 1.4);
+    translate: -50% -50%;
+    padding: 0;
+    border: var(--fx-border-width-focus) solid var(--fx-bg-surface);
+    border-radius: var(--fx-radius-badge);
+    background: var(--_c);
+    box-shadow: var(--fx-shadow-md);
+    cursor: grab;
+    transition: scale var(--fx-motion-instant) var(--fx-ease-standard);
+  }
+  .fx-gradientpicker__stop:active { cursor: grabbing; scale: var(--fx-motion-press); }
+  
+  .fx-gradientpicker__stop[aria-selected="true"] { outline: var(--fx-border-width-focus) solid var(--fx-text-primary); z-index: 1; }
+  .fx-gradientpicker__stop[aria-selected="true"]::after { content: ""; position: absolute; inset-block-start: 100%; inset-inline-start: 50%; translate: -50% var(--fx-space-1); border: var(--fx-space-1) solid transparent; border-block-start-color: var(--fx-text-primary); }
+  .fx-gradientpicker__stop:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); }
+  .fx-gradientpicker__row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--fx-space-3); }
+  .fx-gradientpicker__color { inline-size: var(--fx-control-h-md); block-size: var(--fx-control-h-md); padding: calc(var(--fx-space-1) / 2); border: var(--fx-border-width-default) solid var(--fx-border-color-field); border-radius: var(--fx-radius-control); background: var(--fx-bg-field); cursor: pointer; }
+  .fx-gradientpicker__color:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-default); }
+  .fx-gradientpicker__pos { inline-size: calc(var(--fx-space-12) * 1.75); }
+  .fx-gradientpicker__label { display: grid; gap: calc(var(--fx-space-1) / 2); color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); }
+  .fx-gradientpicker__angle[hidden] { display: none; }
+  .fx-gradientpicker__css { inline-size: 100%; font-family: var(--fx-font-family-mono); font-size-adjust: var(--fx-font-adjust-mono); font-size: var(--fx-font-size-xs); }
+  .fx-gradientpicker__hint { color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); }
+}

@@ -1,0 +1,193 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "settings",
+  "type": "registry:style",
+  "title": "Sozlamalar sahifasi",
+  "description": "Sozlamalar uçun tayyor qolip: çapda bölimlar menyusi (mobilda gorizontal), öngda bölimlar — sarlavha, izoh va karta içida «yorliq çapda, boşqaruv öngda» qatorlari; xavfli hudud varianti va yopişqoq saqlaş paneli. Faqat CSS.",
+  "files": [
+    {
+      "path": "foxui/settings.css",
+      "type": "registry:file",
+      "target": "foxui/settings.css",
+      "content": "@layer fx.components {\n  \n  .fx-settings { display: grid; grid-template-columns: calc(var(--fx-nav-width) * 0.9) minmax(0, 1fr); gap: var(--fx-space-8); align-items: start; }\n  .fx-settings__nav { position: sticky; inset-block-start: var(--fx-space-6); display: grid; gap: calc(var(--fx-space-1) / 2); }\n  .fx-settings__link { display: flex; align-items: center; gap: var(--fx-space-2); min-block-size: var(--fx-nav-item-height); padding-inline: var(--fx-space-3); border-radius: var(--fx-radius-nav); color: var(--fx-text-secondary); font-size: var(--fx-font-size-sm); font-weight: var(--fx-font-weight-medium); text-decoration: none; }\n  .fx-settings__link:hover { background: var(--fx-bg-muted); color: var(--fx-text-primary); }\n  .fx-settings__link:active { background: var(--fx-bg-pressed); }\n  .fx-settings__link[aria-current] { background: var(--fx-bg-brand-subtle); color: var(--fx-text-brand); }\n  .fx-settings__link:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); }\n  .fx-settings__main { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--fx-space-8); min-inline-size: 0; max-inline-size: calc(var(--fx-dialog-width) * 1.5); }\n  .fx-settings__section { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--fx-space-1); scroll-margin-block-start: var(--fx-space-6); }\n  .fx-settings__title { margin: 0; font-size: var(--fx-font-size-lg); font-weight: var(--fx-font-weight-semibold); color: var(--fx-text-primary); }\n  .fx-settings__desc { margin: 0; font-size: var(--fx-font-size-sm); color: var(--fx-text-secondary); }\n  .fx-settings__card { display: grid; grid-template-columns: minmax(0, 1fr); margin-block-start: var(--fx-space-3); border: var(--fx-border-width-default) solid var(--fx-border-color-surface); border-radius: var(--fx-radius-surface); background: var(--fx-bg-surface); }\n  .fx-settings__row { display: flex; align-items: center; justify-content: space-between; gap: var(--fx-space-6); padding: var(--fx-space-4) var(--fx-space-5); }\n  .fx-settings__row + .fx-settings__row { border-block-start: var(--fx-border-width-default) solid var(--fx-border-color-default); }\n  .fx-settings__label { display: grid; gap: calc(var(--fx-space-1) / 2); min-inline-size: 0; }\n  .fx-settings__name { font-size: var(--fx-font-size-sm); font-weight: var(--fx-font-weight-medium); color: var(--fx-text-primary); }\n  .fx-settings__hint { font-size: var(--fx-font-size-xs); color: var(--fx-text-tertiary); }\n  .fx-settings__control { flex: none; display: flex; align-items: center; gap: var(--fx-space-2); }\n  .fx-settings__row[data-stack] { flex-direction: column; align-items: stretch; gap: var(--fx-space-3); }\n  .fx-settings__section[data-tone=\"danger\"] .fx-settings__card { border-color: var(--fx-border-color-error); }\n  .fx-settings__section[data-tone=\"danger\"] .fx-settings__title { color: color-mix(in oklab, var(--fx-text-error) 82%, var(--fx-text-primary)); } \n  .fx-settings__foot { position: sticky; inset-block-end: 0; display: flex; align-items: center; justify-content: flex-end; gap: var(--fx-space-3); padding: var(--fx-space-4) var(--fx-space-5); border: var(--fx-border-width-default) solid var(--fx-border-color-surface); border-radius: var(--fx-radius-surface); background: var(--fx-bg-surface); box-shadow: var(--fx-shadow-md); }\n  .fx-settings__foot-note { margin-inline-end: auto; font-size: var(--fx-font-size-sm); color: var(--fx-text-secondary); }\n  @media (max-width: 839.98px) {\n    .fx-settings { grid-template-columns: minmax(0, 1fr); gap: var(--fx-space-5); }\n    .fx-settings__nav { position: static; display: flex; overflow-x: auto; scrollbar-width: none; }\n    .fx-settings__link { flex: none; }\n    .fx-settings__row { flex-direction: column; align-items: stretch; gap: var(--fx-space-3); }\n  }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div class=\"fx-settings\">\n  <nav class=\"fx-settings__nav\" aria-label=\"Sozlamalar bölimlari\">\n    <a class=\"fx-settings__link\" href=\"#s-profil\" aria-current=\"page\">Profil</a>\n    <a class=\"fx-settings__link\" href=\"#s-xabar\">Xabarnomalar</a>\n    <a class=\"fx-settings__link\" href=\"#s-xavf\">Xavfli hudud</a>\n  </nav>\n  <form class=\"fx-settings__main\">\n    <section class=\"fx-settings__section\" id=\"s-profil\" aria-labelledby=\"s-profil-t\">\n      <h2 class=\"fx-settings__title\" id=\"s-profil-t\">Profil</h2>\n      <p class=\"fx-settings__desc\">Jamoadoşlaringiz sizni şu ma'lumotlar bilan köradi.</p>\n      <div class=\"fx-settings__card\">\n        <label class=\"fx-settings__row\"><span class=\"fx-settings__label\"><span class=\"fx-settings__name\">Ism</span><span class=\"fx-settings__hint\">Töliq ismingiz.</span></span><span class=\"fx-settings__control\"><input class=\"fx-input\" value=\"Aziz Karimov\"></span></label>\n        <label class=\"fx-settings__row\"><span class=\"fx-settings__label\"><span class=\"fx-settings__name\">Email</span><span class=\"fx-settings__hint\">Kiriş va xabarlar uçun.</span></span><span class=\"fx-settings__control\"><input class=\"fx-input\" type=\"email\" value=\"aziz@misol.uz\"></span></label>\n      </div>\n    </section>\n    <section class=\"fx-settings__section\" id=\"s-xabar\" aria-labelledby=\"s-xabar-t\">\n      <h2 class=\"fx-settings__title\" id=\"s-xabar-t\">Xabarnomalar</h2>\n      <div class=\"fx-settings__card\">\n        <div class=\"fx-settings__row\"><span class=\"fx-settings__label\"><span class=\"fx-settings__name\">Eslatmalar</span><span class=\"fx-settings__hint\">Kimdir sizni tilga olsa.</span></span><span class=\"fx-settings__control\"><label class=\"fx-check\" data-type=\"switch\"><input type=\"checkbox\" role=\"switch\" checked aria-label=\"Eslatmalar\"><span class=\"fx-check__box\"></span></label></span></div>\n        <div class=\"fx-settings__row\"><span class=\"fx-settings__label\"><span class=\"fx-settings__name\">Haftalik hisobot</span><span class=\"fx-settings__hint\">Duşanba kuni emailga.</span></span><span class=\"fx-settings__control\"><label class=\"fx-check\" data-type=\"switch\"><input type=\"checkbox\" role=\"switch\" aria-label=\"Haftalik hisobot\"><span class=\"fx-check__box\"></span></label></span></div>\n      </div>\n    </section>\n    <section class=\"fx-settings__section\" id=\"s-xavf\" data-tone=\"danger\" aria-labelledby=\"s-xavf-t\">\n      <h2 class=\"fx-settings__title\" id=\"s-xavf-t\">Xavfli hudud</h2>\n      <div class=\"fx-settings__card\"><div class=\"fx-settings__row\"><span class=\"fx-settings__label\"><span class=\"fx-settings__name\">Hisobni öçiriş</span><span class=\"fx-settings__hint\">Bu amalni qaytarib bölmaydi.</span></span><span class=\"fx-settings__control\"><button class=\"fx-btn\" type=\"button\" data-variant=\"danger\">Öçiriş</button></span></div></div>\n    </section>\n    <div class=\"fx-settings__foot\"><span class=\"fx-settings__foot-note\">Saqlanmagan özgarişlar bor</span><button class=\"fx-btn\" type=\"reset\">Bekor qiliş</button><button class=\"fx-btn\" type=\"submit\" data-variant=\"primary\">Saqlaş</button></div>\n  </form>\n</div>",
+    "dont": [
+      "Bitta sahifaga 8 dan köp bölim yiğmang — bölimlar guruhlansin yoki alohida sahifa.",
+      "Har özgarişni darhol saqlab, saqlaş tugmasini ham qoldirmang — bitta usul tanlang."
+    ],
+    "a11y": "Menyu <nav aria-label>, joriy bölim aria-current=\"page\"; har bölim <section aria-labelledby> va <h2>. Qator <label> bölsa boşqaruv yorliği avtomatik boğlanadi; yolğiz switch'ga aria-label bering.",
+    "qisqa": "Sozlamalarni mavzu böyiça guruhlaydi va kerakli bölimga yon menyudan ötişga yordam beradi.",
+    "category": "layout",
+    "layer": "pattern",
+    "implementation": "css",
+    "whenToUse": [
+      "Hisob, loyiha yoki jamoa sozlamalari — köp mayda boşqaruv, bölimlarga bölingan."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Bitta qadamli forma",
+        "use": "input"
+      },
+      {
+        "text": "Bosqiçma-bosqiç jarayon",
+        "use": "wizard"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-settings",
+        "required": true
+      },
+      {
+        "part": "nav",
+        "selector": ".fx-settings__nav"
+      },
+      {
+        "part": "link",
+        "selector": ".fx-settings__link"
+      },
+      {
+        "part": "main",
+        "selector": ".fx-settings__main",
+        "required": true
+      },
+      {
+        "part": "section",
+        "selector": ".fx-settings__section"
+      },
+      {
+        "part": "title",
+        "selector": ".fx-settings__title"
+      },
+      {
+        "part": "desc",
+        "selector": ".fx-settings__desc"
+      },
+      {
+        "part": "card",
+        "selector": ".fx-settings__card"
+      },
+      {
+        "part": "row",
+        "selector": ".fx-settings__row"
+      },
+      {
+        "part": "label",
+        "selector": ".fx-settings__label"
+      },
+      {
+        "part": "name",
+        "selector": ".fx-settings__name"
+      },
+      {
+        "part": "hint",
+        "selector": ".fx-settings__hint"
+      },
+      {
+        "part": "control",
+        "selector": ".fx-settings__control"
+      },
+      {
+        "part": "foot",
+        "selector": ".fx-settings__foot"
+      }
+    ],
+    "options": {
+      "tone": {
+        "attr": "data-tone",
+        "default": "default",
+        "selector": ".fx-settings__section",
+        "values": [
+          {
+            "value": "default"
+          },
+          {
+            "value": "danger",
+            "note": "Xavfli hudud"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "current",
+        "trigger": "attribute",
+        "selector": "[aria-current]"
+      }
+    ],
+    "accessibility": {
+      "role": "navigation",
+      "keyboard": [
+        {
+          "keys": "Tab",
+          "action": "Bölim havolalari, keyin boşqaruvlar"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-brand-subtle",
+      "--fx-bg-muted",
+      "--fx-bg-pressed",
+      "--fx-bg-surface",
+      "--fx-border-color-default",
+      "--fx-border-color-error",
+      "--fx-border-color-focus",
+      "--fx-border-color-surface",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-dialog-width",
+      "--fx-font-size-lg",
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-font-weight-medium",
+      "--fx-font-weight-semibold",
+      "--fx-nav-item-height",
+      "--fx-nav-width",
+      "--fx-radius-nav",
+      "--fx-radius-surface",
+      "--fx-shadow-md",
+      "--fx-space-1",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-space-5",
+      "--fx-space-6",
+      "--fx-space-8",
+      "--fx-text-brand",
+      "--fx-text-error",
+      "--fx-text-primary",
+      "--fx-text-secondary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.23.0",
+    "updated": "0.28.1",
+    "changes": [
+      {
+        "version": "0.28.1",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "fixed",
+            "text": "Sozlamalar: asosiy qism, bölim va karta ustuni minmax(0, 1fr) — telefonda sahifa yon tomonga siljimaydi"
+          }
+        ]
+      },
+      {
+        "version": "0.23.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Sozlamalar sahifasi qolipi"
+          }
+        ]
+      }
+    ]
+  }
+}

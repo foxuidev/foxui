@@ -1,0 +1,89 @@
+@layer fx.components {
+  
+  .fx-hero {
+    --_title: clamp(var(--fx-font-size-display-sm), calc(var(--fx-font-size-display-sm) + 3.6vw), calc(var(--fx-font-size-display-md) * 1.9));
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    gap: var(--fx-space-12);
+    padding: calc(var(--fx-space-12) * 2) var(--fx-space-6) var(--fx-space-12);
+    overflow: clip;
+  }
+  .fx-hero > .fx-bg { z-index: -1; }
+  .fx-hero__content { display: grid; justify-items: center; gap: var(--fx-space-5); inline-size: 100%; max-inline-size: calc(var(--fx-dialog-width) * 1.8); margin-inline: auto; text-align: center; }
+  .fx-hero__eyebrow { margin: 0; }
+  .fx-hero__title {
+    margin: 0;
+    font-family: var(--fx-font-family-display);
+    font-size-adjust: var(--fx-font-adjust-display);
+    font-size: var(--_title);
+    font-weight: var(--fx-font-weight-semibold);
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+    color: var(--fx-text-primary);
+  }
+  
+  .fx-hero__accent {
+    background: linear-gradient(100deg, var(--fx-bg-brand-solid) 10%, color-mix(in oklab, var(--fx-bg-brand-solid) 55%, var(--fx-bg-category-pink)) 55%, color-mix(in oklab, var(--fx-bg-category-coral) 70%, var(--fx-bg-brand-solid)) 95%) text;
+    color: transparent;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+  .fx-hero__text { margin: 0; max-inline-size: 62ch; color: var(--fx-text-secondary); font-size: var(--fx-font-size-lg); line-height: 1.55; text-wrap: pretty; }
+  .fx-hero__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--fx-space-3); margin-block-start: var(--fx-space-2); }
+  .fx-hero__note { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--fx-space-1) var(--fx-space-4); margin: 0; padding: 0; list-style: none; color: var(--fx-text-tertiary); font-size: var(--fx-font-size-sm); }
+  .fx-hero__note > li { display: inline-flex; align-items: center; gap: var(--fx-space-1); }
+  .fx-hero__note > li::before { content: ""; inline-size: var(--fx-size-icon-sm); block-size: var(--fx-size-icon-sm); background: var(--fx-fg-success); mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+  
+  .fx-hero__media {
+    box-sizing: border-box;
+    position: relative;
+    inline-size: 100%;
+    max-inline-size: calc(var(--fx-dialog-width) * 2.5);
+    margin-inline: auto;
+    padding: var(--fx-space-2);
+    border: var(--fx-border-width-default) solid var(--fx-border-color-surface);
+    border-radius: calc(var(--fx-radius-overlay) + var(--fx-space-2));
+    background: color-mix(in oklab, var(--fx-bg-surface) 60%, transparent);
+    box-shadow: var(--fx-shadow-lg);
+  }
+  .fx-hero__media::before {
+    content: "";
+    position: absolute;
+    inset: 8% 6% -4%;
+    z-index: -1;
+    border-radius: inherit;
+    background: radial-gradient(ellipse at 50% 40%, color-mix(in oklab, var(--fx-bg-brand-solid) 45%, transparent), transparent 70%);
+    filter: blur(var(--fx-space-12));
+    opacity: 0.7;
+  }
+  .fx-hero__media > :is(img, video, .fx-hero__screen) { display: block; inline-size: 100%; border-radius: var(--fx-radius-overlay); overflow: hidden; }
+  .fx-hero__screen { border: var(--fx-border-width-default) solid var(--fx-border-color-default); background: var(--fx-bg-page); }
+  
+  .fx-hero[data-layout="split"] { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; gap: var(--fx-space-12); padding-block: calc(var(--fx-space-12) * 1.5); }
+  .fx-hero[data-layout="split"] .fx-hero__content { justify-items: start; max-inline-size: none; margin: 0; text-align: start; }
+  .fx-hero[data-layout="split"] :is(.fx-hero__actions, .fx-hero__note) { justify-content: flex-start; }
+  .fx-hero[data-layout="split"] { --_title: clamp(var(--fx-font-size-display-sm), calc(var(--fx-font-size-display-sm) + 2vw), calc(var(--fx-font-size-display-md) * 1.4)); }
+  .fx-hero[data-size="compact"] { padding-block: var(--fx-space-12); --_title: clamp(var(--fx-font-size-xl), calc(var(--fx-font-size-xl) + 2.4vw), var(--fx-font-size-display-md)); }
+  
+  .fx-hero__content > * { animation: fx-hero-in calc(var(--fx-motion-slower) * 1.4) var(--fx-ease-emphasized) both; }
+  .fx-hero__content > :nth-child(2) { animation-delay: calc(var(--fx-duration-stagger) * 3 * var(--fx-knob-motion)); }
+  .fx-hero__content > :nth-child(3) { animation-delay: calc(var(--fx-duration-stagger) * 6 * var(--fx-knob-motion)); }
+  .fx-hero__content > :nth-child(4) { animation-delay: calc(var(--fx-duration-stagger) * 9 * var(--fx-knob-motion)); }
+  .fx-hero__content > :nth-child(n + 5) { animation-delay: calc(var(--fx-duration-stagger) * 12 * var(--fx-knob-motion)); }
+  .fx-hero__media { animation: fx-hero-in calc(var(--fx-motion-slower) * 2) var(--fx-ease-emphasized) calc(var(--fx-duration-stagger) * 14 * var(--fx-knob-motion)) both; }
+  @keyframes fx-hero-in { from { opacity: 0; translate: 0 var(--fx-motion-shift-lg); filter: blur(calc(var(--fx-space-1) * var(--fx-knob-motion))); } }
+  
+  @supports (animation-timeline: view()) {
+    .fx-hero[data-tilt] .fx-hero__media { animation: fx-hero-tilt linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; transform-origin: 50% 0; }
+    @keyframes fx-hero-tilt { from { transform: perspective(calc(var(--fx-space-12) * 30)) rotateX(calc(16deg * var(--fx-knob-motion))) scale(calc(1 - 0.06 * var(--fx-knob-motion))); } }
+  }
+  @media (max-width: 839.98px) {
+    .fx-hero { padding: var(--fx-space-12) var(--fx-space-4) var(--fx-space-8); gap: var(--fx-space-8); }
+    .fx-hero[data-layout="split"] { grid-template-columns: minmax(0, 1fr); }
+    .fx-hero__actions > .fx-btn { flex: 1 1 auto; }
+  }
+  @media (prefers-reduced-motion: reduce) { .fx-hero[data-tilt] .fx-hero__media { animation: none; } }
+  @media (forced-colors: active) { .fx-hero__accent { color: CanvasText; background: none; } }
+}

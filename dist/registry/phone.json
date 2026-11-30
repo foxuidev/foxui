@@ -1,0 +1,218 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "phone",
+  "type": "registry:style",
+  "title": "Telefon raqam",
+  "description": "Telefon maydoni mamlakat tanlagiçi bilan: çapda bayroq va kod (standart — Özbekiston +998), öngda raqam mamlakat niqobi bilan («90 123-45-67»). Formaga E.164 qiymat (+998901234567) yaşirin inputda ketadi. Töliq raqam yozilsa yoki joylansa («+7 701 …») mamlakat özi aniqlanadi.",
+  "files": [
+    {
+      "path": "foxui/phone.css",
+      "type": "registry:file",
+      "target": "foxui/phone.css",
+      "content": "@layer fx.components {\n  \n  .fx-phone {\n    --_h: var(--fx-control-h-md);\n    position: relative;\n    display: flex;\n    align-items: center;\n    inline-size: 100%;\n    block-size: var(--_h);\n    box-sizing: border-box;\n    background: var(--fx-bg-field);\n    border: var(--fx-border-width-default) solid var(--fx-border-color-field);\n    border-radius: calc(var(--fx-knob-pill) * var(--_h) / 2 + (1 - var(--fx-knob-pill)) * var(--fx-radius-control));\n    transition: border-color var(--fx-motion-fast) var(--fx-ease-standard);\n  }\n  .fx-phone:hover { border-color: color-mix(in oklab, var(--fx-border-color-strong) calc((1 - var(--fx-knob-field-fill)) * 100%), transparent); }\n  .fx-phone:focus-within { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: calc(var(--fx-border-width-default) * -1); }\n  .fx-phone[data-size=\"sm\"] { --_h: var(--fx-control-h-sm); }\n  .fx-phone[data-size=\"lg\"] { --_h: var(--fx-control-h-lg); }\n  .fx-phone__country {\n    flex: none;\n    display: inline-flex;\n    align-items: center;\n    gap: var(--fx-space-2);\n    block-size: 100%;\n    padding-inline: var(--fx-space-4) var(--fx-space-3);\n    border: 0;\n    border-inline-end: var(--fx-border-width-default) solid var(--fx-border-color-default);\n    border-start-start-radius: inherit;\n    border-end-start-radius: inherit;\n    background: transparent;\n    color: var(--fx-text-primary);\n    font: inherit;\n    font-size: var(--fx-font-size-sm);\n    cursor: pointer;\n    transition: background-color var(--fx-motion-fast) var(--fx-ease-standard);\n  }\n  .fx-phone__country:hover { background: var(--fx-bg-muted); }\n  .fx-phone__country:active { scale: var(--fx-motion-press); }\n  .fx-phone__country:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: calc(var(--fx-border-width-focus) * -1); }\n  .fx-phone__country > svg { inline-size: var(--fx-size-icon-sm); block-size: var(--fx-size-icon-sm); color: var(--fx-text-tertiary); transition: rotate var(--fx-motion-fast) var(--fx-ease-standard); }\n  .fx-phone__country[aria-expanded=\"true\"] > svg { rotate: 180deg; }\n  .fx-phone__flag { font-size: var(--fx-font-size-lg); line-height: 1; }\n  .fx-phone__code { color: var(--fx-text-secondary); font-variant-numeric: tabular-nums; }\n  .fx-phone__input {\n    flex: 1;\n    min-inline-size: 0;\n    block-size: 100%;\n    padding-inline: var(--fx-space-3) var(--fx-space-4);\n    border: 0;\n    background: transparent;\n    color: var(--fx-text-primary);\n    font: inherit;\n    font-size: var(--fx-font-size-md);\n    font-variant-numeric: tabular-nums;\n  }\n  .fx-phone__input:focus { outline: none; }\n  .fx-phone__input::placeholder { color: var(--fx-text-tertiary); }\n  .fx-phone__input:disabled { color: var(--fx-text-disabled); cursor: not-allowed; }\n  .fx-phone:has(.fx-phone__input:disabled) { background: var(--fx-bg-muted); }\n  \n  .fx-phone[data-complete]::after { content: \"✓\"; flex: none; padding-inline-end: var(--fx-space-4); color: var(--fx-fg-success); font-weight: var(--fx-font-weight-semibold); }\n  .fx-field[data-invalid] .fx-phone { border-color: var(--fx-border-color-error); }\n  \n  .fx-popover.fx-phone__pop { inline-size: calc(var(--fx-popover-width) * 0.9); padding: var(--fx-space-2); }\n  .fx-phone__search { margin-block-end: var(--fx-space-1); }\n  .fx-phone__list { max-block-size: calc(var(--fx-control-h-md) * 6.5); }\n  .fx-phone__list .fx-option { font-variant-numeric: tabular-nums; }\n  .fx-phone__list .fx-option[aria-selected=\"true\"]::after { content: \"✓\"; margin-inline-start: var(--fx-space-2); }\n  @supports (anchor-name: --a) and (anchor-scope: --a) {\n    .fx-phone { anchor-scope: --fx-ph; anchor-name: --fx-ph; }\n    .fx-popover.fx-phone__pop { position-anchor: --fx-ph; position-area: block-end span-inline-end; }\n  }\n  @media (forced-colors: active) { .fx-phone { border-color: ButtonText; } }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div class=\"fx-field\">\n  <label class=\"fx-label\" for=\"ph1\" data-required>Telefon raqam</label>\n  <div class=\"fx-phone\" data-fx-phone data-country=\"UZ\">\n    <button class=\"fx-phone__country\" type=\"button\" popovertarget=\"ph1-pop\"></button>\n    <input class=\"fx-phone__input\" id=\"ph1\" name=\"telefon\" required aria-describedby=\"ph1-h\">\n    <div class=\"fx-popover fx-phone__pop\" popover id=\"ph1-pop\"></div>\n  </div>\n  <p class=\"fx-hint\" id=\"ph1-h\">Tasdiqlaş kodi SMS orqali şu raqamga yuboriladi.</p>\n</div>\n<div class=\"fx-field\">\n  <label class=\"fx-label\" for=\"ph2\">Qöşimça raqam</label>\n  <div class=\"fx-phone\" data-fx-phone data-size=\"sm\" data-countries=\"UZ KZ KG TJ RU\">\n    <button class=\"fx-phone__country\" type=\"button\" popovertarget=\"ph2-pop\"></button>\n    <input class=\"fx-phone__input\" id=\"ph2\" name=\"telefon2\" value=\"+7 701 555 12 34\">\n    <div class=\"fx-popover fx-phone__pop\" popover id=\"ph2-pop\"></div>\n  </div>\n</div>",
+    "dont": [
+      "Mamlakat kodini maydon içiga matn sifatida yozdirmang — kod tugmada turadi, foydalanuvçi faqat milliy raqamni teradi.",
+      "Raqamni «998901234567» körinişida körsatmang — niqob guruhlab körsatadi, serverga E.164 ketadi.",
+      "Faqat bayroq bilan mamlakatni bildirmang — kod (+998) ham yoniga yoziladi, ekran öquvçi nomini oladi."
+    ],
+    "a11y": "Mamlakat tugmasi aria-label «Mamlakat: Özbekiston, +998», aria-haspopup=listbox va aria-expanded oladi. Röyxatda qidiruv maydoni role=combobox, faol variant aria-activedescendant bilan. Xato — .fx-field[data-invalid] va aria-invalid, töliq raqam — ✓ belgisi (rang yolğiz emas).",
+    "qisqa": "Mamlakat kodi bilan telefon raqamini kiritişga yordam beradi va raqamni unga mos tartiblaydi.",
+    "category": "input",
+    "layer": "molecule",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Röyxatdan ötiş, buyurtma, ariza formasida telefon raqam (SMS tasdiq bilan).",
+      "Mijozlar bir neçta mamlakatdan bölişi mumkin bölgan joyda."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Karta raqami, sana kabi boşqa qat'iy formatlar",
+        "use": "mask"
+      },
+      {
+        "text": "Bir martalik SMS kodni kiritiş",
+        "use": "otp"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-phone",
+        "required": true
+      },
+      {
+        "part": "country",
+        "selector": ".fx-phone__country",
+        "required": true
+      },
+      {
+        "part": "flag",
+        "selector": ".fx-phone__flag"
+      },
+      {
+        "part": "code",
+        "selector": ".fx-phone__code"
+      },
+      {
+        "part": "input",
+        "selector": ".fx-phone__input",
+        "required": true
+      },
+      {
+        "part": "popover",
+        "selector": ".fx-phone__pop"
+      },
+      {
+        "part": "search",
+        "selector": ".fx-phone__search"
+      },
+      {
+        "part": "list",
+        "selector": ".fx-phone__list"
+      }
+    ],
+    "options": {
+      "size": {
+        "attr": "data-size",
+        "default": "md",
+        "values": [
+          {
+            "value": "sm"
+          },
+          {
+            "value": "md"
+          },
+          {
+            "value": "lg"
+          }
+        ],
+        "selector": ".fx-phone"
+      },
+      "country": {
+        "attr": "data-country",
+        "default": "UZ",
+        "values": [
+          {
+            "value": "UZ",
+            "note": "Boşlanğiç mamlakat (ISO 3166). Röyxat: UZ KZ KG TJ TM RU TR KR AE US DE GB",
+            "selector": ".fx-phone"
+          }
+        ]
+      },
+      "countries": {
+        "attr": "data-countries",
+        "default": "hammasi",
+        "values": [
+          {
+            "value": "UZ KZ KG TJ RU",
+            "note": "Röyxatni çeklaş (böş joy bilan)",
+            "selector": ".fx-phone"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "focus",
+        "trigger": "interaction",
+        "selector": ":focus-within"
+      },
+      {
+        "name": "complete",
+        "trigger": "attribute",
+        "selector": "[data-complete]"
+      },
+      {
+        "name": "invalid",
+        "trigger": "attribute",
+        "selector": ".fx-field[data-invalid]"
+      },
+      {
+        "name": "open",
+        "trigger": "attribute",
+        "selector": "[aria-expanded=\"true\"]"
+      }
+    ],
+    "accessibility": {
+      "apg": "combobox",
+      "role": "group",
+      "keyboard": [
+        {
+          "keys": "Enter / Space (tugmada)",
+          "action": "Mamlakatlar röyxatini oçadi, fokus qidiruvga"
+        },
+        {
+          "keys": "↑ ↓, Home, End",
+          "action": "Faol mamlakat"
+        },
+        {
+          "keys": "Harflar / raqam",
+          "action": "Nomi yoki kodi böyiça qidiradi"
+        },
+        {
+          "keys": "Enter",
+          "action": "Tanlaydi, fokus raqam maydoniga qaytadi"
+        },
+        {
+          "keys": "Esc",
+          "action": "Röyxatni yopadi"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-field",
+      "--fx-bg-muted",
+      "--fx-border-color-default",
+      "--fx-border-color-error",
+      "--fx-border-color-field",
+      "--fx-border-color-focus",
+      "--fx-border-color-strong",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-control-h-lg",
+      "--fx-control-h-md",
+      "--fx-control-h-sm",
+      "--fx-ease-standard",
+      "--fx-fg-success",
+      "--fx-font-size-lg",
+      "--fx-font-size-md",
+      "--fx-font-size-sm",
+      "--fx-font-weight-semibold",
+      "--fx-knob-field-fill",
+      "--fx-knob-pill",
+      "--fx-motion-fast",
+      "--fx-motion-press",
+      "--fx-popover-width",
+      "--fx-radius-control",
+      "--fx-size-icon-sm",
+      "--fx-space-1",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-text-disabled",
+      "--fx-text-primary",
+      "--fx-text-secondary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.28.0",
+    "updated": "0.28.0",
+    "changes": [
+      {
+        "version": "0.28.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "new",
+            "text": "Telefon maydoni: mamlakat tanlagiçi (standart +998), niqob, E.164 qiymat"
+          }
+        ]
+      }
+    ]
+  }
+}

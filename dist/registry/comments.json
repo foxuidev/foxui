@@ -1,0 +1,165 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "comments",
+  "type": "registry:style",
+  "title": "Izohlar ipi",
+  "description": "Izohlar ipi: avatar, muallif, vaqt, matn; amallar — javob, tahrirlaş (özining), hal qiliş. Javoblar bir qavat içida. Hal qilingan izoh xiralaşadi va «Hal qilingan» belgisi çiqadi. Javob/tahrir formasini xulq quradi.",
+  "files": [
+    {
+      "path": "foxui/comments.css",
+      "type": "registry:file",
+      "target": "foxui/comments.css",
+      "content": "@layer fx.components {\n  \n  .fx-comments__list, .fx-comment__replies { display: grid; gap: var(--fx-space-4); margin: 0; padding: 0; list-style: none; }\n  .fx-comment { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--fx-space-3); align-items: start; }\n  .fx-comment__main { display: grid; gap: var(--fx-space-1); min-inline-size: 0; }\n  .fx-comment__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--fx-space-2); font-size: var(--fx-font-size-xs); color: var(--fx-text-tertiary); }\n  .fx-comment__author { color: var(--fx-text-primary); font-size: var(--fx-font-size-sm); font-weight: var(--fx-font-weight-semibold); }\n  .fx-comment__badge { display: inline-flex; align-items: center; gap: var(--fx-space-1); padding: calc(var(--fx-space-1) / 2) var(--fx-space-2); border-radius: var(--fx-radius-badge); background: var(--fx-bg-success-subtle); color: var(--fx-fg-success); font-weight: var(--fx-font-weight-semibold); }\n  .fx-comment__badge::before { content: \"✓\"; }\n  .fx-comment__badge[hidden] { display: none; }\n  .fx-comment__body { color: var(--fx-text-primary); font-size: var(--fx-font-size-sm); line-height: 1.6; overflow-wrap: anywhere; }\n  .fx-comment__body > :first-child { margin-block-start: 0; }\n  .fx-comment__body > :last-child { margin-block-end: 0; }\n  .fx-comment__actions { display: flex; flex-wrap: wrap; gap: var(--fx-space-1); margin-inline-start: calc(var(--fx-space-2) * -1); }\n  .fx-comment__action { min-block-size: var(--fx-space-6); padding: 0 var(--fx-space-2); border: 0; border-radius: var(--fx-radius-badge); background: none; color: var(--fx-text-secondary); font: inherit; font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-medium); cursor: pointer; transition: background-color var(--fx-motion-fast) var(--fx-ease-standard); }\n  .fx-comment__action:hover { background: var(--fx-bg-muted); color: var(--fx-text-primary); }\n  .fx-comment__action:active { background: var(--fx-bg-pressed); }\n  .fx-comment__action:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); }\n  .fx-comment__form { display: grid; gap: var(--fx-space-2); margin-block-start: var(--fx-space-1); }\n  .fx-comment__form[hidden] { display: none; }\n  .fx-comment__form-actions { display: flex; gap: var(--fx-space-2); }\n  .fx-comment__replies { grid-column: 2; margin-block-start: var(--fx-space-3); padding-inline-start: var(--fx-space-4); border-inline-start: var(--fx-border-width-default) solid var(--fx-border-color-default); }\n  .fx-comment__replies:empty { display: none; }\n  .fx-comment[data-resolved] > .fx-comment__main > .fx-comment__body, .fx-comment[data-resolved] > .fx-avatar { opacity: 0.55; }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<section class=\"fx-comments\" data-fx-comments data-me=\"Siz\" aria-label=\"Izohlar\" style=\"max-inline-size: 36rem\">\n  <ol class=\"fx-comments__list\">\n    <li class=\"fx-comment\" id=\"c1\">\n      <span class=\"fx-avatar\" data-size=\"sm\" data-color=\"coral\" role=\"img\" aria-label=\"Dilnoza Karimova\">DK</span>\n      <div class=\"fx-comment__main\">\n        <header class=\"fx-comment__head\"><b class=\"fx-comment__author\">Dilnoza Karimova</b><time class=\"fx-comment__time\" datetime=\"2026-10-17T09:12\">2 soat oldin</time><span class=\"fx-comment__badge\" hidden>Hal qilingan</span></header>\n        <div class=\"fx-comment__body\"><p>Narxlar jadvalidagi çegirma ustuni 3-qatorda körinmayapti, tekşirib körsangiz.</p></div>\n        <div class=\"fx-comment__actions\">\n          <button class=\"fx-comment__action\" type=\"button\" data-action=\"reply\">Javob</button>\n          <button class=\"fx-comment__action\" type=\"button\" data-action=\"resolve\" aria-pressed=\"false\">Hal qiliş</button>\n        </div>\n      </div>\n      <ol class=\"fx-comment__replies\">\n        <li class=\"fx-comment\" id=\"c1-r1\" data-reply data-own>\n          <span class=\"fx-avatar\" data-size=\"sm\" data-color=\"green\" role=\"img\" aria-label=\"Siz\">SI</span>\n          <div class=\"fx-comment__main\">\n            <header class=\"fx-comment__head\"><b class=\"fx-comment__author\">Siz</b><time class=\"fx-comment__time\" datetime=\"2026-10-17T09:40\">1 soat oldin</time></header>\n            <div class=\"fx-comment__body\"><p>Ha, ustun yaşirin edi. Hozir tuzataman.</p></div>\n            <div class=\"fx-comment__actions\">\n              <button class=\"fx-comment__action\" type=\"button\" data-action=\"reply\">Javob</button>\n              <button class=\"fx-comment__action\" type=\"button\" data-action=\"edit\">Tahrirlaş</button>\n            </div>\n          </div>\n        </li>\n      </ol>\n    </li>\n    <li class=\"fx-comment\" id=\"c2\">\n      <span class=\"fx-avatar\" data-size=\"sm\" data-color=\"purple\" role=\"img\" aria-label=\"Jasur Aliyev\">JA</span>\n      <div class=\"fx-comment__main\">\n        <header class=\"fx-comment__head\"><b class=\"fx-comment__author\">Jasur Aliyev</b><time class=\"fx-comment__time\" datetime=\"2026-10-16T17:05\">keça</time><span class=\"fx-comment__badge\" hidden>Hal qilingan</span></header>\n        <div class=\"fx-comment__body\"><p>Logotip yuqori çapda biroz kiçik.</p></div>\n        <div class=\"fx-comment__actions\">\n          <button class=\"fx-comment__action\" type=\"button\" data-action=\"reply\">Javob</button>\n          <button class=\"fx-comment__action\" type=\"button\" data-action=\"resolve\" aria-pressed=\"false\">Hal qiliş</button>\n        </div>\n      </div>\n    </li>\n  </ol>\n</section>",
+    "dont": [
+      "Ikki qavatdan çuqur içma-iç javob qilmang — uzoq ip öqilmaydi (javobga javob 1-qavatda @ismi bilan).",
+      "Hal qilingan izohni öçirmang — tarix qolsin, faqat xiralaştiring."
+    ],
+    "a11y": "Röyxat ol/li; vaqt <time datetime>; hal qiliş aria-pressed + «Hal qilingan» yozuvi (rangga tayanmaydi); forma maydonida aria-label, Esc yopadi.",
+    "qisqa": "Izohlar va ularga javoblarni bir joyda körsatadi. Hal qilingan izohlar belgilanadi.",
+    "category": "data",
+    "layer": "pattern",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Hujjat, vazifa yoki dizayn ostida muhokama ipi: javob beriş, tahrirlaş va hal qiliş kerak bölganda."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Real vaqtli suhbat",
+        "use": "message"
+      },
+      {
+        "text": "Faoliyat tarixi",
+        "use": "timeline"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-comments",
+        "required": true
+      },
+      {
+        "part": "list",
+        "selector": ".fx-comments__list"
+      },
+      {
+        "part": "comment",
+        "selector": ".fx-comment",
+        "required": true
+      },
+      {
+        "part": "main",
+        "selector": ".fx-comment__main"
+      },
+      {
+        "part": "head",
+        "selector": ".fx-comment__head"
+      },
+      {
+        "part": "author",
+        "selector": ".fx-comment__author",
+        "required": true
+      },
+      {
+        "part": "badge",
+        "selector": ".fx-comment__badge"
+      },
+      {
+        "part": "body",
+        "selector": ".fx-comment__body",
+        "required": true
+      },
+      {
+        "part": "actions",
+        "selector": ".fx-comment__actions"
+      },
+      {
+        "part": "action",
+        "selector": ".fx-comment__action"
+      },
+      {
+        "part": "form",
+        "selector": ".fx-comment__form"
+      },
+      {
+        "part": "replies",
+        "selector": ".fx-comment__replies"
+      }
+    ],
+    "options": {},
+    "states": [
+      {
+        "name": "resolved",
+        "trigger": "attribute",
+        "selector": "[data-resolved]"
+      },
+      {
+        "name": "hover",
+        "trigger": "interaction",
+        "selector": ":hover"
+      }
+    ],
+    "accessibility": {
+      "role": "list",
+      "keyboard": [
+        {
+          "keys": "Tab",
+          "action": "Amallar orasida"
+        },
+        {
+          "keys": "Enter/Space",
+          "action": "Amalni bajaradi"
+        },
+        {
+          "keys": "Esc",
+          "action": "Forma yopiladi (fokus amalga qaytadi)"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-muted",
+      "--fx-bg-pressed",
+      "--fx-bg-success-subtle",
+      "--fx-border-color-default",
+      "--fx-border-color-focus",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-ease-standard",
+      "--fx-fg-success",
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-font-weight-medium",
+      "--fx-font-weight-semibold",
+      "--fx-motion-fast",
+      "--fx-radius-badge",
+      "--fx-space-1",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-space-6",
+      "--fx-text-primary",
+      "--fx-text-secondary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.24.0",
+    "updated": "0.24.0",
+    "changes": [
+      {
+        "version": "0.24.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Izohlar ipi: javob, tahrirlaş, hal qiliş"
+          }
+        ]
+      }
+    ]
+  }
+}

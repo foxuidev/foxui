@@ -1,0 +1,120 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "contextmenu",
+  "type": "registry:style",
+  "title": "Kontekst menyu",
+  "description": "Öng tugma, uzoq bosiş (telefon) yoki Shift+F10 / Menu tugmasi bilan kursor joyida oçiladigan menyu (4.147). Menyu — oddiy fx-menu (bandlar, ajratgiç, xavfli amal, klaviatura); bu komponent hudud, nişon qatorni belgilaş, joylaşuv va fokusni qaytarişni beradi. CRM röyxati, fayllar, kanban kartalari uçun.",
+  "files": [
+    {
+      "path": "foxui/contextmenu.css",
+      "type": "registry:file",
+      "target": "foxui/contextmenu.css",
+      "content": "@layer fx.components {\n  \n  .fx-contextmenu { position: relative; -webkit-touch-callout: none; }\n  .fx-contextmenu:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); border-radius: var(--fx-radius-surface); }\n  .fx-contextmenu__target { position: relative; border-radius: var(--fx-radius-control); transition: background-color var(--fx-motion-fast) var(--fx-ease-standard); }\n  .fx-contextmenu__target:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: calc(var(--fx-border-width-focus) * -1); }\n  .fx-contextmenu__target[data-context-open] { background: var(--fx-bg-muted); }\n  .fx-contextmenu__target[data-context-open]::before { content: \"\"; position: absolute; inset-block: var(--fx-space-1); inset-inline-start: 0; inline-size: var(--fx-border-width-focus); border-radius: var(--fx-border-width-focus); background: var(--fx-border-color-strong); }\n  .fx-menu.fx-contextmenu__menu { position: fixed; inset: auto; inset-inline-start: var(--_x, 0); inset-block-start: var(--_y, 0); position-area: none; position-try-fallbacks: none; margin: 0; transform-origin: top left; }\n  .fx-contextmenu__hint { color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); }\n  @media (forced-colors: active) { .fx-contextmenu__target[data-context-open] { outline: var(--fx-border-width-focus) solid Highlight; } }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div class=\"fx-contextmenu\" data-fx-contextmenu data-menu=\"cm-mijoz\" aria-describedby=\"cm-hint\">\n  <p class=\"fx-contextmenu__hint\" id=\"cm-hint\">Qatorda öng tugma, uzoq bosiş yoki Shift+F10 — amallar menyusi.</p>\n  <ul style=\"list-style:none;margin:0;padding:0;display:grid;gap:var(--fx-space-1)\">\n    <li class=\"fx-contextmenu__target\" tabindex=\"0\" data-id=\"1\" style=\"display:flex;justify-content:space-between;gap:var(--fx-space-4);padding:var(--fx-space-2) var(--fx-space-3)\"><b>Aziz Karimov</b><span>Yangi ariza</span></li>\n    <li class=\"fx-contextmenu__target\" tabindex=\"0\" data-id=\"2\" style=\"display:flex;justify-content:space-between;gap:var(--fx-space-4);padding:var(--fx-space-2) var(--fx-space-3)\"><b>Shahnoza Olimova</b><span>Tölov kutilmoqda</span></li>\n    <li class=\"fx-contextmenu__target\" tabindex=\"0\" data-id=\"3\" style=\"display:flex;justify-content:space-between;gap:var(--fx-space-4);padding:var(--fx-space-2) var(--fx-space-3)\"><b>Bobur Rahimov</b><span>Şartnoma yuborildi</span></li>\n  </ul>\n</div>\n<div class=\"fx-menu\" id=\"cm-mijoz\" role=\"menu\" aria-label=\"Mijoz amallari\" popover data-fx-menu>\n  <button class=\"fx-menu__item\" role=\"menuitem\">Oçiş</button>\n  <button class=\"fx-menu__item\" role=\"menuitem\">Qönğiroq qiliş</button>\n  <button class=\"fx-menu__item\" role=\"menuitem\">Mas'ul tayinlaş</button>\n  <div class=\"fx-menu__sep\" role=\"separator\"></div>\n  <button class=\"fx-menu__item\" role=\"menuitem\" data-tone=\"danger\">Arxivlaş</button>\n</div>",
+    "dont": [
+      "Kontekst menyuni yagona yöl qilmang — öşa amallar körinadigan tugma yoki «…» menyusida ham bölsin.",
+      "Brauzer menyusi kerak böladigan joyda (matn maydoni, havola) işlatmang.",
+      "10 dan köp band bermang — guruhlab ajratgiç qöying yoki içki menyu."
+    ],
+    "a11y": "Hudud yoki nişon fokus oladi (tabindex=0); Shift+F10 va ContextMenu tugmasi menyuni fokusdagi nişon ostida oçadi; menyu APG «Menu» (fx-menu): fokus birinçi bandga, ↑ ↓ Home End, Esc yopadi va fokus nişonga qaytadi. Oçiq nişon data-context-open bilan belgilanadi (fon + çiziq).",
+    "qisqa": "Fayl, karta yoki jadval qatori ustida öng tugma bosilganda unga tegişli amallarni oçadi.",
+    "category": "overlay",
+    "layer": "compound",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Röyxat qatori, karta yoki fayl ustida tezkor amallar (oçiş, nusxa, arxivlaş) — tajribali foydalanuvçi uçun qisqa yöl."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Tugma bosilganda oçiladigan menyu",
+        "use": "menu"
+      },
+      {
+        "text": "Tanlangan bir neçta qatorga amallar",
+        "use": "bulkbar"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-contextmenu",
+        "required": true
+      },
+      {
+        "part": "target",
+        "selector": ".fx-contextmenu__target"
+      },
+      {
+        "part": "menu",
+        "selector": ".fx-contextmenu__menu",
+        "required": true
+      },
+      {
+        "part": "hint",
+        "selector": ".fx-contextmenu__hint"
+      }
+    ],
+    "options": {},
+    "states": [
+      {
+        "name": "open-target",
+        "trigger": "attribute",
+        "selector": ".fx-contextmenu__target[data-context-open]"
+      }
+    ],
+    "accessibility": {
+      "apg": "menu-button",
+      "role": "menu",
+      "keyboard": [
+        {
+          "keys": "Shift+F10, ContextMenu",
+          "action": "Fokusdagi nişon uçun menyuni oçadi"
+        },
+        {
+          "keys": "↑ ↓, Home, End",
+          "action": "Menyu bandlari (fx-menu)"
+        },
+        {
+          "keys": "Enter / Boʻsh joy",
+          "action": "Amalni bajaradi va yopadi"
+        },
+        {
+          "keys": "Esc",
+          "action": "Yopadi, fokus nişonga qaytadi"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-muted",
+      "--fx-border-color-focus",
+      "--fx-border-color-strong",
+      "--fx-border-width-focus",
+      "--fx-ease-standard",
+      "--fx-font-size-xs",
+      "--fx-motion-fast",
+      "--fx-radius-control",
+      "--fx-radius-surface",
+      "--fx-space-1",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.28.0",
+    "updated": "0.28.0",
+    "changes": [
+      {
+        "version": "0.28.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "new",
+            "text": "Kontekst menyu: öng tugma, uzoq bosiş, Shift+F10"
+          }
+        ]
+      }
+    ]
+  }
+}

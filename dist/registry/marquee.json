@@ -1,0 +1,156 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "marquee",
+  "type": "registry:style",
+  "title": "Yugurik qator (marquee)",
+  "description": "Logolar, fikrlar yoki teglar çeksiz suriladigan qator (4.71). Tasma bir marta nusxalanadi (nusxa ekran öquvçidan yaşirin), tezlik uzunlikdan hisoblanadi — har ekranda bir xil (data-speed, px/soniya, standart 40). Hover yoki klaviatura fokusi kelganda töxtaydi, ekrandan çiqsa pauza. Ikki çetda yumşoq söniş. Vertikal variant — fikrlar ustuni uçun; data-direction=\"reverse\" — teskari yönaliş (ikki qatorli «qarama-qarşi» bezak). JS bölmasa yoki harakat kamaytirilsa — oddiy gorizontal scroll.",
+  "files": [
+    {
+      "path": "foxui/marquee.css",
+      "type": "registry:file",
+      "target": "foxui/marquee.css",
+      "content": "@layer fx.components {\n  \n  .fx-marquee {\n    --_gap: var(--fx-space-8);\n    --_dur: calc(var(--fx-duration-pulse) * 20);\n    --_fade: calc(var(--fx-space-12) * 1.5);\n    position: relative;\n    display: flex;\n    overflow-x: auto;\n    scrollbar-width: none;\n    mask: linear-gradient(to right, transparent, black var(--_fade), black calc(100% - var(--_fade)), transparent);\n  }\n  .fx-marquee::-webkit-scrollbar { display: none; }\n  .fx-marquee__track {\n    display: flex;\n    flex: none;\n    align-items: center;\n    gap: var(--_gap);\n    min-inline-size: max-content;\n    margin: 0;\n    padding: 0 var(--_gap) 0 0;\n    list-style: none;\n  }\n  .fx-marquee__track > * { flex: none; }\n  .fx-marquee[data-fx-ready~=\"marquee\"] { overflow: hidden; }\n  .fx-marquee[data-fx-ready~=\"marquee\"] .fx-marquee__track { animation: fx-marquee-x var(--_dur) linear infinite; }\n  .fx-marquee[data-direction=\"reverse\"] .fx-marquee__track { animation-direction: reverse; }\n  .fx-marquee:is(:hover, :focus-within, [data-paused], [data-stopped]) .fx-marquee__track { animation-play-state: paused; }\n  .fx-marquee[data-pause=\"none\"]:not([data-paused], [data-stopped]) .fx-marquee__track { animation-play-state: running; }\n  .fx-marquee[data-gap=\"sm\"] { --_gap: var(--fx-space-4); }\n  .fx-marquee[data-gap=\"lg\"] { --_gap: var(--fx-space-12); }\n  @keyframes fx-marquee-x { to { translate: -100% 0; } }\n  \n  .fx-marquee[data-orientation=\"vertical\"] {\n    --fx-marquee-height: calc(var(--fx-space-12) * 10);\n    flex-direction: column;\n    block-size: var(--fx-marquee-height);\n    overflow: hidden auto;\n    mask: linear-gradient(to bottom, transparent, black var(--_fade), black calc(100% - var(--_fade)), transparent);\n  }\n  .fx-marquee[data-orientation=\"vertical\"] .fx-marquee__track { flex-direction: column; align-items: stretch; min-inline-size: 0; padding: 0 0 var(--_gap); }\n  .fx-marquee[data-orientation=\"vertical\"][data-fx-ready~=\"marquee\"] .fx-marquee__track { animation-name: fx-marquee-y; }\n  @keyframes fx-marquee-y { to { translate: 0 -100%; } }\n  \n  .fx-marquee:dir(rtl) .fx-marquee__track { animation-direction: reverse; }\n  .fx-marquee[data-direction=\"reverse\"]:dir(rtl) .fx-marquee__track { animation-direction: normal; }\n  \n  .fx-marquee__toggle[aria-pressed=\"true\"] { color: var(--fx-text-primary); }\n  \n  [data-fx-motion=\"none\"] .fx-marquee .fx-marquee__track[data-clone] { display: none; }\n  [data-fx-motion=\"none\"] .fx-marquee[data-fx-ready~=\"marquee\"] { overflow-x: auto; }\n  [data-fx-motion=\"none\"] .fx-marquee[data-fx-ready] .fx-marquee__track { animation: none; }\n  @media (prefers-reduced-motion: reduce) {\n    .fx-marquee[data-fx-ready~=\"marquee\"] { overflow-x: auto; }\n    .fx-marquee[data-orientation=\"vertical\"][data-fx-ready~=\"marquee\"] { overflow-y: auto; }\n    .fx-marquee[data-fx-ready] .fx-marquee__track { animation: none; }\n    .fx-marquee .fx-marquee__track[data-clone], .fx-marquee__toggle { display: none; }\n  }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div class=\"fx-marquee\" data-fx-marquee id=\"mq-logo\" aria-label=\"Bizga işongan jamoalar\" role=\"region\">\n  <ul class=\"fx-marquee__track\">\n    <li><strong style=\"font-size:var(--fx-font-size-lg)\">Çorsu Market</strong></li>\n    <li><strong style=\"font-size:var(--fx-font-size-lg)\">Navbahor Soft</strong></li>\n    <li><strong style=\"font-size:var(--fx-font-size-lg)\">Ipak Yöli Lab</strong></li>\n    <li><strong style=\"font-size:var(--fx-font-size-lg)\">Registon Media</strong></li>\n    <li><strong style=\"font-size:var(--fx-font-size-lg)\">Tashkent Digital</strong></li>\n    <li><strong style=\"font-size:var(--fx-font-size-lg)\">Samarqand Travel</strong></li>\n  </ul>\n</div>\n<div class=\"fx-marquee\" data-fx-marquee data-direction=\"reverse\" data-gap=\"sm\" data-speed=\"30\" style=\"margin-block-start:var(--fx-space-4)\">\n  <ul class=\"fx-marquee__track\">\n    <li><span class=\"fx-badge\" data-color=\"purple\" data-size=\"lg\">Tugma</span></li>\n    <li><span class=\"fx-badge\" data-color=\"blue\" data-size=\"lg\">Jadval</span></li>\n    <li><span class=\"fx-badge\" data-color=\"green\" data-size=\"lg\">Kalendar</span></li>\n    <li><span class=\"fx-badge\" data-color=\"pink\" data-size=\"lg\">Grafik</span></li>\n    <li><span class=\"fx-badge\" data-color=\"yellow\" data-size=\"lg\">Forma</span></li>\n    <li><span class=\"fx-badge\" data-color=\"coral\" data-size=\"lg\">Dialog</span></li>\n  </ul>\n</div>\n<button class=\"fx-btn fx-marquee__toggle\" data-variant=\"ghost\" data-size=\"sm\" type=\"button\" aria-controls=\"mq-logo\" aria-pressed=\"false\" style=\"margin-block-start:var(--fx-space-2)\">Harakatni töxtatiş</button>",
+    "dont": [
+      "Muhim ma'lumotni (narx, şart) yugurik qatorga qöymang — öquvçi uşlab ololmaydi.",
+      "Bitta sahifada ikkitadan ortiq yugurik qator qöymang.",
+      "Bosiladigan havolalarni juda tez qatorga qöymang — hover'da töxtaydi, lekin data-speed past bölsin."
+    ],
+    "a11y": "Nusxa tasma aria-hidden va inert — ekran öquvçi har bandni bir marta öqiydi, Tab nusxaga kirmaydi. Hover va :focus-within'da töxtaydi; 5 soniyadan uzoq harakat uçun pauza tugmasi (.fx-marquee__toggle, aria-controls + aria-pressed) — WCAG 2.2.2. prefers-reduced-motion va data-fx-motion=\"none\"da harakat yöq, oddiy scroll.",
+    "qisqa": "Logolar yoki fikrlarni yuruvçi tasmada körsatadi. Kursor ustiga kelganda tasma töxtaydi.",
+    "category": "display",
+    "layer": "molecule",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Mijoz logolari, integratsiyalar yoki komponentlar röyxati — «köp» ekanini his ettiriş.",
+      "Fikrlar ustuni (vertikal) — landing pastida ijtimoiy isbot."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Foydalanuvçi boşqaradigan slaydlar",
+        "use": "carousel"
+      },
+      {
+        "text": "Logolarni harakatsiz körsatiş",
+        "use": "logos"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-marquee",
+        "required": true
+      },
+      {
+        "part": "track",
+        "selector": ".fx-marquee__track",
+        "required": true
+      },
+      {
+        "part": "toggle (pauza tugmasi)",
+        "selector": ".fx-marquee__toggle"
+      }
+    ],
+    "options": {
+      "orientation": {
+        "attr": "data-orientation",
+        "default": "horizontal",
+        "values": [
+          {
+            "value": "vertical",
+            "note": "ustun; balandlik --fx-marquee-height"
+          }
+        ]
+      },
+      "direction": {
+        "attr": "data-direction",
+        "default": "normal",
+        "values": [
+          {
+            "value": "reverse",
+            "note": "teskari yönaliş"
+          }
+        ]
+      },
+      "gap": {
+        "attr": "data-gap",
+        "default": "md",
+        "values": [
+          {
+            "value": "sm"
+          },
+          {
+            "value": "lg"
+          }
+        ]
+      },
+      "pause": {
+        "attr": "data-pause",
+        "default": "hover",
+        "values": [
+          {
+            "value": "none",
+            "note": "hover'da ham töxtamaydi (faqat bezak qatori)"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "paused (ekrandan taşqarida)",
+        "trigger": "attribute",
+        "selector": "[data-paused]"
+      },
+      {
+        "name": "stopped (tugma bilan)",
+        "trigger": "attribute",
+        "selector": "[data-stopped]"
+      },
+      {
+        "name": "hover",
+        "trigger": "interaction",
+        "selector": ":hover"
+      }
+    ],
+    "accessibility": {
+      "role": "region",
+      "keyboard": [
+        {
+          "keys": "Tab",
+          "action": "Qator içidagi havolaga fokus — harakat töxtaydi"
+        },
+        {
+          "keys": "Enter, Space",
+          "action": "Pauza tugmasi harakatni töxtatadi / davom ettiradi"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-duration-pulse",
+      "--fx-marquee-height",
+      "--fx-space-12",
+      "--fx-space-4",
+      "--fx-space-8",
+      "--fx-text-primary"
+    ],
+    "since": "0.28.0",
+    "updated": "0.28.0",
+    "changes": [
+      {
+        "version": "0.28.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "new",
+            "text": "Yugurik qator: gorizontal va vertikal, hover'da pauza, töxtatiş tugmasi"
+          }
+        ]
+      }
+    ]
+  }
+}

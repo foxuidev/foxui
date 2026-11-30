@@ -1,0 +1,103 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "mention",
+  "type": "registry:style",
+  "title": "Mention",
+  "description": "Matn maydonida «@» yozilsa odamlar röyxati oçiladi: yozgan sari filtrlanadi; ↑ ↓ va Enter/Tab «@nom» ni joylaydi, Esc yopadi. Izoh, topşiriq, xabar maydonlari uçun.",
+  "files": [
+    {
+      "path": "foxui/mention.css",
+      "type": "registry:file",
+      "target": "foxui/mention.css",
+      "content": "@layer fx.components {\n  \n  .fx-mention { position: relative; display: block; }\n  .fx-mention__popup { position: absolute; inset-inline: 0; inset-block-start: calc(100% + var(--fx-space-1)); z-index: 20; max-block-size: calc(var(--fx-control-h-sm) * 6); overflow: auto; border: var(--fx-border-width-default) solid var(--fx-border-color-surface); border-radius: var(--fx-radius-overlay); background: var(--fx-bg-surface); box-shadow: var(--fx-shadow-lg); }\n  .fx-mention__popup[hidden] { display: none; }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<label class=\"fx-field\" for=\"mn\"><span class=\"fx-label\">Izoh</span></label>\n<div class=\"fx-mention\" data-fx-mention>\n  <textarea class=\"fx-textarea\" id=\"mn\" role=\"combobox\" aria-expanded=\"false\" aria-controls=\"mn-list\" aria-autocomplete=\"list\" placeholder=\"Fikringiz… (@ bilan odamni eslang)\"></textarea>\n  <div class=\"fx-mention__popup\" hidden>\n    <ul class=\"fx-listbox\" role=\"listbox\" id=\"mn-list\" aria-label=\"Odamlar\">\n      <li class=\"fx-option fx-option--lg\" role=\"option\" id=\"mn1\" data-value=\"aziz\"><span class=\"fx-avatar\" data-size=\"sm\" data-color=\"yellow\" aria-hidden=\"true\">AK</span><span class=\"fx-option__body\">Aziz Karimov<span class=\"fx-option__desc\">Savdo menejeri</span></span></li>\n      <li class=\"fx-option fx-option--lg\" role=\"option\" id=\"mn2\" data-value=\"bobur\"><span class=\"fx-avatar\" data-size=\"sm\" data-color=\"green\" aria-hidden=\"true\">BT</span><span class=\"fx-option__body\">Bobur Toshmatov<span class=\"fx-option__desc\">Dasturçi</span></span></li>\n      <li class=\"fx-option fx-option--lg\" role=\"option\" id=\"mn3\" data-value=\"dilnoza\"><span class=\"fx-avatar\" data-size=\"sm\" data-color=\"pink\" aria-hidden=\"true\">DR</span><span class=\"fx-option__body\">Dilnoza Rahimova<span class=\"fx-option__desc\">Dizayner</span></span></li>\n      <li class=\"fx-listbox__empty\" hidden>Topilmadi</li>\n    </ul>\n  </div>\n</div>",
+    "dont": [
+      "Mention röyxatini @ işlatilmaydigan maydonda oçmang.",
+      "Röyxatsiz erkin @ matn bölsa — oddiy textarea."
+    ],
+    "a11y": "APG combobox: textarea role=\"combobox\", aria-expanded, aria-controls, aria-activedescendant; variantlar role=\"option\".",
+    "qisqa": "Xabar yoki izohda kimnidir eslatiş uçun ismini yozganingizda mos odamlarni taklif qiladi.",
+    "category": "input",
+    "layer": "compound",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Izoh yoki topşiriq matnida odamni eslaş (@)."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Odamni alohida maydonda tanlaş",
+        "use": "combobox"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-mention",
+        "required": true
+      },
+      {
+        "part": "popup",
+        "selector": ".fx-mention__popup",
+        "required": true
+      }
+    ],
+    "options": {},
+    "states": [
+      {
+        "name": "open",
+        "trigger": "attribute",
+        "selector": "[aria-expanded=\"true\"]"
+      }
+    ],
+    "accessibility": {
+      "apg": "combobox",
+      "role": "combobox",
+      "keyboard": [
+        {
+          "keys": "@ + harf",
+          "action": "Röyxatni oçadi va filtrlaydi"
+        },
+        {
+          "keys": "↑ ↓",
+          "action": "Variant"
+        },
+        {
+          "keys": "Enter, Tab",
+          "action": "Tanlaydi"
+        },
+        {
+          "keys": "Esc",
+          "action": "Yopadi"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-surface",
+      "--fx-border-color-surface",
+      "--fx-border-width-default",
+      "--fx-control-h-sm",
+      "--fx-radius-overlay",
+      "--fx-shadow-lg",
+      "--fx-space-1"
+    ],
+    "since": "0.23.0",
+    "updated": "0.23.0",
+    "changes": [
+      {
+        "version": "0.23.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "@eslatma textarea'da"
+          }
+        ]
+      }
+    ]
+  }
+}

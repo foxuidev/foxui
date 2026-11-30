@@ -1,0 +1,231 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "rating",
+  "type": "registry:style",
+  "title": "Reyting",
+  "description": "Yulduzli baho: bosiş yoki klaviatura (← → Home End), ixtiyoriy yarim qadam (data-step=\"0.5\"). Faqat öqiş variantida (data-readonly) rasm va matnli baho. Yulduz — maska, rang tokendan. Yurak va emoji (4.108): data-shape=\"heart\" — yulduz örniga yurak; data-shape=\"emoji\" — kayfiyat bahosi 5 ta yuz bilan (jahldor → xursand): töldirilmaydi, bittasi tanlanadi (kattaroq va rangli, qolganlari xira); aria-valuetext «4 / 5 — Yaxşi», yonidagi [data-fx-rating-word] da söz. 10 ballik forma maydoni (Kinopoisk kabi, 16.11): .fx-rating-field[data-scale=\"10\"] — bitta qator 1–10 raqam (.fx-rating-field__n, data-tone: ≥ 7 success, 5–6 neutral, < 5 error), tanlangani rangli; «Bahoni olib taşlaş» (.fx-rating-field__clear, '' radiosi) faqat baho bor bölsa körinadi. Shablonda — tahrir.mjs type: 'baho10'.",
+  "files": [
+    {
+      "path": "foxui/rating.css",
+      "type": "registry:file",
+      "target": "foxui/rating.css",
+      "content": "@layer fx.components {\n  \n  .fx-rating { --_s: var(--fx-size-icon-lg); --fx-rating-value: 0; position: relative; display: inline-block; inline-size: calc(var(--_s) * var(--_n, 5)); block-size: var(--_s); border-radius: var(--fx-radius-badge); cursor: pointer; vertical-align: middle; }\n  .fx-rating[data-readonly] { cursor: default; }\n  .fx-rating[data-size=\"sm\"] { --_s: var(--fx-size-icon-md); }\n  .fx-rating[data-size=\"lg\"] { --_s: calc(var(--fx-size-icon-lg) * 1.5); }\n  .fx-rating__stars, .fx-rating__fill { position: absolute; inset-block: 0; inset-inline-start: 0; background: var(--fx-bg-muted); mask: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3.2l2.6 5.6 6.1.7-4.5 4.2 1.2 6.1L12 16.7 6.6 19.8l1.2-6.1L3.3 9.5l6.1-.7z' fill='black' stroke='black' stroke-width='1.2' stroke-linejoin='round'/%3E%3C/svg%3E\") 0 0 / var(--_s) var(--_s) repeat-x; pointer-events: none; }\n  .fx-rating__stars { inline-size: 100%; }\n  .fx-rating__fill { inline-size: calc(var(--fx-rating-value) * 100%); background: var(--fx-fg-warning); transition: inline-size var(--fx-motion-fast) var(--fx-ease-standard); }\n  .fx-rating:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-default); }\n  .fx-rating[data-hover] .fx-rating__fill { transition: none; }\n  .fx-rating[aria-disabled=\"true\"] { opacity: 0.5; cursor: not-allowed; }\n  .fx-rating-text { margin-inline-start: var(--fx-space-2); color: var(--fx-text-secondary); font-size: var(--fx-font-size-sm); font-variant-numeric: tabular-nums; vertical-align: middle; }\n  \n  .fx-rating[data-shape=\"heart\"] :is(.fx-rating__stars, .fx-rating__fill) { mask-image: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 20.3l-1.3-1.2C5.9 14.8 3 12.1 3 8.8 3 6.1 5.1 4 7.7 4c1.6 0 3.2.8 4.3 2 1.1-1.2 2.7-2 4.3-2C18.9 4 21 6.1 21 8.8c0 3.3-2.9 6-7.7 10.3z'/%3E%3C/svg%3E\"); }\n  .fx-rating[data-shape=\"heart\"] .fx-rating__fill { background: var(--fx-fg-error); }\n  .fx-rating[data-shape=\"emoji\"] { --_s: calc(var(--fx-size-icon-lg) * 1.5); display: inline-flex; inline-size: auto; block-size: auto; gap: var(--fx-space-1); }\n  .fx-rating[data-shape=\"emoji\"] :is(.fx-rating__stars, .fx-rating__fill) { display: none; }\n  .fx-rating__face { inline-size: var(--_s); block-size: var(--_s); background: var(--fx-text-tertiary); mask: var(--_m) center / contain no-repeat; opacity: 0.55; pointer-events: none; transition: scale var(--fx-motion-fast) var(--fx-ease-spring), opacity var(--fx-motion-fast) var(--fx-ease-standard), background-color var(--fx-motion-fast) var(--fx-ease-standard); }\n  .fx-rating__face[data-v=\"1\"] { --_m: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='9.5' fill='none' stroke='black' stroke-width='1.8'/%3E%3Ccircle cx='8.8' cy='10' r='1.3'/%3E%3Ccircle cx='15.2' cy='10' r='1.3'/%3E%3Cpath d='M8 17.2q4-3.6 8 0' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'/%3E%3Cpath d='M7 7.5l3 1.2M17 7.5l-3 1.2' stroke='black' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E\"); --_c: var(--fx-fg-error); }\n  .fx-rating__face[data-v=\"2\"] { --_m: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='9.5' fill='none' stroke='black' stroke-width='1.8'/%3E%3Ccircle cx='8.8' cy='10' r='1.3'/%3E%3Ccircle cx='15.2' cy='10' r='1.3'/%3E%3Cpath d='M8.5 16.5q3.5-2.2 7 0' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E\"); --_c: var(--fx-fg-warning); }\n  .fx-rating__face[data-v=\"3\"] { --_m: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='9.5' fill='none' stroke='black' stroke-width='1.8'/%3E%3Ccircle cx='8.8' cy='10' r='1.3'/%3E%3Ccircle cx='15.2' cy='10' r='1.3'/%3E%3Cpath d='M8.5 15.5h7' stroke='black' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E\"); --_c: var(--fx-text-secondary); }\n  .fx-rating__face[data-v=\"4\"] { --_m: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='9.5' fill='none' stroke='black' stroke-width='1.8'/%3E%3Ccircle cx='8.8' cy='10' r='1.3'/%3E%3Ccircle cx='15.2' cy='10' r='1.3'/%3E%3Cpath d='M8.5 14.5q3.5 2.6 7 0' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E\"); --_c: var(--fx-fg-success); }\n  .fx-rating__face[data-v=\"5\"] { --_m: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='9.5' fill='none' stroke='black' stroke-width='1.8'/%3E%3Ccircle cx='8.8' cy='10' r='1.3'/%3E%3Ccircle cx='15.2' cy='10' r='1.3'/%3E%3Cpath d='M7.8 13.5q4.2 5 8.4 0z' stroke='black' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E\"); --_c: var(--fx-fg-success); }\n  .fx-rating__face[data-hover] { opacity: 0.9; background: var(--_c); }\n  .fx-rating__face[data-on] { opacity: 1; background: var(--_c); scale: 1.18; }\n  .fx-rating[data-shape=\"emoji\"][data-size=\"sm\"] { --_s: var(--fx-size-icon-lg); }\n  .fx-rating__word { min-inline-size: 9ch; }\n  \n  \n  .fx-score { font-size: var(--fx-font-size-lg); font-weight: var(--fx-font-weight-bold); font-variant-numeric: tabular-nums; line-height: 1; color: var(--fx-text-secondary); white-space: nowrap; }\n  .fx-score[data-tone=\"success\"] { color: var(--fx-fg-success); }\n  .fx-score[data-tone=\"error\"] { color: var(--fx-fg-error); }\n  .fx-score[data-empty] { color: var(--fx-text-tertiary); font-weight: var(--fx-font-weight-regular); }\n  .fx-rating-field { display: grid; gap: var(--fx-space-2); margin: 0; padding: 0; border: 0; min-inline-size: 0; }\n  .fx-rating-field:not([data-js]) > .fx-rating { display: none; }\n  .fx-rating-field[data-js] > .fx-rating-field__radios { display: none; }\n  .fx-rating-field__radios { display: flex; flex-wrap: wrap; gap: var(--fx-space-2); }\n  \n  .fx-rating-field__scale { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: var(--fx-space-1); max-inline-size: calc(var(--fx-control-h-lg) * 10 + var(--fx-space-1) * 9); }\n  .fx-rating-field__n { --_c: var(--fx-text-primary); --_bg: var(--fx-bg-muted); position: relative; display: grid; place-items: center; block-size: var(--fx-control-h-lg); border: var(--fx-border-width-focus) solid transparent; border-radius: var(--fx-radius-control); background: var(--fx-bg-muted); color: var(--fx-text-secondary); font-size: var(--fx-font-size-md); font-weight: var(--fx-font-weight-semibold); font-variant-numeric: tabular-nums; cursor: pointer; user-select: none; transition: background-color var(--fx-motion-fast) var(--fx-ease-standard), color var(--fx-motion-fast) var(--fx-ease-standard), border-color var(--fx-motion-fast) var(--fx-ease-standard); }\n  .fx-rating-field__n[data-tone=\"success\"] { --_c: var(--fx-fg-success); --_bg: var(--fx-bg-success-subtle); }\n  .fx-rating-field__n[data-tone=\"error\"] { --_c: var(--fx-fg-error); --_bg: var(--fx-bg-error-subtle); }\n  :is(.fx-rating-field__n, .fx-rating-field__clear) > input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: inherit; }\n  .fx-rating-field__n:hover { background: var(--fx-bg-muted-hover); color: var(--_c); }\n  .fx-rating-field__n:has(> input:checked) { background: var(--_bg); color: var(--_c); border-color: currentColor; }\n  .fx-rating-field__n:has(> input:focus-visible), .fx-rating-field__clear:has(> input:focus-visible) { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-default); }\n  .fx-rating-field__clear { position: relative; justify-self: start; color: var(--fx-text-secondary); font-size: var(--fx-font-size-sm); text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; border-radius: var(--fx-radius-badge); }\n  .fx-rating-field__clear:hover { color: var(--fx-text-primary); }\n  .fx-rating-field:has(.fx-rating-field__clear > input:checked) .fx-rating-field__clear { display: none; }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div class=\"fx-field\"><span class=\"fx-label\" id=\"rt-l\">Xizmatni baholang</span>\n<div class=\"fx-rating\" data-fx-rating data-value=\"3\" aria-labelledby=\"rt-l\"><span class=\"fx-rating__stars\"></span><span class=\"fx-rating__fill\"></span></div></div>\n<div><div class=\"fx-rating\" data-fx-rating data-readonly data-step=\"0.5\" data-value=\"4.5\" data-size=\"sm\" aria-label=\"Örtaça baho\"><span class=\"fx-rating__stars\"></span><span class=\"fx-rating__fill\"></span></div><span class=\"fx-rating-text\">4,5 · 128 ta şarh</span></div>\n<div class=\"fx-rating\" data-fx-rating data-step=\"0.5\" data-value=\"2.5\" aria-label=\"Yarim qadamli baho\"><span class=\"fx-rating__stars\"></span><span class=\"fx-rating__fill\"></span></div>\n<!-- Yurak va emoji (4.108) -->\n<div class=\"fx-field\"><span class=\"fx-label\" id=\"rt-m\">Qabul sizga qanday yoqdi?</span>\n<div style=\"display:flex;align-items:center;gap:var(--fx-space-3)\"><div class=\"fx-rating\" id=\"rt-mood\" data-fx-rating data-shape=\"emoji\" data-value=\"4\" aria-labelledby=\"rt-m\"></div><span class=\"fx-rating-text fx-rating__word\" data-fx-rating-word=\"rt-mood\" aria-hidden=\"true\"></span></div></div>\n<div><div class=\"fx-rating\" data-fx-rating data-shape=\"heart\" data-value=\"3\" data-size=\"sm\" aria-label=\"Mahsulotga muhabbat\"><span class=\"fx-rating__stars\"></span><span class=\"fx-rating__fill\"></span></div></div>",
+    "dont": [
+      "Bahoni yolğiz yulduzga taşlab qöymang — yonida «4,5 / 5» matni yoki aria-label.",
+      "10 dan köp bahoda reyting emas — slider yoki son.",
+      "Emoji bahoni rang bilan yolğiz bildirmang — yuz şakli (oğiz) va «Yaxşi» sözi bor.",
+      "10 ballik bahoni 0,5 qadamli 20 ta chip qilib bermang — bitta qator 1–10 (Ustoz 16.11: «kinopoisk kabi sodda»)."
+    ],
+    "a11y": "Özgaruvçan: role=\"slider\", aria-valuenow/valuetext «3 / 5». Faqat öqiş: role=\"img\" + aria-label «Baho: 4,5 / 5».",
+    "qisqa": "Mahsulot yoki xizmatga yulduz yoki emoji bilan baho beriş va bahoni köriş uçun.",
+    "category": "input",
+    "layer": "molecule",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Mahsulot yoki xizmatga qisqa baho.",
+      "Şarhlar röyxatida örtaça baho (faqat öqiş)."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Aniq diapazon qiymati",
+        "use": "slider"
+      },
+      {
+        "text": "Ha/yöq qoniqiş",
+        "use": "segment"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-rating",
+        "required": true
+      },
+      {
+        "part": "stars",
+        "selector": ".fx-rating__stars",
+        "required": true
+      },
+      {
+        "part": "fill",
+        "selector": ".fx-rating__fill",
+        "required": true
+      },
+      {
+        "part": "text",
+        "selector": ".fx-rating-text"
+      },
+      {
+        "part": "face",
+        "selector": ".fx-rating__face"
+      },
+      {
+        "part": "word",
+        "selector": ".fx-rating__word"
+      },
+      {
+        "part": "field",
+        "selector": ".fx-rating-field"
+      },
+      {
+        "part": "radios",
+        "selector": ".fx-rating-field__radios"
+      },
+      {
+        "part": "scale",
+        "selector": ".fx-rating-field__scale"
+      },
+      {
+        "part": "number",
+        "selector": ".fx-rating-field__n"
+      },
+      {
+        "part": "clear",
+        "selector": ".fx-rating-field__clear"
+      }
+    ],
+    "options": {
+      "size": {
+        "attr": "data-size",
+        "default": "md",
+        "values": [
+          {
+            "value": "sm"
+          },
+          {
+            "value": "md"
+          },
+          {
+            "value": "lg"
+          }
+        ]
+      },
+      "shape": {
+        "attr": "data-shape",
+        "default": "star",
+        "values": [
+          {
+            "value": "star"
+          },
+          {
+            "value": "heart",
+            "note": "yurak"
+          },
+          {
+            "value": "emoji",
+            "note": "5 ta yuz, bittasi tanlanadi"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "readonly",
+        "trigger": "attribute",
+        "selector": "[data-readonly]"
+      },
+      {
+        "name": "focus",
+        "trigger": "interaction",
+        "selector": ":focus-visible"
+      },
+      {
+        "name": "disabled",
+        "trigger": "attribute",
+        "selector": "[aria-disabled=\"true\"]"
+      }
+    ],
+    "cssProperties": [
+      {
+        "name": "--fx-rating-value",
+        "type": "<number>",
+        "note": "Tölgan uluş 0…1; foxui.js yangilaydi"
+      }
+    ],
+    "accessibility": {
+      "apg": "slider",
+      "role": "slider",
+      "keyboard": [
+        {
+          "keys": "← → ↑ ↓",
+          "action": "Qadam (1 yoki 0,5)"
+        },
+        {
+          "keys": "Home, End",
+          "action": "0 / maksimum"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-error-subtle",
+      "--fx-bg-muted",
+      "--fx-bg-muted-hover",
+      "--fx-bg-success-subtle",
+      "--fx-border-color-focus",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-control-h-lg",
+      "--fx-ease-spring",
+      "--fx-ease-standard",
+      "--fx-fg-error",
+      "--fx-fg-success",
+      "--fx-fg-warning",
+      "--fx-font-size-lg",
+      "--fx-font-size-md",
+      "--fx-font-size-sm",
+      "--fx-font-weight-bold",
+      "--fx-font-weight-regular",
+      "--fx-font-weight-semibold",
+      "--fx-motion-fast",
+      "--fx-radius-badge",
+      "--fx-radius-control",
+      "--fx-size-icon-lg",
+      "--fx-size-icon-md",
+      "--fx-space-1",
+      "--fx-space-2",
+      "--fx-text-primary",
+      "--fx-text-secondary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.23.0",
+    "updated": "0.111.0",
+    "changes": [
+      {
+        "version": "0.111.0",
+        "date": "2026-10-30",
+        "items": [
+          {
+            "type": "new",
+            "text": "fx-rating forma maydoni: <fieldset class=\"fx-rating-field\"> — JS'siz 0–5 radio, JS bilan yulduzlar, tanlov radioga yoziladi (bitta name bilan yuboriladi), qayta bosilsa — 0 (baho yöq)."
+          }
+        ]
+      },
+      {
+        "version": "0.29.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Yurak va emoji (4.108): data-shape=\"heart\" va kayfiyat bahosi 5 ta yuz bilan (söz bilan: «Yaxşi»)."
+          }
+        ]
+      },
+      {
+        "version": "0.23.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Reyting: yulduzlar, yarim qadam"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pager",
+  "type": "registry:style",
+  "title": "Oldingi / keyingi",
+  "description": "Hujjat va maqola oxiridagi ikki katta havola (#88): oldingi (çapda) va keyingi (öngda) sahifa nomi bilan. Bittasi bölmasa ikkinçisi öz joyida qoladi. Raqamli sahifalaş uçun — pagination.",
+  "files": [
+    {
+      "path": "foxui/pager.css",
+      "type": "registry:file",
+      "target": "foxui/pager.css",
+      "content": "@layer fx.components {\n  \n  .fx-pager { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--fx-space-4); margin-block-start: var(--fx-space-10); }\n  .fx-pager__link { display: grid; gap: calc(var(--fx-space-1) / 2); min-inline-size: 0; padding: var(--fx-space-4); border: var(--fx-border-width-default) solid var(--fx-border-color-default); border-radius: var(--fx-radius-surface); color: var(--fx-text-primary); text-decoration: none; transition: border-color var(--fx-motion-fast) var(--fx-ease-standard), background-color var(--fx-motion-fast) var(--fx-ease-standard), scale var(--fx-motion-instant) var(--fx-ease-standard); }\n  .fx-pager__link[rel=\"next\"], .fx-pager__link[data-dir=\"next\"] { grid-column: 2; text-align: end; }\n  .fx-pager__link:hover { border-color: var(--fx-border-color-strong); background: var(--fx-bg-subtle); }\n  .fx-pager__link:active { scale: var(--fx-motion-press); }\n  .fx-pager__link:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); }\n  .fx-pager__label { color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); }\n  .fx-pager__title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--fx-font-size-md); font-weight: var(--fx-font-weight-medium); }\n  .fx-pager__link:hover .fx-pager__title { color: var(--fx-text-brand); }\n  @media (max-width: 599.98px) {\n    .fx-pager { grid-template-columns: minmax(0, 1fr); }\n    .fx-pager__link[rel=\"next\"], .fx-pager__link[data-dir=\"next\"] { grid-column: 1; }\n  }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<nav class=\"fx-pager\" aria-label=\"Sahifalar\">\n  <a class=\"fx-pager__link\" rel=\"prev\" href=\"#\"><span class=\"fx-pager__label\">Oldingi</span><span class=\"fx-pager__title\">Örnatiş</span></a>\n  <a class=\"fx-pager__link\" rel=\"next\" href=\"#\"><span class=\"fx-pager__label\">Keyingi</span><span class=\"fx-pager__title\">Mavzularni sozlaş</span></a>\n</nav>",
+    "dont": [
+      "Yorliqqa «1, 2, 3» yozmang — sahifa nomi; raqamlar uçun pagination.",
+      "Ikkita havolani bir-biriga öxşatmang — keyingisi öngda (rel=\"next\")."
+    ],
+    "a11y": "<nav aria-label>; havolalarda rel=\"prev\"/\"next\"; yorliq va nom bitta havola içida — ekran öquvçi ikkisini ham öqiydi.",
+    "qisqa": "Hujjat yoki maqola oxirida oldingi va keyingi sahifani nomi bilan körsatib, unga olib ötadi.",
+    "category": "navigation",
+    "layer": "molecule",
+    "implementation": "css",
+    "whenToUse": [
+      "Ketma-ket hujjat sahifalari, qöllanma qadamlari, maqolalar."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Röyxat sahifalari (1, 2, 3…)",
+        "use": "pagination"
+      },
+      {
+        "text": "Faqat ota sahifaga qaytiş",
+        "use": "back-link"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-pager",
+        "required": true
+      },
+      {
+        "part": "link",
+        "selector": ".fx-pager__link",
+        "required": true
+      },
+      {
+        "part": "label",
+        "selector": ".fx-pager__label"
+      },
+      {
+        "part": "title",
+        "selector": ".fx-pager__title"
+      }
+    ],
+    "options": {},
+    "states": [
+      {
+        "name": "hover",
+        "trigger": "interaction",
+        "selector": ":hover"
+      },
+      {
+        "name": "focus",
+        "trigger": "interaction",
+        "selector": ":focus-visible"
+      }
+    ],
+    "accessibility": {
+      "apg": "link",
+      "role": "navigation",
+      "keyboard": [
+        {
+          "keys": "Tab, Enter",
+          "action": "Sahifaga ötadi"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-subtle",
+      "--fx-border-color-default",
+      "--fx-border-color-focus",
+      "--fx-border-color-strong",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-ease-standard",
+      "--fx-font-size-md",
+      "--fx-font-size-xs",
+      "--fx-font-weight-medium",
+      "--fx-motion-fast",
+      "--fx-motion-instant",
+      "--fx-motion-press",
+      "--fx-radius-surface",
+      "--fx-space-1",
+      "--fx-space-10",
+      "--fx-space-4",
+      "--fx-text-brand",
+      "--fx-text-primary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.23.0",
+    "updated": "0.23.0",
+    "changes": [
+      {
+        "version": "0.23.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Oldingi/keyingi sahifa havolalari"
+          }
+        ]
+      }
+    ]
+  }
+}

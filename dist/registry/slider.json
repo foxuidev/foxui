@@ -1,0 +1,284 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "slider",
+  "type": "registry:style",
+  "title": "Slider",
+  "description": "Diapazondan qiymat tanlaş: native input type=\"range\", öz körinişi; tölgan qism brend rangida (foxui.js). Aniq qiymat kerak bölsa yonida son maydoni. Kengaytma: diapazon (ikki tutqiç, kesişmaydi), belgilar va yorliqlar (marks/ticks), tutqiç ustida qiymat pufagi. Tik variant (4.93) — ovoz, ekvalayzer, xarita zoom uçun; gistogrammali diapazon (4.95) — narx filtri ostida taqsimot ustunçalari, tanlangan oraliq yoritiladi. Markazdan (4.94): data-origin=\"center\" — töldiriş noldan (yoki data-zero) qiymatgaça çapga yoki öngga; nol joyida belgi; aria-valuetext va yonidagi <output> işora bilan («+20», «−15%»); ikki marta bosiş yoki Delete — boşlanğiç qiymatga. Odatiy qiymat belgisi: marks içida <li data-value=\"10\" data-typical>odatiy</li> — çiziq örniga brend rangidagi uçburçak va yozuv.",
+  "files": [
+    {
+      "path": "foxui/slider.css",
+      "type": "registry:file",
+      "target": "foxui/slider.css",
+      "content": "@layer fx.components {\n  \n  .fx-slider {\n    --fx-slider-value: 50%;\n    --_t: var(--fx-space-1);\n    --_k: var(--fx-size-checkbox);\n    appearance: none;\n    inline-size: 100%;\n    block-size: var(--fx-size-min-target);\n    margin: 0;\n    background: transparent;\n    cursor: pointer;\n  }\n  .fx-slider::-webkit-slider-runnable-track { block-size: var(--_t); border-radius: var(--_t); background: linear-gradient(to right, var(--fx-bg-brand-solid) var(--fx-slider-value), var(--fx-bg-muted) var(--fx-slider-value)); }\n  .fx-slider::-moz-range-track { block-size: var(--_t); border-radius: var(--_t); background: var(--fx-bg-muted); }\n  .fx-slider::-moz-range-progress { block-size: var(--_t); border-radius: var(--_t); background: var(--fx-bg-brand-solid); }\n  .fx-slider::-webkit-slider-thumb { appearance: none; inline-size: var(--_k); block-size: var(--_k); margin-block-start: calc((var(--_t) - var(--_k)) / 2); border: var(--fx-border-width-focus) solid var(--fx-bg-brand-solid); border-radius: var(--fx-radius-circle); background: var(--fx-bg-surface); box-shadow: var(--fx-shadow-sm); }\n  .fx-slider::-moz-range-thumb { inline-size: var(--_k); block-size: var(--_k); box-sizing: border-box; border: var(--fx-border-width-focus) solid var(--fx-bg-brand-solid); border-radius: var(--fx-radius-circle); background: var(--fx-bg-surface); }\n  .fx-slider:focus-visible { outline: none; }\n  .fx-slider:focus-visible::-webkit-slider-thumb { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); }\n  .fx-slider:focus-visible::-moz-range-thumb { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); }\n  .fx-slider:disabled { cursor: not-allowed; opacity: 0.5; }\n\n  \n  .fx-slider-range { --_k: var(--fx-size-checkbox); --_t: var(--fx-space-1); position: relative; block-size: var(--fx-size-min-target); inline-size: 100%; min-inline-size: calc(var(--fx-space-12) * 4);  --fx-range-lo: 0; --fx-range-hi: 0.5; }\n  .fx-slider-range:has(.fx-slider-range__marks) { margin-block-end: var(--fx-space-8); }\n  .fx-slider-range:has(.fx-slider-range__bubble) { margin-block-start: var(--fx-space-8); }\n  .fx-slider-range__rail { position: absolute; inset-inline: 0; inset-block-start: 50%; block-size: var(--_t); translate: 0 -50%; border-radius: var(--_t); background: var(--fx-bg-muted); pointer-events: none; }\n  .fx-slider-range__fill { position: absolute; inset-block: 0; inset-inline-start: calc(var(--fx-range-lo) * (100% - var(--_k)) + var(--_k) / 2); inset-inline-end: calc((1 - var(--fx-range-hi)) * (100% - var(--_k)) + var(--_k) / 2); border-radius: var(--_t); background: var(--fx-bg-brand-solid); }\n  .fx-slider-range .fx-slider { position: absolute; inset: 0; pointer-events: none; z-index: 1; }\n  .fx-slider-range .fx-slider[data-top] { z-index: 2; }\n  .fx-slider-range .fx-slider::-webkit-slider-runnable-track { background: transparent; }\n  .fx-slider-range .fx-slider::-moz-range-track, .fx-slider-range .fx-slider::-moz-range-progress { background: transparent; }\n  .fx-slider-range .fx-slider::-webkit-slider-thumb { pointer-events: auto; cursor: grab; }\n  .fx-slider-range .fx-slider::-moz-range-thumb { pointer-events: auto; cursor: grab; }\n  .fx-slider-range .fx-slider:active::-webkit-slider-thumb { cursor: grabbing; scale: var(--fx-motion-scale-press); }\n  \n  .fx-slider-range__marks { position: absolute; inset-inline: 0; inset-block-start: calc(50% + var(--_k) / 2 + var(--fx-space-1)); margin: 0; padding: 0; list-style: none; pointer-events: none; }\n  .fx-slider-range__marks > li { position: absolute; inset-inline-start: calc(var(--p, 0) * (100% - var(--_k)) + var(--_k) / 2); translate: -50% 0; display: grid; justify-items: center; gap: var(--fx-space-1); color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); font-variant-numeric: tabular-nums; white-space: nowrap; }\n  .fx-slider-range__marks > li::before { content: \"\"; inline-size: var(--fx-border-width-default); block-size: var(--fx-space-2); background: var(--fx-border-color-strong); }\n  .fx-slider-range__marks > li[data-in]::before { background: var(--fx-bg-brand-solid); }\n  \n  .fx-slider-range__marks > li[data-typical] { z-index: 1; color: var(--fx-text-brand); font-weight: var(--fx-font-weight-medium); }\n  .fx-slider-range__marks > li[data-typical]::before { inline-size: var(--fx-space-3); block-size: var(--fx-space-2); background: currentColor; mask: center / contain no-repeat url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M6 0 12 8H0Z' fill='black'/%3E%3C/svg%3E\"); }\n  \n  .fx-slider-range__bubble { position: absolute; inset-block-end: calc(50% + var(--_k) / 2 + var(--fx-space-1)); inset-inline-start: calc(var(--p, 0) * (100% - var(--_k)) + var(--_k) / 2); translate: -50% 0; padding: calc(var(--fx-space-1) / 2) var(--fx-space-2); border-radius: var(--fx-radius-badge); background: var(--fx-text-primary); color: var(--fx-bg-page); font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-medium); font-variant-numeric: tabular-nums; white-space: nowrap; pointer-events: none; transition: opacity var(--fx-motion-fast) var(--fx-ease-standard); }\n  .fx-slider-range[data-bubble=\"focus\"] .fx-slider-range__bubble { opacity: 0; }\n  .fx-slider-range[data-bubble=\"focus\"]:is(:hover, :focus-within) .fx-slider-range__bubble { opacity: 1; }\n  .fx-slider-range[data-bubble=\"always\"] .fx-slider-range__bubble { opacity: 1; }\n  .fx-slider-range[data-disabled] { opacity: 0.5; }\n\n  \n  .fx-slider[data-orientation=\"vertical\"] { writing-mode: vertical-lr; direction: rtl; inline-size: calc(var(--fx-space-12) * 3); block-size: var(--fx-size-min-target); } \n  .fx-slider[data-orientation=\"vertical\"]::-webkit-slider-runnable-track { background: linear-gradient(to top, var(--fx-bg-brand-solid) var(--fx-slider-value), var(--fx-bg-muted) var(--fx-slider-value)); }\n  .fx-slider-stack { display: inline-flex; align-items: end; gap: var(--fx-space-4); }\n  .fx-slider-stack__item { display: grid; justify-items: center; gap: var(--fx-space-1); color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); font-variant-numeric: tabular-nums; }\n  .fx-slider-stack__item > output { color: var(--fx-text-primary); font-weight: var(--fx-font-weight-medium); }\n  \n  .fx-slider-range[data-histogram] { margin-block-start: calc(var(--fx-space-12) + var(--fx-space-2)); }\n  .fx-slider-range__histogram { position: absolute; inset-inline: calc(var(--_k) / 2); inset-block-end: calc(50% + var(--_t)); block-size: var(--fx-space-12); display: flex; align-items: flex-end; gap: calc(var(--fx-space-1) / 2); pointer-events: none; }\n  .fx-slider-range__histogram > i { flex: 1; block-size: calc(var(--h, 0) * 100%); min-block-size: calc(var(--fx-space-1) / 2); border-start-start-radius: var(--fx-radius-badge); border-start-end-radius: var(--fx-radius-badge); background: var(--fx-viz-track); transition: background-color var(--fx-motion-fast) var(--fx-ease-standard); }\n  .fx-slider-range__histogram > i[data-in] { background: var(--fx-viz-brand); }\n  \n  .fx-slider[data-origin=\"center\"] { --fx-slider-lo: 50%; --fx-slider-hi: 50%; --fx-slider-zero: 50%; }\n  .fx-slider[data-origin=\"center\"]::-webkit-slider-runnable-track { background:\n    linear-gradient(to right, transparent calc(var(--fx-slider-zero) - var(--fx-border-width-default)), var(--fx-border-color-strong) 0 calc(var(--fx-slider-zero) + var(--fx-border-width-default)), transparent 0),\n    linear-gradient(to right, var(--fx-bg-muted) var(--fx-slider-lo), var(--fx-bg-brand-solid) var(--fx-slider-lo) var(--fx-slider-hi), var(--fx-bg-muted) var(--fx-slider-hi)); }\n  .fx-slider[data-origin=\"center\"]::-moz-range-track { background: linear-gradient(to right, var(--fx-bg-muted) var(--fx-slider-lo), var(--fx-bg-brand-solid) var(--fx-slider-lo) var(--fx-slider-hi), var(--fx-bg-muted) var(--fx-slider-hi)); }\n  .fx-slider[data-origin=\"center\"]::-moz-range-progress { background: transparent; }\n  .fx-slider-center { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--fx-space-3); }\n  .fx-slider-center > output { min-inline-size: 4ch; color: var(--fx-text-primary); font-size: var(--fx-font-size-sm); font-weight: var(--fx-font-weight-medium); font-variant-numeric: tabular-nums; text-align: end; }\n  .fx-slider-center__scale { grid-column: 1; display: flex; justify-content: space-between; color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); font-variant-numeric: tabular-nums; }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<label class=\"fx-field\">\n  <span class=\"fx-label\">Kunlik çegara: <output>40</output> $</span>\n  <input class=\"fx-slider\" type=\"range\" min=\"0\" max=\"100\" value=\"40\" data-fx-slider oninput=\"this.previousElementSibling.querySelector('output').value=this.value\">\n</label>\n<div class=\"fx-field\"><span class=\"fx-label\" id=\"rg-l\">Narx oraliği</span>\n<div class=\"fx-slider-range\" data-fx-slider data-bubble=\"always\" data-unit=\"söm\" role=\"group\" aria-labelledby=\"rg-l\">\n  <div class=\"fx-slider-range__rail\" aria-hidden=\"true\"><span class=\"fx-slider-range__fill\"></span></div>\n  <input class=\"fx-slider\" type=\"range\" min=\"0\" max=\"1000000\" step=\"50000\" value=\"200000\" aria-label=\"Eng kam narx\">\n  <input class=\"fx-slider\" type=\"range\" min=\"0\" max=\"1000000\" step=\"50000\" value=\"700000\" aria-label=\"Eng köp narx\">\n  <ol class=\"fx-slider-range__marks\" aria-hidden=\"true\"><li data-value=\"0\">0</li><li data-value=\"500000\">500 000</li><li data-value=\"1000000\">1 mln</li></ol>\n</div></div>\n<div class=\"fx-field\"><span class=\"fx-label\" id=\"tk-l\">Baho</span>\n<div class=\"fx-slider-range\" data-fx-slider data-bubble=\"focus\" data-ticks role=\"group\" aria-labelledby=\"tk-l\">\n  <div class=\"fx-slider-range__rail\" aria-hidden=\"true\"><span class=\"fx-slider-range__fill\"></span></div>\n  <input class=\"fx-slider\" type=\"range\" min=\"0\" max=\"10\" step=\"1\" value=\"6\" aria-label=\"Baho\">\n</div></div>\n<div class=\"fx-field\"><span class=\"fx-label\" id=\"eq-l\">Ekvalayzer, dB</span>\n<div class=\"fx-slider-stack\" role=\"group\" aria-labelledby=\"eq-l\"><label class=\"fx-slider-stack__item\"><output>4</output><input class=\"fx-slider\" type=\"range\" data-orientation=\"vertical\" min=\"-12\" max=\"12\" value=\"4\" data-fx-slider aria-label=\"60 Gs\" oninput=\"this.previousElementSibling.value=this.value\">60</label><label class=\"fx-slider-stack__item\"><output>2</output><input class=\"fx-slider\" type=\"range\" data-orientation=\"vertical\" min=\"-12\" max=\"12\" value=\"2\" data-fx-slider aria-label=\"250 Gs\" oninput=\"this.previousElementSibling.value=this.value\">250</label><label class=\"fx-slider-stack__item\"><output>0</output><input class=\"fx-slider\" type=\"range\" data-orientation=\"vertical\" min=\"-12\" max=\"12\" value=\"0\" data-fx-slider aria-label=\"1k Gs\" oninput=\"this.previousElementSibling.value=this.value\">1k</label><label class=\"fx-slider-stack__item\"><output>-3</output><input class=\"fx-slider\" type=\"range\" data-orientation=\"vertical\" min=\"-12\" max=\"12\" value=\"-3\" data-fx-slider aria-label=\"4k Gs\" oninput=\"this.previousElementSibling.value=this.value\">4k</label><label class=\"fx-slider-stack__item\"><output>5</output><input class=\"fx-slider\" type=\"range\" data-orientation=\"vertical\" min=\"-12\" max=\"12\" value=\"5\" data-fx-slider aria-label=\"16k Gs\" oninput=\"this.previousElementSibling.value=this.value\">16k</label></div></div>\n<div class=\"fx-field\"><span class=\"fx-label\" id=\"hg-l\">Kvartira narxi, mln söm</span>\n<div class=\"fx-slider-range\" data-fx-slider data-bubble=\"focus\" data-unit=\"mln\" data-histogram=\"2,4,7,11,16,22,25,21,18,15,12,9,8,6,5,4,3,3,2,1\" role=\"group\" aria-labelledby=\"hg-l\">\n  <div class=\"fx-slider-range__rail\" aria-hidden=\"true\"><span class=\"fx-slider-range__fill\"></span></div>\n  <input class=\"fx-slider\" type=\"range\" min=\"300\" max=\"2300\" step=\"50\" value=\"650\" aria-label=\"Eng kam narx\">\n  <input class=\"fx-slider\" type=\"range\" min=\"300\" max=\"2300\" step=\"50\" value=\"1300\" aria-label=\"Eng köp narx\">\n  <ol class=\"fx-slider-range__marks\" aria-hidden=\"true\"><li data-value=\"300\">300</li><li data-value=\"1300\">1 300</li><li data-value=\"2300\">2 300+</li></ol>\n</div></div>\n<!-- Markazdan (4.94): manfiy ↔ musbat -->\n<div class=\"fx-field\" style=\"max-inline-size:24rem\"><label class=\"fx-label\" for=\"sl-c1\">Rasm yorqinligi</label>\n<div class=\"fx-slider-center\"><input class=\"fx-slider\" id=\"sl-c1\" type=\"range\" min=\"-50\" max=\"50\" step=\"1\" value=\"20\" data-origin=\"center\" data-fx-slider><output for=\"sl-c1\"></output>\n<div class=\"fx-slider-center__scale\" aria-hidden=\"true\"><span>−50</span><span>0</span><span>+50</span></div></div></div>\n<div class=\"fx-field\" style=\"max-inline-size:24rem\"><label class=\"fx-label\" for=\"sl-c2\">Narxga tuzatiş (çegirma ↔ ustama)</label>\n<div class=\"fx-slider-center\"><input class=\"fx-slider\" id=\"sl-c2\" type=\"range\" min=\"-30\" max=\"30\" step=\"5\" value=\"-15\" data-origin=\"center\" data-unit=\"%\" data-fx-slider><output for=\"sl-c2\"></output></div></div>",
+    "dont": [
+      "Aniq raqam (narx, telefon) uçun slider qilmang — son maydoni.",
+      "Ikki tutqiçli diapazonda tutqiçlarning yorliği (aria-label) alohida bölsin — «Eng kam», «Eng köp».",
+      "Gistogrammani yagona ma'lumot manbai qilmang — u bezak (aria-hidden); aniq son tutqiç pufagida va matnda bölsin."
+    ],
+    "a11y": "Native range — ← → ↑ ↓ Home End PageUp/PageDown brauzerda; yorliq va joriy qiymat matnda.",
+    "qisqa": "Ovoz, narx yoki boşqa qiymatni ma'lum oraliqda tutqiçni surib tanlaşga imkon beradi.",
+    "category": "input",
+    "layer": "molecule",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Taxminiy qiymat diapazonda (ovoz, çegara, foiz).",
+      "Oraliq (narx, sana kunlari) — ikki tutqiçli diapazon."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Aniq raqam",
+        "use": "number"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-slider",
+        "required": true
+      },
+      {
+        "part": "range",
+        "selector": ".fx-slider-range"
+      },
+      {
+        "part": "rail",
+        "selector": ".fx-slider-range__rail"
+      },
+      {
+        "part": "fill",
+        "selector": ".fx-slider-range__fill"
+      },
+      {
+        "part": "marks",
+        "selector": ".fx-slider-range__marks"
+      },
+      {
+        "part": "bubble",
+        "selector": ".fx-slider-range__bubble"
+      },
+      {
+        "part": "histogram",
+        "selector": ".fx-slider-range__histogram"
+      },
+      {
+        "part": "stack",
+        "selector": ".fx-slider-stack"
+      },
+      {
+        "part": "stack-item",
+        "selector": ".fx-slider-stack__item"
+      },
+      {
+        "part": "center-wrap",
+        "selector": ".fx-slider-center"
+      },
+      {
+        "part": "center-scale",
+        "selector": ".fx-slider-center__scale"
+      }
+    ],
+    "options": {
+      "bubble": {
+        "attr": "data-bubble",
+        "default": "off",
+        "selector": ".fx-slider-range",
+        "values": [
+          {
+            "value": "off"
+          },
+          {
+            "value": "always",
+            "note": "Pufak doim körinadi"
+          },
+          {
+            "value": "focus",
+            "note": "Hover/fokusda"
+          }
+        ]
+      },
+      "orientation": {
+        "attr": "data-orientation",
+        "default": "horizontal",
+        "selector": ".fx-slider",
+        "values": [
+          {
+            "value": "horizontal"
+          },
+          {
+            "value": "vertical",
+            "note": "Tik; ↑ oşiradi. Bir neçtasi yonma-yon — .fx-slider-stack"
+          }
+        ]
+      },
+      "histogram": {
+        "attr": "data-histogram",
+        "default": null,
+        "values": [
+          {
+            "value": "3,8,12,…",
+            "note": "Ustunçalar balandligi (vergul bilan), xulq çizadi",
+            "selector": ".fx-slider-range[data-histogram]"
+          }
+        ]
+      },
+      "origin": {
+        "attr": "data-origin",
+        "default": "start",
+        "values": [
+          {
+            "value": "start"
+          },
+          {
+            "value": "center",
+            "note": "manfiy ↔ musbat, töldiriş noldan"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "focus",
+        "trigger": "interaction",
+        "selector": ":focus-visible"
+      },
+      {
+        "name": "disabled",
+        "trigger": "attribute",
+        "selector": ":disabled"
+      },
+      {
+        "name": "disabled-range",
+        "trigger": "attribute",
+        "selector": "[data-disabled]"
+      }
+    ],
+    "cssProperties": [
+      {
+        "name": "--fx-slider-value",
+        "type": "<percentage>",
+        "note": "Tölgan qism; foxui.js yangilaydi"
+      },
+      {
+        "name": "--fx-range-lo",
+        "type": "<number>",
+        "note": "Diapazon boşi 0…1; foxui.js yangilaydi"
+      },
+      {
+        "name": "--fx-range-hi",
+        "type": "<number>",
+        "note": "Diapazon oxiri 0…1"
+      }
+    ],
+    "accessibility": {
+      "apg": "slider-multithumb",
+      "role": "slider",
+      "keyboard": [
+        {
+          "keys": "← → ↑ ↓",
+          "action": "Qadam"
+        },
+        {
+          "keys": "Home, End",
+          "action": "Eng kiçik / eng katta"
+        },
+        {
+          "keys": "PageUp, PageDown",
+          "action": "Katta qadam"
+        },
+        {
+          "keys": "Tab",
+          "action": "Keyingi tutqiçga"
+        },
+        {
+          "keys": "Delete / Backspace",
+          "action": "Markazdan sliderda: boşlanğiç qiymatga qaytaradi"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-brand-solid",
+      "--fx-bg-muted",
+      "--fx-bg-page",
+      "--fx-bg-surface",
+      "--fx-border-color-focus",
+      "--fx-border-color-strong",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-ease-standard",
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-font-weight-medium",
+      "--fx-motion-fast",
+      "--fx-motion-scale-press",
+      "--fx-radius-badge",
+      "--fx-radius-circle",
+      "--fx-shadow-sm",
+      "--fx-size-checkbox",
+      "--fx-size-min-target",
+      "--fx-slider-hi",
+      "--fx-slider-lo",
+      "--fx-slider-zero",
+      "--fx-space-1",
+      "--fx-space-12",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-space-8",
+      "--fx-text-brand",
+      "--fx-text-primary",
+      "--fx-text-tertiary",
+      "--fx-viz-brand",
+      "--fx-viz-track"
+    ],
+    "since": "0.14.0",
+    "updated": "0.29.0",
+    "changes": [
+      {
+        "version": "0.29.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Markazdan (4.94): data-origin=\"center\" — manfiy ↔ musbat sozlama, töldiriş noldan, qiymat işora bilan («+20», «−15%»), Delete — boşlanğiçga."
+          }
+        ]
+      },
+      {
+        "version": "0.28.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Tik slider va gistogrammali narx diapazoni"
+          }
+        ]
+      },
+      {
+        "version": "0.23.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Diapazon (ikki tutqiç), belgilar va qiymat pufagi"
+          }
+        ]
+      },
+      {
+        "version": "0.14.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Slider — öz körinişi, tölgan qism brend rangida (foxui.js)"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,203 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tour",
+  "type": "registry:style",
+  "title": "Tanişuv turi",
+  "description": "Yangi foydalanuvçiga interfeysni qadam-baqadam körsatiş: sahifa xiralaşadi, nişon element yoruğ “teşik”da qoladi, yonida qadam kartasi (oldingi, keyingi, ötkazib yuboriş, nuqtalar). Esc yopadi, ← → qadam almaştiradi. Qadamlar `.fx-tour__steps` röyxatida, nişon — data-target selektor. Puls nuqta — beacon (4.161): yangi funksiya yonida pulslovçi halqa (.fx-tour__beacon); bosilsa tur (data-tour-step — qaysi qadamdan) boşlanadi va nuqta «körildi» böladi. Harakat kamaytirilsa — qözğalmas halqa.",
+  "files": [
+    {
+      "path": "foxui/tour.css",
+      "type": "registry:file",
+      "target": "foxui/tour.css",
+      "content": "@layer fx.components {\n  \n  .fx-tour { --fx-tour-x: 50%; --fx-tour-y: 50%; --fx-tour-w: 0px; --fx-tour-h: 0px; --fx-tour-cx: 50%; --fx-tour-cy: 50%; position: fixed; inset: 0; z-index: 1000;background: none; }\n  .fx-tour[hidden] { display: none; }\n  \n  .fx-tour__spot {\n    position: fixed;\n    inset-block-start: var(--fx-tour-y, 50%);\n    inset-inline-start: var(--fx-tour-x, 50%);\n    inline-size: var(--fx-tour-w, 0);\n    block-size: var(--fx-tour-h, 0);\n    border-radius: var(--fx-radius-control);\n    outline: 300vmax solid color-mix(in oklab, var(--fx-bg-overlay) 55%, transparent);\n    pointer-events: none;\n    transition: inset var(--fx-motion-base) var(--fx-ease-standard), inline-size var(--fx-motion-base) var(--fx-ease-standard), block-size var(--fx-motion-base) var(--fx-ease-standard);\n  }\n  .fx-tour__spot::after { content: \"\"; position: absolute; inset: calc(var(--fx-border-width-focus) * -1); border: var(--fx-border-width-focus) solid var(--fx-border-color-focus); border-radius: inherit; }\n  .fx-tour__card {\n    position: fixed;\n    inset-block-start: var(--fx-tour-cy, 50%);\n    inset-inline-start: var(--fx-tour-cx, 50%);\n    inline-size: min(100vw - var(--fx-space-8), var(--fx-popover-width));\n    box-sizing: border-box;\n    display: grid;\n    gap: var(--fx-space-2);\n    padding: var(--fx-space-4);\n    border: var(--fx-border-width-default) solid var(--fx-border-color-surface);\n    border-radius: var(--fx-radius-overlay);\n    background: var(--fx-bg-surface);\n    color: var(--fx-text-primary);\n    box-shadow: var(--fx-shadow-lg);\n    font-size: var(--fx-font-size-sm);\n    transition: inset var(--fx-motion-base) var(--fx-ease-standard);\n  }\n  .fx-tour__card:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); }\n  .fx-tour__count { color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); }\n  .fx-tour__title { margin: 0; font-size: var(--fx-font-size-md); font-weight: var(--fx-font-weight-semibold); }\n  .fx-tour__text { margin: 0; color: var(--fx-text-secondary); }\n  .fx-tour__actions { display: flex; align-items: center; gap: var(--fx-space-2); margin-block-start: var(--fx-space-2); }\n  .fx-tour__skip { margin-inline-end: auto; }\n  \n  .fx-tour__steps { display: none; }\n  \n  .fx-tour__dots { display: flex; gap: var(--fx-space-1); }\n  .fx-tour__dot { inline-size: var(--fx-space-2); block-size: var(--fx-space-2); border-radius: var(--fx-radius-circle); background: var(--fx-border-color-strong); transition: inline-size var(--fx-motion-fast) var(--fx-ease-standard); }\n  .fx-tour__dot[aria-current=\"step\"] { inline-size: var(--fx-space-5); background: var(--fx-bg-brand-solid); }\n  .fx-tour[data-snap] .fx-tour__spot, .fx-tour[data-snap] .fx-tour__card { transition: none; }\n  .fx-tour[data-centered] .fx-tour__spot { inline-size: 0; block-size: 0; }\n  \n  .fx-tour__beacon { position: relative; display: inline-grid; place-items: center; flex: none; inline-size: var(--fx-control-h-sm); block-size: var(--fx-control-h-sm); padding: 0; border: 0; border-radius: var(--fx-radius-circle); background: transparent; vertical-align: middle; cursor: pointer; }\n  .fx-tour__beacon::before { content: \"\"; inline-size: var(--fx-size-status-dot); block-size: var(--fx-size-status-dot); border-radius: var(--fx-radius-circle); background: var(--fx-bg-brand-solid); outline: var(--fx-border-width-focus) solid var(--fx-bg-surface); }\n  .fx-tour__beacon::after { content: \"\"; position: absolute; inset: calc(50% - var(--fx-size-status-dot) / 2); border: var(--fx-border-width-focus) solid var(--fx-bg-brand-solid); border-radius: var(--fx-radius-circle); pointer-events: none; animation: fx-tour-pulse calc(var(--fx-duration-pulse) * max(var(--fx-knob-motion-loop), 0.001)) var(--fx-ease-exit) infinite; }\n  .fx-tour__beacon:hover::before { scale: 1.25; }\n  .fx-tour__beacon:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: calc(var(--fx-border-width-focus) * -1); }\n  .fx-tour__beacon[data-placement=\"corner\"] { position: absolute; inset-block-start: calc(var(--fx-control-h-sm) / -2); inset-inline-end: calc(var(--fx-control-h-sm) / -2); z-index: var(--fx-z-raised); }\n  .fx-tour__beacon[data-seen]::after { animation: none; opacity: 0; }\n  .fx-tour__beacon[data-seen]::before { background: var(--fx-border-color-strong); }\n  @keyframes fx-tour-pulse { 0% { scale: 1; opacity: 0.9; } 80%, 100% { scale: 3.2; opacity: 0; } }\n  @media (prefers-reduced-motion: reduce) { .fx-tour__beacon:not([data-seen])::after { animation: none; scale: 2; opacity: 0.5; } }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<button class=\"fx-btn\" data-variant=\"primary\" id=\"tur-nishon-1\">Yangi mijoz</button>\n<button class=\"fx-btn\" data-variant=\"outline\" id=\"tur-nishon-2\">Filtr</button>\n<button class=\"fx-btn\" data-variant=\"ghost\" data-fx-tour-start=\"tur1\">Turni boşlaş</button>\n<div class=\"fx-tour\" id=\"tur1\" data-fx-tour hidden aria-label=\"Mijozlar sahifasi bilan tanişuv\">\n  <ol class=\"fx-tour__steps\">\n    <li data-target=\"#tur-nishon-1\"><h3>Yangi mijoz</h3><p>Şu tugma bilan mijozni qölda qöşasiz.</p></li>\n    <li data-target=\"#tur-nishon-2\"><h3>Filtr</h3><p>Röyxatni holat va menejer böyiça toraytiring.</p></li>\n    <li><h3>Tayyor</h3><p>Boşqa maslahatlar kerak bölsa, yordam markazini oçing.</p></li>\n  </ol>\n</div>\n<!-- Puls nuqta (4.161): yangi funksiya yonida; bosilsa tur 2-qadamdan boshlanadi -->\n<span style=\"position: relative; display: inline-block; margin-block-start: var(--fx-space-6)\">\n  <button class=\"fx-btn\" data-variant=\"outline\" type=\"button\">Hisobotlar</button>\n  <button class=\"fx-tour__beacon\" type=\"button\" data-placement=\"corner\" data-fx-tour-start=\"tur1\" data-tour-step=\"2\" aria-label=\"Yangi: filtr — tanişuvni boşlaş\"></button>\n</span>",
+    "dont": [
+      "Turni özi oçilib qöymang — foydalanuvçi “Boşlaş” demagunça emas (birinçi kirişda ham taklif qiling).",
+      "5–7 qadamdan oşirmang; har qadam bitta fikr.",
+      "Ötkazib yuborişni yaşirmang — majburiy tur foydalanuvçini bezdiradi.",
+      "Bir sahifada ikki-uçtadan köp puls nuqta qöymang — hammasi diqqat talab qilsa, heç biri körinmaydi."
+    ],
+    "a11y": "Karta role=\"dialog\" (modal emas), sarlavhasi aria-label; qadam raqami aria-live bilan öqiladi. Oçilganda fokus “Keyingi”ga tuşadi, yopilganda boşlagan tugmaga qaytadi. Esc har doim yopadi.",
+    "qisqa": "Yangi foydalanuvçiga tugma va bölimlarni navbat bilan körsatib, ularning vazifasini aytadi.",
+    "category": "overlay",
+    "layer": "pattern",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Yangi funksiya yoki birinçi kirişdagi qisqa tanişuv."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Bitta elementga izoh",
+        "use": "toggletip"
+      },
+      {
+        "text": "Muhim tasdiq yoki forma",
+        "use": "dialog"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-tour",
+        "required": true
+      },
+      {
+        "part": "spot",
+        "selector": ".fx-tour__spot"
+      },
+      {
+        "part": "card",
+        "selector": ".fx-tour__card"
+      },
+      {
+        "part": "steps",
+        "selector": ".fx-tour__steps",
+        "required": true
+      },
+      {
+        "part": "title",
+        "selector": ".fx-tour__title"
+      },
+      {
+        "part": "text",
+        "selector": ".fx-tour__text"
+      },
+      {
+        "part": "count",
+        "selector": ".fx-tour__count"
+      },
+      {
+        "part": "dots",
+        "selector": ".fx-tour__dots"
+      },
+      {
+        "part": "actions",
+        "selector": ".fx-tour__actions"
+      },
+      {
+        "part": "beacon (puls nuqta)",
+        "selector": ".fx-tour__beacon"
+      }
+    ],
+    "options": {
+      "beaconPlacement": {
+        "attr": "data-placement",
+        "selector": ".fx-tour__beacon",
+        "default": "inline",
+        "values": [
+          {
+            "value": "inline",
+            "note": "matn yonida"
+          },
+          {
+            "value": "corner",
+            "note": "element burçagida (ota position: relative)"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "current-step",
+        "trigger": "attribute",
+        "selector": "[aria-current=\"step\"]"
+      },
+      {
+        "name": "centered",
+        "trigger": "attribute",
+        "selector": "[data-centered]"
+      }
+    ],
+    "accessibility": {
+      "role": "dialog",
+      "keyboard": [
+        {
+          "keys": "Esc",
+          "action": "Turni yopadi"
+        },
+        {
+          "keys": "← →",
+          "action": "Oldingi / keyingi qadam"
+        },
+        {
+          "keys": "Tab",
+          "action": "Karta tugmalari orasida"
+        }
+      ],
+      "aria": [
+        "Karta role=\"dialog\" va aria-label; qadam raqami aria-live=\"polite\"."
+      ]
+    },
+    "tokens": [
+      "--fx-bg-brand-solid",
+      "--fx-bg-overlay",
+      "--fx-bg-surface",
+      "--fx-border-color-focus",
+      "--fx-border-color-strong",
+      "--fx-border-color-surface",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-control-h-sm",
+      "--fx-duration-pulse",
+      "--fx-ease-exit",
+      "--fx-ease-standard",
+      "--fx-font-size-md",
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-font-weight-semibold",
+      "--fx-knob-motion-loop",
+      "--fx-motion-base",
+      "--fx-motion-fast",
+      "--fx-popover-width",
+      "--fx-radius-circle",
+      "--fx-radius-control",
+      "--fx-radius-overlay",
+      "--fx-shadow-lg",
+      "--fx-size-status-dot",
+      "--fx-space-1",
+      "--fx-space-2",
+      "--fx-space-4",
+      "--fx-space-5",
+      "--fx-space-8",
+      "--fx-text-primary",
+      "--fx-text-secondary",
+      "--fx-text-tertiary",
+      "--fx-tour-cx",
+      "--fx-tour-cy",
+      "--fx-tour-h",
+      "--fx-tour-w",
+      "--fx-tour-x",
+      "--fx-tour-y",
+      "--fx-z-raised"
+    ],
+    "since": "0.24.0",
+    "updated": "0.29.0",
+    "changes": [
+      {
+        "version": "0.29.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Puls nuqta — beacon (4.161): yangi funksiya yonida pulslovçi halqa, bosilsa tur kerakli qadamdan boşlanadi va nuqta «körildi» böladi."
+          }
+        ]
+      },
+      {
+        "version": "0.24.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Tanişuv turi: qadamlar, spotlight"
+          }
+        ]
+      }
+    ]
+  }
+}

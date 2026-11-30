@@ -1,0 +1,63 @@
+@layer fx.components {
+  
+  .fx-captcha {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--fx-space-2) var(--fx-space-4);
+    box-sizing: border-box; 
+    inline-size: min(100%, var(--fx-popover-width));
+    padding: var(--fx-space-3) var(--fx-space-4);
+    border: var(--fx-border-width-default) solid var(--fx-border-color-field);
+    border-radius: var(--fx-radius-control);
+    background: var(--fx-bg-subtle);
+    color: var(--fx-text-primary);
+    font-size: var(--fx-font-size-sm);
+  }
+  .fx-captcha__check { display: inline-flex; align-items: center; gap: var(--fx-space-3); min-block-size: var(--fx-size-min-target); padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; }
+  .fx-captcha__check:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); border-radius: var(--fx-radius-badge); }
+  .fx-captcha__box {
+    flex: none;
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    inline-size: var(--fx-size-control-sm);
+    block-size: var(--fx-size-control-sm);
+    border: var(--fx-border-width-focus) solid var(--fx-border-color-strong);
+    border-radius: calc(var(--fx-size-control-sm) * var(--fx-radius-checkbox-ratio));
+    background: var(--fx-bg-field);
+    color: var(--fx-text-on-brand);
+    font-weight: var(--fx-font-weight-bold);
+    transition: background-color var(--fx-motion-fast) var(--fx-ease-standard), border-color var(--fx-motion-fast) var(--fx-ease-standard), scale var(--fx-motion-instant) var(--fx-ease-standard);
+  }
+  .fx-captcha__check:hover .fx-captcha__box { border-color: var(--fx-text-secondary); }
+  .fx-captcha__check:active .fx-captcha__box { scale: var(--fx-motion-press); }
+  .fx-captcha__brand { display: grid; justify-items: end; gap: calc(var(--fx-space-1) / 2); color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); text-align: end; }
+  .fx-captcha__brand a { color: inherit; }
+  .fx-captcha__slot { grid-column: 1 / -1; }
+  .fx-captcha__slot:empty { display: none; }
+  .fx-captcha__msg { grid-column: 1 / -1; margin: 0; font-size: var(--fx-font-size-xs); color: var(--fx-text-secondary); }
+  .fx-captcha__msg:empty { display: none; }
+  
+  .fx-captcha[data-state="loading"] .fx-captcha__box { border-color: color-mix(in oklab, var(--fx-bg-brand-solid) 25%, transparent); border-block-start-color: var(--fx-bg-brand-solid); border-radius: var(--fx-radius-circle); background: transparent; animation: fx-spin var(--fx-duration-spin) linear infinite; }
+  .fx-captcha[data-state="loading"] .fx-captcha__check { cursor: progress; }
+  
+  .fx-captcha[data-state="verified"] .fx-captcha__box { border-color: transparent; background: var(--fx-fg-success); }
+  .fx-captcha[data-state="verified"] .fx-captcha__box::before { content: "✓"; }
+  .fx-captcha[data-state="verified"] .fx-captcha__check { cursor: default; }
+  
+  .fx-captcha[data-state="error"] { border-color: var(--fx-border-color-error); }
+  .fx-captcha[data-state="error"] .fx-captcha__box { border-color: var(--fx-border-color-error); color: var(--fx-text-error); }
+  .fx-captcha[data-state="error"] .fx-captcha__box::before { content: "!"; }
+  .fx-captcha[data-state="error"] .fx-captcha__msg { color: var(--fx-text-error); }
+  .fx-captcha[data-state="expired"] .fx-captcha__box { color: var(--fx-text-secondary); }
+  .fx-captcha[data-state="expired"] .fx-captcha__box::before { content: "⟳"; }
+  
+  .fx-captcha[data-mode="invisible"] { grid-template-columns: minmax(0, 1fr); background: transparent; border-style: dashed; }
+  .fx-captcha[data-mode="invisible"] .fx-captcha__brand { justify-items: start; text-align: start; }
+  .fx-captcha[data-size="compact"] { grid-template-columns: minmax(0, 1fr); inline-size: auto; justify-self: start; }
+  .fx-captcha[data-size="compact"] .fx-captcha__brand { justify-items: start; text-align: start; }
+  .fx-captcha[aria-disabled="true"] { opacity: 0.6; pointer-events: none; }
+  @media (prefers-reduced-motion: reduce) { .fx-captcha[data-state="loading"] .fx-captcha__box { animation: fx-pulse var(--fx-duration-pulse) var(--fx-ease-standard) infinite; } }
+  @media (forced-colors: active) { .fx-captcha__box { border-color: ButtonText; } }
+}

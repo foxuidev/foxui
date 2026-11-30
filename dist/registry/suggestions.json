@@ -1,0 +1,139 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "suggestions",
+  "type": "registry:style",
+  "title": "Takliflar (tayyor savollar)",
+  "description": "Boş çatda yoki javobdan keyin tayyor savollar qatori. Bosilsa matn composer'ga yoziladi (data-target) yoki darhol yuboriladi (data-send); har holda fx-suggest hodisasi çiqadi. Joylaşuv: öraş, bir qatorli scroll yoki ustun kartalar.",
+  "files": [
+    {
+      "path": "foxui/suggestions.css",
+      "type": "registry:file",
+      "target": "foxui/suggestions.css",
+      "content": "@layer fx.components {\n  \n  .fx-suggestions { display: flex; flex-wrap: wrap; gap: var(--fx-space-2); margin: 0; padding: 0; list-style: none; }\n  .fx-suggestions[data-layout=\"scroll\"] { flex-wrap: nowrap; padding-block: var(--fx-space-1); overflow-x: auto; scrollbar-width: none; }\n  .fx-suggestions[data-layout=\"stack\"] { display: grid; }\n  .fx-suggestions__item { display: inline-flex; align-items: center; gap: var(--fx-space-2); flex: none; min-block-size: var(--fx-control-h-sm); padding: var(--fx-space-1) var(--fx-space-4); border: var(--fx-border-width-default) solid var(--fx-border-color-default); border-radius: calc(var(--fx-knob-pill) * var(--fx-control-h-sm) / 2 + (1 - var(--fx-knob-pill)) * var(--fx-radius-control)); background: var(--fx-bg-surface); color: var(--fx-text-secondary); font: inherit; font-size: var(--fx-font-size-sm); text-align: start; cursor: pointer; transition: background-color var(--fx-motion-fast) var(--fx-ease-standard), color var(--fx-motion-fast) var(--fx-ease-standard), border-color var(--fx-motion-fast) var(--fx-ease-standard), scale var(--fx-motion-instant) var(--fx-ease-standard); }\n  .fx-suggestions__item:hover { border-color: var(--fx-border-color-strong); background: var(--fx-bg-subtle); color: var(--fx-text-primary); }\n  .fx-suggestions__item:active { scale: var(--fx-motion-press); }\n  .fx-suggestions__item:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-default); }\n  .fx-suggestions__item > svg { flex: none; inline-size: var(--fx-size-icon-sm); block-size: var(--fx-size-icon-sm); fill: none; stroke: var(--fx-text-brand); stroke-width: 2; stroke-linejoin: round; }\n  .fx-suggestions[data-layout=\"stack\"] .fx-suggestions__item { border-radius: var(--fx-radius-overlay); padding: var(--fx-space-3) var(--fx-space-4); }\n  .fx-suggestions[data-stagger] .fx-suggestions__item { animation: fx-stagger-in var(--fx-motion-slow) var(--fx-ease-enter) backwards; }\n  .fx-suggestions[data-stagger] .fx-suggestions__item:nth-child(2) { animation-delay: var(--fx-duration-stagger); }\n  .fx-suggestions[data-stagger] .fx-suggestions__item:nth-child(3) { animation-delay: calc(var(--fx-duration-stagger) * 2); }\n  .fx-suggestions[data-stagger] .fx-suggestions__item:nth-child(4) { animation-delay: calc(var(--fx-duration-stagger) * 3); }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div class=\"fx-suggestions\" id=\"sg1\" data-fx-suggestions role=\"group\" aria-label=\"Taklif etilgan savollar\">\n  <button type=\"button\" class=\"fx-suggestions__item\"><svg data-fx-icon=\"spark\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z\"/></svg>Oktabr hisobotini qisqaça yoz</button><button type=\"button\" class=\"fx-suggestions__item\"><svg data-fx-icon=\"spark\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z\"/></svg>Qaysi mijozlar faol emas?</button><button type=\"button\" class=\"fx-suggestions__item\"><svg data-fx-icon=\"spark\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z\"/></svg>Keyingi hafta rejasi</button>\n</div>\n<div class=\"fx-suggestions\" data-layout=\"stack\" data-fx-suggestions role=\"group\" aria-label=\"Boşlaş uçun\">\n  <button type=\"button\" class=\"fx-suggestions__item\"><svg data-fx-icon=\"spark\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z\"/></svg>Mijozlar röyxatini tahlil qil</button><button type=\"button\" class=\"fx-suggestions__item\"><svg data-fx-icon=\"spark\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z\"/></svg>Haftalik hisobotni tayyorla</button>\n</div>",
+    "dont": [
+      "5–6 tadan köp taklif bermang.",
+      "Taklifni yuboriş tugmasi deb öylamang — standartda faqat matnni maydonga qöyadi (yuboriş uçun data-send).",
+      "Tugma matni va yuboriladigan matn farq qilsa data-text bering."
+    ],
+    "a11y": "Oddiy tugmalar guruhi (role=\"group\" + aria-label). Uçqun ikon aria-hidden. Fokus halqasi bor.",
+    "qisqa": "Suhbatni boşlaş yoki davom ettiriş uçun bosiş mumkin bölgan tayyor savollarni taklif qiladi.",
+    "category": "action",
+    "layer": "molecule",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Böş çat boşida va javobdan keyin davom etiş uçun."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Filtr (tanlanadigan holat)",
+        "use": "chip"
+      },
+      {
+        "text": "Asosiy amal tugmasi",
+        "use": "button"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-suggestions",
+        "required": true
+      },
+      {
+        "part": "item",
+        "selector": ".fx-suggestions__item",
+        "required": true
+      }
+    ],
+    "options": {
+      "layout": {
+        "attr": "data-layout",
+        "default": "wrap",
+        "values": [
+          {
+            "value": "scroll",
+            "note": "Bir qatorda gorizontal aylanadi."
+          },
+          {
+            "value": "stack",
+            "note": "Ustun kartalar (böş çat markazi)."
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "hover",
+        "trigger": "interaction",
+        "selector": ":hover"
+      },
+      {
+        "name": "focus",
+        "trigger": "interaction",
+        "selector": ":focus-visible"
+      }
+    ],
+    "accessibility": {
+      "role": "group",
+      "keyboard": [
+        {
+          "keys": "Tab",
+          "action": "Takliflar orasida"
+        },
+        {
+          "keys": "Enter, Space",
+          "action": "Taklifni tanlaydi"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-subtle",
+      "--fx-bg-surface",
+      "--fx-border-color-default",
+      "--fx-border-color-focus",
+      "--fx-border-color-strong",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-control-h-sm",
+      "--fx-duration-stagger",
+      "--fx-ease-enter",
+      "--fx-ease-standard",
+      "--fx-font-size-sm",
+      "--fx-knob-pill",
+      "--fx-motion-fast",
+      "--fx-motion-instant",
+      "--fx-motion-press",
+      "--fx-motion-slow",
+      "--fx-radius-control",
+      "--fx-radius-overlay",
+      "--fx-size-icon-sm",
+      "--fx-space-1",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-text-brand",
+      "--fx-text-primary",
+      "--fx-text-secondary"
+    ],
+    "since": "0.23.0",
+    "updated": "0.23.0",
+    "changes": [
+      {
+        "version": "0.23.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Takliflar — tayyor savollar"
+          }
+        ]
+      }
+    ]
+  }
+}

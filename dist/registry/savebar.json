@@ -1,0 +1,163 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "savebar",
+  "type": "registry:style",
+  "title": "Saqlaş paneli",
+  "description": "Saqlanmagan özgarişlar qöriqçisi: forma özgarsa pastda «Saqlanmagan özgarişlar · 2 ta — Bekor qiliş / Saqlaş» paneli çiqadi, özgargan maydon yorliği oldida nuqta paydo böladi, qiymat qaytsa belgi yöqoladi. Sahifadan ketişda brauzer ogohlantiradi, Ctrl+S saqlaydi. Sozlamalar, mijoz kartasi, profil sahifalari uçun.",
+  "files": [
+    {
+      "path": "foxui/savebar.css",
+      "type": "registry:file",
+      "target": "foxui/savebar.css",
+      "content": "@layer fx.components {\n  \n  .fx-savebar {\n    position: sticky;\n    z-index: 30;\n    inset-block-end: calc(var(--_shell-bottom, 0px) + var(--fx-space-4)); \n    display: flex;\n    flex-wrap: wrap;\n    align-items: center;\n    justify-content: space-between;\n    gap: var(--fx-space-3) var(--fx-space-4);\n    margin-block-start: var(--fx-space-4);\n    padding: var(--fx-space-3) var(--fx-space-3) var(--fx-space-3) var(--fx-space-5);\n    border-radius: var(--fx-radius-overlay);\n    background: var(--fx-text-primary);\n    color: var(--fx-bg-page);\n    box-shadow: var(--fx-shadow-lg);\n    font-size: var(--fx-font-size-sm);\n    opacity: 0;\n    translate: 0 var(--fx-motion-shift-lg);\n    visibility: hidden;\n    transition: opacity var(--fx-motion-exit-base) var(--fx-ease-exit), translate var(--fx-motion-exit-base) var(--fx-ease-exit), visibility var(--fx-motion-exit-base) allow-discrete;\n  }\n  .fx-savebar[data-open] { opacity: 1; translate: 0 0; visibility: visible; transition-duration: var(--fx-motion-base); transition-timing-function: var(--fx-ease-emphasized); }\n  .fx-savebar[data-position=\"fixed\"] { position: fixed; inset-inline: var(--fx-space-4); inset-block-end: var(--fx-space-4); margin: 0 auto; max-inline-size: calc(var(--fx-dialog-width) * 1.6); }\n  .fx-savebar[data-position=\"top\"] { position: fixed; inset-block: 0 auto; inset-inline: 0; margin: 0; border-radius: 0; translate: 0 calc(var(--fx-motion-shift-lg) * -1); }\n  .fx-savebar[data-position=\"top\"][data-open] { translate: 0 0; }\n  .fx-savebar__text { display: inline-flex; align-items: center; gap: var(--fx-space-2); font-weight: var(--fx-font-weight-medium); }\n  \n  .fx-savebar__text::before { content: \"\"; flex: none; inline-size: var(--fx-size-status-dot); block-size: var(--fx-size-status-dot); background: var(--fx-fg-warning); rotate: 45deg; }\n  .fx-savebar__count { font-variant-numeric: tabular-nums; opacity: 0.75; font-weight: var(--fx-font-weight-regular); }\n  .fx-savebar__actions { display: flex; gap: var(--fx-space-2); margin-inline-start: auto; }\n  .fx-savebar .fx-btn[data-variant=\"ghost\"] { color: inherit; }\n  .fx-savebar .fx-btn[data-variant=\"ghost\"]:hover { background: color-mix(in oklab, currentColor 14%, transparent); }\n  .fx-savebar .fx-btn[data-variant=\"primary\"] { background: var(--fx-bg-page); color: var(--fx-text-primary); }\n  .fx-savebar :focus-visible { outline-color: var(--fx-bg-page); }\n  \n  .fx-savebar[data-state=\"saved\"] .fx-savebar__text::before { content: \"✓\"; inline-size: auto; block-size: auto; background: none; rotate: none; color: var(--fx-fg-success); }\n  \n  [data-fx-savebar] .fx-field[data-changed] .fx-label::before,\n  [data-fx-savebar] .fx-settings__row[data-changed] .fx-settings__name::before { content: \"● \"; color: var(--fx-text-brand); font-size: var(--fx-font-size-xs); }\n  @media (max-width: 599.98px) { .fx-savebar { padding-inline-start: var(--fx-space-4); } .fx-savebar__actions { inline-size: 100%; } .fx-savebar__actions > .fx-btn { flex: 1; } }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<form class=\"fx-card\" data-fx-savebar onsubmit=\"event.preventDefault(); this.fxSaved()\" style=\"display:grid;gap:var(--fx-space-4);max-inline-size:32rem\">\n  <h3 class=\"fx-card__title\">Mijoz: Dilnoza Rahimova</h3>\n  <label class=\"fx-field\"><span class=\"fx-label\" data-required>Ism familiya</span><input class=\"fx-input\" name=\"ism\" value=\"Dilnoza Rahimova\" required></label>\n  <label class=\"fx-field\"><span class=\"fx-label\">Telefon</span><input class=\"fx-input\" name=\"tel\" value=\"+998 93 512 40 18\"></label>\n  <label class=\"fx-field\"><span class=\"fx-label\">Bosqiç</span><span class=\"fx-select-wrap\"><select class=\"fx-select\" name=\"bosqich\"><option>Yangi ariza</option><option selected>Muzokara</option><option>Şartnoma</option><option>Yopildi</option></select></span></label>\n  <label class=\"fx-check\" data-type=\"switch\"><input type=\"checkbox\" role=\"switch\" name=\"telegram\" checked><span class=\"fx-check__box\"></span>Telegram orqali xabarnoma</label>\n  <div class=\"fx-savebar\" role=\"region\" aria-label=\"Saqlanmagan özgarişlar\">\n    <span class=\"fx-savebar__text\">Saqlanmagan özgarişlar <span class=\"fx-savebar__count\" data-savebar-count></span></span>\n    <div class=\"fx-savebar__actions\"><button class=\"fx-btn\" type=\"reset\" data-variant=\"ghost\" data-size=\"sm\">Bekor qiliş</button><button class=\"fx-btn\" type=\"submit\" data-variant=\"primary\" data-size=\"sm\">Saqlaş</button></div>\n  </div>\n</form>",
+    "dont": [
+      "Panelni har doim körsatib qöymang — faqat haqiqiy özgariş bölganda çiqsin, qiymat qaytsa yöqolsin.",
+      "«Bekor qiliş»ni tasdiqsiz sahifani yopadigan amal qilmang — u faqat qiymatlarni boşlanğiçiga qaytaradi.",
+      "Avto-saqlanadigan formada işlatmang — u yerda «Saqlandi» holati (status) yetarli."
+    ],
+    "a11y": "Panel role=\"region\" va aria-label; körinmaganda visibility:hidden — Tab bilan unga tuşilmaydi. Özgargan maydon yorliği oldida nuqta (şakl), panelda özgarişlar soni söz bilan («· 2 ta»). Ctrl/⌘+S saqlaydi. Sahifadan ketişda brauzerning öz ogohlantirişi (beforeunload).",
+    "qisqa": "Saqlanmagan özgarişlar borligini eslatadi va ularni saqlaş yoki bekor qilişga imkon beradi.",
+    "category": "feedback",
+    "layer": "pattern",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Köp maydonli sozlamalar, mijoz yoki mahsulot kartasi — qölda saqlanadigan forma.",
+      "Foydalanuvçi özgarişni unutib sahifadan çiqib ketişi qimmatga tuşadigan joy."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Bitta maydonni joyida tahrirlaş",
+        "use": "inline-edit"
+      },
+      {
+        "text": "Bir neça qadamli yangi yozuv yaratiş",
+        "use": "wizard"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-savebar",
+        "required": true
+      },
+      {
+        "part": "text",
+        "selector": ".fx-savebar__text",
+        "required": true
+      },
+      {
+        "part": "count",
+        "selector": ".fx-savebar__count"
+      },
+      {
+        "part": "actions",
+        "selector": ".fx-savebar__actions",
+        "required": true
+      }
+    ],
+    "options": {
+      "position": {
+        "attr": "data-position",
+        "default": "sticky",
+        "values": [
+          {
+            "value": "sticky",
+            "note": "Forma oxirida, scrollda pastga yopişadi"
+          },
+          {
+            "value": "fixed",
+            "note": "Ekran pastida, markazda"
+          },
+          {
+            "value": "top",
+            "note": "Ekran tepasida töliq enida"
+          }
+        ]
+      },
+      "state": {
+        "attr": "data-state",
+        "default": "—",
+        "values": [
+          {
+            "value": "saved",
+            "note": "fxSaved() dan keyin qisqa «Saqlandi ✓»"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "open",
+        "trigger": "attribute",
+        "selector": "[data-open]"
+      },
+      {
+        "name": "changed",
+        "trigger": "attribute",
+        "selector": "[data-changed]"
+      },
+      {
+        "name": "saved",
+        "trigger": "attribute",
+        "selector": "[data-state=\"saved\"]"
+      }
+    ],
+    "accessibility": {
+      "role": "region",
+      "keyboard": [
+        {
+          "keys": "Ctrl/⌘ + S",
+          "action": "Özgariş bölsa formani saqlaydi"
+        },
+        {
+          "keys": "Tab",
+          "action": "Panel oçiq bölsa «Bekor qiliş» va «Saqlaş» tugmalariga"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-page",
+      "--fx-dialog-width",
+      "--fx-ease-emphasized",
+      "--fx-ease-exit",
+      "--fx-fg-success",
+      "--fx-fg-warning",
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-font-weight-medium",
+      "--fx-font-weight-regular",
+      "--fx-motion-base",
+      "--fx-motion-exit-base",
+      "--fx-motion-shift-lg",
+      "--fx-radius-overlay",
+      "--fx-shadow-lg",
+      "--fx-size-status-dot",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-space-5",
+      "--fx-text-brand",
+      "--fx-text-primary"
+    ],
+    "since": "0.28.0",
+    "updated": "0.28.0",
+    "changes": [
+      {
+        "version": "0.28.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "new",
+            "text": "Saqlanmagan özgarişlar paneli: belgi, Ctrl+S, sahifadan ketişda ogohlantiriş"
+          }
+        ]
+      }
+    ]
+  }
+}

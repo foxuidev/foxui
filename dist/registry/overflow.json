@@ -1,0 +1,99 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "overflow",
+  "type": "registry:style",
+  "title": "Overflow «+n»",
+  "description": "Bitta qatorga siğmagan teglar, avatarlar yoki amallar yaşiriladi, oxirida «+n» tugmasi çiqadi (aria-label «yana 3 ta»). Bosilsa hammasi qatorlarga öraladi.",
+  "files": [
+    {
+      "path": "foxui/overflow.css",
+      "type": "registry:file",
+      "target": "foxui/overflow.css",
+      "content": "@layer fx.components {\n  \n  .fx-overflow { display: flex; flex-wrap: wrap; align-items: center; gap: var(--fx-space-2); min-inline-size: 0; }\n  .fx-overflow[data-fx-overflow]:not([data-expanded]) { flex-wrap: nowrap; overflow: hidden; }\n  .fx-overflow > [hidden] { display: none; }\n  .fx-overflow__more { flex: none; display: inline-flex; align-items: center; block-size: calc(var(--fx-control-h-sm) - var(--fx-space-2)); padding-inline: var(--fx-space-2); border: var(--fx-border-width-default) solid var(--fx-border-color-default); border-radius: var(--fx-radius-badge); background: var(--fx-bg-surface); color: var(--fx-text-secondary); font: inherit; font-size: var(--fx-font-size-xs); font-variant-numeric: tabular-nums; cursor: pointer; }\n  .fx-overflow__more:hover { background: var(--fx-bg-subtle); color: var(--fx-text-primary); }\n  .fx-overflow__more:active { background: var(--fx-bg-muted); }\n  .fx-overflow__more:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-default); }\n  .fx-overflow__more[hidden] { display: none; }\n  .fx-overflow > :not(.fx-overflow__more) { flex: none; }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div class=\"fx-overflow\" data-fx-overflow style=\"max-inline-size:16rem\">\n  <span class=\"fx-chip\" data-type=\"tag\">Toşkent</span><span class=\"fx-chip\" data-type=\"tag\">Obuna</span><span class=\"fx-chip\" data-type=\"tag\">Korxona</span><span class=\"fx-chip\" data-type=\"tag\">VIP</span><span class=\"fx-chip\" data-type=\"tag\">Qaytgan</span>\n  <button class=\"fx-overflow__more\" type=\"button\" hidden></button>\n</div>",
+    "dont": [
+      "Yaşirilgan elementlar orasida yagona muhim amalni qoldirmang.",
+      "«+n» ni töğridan-töğri matn bilan almaştirmang — tugma bölib qolsin."
+    ],
+    "a11y": "«+n» — haqiqiy tugma, aria-label «yana n ta», aria-expanded. Yaşirilganlar hidden (ekran öquvçidan ham çiqadi, oçilganda qaytadi).",
+    "qisqa": "Bir qatorga siğmagan bandlarni yiğadi va qolgani neçta ekanini körsatadigan tugma beradi.",
+    "category": "display",
+    "layer": "molecule",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Kartada teglar, avatarlar guruhi, ixçam panel amallari."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Avatarlar guruhi oddiy +N bilan",
+        "use": "avatar"
+      },
+      {
+        "text": "Tegni tanlaş",
+        "use": "chip"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-overflow",
+        "required": true
+      },
+      {
+        "part": "more",
+        "selector": ".fx-overflow__more",
+        "required": true
+      }
+    ],
+    "options": {},
+    "states": [
+      {
+        "name": "expanded",
+        "trigger": "attribute",
+        "selector": "[data-expanded]"
+      }
+    ],
+    "accessibility": {
+      "keyboard": [
+        {
+          "keys": "Enter, Space",
+          "action": "«+n» — hammasini oçadi / yiğadi"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-muted",
+      "--fx-bg-subtle",
+      "--fx-bg-surface",
+      "--fx-border-color-default",
+      "--fx-border-color-focus",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-control-h-sm",
+      "--fx-font-size-xs",
+      "--fx-radius-badge",
+      "--fx-space-2",
+      "--fx-text-primary",
+      "--fx-text-secondary"
+    ],
+    "since": "0.22.0",
+    "updated": "0.22.0",
+    "changes": [
+      {
+        "version": "0.22.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Overflow «+n»: siğmaganlar yiğiladi, bosilsa oçiladi"
+          }
+        ]
+      }
+    ]
+  }
+}

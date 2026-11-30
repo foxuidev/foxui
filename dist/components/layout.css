@@ -1,0 +1,73 @@
+@layer fx.components {
+  
+  :is(.fx-stack, .fx-cluster, .fx-grid) { --_gap: var(--fx-space-4); gap: var(--_gap); }
+  :is(.fx-stack, .fx-cluster, .fx-grid)[data-gap="0"] { --_gap: 0; }
+  :is(.fx-stack, .fx-cluster, .fx-grid)[data-gap="1"] { --_gap: var(--fx-space-1); }
+  :is(.fx-stack, .fx-cluster, .fx-grid)[data-gap="2"] { --_gap: var(--fx-space-2); }
+  :is(.fx-stack, .fx-cluster, .fx-grid)[data-gap="3"] { --_gap: var(--fx-space-3); }
+  :is(.fx-stack, .fx-cluster, .fx-grid)[data-gap="4"] { --_gap: var(--fx-space-4); }
+  :is(.fx-stack, .fx-cluster, .fx-grid)[data-gap="5"] { --_gap: var(--fx-space-5); }
+  :is(.fx-stack, .fx-cluster, .fx-grid)[data-gap="6"] { --_gap: var(--fx-space-6); }
+  :is(.fx-stack, .fx-cluster, .fx-grid)[data-gap="8"] { --_gap: var(--fx-space-8); }
+  :is(.fx-stack, .fx-cluster, .fx-grid)[data-gap="10"] { --_gap: var(--fx-space-10); }
+  :is(.fx-stack, .fx-cluster, .fx-grid)[data-gap="12"] { --_gap: var(--fx-space-12); }
+
+  
+  .fx-stack { display: flex; flex-direction: column; }
+  .fx-stack[data-align="start"] { align-items: flex-start; }
+  .fx-stack[data-align="center"] { align-items: center; }
+  .fx-stack[data-align="end"] { align-items: flex-end; }
+  .fx-stack[data-justify="between"] { justify-content: space-between; }
+
+  
+  .fx-cluster { display: flex; flex-wrap: wrap; align-items: center; --_gap: var(--fx-space-3); }
+  .fx-cluster[data-align="start"] { align-items: flex-start; }
+  .fx-cluster[data-align="end"] { align-items: flex-end; }
+  .fx-cluster[data-align="baseline"] { align-items: baseline; }
+  .fx-cluster[data-justify="end"] { justify-content: flex-end; }
+  .fx-cluster[data-justify="center"] { justify-content: center; }
+  .fx-cluster[data-justify="between"] { justify-content: space-between; }
+  .fx-cluster[data-wrap="nowrap"] { flex-wrap: nowrap; }
+  .fx-cluster > .fx-spacer, .fx-spacer { flex: 1 1 auto; }
+
+  
+  .fx-grid { --_min: 16rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(var(--_min), 100%), 1fr)); }
+  .fx-grid[data-min="sm"] { --_min: 10rem; }
+  .fx-grid[data-min="md"] { --_min: 16rem; }
+  .fx-grid[data-min="lg"] { --_min: 24rem; }
+  .fx-grid[data-cols="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fx-grid[data-cols="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .fx-grid[data-cols="4"] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  
+  .fx-grid[data-cols="2:1"] { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }   
+  .fx-grid[data-cols="1:2"] { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+  @media (max-width: 839.98px) { .fx-grid:is([data-cols="2:1"], [data-cols="1:2"]) { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 599.98px) { .fx-grid[data-cols] { grid-template-columns: minmax(0, 1fr); } }
+  .fx-grid[data-align="start"] { align-items: start; }
+  .fx-grid[data-align="center"] { align-items: center; }
+
+  
+  
+  .fx-container { box-sizing: border-box; inline-size: 100%; max-inline-size: 72rem; margin-inline: auto; padding-inline: var(--fx-space-4); }
+  .fx-container[data-size="sm"] { max-inline-size: 40rem; }
+  .fx-container[data-size="md"] { max-inline-size: 56rem; }
+  .fx-container[data-size="lg"] { max-inline-size: 72rem; }
+  .fx-container[data-size="xl"] { max-inline-size: 90rem; }
+  .fx-container[data-size="full"] { max-inline-size: none; }
+  .fx-container[data-pad="none"] { padding-inline: 0; }
+  
+  .fx-container[data-pad-block="sm"] { padding-block: var(--fx-space-6); }
+  .fx-container[data-pad-block="md"] { padding-block: var(--fx-space-8) var(--fx-space-10); }
+  .fx-container[data-pad-block="lg"] { padding-block: var(--fx-space-10) var(--fx-space-12); }
+  @media (min-width: 840px) { .fx-container[data-pad-block="md"] { padding-block: var(--fx-space-10) var(--fx-space-12); } .fx-container[data-pad-block="lg"] { padding-block: var(--fx-space-12) calc(var(--fx-space-12) * 2); } }
+  @media (min-width: 840px) { .fx-container:not([data-pad="none"]) { padding-inline: var(--fx-space-6); } }
+
+  
+  .fx-ratio { aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--fx-radius-control); background: var(--fx-bg-muted); }
+  .fx-ratio[data-ratio="1-1"] { aspect-ratio: 1 / 1; }
+  .fx-ratio[data-ratio="4-3"] { aspect-ratio: 4 / 3; }
+  .fx-ratio[data-ratio="3-2"] { aspect-ratio: 3 / 2; }
+  .fx-ratio[data-ratio="16-9"] { aspect-ratio: 16 / 9; }
+  .fx-ratio[data-ratio="21-9"] { aspect-ratio: 21 / 9; }
+  .fx-ratio > :is(img, video, iframe, svg) { inline-size: 100%; block-size: 100%; object-fit: cover; display: block; }
+}

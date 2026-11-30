@@ -1,0 +1,174 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "knob",
+  "type": "registry:style",
+  "title": "Burçak / knob",
+  "description": "Dumaloq tutqiç (4.89): qiymat yoki burçakni aylantirib tanlaş. Standart — min…max 270° yoy böylab (ovoz, harorat, intensivlik), data-type=\"angle\" — 0…359° töliq aylana (gradient yönalişi, soya burçagi). Sudraş markaz atrofida, klaviatura APG slider böyiça. Örtada raqam va birlik (holat söz bilan), yaşirin input formaga.",
+  "files": [
+    {
+      "path": "foxui/knob.css",
+      "type": "registry:file",
+      "target": "foxui/knob.css",
+      "content": "@layer fx.components {\n  \n  .fx-knob {\n    --_s: calc(var(--fx-space-12) * 2);\n    --_ring: var(--fx-space-2);\n    --_p: 0;\n    --_a: 0deg;\n    position: relative;\n    display: inline-grid;\n    place-items: center;\n    inline-size: var(--_s);\n    block-size: var(--_s);\n    border-radius: var(--fx-radius-circle);\n    color: var(--fx-text-primary);\n    touch-action: none;\n    cursor: grab;\n    user-select: none;\n  }\n  .fx-knob[data-size=\"sm\"] { --_s: calc(var(--fx-space-12) * 1.25); --_ring: var(--fx-space-1); }\n  .fx-knob[data-size=\"lg\"] { --_s: calc(var(--fx-space-12) * 3); --_ring: var(--fx-space-3); }\n  .fx-knob:active { cursor: grabbing; }\n  .fx-knob:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); }\n  \n  .fx-knob__track {\n    position: absolute;\n    inset: 0;\n    border-radius: inherit;\n    background: conic-gradient(from 225deg, var(--fx-bg-brand-solid) 0 calc(var(--_p) * 270deg), var(--fx-bg-muted) 0 270deg, transparent 0);\n    mask: radial-gradient(closest-side, transparent calc(100% - var(--_ring) - var(--fx-border-width-default)), black calc(100% - var(--_ring)));\n    pointer-events: none;\n  }\n  .fx-knob[data-type=\"angle\"] .fx-knob__track { background: var(--fx-bg-muted); }\n  \n  .fx-knob__dial {\n    position: absolute;\n    inset: calc(var(--_ring) + var(--fx-space-1));\n    border-radius: inherit;\n    background: var(--fx-bg-surface);\n    box-shadow: var(--fx-shadow-sm);\n    rotate: var(--_a);\n    pointer-events: none;\n    transition: rotate var(--fx-motion-instant) var(--fx-ease-standard);\n  }\n  .fx-knob__dial::after { content: \"\"; position: absolute; inset-block-start: var(--fx-space-1); inset-inline-start: 50%; inline-size: var(--fx-border-width-focus); block-size: calc(var(--_s) / 6); translate: -50% 0; border-radius: var(--fx-radius-pill); background: var(--fx-bg-brand-solid); }\n  .fx-knob__value { position: relative; font-size: var(--fx-font-size-sm); font-weight: var(--fx-font-weight-semibold); font-variant-numeric: tabular-nums; pointer-events: none; }\n  .fx-knob[data-size=\"sm\"] .fx-knob__value { font-size: var(--fx-font-size-xs); }\n  .fx-knob[data-size=\"lg\"] .fx-knob__value { font-size: var(--fx-font-size-xl); }\n  .fx-knob[data-dragging] .fx-knob__dial { transition: none; }\n  .fx-knob[aria-disabled=\"true\"] { opacity: 0.5; cursor: not-allowed; pointer-events: none; }\n  \n  .fx-knob-field { display: inline-grid; justify-items: center; gap: var(--fx-space-2); color: var(--fx-text-secondary); font-size: var(--fx-font-size-xs); }\n  @media (forced-colors: active) { .fx-knob__track { background: ButtonText; } .fx-knob__dial::after { background: Highlight; } }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div style=\"display:flex;flex-wrap:wrap;gap:var(--fx-space-8);align-items:end\">\n  <label class=\"fx-knob-field\"><div class=\"fx-knob\" data-fx-knob data-min=\"0\" data-max=\"100\" data-value=\"65\" data-unit=\"%\" data-name=\"ovoz\" aria-label=\"Qönğiroq ovozi\"></div>Qönğiroq ovozi</label>\n  <label class=\"fx-knob-field\"><div class=\"fx-knob\" data-fx-knob data-min=\"16\" data-max=\"30\" data-step=\"0.5\" data-value=\"22.5\" data-unit=\"°C\" aria-label=\"Ofis harorati\"></div>Ofis harorati</label>\n  <label class=\"fx-knob-field\"><div class=\"fx-knob\" data-fx-knob data-type=\"angle\" data-value=\"135\" data-name=\"burchak\" aria-label=\"Gradient burçagi\"></div>Gradient burçagi</label>\n  <label class=\"fx-knob-field\"><div class=\"fx-knob\" data-fx-knob data-size=\"sm\" data-value=\"30\" data-unit=\"%\" aria-label=\"Şaffoflik\"></div>Şaffoflik</label>\n</div>",
+    "dont": [
+      "Aniq son kiritiş kerak bölsa knobni yolğiz bermang — yoniga son maydoni qöying.",
+      "Çiziqli oraliq (narx, sana) uçun knob işlatmang — slider tuşunarliroq.",
+      "Juda katta oraliq (0–10 000) bermang — aylanişda qadam sezilmaydi."
+    ],
+    "a11y": "role=\"slider\", aria-valuenow / aria-valuetext («65 %», «135°»), aria-label majburiy. Içki qismlar aria-hidden. Burçak rejimida 359 dan keyin 0 ga aylanadi.",
+    "qisqa": "Ovoz, harorat yoki burçak qiymatini doiradagi tutqiçni aylantirib tanlaşga imkon beradi.",
+    "category": "input",
+    "layer": "molecule",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Burçak: gradient yönalişi, soya, aylantiriş.",
+      "Ixçam panelda sozlama: ovoz, harorat, intensivlik (audio/IoT boşqaruv)."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Çiziqli diapazon, narx filtri",
+        "use": "slider"
+      },
+      {
+        "text": "Aniq son kiritiş",
+        "use": "number"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-knob",
+        "required": true
+      },
+      {
+        "part": "track",
+        "selector": ".fx-knob__track"
+      },
+      {
+        "part": "dial",
+        "selector": ".fx-knob__dial"
+      },
+      {
+        "part": "value",
+        "selector": ".fx-knob__value"
+      },
+      {
+        "part": "field",
+        "selector": ".fx-knob-field"
+      }
+    ],
+    "options": {
+      "type": {
+        "attr": "data-type",
+        "default": "value",
+        "values": [
+          {
+            "value": "value",
+            "note": "min…max, 270° yoy"
+          },
+          {
+            "value": "angle",
+            "note": "0…359°, aylanib ötadi"
+          }
+        ]
+      },
+      "size": {
+        "attr": "data-size",
+        "default": "md",
+        "values": [
+          {
+            "value": "sm"
+          },
+          {
+            "value": "md"
+          },
+          {
+            "value": "lg"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "focus",
+        "trigger": "interaction",
+        "selector": ":focus-visible"
+      },
+      {
+        "name": "dragging",
+        "trigger": "attribute",
+        "selector": "[data-dragging]"
+      },
+      {
+        "name": "disabled",
+        "trigger": "attribute",
+        "selector": "[aria-disabled=\"true\"]"
+      }
+    ],
+    "accessibility": {
+      "apg": "slider",
+      "role": "slider",
+      "keyboard": [
+        {
+          "keys": "→ ↑",
+          "action": "Bir qadam oşiradi"
+        },
+        {
+          "keys": "← ↓",
+          "action": "Bir qadam kamaytiradi"
+        },
+        {
+          "keys": "PageUp / PageDown",
+          "action": "10 qadam (burçakda 15°)"
+        },
+        {
+          "keys": "Home / End",
+          "action": "Eng kam / eng köp qiymat"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-brand-solid",
+      "--fx-bg-muted",
+      "--fx-bg-surface",
+      "--fx-border-color-focus",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-ease-standard",
+      "--fx-font-size-sm",
+      "--fx-font-size-xl",
+      "--fx-font-size-xs",
+      "--fx-font-weight-semibold",
+      "--fx-motion-instant",
+      "--fx-radius-circle",
+      "--fx-radius-pill",
+      "--fx-shadow-sm",
+      "--fx-space-1",
+      "--fx-space-12",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-text-primary",
+      "--fx-text-secondary"
+    ],
+    "since": "0.29.0",
+    "updated": "0.29.0",
+    "changes": [
+      {
+        "version": "0.29.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "new",
+            "text": "Burçak / knob (4.89): dumaloq tutqiç — qiymat (270° yoy) yoki burçak (0–359°), APG slider klaviaturasi, örtada raqam va birlik."
+          }
+        ]
+      }
+    ]
+  }
+}

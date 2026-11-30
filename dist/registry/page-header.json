@@ -1,0 +1,168 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "page-header",
+  "type": "registry:style",
+  "title": "Sahifa sarlavhasi",
+  "description": "Sahifa boşi: nom + soni, bitta qator izoh, öngda neytral amallar va bitta asosiy tugma. Sarlavha şrifti va moslaşuvi tokenlardan. Örinlar (2.140): tepada orqaga havola, meta qatori (holat, sana, muallif), ostida tablar, amallarning ortiqçasi «…» menyuda. Scrollda yiğiliş (4.155): data-collapse — yopişqoq, aylantirilganda katta sarlavha kiçik qatorga aylanadi, izoh va meta yaşirinadi (faqat CSS, scroll-driven).",
+  "files": [
+    {
+      "path": "foxui/page-header.css",
+      "type": "registry:file",
+      "target": "foxui/page-header.css",
+      "content": "@layer fx.components {\n  \n  .fx-page-header { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--fx-space-3) var(--fx-space-6); margin-block-end: var(--fx-space-6); }\n  .fx-page-header__main { display: grid; gap: var(--fx-space-2); flex: 1 1 auto; min-inline-size: 0; }\n  .fx-page-header__title { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--fx-space-1) var(--fx-space-3); min-inline-size: 0; overflow-wrap: break-word; margin: 0; font-family: var(--fx-font-family-display); font-size-adjust: var(--fx-font-adjust-display); font-size: var(--fx-font-size-display-sm); font-weight: var(--fx-font-weight-semibold); line-height: 1.15; text-wrap: balance; }\n  .fx-page-header__count { color: var(--fx-text-tertiary); font-family: var(--fx-font-family-sans); font-size-adjust: var(--fx-font-adjust-sans); font-size: var(--fx-font-size-lg); font-weight: var(--fx-font-weight-regular); font-variant-numeric: tabular-nums; }\n  .fx-page-header__text { margin: 0; max-inline-size: 70ch; color: var(--fx-text-secondary); font-size: var(--fx-font-size-sm); }\n  .fx-page-header__actions { display: flex; flex-wrap: wrap; gap: var(--fx-space-2); }\n  \n  .fx-page-header__back { flex: 0 0 100%; margin-block-end: calc(var(--fx-space-2) * -1); }\n  .fx-page-header__meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--fx-space-2) var(--fx-space-4); margin: 0; padding: 0; list-style: none; color: var(--fx-text-tertiary); font-size: var(--fx-font-size-sm); }\n  .fx-page-header__meta > li { display: inline-flex; align-items: center; gap: var(--fx-space-2); }\n  .fx-page-header__meta > li + li::before { content: \"\"; inline-size: calc(var(--fx-space-1) / 2); block-size: calc(var(--fx-space-1) / 2); border-radius: var(--fx-radius-circle); background: var(--fx-border-color-strong); }\n  .fx-page-header__tabs { flex: 0 0 100%; margin-block-start: var(--fx-space-2); }\n  .fx-page-header__actions { align-items: center; }\n  .fx-page-header__more { margin-inline-start: auto; }\n  \n  .fx-page-header[data-collapse] { position: sticky; inset-block-start: 0; z-index: 5; margin-block-end: var(--fx-space-4); padding-block: var(--fx-space-4) var(--fx-space-3); border-block-end: var(--fx-border-width-default) solid transparent; background: var(--fx-bg-page); }\n  .fx-page-header[data-collapse=\"surface\"] { background: var(--fx-bg-surface); }\n  @supports (animation-timeline: scroll()) {\n    @media (prefers-reduced-motion: no-preference) {\n      .fx-page-header[data-collapse] { animation: fx-ph-bar linear both; animation-timeline: scroll(nearest block); animation-range: 0 calc(var(--fx-space-12) * 2); }\n      .fx-page-header[data-collapse] .fx-page-header__title { animation: fx-ph-title linear both; animation-timeline: scroll(nearest block); animation-range: 0 calc(var(--fx-space-12) * 2); transform-origin: left center; }\n      .fx-page-header[data-collapse] :is(.fx-page-header__text, .fx-page-header__meta, .fx-page-header__back) { animation: fx-ph-hide linear both; animation-timeline: scroll(nearest block); animation-range: 0 var(--fx-space-12); }\n    }\n  }\n  @keyframes fx-ph-bar { to { padding-block: var(--fx-space-2); border-block-end-color: var(--fx-border-color-default); } }\n  @keyframes fx-ph-title { to { font-size: var(--fx-font-size-lg); } }\n  @keyframes fx-ph-hide { to { opacity: 0; block-size: 0; margin: 0; overflow: hidden; visibility: hidden; } }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<header class=\"fx-page-header\">\n  <a class=\"fx-back-link fx-page-header__back\" href=\"#\">Arizalar</a>\n  <div class=\"fx-page-header__main\">\n    <h1 class=\"fx-page-header__title\">Ariza #248 <span class=\"fx-page-header__count\">Yangi</span></h1>\n    <ul class=\"fx-page-header__meta\"><li>Aziz Karimov</li><li>12-oktabr, 14:30</li><li>Saytdagi forma</li></ul>\n  </div>\n  <div class=\"fx-page-header__actions\">\n    <button class=\"fx-btn\" data-variant=\"primary\">Qabul qiliş</button>\n    <button class=\"fx-btn fx-page-header__more\" data-variant=\"ghost\" data-shape=\"icon\" popovertarget=\"ph-more\" aria-haspopup=\"menu\" aria-label=\"Boşqa amallar\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M5 10h.01M10 10h.01M15 10h.01\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\"/></svg></button>\n    <div class=\"fx-menu\" id=\"ph-more\" role=\"menu\" popover data-fx-menu>\n      <button class=\"fx-menu__item\" role=\"menuitem\">Nusxa oliş</button>\n      <button class=\"fx-menu__item\" role=\"menuitem\">Arxivlaş</button>\n    </div>\n  </div>\n  <div class=\"fx-page-header__tabs\"><div class=\"fx-tabs\" role=\"tablist\" aria-label=\"Ariza\" data-fx-tabs>\n    <button class=\"fx-tabs__tab\" role=\"tab\" id=\"ph-t1\" aria-controls=\"ph-p1\" aria-selected=\"true\">Umumiy</button>\n    <button class=\"fx-tabs__tab\" role=\"tab\" id=\"ph-t2\" aria-controls=\"ph-p2\" aria-selected=\"false\">Tarix</button>\n  </div></div>\n</header>\n<div class=\"fx-tabs__panel\" role=\"tabpanel\" id=\"ph-p1\" aria-labelledby=\"ph-t1\" tabindex=\"0\">Ism, telefon, holat.</div>\n<div class=\"fx-tabs__panel\" role=\"tabpanel\" id=\"ph-p2\" aria-labelledby=\"ph-t2\" tabindex=\"0\" hidden>Özgarişlar tarixi.</div>\n<!-- Scrollda yigʻilish (4.155): aylantiriladigan hudud ichida -->\n<div style=\"block-size: 16rem; overflow: auto; border: 1px solid var(--fx-border-color-default); border-radius: var(--fx-radius-surface); padding-inline: var(--fx-space-4)\">\n  <header class=\"fx-page-header\" data-collapse>\n    <div class=\"fx-page-header__main\"><h1 class=\"fx-page-header__title\">Bitimlar <span class=\"fx-page-header__count\">128</span></h1><p class=\"fx-page-header__text\">Faol bitimlar · yangilangan 10:42</p></div>\n    <div class=\"fx-page-header__actions\"><button class=\"fx-btn\" data-variant=\"primary\" data-size=\"sm\">Yangi bitim</button></div>\n  </header>\n  <p>Röyxat… pastga aylantiring — sarlavha kiçrayadi.</p><p style=\"block-size: 40rem\">…</p>\n</div>",
+    "dont": [
+      "Ikkita asosiy tugma qöymang.",
+      "Sahifa amallarini tepa panelga köçirmang."
+    ],
+    "a11y": "Sahifada bitta <h1>.",
+    "qisqa": "Sahifa nomi, qisqa izoh va unga tegişli asosiy amallarni yuqorida bir joyga yiğadi.",
+    "category": "layout",
+    "layer": "compound",
+    "implementation": "css",
+    "whenToUse": [
+      "Har ilova sahifasining boşi."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Karta içidagi sarlavha",
+        "use": "card"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-page-header",
+        "required": true
+      },
+      {
+        "part": "main",
+        "selector": ".fx-page-header__main"
+      },
+      {
+        "part": "title",
+        "selector": ".fx-page-header__title",
+        "required": true
+      },
+      {
+        "part": "count",
+        "selector": ".fx-page-header__count"
+      },
+      {
+        "part": "text",
+        "selector": ".fx-page-header__text"
+      },
+      {
+        "part": "actions",
+        "selector": ".fx-page-header__actions"
+      },
+      {
+        "part": "back",
+        "selector": ".fx-page-header__back"
+      },
+      {
+        "part": "meta",
+        "selector": ".fx-page-header__meta"
+      },
+      {
+        "part": "tabs",
+        "selector": ".fx-page-header__tabs"
+      },
+      {
+        "part": "more",
+        "selector": ".fx-page-header__more"
+      }
+    ],
+    "options": {
+      "collapse": {
+        "attr": "data-collapse",
+        "default": null,
+        "values": [
+          {
+            "value": "true",
+            "selector": ".fx-page-header[data-collapse]",
+            "note": "sahifa fonida"
+          },
+          {
+            "value": "surface",
+            "note": "sirt (karta) fonida"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "collapsed",
+        "trigger": "scroll",
+        "selector": "[data-collapse]"
+      }
+    ],
+    "accessibility": {
+      "keyboard": []
+    },
+    "tokens": [
+      "--fx-bg-page",
+      "--fx-bg-surface",
+      "--fx-border-color-default",
+      "--fx-border-color-strong",
+      "--fx-border-width-default",
+      "--fx-font-adjust-display",
+      "--fx-font-adjust-sans",
+      "--fx-font-family-display",
+      "--fx-font-family-sans",
+      "--fx-font-size-display-sm",
+      "--fx-font-size-lg",
+      "--fx-font-size-sm",
+      "--fx-font-weight-regular",
+      "--fx-font-weight-semibold",
+      "--fx-radius-circle",
+      "--fx-space-1",
+      "--fx-space-12",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-space-6",
+      "--fx-text-secondary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.13.0",
+    "updated": "0.28.0",
+    "changes": [
+      {
+        "version": "0.28.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Scrollda yiğiliş (data-collapse) — faqat CSS"
+          }
+        ]
+      },
+      {
+        "version": "0.23.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "improved",
+            "text": "orqaga, meta qatori, ostida tablar, amallar ortiqçasi"
+          }
+        ]
+      },
+      {
+        "version": "0.13.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Sahifa sarlavhasi — nom + soni, izoh, neytral amallar va bitta asosiy tugma"
+          }
+        ]
+      }
+    ]
+  }
+}

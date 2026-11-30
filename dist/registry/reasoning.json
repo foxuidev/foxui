@@ -1,0 +1,141 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "reasoning",
+  "type": "registry:style",
+  "title": "Fikrlaş (chain of thought)",
+  "description": "Yiğiladigan fikrlaş bloki: «12 soniya öyladi ▸» — oçilsa mulohaza matni. Öylaş paytida (data-state=\"thinking\") oçiq va sarlavha yaltiraydi; tugagaç özi yopiladi (foydalanuvçi oçgan bölsa — tegilmaydi).",
+  "files": [
+    {
+      "path": "foxui/reasoning.css",
+      "type": "registry:file",
+      "target": "foxui/reasoning.css",
+      "content": "@layer fx.components {\n  \n  .fx-reasoning { font-size: var(--fx-font-size-sm); color: var(--fx-text-secondary); }\n  .fx-reasoning > summary { display: inline-flex; align-items: center; gap: var(--fx-space-2); margin-inline-start: calc(var(--fx-space-2) * -1); padding: var(--fx-space-1) var(--fx-space-2); border-radius: var(--fx-radius-control); list-style: none; color: var(--fx-text-tertiary); cursor: pointer; user-select: none; transition: background-color var(--fx-motion-fast) var(--fx-ease-standard), color var(--fx-motion-fast) var(--fx-ease-standard); }\n  .fx-reasoning > summary::-webkit-details-marker { display: none; }\n  .fx-reasoning > summary:hover { background: var(--fx-bg-muted); color: var(--fx-text-primary); }\n  .fx-reasoning > summary:active { background: var(--fx-bg-pressed); }\n  .fx-reasoning > summary:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-default); }\n  .fx-reasoning > summary > svg { flex: none; inline-size: var(--fx-size-icon-sm); block-size: var(--fx-size-icon-sm); fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }\n  .fx-reasoning[data-state=\"thinking\"] > summary > svg:first-child { stroke: var(--fx-text-brand); animation: fx-pulse var(--fx-duration-pulse) var(--fx-ease-standard) infinite; }\n  .fx-reasoning__label { font-weight: var(--fx-font-weight-medium); }\n  .fx-reasoning__chev { transition: rotate var(--fx-motion-base) var(--fx-ease-standard); }\n  .fx-reasoning[open] .fx-reasoning__chev { rotate: 90deg; }\n  .fx-reasoning__body { margin-block-start: var(--fx-space-1); padding-inline-start: var(--fx-space-4); border-inline-start: var(--fx-border-width-default) solid var(--fx-border-color-default); line-height: 1.6; animation: fx-fade-in var(--fx-motion-base) var(--fx-ease-enter); }\n  .fx-reasoning__body > :first-child { margin-block-start: 0; }\n  .fx-reasoning__body > :last-child { margin-block-end: 0; }\n  @media (prefers-reduced-motion: reduce) { .fx-reasoning[data-state=\"thinking\"] > summary > svg:first-child { animation: none; } }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<details class=\"fx-reasoning\" id=\"rs1\" data-fx-reasoning data-state=\"thinking\" open>\n  <summary><svg data-fx-icon=\"spark\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z\"/></svg><span class=\"fx-reasoning__label\">Öylayapti…</span><svg data-fx-icon=\"chev\" class=\"fx-reasoning__chev\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M9 6l6 6-6 6\"/></svg></summary>\n  <div class=\"fx-reasoning__body\"><p>Mijozlar jadvalida 12 ta yozuv 2 yildan beri özgarmagan. Avval ularni arxivga köçiriş, keyin hisobotni qayta hisoblaş kerak. Öçirişdan oldin ruxsat sörayman.</p></div>\n</details>\n<details class=\"fx-reasoning\" data-fx-reasoning data-state=\"done\">\n  <summary><svg data-fx-icon=\"spark\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z\"/></svg><span class=\"fx-reasoning__label\">12 soniya öyladi</span><svg data-fx-icon=\"chev\" class=\"fx-reasoning__chev\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M9 6l6 6-6 6\"/></svg></summary>\n  <div class=\"fx-reasoning__body\"><p>Mijozlar jadvalida 12 ta yozuv 2 yildan beri özgarmagan. Avval ularni arxivga köçiriş, keyin hisobotni qayta hisoblaş kerak. Öçirişdan oldin ruxsat sörayman.</p></div>\n</details>",
+    "dont": [
+      "Fikrlaş matnini asosiy javob bilan aralaştirmang — alohida blok.",
+      "Yopilgan holatda davomiylikni yaşirmang («12 soniya öyladi»).",
+      "data-state ni qölda özgartirgan bölsangiz, oçiq/yopiq holatni ham qölda boşqarmang — JS özi hal qiladi."
+    ],
+    "a11y": "Native <details>/<summary>: Enter/Space oçadi-yopadi, fokus halqasi bor. Sarlavhadagi matn holatni söz bilan aytadi (Öylayapti… / 12 soniya öyladi).",
+    "qisqa": "AI qança vaqt öylaganini körsatadi. Batafsil mulohazani oçib öqiş mumkin.",
+    "category": "display",
+    "layer": "molecule",
+    "implementation": "css+js",
+    "whenToUse": [
+      "AI mulohazasini ixtiyoriy körsatiş."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Bajarilgan qadamlar va vosita çaqiruvlari",
+        "use": "trace"
+      },
+      {
+        "text": "Oddiy yiğiladigan bölim",
+        "use": "accordion"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-reasoning",
+        "required": true
+      },
+      {
+        "part": "label",
+        "selector": ".fx-reasoning__label",
+        "required": true
+      },
+      {
+        "part": "chev",
+        "selector": ".fx-reasoning__chev"
+      },
+      {
+        "part": "body",
+        "selector": ".fx-reasoning__body",
+        "required": true
+      }
+    ],
+    "options": {
+      "state": {
+        "attr": "data-state",
+        "default": "done",
+        "values": [
+          {
+            "value": "thinking",
+            "note": "Oçiq, yaltiraydi; “done” ga ötganda yopiladi."
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "open",
+        "trigger": "attribute",
+        "selector": "[open]"
+      },
+      {
+        "name": "hover",
+        "trigger": "interaction",
+        "selector": ":hover"
+      },
+      {
+        "name": "focus",
+        "trigger": "interaction",
+        "selector": ":focus-visible"
+      }
+    ],
+    "accessibility": {
+      "apg": "disclosure",
+      "role": null,
+      "keyboard": [
+        {
+          "keys": "Enter, Space",
+          "action": "Oçadi / yopadi"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-muted",
+      "--fx-bg-pressed",
+      "--fx-border-color-default",
+      "--fx-border-color-focus",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-duration-pulse",
+      "--fx-ease-enter",
+      "--fx-ease-standard",
+      "--fx-font-size-sm",
+      "--fx-font-weight-medium",
+      "--fx-motion-base",
+      "--fx-motion-fast",
+      "--fx-radius-control",
+      "--fx-size-icon-sm",
+      "--fx-space-1",
+      "--fx-space-2",
+      "--fx-space-4",
+      "--fx-text-brand",
+      "--fx-text-primary",
+      "--fx-text-secondary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.23.0",
+    "updated": "0.23.0",
+    "changes": [
+      {
+        "version": "0.23.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Fikrlaş bloki — özi yopiladigan mulohaza"
+          }
+        ]
+      }
+    ]
+  }
+}

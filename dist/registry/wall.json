@@ -1,0 +1,129 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "wall",
+  "type": "registry:style",
+  "title": "Suhbat devori",
+  "description": "Xabarlar ortidagi sokin fon va naqş: nuqta, daftar katagi, girih yoki loyihaning öz naqşi. Devor joyida turadi, içidagi xabarlar röyxati aylanadi; naqş rangi matn rangidan olinadi — kun va tunda özi moslaşadi. Devor ustida kiruvçi pufakça yuza rangiga ötadi.",
+  "files": [
+    {
+      "path": "foxui/wall.css",
+      "type": "registry:file",
+      "target": "foxui/wall.css",
+      "content": "@layer fx.components {\n  \n  .fx-wall { --fx-wall-bg: var(--fx-bg-subtle); --fx-wall-ink: var(--fx-text-primary); --fx-wall-opacity: 0.06; --fx-wall-image: none; --fx-wall-size: calc(var(--fx-space-12) * 5); position: relative; isolation: isolate; display: grid; min-block-size: 0; background: var(--fx-wall-bg); --fx-chat-bubble-in: var(--fx-bg-surface); }\n  .fx-wall::before { content: \"\"; position: absolute; inset: 0; z-index: -1; background: var(--fx-wall-ink); opacity: var(--fx-wall-opacity); mask: var(--_mask); pointer-events: none; }\n  .fx-wall:not([data-pattern])::before, .fx-wall[data-pattern=\"none\"]::before { content: none; }\n  .fx-wall[data-pattern=\"nuqta\"] { --_s: calc(var(--fx-space-1) * 5); --_mask: radial-gradient(circle at center, black calc(var(--fx-border-width-default) * 1), transparent calc(var(--fx-border-width-default) * 1.6)) 0 0 / var(--_s) var(--_s); }\n  .fx-wall[data-pattern=\"daftar\"] { --_s: var(--fx-space-6); --_l: var(--fx-border-width-default); --_mask: linear-gradient(to bottom, black var(--_l), transparent var(--_l)) 0 0 / var(--_s) var(--_s), linear-gradient(to right, black var(--_l), transparent var(--_l)) 0 0 / var(--_s) var(--_s); }\n  .fx-wall[data-pattern=\"girih\"] { --_s: var(--fx-space-12); --_mask: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='black' stroke-width='1.1'%3E%3Cpath d='M24 7 41 24 24 41 7 24ZM12 12H36V36H12ZM24 0V7M24 41V48M0 24H7M41 24H48M0 0 12 12M48 0 36 12M0 48 12 36M48 48 36 36'/%3E%3C/svg%3E\") 0 0 / var(--_s) var(--_s); }\n  .fx-wall[data-pattern=\"custom\"] { --_mask: var(--fx-wall-image) 0 0 / var(--fx-wall-size); }\n  .fx-wall > * { min-block-size: 0; }\n  @media (forced-colors: active) { .fx-wall::before { content: none; } }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "beta",
+    "example": "<div class=\"fx-wall\" data-pattern=\"girih\" style=\"block-size:14rem;border-radius:var(--fx-radius-surface);overflow:hidden\">\n  <div style=\"overflow-y:auto;padding:var(--fx-space-4)\" role=\"log\" aria-label=\"Xabarlar\" tabindex=\"0\">\n    <div class=\"fx-message\" data-variant=\"bubble\" data-dir=\"in\" data-group=\"single\"><span class=\"fx-avatar\" data-color=\"coral\" role=\"img\" aria-label=\"Dilnoza\">D</span><span class=\"fx-message__name\" data-author=\"1\">Dilnoza</span><div class=\"fx-message__body\">Maket tayyor, körib çiqasizmi?<span class=\"fx-message__time\">10:20</span></div></div>\n    <div class=\"fx-message\" data-variant=\"bubble\" data-dir=\"out\" data-group=\"single\"><div class=\"fx-message__body\">Zör, rahmat!<span class=\"fx-message__time\">10:21<span class=\"fx-message__tick\" data-s=\"read\" role=\"img\" aria-label=\"Öqildi\"></span></span></div></div>\n  </div>\n</div>",
+    "dont": [
+      "Devorning özini aylantirmang — naqş xabarlar bilan birga suriladi; aylanadigan röyxat devor içida tursin.",
+      "Naqşni kuçaytirmang: --fx-wall-opacity 0,12 dan oşsa matn öqilişi qiyinlaşadi.",
+      "Brend naqşini yadroga qöşmang — loyiha --fx-wall-image orqali beradi."
+    ],
+    "a11y": "Devor — faqat bezak (::before, pointer-events yöq); ma'no taşimaydi. Majburiy ranglar rejimida naqş öçadi. Içidagi röyxat role=log va klaviaturada aylanadi (tabindex=0).",
+    "qisqa": "Suhbat xabarlari ortiga naqşli fon beradi. Xabarlar surilganda fon joyida qoladi.",
+    "category": "layout",
+    "layer": "primitive",
+    "implementation": "css",
+    "whenToUse": [
+      "Suhbat oynasida xabarlar maydonini röyxat va panellardan ajratiş, pufakçalarga sokin fon beriş kerak bölganda.",
+      "Foydalanuvçi çat fonini tanlaydigan sozlamada (nuqta · daftar · girih · fonsiz)."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Sahifa yoki bölim foni (gradient, nur, tör)",
+        "use": "bg"
+      },
+      {
+        "text": "Hujjat ustidagi suv belgisi",
+        "use": "watermark"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-wall",
+        "required": true
+      }
+    ],
+    "options": {
+      "pattern": {
+        "attr": "data-pattern",
+        "default": "none",
+        "values": [
+          {
+            "value": "none"
+          },
+          {
+            "value": "nuqta"
+          },
+          {
+            "value": "daftar"
+          },
+          {
+            "value": "girih"
+          },
+          {
+            "value": "custom"
+          }
+        ]
+      }
+    },
+    "states": [],
+    "cssProperties": [
+      {
+        "name": "--fx-wall-bg",
+        "type": "<color>",
+        "note": "Devor foni (standart — bg-subtle)"
+      },
+      {
+        "name": "--fx-wall-ink",
+        "type": "<color>",
+        "note": "Naqş rangi (standart — matn rangi)"
+      },
+      {
+        "name": "--fx-wall-opacity",
+        "type": "<number>",
+        "note": "Naqş kuçi, 0–0,12 (standart 0,06)"
+      },
+      {
+        "name": "--fx-wall-image",
+        "type": "<image>",
+        "note": "Loyihaning öz naqşi — data-pattern=\"custom\" bilan (mask sifatida, bir rangli)"
+      },
+      {
+        "name": "--fx-wall-size",
+        "type": "<length>",
+        "note": "Öz naqş katagi ölçami"
+      }
+    ],
+    "accessibility": {
+      "role": "none",
+      "keyboard": []
+    },
+    "tokens": [
+      "--fx-bg-subtle",
+      "--fx-bg-surface",
+      "--fx-border-width-default",
+      "--fx-space-1",
+      "--fx-space-12",
+      "--fx-space-6",
+      "--fx-text-primary"
+    ],
+    "since": "0.205.0",
+    "updated": "0.205.0",
+    "changes": [
+      {
+        "version": "0.205.0",
+        "date": "2026-11-22",
+        "items": [
+          {
+            "type": "new",
+            "text": "Suhbat devori (fx-wall): xabarlar ortidagi sokin fon va naqş — nuqta, daftar katagi, girih yoki loyihangizning öz naqşi (--fx-wall-image). Naqş joyida turadi, xabarlar uning ustida aylanadi; rangi matn rangidan olinadi, şuning uçun kun va tunda özi moslaşadi."
+          }
+        ]
+      }
+    ]
+  }
+}

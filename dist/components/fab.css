@@ -1,0 +1,33 @@
+@layer fx.components {
+  
+  .fx-fab { --_s: calc(var(--fx-control-h-lg) + var(--fx-space-2)); position: fixed; z-index: 20; inset-block-end: calc(var(--fx-space-6) + env(safe-area-inset-bottom, 0px)); inset-inline-end: var(--fx-space-6); display: flex; flex-direction: column-reverse; align-items: flex-end; gap: var(--fx-space-3);background: none; }
+  .fx-fab[data-position="start"] { inset-inline: var(--fx-space-6) auto; align-items: flex-start; }
+  .fx-fab[data-position="inline"] { position: relative; inset: auto; z-index: auto; }
+  
+  @media (max-width: 839.98px) {
+    body:has(.fx-rail):not(:has(.fx-shell[data-mobile="top"])) .fx-fab:not([data-position="inline"]) { inset-block-end: calc(var(--fx-space-12) + var(--fx-space-4) + var(--fx-space-4) + env(safe-area-inset-bottom, 0px)); }
+  }
+  .fx-fab__btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: var(--fx-space-2); min-inline-size: var(--_s); block-size: var(--_s); padding: 0 var(--fx-space-4); border: 0; border-radius: calc(var(--_s) * 0.3 * (1 - var(--fx-knob-pill)) + var(--_s) / 2 * var(--fx-knob-pill)); background: var(--fx-bg-brand-solid); color: var(--fx-text-on-brand); box-shadow: var(--fx-shadow-lg); font: inherit; font-size: var(--fx-font-size-md); font-weight: var(--fx-font-weight-semibold); cursor: pointer; transition: background-color var(--fx-motion-fast) var(--fx-ease-standard), box-shadow var(--fx-motion-fast) var(--fx-ease-standard), scale var(--fx-motion-instant) var(--fx-ease-standard); }
+  .fx-fab__btn:hover { background: var(--fx-bg-brand-solid-hover); box-shadow: var(--fx-shadow-lg), var(--fx-shadow-md); }
+  .fx-fab__btn:active { scale: var(--fx-motion-press); }
+  .fx-fab__btn:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); }
+  .fx-fab__btn > svg { flex: none; inline-size: var(--fx-size-icon-md); block-size: var(--fx-size-icon-md); fill: none; stroke: currentColor; transition: rotate var(--fx-motion-base) var(--fx-ease-emphasized); }
+  .fx-fab__btn[aria-expanded="true"] > svg { rotate: 45deg; }
+  .fx-fab:not([data-extended]) .fx-fab__btn { padding: 0; }
+  
+  .fx-fab:not([data-extended]) .fx-fab__btn > svg { inline-size: calc(var(--_s) * 0.5); block-size: calc(var(--_s) * 0.5); }
+  .fx-fab:not([data-extended]) .fx-fab__label { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .fx-fab[data-size="sm"] { --_s: var(--fx-control-h-md); }
+  
+  .fx-fab[data-shape="circle"] .fx-fab__btn { inline-size: var(--_s); min-inline-size: 0; padding: 0; aspect-ratio: 1; border-radius: var(--fx-radius-circle); }
+  
+  .fx-fab__actions { display: flex; flex-direction: column-reverse; align-items: inherit; gap: var(--fx-space-2); margin: 0; padding: 0; list-style: none; }
+  .fx-fab__actions[hidden] { display: none; }
+  .fx-fab__action { display: inline-flex; align-items: center; gap: var(--fx-space-3); padding: 0 var(--fx-space-4) 0 var(--fx-space-3); block-size: var(--fx-control-h-md); border: var(--fx-border-width-default) solid var(--fx-border-color-surface); border-radius: var(--fx-radius-circle); background: var(--fx-bg-surface); color: var(--fx-text-primary); box-shadow: var(--fx-shadow-md); font: inherit; font-size: var(--fx-font-size-sm); font-weight: var(--fx-font-weight-medium); white-space: nowrap; cursor: pointer; animation: fx-fab-in var(--fx-motion-base) var(--fx-ease-emphasized) both; animation-delay: calc(var(--i, 0) * var(--fx-duration-stagger) * var(--fx-knob-motion-stagger)); transition: background-color var(--fx-motion-fast) var(--fx-ease-standard); }
+  .fx-fab__action:hover { background: var(--fx-bg-subtle); }
+  .fx-fab__action:active { background: var(--fx-bg-muted); }
+  .fx-fab__action:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); }
+  .fx-fab__action > svg { inline-size: var(--fx-size-icon-md); block-size: var(--fx-size-icon-md); fill: none; stroke: currentColor; color: var(--fx-text-secondary); }
+  @keyframes fx-fab-in { from { opacity: 0; translate: 0 var(--fx-motion-shift-md); scale: 0.9; } }
+  @media (forced-colors: active) { .fx-fab__btn, .fx-fab__action { border: var(--fx-border-width-default) solid ButtonText; } }
+}

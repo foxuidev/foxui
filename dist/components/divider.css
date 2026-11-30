@@ -1,0 +1,13 @@
+@layer fx.components {
+  
+  .fx-divider { display: block; margin: 0; border: 0; background: var(--fx-border-color-default); block-size: var(--fx-border-width-default); inline-size: 100%; color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); }
+  .fx-divider:not(:empty) { display: flex; align-items: center; gap: var(--fx-space-3); background: none; block-size: auto; }
+  .fx-divider:not(:empty)::before, .fx-divider:not(:empty)::after { content: ""; flex: 1; block-size: var(--fx-border-width-default); background: var(--fx-border-color-default); }
+  .fx-divider[data-align="start"]:not(:empty)::before { flex: 0 0 var(--fx-space-6); }
+  .fx-divider[data-align="end"]:not(:empty)::after { flex: 0 0 var(--fx-space-6); }
+  
+  .fx-divider[data-strength="strong"] { background: var(--fx-border-color-strong); }
+  .fx-divider[data-strength="strong"]:not(:empty)::before, .fx-divider[data-strength="strong"]:not(:empty)::after { background: var(--fx-border-color-strong); }
+  
+  .fx-divider[data-orientation="vertical"] { display: inline-block; inline-size: var(--fx-border-width-default); block-size: auto; align-self: stretch; min-block-size: var(--fx-space-4); }
+}

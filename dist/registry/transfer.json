@@ -1,0 +1,146 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "transfer",
+  "type": "registry:style",
+  "title": "Ötkazgiç",
+  "description": "Ikki röyxat: “Mavjud” va “Tanlangan”. Bandlarni belgilab, örtadagi tugma bilan boşqa tomonga ötkazasiz; har panelda hammasini belgilaş, qidiruv va sanagiç. Katta röyxatdan köp band tanlaş (ruxsatlar, ustunlar, a'zolar) uçun. Hodisa `fx-transfer-change`.",
+  "files": [
+    {
+      "path": "foxui/transfer.css",
+      "type": "registry:file",
+      "target": "foxui/transfer.css",
+      "content": "@layer fx.components {\n  \n  .fx-transfer { display: grid; grid-template-columns: 1fr auto 1fr; align-items: stretch; gap: var(--fx-space-3); }\n  .fx-transfer__pane { display: grid; grid-template-rows: auto auto 1fr; gap: var(--fx-space-2); min-inline-size: 0; padding: var(--fx-space-3); border: var(--fx-border-width-default) solid var(--fx-border-color-surface); border-radius: var(--fx-radius-surface); background: var(--fx-bg-surface); }\n  .fx-transfer__head { display: flex; align-items: center; justify-content: space-between; gap: var(--fx-space-2); font-size: var(--fx-font-size-sm); font-weight: var(--fx-font-weight-medium); }\n  .fx-transfer__count { color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-regular); }\n  .fx-transfer__list { display: grid; align-content: start; gap: calc(var(--fx-space-1) / 2); margin: 0; padding: 0; list-style: none; block-size: calc(var(--fx-control-h-lg) * 4); overflow: auto; }\n  .fx-transfer__list > li[hidden] { display: none; }\n  .fx-transfer__item { display: flex; align-items: center; padding-inline: var(--fx-space-2); border-radius: var(--fx-radius-nav); }\n  .fx-transfer__item:hover { background: var(--fx-bg-muted); }\n  .fx-transfer__item:active { background: var(--fx-bg-pressed); }\n  .fx-transfer__item:has(input:checked) { background: var(--fx-bg-brand-subtle); }\n  .fx-transfer__item .fx-check { inline-size: 100%; }\n  .fx-transfer__empty { padding: var(--fx-space-6) var(--fx-space-3); color: var(--fx-text-tertiary); font-size: var(--fx-font-size-sm); text-align: center; }\n  .fx-transfer__empty[hidden] { display: none; }\n  .fx-transfer__actions { display: flex; flex-direction: column; justify-content: center; gap: var(--fx-space-2); }\n  .fx-transfer__actions .fx-btn { font-size: var(--fx-font-size-md); }\n  .fx-transfer__actions .fx-btn:disabled { opacity: 0.4; }\n  @media (max-width: 599.98px) {\n    .fx-transfer { grid-template-columns: 1fr; }\n    .fx-transfer__actions { flex-direction: row; justify-content: center; }\n    .fx-transfer__actions .fx-btn { rotate: 90deg; }\n  }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div class=\"fx-transfer\" data-fx-transfer role=\"group\" aria-label=\"Hisobot ustunlari\">\n  <section class=\"fx-transfer__pane\" data-pane=\"source\" data-empty=\"Hammasi tanlangan\">\n    <div class=\"fx-transfer__head\"><label class=\"fx-check\"><input type=\"checkbox\" data-all><span class=\"fx-check__box\"></span>Mavjud</label><span class=\"fx-transfer__count\" data-count aria-live=\"polite\"></span></div>\n    <input class=\"fx-input\" data-size=\"sm\" type=\"search\" placeholder=\"Qidiriş\" aria-label=\"Mavjud ustunlardan qidiriş\">\n    <ul class=\"fx-transfer__list\"><li class=\"fx-transfer__item\"><label class=\"fx-check\"><input type=\"checkbox\" value=\"ism\"><span class=\"fx-check__box\"></span>Ism</label></li><li class=\"fx-transfer__item\"><label class=\"fx-check\"><input type=\"checkbox\" value=\"tel\"><span class=\"fx-check__box\"></span>Telefon</label></li><li class=\"fx-transfer__item\"><label class=\"fx-check\"><input type=\"checkbox\" value=\"manba\"><span class=\"fx-check__box\"></span>Manba</label></li><li class=\"fx-transfer__item\"><label class=\"fx-check\"><input type=\"checkbox\" value=\"menejer\"><span class=\"fx-check__box\"></span>Menejer</label></li><li class=\"fx-transfer__item\"><label class=\"fx-check\"><input type=\"checkbox\" value=\"summa\"><span class=\"fx-check__box\"></span>Summa</label></li></ul>\n  </section>\n  <div class=\"fx-transfer__actions\">\n    <button type=\"button\" class=\"fx-btn\" data-variant=\"outline\" data-size=\"sm\" data-shape=\"icon\" data-move=\"right\" aria-label=\"Tanlanganlarni öngga ötkaziş\" disabled>→</button>\n    <button type=\"button\" class=\"fx-btn\" data-variant=\"outline\" data-size=\"sm\" data-shape=\"icon\" data-move=\"left\" aria-label=\"Tanlanganlarni çapga qaytariş\" disabled>←</button>\n  </div>\n  <section class=\"fx-transfer__pane\" data-pane=\"target\" data-empty=\"Hali heç narsa tanlanmagan\">\n    <div class=\"fx-transfer__head\"><label class=\"fx-check\"><input type=\"checkbox\" data-all><span class=\"fx-check__box\"></span>Tanlangan</label><span class=\"fx-transfer__count\" data-count aria-live=\"polite\"></span></div>\n    <input class=\"fx-input\" data-size=\"sm\" type=\"search\" placeholder=\"Qidiriş\" aria-label=\"Tanlanganlardan qidiriş\">\n    <ul class=\"fx-transfer__list\"><li class=\"fx-transfer__item\"><label class=\"fx-check\"><input type=\"checkbox\" value=\"sana\"><span class=\"fx-check__box\"></span>Sana</label></li></ul>\n  </section>\n</div>",
+    "dont": [
+      "10 tadan kam band uçun işlatmang — checkbox guruhi yetadi.",
+      "Tartib muhim bölsa (ustun tartibi) — alohida tartiblaş qöşing, ötkazgiç tartibni saqlamaydi.",
+      "Ötkaziş tugmalarini faqat ikon qilib aria-label'siz qoldirmang."
+    ],
+    "a11y": "Panel — checkbox röyxati (native, Tab/Space), “hammasini belgilaş” — aralaş holat (indeterminate). Tugmalar belgilangan band yöqda disabled; ötkazilgaç fokus köçirilgan bandga tuşadi. Sanagiç aria-live=\"polite\".",
+    "qisqa": "Ikki röyxat orasida bandlarni köçiradi. Ruxsatlar yoki jamoa a'zolarini tanlaşda kerak böladi.",
+    "category": "selection",
+    "layer": "pattern",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Katta röyxatdan köp band tanlaş va tanlanganlarni körib turiş (ruxsatlar, ustunlar, a'zolar)."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Oz sonli variant",
+        "use": "check"
+      },
+      {
+        "text": "Qidiruvli köp tanlov (chip)",
+        "use": "multiselect"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-transfer",
+        "required": true
+      },
+      {
+        "part": "pane",
+        "selector": ".fx-transfer__pane",
+        "required": true
+      },
+      {
+        "part": "head",
+        "selector": ".fx-transfer__head"
+      },
+      {
+        "part": "count",
+        "selector": ".fx-transfer__count"
+      },
+      {
+        "part": "list",
+        "selector": ".fx-transfer__list",
+        "required": true
+      },
+      {
+        "part": "item",
+        "selector": ".fx-transfer__item",
+        "required": true
+      },
+      {
+        "part": "empty",
+        "selector": ".fx-transfer__empty"
+      },
+      {
+        "part": "actions",
+        "selector": ".fx-transfer__actions",
+        "required": true
+      }
+    ],
+    "options": {},
+    "states": [
+      {
+        "name": "checked",
+        "trigger": "attribute",
+        "selector": ":checked"
+      },
+      {
+        "name": "disabled",
+        "trigger": "attribute",
+        "selector": ":disabled"
+      }
+    ],
+    "accessibility": {
+      "role": "group",
+      "keyboard": [
+        {
+          "keys": "Tab, Space",
+          "action": "Bandni belgilaydi"
+        },
+        {
+          "keys": "Enter (tugmada)",
+          "action": "Belgilanganlarni ötkazadi"
+        }
+      ],
+      "aria": [
+        "Aralaş holat: indeterminate; sanagiç aria-live."
+      ]
+    },
+    "tokens": [
+      "--fx-bg-brand-subtle",
+      "--fx-bg-muted",
+      "--fx-bg-pressed",
+      "--fx-bg-surface",
+      "--fx-border-color-surface",
+      "--fx-border-width-default",
+      "--fx-control-h-lg",
+      "--fx-font-size-md",
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-font-weight-medium",
+      "--fx-font-weight-regular",
+      "--fx-radius-nav",
+      "--fx-radius-surface",
+      "--fx-space-1",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-6",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.24.0",
+    "updated": "0.24.0",
+    "changes": [
+      {
+        "version": "0.24.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Ötkazgiç: ikki röyxat"
+          }
+        ]
+      }
+    ]
+  }
+}

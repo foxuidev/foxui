@@ -1,0 +1,35 @@
+@layer fx.components {
+  
+  .fx-otp { --_h: var(--fx-control-h-md); display: grid; justify-items: start; gap: var(--fx-space-2); }
+  .fx-otp[data-size="lg"] { --_h: var(--fx-control-h-lg); }
+  .fx-otp__cells { display: flex; align-items: center; gap: var(--fx-space-2); }
+  .fx-otp__cell {
+    box-sizing: border-box;
+    inline-size: var(--_h);
+    block-size: var(--_h);
+    padding: 0;
+    font: inherit;
+    font-size: var(--fx-font-size-lg);
+    font-weight: var(--fx-font-weight-semibold);
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    color: var(--fx-text-primary);
+    background: var(--fx-bg-field);
+    border: var(--fx-border-width-default) solid var(--fx-border-color-field);
+    border-radius: calc(var(--fx-knob-pill) * var(--_h) / 2 + (1 - var(--fx-knob-pill)) * var(--fx-radius-control));
+    caret-color: transparent;
+    transition: border-color var(--fx-motion-fast) var(--fx-ease-standard), background-color var(--fx-motion-fast) var(--fx-ease-standard), scale var(--fx-motion-instant) var(--fx-ease-standard);
+  }
+  .fx-otp__cell:hover { border-color: var(--fx-border-color-strong); }
+  .fx-otp__cell:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: calc(var(--fx-border-width-default) * -1); background: var(--fx-bg-surface); }
+  .fx-otp__cell[data-filled] { border-color: var(--fx-border-color-strong); }
+  .fx-otp__cell:disabled { background: var(--fx-bg-muted); color: var(--fx-text-disabled); cursor: not-allowed; }
+  .fx-otp[data-state="complete"] .fx-otp__cell { border-color: var(--fx-border-color-focus); }
+  .fx-otp[data-state="error"] .fx-otp__cell { border-color: var(--fx-border-color-error); animation: fx-shake var(--fx-motion-slow) var(--fx-ease-standard); }
+  .fx-otp__sep { flex: none; inline-size: var(--fx-space-3); block-size: var(--fx-border-width-focus); border-radius: var(--fx-radius-circle); background: var(--fx-border-color-strong); }
+  .fx-otp__msg { margin: 0; font-size: var(--fx-font-size-xs); color: var(--fx-text-tertiary); }
+  .fx-otp[data-state="error"] .fx-otp__msg { color: var(--fx-text-error); }
+  .fx-otp__resend { padding: 0; border: 0; background: none; font: inherit; font-size: var(--fx-font-size-sm); font-weight: var(--fx-font-weight-semibold); color: var(--fx-text-brand); text-decoration: underline; text-underline-offset: var(--fx-space-1); cursor: pointer; font-variant-numeric: tabular-nums; }
+  .fx-otp__resend:disabled { color: var(--fx-text-tertiary); text-decoration: none; cursor: default; font-weight: var(--fx-font-weight-regular); }
+  .fx-otp__resend:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); border-radius: var(--fx-radius-control); }
+}

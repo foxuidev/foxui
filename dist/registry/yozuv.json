@@ -1,0 +1,103 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "yozuv",
+  "type": "registry:style",
+  "title": "Yozuv tanlovi",
+  "description": "Öquvçi uçun yozuv tanlovi (Qaror 22.10 #4): Yangi (davlat alifbosi: ş ç ö ğ) · Eski lotin · Кирилл. Sahifa yangi alifboda yoziladi; tanlov brauzerda saqlanadi va matn DOM'da brauzerning özida ögiriladi — server, baza va manzillarga tegilmaydi. code, pre, kbd, input, [translate=\"no\"] va [data-yozuv-skip] ögirilmaydi; eski lotindagi blok — data-yozuv-manba=\"eski\" («Yangi»da yangi alifboga ötadi). Ögiriş yadrosi — foxui/yozuv (serverda ham işlatiladi). fx-segment ustiga qurilgan; ixçam variant data-variant=\"short\".",
+  "files": [
+    {
+      "path": "foxui/yozuv.css",
+      "type": "registry:file",
+      "target": "foxui/yozuv.css",
+      "content": "@layer fx.components {\n  \n  .fx-yozuv .fx-segment__item { white-space: nowrap; }\n  .fx-yozuv__label-short { display: none; }\n  .fx-yozuv[data-variant=\"short\"] .fx-yozuv__label { display: none; }\n  .fx-yozuv[data-variant=\"short\"] .fx-yozuv__label-short { display: inline; }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div class=\"fx-segment fx-yozuv\" role=\"group\" aria-label=\"Yozuv\" data-fx-yozuv data-yozuv-skip>\n  <button class=\"fx-segment__item\" type=\"button\" data-value=\"yangi\" aria-pressed=\"true\"><span class=\"fx-yozuv__label\">Yangi</span><span class=\"fx-yozuv__label-short\">Yangi</span></button>\n  <button class=\"fx-segment__item\" type=\"button\" data-value=\"eski\" aria-pressed=\"false\"><span class=\"fx-yozuv__label\">Eski lotin</span><span class=\"fx-yozuv__label-short\">Eski</span></button>\n  <button class=\"fx-segment__item\" type=\"button\" data-value=\"kirill\" aria-pressed=\"false\" lang=\"uz-Cyrl\"><span class=\"fx-yozuv__label\">Кирилл</span><span class=\"fx-yozuv__label-short\">Кир</span></button>\n</div>\n<div class=\"fx-segment fx-yozuv\" data-variant=\"short\" data-size=\"sm\" role=\"group\" aria-label=\"Yozuv (ixcham)\" data-fx-yozuv data-yozuv-skip>\n  <button class=\"fx-segment__item\" type=\"button\" data-value=\"yangi\" aria-pressed=\"true\"><span class=\"fx-yozuv__label\">Yangi</span><span class=\"fx-yozuv__label-short\">Yangi</span></button>\n  <button class=\"fx-segment__item\" type=\"button\" data-value=\"eski\" aria-pressed=\"false\"><span class=\"fx-yozuv__label\">Eski lotin</span><span class=\"fx-yozuv__label-short\">Eski</span></button>\n  <button class=\"fx-segment__item\" type=\"button\" data-value=\"kirill\" aria-pressed=\"false\" lang=\"uz-Cyrl\"><span class=\"fx-yozuv__label\">Кирилл</span><span class=\"fx-yozuv__label-short\">Кир</span></button>\n</div>\n<p>Toşkent — Özbekistonning poytaxti. Bu yerda çiroyli bağlar, eski şahar va yangi köçalar bor. <code>fx-yozuv</code> va https://foxui.dev tegilmaydi.</p>\n<blockquote data-yozuv-manba=\"eski\">Oʻzbekiston Milliy ensiklopediyasidan: «Toshkent — qadimiy shahar». Bu blok eski lotinda yozilgan — «Yangi» tanlansa yangi alifboda oʻqiladi.</blockquote>",
+    "dont": [
+      "Кирилл tugmasini har saytga qöymang — hozir faqat Manbaa'da (Qaror 22.10 #4); boşqa saytlarda faqat Yangi va Eski lotin (kirill tugmasi markup'da bölmasa, çiqmaydi).",
+      "Yorliqlarni ögiriladigan qilmang — har yorliq öz yozuvida turadi (data-yozuv-skip butun tanlovga).",
+      "Kontentni bazada uç yozuvda saqlamang — manba bitta (yangi alifbo), qolgani brauzerda ögiriladi.",
+      "Manzil (slug) va qidiruvni yozuvga boğlamang — slug ASCII (foxui/slug), qidiruv asciiLotin bilan ikkala yozuvni teng köradi."
+    ],
+    "a11y": "role=\"group\" + aria-label; tanlangani aria-pressed=\"true\"; kirill tugmasi lang=\"uz-Cyrl\"; kirill tanlanganda <html lang=\"uz-Cyrl\"> — ekran öquvçi töğri talaffuz qiladi.",
+    "qisqa": "Sahifa matnini öquvçi tanlagan yozuvda körsatadi va tanlovini eslab qoladi.",
+    "category": "selection",
+    "layer": "molecule",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Matnli sayt (ensiklopediya, blog, maqola) — öquvçi öziga qulay yozuvni tanlaydi.",
+      "Header yoki maqola tepasida, til tanlovi yonida."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Interfeys tilini (özbek/rus/ingliz) almaştiriş",
+        "use": "langswitch"
+      },
+      {
+        "text": "Ikki holatli oddiy tanlov",
+        "use": "segment"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-yozuv",
+        "required": true
+      },
+      {
+        "part": "item",
+        "selector": ".fx-segment__item",
+        "required": true
+      },
+      {
+        "part": "label",
+        "selector": ".fx-yozuv__label",
+        "required": true
+      },
+      {
+        "part": "label-short",
+        "selector": ".fx-yozuv__label-short",
+        "required": false
+      }
+    ],
+    "options": {
+      "variant": {
+        "attr": "data-variant",
+        "default": "full",
+        "values": [
+          {
+            "value": "full"
+          },
+          {
+            "value": "short",
+            "note": "ixçam yorliqlar (Yangi · Eski · Кир) — header va telefon uçun"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "selected",
+        "trigger": "attribute",
+        "selector": "[aria-pressed=\"true\"]"
+      }
+    ],
+    "accessibility": {
+      "apg": "toolbar",
+      "role": "group",
+      "keyboard": [
+        {
+          "keys": "Tab, Enter, Space",
+          "action": "Yozuvni tanlaydi"
+        }
+      ]
+    },
+    "tokens": [],
+    "since": "0.1.0",
+    "updated": "0.1.0",
+    "changes": []
+  }
+}

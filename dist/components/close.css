@@ -1,0 +1,24 @@
+@layer fx.components {
+  
+  .fx-close { --_s: var(--fx-control-h-md); position: relative; display: inline-grid; place-items: center; flex: none; inline-size: var(--_s); block-size: var(--_s); padding: 0; border: 0; border-radius: var(--fx-radius-circle); background: var(--fx-bg-muted); color: var(--fx-text-tertiary); font: inherit; line-height: 1; cursor: pointer; transition: background-color var(--fx-motion-fast) var(--fx-ease-standard), color var(--fx-motion-fast) var(--fx-ease-standard), scale var(--fx-motion-instant) var(--fx-ease-standard); }
+  .fx-close::after { content: ""; position: absolute; inset: calc(var(--fx-space-1) * -1); }
+  .fx-close:empty::before { content: "✕"; font-size: var(--fx-font-size-md); line-height: 1; }
+  .fx-close > svg { inline-size: var(--fx-size-icon-md); block-size: var(--fx-size-icon-md); }
+  .fx-close:hover { background: var(--fx-bg-muted-hover); color: var(--fx-text-primary); }
+  .fx-close:active:not(:disabled) { background: var(--fx-bg-pressed); }
+  .fx-close:active:not(:disabled) { scale: var(--fx-motion-press); }
+  .fx-close:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); }
+  .fx-close:disabled { color: var(--fx-text-disabled); cursor: not-allowed; }
+  .fx-close[data-size="sm"] { --_s: var(--fx-control-h-sm); }
+  .fx-close[data-size="sm"] > svg { inline-size: var(--fx-size-icon-sm); block-size: var(--fx-size-icon-sm); }
+  .fx-close[data-size="sm"]:empty::before { font-size: var(--fx-font-size-sm); }
+  .fx-close[data-size="lg"] { --_s: var(--fx-control-h-lg); }
+  .fx-close[data-shape="round"] { border-radius: var(--fx-radius-circle); }
+  
+  .fx-close[data-variant="ghost"] { border-radius: var(--fx-radius-control); background: transparent; }
+  .fx-close[data-variant="ghost"]:hover { background: var(--fx-bg-muted); }
+  .fx-close[data-variant="ghost"]:active:not(:disabled) { background: var(--fx-bg-pressed); }
+  
+  :is(.fx-sheet__head, .fx-dialog__head, .fx-popover__head, .fx-peek__head, .fx-site-drawer__head, .fx-minichat__head) > :is(.fx-close, form:has(> .fx-close)) { margin-inline-start: auto; }
+  @media (prefers-reduced-motion: reduce) { .fx-close:active { scale: none; } }
+}

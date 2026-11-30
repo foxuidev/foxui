@@ -1,0 +1,258 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "changelogfeed",
+  "type": "registry:style",
+  "title": "Changelog lentasi",
+  "description": "«Nima yangi» sahifasi (4.179) — har mijoz saytiga: versiyalar lentasi. Har yozuv — çapda versiya va sana (keng ekranda scroll'da yopişib turadi), öngda sarlavha (doimiy havola — #id), qisqa xulosa, ixtiyoriy rasm va özgarişlar röyxati. Har özgariş turi söz va belgi bilan, faqat rang emas: data-type=\"new\" (Yangi, +), \"improved\" (Yaxşilandi, ↑), \"fixed\" (Tuzatildi, ✓), \"breaking\" (Muhim — yangilaşda e'tibor, !). Yozuvlar vaqt öqi bilan boğlanadi, eng sönggisi data-latest bilan brend nuqtasini oladi. Tepada obuna havolalari (RSS, Telegram). data-density=\"compact\" — rasmlarsiz, ziçroq (ilova içidagi panel uçun). Bitta changelog manbasidan (JSON) çiziladi.",
+  "files": [
+    {
+      "path": "foxui/changelogfeed.css",
+      "type": "registry:file",
+      "target": "foxui/changelogfeed.css",
+      "content": "@layer fx.components {\n  \n  .fx-changelogfeed { display: grid; gap: var(--fx-space-8); }\n  .fx-changelogfeed__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--fx-space-4) var(--fx-space-8); padding-block-end: var(--fx-space-6); border-block-end: var(--fx-border-width-default) solid var(--fx-border-color-default); }\n  .fx-changelogfeed__title { margin: 0; font-family: var(--fx-font-family-display); font-size-adjust: var(--fx-font-adjust-display); font-size: var(--fx-font-size-display-sm); font-weight: var(--fx-font-weight-semibold); line-height: var(--fx-line-height-tight); letter-spacing: -0.02em; color: var(--fx-text-primary); }\n  .fx-changelogfeed__text { margin: var(--fx-space-2) 0 0; color: var(--fx-text-secondary); font-size: var(--fx-font-size-md); }\n  .fx-changelogfeed__subscribe { display: flex; flex-wrap: wrap; gap: var(--fx-space-2); }\n  .fx-changelogfeed__list { display: grid; margin: 0; padding: 0; list-style: none; }\n  .fx-changelogfeed__entry { position: relative; display: grid; grid-template-columns: minmax(0, calc(var(--fx-space-12) * 3.5)) minmax(0, 1fr); gap: var(--fx-space-4) var(--fx-space-10); padding-block-end: var(--fx-space-12); }\n  \n  .fx-changelogfeed__entry::before { content: \"\"; position: absolute; inset-block: var(--fx-space-3) 0; inset-inline-start: calc(var(--fx-space-12) * 3.5 + var(--fx-space-5)); border-inline-start: var(--fx-border-width-default) solid var(--fx-border-color-default); }\n  .fx-changelogfeed__entry:last-child::before { display: none; }\n  .fx-changelogfeed__entry::after { content: \"\"; position: absolute; inset-block-start: var(--fx-space-2); inset-inline-start: calc(var(--fx-space-12) * 3.5 + var(--fx-space-5) - var(--fx-space-1)); inline-size: var(--fx-space-2); block-size: var(--fx-space-2); border-radius: var(--fx-radius-circle); box-sizing: border-box; border: var(--fx-border-width-focus) solid var(--fx-border-color-strong); background: var(--fx-bg-surface); }\n  .fx-changelogfeed__entry[data-latest]::after { border-color: var(--fx-bg-brand-solid); background: var(--fx-bg-brand-solid); outline: var(--fx-border-width-focus) solid var(--fx-bg-brand-subtle); }\n  .fx-changelogfeed__when { position: sticky; inset-block-start: calc(var(--fx-size-topbar) + var(--fx-space-6)); align-self: start; display: grid; gap: var(--fx-space-1); }\n  .fx-changelogfeed__version { margin: 0; font-family: var(--fx-font-family-numeric); font-size-adjust: var(--fx-font-adjust-numeric); font-size: var(--fx-font-size-xl); font-weight: var(--fx-font-weight-semibold); font-variant-numeric: tabular-nums; color: var(--fx-text-primary); }\n  .fx-changelogfeed__date { color: var(--fx-text-tertiary); font-size: var(--fx-font-size-sm); font-variant-numeric: tabular-nums; }\n  .fx-changelogfeed__body { display: grid; align-content: start; gap: var(--fx-space-4); min-inline-size: 0; }\n  .fx-changelogfeed__entry-title { margin: 0; font-size: var(--fx-font-size-xl); font-weight: var(--fx-font-weight-semibold); line-height: var(--fx-line-height-snug); color: var(--fx-text-primary); scroll-margin-block-start: calc(var(--fx-size-topbar) + var(--fx-space-4)); }\n  .fx-changelogfeed__entry-title > a { color: inherit; text-decoration: none; }\n  .fx-changelogfeed__entry-title > a:hover { color: var(--fx-text-brand); text-decoration: underline; text-underline-offset: 0.2em; }\n  \n  .fx-changelogfeed__change a { color: inherit; text-decoration: none; }\n  .fx-changelogfeed__change a:hover { color: var(--fx-text-brand); text-decoration: underline; text-underline-offset: 0.2em; }\n  .fx-changelogfeed__change a:focus-visible { color: var(--fx-text-brand); text-decoration: underline; text-underline-offset: 0.2em; outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-default); border-radius: var(--fx-radius-badge); }\n  .fx-changelogfeed__entry-title > a:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); border-radius: var(--fx-radius-badge); }\n  .fx-changelogfeed__summary { margin: 0; color: var(--fx-text-secondary); font-size: var(--fx-font-size-md); text-wrap: pretty; }\n  .fx-changelogfeed__media { margin: 0; overflow: hidden; aspect-ratio: 12 / 5; border: var(--fx-border-width-default) solid var(--fx-border-color-surface); border-radius: var(--fx-radius-surface); background: var(--fx-bg-subtle); }\n  .fx-changelogfeed__media > img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }\n  .fx-changelogfeed__changes { display: grid; gap: var(--fx-space-2); margin: 0; padding: 0; list-style: none; }\n  .fx-changelogfeed__change { display: grid; grid-template-columns: calc(var(--fx-space-12) * 2.2) minmax(0, 1fr); align-items: baseline; gap: var(--fx-space-3); color: var(--fx-text-primary); font-size: var(--fx-font-size-sm); line-height: var(--fx-line-height-normal); }\n  .fx-changelogfeed__type { justify-self: start; display: inline-flex; align-items: center; gap: var(--fx-space-1); padding: 0 var(--fx-space-2); border-radius: var(--fx-radius-badge); background: var(--fx-bg-muted); color: var(--fx-text-secondary); font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-medium); white-space: nowrap; }\n  .fx-changelogfeed__type::before { font-weight: var(--fx-font-weight-semibold); }\n  .fx-changelogfeed__change[data-type=\"new\"] .fx-changelogfeed__type { background: var(--fx-bg-success-subtle); color: var(--fx-fg-success); }\n  .fx-changelogfeed__change[data-type=\"new\"] .fx-changelogfeed__type::before { content: \"+\"; }\n  .fx-changelogfeed__change[data-type=\"improved\"] .fx-changelogfeed__type { background: var(--fx-bg-info-subtle); color: var(--fx-fg-info); }\n  .fx-changelogfeed__change[data-type=\"improved\"] .fx-changelogfeed__type::before { content: \"↑\"; }\n  .fx-changelogfeed__change[data-type=\"fixed\"] .fx-changelogfeed__type { background: var(--fx-bg-muted); color: var(--fx-text-secondary); }\n  .fx-changelogfeed__change[data-type=\"fixed\"] .fx-changelogfeed__type::before { content: \"✓\"; }\n  .fx-changelogfeed__change[data-type=\"breaking\"] .fx-changelogfeed__type { background: var(--fx-bg-warning-subtle); color: var(--fx-text-primary); outline: var(--fx-border-width-default) solid var(--fx-fg-warning); outline-offset: calc(var(--fx-border-width-default) * -1); }\n  .fx-changelogfeed__change[data-type=\"breaking\"] .fx-changelogfeed__type::before { content: \"!\"; color: var(--fx-fg-warning); }\n  .fx-changelogfeed__change code { font-family: var(--fx-font-family-mono); font-size-adjust: var(--fx-font-adjust-mono); font-size: 0.92em; padding: 0 var(--fx-space-1); border-radius: var(--fx-radius-badge); background: var(--fx-bg-subtle); }\n  .fx-changelogfeed__more { justify-self: center; }\n  .fx-changelogfeed[data-density=\"compact\"] .fx-changelogfeed__entry { padding-block-end: var(--fx-space-8); }\n  .fx-changelogfeed[data-density=\"compact\"] .fx-changelogfeed__media { display: none; }\n  @media (max-width: 599.98px) {\n    .fx-changelogfeed__entry { grid-template-columns: minmax(0, 1fr); gap: var(--fx-space-3); padding-inline-start: var(--fx-space-6); }\n    .fx-changelogfeed__entry::before { inset-inline-start: var(--fx-space-1); }\n    .fx-changelogfeed__entry::after { inset-inline-start: 0; }\n    .fx-changelogfeed__when { position: static; display: flex; align-items: baseline; gap: var(--fx-space-3); }\n    .fx-changelogfeed__change { grid-template-columns: minmax(0, 1fr); gap: var(--fx-space-1); }\n  }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<section class=\"fx-changelogfeed\" aria-labelledby=\"cl-t\">\n  <header class=\"fx-changelogfeed__head\"><div><h2 class=\"fx-changelogfeed__title\" id=\"cl-t\">Nima yangi</h2><p class=\"fx-changelogfeed__text\">FoxUI'dagi har bir özgariş — sana va versiya bilan.</p></div><div class=\"fx-changelogfeed__subscribe\"><a class=\"fx-btn\" data-size=\"sm\" href=\"#\">RSS</a><a class=\"fx-btn\" data-size=\"sm\" href=\"#\">Telegram kanal</a></div></header>\n  <ol class=\"fx-changelogfeed__list\" reversed>\n    <li class=\"fx-changelogfeed__entry\" data-latest>\n      <div class=\"fx-changelogfeed__when\"><p class=\"fx-changelogfeed__version\">0.28.0</p><time class=\"fx-changelogfeed__date\" datetime=\"2026-10-18\">18-oktabr 2026</time></div>\n      <article class=\"fx-changelogfeed__body\" aria-labelledby=\"v0280\">\n        <h3 class=\"fx-changelogfeed__entry-title\" id=\"v0280\"><a href=\"#v0280\">100 ta yangi naqş va «Işxona»</a></h3>\n        <p class=\"fx-changelogfeed__summary\">Jahon dizayn tizimlari tadqiqotidan 4-tölqin: poydevor qatlamlari, forma, navigatsiya va marketing naqşlari.</p>\n        <figure class=\"fx-changelogfeed__media\" aria-hidden=\"true\"></figure>\n        <ul class=\"fx-changelogfeed__changes\">\n          <li class=\"fx-changelogfeed__change\" data-type=\"new\"><span class=\"fx-changelogfeed__type\">Yangi</span><span>Narx jadvali, FAQ, CTA va xato sahifalari naqşlari</span></li>\n          <li class=\"fx-changelogfeed__change\" data-type=\"new\"><span class=\"fx-changelogfeed__type\">Yangi</span><span>Tipografiya rollari: <code>--fx-type-*</code> tokenlari</span></li>\n          <li class=\"fx-changelogfeed__change\" data-type=\"improved\"><span class=\"fx-changelogfeed__type\">Yaxşilandi</span><span>Jadval: ustunlarni qadab qöyiş va ziçlik tanlovi</span></li>\n          <li class=\"fx-changelogfeed__change\" data-type=\"breaking\"><span class=\"fx-changelogfeed__type\">Muhim</span><span><code>data-fx-tone</code> öqi olib taşlandi — örniga <code>data-fx-theme</code></span></li>\n        </ul>\n      </article>\n    </li>\n    <li class=\"fx-changelogfeed__entry\">\n      <div class=\"fx-changelogfeed__when\"><p class=\"fx-changelogfeed__version\">0.27.5</p><time class=\"fx-changelogfeed__date\" datetime=\"2026-10-15\">15-oktabr 2026</time></div>\n      <article class=\"fx-changelogfeed__body\" aria-labelledby=\"v0275\">\n        <h3 class=\"fx-changelogfeed__entry-title\" id=\"v0275\"><a href=\"#v0275\">Namuna loyihalar: ERP, Helpdesk, LMS</a></h3>\n        <ul class=\"fx-changelogfeed__changes\">\n          <li class=\"fx-changelogfeed__change\" data-type=\"new\"><span class=\"fx-changelogfeed__type\">Yangi</span><span>«Zarafşon Tekstil» ERP va «Mehr Klinikasi» helpdesk namunalari</span></li>\n          <li class=\"fx-changelogfeed__change\" data-type=\"fixed\"><span class=\"fx-changelogfeed__type\">Tuzatildi</span><span>Telefonda rels menyusi ekrandan çiqib ketmaydi</span></li>\n        </ul>\n      </article>\n    </li>\n  </ol>\n  <a class=\"fx-btn fx-changelogfeed__more\" data-variant=\"ghost\" href=\"#\">Eski versiyalar</a>\n</section>",
+    "dont": [
+      "Texnik commit xabarlarini töğridan-töğri köçirmang — foydalanuvçi tilida: nima özgardi va unga nima foyda.",
+      "Turini faqat rang bilan bildirmang — «Yangi / Yaxşilandi / Tuzatildi / Muhim» sözi va belgi doim tursin.",
+      "«Muhim» (breaking) özgarişni röyxat oxiriga yaşirmang — yangilaşda nima qiliş kerakligini yozing."
+    ],
+    "a11y": "Lenta <ol reversed> (eng yangisi tepada), har yozuv <article aria-labelledby> + h3 — ekran öquvçi sarlavhalar böyiça yuradi; sarlavha havolasi doimiy manzil (#v0280). Sana <time datetime>. Tur — matnli belgi (Yangi, Tuzatildi…), belgi ::before'da qöşimça. Vaqt öqi çiziqlari bezak (psevdo-element).",
+    "qisqa": "Mahsulotdagi yangilik va tuzatişlarni sanasi böyiça ketma-ket körsatadi.",
+    "category": "display",
+    "layer": "pattern",
+    "implementation": "css",
+    "whenToUse": [
+      "Mahsulot va mijoz saytlarining «Nima yangi» sahifasi.",
+      "Ilova içidagi «Yangiliklar» paneli (compact)."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Hodisalar tarixi (kim nima qildi)",
+        "use": "auditlog"
+      },
+      {
+        "text": "Bitta yozuvning bosqiçlari",
+        "use": "timeline"
+      },
+      {
+        "text": "Maqolalar röyxati",
+        "use": "blog"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-changelogfeed",
+        "required": true
+      },
+      {
+        "part": "head",
+        "selector": ".fx-changelogfeed__head"
+      },
+      {
+        "part": "title",
+        "selector": ".fx-changelogfeed__title"
+      },
+      {
+        "part": "text",
+        "selector": ".fx-changelogfeed__text"
+      },
+      {
+        "part": "subscribe",
+        "selector": ".fx-changelogfeed__subscribe"
+      },
+      {
+        "part": "list (ol reversed)",
+        "selector": ".fx-changelogfeed__list",
+        "required": true
+      },
+      {
+        "part": "entry",
+        "selector": ".fx-changelogfeed__entry",
+        "required": true
+      },
+      {
+        "part": "when",
+        "selector": ".fx-changelogfeed__when"
+      },
+      {
+        "part": "version",
+        "selector": ".fx-changelogfeed__version",
+        "required": true
+      },
+      {
+        "part": "date (time)",
+        "selector": ".fx-changelogfeed__date"
+      },
+      {
+        "part": "body (article)",
+        "selector": ".fx-changelogfeed__body"
+      },
+      {
+        "part": "entry-title (h3)",
+        "selector": ".fx-changelogfeed__entry-title"
+      },
+      {
+        "part": "summary",
+        "selector": ".fx-changelogfeed__summary"
+      },
+      {
+        "part": "media",
+        "selector": ".fx-changelogfeed__media"
+      },
+      {
+        "part": "changes",
+        "selector": ".fx-changelogfeed__changes"
+      },
+      {
+        "part": "change",
+        "selector": ".fx-changelogfeed__change"
+      },
+      {
+        "part": "type (söz + belgi)",
+        "selector": ".fx-changelogfeed__type"
+      },
+      {
+        "part": "more",
+        "selector": ".fx-changelogfeed__more"
+      }
+    ],
+    "options": {
+      "type": {
+        "attr": "data-type",
+        "default": "new",
+        "selector": ".fx-changelogfeed__change",
+        "values": [
+          {
+            "value": "new",
+            "note": "Yangi, +"
+          },
+          {
+            "value": "improved",
+            "note": "Yaxşilandi, ↑"
+          },
+          {
+            "value": "fixed",
+            "note": "Tuzatildi, ✓"
+          },
+          {
+            "value": "breaking",
+            "note": "Muhim, !"
+          }
+        ]
+      },
+      "density": {
+        "attr": "data-density",
+        "default": "comfortable",
+        "values": [
+          {
+            "value": "comfortable"
+          },
+          {
+            "value": "compact",
+            "note": "rasmsiz, ziç"
+          }
+        ]
+      },
+      "latest": {
+        "attr": "data-latest",
+        "default": "off",
+        "values": [
+          {
+            "value": "on",
+            "note": "eng sönggi versiya nuqtasi",
+            "selector": "[data-latest]"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "latest",
+        "trigger": "attribute",
+        "selector": ".fx-changelogfeed__entry[data-latest]"
+      }
+    ],
+    "accessibility": {
+      "apg": "feed",
+      "role": "list",
+      "keyboard": [
+        {
+          "keys": "Tab",
+          "action": "Obuna havolalari, keyin har versiya sarlavhasi (doimiy havola)"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-brand-solid",
+      "--fx-bg-brand-subtle",
+      "--fx-bg-info-subtle",
+      "--fx-bg-muted",
+      "--fx-bg-subtle",
+      "--fx-bg-success-subtle",
+      "--fx-bg-surface",
+      "--fx-bg-warning-subtle",
+      "--fx-border-color-default",
+      "--fx-border-color-focus",
+      "--fx-border-color-strong",
+      "--fx-border-color-surface",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-fg-info",
+      "--fx-fg-success",
+      "--fx-fg-warning",
+      "--fx-font-adjust-display",
+      "--fx-font-adjust-mono",
+      "--fx-font-adjust-numeric",
+      "--fx-font-family-display",
+      "--fx-font-family-mono",
+      "--fx-font-family-numeric",
+      "--fx-font-size-display-sm",
+      "--fx-font-size-md",
+      "--fx-font-size-sm",
+      "--fx-font-size-xl",
+      "--fx-font-size-xs",
+      "--fx-font-weight-medium",
+      "--fx-font-weight-semibold",
+      "--fx-line-height-normal",
+      "--fx-line-height-snug",
+      "--fx-line-height-tight",
+      "--fx-radius-badge",
+      "--fx-radius-circle",
+      "--fx-radius-surface",
+      "--fx-size-topbar",
+      "--fx-space-1",
+      "--fx-space-10",
+      "--fx-space-12",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-space-5",
+      "--fx-space-6",
+      "--fx-space-8",
+      "--fx-text-brand",
+      "--fx-text-primary",
+      "--fx-text-secondary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.29.0",
+    "updated": "0.29.0",
+    "changes": [
+      {
+        "version": "0.29.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "new",
+            "text": "«Nima yangi» lentasi: versiya va sana, vaqt öqi, Yangi/Yaxşilandi/Tuzatildi/Muhim — söz va belgi bilan, RSS va Telegram obuna (4.179)"
+          }
+        ]
+      }
+    ]
+  }
+}

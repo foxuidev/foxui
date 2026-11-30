@@ -1,0 +1,136 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "richtext",
+  "type": "registry:style",
+  "title": "Boy matn tahrirlagiçi",
+  "description": "Izoh, tavsif, maqola yoziş uçun kiçik tahrirlagiç: vositalar paneli (qalin, qiya, tagiga çiziq, röyxatlar, sarlavha, havola) va contenteditable maydon. Tugma holati aria-pressed bilan, joylaştirilgan matn oddiy matnga aylanadi, HTML hodisa va yaşirin maydon orqali olinadi. Kiçik — native execCommand; murakkab hujjat tahrirlagiçi (jadval, rasm, hamkorlik) uçun taşqi kutubxona ulanadi.",
+  "files": [
+    {
+      "path": "foxui/richtext.css",
+      "type": "registry:file",
+      "target": "foxui/richtext.css",
+      "content": "@layer fx.components {\n  \n  .fx-richtext { display: grid; border: var(--fx-border-width-default) solid var(--fx-border-color-field); border-radius: var(--fx-radius-surface); background: var(--fx-bg-field); overflow: hidden; }\n  .fx-richtext:focus-within { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: calc(var(--fx-border-width-default) * -1); }\n  .fx-richtext__bar { border: 0; border-block-end: var(--fx-border-width-default) solid var(--fx-border-color-default); border-radius: 0; background: var(--fx-bg-subtle); }\n  .fx-richtext__bar .fx-btn { min-inline-size: var(--fx-control-h-sm); font-weight: var(--fx-font-weight-semibold); }\n  .fx-richtext__bar .fx-btn[aria-pressed=\"true\"] { background: var(--fx-bg-brand-subtle); color: var(--fx-text-brand); }\n  .fx-richtext__bar [data-cmd=\"italic\"] { font-style: italic; }\n  .fx-richtext__bar [data-cmd=\"underline\"] { text-decoration: underline; }\n  .fx-richtext__bar [data-cmd=\"strikeThrough\"] { text-decoration: line-through; }\n  .fx-richtext__body { min-block-size: calc(var(--fx-control-h-lg) * 3); padding: var(--fx-space-4); color: var(--fx-text-primary); font-size: var(--fx-font-size-md); line-height: 1.6; outline: none; overflow-wrap: anywhere; }\n  .fx-richtext__body:empty::before { content: attr(data-placeholder); color: var(--fx-text-tertiary); pointer-events: none; }\n  .fx-richtext__body > :first-child { margin-block-start: 0; }\n  .fx-richtext__body > :last-child { margin-block-end: 0; }\n  .fx-richtext__body h2 { font-size: var(--fx-font-size-lg); font-weight: var(--fx-font-weight-semibold); margin-block: var(--fx-space-3) var(--fx-space-2); }\n  .fx-richtext__body p { margin-block: 0 var(--fx-space-2); }\n  .fx-richtext__body ul, .fx-richtext__body ol { margin-block: 0 var(--fx-space-2); padding-inline-start: var(--fx-space-6); }\n  .fx-richtext__body a { color: var(--fx-text-brand); text-decoration: underline; }\n  .fx-richtext__foot { display: flex; justify-content: space-between; gap: var(--fx-space-3); padding: var(--fx-space-2) var(--fx-space-4); border-block-start: var(--fx-border-width-default) solid var(--fx-border-color-default); color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); }\n  .fx-richtext[data-disabled] { opacity: 0.5; pointer-events: none; }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "deprecated",
+    "example": "<div class=\"fx-richtext\" data-fx-richtext>\n  <div class=\"fx-toolbar fx-richtext__bar\" data-variant=\"flat\" role=\"toolbar\" aria-label=\"Matn formati\" data-fx-toolbar>\n    <div class=\"fx-toolbar__group\"><button type=\"button\" class=\"fx-btn\" data-variant=\"ghost\" data-size=\"sm\" data-cmd=\"bold\" aria-pressed=\"false\" aria-label=\"Qalin\">B</button><button type=\"button\" class=\"fx-btn\" data-variant=\"ghost\" data-size=\"sm\" data-cmd=\"italic\" aria-pressed=\"false\" aria-label=\"Qiya\">I</button><button type=\"button\" class=\"fx-btn\" data-variant=\"ghost\" data-size=\"sm\" data-cmd=\"underline\" aria-pressed=\"false\" aria-label=\"Tagiga çiziq\">U</button></div>\n    <span class=\"fx-toolbar__sep\" role=\"separator\"></span>\n    <div class=\"fx-toolbar__group\"><button type=\"button\" class=\"fx-btn\" data-variant=\"ghost\" data-size=\"sm\" data-cmd=\"formatBlock\" aria-pressed=\"false\" aria-label=\"Sarlavha\" data-value=\"h2\">H2</button><button type=\"button\" class=\"fx-btn\" data-variant=\"ghost\" data-size=\"sm\" data-cmd=\"insertUnorderedList\" aria-pressed=\"false\" aria-label=\"Belgili röyxat\">•</button><button type=\"button\" class=\"fx-btn\" data-variant=\"ghost\" data-size=\"sm\" data-cmd=\"insertOrderedList\" aria-pressed=\"false\" aria-label=\"Raqamli röyxat\">1.</button></div>\n    <span class=\"fx-toolbar__sep\" role=\"separator\"></span>\n    <div class=\"fx-toolbar__group\"><button type=\"button\" class=\"fx-btn\" data-variant=\"ghost\" data-size=\"sm\" data-cmd=\"link\" aria-pressed=\"false\" aria-label=\"Havola\">Havola</button></div>\n  </div>\n  <div class=\"fx-richtext__body\" data-placeholder=\"Mijoz haqida izoh yozing…\"><p>Mijoz <b>şartnomani</b> payşanbagaça imzolaşini aytdi.</p></div>\n  <input type=\"hidden\" name=\"izoh\">\n</div>",
+    "dont": [
+      "Foydalanuvçi HTML'ini tozalamay serverga saqlamang — qabul qilgan tomonda ruxsat etilgan teglarni (b, i, u, h2, ul, ol, li, a, p) qoldirib, qolganini olib taşlang.",
+      "Ikonlarni ketma-ket takrorlab inline SVG qilmang — matnli belgi yoki bitta `<symbol>`.",
+      "Oddiy bir qatorli izoh uçun işlatmang — `textarea` yetadi."
+    ],
+    "a11y": "Maydon role=\"textbox\" aria-multiline, aria-label şart. Panel — role=\"toolbar\" (`data-fx-toolbar` bilan ← → yuriş). Tugmalar aria-pressed (faol: fon + brend matn rangi), fokus tugmani bosganda maydonda qoladi. Ctrl+B / Ctrl+I brauzerning özida işlaydi.",
+    "qisqa": "Izoh yoki maqolada matnni qalin yoki qiya yoziş, röyxat va havola qöşişga imkon beradi.",
+    "category": "input",
+    "layer": "compound",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Formatlangan matn: izoh, tavsif, xat, maqola qoralamasi."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Oddiy köp qatorli matn",
+        "use": "input"
+      },
+      {
+        "text": "AI çat kiritmasi",
+        "use": "composer"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-richtext",
+        "required": true
+      },
+      {
+        "part": "bar",
+        "selector": ".fx-richtext__bar",
+        "required": true
+      },
+      {
+        "part": "body",
+        "selector": ".fx-richtext__body",
+        "required": true
+      },
+      {
+        "part": "foot",
+        "selector": ".fx-richtext__foot"
+      }
+    ],
+    "options": {},
+    "states": [
+      {
+        "name": "pressed",
+        "trigger": "attribute",
+        "selector": "[aria-pressed=\"true\"]"
+      },
+      {
+        "name": "disabled",
+        "trigger": "attribute",
+        "selector": "[data-disabled]"
+      }
+    ],
+    "accessibility": {
+      "apg": "toolbar",
+      "role": "textbox",
+      "keyboard": [
+        {
+          "keys": "← →",
+          "action": "Panel tugmalari orasida (data-fx-toolbar)"
+        },
+        {
+          "keys": "Ctrl+B, Ctrl+I, Ctrl+U",
+          "action": "Qalin, qiya, tagiga çiziq"
+        },
+        {
+          "keys": "Tab",
+          "action": "Panel → maydon"
+        }
+      ],
+      "aria": [
+        "Tugma aria-pressed, maydon aria-multiline."
+      ]
+    },
+    "tokens": [
+      "--fx-bg-brand-subtle",
+      "--fx-bg-field",
+      "--fx-bg-subtle",
+      "--fx-border-color-default",
+      "--fx-border-color-field",
+      "--fx-border-color-focus",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-control-h-lg",
+      "--fx-control-h-sm",
+      "--fx-font-size-lg",
+      "--fx-font-size-md",
+      "--fx-font-size-xs",
+      "--fx-font-weight-semibold",
+      "--fx-radius-surface",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-space-6",
+      "--fx-text-brand",
+      "--fx-text-primary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.24.0",
+    "updated": "0.24.0",
+    "changes": [
+      {
+        "version": "0.24.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Boy matn tahrirlagiçi"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "dateinput",
+  "type": "registry:style",
+  "title": "Sana maydoni",
+  "description": "Sanani yozib kiritish: KK.OO.YYYY niqobi nuqtalarni oʻzi qoʻyadi, toʻliq sana tekshiriladi (mavjudligi, eng erta/eng kech sana, oʻchirilgan kunlar). Formaga ISO (YYYY-MM-DD) yashirin input orqali ketadi. Kalendarsiz — tugʻilgan sana kabi uzoq sanalar uchun qulay; kalendar bilan — fx-datepicker.",
+  "files": [
+    {
+      "path": "foxui/dateinput.css",
+      "type": "registry:file",
+      "target": "foxui/dateinput.css",
+      "content": "@layer fx.components {\n  \n  .fx-dateinput .fx-input-group__control { font-variant-numeric: tabular-nums; }\n  .fx-dateinput[data-width] { max-inline-size: 100%; }\n  .fx-dateinput[data-width=\"sm\"] { inline-size: 20ch; }\n  .fx-dateinput[data-width=\"md\"] { inline-size: 32ch; }\n  .fx-dateinput__control { font-variant-numeric: tabular-nums; }\n  \n  .fx-dateinput:has([aria-invalid=\"true\"]) { border-color: var(--fx-border-color-error); }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<label class=\"fx-field\">\n  <span class=\"fx-label\">Tuğilgan sana</span>\n  <span class=\"fx-input-group fx-dateinput\" data-fx-dateinput data-max=\"2026-10-17\" data-value=\"1994-03-08\"><input class=\"fx-input-group__control\" name=\"tugilgan\" aria-describedby=\"di1-h\"></span>\n  <span class=\"fx-hint\" id=\"di1-h\">KK.OO.YYYY körinişida yozing.</span>\n</label>\n<label class=\"fx-field\">\n  <span class=\"fx-label\">Yetkazib beriş sanasi</span>\n  <span class=\"fx-input-group fx-dateinput\" data-fx-dateinput data-min=\"2026-10-18\" data-off-days=\"7\" data-size=\"sm\"><input class=\"fx-input-group__control\" name=\"yetkazish\" aria-describedby=\"di2-h\"></span>\n  <span class=\"fx-hint\" id=\"di2-h\">Ertadan boşlab, yakşanbadan boşqa kun.</span>\n</label>",
+    "dont": [
+      "Sanani 3 ta alohida select bilan bermang — bitta niqobli maydon tezroq.",
+      "Faqat yaqin sana (bu hafta) tanlansa — fx-datepicker yaxşiroq."
+    ],
+    "a11y": "Matn maydoni inputmode=numeric, format namunasi placeholder va hint'da. Xato — aria-invalid + hint matni (rang yolğiz emas). Forma qiymati ISO.",
+    "qisqa": "Tuğilgan sana kabi uzoq sanani kalendar varaqlamasdan yozib kiritiş uçun maydon.",
+    "category": "input",
+    "layer": "molecule",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Uzoq sana (tuğilgan kun, şartnoma sanasi) — klaviatura tezroq.",
+      "Kalendar kerak bölmagan joy."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Sanani köz bilan, hafta kunlari kontekstida tanlaş",
+        "use": "datepicker"
+      },
+      {
+        "text": "Davr (boşlaniş–tugaş)",
+        "use": "daterange"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-dateinput",
+        "required": true
+      },
+      {
+        "part": "control",
+        "selector": ".fx-input-group__control"
+      }
+    ],
+    "options": {
+      "width": {
+        "attr": "data-width",
+        "default": "full",
+        "values": [
+          {
+            "value": "full"
+          },
+          {
+            "value": "sm"
+          },
+          {
+            "value": "md"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "invalid",
+        "trigger": "attribute",
+        "selector": "[aria-invalid=\"true\"]"
+      }
+    ],
+    "accessibility": {
+      "role": "textbox",
+      "keyboard": [
+        {
+          "keys": "0–9",
+          "action": "Raqam yozadi, nuqtalar özi qöyiladi"
+        },
+        {
+          "keys": "Backspace",
+          "action": "Oxirgi raqamni öçiradi"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-border-color-error"
+    ],
+    "since": "0.23.0",
+    "updated": "0.23.0",
+    "changes": [
+      {
+        "version": "0.23.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Sana maydoni: KK.OO.YYYY niqobi, tekshiruv, formaga ISO"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,192 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "members",
+  "type": "registry:style",
+  "title": "Jamoa a'zolari",
+  "description": "Jamoa a'zolari va takliflar sahifasi (naqş): örinlar hisobi (5 / 10), email bilan taklif (rol tanlaş bilan), a'zolar jadvali — rol, holat (Faol / Kutilmoqda), oxirgi faollik, amallar. Taklif darhol «Kutilmoqda» qatori bölib qöşiladi; olib taşlaş va bekor qiliş fxConfirm bilan tasdiqlanadi.",
+  "files": [
+    {
+      "path": "foxui/members.css",
+      "type": "registry:file",
+      "target": "foxui/members.css",
+      "content": "@layer fx.components {\n  \n  .fx-members { display: grid; gap: var(--fx-space-5); }\n  .fx-members__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--fx-space-3) var(--fx-space-6); }\n  .fx-members__title { margin: 0; font-size: var(--fx-font-size-lg); font-weight: var(--fx-font-weight-semibold); color: var(--fx-text-primary); }\n  .fx-members__text { margin: var(--fx-space-1) 0 0; color: var(--fx-text-secondary); font-size: var(--fx-font-size-sm); }\n  .fx-members__seats { display: grid; gap: var(--fx-space-1); min-inline-size: calc(var(--fx-space-12) * 4); color: var(--fx-text-secondary); font-size: var(--fx-font-size-xs); font-variant-numeric: tabular-nums; }\n  .fx-members__seats > b { color: var(--fx-text-primary); font-weight: var(--fx-font-weight-semibold); }\n  .fx-members__invite { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, calc(var(--fx-space-12) * 3)) auto; align-items: end; gap: var(--fx-space-3); padding: var(--fx-space-4); border: var(--fx-border-width-default) solid var(--fx-border-color-default); border-radius: var(--fx-radius-surface); background: var(--fx-bg-subtle); }\n  .fx-members__invite[data-full] { opacity: 0.6; }\n  .fx-members__msg { grid-column: 1 / -1; margin: 0; color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); }\n  .fx-members__msg:empty { display: none; }\n  .fx-members__msg[data-tone=\"error\"] { color: var(--fx-text-error); }\n  .fx-members__msg[data-tone=\"error\"]::before { content: \"! \"; font-weight: var(--fx-font-weight-semibold); }\n  .fx-members__msg[data-tone=\"success\"]::before { content: \"✓ \"; color: var(--fx-fg-success); }\n  .fx-members__table td { vertical-align: middle; }\n  .fx-members__row[data-state=\"pending\"] .fx-persona__name { color: var(--fx-text-secondary); font-style: italic; }\n  .fx-members__row[data-state=\"pending\"] > td:first-child { border-inline-start: var(--fx-border-width-focus) dashed var(--fx-border-color-strong); }\n  .fx-members__row[data-state=\"removing\"] { opacity: 0; transition: opacity var(--fx-motion-exit-base) var(--fx-ease-exit); }\n  .fx-members__row:is([data-state=\"new\"]) { animation: fx-fade-in var(--fx-motion-base) var(--fx-ease-enter); }\n  .fx-members__role { inline-size: auto; min-inline-size: calc(var(--fx-space-12) * 2.5); }\n  .fx-members__owner { color: var(--fx-text-secondary); font-size: var(--fx-font-size-sm); }\n  .fx-members__actions { display: flex; justify-content: flex-end; gap: var(--fx-space-1); white-space: nowrap; }\n  .fx-members__when { color: var(--fx-text-tertiary); font-size: var(--fx-font-size-sm); font-variant-numeric: tabular-nums; white-space: nowrap; }\n  @media (max-width: 599.98px) {\n    .fx-members__invite { grid-template-columns: minmax(0, 1fr); }\n    .fx-members__table .fx-members__when { display: none; }\n  }\n  \n  .fx-members__row .fx-persona { min-inline-size: calc(var(--fx-space-12) * 3.5); }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<section class=\"fx-members\" data-fx-members data-seats=\"10\" aria-labelledby=\"mb-t\">\n  <header class=\"fx-members__head\">\n    <div><h2 class=\"fx-members__title\" id=\"mb-t\">Jamoa a'zolari</h2><p class=\"fx-members__text\">Kim nimani köradi va özgartiradi — rol belgilaydi.</p></div>\n    <div class=\"fx-members__seats\"><span>Band örinlar: <b data-members-seats>5 / 10</b></span><div class=\"fx-progress\" data-size=\"sm\" role=\"progressbar\" aria-label=\"Band örinlar\" aria-valuemin=\"0\" aria-valuenow=\"5\" aria-valuemax=\"10\" style=\"--fx-progress-value: 50%\"></div></div>\n  </header>\n  <form class=\"fx-members__invite\" data-members-invite novalidate>\n    <label class=\"fx-field\"><span class=\"fx-label\">Email orqali taklif</span><input class=\"fx-input\" type=\"email\" required placeholder=\"hamkasb@kompaniya.uz\" autocomplete=\"off\"></label>\n    <label class=\"fx-field\"><span class=\"fx-label\">Rol</span><span class=\"fx-select-wrap\"><select class=\"fx-select\"><option>Administrator</option><option>Menejer</option><option selected>A'zo</option><option>Faqat köriş</option></select></span></label>\n    <button class=\"fx-btn\" type=\"submit\" data-variant=\"primary\">Taklif yuboriş</button>\n    <p class=\"fx-members__msg\" aria-live=\"polite\"></p>\n  </form>\n  <div class=\"fx-table-scroll\">\n  <table class=\"fx-table fx-members__table\">\n    <thead><tr><th scope=\"col\">A'zo</th><th scope=\"col\">Rol</th><th scope=\"col\">Holat</th><th scope=\"col\" class=\"fx-members__when\">Oxirgi faollik</th><th scope=\"col\"><span class=\"fx-sr-only\">Amallar</span></th></tr></thead>\n    <tbody>\n      <tr class=\"fx-members__row\" data-state=\"active\" data-email=\"aziz@chorsu-savdo.uz\"><td><div class=\"fx-persona\" data-size=\"sm\"><span class=\"fx-avatar\" data-size=\"sm\" data-color=\"yellow\" role=\"img\" aria-label=\"Aziz Karimov\">AK</span><span class=\"fx-persona__text\"><span class=\"fx-persona__name\">Aziz Karimov</span><span class=\"fx-persona__meta\">aziz@chorsu-savdo.uz</span></span></div></td><td><span class=\"fx-members__owner\">Egasi</span></td><td><span class=\"fx-status\" data-tone=\"success\">Faol</span></td><td class=\"fx-members__when\">Hozir onlayn</td><td><div class=\"fx-members__actions\"></div></td></tr>\n      <tr class=\"fx-members__row\" data-state=\"active\" data-email=\"dilnoza@chorsu-savdo.uz\"><td><div class=\"fx-persona\" data-size=\"sm\"><span class=\"fx-avatar\" data-size=\"sm\" data-color=\"green\" role=\"img\" aria-label=\"Dilnoza Rahimova\">DR</span><span class=\"fx-persona__text\"><span class=\"fx-persona__name\">Dilnoza Rahimova</span><span class=\"fx-persona__meta\">dilnoza@chorsu-savdo.uz</span></span></div></td><td><span class=\"fx-select-wrap\"><select class=\"fx-select fx-members__role\" data-size=\"sm\" aria-label=\"Rol: Dilnoza Rahimova\"><option>Administrator</option><option selected>Menejer</option><option>A'zo</option><option>Faqat köriş</option></select></span></td><td><span class=\"fx-status\" data-tone=\"success\">Faol</span></td><td class=\"fx-members__when\">Bugun, 09:41</td><td><div class=\"fx-members__actions\"><button class=\"fx-btn\" type=\"button\" data-variant=\"danger-ghost\" data-size=\"sm\" data-members-remove>Olib taşlaş</button></div></td></tr>\n      <tr class=\"fx-members__row\" data-state=\"active\" data-email=\"bobur@chorsu-savdo.uz\"><td><div class=\"fx-persona\" data-size=\"sm\"><span class=\"fx-avatar\" data-size=\"sm\" data-color=\"blue\" role=\"img\" aria-label=\"Bobur Toshmatov\">BT</span><span class=\"fx-persona__text\"><span class=\"fx-persona__name\">Bobur Toshmatov</span><span class=\"fx-persona__meta\">bobur@chorsu-savdo.uz</span></span></div></td><td><span class=\"fx-select-wrap\"><select class=\"fx-select fx-members__role\" data-size=\"sm\" aria-label=\"Rol: Bobur Toshmatov\"><option>Administrator</option><option>Menejer</option><option selected>A'zo</option><option>Faqat köriş</option></select></span></td><td><span class=\"fx-status\" data-tone=\"success\">Faol</span></td><td class=\"fx-members__when\">Keça, 18:05</td><td><div class=\"fx-members__actions\"><button class=\"fx-btn\" type=\"button\" data-variant=\"danger-ghost\" data-size=\"sm\" data-members-remove>Olib taşlaş</button></div></td></tr>\n      <tr class=\"fx-members__row\" data-state=\"active\" data-email=\"madina@chorsu-savdo.uz\"><td><div class=\"fx-persona\" data-size=\"sm\"><span class=\"fx-avatar\" data-size=\"sm\" data-color=\"purple\" role=\"img\" aria-label=\"Madina Yusupova\">MY</span><span class=\"fx-persona__text\"><span class=\"fx-persona__name\">Madina Yusupova</span><span class=\"fx-persona__meta\">madina@chorsu-savdo.uz</span></span></div></td><td><span class=\"fx-select-wrap\"><select class=\"fx-select fx-members__role\" data-size=\"sm\" aria-label=\"Rol: Madina Yusupova\"><option>Administrator</option><option>Menejer</option><option>A'zo</option><option selected>Faqat köriş</option></select></span></td><td><span class=\"fx-status\" data-tone=\"success\">Faol</span></td><td class=\"fx-members__when\">12-oktabr</td><td><div class=\"fx-members__actions\"><button class=\"fx-btn\" type=\"button\" data-variant=\"danger-ghost\" data-size=\"sm\" data-members-remove>Olib taşlaş</button></div></td></tr>\n      <tr class=\"fx-members__row\" data-state=\"pending\" data-email=\"sardor@chorsu-savdo.uz\"><td><div class=\"fx-persona\" data-size=\"sm\"><span class=\"fx-avatar\" data-size=\"sm\" role=\"img\" aria-label=\"sardor@chorsu-savdo.uz\">SR</span><span class=\"fx-persona__text\"><span class=\"fx-persona__name\">sardor@chorsu-savdo.uz</span><span class=\"fx-persona__meta\">Taklif 2 kun oldin yuborilgan</span></span></div></td><td><span class=\"fx-select-wrap\"><select class=\"fx-select fx-members__role\" data-size=\"sm\" aria-label=\"Rol: sardor@chorsu-savdo.uz\"><option>Administrator</option><option>Menejer</option><option selected>A'zo</option><option>Faqat köriş</option></select></span></td><td><span class=\"fx-status\" data-tone=\"pending\">Kutilmoqda</span></td><td class=\"fx-members__when\">—</td><td><div class=\"fx-members__actions\"><button class=\"fx-btn\" type=\"button\" data-variant=\"ghost\" data-size=\"sm\" data-members-resend>Qayta yuboriş</button><button class=\"fx-btn\" type=\"button\" data-variant=\"danger-ghost\" data-size=\"sm\" data-members-remove>Bekor qiliş</button></div></td></tr>\n    </tbody>\n  </table>\n  </div>\n</section>",
+    "dont": [
+      "Egasini olib taşlaş yoki rolini özgartiriş tugmasini körsatmang — «Egasi» matn bölib tursin; egalikni alohida «Egalikni topşiriş» oqimi ötkazadi.",
+      "Kutilayotgan taklifni faol a'zo bilan aralaştirib yubormang — «Kutilmoqda» holati, kursiv nom va çap çiziq bilan ajralib tursin.",
+      "Olib taşlaşni tasdiqsiz bajarmang — fxConfirm nima yöqolişini aytadi."
+    ],
+    "a11y": "Jadval sarlavhali ustunlar bilan (scope=col), «Amallar» ustuni sr-only nom bilan. Har rol tanlagiçi aria-label «Rol: Dilnoza Rahimova». Taklif, rol özgarişi va olib taşlaş natijasi aria-live hududda aytiladi; qator olib taşlangaç fokus qöşni qatorga yoki taklif maydoniga ötadi. Holat — fx-status (şakl + söz).",
+    "qisqa": "Jamoa a'zolari, ularning roli va takliflarini körsatadi. Yangi a'zo taklif qiliş mumkin.",
+    "category": "data",
+    "layer": "pattern",
+    "implementation": "css+js",
+    "whenToUse": [
+      "SaaS sozlamalarida jamoa, rollar va takliflarni boşqariş.",
+      "CRM yoki loyiha iş maydoniga hamkasblarni çaqiriş."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Kim hozir onlayn ekanini körsatiş",
+        "use": "presence"
+      },
+      {
+        "text": "Köp ustunli, saralanadigan katta foydalanuvçilar bazasi",
+        "use": "datagrid"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-members",
+        "required": true
+      },
+      {
+        "part": "head",
+        "selector": ".fx-members__head"
+      },
+      {
+        "part": "title",
+        "selector": ".fx-members__title"
+      },
+      {
+        "part": "text",
+        "selector": ".fx-members__text"
+      },
+      {
+        "part": "seats",
+        "selector": ".fx-members__seats"
+      },
+      {
+        "part": "invite",
+        "selector": ".fx-members__invite",
+        "required": true
+      },
+      {
+        "part": "message",
+        "selector": ".fx-members__msg"
+      },
+      {
+        "part": "table",
+        "selector": ".fx-members__table",
+        "required": true
+      },
+      {
+        "part": "row",
+        "selector": ".fx-members__row"
+      },
+      {
+        "part": "role",
+        "selector": ".fx-members__role"
+      },
+      {
+        "part": "owner",
+        "selector": ".fx-members__owner"
+      },
+      {
+        "part": "when",
+        "selector": ".fx-members__when"
+      },
+      {
+        "part": "actions",
+        "selector": ".fx-members__actions"
+      }
+    ],
+    "options": {
+      "state": {
+        "attr": "data-state",
+        "default": "active",
+        "selector": ".fx-members__row",
+        "values": [
+          {
+            "value": "active"
+          },
+          {
+            "value": "pending",
+            "note": "Taklif yuborilgan, hali qabul qilinmagan"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "pending",
+        "trigger": "attribute",
+        "selector": "[data-state=\"pending\"]"
+      },
+      {
+        "name": "full",
+        "trigger": "attribute",
+        "selector": "[data-full]"
+      },
+      {
+        "name": "removing",
+        "trigger": "attribute",
+        "selector": "[data-state=\"removing\"]"
+      }
+    ],
+    "accessibility": {
+      "role": "region",
+      "keyboard": [
+        {
+          "keys": "Enter (email maydonida)",
+          "action": "Taklif yuboradi"
+        },
+        {
+          "keys": "Tab",
+          "action": "Qatorlardagi rol tanlagiçi va amal tugmalari böylab"
+        },
+        {
+          "keys": "Esc (tasdiq oynasida)",
+          "action": "Bekor qiladi, fokus tugmaga qaytadi"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-subtle",
+      "--fx-border-color-default",
+      "--fx-border-color-strong",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-ease-enter",
+      "--fx-ease-exit",
+      "--fx-fg-success",
+      "--fx-font-size-lg",
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-font-weight-semibold",
+      "--fx-motion-base",
+      "--fx-motion-exit-base",
+      "--fx-radius-surface",
+      "--fx-space-1",
+      "--fx-space-12",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-space-5",
+      "--fx-space-6",
+      "--fx-text-error",
+      "--fx-text-primary",
+      "--fx-text-secondary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.28.0",
+    "updated": "0.28.0",
+    "changes": [
+      {
+        "version": "0.28.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "new",
+            "text": "Naqş: jamoa a'zolari va takliflar"
+          }
+        ]
+      }
+    ]
+  }
+}

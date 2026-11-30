@@ -1,0 +1,39 @@
+@layer fx.components {
+  
+  
+  .fx-prose { --_gap: var(--fx-space-4); --_fs: var(--fx-font-size-md); max-inline-size: 65ch; overflow-wrap: break-word; }
+  .fx-prose[data-size="sm"] { --_gap: var(--fx-space-3); --_fs: var(--fx-font-size-sm); }
+  .fx-prose[data-size="lg"] { --_gap: var(--fx-space-5); --_fs: var(--fx-font-size-lg); }
+  .fx-prose[data-width="full"] { max-inline-size: none; }
+  .fx-prose > * { margin-block: 0; }
+  .fx-prose > * + * { margin-block-start: var(--_gap); }
+  .fx-prose > :is(h1, h2, h3, h4) { margin-block-start: calc(var(--_gap) * 2); }
+  .fx-prose > :is(h1, h2, h3, h4) + * { margin-block-start: var(--fx-space-2); }
+  
+  .fx-prose > :where(:not([class^="fx-"], [class*=" fx-"], .fx-not-prose)) { color: var(--fx-text-primary); font-size: var(--_fs); line-height: 1.7; }
+  .fx-prose :is(h1, h2, h3, h4):where(:not(.fx-prose :is([class^="fx-"], [class*=" fx-"], .fx-not-prose) *, [class^="fx-"], [class*=" fx-"], .fx-not-prose)) { font-family: var(--fx-font-family-display); font-size-adjust: var(--fx-font-adjust-display); font-weight: var(--fx-font-weight-semibold); line-height: 1.25; text-wrap: balance; color: var(--fx-text-primary); }
+  .fx-prose h1:where(:not(.fx-prose :is([class^="fx-"], [class*=" fx-"], .fx-not-prose) *, [class^="fx-"], [class*=" fx-"], .fx-not-prose)) { font-size: var(--fx-font-size-display-sm); }
+  .fx-prose h2:where(:not(.fx-prose :is([class^="fx-"], [class*=" fx-"], .fx-not-prose) *, [class^="fx-"], [class*=" fx-"], .fx-not-prose)) { font-size: var(--fx-font-size-xl); }
+  .fx-prose h3:where(:not(.fx-prose :is([class^="fx-"], [class*=" fx-"], .fx-not-prose) *, [class^="fx-"], [class*=" fx-"], .fx-not-prose)) { font-size: var(--fx-font-size-lg); }
+  .fx-prose h4:where(:not(.fx-prose :is([class^="fx-"], [class*=" fx-"], .fx-not-prose) *, [class^="fx-"], [class*=" fx-"], .fx-not-prose)) { font-size: var(--fx-font-size-md); }
+  .fx-prose a:where(:not(.fx-prose :is([class^="fx-"], [class*=" fx-"], .fx-not-prose) *, [class^="fx-"], [class*=" fx-"], .fx-not-prose)) { color: var(--fx-text-brand); text-decoration: underline; text-underline-offset: calc(var(--fx-space-1) * 0.75); }
+  .fx-prose a:hover:where(:not(.fx-prose :is([class^="fx-"], [class*=" fx-"], .fx-not-prose) *, [class^="fx-"], [class*=" fx-"], .fx-not-prose)) { text-decoration-color: transparent; }
+  .fx-prose a:focus-visible:where(:not(.fx-prose :is([class^="fx-"], [class*=" fx-"], .fx-not-prose) *, [class^="fx-"], [class*=" fx-"], .fx-not-prose)) { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); border-radius: var(--fx-radius-badge); }
+  .fx-prose :is(ul, ol):where(:not(.fx-prose :is([class^="fx-"], [class*=" fx-"], .fx-not-prose) *, [class^="fx-"], [class*=" fx-"], .fx-not-prose)) { padding-inline-start: var(--fx-space-6); }
+  .fx-prose li + li:where(:not(.fx-prose :is([class^="fx-"], [class*=" fx-"], .fx-not-prose) *, [class^="fx-"], [class*=" fx-"], .fx-not-prose)) { margin-block-start: var(--fx-space-2); }
+  .fx-prose li > :is(ul, ol):where(:not(.fx-prose :is([class^="fx-"], [class*=" fx-"], .fx-not-prose) *, [class^="fx-"], [class*=" fx-"], .fx-not-prose)) { margin-block-start: var(--fx-space-2); }
+  .fx-prose li:where(:not(.fx-prose :is([class^="fx-"], [class*=" fx-"], .fx-not-prose) *, [class^="fx-"], [class*=" fx-"], .fx-not-prose))::marker { color: var(--fx-text-tertiary); }
+  .fx-prose blockquote:where(:not(.fx-prose :is([class^="fx-"], [class*=" fx-"], .fx-not-prose) *, [class^="fx-"], [class*=" fx-"], .fx-not-prose)) { margin-inline: 0; padding-inline-start: var(--fx-space-4); border-inline-start: var(--fx-border-width-focus) solid var(--fx-border-color-strong); color: var(--fx-text-secondary); }
+  .fx-prose :not(pre) > code:where(:not(.fx-prose :is([class^="fx-"], [class*=" fx-"], .fx-not-prose) *, [class^="fx-"], [class*=" fx-"], .fx-not-prose)) { padding: calc(var(--fx-space-1) / 2) var(--fx-space-1); border-radius: var(--fx-radius-badge); background: var(--fx-bg-muted); font-family: var(--fx-font-family-mono); font-size-adjust: var(--fx-font-adjust-mono); font-size: 0.9em; }
+  .fx-prose pre:where(:not(.fx-prose :is([class^="fx-"], [class*=" fx-"], .fx-not-prose) *, [class^="fx-"], [class*=" fx-"], .fx-not-prose)) { padding: var(--fx-space-4); border-radius: var(--fx-radius-control); background: var(--fx-bg-subtle); border: var(--fx-border-width-default) solid var(--fx-border-color-default); overflow-x: auto; font-family: var(--fx-font-family-mono); font-size-adjust: var(--fx-font-adjust-mono); font-size: var(--fx-font-size-sm); line-height: 1.6; }
+  .fx-prose :is(kbd):where(:not(.fx-prose :is([class^="fx-"], [class*=" fx-"], .fx-not-prose) *, [class^="fx-"], [class*=" fx-"], .fx-not-prose)) { padding: 0 var(--fx-space-1); border: var(--fx-border-width-default) solid var(--fx-border-color-default); border-radius: var(--fx-radius-badge); font-family: var(--fx-font-family-mono); font-size-adjust: var(--fx-font-adjust-mono); font-size: 0.85em; }
+  .fx-prose hr:where(:not(.fx-prose :is([class^="fx-"], [class*=" fx-"], .fx-not-prose) *, [class^="fx-"], [class*=" fx-"], .fx-not-prose)) { border: 0; block-size: var(--fx-border-width-default); background: var(--fx-border-color-default); margin-block: calc(var(--_gap) * 1.5); }
+  .fx-prose :is(img, video, svg, figure):where(:not(.fx-prose :is([class^="fx-"], [class*=" fx-"], .fx-not-prose) *, [class^="fx-"], [class*=" fx-"], .fx-not-prose)) { max-inline-size: 100%; block-size: auto; }
+  .fx-prose img:where(:not(.fx-prose :is([class^="fx-"], [class*=" fx-"], .fx-not-prose) *, [class^="fx-"], [class*=" fx-"], .fx-not-prose)) { border-radius: var(--fx-radius-control); }
+  .fx-prose figcaption:where(:not(.fx-prose :is([class^="fx-"], [class*=" fx-"], .fx-not-prose) *, [class^="fx-"], [class*=" fx-"], .fx-not-prose)) { margin-block-start: var(--fx-space-2); color: var(--fx-text-tertiary); font-size: var(--fx-font-size-sm); }
+  .fx-prose table:where(:not(.fx-prose :is([class^="fx-"], [class*=" fx-"], .fx-not-prose) *, [class^="fx-"], [class*=" fx-"], .fx-not-prose)) { inline-size: 100%; border-collapse: collapse; font-size: var(--fx-font-size-sm); font-variant-numeric: tabular-nums; }
+  .fx-prose :is(th, td):where(:not(.fx-prose :is([class^="fx-"], [class*=" fx-"], .fx-not-prose) *, [class^="fx-"], [class*=" fx-"], .fx-not-prose)) { padding: var(--fx-space-2) var(--fx-space-3); border-block-end: var(--fx-border-width-default) solid var(--fx-border-color-default); text-align: start; }
+  .fx-prose th:where(:not(.fx-prose :is([class^="fx-"], [class*=" fx-"], .fx-not-prose) *, [class^="fx-"], [class*=" fx-"], .fx-not-prose)) { font-weight: var(--fx-font-weight-semibold); color: var(--fx-text-secondary); border-block-end-color: var(--fx-border-color-strong); }
+  .fx-prose strong:where(:not(.fx-prose :is([class^="fx-"], [class*=" fx-"], .fx-not-prose) *, [class^="fx-"], [class*=" fx-"], .fx-not-prose)) { font-weight: var(--fx-font-weight-semibold); }
+  .fx-prose mark:where(:not(.fx-prose :is([class^="fx-"], [class*=" fx-"], .fx-not-prose) *, [class^="fx-"], [class*=" fx-"], .fx-not-prose)) { background: var(--fx-bg-warning-subtle); color: inherit; border-radius: var(--fx-radius-badge); }
+}

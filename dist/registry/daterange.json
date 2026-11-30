@@ -1,0 +1,223 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "daterange",
+  "type": "registry:style",
+  "title": "Sana oraliği",
+  "description": "Boşlaniş–tugaş davri: bitta tugma-maydon, popover'da çapda tayyor oraliqlar (Bugun, Keça, Oxirgi 7 kun, Şu oy, Ötgan oy), öngda 2 oylik kalendar (birinçi bosiş — boşi, ikkinçisi — oxiri, orasi hoverda körinadi). Qöllaş bosilganda qiymat yoziladi, Bekor — özgarişsiz. Nisbiy oraliq va avto yangilaş (4.102): data-relative=\"15m 1h 24h 7d\" — röyxat boşida «Oxirgi 15 daqiqa / 1 soat / 24 soat / 7 kun»; qöllanganda qiymat «now-15m» / «now» (har safar qayta hisoblanadi, hodisada hisoblangan from/to ISO). data-refresh=\"off|10s|30s|1m|5m\" — maydon yonida «Yangilaş» tanlovi; yoqilsa har N soniyada «fx-range-refresh» (sahifa yaşirin bölsa töxtaydi) va «Jonli · har 30 s» yozuvi. Monitoring, loglar, sotuv paneli uçun.",
+  "files": [
+    {
+      "path": "foxui/daterange.css",
+      "type": "registry:file",
+      "target": "foxui/daterange.css",
+      "content": "@layer fx.components {\n  \n  .fx-daterange { position: relative; display: block; }\n  .fx-daterange__trigger { display: flex; align-items: center; gap: var(--fx-space-2); text-align: start; cursor: pointer; font-variant-numeric: tabular-nums; }\n  .fx-input.fx-daterange__trigger:read-only:not(:disabled) { border-style: solid; background: var(--fx-bg-field); }\n  .fx-daterange__trigger > svg { flex: none; inline-size: var(--fx-size-icon-md); block-size: var(--fx-size-icon-md); color: var(--fx-text-tertiary); }\n  .fx-daterange__trigger[data-empty] .fx-daterange__text { color: var(--fx-text-tertiary); }\n  .fx-daterange__text { flex: 1; min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }\n  .fx-popover.fx-daterange__pop { max-inline-size: calc(100vw - var(--fx-space-8)); padding: var(--fx-space-3); }\n  .fx-daterange__pop:popover-open { display: grid; gap: var(--fx-space-3); }\n  .fx-daterange__body { display: flex; flex-wrap: wrap; gap: var(--fx-space-4); }\n  .fx-daterange__presets { display: grid; align-content: start; gap: var(--fx-space-1); min-inline-size: calc(var(--fx-space-12) * 3); padding-inline-end: var(--fx-space-3); border-inline-end: var(--fx-border-width-default) solid var(--fx-border-color-default); }\n  .fx-daterange__preset { display: flex; align-items: center; justify-content: space-between; gap: var(--fx-space-3); min-block-size: var(--fx-control-h-sm); padding-inline: var(--fx-space-3); border: 0; border-radius: var(--fx-radius-control); background: transparent; color: var(--fx-text-secondary); font: inherit; font-size: var(--fx-font-size-sm); text-align: start; cursor: pointer; transition: background-color var(--fx-motion-fast) var(--fx-ease-standard), scale var(--fx-motion-instant) var(--fx-ease-standard); }\n  .fx-daterange__preset:hover { background: var(--fx-bg-muted); color: var(--fx-text-primary); }\n  .fx-daterange__preset:active { scale: var(--fx-motion-press); }\n  .fx-daterange__preset:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: calc(var(--fx-border-width-focus) * -1); }\n  .fx-daterange__preset[aria-selected=\"true\"] { background: var(--fx-bg-brand-subtle); color: var(--fx-text-primary); font-weight: var(--fx-font-weight-semibold); }\n  .fx-daterange__preset[aria-selected=\"true\"]::after { content: \"✓\"; }\n  \n  @media (max-width: 599.98px) { .fx-daterange__pop:popover-open { grid-template-columns: minmax(0, 1fr); } .fx-daterange__body { min-inline-size: 0; max-inline-size: 100%; } }\n  @media (max-width: 599.98px) { .fx-daterange__presets { grid-auto-flow: column; grid-auto-columns: max-content; overflow-x: auto; padding-inline-end: 0; border-inline-end: 0; min-inline-size: 0; inline-size: 100%; } }\n  @supports (anchor-name: --a) and (anchor-scope: --a) {\n    .fx-daterange { anchor-scope: --fx-dr; }\n    .fx-daterange__trigger { anchor-name: --fx-dr; }\n    .fx-popover.fx-daterange__pop { position-anchor: --fx-dr; position-area: block-end span-inline-end; }\n  }\n  \n  .fx-daterange__sep { display: block; block-size: var(--fx-border-width-default); margin-block: var(--fx-space-1); background: var(--fx-border-color-default); }\n  .fx-daterange[data-refresh] { display: flex; flex-wrap: wrap; align-items: center; gap: var(--fx-space-2); }\n  .fx-daterange[data-refresh] > .fx-daterange__trigger { flex: 1 1 calc(var(--fx-space-12) * 4); }\n  .fx-daterange__refresh { display: inline-flex; align-items: center; gap: var(--fx-space-2); }\n  .fx-daterange__refresh > .fx-select { inline-size: auto; }\n  .fx-daterange__live { display: inline-flex; align-items: center; gap: var(--fx-space-1); color: var(--fx-text-secondary); font-size: var(--fx-font-size-xs); white-space: nowrap; }\n  .fx-daterange__live:empty { display: none; }\n  .fx-daterange__live::before { content: \"\"; inline-size: var(--fx-size-status-dot-sm); block-size: var(--fx-size-status-dot-sm); border-radius: var(--fx-radius-circle); background: var(--fx-fg-success); animation: fx-pulse var(--fx-duration-pulse) var(--fx-ease-standard) infinite; }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div class=\"fx-field\">\n  <label class=\"fx-label\" id=\"dr1-l\">Hisobot davri</label>\n  <div class=\"fx-daterange\" data-fx-daterange data-name=\"davr\" data-value=\"2026-10-01/2026-10-17\">\n    <button type=\"button\" class=\"fx-input fx-daterange__trigger\" popovertarget=\"dr1-pop\" aria-labelledby=\"dr1-l dr1-t\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M5 3v2M15 3v2M3.5 8h13M5 5h10a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 15 16H5a1.5 1.5 0 0 1-1.5-1.5v-8A1.5 1.5 0 0 1 5 5z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg><span class=\"fx-daterange__text\" id=\"dr1-t\" data-empty=\"Davrni tanlang\"></span></button>\n    <div class=\"fx-popover fx-daterange__pop\" popover id=\"dr1-pop\">\n      <div class=\"fx-daterange__body\">\n        <div class=\"fx-daterange__presets\"></div>\n        <div class=\"fx-calendar\" data-mode=\"range\" data-months=\"2\"></div>\n      </div>\n      <div class=\"fx-popover__actions\">\n        <button type=\"button\" class=\"fx-btn\" data-act=\"cancel\">Bekor</button>\n        <button type=\"button\" class=\"fx-btn\" data-variant=\"primary\" data-act=\"apply\">Qöllaş</button>\n      </div>\n    </div>\n  </div>\n</div>\n<!-- Nisbiy oraliq + avto yangilash (4.102): monitoring paneli -->\n<div class=\"fx-field\">\n  <label class=\"fx-label\" id=\"dr2-l\">Server xatolari — davr</label>\n  <div class=\"fx-daterange\" data-fx-daterange data-name=\"davr2\" data-relative=\"15m 1h 24h 7d\" data-presets=\"bugun kecha 7\" data-value=\"now-1h/now\" data-refresh=\"30s\">\n    <button type=\"button\" class=\"fx-input fx-daterange__trigger\" popovertarget=\"dr2-pop\" aria-labelledby=\"dr2-l dr2-t\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M10 5.5V10l3 2M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg><span class=\"fx-daterange__text\" id=\"dr2-t\" data-empty=\"Davrni tanlang\"></span></button>\n    <div class=\"fx-popover fx-daterange__pop\" popover id=\"dr2-pop\">\n      <div class=\"fx-daterange__body\"><div class=\"fx-daterange__presets\"></div><div class=\"fx-calendar\" data-mode=\"range\" data-months=\"1\"></div></div>\n      <div class=\"fx-popover__actions\"><button type=\"button\" class=\"fx-btn\" data-act=\"cancel\">Bekor</button><button type=\"button\" class=\"fx-btn\" data-variant=\"primary\" data-act=\"apply\">Qöllaş</button></div>\n    </div>\n  </div>\n</div>",
+    "dont": [
+      "Presetlar içida 6–7 tadan köp variant bermang — data-presets bilan kerakligini tanlang.",
+      "Kalendar içiga data-fx-calendar bermang — xulq özi ulaydi.",
+      "Avto yangilaşni standart yoqib qöymang — foydalanuvçi özi tanlasin (server yuki, trafik).",
+      "Nisbiy oraliqni «01.10 – 17.10» deb saqlamang — «now-24h» saqlanadi, aks holda ertaga eskirgan davr oçiladi."
+    ],
+    "a11y": "Presetlar role=listbox (↑ ↓ Home End, roving tabindex), tanlangani aria-selected va ✓. Kalendar — APG töri. Qöllaş faqat boşi va oxiri tanlangaç faol. Natija yaşirin inputlarda (<name>_dan, <name>_gacha), ISO.",
+    "qisqa": "Davrning boşlaniş va tugaş sanalarini kalendardan yoki tayyor oraliqlardan tanlaşga yordam beradi.",
+    "category": "input",
+    "layer": "compound",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Hisobot, tahlil, filtr davri.",
+      "Tayyor oraliqlar tez-tez kerak bölganda."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Bitta sana",
+        "use": "datepicker"
+      },
+      {
+        "text": "Faqat kalendarni sahifada körsatiş",
+        "use": "calendar"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-daterange",
+        "required": true
+      },
+      {
+        "part": "trigger",
+        "selector": ".fx-daterange__trigger",
+        "required": true
+      },
+      {
+        "part": "text",
+        "selector": ".fx-daterange__text"
+      },
+      {
+        "part": "popover",
+        "selector": ".fx-daterange__pop",
+        "required": true
+      },
+      {
+        "part": "body",
+        "selector": ".fx-daterange__body"
+      },
+      {
+        "part": "presets",
+        "selector": ".fx-daterange__presets"
+      },
+      {
+        "part": "preset",
+        "selector": ".fx-daterange__preset"
+      },
+      {
+        "part": "separator",
+        "selector": ".fx-daterange__sep"
+      },
+      {
+        "part": "refresh",
+        "selector": ".fx-daterange__refresh"
+      },
+      {
+        "part": "live",
+        "selector": ".fx-daterange__live"
+      }
+    ],
+    "options": {
+      "relative": {
+        "attr": "data-relative",
+        "default": null,
+        "values": [
+          {
+            "value": "15m 1h 24h 7d",
+            "selector": ".fx-daterange__sep",
+            "note": "nisbiy variantlar: 5m 15m 30m 1h 6h 24h 7d 30d"
+          }
+        ]
+      },
+      "refresh": {
+        "attr": "data-refresh",
+        "default": "off",
+        "values": [
+          {
+            "value": "off"
+          },
+          {
+            "value": "10s",
+            "selector": ".fx-daterange__live"
+          },
+          {
+            "value": "30s",
+            "selector": ".fx-daterange__live"
+          },
+          {
+            "value": "1m",
+            "selector": ".fx-daterange__live"
+          },
+          {
+            "value": "5m",
+            "selector": ".fx-daterange__live"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "empty",
+        "trigger": "attribute",
+        "selector": "[data-empty]"
+      },
+      {
+        "name": "preset-selected",
+        "trigger": "attribute",
+        "selector": "[aria-selected=\"true\"]"
+      },
+      {
+        "name": "live",
+        "trigger": "attribute",
+        "selector": "[data-live]"
+      }
+    ],
+    "accessibility": {
+      "apg": "listbox",
+      "role": "dialog",
+      "keyboard": [
+        {
+          "keys": "↑ ↓",
+          "action": "Tayyor oraliqlar orasida"
+        },
+        {
+          "keys": "Home / End",
+          "action": "Birinçi / oxirgi oraliq"
+        },
+        {
+          "keys": "Enter",
+          "action": "Oraliqni tanlaydi (kalendarda — kunni)"
+        },
+        {
+          "keys": "Esc",
+          "action": "Yopadi, özgariş saqlanmaydi"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-brand-subtle",
+      "--fx-bg-field",
+      "--fx-bg-muted",
+      "--fx-border-color-default",
+      "--fx-border-color-focus",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-control-h-sm",
+      "--fx-duration-pulse",
+      "--fx-ease-standard",
+      "--fx-fg-success",
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-font-weight-semibold",
+      "--fx-motion-fast",
+      "--fx-motion-instant",
+      "--fx-motion-press",
+      "--fx-radius-circle",
+      "--fx-radius-control",
+      "--fx-size-icon-md",
+      "--fx-size-status-dot-sm",
+      "--fx-space-1",
+      "--fx-space-12",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-space-8",
+      "--fx-text-primary",
+      "--fx-text-secondary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.23.0",
+    "updated": "0.29.0",
+    "changes": [
+      {
+        "version": "0.29.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Nisbiy oraliq va avto yangilaş (4.102): «Oxirgi 15 daqiqa / 24 soat», qiymat «now-15m», «Jonli · har 30 s» yangilaş tanlovi."
+          }
+        ]
+      },
+      {
+        "version": "0.23.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Sana oraliği: tayyor oraliqlar (Bugun, Keça, Oxirgi 7 kun, Şu oy…), 2 oylik kalendar"
+          }
+        ]
+      }
+    ]
+  }
+}

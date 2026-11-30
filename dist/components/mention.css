@@ -1,0 +1,6 @@
+@layer fx.components {
+  
+  .fx-mention { position: relative; display: block; }
+  .fx-mention__popup { position: absolute; inset-inline: 0; inset-block-start: calc(100% + var(--fx-space-1)); z-index: 20; max-block-size: calc(var(--fx-control-h-sm) * 6); overflow: auto; border: var(--fx-border-width-default) solid var(--fx-border-color-surface); border-radius: var(--fx-radius-overlay); background: var(--fx-bg-surface); box-shadow: var(--fx-shadow-lg); }
+  .fx-mention__popup[hidden] { display: none; }
+}

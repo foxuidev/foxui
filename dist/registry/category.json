@@ -1,0 +1,219 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "category",
+  "type": "registry:style",
+  "title": "Toifa plitkalari",
+  "description": "Marketplace bosh sahifasi va katalog uçun toifa plitkalari: rasm yoki ikonli pastel kvadrat, nom va mahsulot soni. data-layout=\"scroll\" — bir qator surish (telefonda bosh sahifa tepasi). Katalog mega-menyusi yangi xulqsiz yiğiladi: fx-popover.fx-category-menu (telefonda pastki varaq) içida vertikal fx-tabs va bölim ustunlari (.fx-category-menu__cols).",
+  "files": [
+    {
+      "path": "foxui/category.css",
+      "type": "registry:file",
+      "target": "foxui/category.css",
+      "content": "@layer fx.components {\n  \n  .fx-category-grid { display: grid; inline-size: 100%; box-sizing: border-box; grid-template-columns: repeat(auto-fill, minmax(min(100%, 7.5rem), 1fr)); gap: var(--fx-space-2); margin: 0; padding: 0; list-style: none; }\n  .fx-category-grid[data-layout=\"scroll\"] { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 7.5rem; overflow-x: auto; overscroll-behavior-x: contain; padding-block-end: var(--fx-space-1); }  \n  \n  .fx-category-grid[data-layout=\"scroll\"] { scrollbar-width: thin; scrollbar-color: transparent transparent; }\n  .fx-category-grid[data-layout=\"scroll\"][data-fx-scrolling] { scrollbar-color: var(--fx-scrollbar-thumb) transparent; }\n  .fx-category { display: grid; justify-items: center; align-content: start; gap: var(--fx-space-2); block-size: 100%; box-sizing: border-box; padding: var(--fx-space-3) var(--fx-space-2); border-radius: var(--fx-radius-surface); color: var(--fx-text-primary); font-size: var(--fx-font-size-sm); font-weight: var(--fx-font-weight-medium); line-height: var(--fx-line-height-snug); text-align: center; text-decoration: none; }\n  .fx-category:hover { background: var(--fx-bg-muted); }\n  .fx-category:active { background: var(--fx-bg-pressed); }\n  .fx-category:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: calc(var(--fx-border-width-focus) * -1); }\n  .fx-category[aria-current] { background: var(--fx-bg-brand-subtle); color: var(--fx-text-brand); }\n  .fx-category__media { display: grid; place-items: center; inline-size: 100%; max-inline-size: 4.5rem; aspect-ratio: 1; overflow: hidden; border-radius: var(--fx-radius-surface); background: var(--fx-bg-muted); color: var(--fx-text-primary); }\n  .fx-category__media img { inline-size: 100%; block-size: 100%; object-fit: cover; }\n  .fx-category__media svg { inline-size: 45%; block-size: 45%; }\n  .fx-category__media[data-color=\"blue\"] { background: var(--fx-bg-category-blue); }\n  .fx-category__media[data-color=\"coral\"] { background: var(--fx-bg-category-coral); }\n  .fx-category__media[data-color=\"green\"] { background: var(--fx-bg-category-green); }\n  .fx-category__media[data-color=\"pink\"] { background: var(--fx-bg-category-pink); }\n  .fx-category__media[data-color=\"purple\"] { background: var(--fx-bg-category-purple); }\n  .fx-category__media[data-color=\"yellow\"] { background: var(--fx-bg-category-yellow); }\n  .fx-category__name { overflow-wrap: anywhere; }\n  .fx-category__count { color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-regular); font-variant-numeric: tabular-nums; }\n\n  \n  .fx-popover.fx-category-menu { --fx-popover-width: 60rem; inline-size: min(100vw - var(--fx-space-8), var(--fx-popover-width)); padding: var(--fx-space-2); }\n  .fx-category-menu__body { display: grid; grid-template-columns: minmax(11rem, 15rem) minmax(0, 1fr); gap: var(--fx-space-4); max-block-size: min(70dvh, 36rem); }\n  .fx-category-menu__body > .fx-tabs { overflow-y: auto; }\n  .fx-category-menu__body > .fx-tabs .fx-tabs__tab svg { flex: none; inline-size: var(--fx-size-icon-md); block-size: var(--fx-size-icon-md); }\n  .fx-category-menu__panel { grid-column: 2; overflow-y: auto; padding: var(--fx-space-3) var(--fx-space-2); }\n  .fx-category-menu__all { display: inline-flex; align-items: center; gap: var(--fx-space-1); margin-block-end: var(--fx-space-4); color: var(--fx-text-brand); font-weight: var(--fx-font-weight-semibold); text-decoration: none; }\n  .fx-category-menu__all:hover { text-decoration: underline; }\n  .fx-category-menu__all svg { inline-size: var(--fx-size-icon-sm); block-size: var(--fx-size-icon-sm); }\n  .fx-category-menu__cols { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: var(--fx-space-5) var(--fx-space-6); }\n  .fx-category-menu__group { display: grid; align-content: start; gap: var(--fx-space-2); margin: 0; padding: 0; list-style: none; }\n  .fx-category-menu__h { margin: 0; font-size: var(--fx-font-size-sm); font-weight: var(--fx-font-weight-semibold); }\n  .fx-category-menu__h a { color: inherit; text-decoration: none; }\n  .fx-category-menu__group a { color: var(--fx-text-secondary); text-decoration: none; }\n  .fx-category-menu__group a:hover { color: var(--fx-text-primary); text-decoration: underline; }\n  .fx-category-menu a:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-default); border-radius: var(--fx-radius-badge); }\n  @media (max-width: 599.98px) {\n    .fx-category-menu__body { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--fx-space-2); max-block-size: none; }\n    .fx-category-menu__cols { grid-template-columns: minmax(0, 1fr); gap: var(--fx-space-4); }\n  }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<ul class=\"fx-category-grid\" aria-label=\"Toifalar\"><li><a class=\"fx-category\" href=\"#\"><span class=\"fx-category__media\" data-color=\"blue\" aria-hidden=\"true\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-device-mobile\"/></svg></span><span class=\"fx-category__name\">Telefonlar</span><span class=\"fx-category__count\">1 240</span></a></li><li><a class=\"fx-category\" href=\"#\"><span class=\"fx-category__media\" data-color=\"green\" aria-hidden=\"true\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-laptop\"/></svg></span><span class=\"fx-category__name\">Noutbuklar</span><span class=\"fx-category__count\">386</span></a></li><li><a class=\"fx-category\" href=\"#\"><span class=\"fx-category__media\" data-color=\"yellow\" aria-hidden=\"true\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-headphones\"/></svg></span><span class=\"fx-category__name\">Quloqçinlar</span><span class=\"fx-category__count\">512</span></a></li><li><a class=\"fx-category\" href=\"#\"><span class=\"fx-category__media\" data-color=\"pink\" aria-hidden=\"true\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-t-shirt\"/></svg></span><span class=\"fx-category__name\">Kiyim</span><span class=\"fx-category__count\">2 210</span></a></li><li><a class=\"fx-category\" href=\"#\"><span class=\"fx-category__media\" data-color=\"purple\" aria-hidden=\"true\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-house\"/></svg></span><span class=\"fx-category__name\">Uy va bog&#39;</span><span class=\"fx-category__count\">940</span></a></li><li><a class=\"fx-category\" href=\"#\"><span class=\"fx-category__media\" data-color=\"coral\" aria-hidden=\"true\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-baby\"/></svg></span><span class=\"fx-category__name\">Bolalar uçun</span><span class=\"fx-category__count\">618</span></a></li><li><a class=\"fx-category\" href=\"#\"><span class=\"fx-category__media\" data-color=\"blue\" aria-hidden=\"true\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-barbell\"/></svg></span><span class=\"fx-category__name\">Sport</span><span class=\"fx-category__count\">304</span></a></li><li><a class=\"fx-category\" href=\"#\"><span class=\"fx-category__media\" data-color=\"green\" aria-hidden=\"true\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-books\"/></svg></span><span class=\"fx-category__name\">Kitoblar</span><span class=\"fx-category__count\">1 150</span></a></li></ul>\n<ul class=\"fx-category-grid\" data-layout=\"scroll\" aria-label=\"Toifalar\"><li><a class=\"fx-category\" href=\"#\"><span class=\"fx-category__media\" data-color=\"blue\" aria-hidden=\"true\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-device-mobile\"/></svg></span><span class=\"fx-category__name\">Telefonlar</span><span class=\"fx-category__count\">1 240</span></a></li><li><a class=\"fx-category\" href=\"#\"><span class=\"fx-category__media\" data-color=\"green\" aria-hidden=\"true\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-laptop\"/></svg></span><span class=\"fx-category__name\">Noutbuklar</span><span class=\"fx-category__count\">386</span></a></li><li><a class=\"fx-category\" href=\"#\"><span class=\"fx-category__media\" data-color=\"yellow\" aria-hidden=\"true\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-headphones\"/></svg></span><span class=\"fx-category__name\">Quloqçinlar</span><span class=\"fx-category__count\">512</span></a></li><li><a class=\"fx-category\" href=\"#\"><span class=\"fx-category__media\" data-color=\"pink\" aria-hidden=\"true\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-t-shirt\"/></svg></span><span class=\"fx-category__name\">Kiyim</span><span class=\"fx-category__count\">2 210</span></a></li><li><a class=\"fx-category\" href=\"#\"><span class=\"fx-category__media\" data-color=\"purple\" aria-hidden=\"true\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-house\"/></svg></span><span class=\"fx-category__name\">Uy va bog&#39;</span><span class=\"fx-category__count\">940</span></a></li><li><a class=\"fx-category\" href=\"#\"><span class=\"fx-category__media\" data-color=\"coral\" aria-hidden=\"true\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-baby\"/></svg></span><span class=\"fx-category__name\">Bolalar uçun</span><span class=\"fx-category__count\">618</span></a></li></ul>\n<button class=\"fx-btn\" type=\"button\" data-variant=\"primary\" popovertarget=\"kat-namuna\" aria-haspopup=\"true\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-squares-four\"/></svg>Katalog</button>\n<div class=\"fx-popover fx-category-menu\" id=\"kat-namuna\" popover data-fx-adaptive aria-label=\"Katalog\"><div class=\"fx-category-menu__body\">\n<div class=\"fx-tabs\" role=\"tablist\" aria-label=\"Toifalar\" data-fx-tabs data-orientation=\"vertical\" data-variant=\"pill\"><button class=\"fx-tabs__tab\" type=\"button\" role=\"tab\" id=\"kat-namuna-el-t\" aria-controls=\"kat-namuna-el-p\" aria-selected=\"true\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-device-mobile\"/></svg>Elektronika</button><button class=\"fx-tabs__tab\" type=\"button\" role=\"tab\" id=\"kat-namuna-kiyim-t\" aria-controls=\"kat-namuna-kiyim-p\" aria-selected=\"false\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-t-shirt\"/></svg>Kiyim</button></div>\n<div class=\"fx-tabs__panel fx-category-menu__panel\" role=\"tabpanel\" id=\"kat-namuna-el-p\" aria-labelledby=\"kat-namuna-el-t\" tabindex=\"0\"><a class=\"fx-category-menu__all\" href=\"#\">Barça Elektronika<svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-caret-right\"/></svg></a><div class=\"fx-category-menu__cols\"><ul class=\"fx-category-menu__group\"><li class=\"fx-category-menu__h\"><a href=\"#\">Telefonlar</a></li><li><a href=\"#\">Smartfonlar</a></li><li><a href=\"#\">Ğiloflar</a></li></ul><ul class=\"fx-category-menu__group\"><li class=\"fx-category-menu__h\"><a href=\"#\">Kompyuterlar</a></li><li><a href=\"#\">Noutbuklar</a></li><li><a href=\"#\">Monitorlar</a></li></ul></div></div><div class=\"fx-tabs__panel fx-category-menu__panel\" role=\"tabpanel\" id=\"kat-namuna-kiyim-p\" aria-labelledby=\"kat-namuna-kiyim-t\" tabindex=\"0\" hidden><a class=\"fx-category-menu__all\" href=\"#\">Barça Kiyim<svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-caret-right\"/></svg></a><div class=\"fx-category-menu__cols\"><ul class=\"fx-category-menu__group\"><li class=\"fx-category-menu__h\">Ayollar</li><li><a href=\"#\">Köylaklar</a></li></ul><ul class=\"fx-category-menu__group\"><li class=\"fx-category-menu__h\">Erkaklar</li><li><a href=\"#\">Futbolkalar</a></li></ul></div></div>\n</div></div>",
+    "dont": [
+      "Plitkada uzun matn yozmang — nom 1–2 söz; tafsilot katalog sahifasida.",
+      "Surish qatorida çetni söndirmang (fade) — kesilgan plitka davomni özi bildiradi.",
+      "Mega-menyuni siçqonça ustiga kelişda oçmang — bosiş bilan oçiladi, telefonda pastki varaq böladi."
+    ],
+    "a11y": "Plitkalar — <ul aria-label> içida havolalar; rasm yoki ikon aria-hidden, nom matnda. Joriy toifa — aria-current. Mega-menyu — popover tugmasi (aria-haspopup), içida tablist (strelkalar bilan) va havolalar.",
+    "qisqa": "Katalog toifalarini nom va rasm bilan körsatadi hamda kerakli toifaga olib ötadi.",
+    "category": "navigation",
+    "layer": "molecule",
+    "implementation": "css",
+    "whenToUse": [
+      "Bosh sahifa toifalari, katalog tepasidagi tez filtr, «Katalog» tugmasi ostidagi mega-menyu."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Filtr sifatida bir neçta tanlov",
+        "use": "facets"
+      },
+      {
+        "text": "Ilova bölimlari menyusi",
+        "use": "nav"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "grid",
+        "selector": ".fx-category-grid",
+        "required": true
+      },
+      {
+        "part": "tile",
+        "selector": ".fx-category",
+        "required": true
+      },
+      {
+        "part": "media",
+        "selector": ".fx-category__media",
+        "required": true
+      },
+      {
+        "part": "name",
+        "selector": ".fx-category__name",
+        "required": true
+      },
+      {
+        "part": "count",
+        "selector": ".fx-category__count"
+      },
+      {
+        "part": "menu",
+        "selector": ".fx-category-menu"
+      },
+      {
+        "part": "menu-body",
+        "selector": ".fx-category-menu__body"
+      },
+      {
+        "part": "menu-panel",
+        "selector": ".fx-category-menu__panel"
+      },
+      {
+        "part": "menu-all",
+        "selector": ".fx-category-menu__all"
+      },
+      {
+        "part": "menu-cols",
+        "selector": ".fx-category-menu__cols"
+      },
+      {
+        "part": "menu-group",
+        "selector": ".fx-category-menu__group"
+      },
+      {
+        "part": "menu-heading",
+        "selector": ".fx-category-menu__h"
+      }
+    ],
+    "options": {
+      "layout": {
+        "attr": "data-layout",
+        "default": "grid",
+        "values": [
+          {
+            "value": "scroll",
+            "note": "Bir qator, gorizontal surish"
+          }
+        ]
+      },
+      "color": {
+        "attr": "data-color",
+        "values": [
+          {
+            "value": "blue",
+            "note": "Plitka foni (__media)"
+          },
+          {
+            "value": "green",
+            "note": "Plitka foni (__media)"
+          },
+          {
+            "value": "yellow",
+            "note": "Plitka foni (__media)"
+          },
+          {
+            "value": "pink",
+            "note": "Plitka foni (__media)"
+          },
+          {
+            "value": "purple",
+            "note": "Plitka foni (__media)"
+          },
+          {
+            "value": "coral",
+            "note": "Plitka foni (__media)"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "current",
+        "trigger": "attribute",
+        "selector": ".fx-category[aria-current]"
+      }
+    ],
+    "accessibility": {
+      "role": "list",
+      "keyboard": [
+        {
+          "keys": "Tab",
+          "action": "Plitkalar böylab"
+        },
+        {
+          "keys": "↑ / ↓ (mega-menyu)",
+          "action": "Toifalar orasida"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-brand-subtle",
+      "--fx-bg-category-blue",
+      "--fx-bg-category-coral",
+      "--fx-bg-category-green",
+      "--fx-bg-category-pink",
+      "--fx-bg-category-purple",
+      "--fx-bg-category-yellow",
+      "--fx-bg-muted",
+      "--fx-bg-pressed",
+      "--fx-border-color-focus",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-font-weight-medium",
+      "--fx-font-weight-regular",
+      "--fx-font-weight-semibold",
+      "--fx-line-height-snug",
+      "--fx-popover-width",
+      "--fx-radius-badge",
+      "--fx-radius-surface",
+      "--fx-scrollbar-thumb",
+      "--fx-size-icon-md",
+      "--fx-size-icon-sm",
+      "--fx-space-1",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-space-5",
+      "--fx-space-6",
+      "--fx-space-8",
+      "--fx-text-brand",
+      "--fx-text-primary",
+      "--fx-text-secondary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.119.0",
+    "updated": "0.200.2",
+    "changes": [
+      {
+        "version": "0.200.2",
+        "date": "2026-11-21",
+        "items": [
+          {
+            "type": "fixed",
+            "text": "Toifalar lentasi (data-layout=\"scroll\") — aylantiriş çiziği faqat surilayotganda."
+          }
+        ]
+      },
+      {
+        "version": "0.119.0",
+        "date": "2026-10-31",
+        "items": [
+          {
+            "type": "new",
+            "text": "fx-category — toifa plitkalari: rasm yoki ikonli pastel kvadrat, nom va mahsulot soni; data-layout=\"scroll\" — bir qator surish. Katalog mega-menyusi yangi xulqsiz: fx-popover.fx-category-menu (telefonda pastki varaq) içida vertikal tablar va bölim ustunlari."
+          }
+        ]
+      }
+    ]
+  }
+}

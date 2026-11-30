@@ -1,0 +1,271 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "bg",
+  "type": "registry:style",
+  "title": "Fon: naqş va effektlar",
+  "description": "Hero, böş holat va CTA bloklari orqasidagi bezak fon (4.61): nuqtalar, katak yoki qiya çiziqlar — faqat CSS gradient va mask, rasm faylisiz. Çetga qarab yumşoq sönadi (data-fade: markaz — standart, tepa, past, yöq), data-glow bilan tepadan mavzu rangidagi yumşoq nur qöşiladi. Rang matn rangidan aralaştiriladi — yoruğ va qoronği rejimda, har mavzuda özi moslaşadi. Ota blok position: relative boʻlishi kifoya: fon butun maydonni egallaydi, bosilmaydi va matn ostida qoladi. 5-toʻlqin — fon effektlari: don teksturasi (data-texture=\"noise\", 4.62), avrora — mavzu ranglaridan sekin oqadigan doğlar (data-fx=\"aurora\", 4.63), retro perspektiv tör (data-fx=\"retro-grid\", 4.64), meteorlar (data-fx=\"meteors\", 4.65), tepadan tuşuvçi nur (data-fx=\"rays\", 4.67), miltillovçi tör — canvas, data-interactive bilan kursor yonida yonadi (data-fx=\"flicker\", 4.68) va markazdan tarqaluvçi halqalar (data-fx=\"ripple\", 4.69). Harakatli effektlar foxui.js (data-fx-bg) bilan faqat körinişda harakatlanadi; JS yöq, harakat kamaytirilgan yoki data-fx-motion=\"calm|none\" — statik kadr.",
+  "files": [
+    {
+      "path": "foxui/bg.css",
+      "type": "registry:file",
+      "target": "foxui/bg.css",
+      "content": "@layer fx.components {\n  \n  .fx-bg {\n    --_ink: color-mix(in oklab, var(--fx-text-primary) 14%, transparent);\n    --_cell: var(--fx-space-6);\n    --_dot: calc(var(--fx-border-width-default) * 1.2);\n    --_line: var(--fx-border-width-default);\n    --_mask: radial-gradient(ellipse 70% 65% at 50% 40%, black 20%, transparent 75%);\n    position: absolute;\n    inset: 0;\n    z-index: -1;\n    overflow: hidden;\n    pointer-events: none;\n    border-radius: inherit;\n  }\n  .fx-bg::before { content: \"\"; position: absolute; inset: 0; mask: var(--_mask); }\n  .fx-bg[data-pattern=\"dots\"]::before { background: radial-gradient(circle at center, var(--_ink) var(--_dot), transparent calc(var(--_dot) + var(--fx-border-width-default))) 0 0 / var(--_cell) var(--_cell); }\n  .fx-bg[data-pattern=\"grid\"] { --_ink: color-mix(in oklab, var(--fx-text-primary) 8%, transparent); }\n  .fx-bg[data-pattern=\"grid\"]::before {\n    background:\n      linear-gradient(to right, var(--_ink) var(--_line), transparent var(--_line)) 0 0 / var(--_cell) var(--_cell),\n      linear-gradient(to bottom, var(--_ink) var(--_line), transparent var(--_line)) 0 0 / var(--_cell) var(--_cell);\n  }\n  .fx-bg[data-pattern=\"lines\"]::before { background: repeating-linear-gradient(-45deg, var(--_ink) 0 var(--_line), transparent var(--_line) calc(var(--_cell) / 2)); }\n  .fx-bg[data-size=\"sm\"] { --_cell: var(--fx-space-4); }\n  .fx-bg[data-size=\"lg\"] { --_cell: var(--fx-space-12); }\n  .fx-bg[data-fade=\"top\"] { --_mask: linear-gradient(to bottom, black, transparent 85%); }\n  .fx-bg[data-fade=\"bottom\"] { --_mask: linear-gradient(to top, black, transparent 85%); }\n  .fx-bg[data-fade=\"none\"] { --_mask: linear-gradient(black, black); }\n  .fx-bg[data-pattern][data-tone=\"strong\"] { --_ink: color-mix(in oklab, var(--fx-text-primary) 24%, transparent); }\n  .fx-bg[data-pattern][data-tone=\"brand\"] { --_ink: color-mix(in oklab, var(--fx-bg-brand-solid) 30%, transparent); }\n  \n  .fx-bg[data-glow]::after {\n    content: \"\";\n    position: absolute;\n    inset: 0;\n    background:\n      radial-gradient(ellipse 60% 55% at 50% -5%, color-mix(in oklab, var(--fx-bg-brand-solid) 20%, transparent), transparent),\n      radial-gradient(ellipse 40% 45% at 15% -5%, color-mix(in oklab, var(--fx-viz-accent) 18%, transparent), transparent),\n      radial-gradient(ellipse 40% 45% at 85% -5%, color-mix(in oklab, var(--fx-bg-category-blue) 18%, transparent), transparent);\n  }\n  \n  .fx-bg[data-pattern][data-on=\"brand\"] { --_ink: color-mix(in oklab, var(--fx-text-on-brand) 18%, transparent); }\n  @media (forced-colors: active) { .fx-bg { display: none; } }\n}\n@layer fx.components {\n  \n  .fx-bg[data-texture=\"noise\"] {\n    background-image: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\");\n    background-size: calc(var(--fx-space-12) * 4);\n    opacity: 1;\n  }\n  .fx-bg[data-texture=\"noise\"][data-tone=\"strong\"] {\n    background-image: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .26 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\");\n  }\n  .fx-bg[data-fx] { --_dur: calc(var(--fx-duration-pulse) * 10); }\n  .fx-bg[data-fx]::before, .fx-bg[data-fx]::after, .fx-bg__meteor { animation-play-state: paused; }\n  .fx-bg[data-fx][data-inview]::before, .fx-bg[data-fx][data-inview]::after, .fx-bg[data-inview] .fx-bg__meteor { animation-play-state: running; }\n\n  \n  .fx-bg[data-fx=\"aurora\"]::before {\n    inset: -25%;\n    background:\n      radial-gradient(40% 35% at 25% 30%, color-mix(in oklab, var(--fx-bg-brand-solid) 55%, transparent), transparent 70%),\n      radial-gradient(35% 40% at 75% 25%, color-mix(in oklab, var(--fx-bg-category-blue) 60%, transparent), transparent 70%),\n      radial-gradient(45% 35% at 60% 70%, color-mix(in oklab, var(--fx-bg-category-pink) 50%, transparent), transparent 70%),\n      radial-gradient(30% 30% at 20% 75%, color-mix(in oklab, var(--fx-viz-accent) 55%, transparent), transparent 70%);\n    filter: blur(var(--fx-space-12));\n    opacity: 0.55;\n    animation: fx-bg-aurora var(--_dur) var(--fx-ease-standard) infinite alternate;\n  }\n  @keyframes fx-bg-aurora {\n    0% { transform: translate(0, 0) rotate(0deg) scale(1); }\n    50% { transform: translate(6%, -4%) rotate(8deg) scale(1.08); }\n    100% { transform: translate(-5%, 5%) rotate(-6deg) scale(1); }\n  }\n\n  \n  .fx-bg[data-fx=\"retro-grid\"] { --_ink: color-mix(in oklab, var(--fx-text-primary) 15%, transparent); perspective: calc(var(--fx-space-12) * 5); mask: linear-gradient(to top, black 5%, transparent 65%); }\n  .fx-bg[data-fx=\"retro-grid\"]::before {\n    inset: -100% -50% 0;\n    transform-origin: 50% 100%;\n    transform: rotateX(68deg);\n    mask: none;\n    background:\n      linear-gradient(to right, var(--_ink) var(--_line), transparent var(--_line)) 0 0 / calc(var(--_cell) * 2) calc(var(--_cell) * 2),\n      linear-gradient(to bottom, var(--_ink) var(--_line), transparent var(--_line)) 0 0 / calc(var(--_cell) * 2) calc(var(--_cell) * 2);\n    animation: fx-bg-retro calc(var(--fx-duration-pulse) * 2) linear infinite;\n  }\n  .fx-bg[data-fx=\"retro-grid\"][data-tone=\"brand\"] { --_ink: color-mix(in oklab, var(--fx-bg-brand-solid) 45%, transparent); }\n  @keyframes fx-bg-retro { to { background-position: 0 calc(var(--_cell) * 2), 0 calc(var(--_cell) * 2); } }\n\n  \n  .fx-bg[data-fx=\"meteors\"]::before { background: radial-gradient(ellipse 80% 60% at 70% 0, color-mix(in oklab, var(--fx-text-primary) 6%, transparent), transparent); }\n  .fx-bg__meteor {\n    --_x: 50%;\n    --_y: -10%;\n    --_delay: 0s;\n    position: absolute;\n    inset-block-start: var(--_y);\n    inset-inline-start: var(--_x);\n    inline-size: calc(var(--fx-space-12) * 2.5);\n    block-size: var(--fx-border-width-default);\n    border-radius: var(--fx-radius-pill);\n    background: linear-gradient(to right, transparent, color-mix(in oklab, var(--fx-text-primary) 55%, transparent));\n    rotate: 135deg;\n    transform-origin: 100% 50%;\n    opacity: 0;\n    animation: fx-bg-meteor calc(var(--fx-duration-pulse) * 3) linear infinite;\n    animation-delay: var(--_delay);\n  }\n  .fx-bg__meteor::after { content: \"\"; position: absolute; inset-inline-end: 0; inset-block-start: 50%; inline-size: calc(var(--fx-border-width-focus) * 1.5); aspect-ratio: 1; translate: 25% -50%; border-radius: var(--fx-radius-circle); background: var(--fx-text-primary); }\n  .fx-bg[data-tone=\"brand\"] .fx-bg__meteor { background: linear-gradient(to right, transparent, var(--fx-bg-brand-solid)); }\n  .fx-bg__meteor:nth-child(8n + 1) { --_x: 12%; --_y: -6%; --_delay: calc(var(--fx-duration-pulse) * 0); }\n  .fx-bg__meteor:nth-child(8n + 2) { --_x: 34%; --_y: -12%; --_delay: calc(var(--fx-duration-pulse) * 1.1); }\n  .fx-bg__meteor:nth-child(8n + 3) { --_x: 58%; --_y: -4%; --_delay: calc(var(--fx-duration-pulse) * 0.5); }\n  .fx-bg__meteor:nth-child(8n + 4) { --_x: 80%; --_y: -10%; --_delay: calc(var(--fx-duration-pulse) * 1.8); }\n  .fx-bg__meteor:nth-child(8n + 5) { --_x: 96%; --_y: 18%; --_delay: calc(var(--fx-duration-pulse) * 0.9); }\n  .fx-bg__meteor:nth-child(8n + 6) { --_x: 104%; --_y: 42%; --_delay: calc(var(--fx-duration-pulse) * 2.3); }\n  .fx-bg__meteor:nth-child(8n + 7) { --_x: 46%; --_y: -14%; --_delay: calc(var(--fx-duration-pulse) * 2.7); }\n  .fx-bg__meteor:nth-child(8n + 8) { --_x: 70%; --_y: -8%; --_delay: calc(var(--fx-duration-pulse) * 1.4); }\n  @keyframes fx-bg-meteor {\n    0% { opacity: 0; translate: 0 0; }\n    8% { opacity: 1; }\n    70% { opacity: 1; }\n    100% { opacity: 0; translate: calc(var(--fx-space-12) * -9) calc(var(--fx-space-12) * 9); }\n  }\n\n  \n  .fx-bg[data-fx=\"rays\"]::before {\n    inset: 0 -20%;\n    transform-origin: 50% 0;\n    background:\n      conic-gradient(from 160deg at 50% -8%, transparent 0deg, color-mix(in oklab, var(--fx-bg-brand-solid) 30%, transparent) 20deg, transparent 40deg),\n      repeating-conic-gradient(from 150deg at 50% -8%, transparent 0deg 3deg, color-mix(in oklab, var(--fx-text-primary) 7%, transparent) 4deg 5deg, transparent 6deg 9deg);\n    mask: radial-gradient(ellipse 60% 90% at 50% 0, black 10%, transparent 80%);\n    filter: blur(calc(var(--fx-space-1) * 1.5));\n    animation: fx-bg-rays var(--_dur) var(--fx-ease-standard) infinite alternate;\n  }\n  @keyframes fx-bg-rays { 0% { rotate: -3deg; opacity: 0.8; } 100% { rotate: 3deg; opacity: 1; } }\n\n  \n  .fx-bg__canvas { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; mask: var(--_mask); }\n  .fx-bg[data-fx=\"flicker\"] { --_ink: var(--fx-text-primary); }\n  .fx-bg[data-fx=\"flicker\"][data-tone=\"brand\"] { --_ink: var(--fx-bg-brand-solid); }\n\n  \n  .fx-bg[data-fx=\"ripple\"]::before {\n    background: repeating-radial-gradient(circle at 50% 50%, transparent 0 calc(var(--_cell) * 1.5 - var(--_line)), var(--_ink) calc(var(--_cell) * 1.5 - var(--_line)) calc(var(--_cell) * 1.5));\n    mask: radial-gradient(circle at 50% 50%, black 15%, transparent 65%);\n  }\n  .fx-bg[data-fx=\"ripple\"]::after {\n    content: \"\";\n    position: absolute;\n    inset-block-start: 50%;\n    inset-inline-start: 50%;\n    inline-size: calc(var(--_cell) * 3);\n    aspect-ratio: 1;\n    translate: -50% -50%;\n    border: var(--fx-border-width-focus) solid color-mix(in oklab, var(--fx-bg-brand-solid) 45%, transparent);\n    border-radius: var(--fx-radius-circle);\n    opacity: 0;\n    animation: fx-bg-ripple calc(var(--fx-duration-pulse) * 2.5) var(--fx-ease-exit) infinite;\n  }\n  @keyframes fx-bg-ripple { 0% { scale: 0.4; opacity: 0.9; } 100% { scale: 5; opacity: 0; } }\n\n  \n  :is([data-fx-motion=\"calm\"], [data-fx-motion=\"none\"]) .fx-bg[data-fx]::before, :is([data-fx-motion=\"calm\"], [data-fx-motion=\"none\"]) .fx-bg[data-fx]::after,\n  .fx-bg[data-fx]:is([data-fx-motion=\"calm\"], [data-fx-motion=\"none\"])::before, .fx-bg[data-fx]:is([data-fx-motion=\"calm\"], [data-fx-motion=\"none\"])::after { animation: none; }\n  :is([data-fx-motion=\"calm\"], [data-fx-motion=\"none\"]) .fx-bg__meteor, .fx-bg:is([data-fx-motion=\"calm\"], [data-fx-motion=\"none\"]) .fx-bg__meteor { animation: none; opacity: 0.5; }\n  .fx-bg[data-fx=\"ripple\"]:is([data-fx-motion=\"calm\"], [data-fx-motion=\"none\"])::after, :is([data-fx-motion=\"calm\"], [data-fx-motion=\"none\"]) .fx-bg[data-fx=\"ripple\"]::after { opacity: 0; }\n  @media (prefers-reduced-motion: reduce) {\n    .fx-bg[data-fx]::before, .fx-bg[data-fx]::after { animation: none; }\n    .fx-bg__meteor { animation: none; opacity: 0.5; }\n    .fx-bg[data-fx=\"ripple\"]::after { opacity: 0; }\n  }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div style=\"display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:var(--fx-space-4)\">\n  <div style=\"position:relative;isolation:isolate;display:grid;place-items:center;min-block-size:14rem;border:var(--fx-border-width-default) solid var(--fx-border-color-default);border-radius:var(--fx-radius-surface)\"><div class=\"fx-bg\" data-pattern=\"dots\" aria-hidden=\"true\"></div><strong>Nuqtalar</strong></div>\n  <div style=\"position:relative;isolation:isolate;display:grid;place-items:center;min-block-size:14rem;border:var(--fx-border-width-default) solid var(--fx-border-color-default);border-radius:var(--fx-radius-surface)\"><div class=\"fx-bg\" data-pattern=\"grid\" data-glow aria-hidden=\"true\"></div><strong>Katak + nur</strong></div>\n  <div style=\"position:relative;isolation:isolate;display:grid;place-items:center;min-block-size:14rem;border:var(--fx-border-width-default) solid var(--fx-border-color-default);border-radius:var(--fx-radius-surface)\"><div class=\"fx-bg\" data-pattern=\"lines\" data-fade=\"bottom\" aria-hidden=\"true\"></div><strong>Çiziqlar</strong></div>\n</div>\n<div style=\"display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:var(--fx-space-4);margin-block-start:var(--fx-space-4)\">\n  <div style=\"position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;align-content:center;gap:var(--fx-space-1);min-block-size:14rem;padding:var(--fx-space-6);border:var(--fx-border-width-default) solid var(--fx-border-color-default);border-radius:var(--fx-radius-surface);text-align:center\"><div class=\"fx-bg\" data-texture=\"noise\" data-glow aria-hidden=\"true\"></div><strong>Don + nur</strong><span style=\"color:var(--fx-text-secondary);font-size:var(--fx-font-size-sm)\">Tekis gradient «jonlanadi»</span></div>\n  <div style=\"position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;align-content:center;gap:var(--fx-space-1);min-block-size:14rem;padding:var(--fx-space-6);border:var(--fx-border-width-default) solid var(--fx-border-color-default);border-radius:var(--fx-radius-surface);text-align:center\"><div class=\"fx-bg\" data-fx=\"aurora\" data-texture=\"noise\" data-fx-bg aria-hidden=\"true\"></div><strong>Avrora</strong><span style=\"color:var(--fx-text-secondary);font-size:var(--fx-font-size-sm)\">Yangi tarif — 1-noyabrdan</span></div>\n  <div style=\"position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;align-content:center;gap:var(--fx-space-1);min-block-size:14rem;padding:var(--fx-space-6);border:var(--fx-border-width-default) solid var(--fx-border-color-default);border-radius:var(--fx-radius-surface);text-align:center\"><div class=\"fx-bg\" data-fx=\"retro-grid\" data-tone=\"brand\" data-fx-bg aria-hidden=\"true\"></div><strong>Retro tör</strong><span style=\"color:var(--fx-text-secondary);font-size:var(--fx-font-size-sm)\">Hackathon 2026 · Toşkent</span></div>\n  <div style=\"position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;align-content:center;gap:var(--fx-space-1);min-block-size:14rem;padding:var(--fx-space-6);border:var(--fx-border-width-default) solid var(--fx-border-color-default);border-radius:var(--fx-radius-surface);text-align:center\"><div class=\"fx-bg\" data-fx=\"meteors\" data-count=\"10\" data-fx-bg aria-hidden=\"true\"></div><strong>Meteorlar</strong><span style=\"color:var(--fx-text-secondary);font-size:var(--fx-font-size-sm)\">Işga tuşiriş kuni</span></div>\n  <div style=\"position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;align-content:center;gap:var(--fx-space-1);min-block-size:14rem;padding:var(--fx-space-6);border:var(--fx-border-width-default) solid var(--fx-border-color-default);border-radius:var(--fx-radius-surface);text-align:center\"><div class=\"fx-bg\" data-fx=\"rays\" data-fx-bg aria-hidden=\"true\"></div><strong>Nur</strong><span style=\"color:var(--fx-text-secondary);font-size:var(--fx-font-size-sm)\">FoxUI 1.0 çiqdi</span></div>\n  <div style=\"position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;align-content:center;gap:var(--fx-space-1);min-block-size:14rem;padding:var(--fx-space-6);border:var(--fx-border-width-default) solid var(--fx-border-color-default);border-radius:var(--fx-radius-surface);text-align:center\"><div class=\"fx-bg\" data-fx=\"flicker\" data-interactive data-size=\"sm\" data-fx-bg aria-hidden=\"true\"></div><strong>Miltillovçi tör</strong><span style=\"color:var(--fx-text-secondary);font-size:var(--fx-font-size-sm)\">Kursorni olib keling</span></div>\n  <div style=\"position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;align-content:center;gap:var(--fx-space-1);min-block-size:14rem;padding:var(--fx-space-6);border:var(--fx-border-width-default) solid var(--fx-border-color-default);border-radius:var(--fx-radius-surface);text-align:center\"><div class=\"fx-bg\" data-fx=\"ripple\" data-fade=\"none\" data-fx-bg aria-hidden=\"true\"></div><span class=\"fx-avatar\" data-size=\"lg\" data-color=\"blue\" role=\"img\" aria-label=\"Telegram bot\">TB</span><strong>Halqalar</strong><span style=\"color:var(--fx-text-secondary);font-size:var(--fx-font-size-sm)\">Bot ulandi</span></div>\n</div>",
+    "dont": [
+      "Naqşni matn ustida kuçli qilmang — öqilişi buzilmasin (tone=\"strong\" faqat böş maydonda).",
+      "Bitta sahifada har bölimga naqş qöymang — hero va yakuniy CTA yetarli.",
+      "Fonni ma'no uçun işlatmang — u faqat bezak (aria-hidden).",
+      "Bitta sahifada bittadan ortiq harakatli fon qöymang — hero yetarli; matn ostida harakat öqişni qiyinlaştiradi.",
+      "Harakatli fonni ma'lumot kartalari, jadval yoki forma orqasiga qöymang."
+    ],
+    "a11y": "Bezak: aria-hidden=\"true\", pointer-events yöq — fokus va bosişga ta'sir qilmaydi. Harakatli effektlar faqat körinişda harakatlanadi; prefers-reduced-motion va data-fx-motion=\"calm|none\" da statik kadr; miltillaş sekin va past kontrastli (yoruğlik sakraşi yöq, WCAG 2.3.1). forced-colors'da körinmaydi.",
+    "qisqa": "Sahifa bölimi orqasiga matnni tösib qöymaydigan naqşli yoki nurli fon beradi.",
+    "category": "display",
+    "layer": "primitive",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Landing hero orqasi — sahifa tekis va böş körinmasin.",
+      "Böş holat, 404 yoki CTA bloki ortida yengil tekstura.",
+      "Landing hero, işga tuşiriş, «yangi tarif» bannerida harakatli fon (avrora, nur, meteor) — bitta urğu sifatida.",
+      "Integratsiya yoki bot ulangan holat ortida halqa tölqinlari (ripple)."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Kontent kartasi foni",
+        "use": "card"
+      },
+      {
+        "text": "Rasm yoki illyustratsiya",
+        "use": "image"
+      },
+      {
+        "text": "Kursorga ta'sirlanuvçi zarraçalar",
+        "use": "particles"
+      },
+      {
+        "text": "Ikki element orasidagi oqim çiziği",
+        "use": "beam"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-bg",
+        "required": true
+      },
+      {
+        "part": "meteor",
+        "selector": ".fx-bg__meteor"
+      },
+      {
+        "part": "canvas",
+        "selector": ".fx-bg__canvas"
+      }
+    ],
+    "options": {
+      "pattern": {
+        "attr": "data-pattern",
+        "default": "none",
+        "values": [
+          {
+            "value": "dots",
+            "note": "nuqtalar"
+          },
+          {
+            "value": "grid",
+            "note": "katak"
+          },
+          {
+            "value": "lines",
+            "note": "qiya çiziqlar"
+          }
+        ]
+      },
+      "size": {
+        "attr": "data-size",
+        "default": "md",
+        "values": [
+          {
+            "value": "sm",
+            "note": "16"
+          },
+          {
+            "value": "lg",
+            "note": "48"
+          }
+        ]
+      },
+      "fade": {
+        "attr": "data-fade",
+        "default": "center",
+        "values": [
+          {
+            "value": "top",
+            "note": "tepada körinadi"
+          },
+          {
+            "value": "bottom",
+            "note": "pastda körinadi"
+          },
+          {
+            "value": "none",
+            "note": "sönmaydi"
+          }
+        ]
+      },
+      "tone": {
+        "attr": "data-tone",
+        "default": "subtle",
+        "values": [
+          {
+            "value": "strong"
+          },
+          {
+            "value": "brand"
+          }
+        ]
+      },
+      "on": {
+        "attr": "data-on",
+        "default": "surface",
+        "values": [
+          {
+            "value": "brand",
+            "note": "brend rangli blok içida"
+          }
+        ]
+      },
+      "glow": {
+        "attr": "data-glow",
+        "default": "off",
+        "values": [
+          {
+            "value": "on",
+            "note": "tepadan mavzu nuri",
+            "selector": "[data-glow]"
+          }
+        ]
+      },
+      "texture": {
+        "attr": "data-texture",
+        "default": "none",
+        "values": [
+          {
+            "value": "noise",
+            "note": "don teksturasi (4.62); tone=\"strong\" — kuçliroq"
+          }
+        ]
+      },
+      "fx": {
+        "attr": "data-fx",
+        "default": "none",
+        "values": [
+          {
+            "value": "aurora",
+            "note": "avrora doğlari (4.63)"
+          },
+          {
+            "value": "retro-grid",
+            "note": "perspektiv tör (4.64)"
+          },
+          {
+            "value": "meteors",
+            "note": "uçar yulduzlar (4.65), data-count"
+          },
+          {
+            "value": "rays",
+            "note": "tepadan nur (4.67)"
+          },
+          {
+            "value": "flicker",
+            "note": "miltillovçi kataklar, canvas (4.68)"
+          },
+          {
+            "value": "ripple",
+            "note": "konsentrik halqalar (4.69)"
+          }
+        ]
+      },
+      "interactive": {
+        "attr": "data-interactive",
+        "default": "off",
+        "values": [
+          {
+            "value": "on",
+            "note": "flicker: kursor yonidagi kataklar yonadi",
+            "selector": "[data-fx=\"flicker\"]"
+          }
+        ]
+      },
+      "count": {
+        "attr": "data-count",
+        "default": "8",
+        "values": [
+          {
+            "value": "N",
+            "note": "meteors soni (≤ 30)",
+            "selector": ".fx-bg__meteor"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "inview",
+        "trigger": "attribute",
+        "selector": "[data-inview]"
+      }
+    ],
+    "accessibility": {
+      "keyboard": []
+    },
+    "tokens": [
+      "--fx-bg-brand-solid",
+      "--fx-bg-category-blue",
+      "--fx-bg-category-pink",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-duration-pulse",
+      "--fx-ease-exit",
+      "--fx-ease-standard",
+      "--fx-radius-circle",
+      "--fx-radius-pill",
+      "--fx-space-1",
+      "--fx-space-12",
+      "--fx-space-4",
+      "--fx-space-6",
+      "--fx-text-on-brand",
+      "--fx-text-primary",
+      "--fx-viz-accent"
+    ],
+    "since": "0.28.0",
+    "updated": "0.29.0",
+    "changes": [
+      {
+        "version": "0.29.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Fon effektlari: don teksturasi (data-texture=\"noise\"), avrora, retro perspektiv tör, meteorlar, tepadan nur, miltillovçi tör (canvas, kursorga ta'sirlanadi) va halqa tölqinlari — data-fx bilan; harakat faqat körinişda, reduced-motion va tinç rejimlarda statik."
+          }
+        ]
+      },
+      {
+        "version": "0.28.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "new",
+            "text": "Naqşli fon: nuqta, katak, çiziq — çetga sönadi, mavzu nuri bilan"
+          }
+        ]
+      }
+    ]
+  }
+}

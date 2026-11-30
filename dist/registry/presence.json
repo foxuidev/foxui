@@ -1,0 +1,171 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "presence",
+  "type": "registry:style",
+  "title": "Hozir kim bor",
+  "description": "Hamkorlik belgilari: sahifada hozir kimlar borligini körsatuvçi ustma-ust avatarlar (hover/fokusda ism va holat), “yozmoqda” indikatori va jonli kursor yorliği. Faqat köriniş — ma'lumotni (kim, qayerda, nima qilyapti) ilova real vaqtda yangilaydi.",
+  "files": [
+    {
+      "path": "foxui/presence.css",
+      "type": "registry:file",
+      "target": "foxui/presence.css",
+      "content": "@layer fx.components {\n  \n  .fx-presence { display: inline-flex; align-items: center; gap: var(--fx-space-3); }\n  .fx-presence__list { display: flex; align-items: center; margin: 0; padding: 0; list-style: none; }\n  .fx-presence__user { position: relative; display: inline-flex; border-radius: var(--fx-radius-nav); }\n  .fx-presence__user + .fx-presence__user { margin-inline-start: calc(var(--fx-space-1) * -1); }\n  .fx-presence__user > .fx-avatar { outline: var(--fx-border-width-focus) solid var(--fx-bg-surface); transition: translate var(--fx-motion-fast) var(--fx-ease-standard); }\n  .fx-presence__user:hover > .fx-avatar, .fx-presence__user:focus-visible > .fx-avatar { translate: 0 calc(var(--fx-space-1) * -1); }\n  .fx-presence__user:hover, .fx-presence__user:focus-within { z-index: 2; }\n  .fx-presence__user:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); }\n  .fx-presence__tip {\n    position: absolute; inset-block-start: calc(100% + var(--fx-space-2)); inset-inline-start: 50%; z-index: 10;\n    translate: -50% calc(var(--fx-motion-shift-sm) * -1); opacity: 0; pointer-events: none; inline-size: max-content; max-inline-size: calc(var(--fx-popover-width) * 0.75);\n    padding: var(--fx-space-1) var(--fx-space-2); border-radius: var(--fx-radius-control); background: var(--fx-text-primary); color: var(--fx-bg-surface); font-size: var(--fx-font-size-xs);\n    transition: opacity var(--fx-motion-fast) var(--fx-ease-exit), translate var(--fx-motion-fast) var(--fx-ease-exit);\n  }\n  .fx-presence__tip b { font-weight: var(--fx-font-weight-semibold); }\n  .fx-presence__user:hover > .fx-presence__tip, .fx-presence__user:focus-visible > .fx-presence__tip { opacity: 1; translate: -50% 0; transition-timing-function: var(--fx-ease-enter); }\n  .fx-presence__label { color: var(--fx-text-secondary); font-size: var(--fx-font-size-sm); }\n  \n  .fx-presence__typing { display: flex; margin: var(--fx-space-2) 0 0; align-items: center; gap: var(--fx-space-2); color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); }\n  .fx-presence__dots { display: inline-flex; gap: calc(var(--fx-space-1) / 2); }\n  .fx-presence__dots > i { inline-size: var(--fx-space-1); block-size: var(--fx-space-1); border-radius: var(--fx-radius-circle); background: currentColor; animation: fx-presence-dot var(--fx-duration-pulse) var(--fx-ease-standard) infinite; }\n  .fx-presence__dots > i:nth-child(2) { animation-delay: var(--fx-motion-fast); }\n  .fx-presence__dots > i:nth-child(3) { animation-delay: var(--fx-motion-base); }\n  @keyframes fx-presence-dot { 0%, 70%, 100% { translate: 0 0; opacity: 0.4; } 35% { translate: 0 calc(var(--fx-space-1) * -1); opacity: 1; } }\n  @media (prefers-reduced-motion: reduce) { .fx-presence__dots > i { animation: none; opacity: 0.7; } }\n  \n  .fx-presence__cursor { --_c: var(--fx-bg-category-blue); position: absolute; inset-inline-start: var(--x, 0%); inset-block-start: var(--y, 0%); display: flex; align-items: flex-start; pointer-events: none; z-index: 5; transition: inset var(--fx-motion-fast) var(--fx-ease-standard); }\n  .fx-presence__cursor::before {\n    content: \"\"; flex: none; inline-size: var(--fx-size-icon-md); block-size: var(--fx-size-icon-md); background: var(--_c);\n    mask: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 3l15 8-6.5 1.8L9.5 19z' fill='black' stroke='black' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E\") center / contain no-repeat;\n  }\n  .fx-presence__flag { margin-block-start: var(--fx-space-4); margin-inline-start: calc(var(--fx-space-2) * -1); padding: calc(var(--fx-space-1) / 2) var(--fx-space-2); border-radius: var(--fx-radius-control); background: var(--_c); color: var(--fx-text-on-category); font-size: var(--fx-font-size-xs); white-space: nowrap; }\n  .fx-presence__cursor[data-color=\"yellow\"] { --_c: var(--fx-bg-category-yellow); }\n  .fx-presence__cursor[data-color=\"pink\"] { --_c: var(--fx-bg-category-pink); }\n  .fx-presence__cursor[data-color=\"coral\"] { --_c: var(--fx-bg-category-coral); }\n  .fx-presence__cursor[data-color=\"green\"] { --_c: var(--fx-bg-category-green); }\n  .fx-presence__cursor[data-color=\"purple\"] { --_c: var(--fx-bg-category-purple); }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div class=\"fx-presence\" role=\"group\" aria-label=\"Hozir şu hujjatda\">\n  <ul class=\"fx-presence__list\">\n    <li class=\"fx-presence__user\" tabindex=\"0\" aria-label=\"Guli, tahrirlayapti\">\n      <span class=\"fx-avatar\" data-color=\"yellow\" data-status=\"active\" aria-hidden=\"true\">GU</span>\n      <span class=\"fx-presence__tip\" aria-hidden=\"true\"><b>Guli</b> tahrirlayapti</span>\n    </li>\n    <li class=\"fx-presence__user\" tabindex=\"0\" aria-label=\"Mister Fox, köryapti\">\n      <span class=\"fx-avatar\" data-color=\"purple\" aria-hidden=\"true\">MF</span>\n      <span class=\"fx-presence__tip\" aria-hidden=\"true\"><b>Mister Fox</b> köryapti</span>\n    </li>\n    <li class=\"fx-presence__user\" tabindex=\"0\" aria-label=\"Tadqiqotçi, köryapti\">\n      <span class=\"fx-avatar\" data-color=\"green\" aria-hidden=\"true\">TQ</span>\n      <span class=\"fx-presence__tip\" aria-hidden=\"true\"><b>Tadqiqotçi</b> köryapti</span>\n    </li>\n  </ul>\n  <span class=\"fx-presence__label\">3 kişi bor</span>\n</div>\n<p class=\"fx-presence__typing\" role=\"status\"><span class=\"fx-presence__dots\" aria-hidden=\"true\"><i></i><i></i><i></i></span>Guli yozmoqda…</p>\n<div style=\"position: relative; block-size: 5rem; inline-size: 100%;\">\n  <span class=\"fx-presence__cursor\" data-color=\"pink\" style=\"--x: 30%; --y: 20%\"><span class=\"fx-presence__flag\">Mister Fox</span></span>\n</div>",
+    "dont": [
+      "Odamlarning joylaşuvini rang bilan yolğiz bildirmang — ism va holat matni (aria-label, şarh) şart.",
+      "10 dan köp avatarni qatorga qöymang — oxirgisini `data-more` “+N” avatariga aylantiring.",
+      "Kursorni 60 marta/soniya DOM'da yangilamang — ilova tomonda throttle (~30 ms) qiling."
+    ],
+    "a11y": "Har iştirokçi tabindex=0 va töliq aria-label (“Guli, tahrirlayapti”); şarh faqat köriniş uçun (aria-hidden). Yoziş indikatori role=\"status\" (xuşmuomala), nuqtalar harakati prefers-reduced-motion'da töxtaydi. Kursor pointer-events: none.",
+    "qisqa": "Umumiy sahifada hozir kim borligini va kim xabar yozayotganini körsatadi.",
+    "category": "display",
+    "layer": "compound",
+    "implementation": "css",
+    "whenToUse": [
+      "Birgalikda tahrirlaş, jonli hujjat, çat: kim bor va kim yozmoqda."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Oddiy avatarlar guruhi",
+        "use": "avatar"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-presence",
+        "required": true
+      },
+      {
+        "part": "list",
+        "selector": ".fx-presence__list",
+        "required": true
+      },
+      {
+        "part": "user",
+        "selector": ".fx-presence__user",
+        "required": true
+      },
+      {
+        "part": "tip",
+        "selector": ".fx-presence__tip"
+      },
+      {
+        "part": "label",
+        "selector": ".fx-presence__label"
+      },
+      {
+        "part": "typing",
+        "selector": ".fx-presence__typing"
+      },
+      {
+        "part": "dots",
+        "selector": ".fx-presence__dots"
+      },
+      {
+        "part": "cursor",
+        "selector": ".fx-presence__cursor"
+      },
+      {
+        "part": "flag",
+        "selector": ".fx-presence__flag"
+      }
+    ],
+    "options": {
+      "color": {
+        "attr": "data-color",
+        "default": "blue",
+        "selector": ".fx-presence__cursor",
+        "values": [
+          {
+            "value": "yellow"
+          },
+          {
+            "value": "pink"
+          },
+          {
+            "value": "coral"
+          },
+          {
+            "value": "green"
+          },
+          {
+            "value": "purple"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "hover",
+        "trigger": "pseudo",
+        "selector": ":hover"
+      }
+    ],
+    "accessibility": {
+      "role": "group",
+      "keyboard": [
+        {
+          "keys": "Tab",
+          "action": "Iştirokçiga fokus — şarh çiqadi"
+        }
+      ],
+      "aria": [
+        "Iştirokçi aria-label, indikator role=\"status\"."
+      ]
+    },
+    "tokens": [
+      "--fx-bg-category-blue",
+      "--fx-bg-category-coral",
+      "--fx-bg-category-green",
+      "--fx-bg-category-pink",
+      "--fx-bg-category-purple",
+      "--fx-bg-category-yellow",
+      "--fx-bg-surface",
+      "--fx-border-color-focus",
+      "--fx-border-width-focus",
+      "--fx-duration-pulse",
+      "--fx-ease-enter",
+      "--fx-ease-exit",
+      "--fx-ease-standard",
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-font-weight-semibold",
+      "--fx-motion-base",
+      "--fx-motion-fast",
+      "--fx-motion-shift-sm",
+      "--fx-popover-width",
+      "--fx-radius-circle",
+      "--fx-radius-control",
+      "--fx-radius-nav",
+      "--fx-size-icon-md",
+      "--fx-space-1",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-text-on-category",
+      "--fx-text-primary",
+      "--fx-text-secondary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.24.0",
+    "updated": "0.24.0",
+    "changes": [
+      {
+        "version": "0.24.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Hozir kim bor: avatarlar, yoziş indikatori, jonli kursor"
+          }
+        ]
+      }
+    ]
+  }
+}

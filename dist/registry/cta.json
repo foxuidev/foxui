@@ -1,0 +1,182 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "cta",
+  "type": "registry:style",
+  "title": "CTA va obuna bölimi",
+  "description": "Sahifa oxiridagi çaqiriq bölimi (4.174): katta sarlavha, bir gaplik izoh va 1–2 tugma — standart holatda brend rangli panel (içida naqş va yoruğ doğ, tugmalar teskari rangda); data-tone=\"subtle\" — yengil fon. Obuna varianti: email maydoni + tugma, izoh qatori va holat xabari (data-state: loading, success — forma örniga rahmat xabari, error). data-layout=\"split\" — matn çapda, amal öngda (maqola içidagi CTA).",
+  "files": [
+    {
+      "path": "foxui/cta.css",
+      "type": "registry:file",
+      "target": "foxui/cta.css",
+      "content": "@layer fx.components {\n  \n  .fx-cta {\n    position: relative;\n    isolation: isolate;\n    display: grid;\n    justify-items: center;\n    gap: var(--fx-space-5);\n    padding: var(--fx-space-12) var(--fx-space-6);\n    overflow: clip;\n    border-radius: calc(var(--fx-radius-overlay) * 1.5);\n    background: var(--fx-bg-brand-solid);\n    color: var(--fx-text-on-brand);\n    text-align: center;\n  }\n  .fx-cta > .fx-bg { z-index: -1; }\n  \n  .fx-cta::before { content: \"\"; position: absolute; inset: -40% -10% auto; z-index: -1; block-size: 120%; background: radial-gradient(ellipse 50% 50% at 50% 30%, color-mix(in oklab, var(--fx-text-on-brand) 16%, transparent), transparent 70%); pointer-events: none; }\n  .fx-cta__title { margin: 0; max-inline-size: 24ch; font-family: var(--fx-font-family-display); font-size-adjust: var(--fx-font-adjust-display); font-size: var(--fx-font-size-display-sm); font-weight: var(--fx-font-weight-semibold); line-height: 1.12; letter-spacing: -0.02em; text-wrap: balance; }\n  .fx-cta__text { margin: 0; max-inline-size: 56ch; color: inherit; font-size: var(--fx-font-size-md); text-wrap: pretty; }\n  .fx-cta__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--fx-space-3); margin-block-start: var(--fx-space-2); }\n  \n  .fx-cta:not([data-tone=\"subtle\"]) .fx-btn[data-variant=\"primary\"] { background: var(--fx-text-on-brand); color: var(--fx-bg-brand-solid); }\n  .fx-cta:not([data-tone=\"subtle\"]) .fx-btn:not([data-variant]) { border-color: color-mix(in oklab, var(--fx-text-on-brand) 35%, transparent); background: transparent; color: var(--fx-text-on-brand); }\n  .fx-cta:not([data-tone=\"subtle\"]) .fx-btn:not([data-variant]):hover { background: color-mix(in oklab, var(--fx-text-on-brand) 12%, transparent); }\n  .fx-cta:not([data-tone=\"subtle\"]) :is(.fx-btn, .fx-input):focus-visible { outline-color: var(--fx-text-on-brand); }\n  .fx-cta[data-tone=\"subtle\"] { border: var(--fx-border-width-default) solid var(--fx-border-color-surface); background: var(--fx-bg-subtle); color: var(--fx-text-primary); }\n  .fx-cta[data-tone=\"subtle\"]::before { background: radial-gradient(ellipse 50% 50% at 50% 30%, color-mix(in oklab, var(--fx-bg-brand-solid) 14%, transparent), transparent 70%); }\n  \n  .fx-cta__form { display: flex; flex-wrap: wrap; gap: var(--fx-space-2); inline-size: 100%; max-inline-size: calc(var(--fx-dialog-width) * 0.95); margin-block-start: var(--fx-space-2); }\n  .fx-cta__form > .fx-input, .fx-cta__form > .fx-field { flex: 1 1 calc(var(--fx-popover-width) * 0.6); }\n  .fx-cta:not([data-tone=\"subtle\"]) .fx-cta__form .fx-input { border-color: transparent; background: var(--fx-bg-surface); color: var(--fx-text-primary); }\n  .fx-cta__hint { margin: 0; color: color-mix(in oklab, currentColor 65%, transparent); font-size: var(--fx-font-size-xs); }\n  .fx-cta__status { margin: 0; font-size: var(--fx-font-size-sm); font-weight: var(--fx-font-weight-medium); }\n  .fx-cta__status:empty { display: none; }\n  .fx-cta[data-state=\"success\"] .fx-cta__form, .fx-cta[data-state=\"success\"] .fx-cta__hint { display: none; }\n  .fx-cta[data-state=\"success\"] .fx-cta__status::before { content: \"✓ \"; }\n  .fx-cta[data-state=\"error\"] .fx-cta__status::before { content: \"✕ \"; }\n  .fx-cta[data-tone=\"subtle\"][data-state=\"error\"] .fx-cta__status { color: var(--fx-text-error); }\n  .fx-cta[data-state=\"loading\"] .fx-cta__form button { cursor: progress; }\n  \n  .fx-cta[data-layout=\"split\"] { grid-template-columns: minmax(0, 1fr) auto; justify-items: start; align-items: center; gap: var(--fx-space-3) var(--fx-space-10); padding: var(--fx-space-10); text-align: start; }\n  .fx-cta[data-layout=\"split\"] > :not(.fx-cta__actions, .fx-cta__form, .fx-bg) { grid-column: 1; }\n  .fx-cta[data-layout=\"split\"] > :is(.fx-cta__actions, .fx-cta__form) { grid-column: 2; grid-row: 1 / span 3; margin: 0; }\n  .fx-cta[data-layout=\"split\"] .fx-cta__form { inline-size: calc(var(--fx-dialog-width) * 0.85); flex-wrap: nowrap; }\n  @media (max-width: 839.98px) {\n    .fx-cta[data-layout=\"split\"] .fx-cta__form { inline-size: 100%; flex-wrap: wrap; }\n    .fx-cta { padding: var(--fx-space-10) var(--fx-space-5); }\n    .fx-cta[data-layout=\"split\"] { grid-template-columns: minmax(0, 1fr); padding: var(--fx-space-8) var(--fx-space-5); }\n    .fx-cta[data-layout=\"split\"] > :is(.fx-cta__actions, .fx-cta__form) { grid-column: 1; grid-row: auto; }\n  }\n  @media (forced-colors: active) { .fx-cta { border: var(--fx-border-width-default) solid CanvasText; } }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<section class=\"fx-cta\" aria-labelledby=\"cta-t\">\n  <div class=\"fx-bg\" data-pattern=\"grid\" data-on=\"brand\" data-fade=\"top\" aria-hidden=\"true\"></div>\n  <h2 class=\"fx-cta__title\" id=\"cta-t\">Keyingi saytingizni FoxUI bilan quring</h2>\n  <p class=\"fx-cta__text\">Oçiq yadroni bugun örnating — obuna kerak bölganda yangilaniş va MCP ulanadi.</p>\n  <div class=\"fx-cta__actions\"><a class=\"fx-btn\" data-variant=\"primary\" data-size=\"lg\" href=\"#\">Bepul boşlaş</a><a class=\"fx-btn\" data-size=\"lg\" href=\"#\">Narxlarni köriş</a></div>\n</section>\n<section class=\"fx-cta\" data-tone=\"subtle\" data-layout=\"split\" aria-labelledby=\"cta-n\" style=\"margin-block-start:var(--fx-space-6)\">\n  <h2 class=\"fx-cta__title\" id=\"cta-n\">«Nima yangi» xatini oling</h2>\n  <p class=\"fx-cta__text\">Har relizda bitta qisqa xat: yangi komponentlar va özgarişlar. Spam yöq.</p>\n  <form class=\"fx-cta__form\" action=\"#\" onsubmit=\"event.preventDefault(); const s=this.closest('.fx-cta'); s.dataset.state='success'; s.querySelector('.fx-cta__status').textContent='Rahmat! Tasdiqlash xati pochtangizga yuborildi.';\">\n    <label class=\"fx-sr-only\" for=\"cta-email\">Email manzil</label>\n    <input class=\"fx-input\" id=\"cta-email\" type=\"email\" required autocomplete=\"email\" placeholder=\"siz@misol.uz\">\n    <button class=\"fx-btn\" data-variant=\"primary\" type=\"submit\">Obuna böliş</button>\n  </form>\n  <p class=\"fx-cta__hint\">Istalgan payt bitta havola bilan bekor qilasiz.</p>\n  <p class=\"fx-cta__status\" role=\"status\"></p>\n</section>",
+    "dont": [
+      "Bir sahifaga uçtadan ortiq CTA bölimi qöymang.",
+      "Obuna formasida email'dan boşqa maydon söramang.",
+      "Muvaffaqiyatni faqat rang bilan bildirmang — xabar söz bilan, role=\"status\"da."
+    ],
+    "a11y": "<section aria-labelledby> + h2. Email maydoniga yorliq (körinmas bölsa ham .fx-sr-only). Holat xabari role=\"status\" — yuborilgaç ekran öquvçi aytadi; belgi (✓ ✕) + söz. Brend panelda fokus halqasi oq tusda.",
+    "qisqa": "Sahifa oxirida obuna böliş yoki boşqa asosiy amal uçun tugma va qisqa izoh körsatadi.",
+    "category": "layout",
+    "layer": "pattern",
+    "implementation": "css",
+    "whenToUse": [
+      "Landing va narx sahifasi oxirida asosiy çaqiriq.",
+      "Blog/changelog ostida xatga obuna."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Birinçi ekran",
+        "use": "hero"
+      },
+      {
+        "text": "Vaqtinçalik e'lon",
+        "use": "banner"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-cta",
+        "required": true
+      },
+      {
+        "part": "title",
+        "selector": ".fx-cta__title",
+        "required": true
+      },
+      {
+        "part": "text",
+        "selector": ".fx-cta__text"
+      },
+      {
+        "part": "actions",
+        "selector": ".fx-cta__actions"
+      },
+      {
+        "part": "form (obuna)",
+        "selector": ".fx-cta__form"
+      },
+      {
+        "part": "hint",
+        "selector": ".fx-cta__hint"
+      },
+      {
+        "part": "status",
+        "selector": ".fx-cta__status"
+      }
+    ],
+    "options": {
+      "tone": {
+        "attr": "data-tone",
+        "default": "brand",
+        "values": [
+          {
+            "value": "subtle",
+            "note": "yengil fon"
+          }
+        ]
+      },
+      "layout": {
+        "attr": "data-layout",
+        "default": "center",
+        "values": [
+          {
+            "value": "split",
+            "note": "matn çapda, amal öngda"
+          }
+        ]
+      },
+      "state": {
+        "attr": "data-state",
+        "default": "idle",
+        "values": [
+          {
+            "value": "loading"
+          },
+          {
+            "value": "success",
+            "note": "forma örniga rahmat xabari"
+          },
+          {
+            "value": "error"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "success",
+        "trigger": "attribute",
+        "selector": "[data-state=\"success\"]"
+      },
+      {
+        "name": "error",
+        "trigger": "attribute",
+        "selector": "[data-state=\"error\"]"
+      },
+      {
+        "name": "loading",
+        "trigger": "attribute",
+        "selector": "[data-state=\"loading\"]"
+      }
+    ],
+    "accessibility": {
+      "role": "region",
+      "keyboard": [
+        {
+          "keys": "Enter",
+          "action": "Formani yuboradi"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-brand-solid",
+      "--fx-bg-subtle",
+      "--fx-bg-surface",
+      "--fx-border-color-surface",
+      "--fx-border-width-default",
+      "--fx-dialog-width",
+      "--fx-font-adjust-display",
+      "--fx-font-family-display",
+      "--fx-font-size-display-sm",
+      "--fx-font-size-md",
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-font-weight-medium",
+      "--fx-font-weight-semibold",
+      "--fx-popover-width",
+      "--fx-radius-overlay",
+      "--fx-space-10",
+      "--fx-space-12",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-5",
+      "--fx-space-6",
+      "--fx-space-8",
+      "--fx-text-error",
+      "--fx-text-on-brand",
+      "--fx-text-primary"
+    ],
+    "since": "0.28.0",
+    "updated": "0.28.0",
+    "changes": [
+      {
+        "version": "0.28.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "new",
+            "text": "CTA va obuna bölimi: brend panel, email forma holatlari"
+          }
+        ]
+      }
+    ]
+  }
+}

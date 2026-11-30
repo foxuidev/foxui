@@ -1,0 +1,241 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "product",
+  "type": "registry:style",
+  "title": "Mahsulot kartasi",
+  "description": "Marketplace mahsulot kartasi: rasm (3:4), çegirma belgisi, sevimli, narx (joriy + çizilgan eski), muddatli tölov qatori, 2 qatorli nom, baho va sharhlar soni, «Savatga». Butun karta bosiladi (nom havolasi kartani qoplaydi), tugmalar ustida qoladi. Töri — .fx-product-grid (telefonda 2 ustun), röyxat qatori — data-layout=\"row\".",
+  "files": [
+    {
+      "path": "foxui/product.css",
+      "type": "registry:file",
+      "target": "foxui/product.css",
+      "content": "@layer fx.components {\n  \n  .fx-product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--fx-space-12) * 4.5)), 1fr)); gap: var(--fx-space-4); margin: 0; padding: 0; list-style: none; }\n  .fx-product-grid > li { display: grid; }\n  .fx-product { position: relative; display: grid; grid-template-rows: auto 1fr; min-inline-size: 0; border: var(--fx-border-width-default) solid var(--fx-border-color-surface); border-radius: var(--fx-radius-surface); background: var(--fx-bg-surface); overflow: hidden; }\n  .fx-product__media { position: relative; display: block; aspect-ratio: 3 / 4; overflow: hidden; background: var(--fx-bg-muted); }\n  .fx-product__media img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; transition: scale var(--fx-motion-slow) var(--fx-ease-standard); }\n  .fx-product__media:empty::after { content: \"\"; position: absolute; inset: 0; margin: auto; inline-size: var(--fx-size-icon-lg); block-size: var(--fx-size-icon-lg); background: var(--fx-text-disabled); mask: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M216 40H40a16 16 0 0 0-16 16v144a16 16 0 0 0 16 16h176a16 16 0 0 0 16-16V56a16 16 0 0 0-16-16Zm0 16v102.75l-26.07-26.06a16 16 0 0 0-22.63 0l-20 20-44-44a16 16 0 0 0-22.62 0L40 149.37V56Z'/%3E%3C/svg%3E\") center / contain no-repeat; }\n  @media (hover: hover) { .fx-product:hover .fx-product__media img { scale: 1.03; } }\n  .fx-product__badges { position: absolute; inset-block-start: var(--fx-space-2); inset-inline: var(--fx-space-2) calc(var(--fx-control-h-sm) + var(--fx-space-3)); display: flex; flex-wrap: wrap; gap: var(--fx-space-1); pointer-events: none; }\n  .fx-product__fav { position: absolute; inset-block-start: var(--fx-space-2); inset-inline-end: var(--fx-space-2); z-index: 1; display: grid; place-items: center; inline-size: var(--fx-control-h-sm); block-size: var(--fx-control-h-sm); padding: 0; border: 0; border-radius: var(--fx-radius-circle); background: color-mix(in oklab, var(--fx-bg-surface) 88%, transparent); color: var(--fx-text-secondary); cursor: pointer; transition: color var(--fx-motion-fast) var(--fx-ease-standard), background-color var(--fx-motion-fast) var(--fx-ease-standard); }\n  .fx-product__fav:hover { background: var(--fx-bg-surface); color: var(--fx-text-primary); }\n  .fx-product__fav:active { background: var(--fx-bg-pressed); }\n  .fx-product__fav:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-default); }\n  .fx-product__fav svg { inline-size: var(--fx-size-icon-md); block-size: var(--fx-size-icon-md); }\n  .fx-product__fav svg + svg, .fx-product__fav[aria-pressed=\"true\"] svg:first-child { display: none; }\n  .fx-product__fav[aria-pressed=\"true\"] svg + svg { display: block; }\n  .fx-product__fav[aria-pressed=\"true\"] { color: var(--fx-text-error); }\n  .fx-product__body { display: flex; flex-direction: column; gap: var(--fx-space-1); padding: var(--fx-space-3); }\n  .fx-product__price { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--fx-space-2); margin: 0; font-variant-numeric: tabular-nums; }\n  .fx-product__price b { font-size: var(--fx-font-size-lg); font-weight: var(--fx-font-weight-bold); }\n  .fx-product__price s { color: var(--fx-text-tertiary); font-size: var(--fx-font-size-sm); }\n  \n  .fx-product__price[data-tag] b { padding-inline: var(--fx-space-2); border-radius: var(--fx-radius-badge); font-size: var(--fx-font-size-md); line-height: var(--fx-line-height-snug); }\n  .fx-product__price[data-tag=\"free\"] b { background: var(--fx-bg-success-subtle); color: var(--fx-fg-success); }\n  .fx-product__price[data-tag=\"fixed\"] b { background: var(--fx-bg-brand-subtle); color: var(--fx-text-brand); }\n  .fx-product__plan { margin: 0; color: var(--fx-text-secondary); font-size: var(--fx-font-size-xs); }\n  .fx-product__plan mark { padding-inline: var(--fx-space-1); border-radius: var(--fx-radius-badge); background: var(--fx-bg-warning-subtle); color: var(--fx-text-primary); font-weight: var(--fx-font-weight-semibold); }\n  .fx-product__title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; margin: 0; font-size: var(--fx-font-size-sm); font-weight: var(--fx-font-weight-regular); line-height: var(--fx-line-height-snug); }\n  .fx-product__title a { color: inherit; text-decoration: none; }\n  \n  .fx-product__title a::after { content: \"\"; position: absolute; inset: 0; }\n  .fx-product__title a:focus-visible { outline: none; }\n  .fx-product:has(.fx-product__title a:focus-visible) { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-default); }\n  .fx-product__meta { display: flex; align-items: center; gap: var(--fx-space-1); align-self: start; color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); font-variant-numeric: tabular-nums; }\n  .fx-product__meta svg { flex: none; inline-size: var(--fx-size-icon-sm); block-size: var(--fx-size-icon-sm); color: var(--fx-fg-warning); }\n  \n  .fx-product__info { display: grid; gap: var(--fx-space-1); margin: auto 0 0; padding: var(--fx-space-2) 0 0; list-style: none; color: var(--fx-text-secondary); font-size: var(--fx-font-size-xs); }\n  .fx-product__info li { display: flex; align-items: start; gap: var(--fx-space-1); min-inline-size: 0; }\n  .fx-product__info svg { flex: none; inline-size: var(--fx-size-icon-sm); block-size: var(--fx-size-icon-sm); color: var(--fx-text-tertiary); }\n  .fx-product__meta b { color: var(--fx-text-primary); font-weight: var(--fx-font-weight-semibold); }\n  \n  .fx-product__cart { position: relative; z-index: 1; inline-size: 100%; margin-block-start: auto; }\n  .fx-product__meta { margin-block-end: var(--fx-space-2); }\n  .fx-product__cart[aria-pressed=\"true\"] { background: var(--fx-bg-success-subtle); color: var(--fx-fg-success); }\n  .fx-product[aria-disabled=\"true\"] .fx-product__media img { filter: grayscale(1); opacity: 0.6; }\n  .fx-product[aria-disabled=\"true\"] .fx-product__cart { pointer-events: none; }\n  \n  .fx-product[data-layout=\"row\"] { grid-template-rows: none; grid-template-columns: calc(var(--fx-space-12) * 2.5) minmax(0, 1fr); }\n  .fx-product[data-layout=\"row\"] .fx-product__cart { inline-size: auto; justify-self: start; }\n  @media (max-width: 599.98px) {\n    .fx-product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--fx-space-2); }\n    .fx-product__body { padding: var(--fx-space-2); }\n    .fx-product__price b { font-size: var(--fx-font-size-md); }\n  }\n  @media (prefers-reduced-motion: reduce) { .fx-product__media img { transition: none; } }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<ul class=\"fx-product-grid\" style=\"max-inline-size:60rem\">\n  <li><article class=\"fx-product\" data-fx-product data-id=\"p1\" data-price=\"389000\">\n    <a class=\"fx-product__media\" href=\"#p1\" tabindex=\"-1\" aria-hidden=\"true\"></a>\n    <div class=\"fx-product__badges\"><span class=\"fx-badge\" data-tone=\"error\" data-style=\"solid\">−15%</span></div>\n    <button class=\"fx-product__fav\" type=\"button\" data-product-fav aria-pressed=\"false\" aria-label=\"Sevimlilarga qöşiş\" data-label-on=\"Sevimlilardan olib taşlaş\" data-label-off=\"Sevimlilarga qöşiş\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-heart\"/></svg><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-heart-fill\"/></svg></button>\n    <div class=\"fx-product__body\">\n      <p class=\"fx-product__price\"><b>389 000 söm</b><s>459 000 söm</s></p>\n      <p class=\"fx-product__plan\"><mark>32 417 söm</mark> × 12 oy</p>\n      <h3 class=\"fx-product__title\"><a href=\"#p1\">Simsiz quloqçin, şovqinni bosadi, 30 soat</a></h3>\n      <span class=\"fx-product__meta\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-star-fill\"/></svg><b>4,8</b>(1 284 ta sharh)</span>\n      <button class=\"fx-btn fx-product__cart\" type=\"button\" data-variant=\"primary\" data-size=\"sm\" data-product-cart data-cart-done=\"Savatda\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-shopping-cart-simple\"/></svg><span data-cart-label>Savatga</span></button>\n    </div>\n  </article></li>\n  <li><article class=\"fx-product\" data-fx-product data-id=\"p2\" data-price=\"129000\">\n    <a class=\"fx-product__media\" href=\"#p2\" tabindex=\"-1\" aria-hidden=\"true\"></a>\n    \n    <button class=\"fx-product__fav\" type=\"button\" data-product-fav aria-pressed=\"false\" aria-label=\"Sevimlilarga qöşiş\" data-label-on=\"Sevimlilardan olib taşlaş\" data-label-off=\"Sevimlilarga qöşiş\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-heart\"/></svg><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-heart-fill\"/></svg></button>\n    <div class=\"fx-product__body\">\n      <p class=\"fx-product__price\"><b>129 000 söm</b></p>\n      <p class=\"fx-product__plan\"><mark>10 750 söm</mark> × 12 oy</p>\n      <h3 class=\"fx-product__title\"><a href=\"#p2\">Paxta futbolka, oversize, 4 rang</a></h3>\n      <span class=\"fx-product__meta\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-star-fill\"/></svg><b>4,6</b>(312 ta sharh)</span>\n      <button class=\"fx-btn fx-product__cart\" type=\"button\" data-variant=\"primary\" data-size=\"sm\" data-product-cart data-cart-done=\"Savatda\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-shopping-cart-simple\"/></svg><span data-cart-label>Savatga</span></button>\n    </div>\n  </article></li>\n  <li><article class=\"fx-product\" data-fx-product data-id=\"p3\" data-price=\"649000\">\n    <a class=\"fx-product__media\" href=\"#p3\" tabindex=\"-1\" aria-hidden=\"true\"></a>\n    <div class=\"fx-product__badges\"><span class=\"fx-badge\" data-tone=\"error\" data-style=\"solid\">−19%</span></div>\n    <button class=\"fx-product__fav\" type=\"button\" data-product-fav aria-pressed=\"false\" aria-label=\"Sevimlilarga qöşiş\" data-label-on=\"Sevimlilardan olib taşlaş\" data-label-off=\"Sevimlilarga qöşiş\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-heart\"/></svg><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-heart-fill\"/></svg></button>\n    <div class=\"fx-product__body\">\n      <p class=\"fx-product__price\"><b>649 000 söm</b><s>799 000 söm</s></p>\n      <p class=\"fx-product__plan\"><mark>54 083 söm</mark> × 12 oy</p>\n      <h3 class=\"fx-product__title\"><a href=\"#p3\">Aqlli soat, AMOLED ekran, suvdan himoyalangan</a></h3>\n      <span class=\"fx-product__meta\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-star-fill\"/></svg><b>4,7</b>(96 ta sharh)</span>\n      <button class=\"fx-btn fx-product__cart\" type=\"button\" data-variant=\"primary\" data-size=\"sm\" data-product-cart data-cart-done=\"Savatda\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-shopping-cart-simple\"/></svg><span data-cart-label>Savatga</span></button>\n    </div>\n  </article></li>\n  <li><article class=\"fx-product\" data-fx-product data-id=\"b1\">\n    <a class=\"fx-product__media\" href=\"#b1\" tabindex=\"-1\" aria-hidden=\"true\"></a>\n    <button class=\"fx-product__fav\" type=\"button\" data-product-fav aria-pressed=\"false\" aria-label=\"Sevimlilarga qöşiş\" data-label-on=\"Sevimlilardan olib taşlaş\" data-label-off=\"Sevimlilarga qöşiş\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-heart\"/></svg><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-heart-fill\"/></svg></button>\n    <div class=\"fx-product__body\">\n      <p class=\"fx-product__price\" data-tag=\"free\"><b>Bepul</b></p>\n      <h3 class=\"fx-product__title\"><a href=\"#b1\">Bolalar kitoblari, 12 dona — olib ketiş</a></h3>\n    </div>\n  </article></li>\n  <li><article class=\"fx-product\" data-fx-product data-id=\"b2\">\n    <a class=\"fx-product__media\" href=\"#b2\" tabindex=\"-1\" aria-hidden=\"true\"></a>\n    <button class=\"fx-product__fav\" type=\"button\" data-product-fav aria-pressed=\"false\" aria-label=\"Sevimlilarga qöşiş\" data-label-on=\"Sevimlilardan olib taşlaş\" data-label-off=\"Sevimlilarga qöşiş\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-heart\"/></svg><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-heart-fill\"/></svg></button>\n    <div class=\"fx-product__body\">\n      <p class=\"fx-product__price\" data-tag=\"fixed\"><b>1$</b></p>\n      <h3 class=\"fx-product__title\"><a href=\"#b2\">Telefon ğilofi, iPhone 13</a></h3>\n    </div>\n  </article></li>\n  <li><article class=\"fx-product\" data-fx-product data-id=\"b3\">\n    <a class=\"fx-product__media\" href=\"#b3\" tabindex=\"-1\" aria-hidden=\"true\"></a>\n    <div class=\"fx-product__badges\"><span class=\"fx-badge\" data-tone=\"success\" data-style=\"sticker\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-sparkle\"/></svg>Yuvilgan, toza</span></div>\n    <button class=\"fx-product__fav\" type=\"button\" data-product-fav aria-pressed=\"false\" aria-label=\"Sevimlilarga qöşiş\" data-label-on=\"Sevimlilardan olib taşlaş\" data-label-off=\"Sevimlilarga qöşiş\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-heart\"/></svg><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-heart-fill\"/></svg></button>\n    <div class=\"fx-product__body\">\n      <p class=\"fx-product__price\" data-tag=\"free\"><b>Bepul</b></p>\n      <h3 class=\"fx-product__title\"><a href=\"#b3\">Yoğoç stul, 4 dona</a></h3>\n      <ul class=\"fx-product__info\"><li><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-map-pin\"/></svg><span>Toşkent, Çilonzor</span></li><li><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-truck\"/></svg><span>Olib ketiş · BTS</span></li></ul>\n    </div>\n  </article></li>\n</ul>\n<article class=\"fx-product\" data-fx-product data-id=\"p4\" data-price=\"540000\" data-layout=\"row\" style=\"max-inline-size:36rem\">\n    <a class=\"fx-product__media\" href=\"#p4\" tabindex=\"-1\" aria-hidden=\"true\"></a>\n    \n    <button class=\"fx-product__fav\" type=\"button\" data-product-fav aria-pressed=\"false\" aria-label=\"Sevimlilarga qöşiş\" data-label-on=\"Sevimlilardan olib taşlaş\" data-label-off=\"Sevimlilarga qöşiş\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-heart\"/></svg><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-heart-fill\"/></svg></button>\n    <div class=\"fx-product__body\">\n      <p class=\"fx-product__price\"><b>540 000 söm</b></p>\n      <p class=\"fx-product__plan\"><mark>45 000 söm</mark> × 12 oy</p>\n      <h3 class=\"fx-product__title\"><a href=\"#p4\">Charm ryukzak, 15,6″ noutbuk uçun</a></h3>\n      <span class=\"fx-product__meta\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-star-fill\"/></svg><b>4,9</b>(58 ta sharh)</span>\n      <button class=\"fx-btn fx-product__cart\" type=\"button\" data-variant=\"primary\" data-size=\"sm\" data-product-cart data-cart-done=\"Savatda\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-shopping-cart-simple\"/></svg><span data-cart-label>Savatga</span></button>\n    </div>\n  </article>",
+    "dont": [
+      "data-price — faqat hodisa va körsatiş uçun: foydalanuvçi uni özgartira oladi. Savatga qöşiş va tölovda narx faqat serverdan (baza) olinadi, kartadan kelgan narxga ishonilmaydi.",
+      "Narxni faqat rang bilan ajratmang — eski narx <s> bilan çiziladi, ekran öqiydi.",
+      "Kartaga 3 tadan köp belgi (badge) qöymang — çegirma va bitta holat («Yangi», «Tez yetkaziş») yetarli.",
+      "Butun kartani <a> içiga olmang — içida tugmalar bor; nom havolasi ::after bilan kartani qoplaydi.",
+      "«Bepul» yoki «1$» ni çegirma belgisi bilan aralaştirmang — narx belgisi (data-tag) eski narx va muddatli tölovsiz körsatiladi."
+    ],
+    "a11y": "Nom — sarlavha içidagi havola, butun karta şu havola orqali bosiladi; rasm havolasi tabindex=-1 va aria-hidden (takroriy fokus yöq). Sevimli — aria-pressed, aria-label holatga qarab almashadi. «Savatga» bosilganda aria-pressed=true va yozuv «Savatda». Eski narx <s> — ekran öqiydi.",
+    "qisqa": "Mahsulotni rasm, narx va baho bilan taniştiradi hamda savatga qöşişga yöl beradi.",
+    "category": "display",
+    "layer": "molecule",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Marketplace va internet dökon katalogi, qidiruv natijalari, «Sizga yoqishi mumkin» lentasi.",
+      "Dökon (sotuvçi) sahifasidagi mahsulotlar töri."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Maqola yoki blog yozuvi kartasi",
+        "use": "blog"
+      },
+      {
+        "text": "Tarif yoki obuna rejasi",
+        "use": "pricing"
+      },
+      {
+        "text": "Savatdagi qator",
+        "use": "cart"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-product",
+        "required": true
+      },
+      {
+        "part": "media",
+        "selector": ".fx-product__media",
+        "required": true
+      },
+      {
+        "part": "badges",
+        "selector": ".fx-product__badges"
+      },
+      {
+        "part": "favorite",
+        "selector": ".fx-product__fav"
+      },
+      {
+        "part": "body",
+        "selector": ".fx-product__body",
+        "required": true
+      },
+      {
+        "part": "price",
+        "selector": ".fx-product__price",
+        "required": true
+      },
+      {
+        "part": "plan",
+        "selector": ".fx-product__plan"
+      },
+      {
+        "part": "title",
+        "selector": ".fx-product__title",
+        "required": true
+      },
+      {
+        "part": "meta",
+        "selector": ".fx-product__meta"
+      },
+      {
+        "part": "cart",
+        "selector": ".fx-product__cart"
+      },
+      {
+        "part": "grid",
+        "selector": ".fx-product-grid"
+      },
+      {
+        "part": "info",
+        "selector": ".fx-product__info"
+      }
+    ],
+    "options": {
+      "layout": {
+        "attr": "data-layout",
+        "default": "card",
+        "values": [
+          {
+            "value": "card",
+            "note": "Tik karta (standart)"
+          },
+          {
+            "value": "row",
+            "note": "Röyxat qatori: rasm çapda"
+          }
+        ]
+      },
+      "priceTag": {
+        "attr": "data-tag",
+        "values": [
+          {
+            "value": "free",
+            "note": "«Bepul» — narx 0 (fx-product__price da)"
+          },
+          {
+            "value": "fixed",
+            "note": "Qat'iy narx belgisi, masalan «1$» (fx-product__price da)"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "favorite",
+        "trigger": "attribute",
+        "selector": ".fx-product__fav[aria-pressed=\"true\"]"
+      },
+      {
+        "name": "in-cart",
+        "trigger": "attribute",
+        "selector": ".fx-product__cart[aria-pressed=\"true\"]"
+      },
+      {
+        "name": "unavailable",
+        "trigger": "attribute",
+        "selector": ".fx-product[aria-disabled=\"true\"]"
+      }
+    ],
+    "accessibility": {
+      "role": "article",
+      "keyboard": [
+        {
+          "keys": "Tab",
+          "action": "Nom havolasi → sevimli → «Savatga»"
+        },
+        {
+          "keys": "Enter / Space",
+          "action": "Sevimli yoki «Savatga» bosiladi"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-brand-subtle",
+      "--fx-bg-muted",
+      "--fx-bg-pressed",
+      "--fx-bg-success-subtle",
+      "--fx-bg-surface",
+      "--fx-bg-warning-subtle",
+      "--fx-border-color-focus",
+      "--fx-border-color-surface",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-control-h-sm",
+      "--fx-ease-standard",
+      "--fx-fg-success",
+      "--fx-fg-warning",
+      "--fx-font-size-lg",
+      "--fx-font-size-md",
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-font-weight-bold",
+      "--fx-font-weight-regular",
+      "--fx-font-weight-semibold",
+      "--fx-line-height-snug",
+      "--fx-motion-fast",
+      "--fx-motion-slow",
+      "--fx-radius-badge",
+      "--fx-radius-circle",
+      "--fx-radius-surface",
+      "--fx-size-icon-lg",
+      "--fx-size-icon-md",
+      "--fx-size-icon-sm",
+      "--fx-space-1",
+      "--fx-space-12",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-text-brand",
+      "--fx-text-disabled",
+      "--fx-text-error",
+      "--fx-text-primary",
+      "--fx-text-secondary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.106.0",
+    "updated": "0.123.0",
+    "changes": [
+      {
+        "version": "0.123.0",
+        "date": "2026-10-31",
+        "items": [
+          {
+            "type": "new",
+            "text": "fx-product__info — savatsiz bozor uçun kartaning pastki qatori: hudud va «qanday olasiz» (olib ketiş, yetkaziş xizmatlari); sevimli tugmasi qoladi."
+          }
+        ]
+      },
+      {
+        "version": "0.118.0",
+        "date": "2026-10-31",
+        "items": [
+          {
+            "type": "new",
+            "text": "fx-product__price data-tag: free — «Bepul» (yaşil), fixed — qat'iy narx belgisi, masalan «1$» (brend rangida). Belgili narxda eski narx, çegirma va muddatli tölov körsatilmaydi."
+          }
+        ]
+      },
+      {
+        "version": "0.106.0",
+        "date": "2026-10-29",
+        "items": [
+          {
+            "type": "new",
+            "text": "Mahsulot kartasi fx-product: rasm 3:4, çegirma belgisi, sevimli (aria-pressed), narx va çizilgan eski narx, muddatli tölov qatori, 2 qatorli nom, baho, «Savatga» (hodisa fx-product-cart, bekor qilsa böladi). Butun karta bosiladi; töri .fx-product-grid (telefonda 2 ustun), röyxat qatori data-layout=\"row\"."
+          }
+        ]
+      }
+    ]
+  }
+}

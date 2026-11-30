@@ -1,0 +1,53 @@
+@layer fx.components {
+  
+  .fx-cursors { display: grid; gap: var(--fx-space-3); }
+  .fx-cursors__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--fx-space-2) var(--fx-space-4); color: var(--fx-text-secondary); font-size: var(--fx-font-size-sm); }
+  .fx-cursors__people { display: flex; align-items: center; gap: var(--fx-space-2); margin: 0; padding: 0; list-style: none; }
+  .fx-cursors__people > li { display: inline-flex; }
+  .fx-cursors__people .fx-avatar { outline: var(--fx-border-width-focus) solid var(--fx-bg-surface); }
+  .fx-cursors__stage { position: relative; isolation: isolate; overflow: hidden; border: var(--fx-border-width-default) solid var(--fx-border-color-surface); border-radius: var(--fx-radius-surface); background: var(--fx-bg-surface); }
+  .fx-cursors__pointer {
+    --fx-cursors-x: 0%;
+    --fx-cursors-y: 0%;
+    --_c: var(--fx-bg-category-blue);
+    position: absolute;
+    inset-inline-start: var(--fx-cursors-x);
+    inset-block-start: var(--fx-cursors-y);
+    z-index: var(--fx-z-raised);
+    display: flex;
+    align-items: flex-start;
+    pointer-events: none;
+    transition: inset-inline-start var(--fx-motion-base) var(--fx-ease-standard), inset-block-start var(--fx-motion-base) var(--fx-ease-standard), opacity var(--fx-motion-slow) var(--fx-ease-standard);
+  }
+  .fx-cursors__pointer > svg { flex: none; inline-size: var(--fx-size-icon-lg); block-size: var(--fx-size-icon-lg); fill: var(--_c); stroke: var(--fx-bg-surface); stroke-width: 1.5; filter: drop-shadow(0 var(--fx-border-width-default) var(--fx-border-width-focus) color-mix(in oklab, var(--fx-shadow-color) 40%, transparent)); }
+  .fx-cursors__name {
+    margin-block-start: var(--fx-space-4);
+    margin-inline-start: calc(var(--fx-space-2) * -1);
+    padding: calc(var(--fx-space-1) / 2) var(--fx-space-2);
+    border-radius: var(--fx-radius-badge);
+    border-start-start-radius: 0;
+    background: var(--_c);
+    color: var(--fx-text-on-category);
+    font-size: var(--fx-font-size-xs);
+    font-weight: var(--fx-font-weight-semibold);
+    white-space: nowrap;
+    transition: opacity var(--fx-motion-base) var(--fx-ease-standard), scale var(--fx-motion-base) var(--fx-ease-spring);
+    transform-origin: 0 0;
+  }
+  
+  .fx-cursors__chat { display: block; max-inline-size: calc(var(--fx-space-12) * 5); margin-block-start: calc(var(--fx-space-1) / 2); font-weight: var(--fx-font-weight-regular); white-space: normal; }
+  .fx-cursors__pointer[data-state="idle"] { opacity: 0.5; }
+  .fx-cursors__pointer[data-state="idle"] .fx-cursors__name { opacity: 0; scale: 0.8; }
+  :is(.fx-cursors__pointer, .fx-cursors__selection)[data-color="yellow"] { --_c: var(--fx-bg-category-yellow); }
+  :is(.fx-cursors__pointer, .fx-cursors__selection)[data-color="pink"] { --_c: var(--fx-bg-category-pink); }
+  :is(.fx-cursors__pointer, .fx-cursors__selection)[data-color="blue"] { --_c: var(--fx-bg-category-blue); }
+  :is(.fx-cursors__pointer, .fx-cursors__selection)[data-color="coral"] { --_c: var(--fx-bg-category-coral); }
+  :is(.fx-cursors__pointer, .fx-cursors__selection)[data-color="green"] { --_c: var(--fx-bg-category-green); }
+  :is(.fx-cursors__pointer, .fx-cursors__selection)[data-color="purple"] { --_c: var(--fx-bg-category-purple); }
+  
+  .fx-cursors__selection { --_c: var(--fx-bg-category-blue); position: relative; border-radius: var(--fx-radius-badge); background: color-mix(in oklab, var(--_c) 45%, transparent); box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+  .fx-cursors__selection::after { content: ""; position: absolute; inset-block: calc(var(--fx-space-1) * -0.5); inset-inline-end: calc(var(--fx-border-width-focus) * -1); border-inline-end: var(--fx-border-width-focus) solid var(--_c); }
+  .fx-cursors__selection[data-name]::before { content: attr(data-name); position: absolute; inset-block-end: 100%; inset-inline-end: calc(var(--fx-border-width-focus) * -1); padding: 0 var(--fx-space-1); border-radius: var(--fx-radius-badge) var(--fx-radius-badge) 0 var(--fx-radius-badge); background: var(--_c); color: var(--fx-text-on-category); font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-semibold); line-height: var(--fx-line-height-normal); white-space: nowrap; }
+  .fx-cursors__selection:not([data-name])::after { display: none; }
+  @media (forced-colors: active) { .fx-cursors__pointer > svg { fill: CanvasText; } .fx-cursors__name { border: var(--fx-border-width-default) solid CanvasText; } }
+}

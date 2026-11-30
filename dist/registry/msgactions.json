@@ -1,0 +1,157 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "msgactions",
+  "type": "registry:style",
+  "title": "Xabar amallari paneli",
+  "description": "Javob ostidagi ikonli amallar: nusxa (✓ bilan tasdiqlanadi), qayta yaratiş, yoqdi/yoqmadi, tahrir, variantlar tarmoği ‹ 2/3 ›. Toolbar naqşi: Tab bilan bitta kiriş, içida ← →. data-reveal=\"hover\" — desktop'da faqat xabar ustida körinadi.",
+  "files": [
+    {
+      "path": "foxui/msgactions.css",
+      "type": "registry:file",
+      "target": "foxui/msgactions.css",
+      "content": "@layer fx.components {\n  \n  .fx-msgactions { display: inline-flex; align-items: center; gap: calc(var(--fx-space-1) / 2); }\n  .fx-msgactions__btn { position: relative; display: inline-grid; place-items: center; flex: none; inline-size: var(--fx-control-h-sm); block-size: var(--fx-control-h-sm); padding: 0; border: 0; border-radius: var(--fx-radius-control); background: transparent; color: var(--fx-text-tertiary); font: inherit; cursor: pointer; transition: background-color var(--fx-motion-fast) var(--fx-ease-standard), color var(--fx-motion-fast) var(--fx-ease-standard), scale var(--fx-motion-instant) var(--fx-ease-standard); }\n  .fx-msgactions__btn:hover { background: var(--fx-bg-muted); color: var(--fx-text-primary); }\n  .fx-msgactions__btn:active { scale: var(--fx-motion-press); }\n  .fx-msgactions__btn:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-default); }\n  .fx-msgactions__btn:disabled { color: var(--fx-text-disabled); cursor: not-allowed; }\n  .fx-msgactions__btn > svg { grid-area: 1 / 1; inline-size: var(--fx-size-icon-md); block-size: var(--fx-size-icon-md); fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: opacity var(--fx-motion-fast) var(--fx-ease-standard), scale var(--fx-motion-base) var(--fx-ease-spring); }\n  \n  .fx-msgactions__btn > [data-fx-icon=\"check\"] { opacity: 0; scale: 0.5; }\n  .fx-msgactions__btn[data-state=\"copied\"] { color: var(--fx-fg-success); }\n  .fx-msgactions__btn[data-state=\"copied\"] > :not([data-fx-icon=\"check\"]) { opacity: 0; scale: 0.5; }\n  .fx-msgactions__btn[data-state=\"copied\"] > [data-fx-icon=\"check\"] { opacity: 1; scale: 1; }\n  \n  .fx-msgactions__btn[aria-pressed=\"true\"] { background: var(--fx-bg-brand-subtle); color: var(--fx-text-brand); }\n  .fx-msgactions__btn[aria-pressed=\"true\"] > svg { fill: currentColor; fill-opacity: 0.25; }\n  .fx-msgactions__branch { display: inline-flex; align-items: center; margin-inline-start: var(--fx-space-1); color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); font-variant-numeric: tabular-nums; }\n  .fx-msgactions__sep { align-self: stretch; inline-size: var(--fx-border-width-default); margin-block: var(--fx-space-1); margin-inline: var(--fx-space-1); background: var(--fx-border-color-default); }\n  .fx-msgactions__status { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }\n  \n  .fx-msgactions[data-reveal=\"hover\"] { opacity: 0; transition: opacity var(--fx-motion-fast) var(--fx-ease-standard); }\n  :is(.fx-message, .fx-conversation__log > *):is(:hover, :focus-within) .fx-msgactions[data-reveal=\"hover\"], .fx-msgactions[data-reveal=\"hover\"]:focus-within { opacity: 1; }\n  @media (hover: none) { .fx-msgactions[data-reveal=\"hover\"] { opacity: 1; } }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div class=\"fx-message\">\n  <span class=\"fx-avatar\" data-color=\"purple\" role=\"img\" aria-label=\"Mister Fox\">MF</span>\n  <div class=\"fx-message__meta\"><span class=\"fx-message__name\">Mister Fox</span><span class=\"fx-ai-label\">AI</span></div>\n  <div class=\"fx-message__body\"><p>Tayyor: 12 ta nofaol mijoz arxivga köçirildi, hisobot qayta hisoblandi.</p>\n    <div class=\"fx-msgactions\" role=\"toolbar\" aria-label=\"Javob amallari\" data-fx-msgactions data-reveal=\"hover\" data-index=\"2\" data-total=\"3\">\n      <button type=\"button\" class=\"fx-msgactions__btn\" data-action=\"copy\" aria-label=\"Nusxalaş\"><svg data-fx-icon=\"copy\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V6a2 2 0 0 1 2-2h9\"/></svg><svg data-fx-icon=\"check\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12l5 5 9-10\"/></svg></button><button type=\"button\" class=\"fx-msgactions__btn\" data-action=\"retry\" aria-label=\"Qayta yaratiş\"><svg data-fx-icon=\"retry\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5\"/></svg></button><button type=\"button\" class=\"fx-msgactions__btn\" data-action=\"like\" aria-pressed=\"false\" aria-label=\"Yoqdi\"><svg data-fx-icon=\"up\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M7 11v9H4v-9h3zM7 11l4-7c1.5 0 2.5 1 2.5 2.5V9H19a2 2 0 0 1 2 2.3l-1 6A2 2 0 0 1 18 19H7\"/></svg></button><button type=\"button\" class=\"fx-msgactions__btn\" data-action=\"dislike\" aria-pressed=\"false\" aria-label=\"Yoqmadi\"><svg data-fx-icon=\"down\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><g transform=\"rotate(180 12 12)\"><path d=\"M7 11v9H4v-9h3zM7 11l4-7c1.5 0 2.5 1 2.5 2.5V9H19a2 2 0 0 1 2 2.3l-1 6A2 2 0 0 1 18 19H7\"/></g></svg></button><button type=\"button\" class=\"fx-msgactions__btn\" data-action=\"edit\" aria-label=\"Tahrirlaş\"><svg data-fx-icon=\"edit\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4\"/></svg></button><span class=\"fx-msgactions__sep\" aria-hidden=\"true\"></span><button type=\"button\" class=\"fx-msgactions__btn\" data-action=\"prev\" aria-label=\"Oldingi variant\"><svg data-fx-icon=\"left\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M15 6l-6 6 6 6\"/></svg></button><span class=\"fx-msgactions__branch\" aria-live=\"polite\">2/3</span><button type=\"button\" class=\"fx-msgactions__btn\" data-action=\"next\" aria-label=\"Keyingi variant\"><svg data-fx-icon=\"chev\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M9 6l6 6-6 6\"/></svg></button>\n      <span class=\"fx-msgactions__status\" role=\"status\"></span>\n    </div>\n  </div>\n</div>",
+    "dont": [
+      "Ikon-tugmaga aria-label bermay qoldirmang.",
+      "Yoqdi/yoqmadi holatini faqat rangga tayantirmang — aria-pressed va töldirilgan ikon bor.",
+      "Sensorli ekranda panelni yaşirmang — u yerda doim körinadi (şunday qilingan)."
+    ],
+    "a11y": "role=\"toolbar\" + aria-label; roving tabindex (Tab bilan bitta tugma), ← → Home End bilan yuriladi. Yoqdi/yoqmadi — aria-pressed. Nusxa natijasi role=\"status\" orqali e'lon qilinadi. Hoverda yaşirin bölsa, fokus tuşganda körinadi.",
+    "qisqa": "Xabar ostida nusxa oliş, qayta yaratiş yoki javobni baholaş amallarini körsatadi.",
+    "category": "action",
+    "layer": "molecule",
+    "implementation": "css+js",
+    "whenToUse": [
+      "AI javobi yoki xabar ostida tezkor amallar."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Ikkilamçi amallar köp bölsa (menyuga yiğing)",
+        "use": "menu"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-msgactions",
+        "required": true
+      },
+      {
+        "part": "btn",
+        "selector": ".fx-msgactions__btn",
+        "required": true
+      },
+      {
+        "part": "sep",
+        "selector": ".fx-msgactions__sep"
+      },
+      {
+        "part": "branch",
+        "selector": ".fx-msgactions__branch"
+      },
+      {
+        "part": "status",
+        "selector": ".fx-msgactions__status"
+      }
+    ],
+    "options": {
+      "reveal": {
+        "attr": "data-reveal",
+        "default": "always",
+        "values": [
+          {
+            "value": "hover",
+            "note": "Desktop'da faqat ustiga kelganda/fokusda körinadi."
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "copied",
+        "trigger": "attribute",
+        "selector": "[data-state=\"copied\"]"
+      },
+      {
+        "name": "pressed",
+        "trigger": "attribute",
+        "selector": "[aria-pressed=\"true\"]"
+      },
+      {
+        "name": "disabled",
+        "trigger": "attribute",
+        "selector": ":disabled"
+      },
+      {
+        "name": "focus",
+        "trigger": "interaction",
+        "selector": ":focus-visible"
+      }
+    ],
+    "accessibility": {
+      "apg": "toolbar",
+      "role": "toolbar",
+      "keyboard": [
+        {
+          "keys": "Tab",
+          "action": "Panelga kiriş/çiqiş"
+        },
+        {
+          "keys": "← →",
+          "action": "Tugmalar orasida"
+        },
+        {
+          "keys": "Home, End",
+          "action": "Birinçi/oxirgi"
+        },
+        {
+          "keys": "Enter, Space",
+          "action": "Amalni bajaradi"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-brand-subtle",
+      "--fx-bg-muted",
+      "--fx-border-color-default",
+      "--fx-border-color-focus",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-control-h-sm",
+      "--fx-ease-spring",
+      "--fx-ease-standard",
+      "--fx-fg-success",
+      "--fx-font-size-xs",
+      "--fx-motion-base",
+      "--fx-motion-fast",
+      "--fx-motion-instant",
+      "--fx-motion-press",
+      "--fx-radius-control",
+      "--fx-size-icon-md",
+      "--fx-space-1",
+      "--fx-text-brand",
+      "--fx-text-disabled",
+      "--fx-text-primary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.23.0",
+    "updated": "0.23.0",
+    "changes": [
+      {
+        "version": "0.23.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Xabar amallari — nusxa, qayta, yoqdi/yoqmadi, tahrir, variantlar"
+          }
+        ]
+      }
+    ]
+  }
+}

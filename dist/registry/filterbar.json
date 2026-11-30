@@ -1,0 +1,209 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "filterbar",
+  "type": "registry:style",
+  "title": "Filtr qatori",
+  "description": "Röyxat sahifasining filtr qatori: qidiruv, 2–3 faset chip, «Filtrlar» varaq tugmasi (faol filtrlar soni bilan), öng çetda köriniş menyusi; ostida faol filtrlar teglari va «Hammasini tozalaş». Xulq foxui.js'da: tegni olib taşlaş, tozalaş, son, fokusni saqlaş. Sörov quruvçi (4.168, data-builder): şart qatorlari (maydon · operator · qiymat) va VA/YOKI guruhlari, pastda sörovning öqiladigan matni.",
+  "files": [
+    {
+      "path": "foxui/filterbar.css",
+      "type": "registry:file",
+      "target": "foxui/filterbar.css",
+      "content": "@layer fx.components {\n  \n  .fx-filterbar { display: grid; gap: var(--fx-space-3); }\n  .fx-filterbar__main { display: flex; flex-wrap: wrap; align-items: center; gap: var(--fx-space-2); }\n  .fx-filterbar__search { flex: 1 1 calc(var(--fx-popover-width) * 0.7); min-inline-size: 0; }\n  .fx-filterbar__facets { display: flex; flex-wrap: wrap; align-items: center; gap: var(--fx-space-2); }\n  .fx-filterbar__end { display: flex; align-items: center; gap: var(--fx-space-2); margin-inline-start: auto; }\n  \n  @media (max-width: 599.98px) {\n    .fx-filterbar__main { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: \"search end\" \"facets facets\"; }\n    .fx-filterbar__search { grid-area: search; }\n    .fx-filterbar__end { grid-area: end; margin-inline-start: 0; }\n    .fx-filterbar__facets { grid-area: facets; flex-wrap: nowrap; min-inline-size: 0; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }  \n    .fx-filterbar__facets > * { flex: none; }\n    .fx-filterbar__tags { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }\n    .fx-filterbar__tags > * { flex: none; }\n  }\n  .fx-filterbar__trigger { gap: var(--fx-space-2); }\n  .fx-filterbar__trigger > svg { inline-size: var(--fx-size-icon-md); block-size: var(--fx-size-icon-md); }\n  .fx-filterbar__count { display: inline-grid; place-items: center; min-inline-size: var(--fx-size-icon-md); block-size: var(--fx-size-icon-md); padding-inline: var(--fx-space-1); box-sizing: border-box; border-radius: var(--fx-radius-circle); background: var(--fx-bg-brand-solid); color: var(--fx-text-on-brand); font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-semibold); font-variant-numeric: tabular-nums; line-height: 1; }\n  .fx-filterbar__count[hidden] { display: none; }\n  \n  .fx-filterbar__tags { display: flex; flex-wrap: wrap; align-items: center; gap: var(--fx-space-2); }\n  .fx-filterbar__tags[hidden] { display: none; }\n  .fx-filterbar__tags-label { color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); }\n  .fx-filterbar__clear { padding: var(--fx-space-1) var(--fx-space-2); border: 0; border-radius: var(--fx-radius-badge); background: transparent; color: var(--fx-text-secondary); font: inherit; font-size: var(--fx-font-size-sm); text-decoration: underline; text-underline-offset: var(--fx-space-1); cursor: pointer; }\n  .fx-filterbar__clear:hover { color: var(--fx-text-primary); }\n  .fx-filterbar__clear:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); }\n  \n  .fx-filterbar[data-builder] { gap: var(--fx-space-3); }\n  .fx-filterbar__group { display: grid; gap: var(--fx-space-2); padding: var(--fx-space-3); border: var(--fx-border-width-default) solid var(--fx-border-color-default); border-radius: var(--fx-radius-surface); background: var(--fx-bg-surface); }\n  .fx-filterbar__group .fx-filterbar__group { margin-inline-start: var(--fx-space-6); border-inline-start: var(--fx-border-width-focus) solid var(--fx-border-color-strong); background: var(--fx-bg-subtle); }\n  .fx-filterbar__join { display: inline-flex; justify-self: start; padding: calc(var(--fx-space-1) / 2); border-radius: var(--fx-radius-control); background: var(--fx-bg-muted); }\n  .fx-filterbar__join > button { min-block-size: calc(var(--fx-control-h-sm) - var(--fx-space-1)); padding: 0 var(--fx-space-3); border: 0; border-radius: calc(var(--fx-radius-control) - var(--fx-space-1) / 2); background: transparent; color: var(--fx-text-secondary); font: inherit; font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-semibold); letter-spacing: 0.04em; cursor: pointer; }\n  .fx-filterbar__join > button[aria-checked=\"true\"] { background: var(--fx-bg-surface); color: var(--fx-text-primary); box-shadow: var(--fx-shadow-sm); }\n  .fx-filterbar__join > button:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); }\n  .fx-filterbar__rule { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1.4fr) auto; align-items: center; gap: var(--fx-space-2); }\n  .fx-filterbar__rule::before { content: attr(data-join); position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }\n  .fx-filterbar__remove { display: inline-grid; place-items: center; inline-size: var(--fx-control-h-sm); block-size: var(--fx-control-h-sm); padding: 0; border: 0; border-radius: var(--fx-radius-control); background: transparent; color: var(--fx-text-tertiary); font: inherit; font-size: var(--fx-font-size-lg); cursor: pointer; }\n  .fx-filterbar__remove:hover { background: var(--fx-bg-muted); color: var(--fx-text-error); }\n  .fx-filterbar__remove:active { background: var(--fx-bg-pressed); }\n  .fx-filterbar__remove:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); }\n  .fx-filterbar__add { display: flex; flex-wrap: wrap; gap: var(--fx-space-2); }\n  .fx-filterbar__summary { display: block; padding: var(--fx-space-2) var(--fx-space-3); border-radius: var(--fx-radius-control); background: var(--fx-bg-muted); color: var(--fx-text-secondary); font-family: var(--fx-font-family-mono); font-size-adjust: var(--fx-font-adjust-mono); font-size: var(--fx-font-size-xs); overflow-wrap: anywhere; }\n  .fx-filterbar__summary b { color: var(--fx-text-primary); font-weight: var(--fx-font-weight-semibold); }\n  @media (max-width: 599.98px) { .fx-filterbar__rule { grid-template-columns: minmax(0, 1fr) auto; } .fx-filterbar__rule > :not(.fx-filterbar__remove) { grid-column: 1; } .fx-filterbar__remove { grid-column: 2; grid-row: 1; } }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div class=\"fx-filterbar\" data-fx-filterbar>\n  <div class=\"fx-filterbar__main\" role=\"search\" aria-label=\"Arizalarni filtrlaş\">\n    <div class=\"fx-filterbar__search\"><label class=\"fx-search\" data-size=\"sm\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><circle cx=\"9\" cy=\"9\" r=\"5.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"m13.5 13.5 3.5 3.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg><input class=\"fx-search__input\" type=\"search\" placeholder=\"Ism, telefon yoki raqam\" aria-label=\"Qidiriş\"></label></div>\n    <div class=\"fx-filterbar__facets\">\n      <button class=\"fx-chip\" type=\"button\" aria-pressed=\"false\">Mening arizalarim</button>\n      <button class=\"fx-chip\" type=\"button\" aria-pressed=\"true\">Muddati ötgan <span class=\"fx-chip__count\">12</span></button>\n    </div>\n    <div class=\"fx-filterbar__end\">\n      <button class=\"fx-btn fx-filterbar__trigger\" data-size=\"sm\" type=\"button\" commandfor=\"fb-sheet\" command=\"show-modal\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M3 5h14M6 10h8M8.5 15h3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg>Filtrlar <span class=\"fx-filterbar__count\" data-filter-count>2</span></button>\n    </div>\n  </div>\n  <div class=\"fx-filterbar__tags\" aria-label=\"Faol filtrlar\">\n    <span class=\"fx-filterbar__tags-label\">Faol:</span>\n    <span class=\"fx-chip\" data-type=\"tag\" data-value=\"holat:yangi\">Holat: Yangi <button class=\"fx-chip__remove\" type=\"button\" aria-label=\"Olib taşlaş: Holat Yangi\">×</button></span>\n    <span class=\"fx-chip\" data-type=\"tag\" data-value=\"shahar:samarqand\">Şahar: Samarqand <button class=\"fx-chip__remove\" type=\"button\" aria-label=\"Olib taşlaş: Şahar Samarqand\">×</button></span>\n    <button class=\"fx-filterbar__clear\" type=\"button\" data-clear-all>Hammasini tozalaş</button>\n  </div>\n</div>\n<dialog class=\"fx-sheet\" id=\"fb-sheet\" aria-labelledby=\"fb-sheet-t\"><div class=\"fx-sheet__head\"><h2 class=\"fx-sheet__title\" id=\"fb-sheet-t\">Filtrlar</h2><form method=\"dialog\"><button class=\"fx-btn\" data-variant=\"ghost\" data-shape=\"icon\" aria-label=\"Yopiş\">×</button></form></div><div class=\"fx-sheet__body\"><p>Holat, şahar, summa oraliği.</p></div></dialog>\n<!-- Soʻrov quruvchi (4.168) -->\n<div class=\"fx-filterbar\" data-builder data-fx-filterbar>\n  <div class=\"fx-filterbar__group\" role=\"group\" aria-label=\"Şartlar\">\n    <div class=\"fx-filterbar__join\" role=\"radiogroup\" aria-label=\"Şartlarni boğlaş\"><button type=\"button\" role=\"radio\" aria-checked=\"true\" data-op=\"and\">VA</button><button type=\"button\" role=\"radio\" aria-checked=\"false\" data-op=\"or\">YOKI</button></div>\n    <div class=\"fx-filterbar__rule\">\n      <select class=\"fx-select\" data-size=\"sm\" aria-label=\"Maydon\"><option value=\"bosqich\" selected>Bosqiç</option><option value=\"summa\">Summa</option><option value=\"shahar\">Şahar</option><option value=\"masul\">Mas'ul</option></select>\n      <select class=\"fx-select\" data-size=\"sm\" aria-label=\"Operator\"><option value=\"eq\" selected>teng</option><option value=\"neq\">teng emas</option><option value=\"gt\">katta</option><option value=\"lt\">kiçik</option><option value=\"has\">öz içiga oladi</option></select>\n      <input class=\"fx-input\" data-size=\"sm\" aria-label=\"Qiymat\" value=\"Muzokara\">\n      <button class=\"fx-filterbar__remove\" type=\"button\" aria-label=\"Şartni öçiriş\">×</button>\n    </div>\n    <div class=\"fx-filterbar__rule\">\n      <select class=\"fx-select\" data-size=\"sm\" aria-label=\"Maydon\"><option value=\"bosqich\">Bosqiç</option><option value=\"summa\" selected>Summa</option><option value=\"shahar\">Şahar</option><option value=\"masul\">Mas'ul</option></select>\n      <select class=\"fx-select\" data-size=\"sm\" aria-label=\"Operator\"><option value=\"eq\">teng</option><option value=\"neq\">teng emas</option><option value=\"gt\" selected>katta</option><option value=\"lt\">kiçik</option><option value=\"has\">öz içiga oladi</option></select>\n      <input class=\"fx-input\" data-size=\"sm\" aria-label=\"Qiymat\" value=\"5 000 000\">\n      <button class=\"fx-filterbar__remove\" type=\"button\" aria-label=\"Şartni öçiriş\">×</button>\n    </div>\n    <div class=\"fx-filterbar__add\"><button class=\"fx-btn\" data-variant=\"ghost\" data-size=\"sm\" type=\"button\" data-add=\"rule\">+ Şart</button><button class=\"fx-btn\" data-variant=\"ghost\" data-size=\"sm\" type=\"button\" data-add=\"group\">+ Guruh</button></div>\n  </div>\n  <output class=\"fx-filterbar__summary\" aria-live=\"polite\"></output>\n</div>",
+    "dont": [
+      "2–3 tadan köp faset chip qöymang — qolganini «Filtrlar» varağiga olib öting.",
+      "Faol filtrni faqat rang bilan körsatmang — teg (matn) va «Filtrlar» tugmasida son.",
+      "«Hammasini tozalaş»ni birinçi darajali tugma qilmang — havola körinişida."
+    ],
+    "a11y": "Qator role=\"search\" + aria-label; teglar guruhi aria-label «Faol filtrlar»; × tugmasida «Olib taşlaş: <nom>»; olib taşlangaç fokus qöşni tegga yoki qidiruvga qaytadi. Faset chip aria-pressed.",
+    "qisqa": "Röyxat qidiruvi va filtrlarini bir qatorga yiğadi. Faol filtrlarni şu yerdan olib taşlaş mumkin.",
+    "category": "input",
+    "layer": "compound",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Jadval yoki röyxat ustida qidiriş va 2–3 tez filtr kerak; qolgan filtrlar varaqda."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Faqat qidiruv",
+        "use": "search"
+      },
+      {
+        "text": "Murakkab, köp şartli filtr (guruhlangan qoidalar)",
+        "use": "sheet"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-filterbar",
+        "required": true
+      },
+      {
+        "part": "main",
+        "selector": ".fx-filterbar__main"
+      },
+      {
+        "part": "search",
+        "selector": ".fx-filterbar__search"
+      },
+      {
+        "part": "facets",
+        "selector": ".fx-filterbar__facets"
+      },
+      {
+        "part": "end",
+        "selector": ".fx-filterbar__end"
+      },
+      {
+        "part": "trigger",
+        "selector": ".fx-filterbar__trigger"
+      },
+      {
+        "part": "count",
+        "selector": ".fx-filterbar__count"
+      },
+      {
+        "part": "tags",
+        "selector": ".fx-filterbar__tags"
+      },
+      {
+        "part": "tags-label",
+        "selector": ".fx-filterbar__tags-label"
+      },
+      {
+        "part": "clear",
+        "selector": ".fx-filterbar__clear"
+      },
+      {
+        "part": "group",
+        "selector": ".fx-filterbar__group"
+      },
+      {
+        "part": "join",
+        "selector": ".fx-filterbar__join"
+      },
+      {
+        "part": "rule",
+        "selector": ".fx-filterbar__rule"
+      },
+      {
+        "part": "remove",
+        "selector": ".fx-filterbar__remove"
+      },
+      {
+        "part": "add",
+        "selector": ".fx-filterbar__add"
+      },
+      {
+        "part": "summary",
+        "selector": ".fx-filterbar__summary"
+      }
+    ],
+    "options": {
+      "builder": {
+        "attr": "data-builder",
+        "default": null,
+        "values": [
+          {
+            "value": "true",
+            "selector": ".fx-filterbar[data-builder]",
+            "note": "şart qatorlari va VA/YOKI guruhlari"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "no-filters",
+        "trigger": "attribute",
+        "selector": ".fx-filterbar__tags[hidden]"
+      }
+    ],
+    "accessibility": {
+      "role": "search",
+      "keyboard": [
+        {
+          "keys": "Tab, Enter",
+          "action": "Chip/tugma işlaydi; × — tegni olib taşlaydi"
+        },
+        {
+          "keys": "Space",
+          "action": "Faset chipni yoqadi/öçiradi"
+        },
+        {
+          "keys": "← → (VA/YOKI)",
+          "action": "Boğlovçini almaştiradi (radio guruhi)"
+        }
+      ],
+      "aria": [
+        "Faset chip aria-pressed; teglar guruhi aria-label."
+      ]
+    },
+    "tokens": [
+      "--fx-bg-brand-solid",
+      "--fx-bg-muted",
+      "--fx-bg-pressed",
+      "--fx-bg-subtle",
+      "--fx-bg-surface",
+      "--fx-border-color-default",
+      "--fx-border-color-focus",
+      "--fx-border-color-strong",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-control-h-sm",
+      "--fx-font-adjust-mono",
+      "--fx-font-family-mono",
+      "--fx-font-size-lg",
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-font-weight-semibold",
+      "--fx-popover-width",
+      "--fx-radius-badge",
+      "--fx-radius-circle",
+      "--fx-radius-control",
+      "--fx-radius-surface",
+      "--fx-shadow-sm",
+      "--fx-size-icon-md",
+      "--fx-space-1",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-6",
+      "--fx-text-error",
+      "--fx-text-on-brand",
+      "--fx-text-primary",
+      "--fx-text-secondary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.23.0",
+    "updated": "0.28.0",
+    "changes": [
+      {
+        "version": "0.28.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Sörov quruvçi (data-builder): şartlar, VA/YOKI guruhlari, öqiladigan sörov"
+          }
+        ]
+      },
+      {
+        "version": "0.23.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Filtr qatori: qidiruv, faset chip, «Filtrlar» varaqi, faol teglar va «Hammasini tozalaş»"
+          }
+        ]
+      }
+    ]
+  }
+}

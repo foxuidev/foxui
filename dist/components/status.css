@@ -1,0 +1,17 @@
+@layer fx.components {
+  
+  .fx-status { display: inline-flex; align-items: center; gap: var(--fx-space-2); font-size: var(--fx-font-size-sm); color: var(--fx-text-primary); white-space: nowrap; }
+  .fx-status::before { content: ""; flex: none; inline-size: var(--fx-size-status-dot); block-size: var(--fx-size-status-dot); border-radius: var(--fx-radius-badge); background: var(--fx-text-tertiary); }
+  .fx-status[data-tone="success"]::before { border-radius: var(--fx-radius-circle); background: var(--fx-fg-success); }
+  .fx-status[data-tone="warning"]::before { clip-path: polygon(50% 0, 100% 100%, 0 100%); border-radius: 0; background: var(--fx-fg-warning); }
+  .fx-status[data-tone="error"]::before { inline-size: calc(var(--fx-size-status-dot) * 0.85); block-size: calc(var(--fx-size-status-dot) * 0.85); rotate: 45deg; border-radius: 0; background: var(--fx-fg-error); }
+  .fx-status[data-tone="pending"]::before { box-sizing: border-box; border-radius: var(--fx-radius-circle); background: transparent; border: var(--fx-border-width-focus) solid var(--fx-text-tertiary); }
+  .fx-status[data-tone="neutral"] { color: var(--fx-text-secondary); }
+  
+  .fx-status[data-pulse]::before { animation: fx-pulse var(--fx-duration-pulse) var(--fx-ease-standard) infinite; }
+  .fx-status[data-tone="pending"][data-pulse]::before { border-block-start-color: transparent; animation: fx-spin var(--fx-duration-spin) linear infinite; }
+  @media (prefers-reduced-motion: reduce) { .fx-status[data-pulse]::before { animation: none; } }
+  .fx-status[data-size="sm"] { gap: var(--fx-space-1); font-size: var(--fx-font-size-xs); }
+  .fx-status[data-size="lg"] { font-size: var(--fx-font-size-md); }
+  @media (forced-colors: active) { .fx-status::before { forced-color-adjust: none; background: CanvasText; } .fx-status[data-tone="pending"]::before { background: transparent; border-color: CanvasText; } }
+}

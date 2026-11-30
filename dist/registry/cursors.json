@@ -1,0 +1,195 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "cursors",
+  "type": "registry:style",
+  "title": "Jonli hamkorlik kursorlari",
+  "description": "Umumiy iş maydonida boşqa foydalanuvçilar kursorlari (4.205): rangli strelka va ism yorliği, matndagi tanlov (.fx-cursors__selection — yarim şaffof fon, karetka va ism), kursor-çat pufakçasi (.fx-cursors__chat) va tepada kimlar borligi röyxati (.fx-cursors__people). Joylaşuvni ilova realtime orqali yangilaydi: --fx-cursors-x / --fx-cursors-y (% yoki px) — kursor silliq suriladi; uzoq qimirlamasa data-state=\"idle\" — yorliq yaşirinadi, kursor xiralaşadi. Rang data-color (6 pastel) — doim ism bilan birga. Kursorlar faqat bezak (aria-hidden); kim borligi va nima qilayotgani — röyxat va jonli hudud orqali.",
+  "files": [
+    {
+      "path": "foxui/cursors.css",
+      "type": "registry:file",
+      "target": "foxui/cursors.css",
+      "content": "@layer fx.components {\n  \n  .fx-cursors { display: grid; gap: var(--fx-space-3); }\n  .fx-cursors__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--fx-space-2) var(--fx-space-4); color: var(--fx-text-secondary); font-size: var(--fx-font-size-sm); }\n  .fx-cursors__people { display: flex; align-items: center; gap: var(--fx-space-2); margin: 0; padding: 0; list-style: none; }\n  .fx-cursors__people > li { display: inline-flex; }\n  .fx-cursors__people .fx-avatar { outline: var(--fx-border-width-focus) solid var(--fx-bg-surface); }\n  .fx-cursors__stage { position: relative; isolation: isolate; overflow: hidden; border: var(--fx-border-width-default) solid var(--fx-border-color-surface); border-radius: var(--fx-radius-surface); background: var(--fx-bg-surface); }\n  .fx-cursors__pointer {\n    --fx-cursors-x: 0%;\n    --fx-cursors-y: 0%;\n    --_c: var(--fx-bg-category-blue);\n    position: absolute;\n    inset-inline-start: var(--fx-cursors-x);\n    inset-block-start: var(--fx-cursors-y);\n    z-index: var(--fx-z-raised);\n    display: flex;\n    align-items: flex-start;\n    pointer-events: none;\n    transition: inset-inline-start var(--fx-motion-base) var(--fx-ease-standard), inset-block-start var(--fx-motion-base) var(--fx-ease-standard), opacity var(--fx-motion-slow) var(--fx-ease-standard);\n  }\n  .fx-cursors__pointer > svg { flex: none; inline-size: var(--fx-size-icon-lg); block-size: var(--fx-size-icon-lg); fill: var(--_c); stroke: var(--fx-bg-surface); stroke-width: 1.5; filter: drop-shadow(0 var(--fx-border-width-default) var(--fx-border-width-focus) color-mix(in oklab, var(--fx-shadow-color) 40%, transparent)); }\n  .fx-cursors__name {\n    margin-block-start: var(--fx-space-4);\n    margin-inline-start: calc(var(--fx-space-2) * -1);\n    padding: calc(var(--fx-space-1) / 2) var(--fx-space-2);\n    border-radius: var(--fx-radius-badge);\n    border-start-start-radius: 0;\n    background: var(--_c);\n    color: var(--fx-text-on-category);\n    font-size: var(--fx-font-size-xs);\n    font-weight: var(--fx-font-weight-semibold);\n    white-space: nowrap;\n    transition: opacity var(--fx-motion-base) var(--fx-ease-standard), scale var(--fx-motion-base) var(--fx-ease-spring);\n    transform-origin: 0 0;\n  }\n  \n  .fx-cursors__chat { display: block; max-inline-size: calc(var(--fx-space-12) * 5); margin-block-start: calc(var(--fx-space-1) / 2); font-weight: var(--fx-font-weight-regular); white-space: normal; }\n  .fx-cursors__pointer[data-state=\"idle\"] { opacity: 0.5; }\n  .fx-cursors__pointer[data-state=\"idle\"] .fx-cursors__name { opacity: 0; scale: 0.8; }\n  :is(.fx-cursors__pointer, .fx-cursors__selection)[data-color=\"yellow\"] { --_c: var(--fx-bg-category-yellow); }\n  :is(.fx-cursors__pointer, .fx-cursors__selection)[data-color=\"pink\"] { --_c: var(--fx-bg-category-pink); }\n  :is(.fx-cursors__pointer, .fx-cursors__selection)[data-color=\"blue\"] { --_c: var(--fx-bg-category-blue); }\n  :is(.fx-cursors__pointer, .fx-cursors__selection)[data-color=\"coral\"] { --_c: var(--fx-bg-category-coral); }\n  :is(.fx-cursors__pointer, .fx-cursors__selection)[data-color=\"green\"] { --_c: var(--fx-bg-category-green); }\n  :is(.fx-cursors__pointer, .fx-cursors__selection)[data-color=\"purple\"] { --_c: var(--fx-bg-category-purple); }\n  \n  .fx-cursors__selection { --_c: var(--fx-bg-category-blue); position: relative; border-radius: var(--fx-radius-badge); background: color-mix(in oklab, var(--_c) 45%, transparent); box-decoration-break: clone; -webkit-box-decoration-break: clone; }\n  .fx-cursors__selection::after { content: \"\"; position: absolute; inset-block: calc(var(--fx-space-1) * -0.5); inset-inline-end: calc(var(--fx-border-width-focus) * -1); border-inline-end: var(--fx-border-width-focus) solid var(--_c); }\n  .fx-cursors__selection[data-name]::before { content: attr(data-name); position: absolute; inset-block-end: 100%; inset-inline-end: calc(var(--fx-border-width-focus) * -1); padding: 0 var(--fx-space-1); border-radius: var(--fx-radius-badge) var(--fx-radius-badge) 0 var(--fx-radius-badge); background: var(--_c); color: var(--fx-text-on-category); font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-semibold); line-height: var(--fx-line-height-normal); white-space: nowrap; }\n  .fx-cursors__selection:not([data-name])::after { display: none; }\n  @media (forced-colors: active) { .fx-cursors__pointer > svg { fill: CanvasText; } .fx-cursors__name { border: var(--fx-border-width-default) solid CanvasText; } }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div class=\"fx-cursors\">\n  <div class=\"fx-cursors__bar\"><span>«Oktabr hisoboti» — 3 kişi tahrirlamoqda</span><ul class=\"fx-cursors__people\" aria-label=\"Hozir hujjatda\"><li><span class=\"fx-avatar\" data-size=\"sm\" data-color=\"green\" role=\"img\" aria-label=\"Dilnoza Yusupova\">DY</span></li><li><span class=\"fx-avatar\" data-size=\"sm\" data-color=\"coral\" role=\"img\" aria-label=\"Aziz Karimov\">AK</span></li><li><span class=\"fx-avatar\" data-size=\"sm\" data-color=\"purple\" role=\"img\" aria-label=\"Mister Fox (AI)\">MF</span></li></ul></div>\n  <div class=\"fx-cursors__stage\" style=\"block-size: 18rem; padding: var(--fx-space-8)\">\n    <h3 style=\"margin: 0 0 var(--fx-space-3)\">Oktabr hisoboti</h3>\n    <p style=\"margin: 0; max-inline-size: 52ch; line-height: 1.7\">Oktabr oyida tuşum <span class=\"fx-cursors__selection\" data-color=\"green\" data-name=\"Dilnoza\">1 284 500 000 söm</span> böldi — sentabrga nisbatan 12 % köp. Eng katta ösiş Samarqand filialida, yangi mijozlar soni 214 ta.</p>\n    <div class=\"fx-cursors__pointer\" data-color=\"coral\" style=\"--fx-cursors-x: 62%; --fx-cursors-y: 58%\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 3l15 7.5-6.5 1.8L9.7 19z\"/></svg><span class=\"fx-cursors__name\">Aziz Karimov<span class=\"fx-cursors__chat\">Bu raqamni grafikka ham qöşaylikmi?</span></span></div>\n    <div class=\"fx-cursors__pointer\" data-color=\"purple\" style=\"--fx-cursors-x: 28%; --fx-cursors-y: 72%\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 3l15 7.5-6.5 1.8L9.7 19z\"/></svg><span class=\"fx-cursors__name\">Mister Fox · AI</span></div>\n    <div class=\"fx-cursors__pointer\" data-color=\"green\" data-state=\"idle\" style=\"--fx-cursors-x: 80%; --fx-cursors-y: 18%\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 3l15 7.5-6.5 1.8L9.7 19z\"/></svg><span class=\"fx-cursors__name\">Dilnoza</span></div>\n  </div>\n  <p class=\"fx-sr-only\" aria-live=\"polite\">Aziz Karimov izoh yozmoqda</p>\n</div>",
+    "dont": [
+      "Kursorni faqat rang bilan farqlamang — ism yorliği doim yonida (idle'da ham hover/fokusda qaytadi).",
+      "10 tadan ortiq kursorni bir vaqtda çizmang — eng yaqinlarini körsating, qolganini «+7» röyxatda.",
+      "Har siçqonça harakatini ekran öquvçiga aytmang — faqat muhim hodisa (qöşildi, çiqdi, izoh yozmoqda).",
+      "Pozitsiyani har kadrda yubormang — 30–60 ms oraliqda, oraliq harakatni CSS silliqlaydi."
+    ],
+    "a11y": "Kursorlar va tanlov belgilari aria-hidden (vizual qatlam). Kim borligi — <ul aria-label=\"Hozir hujjatda\"> avatarlar (role=\"img\" + aria-label ism bilan). Muhim hodisalar («Aziz qöşildi», «izoh yozmoqda») alohida aria-live=\"polite\" hududida. Kursor pointer-events: none — ostidagi mazmunga bosiş xalaqit qilmaydi. Yuqori kontrast rejimida strelka va yorliq tizim ranglarida.",
+    "qisqa": "Umumiy iş maydonida hamkorlarning kursori, ismi va matnda tanlagan joyini körsatadi.",
+    "category": "display",
+    "layer": "pattern",
+    "implementation": "css",
+    "whenToUse": [
+      "Hujjat, doska, jadval yoki dizayn maydonida bir vaqtda bir neça kişi işlaganda.",
+      "AI agent ham hujjatda işlayotganini körsatiş (Mister Fox · AI kursori)."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Faqat kim onlayn ekanini körsatiş",
+        "use": "presence"
+      },
+      {
+        "text": "Avatarlar guruhi",
+        "use": "avatar"
+      },
+      {
+        "text": "Izoh qoldiriş",
+        "use": "comments"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-cursors",
+        "required": true
+      },
+      {
+        "part": "bar",
+        "selector": ".fx-cursors__bar"
+      },
+      {
+        "part": "people (röyxat)",
+        "selector": ".fx-cursors__people"
+      },
+      {
+        "part": "stage (iş maydoni)",
+        "selector": ".fx-cursors__stage",
+        "required": true
+      },
+      {
+        "part": "pointer",
+        "selector": ".fx-cursors__pointer",
+        "required": true
+      },
+      {
+        "part": "name",
+        "selector": ".fx-cursors__name",
+        "required": true
+      },
+      {
+        "part": "chat",
+        "selector": ".fx-cursors__chat"
+      },
+      {
+        "part": "selection",
+        "selector": ".fx-cursors__selection"
+      }
+    ],
+    "options": {
+      "color": {
+        "attr": "data-color",
+        "default": "blue",
+        "selector": ".fx-cursors__pointer",
+        "values": [
+          {
+            "value": "yellow"
+          },
+          {
+            "value": "pink"
+          },
+          {
+            "value": "blue"
+          },
+          {
+            "value": "coral"
+          },
+          {
+            "value": "green"
+          },
+          {
+            "value": "purple"
+          }
+        ]
+      },
+      "state": {
+        "attr": "data-state",
+        "default": "active",
+        "selector": ".fx-cursors__pointer",
+        "values": [
+          {
+            "value": "idle",
+            "note": "yorliq yaşirin, xira"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "idle",
+        "trigger": "attribute",
+        "selector": "[data-state=\"idle\"]"
+      },
+      {
+        "name": "moving",
+        "trigger": "attribute",
+        "selector": "--fx-cursors-x / --fx-cursors-y"
+      }
+    ],
+    "accessibility": {
+      "role": "presentation",
+      "keyboard": [
+        {
+          "keys": "—",
+          "action": "Kursorlar fokuslanmaydi; avatarlar röyxati ekran öquvçiga oçiq"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-category-blue",
+      "--fx-bg-category-coral",
+      "--fx-bg-category-green",
+      "--fx-bg-category-pink",
+      "--fx-bg-category-purple",
+      "--fx-bg-category-yellow",
+      "--fx-bg-surface",
+      "--fx-border-color-surface",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-cursors-x",
+      "--fx-cursors-y",
+      "--fx-ease-spring",
+      "--fx-ease-standard",
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-font-weight-regular",
+      "--fx-font-weight-semibold",
+      "--fx-line-height-normal",
+      "--fx-motion-base",
+      "--fx-motion-slow",
+      "--fx-radius-badge",
+      "--fx-radius-surface",
+      "--fx-shadow-color",
+      "--fx-size-icon-lg",
+      "--fx-space-1",
+      "--fx-space-12",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-text-on-category",
+      "--fx-text-secondary",
+      "--fx-z-raised"
+    ],
+    "since": "0.29.0",
+    "updated": "0.29.0",
+    "changes": [
+      {
+        "version": "0.29.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "new",
+            "text": "Jonli hamkorlik kursorlari: ismli rangli strelkalar, matndagi tanlov, kursor-çat, idle holati, kimlar borligi röyxati (4.205)"
+          }
+        ]
+      }
+    ]
+  }
+}

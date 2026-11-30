@@ -1,0 +1,183 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "coupon",
+  "type": "registry:style",
+  "title": "Promo-kod",
+  "description": "Promo-kod yoki kupon: kod kiritiladi → «Qöllaş» → tekşiruv (tugmada yuklaniş) → qöllangan chip (✓ kod, çegirma summasi, × olib taşlaş) yoki xato matni. Forma içida turadi (içki <form> yöq). Yiğilgan variant — «Promo-kodingiz bormi?» havolasi ostida.",
+  "files": [
+    {
+      "path": "foxui/coupon.css",
+      "type": "registry:file",
+      "target": "foxui/coupon.css",
+      "content": "@layer fx.components {\n  \n  .fx-coupon { display: grid; gap: var(--fx-space-2); }\n  .fx-coupon__form { display: flex; gap: var(--fx-space-2); }\n  .fx-coupon__input { flex: 1; min-inline-size: 0; text-transform: uppercase; letter-spacing: 0.04em; font-variant-numeric: tabular-nums; }\n  .fx-coupon__input::placeholder { text-transform: none; letter-spacing: normal; }\n  .fx-coupon[data-state=\"error\"] .fx-coupon__input { border-color: var(--fx-border-color-error); animation: fx-shake var(--fx-motion-slow) var(--fx-ease-standard); }\n  .fx-coupon__msg { margin: 0; color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); }\n  .fx-coupon__msg:empty { display: none; }\n  .fx-coupon[data-state=\"error\"] .fx-coupon__msg { color: var(--fx-text-error); }\n  .fx-coupon[data-state=\"error\"] .fx-coupon__msg::before { content: \"! \"; font-weight: var(--fx-font-weight-semibold); }\n  .fx-coupon[data-state=\"applied\"] .fx-coupon__msg { color: var(--fx-fg-success); }\n  .fx-coupon[data-state=\"applied\"] .fx-coupon__form { display: none; }\n  .fx-coupon__applied { display: none; align-items: center; justify-content: space-between; gap: var(--fx-space-3); padding: var(--fx-space-2) var(--fx-space-2) var(--fx-space-2) var(--fx-space-3); border: var(--fx-border-width-default) dashed var(--fx-fg-success); border-radius: var(--fx-radius-control); background: var(--fx-bg-success-subtle); font-size: var(--fx-font-size-sm); }\n  .fx-coupon[data-state=\"applied\"] .fx-coupon__applied { display: flex; }\n  .fx-coupon__code { display: inline-flex; align-items: center; gap: var(--fx-space-2); font-family: var(--fx-font-family-mono); font-size-adjust: var(--fx-font-adjust-mono); font-weight: var(--fx-font-weight-semibold); letter-spacing: 0.04em; }\n  .fx-coupon__code::before { content: \"✓\"; color: var(--fx-fg-success); font-family: var(--fx-font-family-sans); font-size-adjust: var(--fx-font-adjust-sans); }\n  .fx-coupon__value { margin-inline-start: auto; color: var(--fx-fg-success); font-weight: var(--fx-font-weight-semibold); font-variant-numeric: tabular-nums; white-space: nowrap; }\n  .fx-coupon__remove { display: grid; place-items: center; inline-size: var(--fx-control-h-sm); block-size: var(--fx-control-h-sm); padding: 0; border: 0; border-radius: var(--fx-radius-circle); background: transparent; color: var(--fx-text-secondary); font: inherit; font-size: var(--fx-font-size-lg); line-height: 1; cursor: pointer; }\n  .fx-coupon__remove:hover { background: var(--fx-bg-muted); color: var(--fx-text-primary); }\n  .fx-coupon__remove:active { background: var(--fx-bg-pressed); }\n  .fx-coupon__remove:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); }\n  \n  .fx-coupon__toggle { color: var(--fx-text-brand); font-size: var(--fx-font-size-sm); font-weight: var(--fx-font-weight-medium); cursor: pointer; list-style: none; }\n  .fx-coupon__toggle::-webkit-details-marker { display: none; }\n  .fx-coupon__toggle:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); border-radius: var(--fx-radius-badge); }\n  details.fx-coupon[open] > .fx-coupon__toggle { margin-block-end: var(--fx-space-1); }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div class=\"fx-coupon\" data-fx-coupon data-codes='{\"KUZ30\":{\"value\":\"−385 200 söm\"},\"YANGI10\":{\"value\":\"−10 %\"}}' style=\"max-inline-size:24rem\">\n  <label class=\"fx-label\" for=\"cp1\">Promo-kod</label>\n  <div class=\"fx-coupon__form\"><input class=\"fx-input fx-coupon__input\" id=\"cp1\" name=\"promo\" placeholder=\"Masalan, KUZ30\"><button class=\"fx-btn\" data-coupon-apply>Qöllaş</button></div>\n  <p class=\"fx-coupon__msg\">Bitta buyurtmaga bitta promo-kod.</p>\n</div>\n<details class=\"fx-coupon\" data-fx-coupon data-codes='{\"KUZ30\":{\"value\":\"−385 200 söm\"}}' style=\"max-inline-size:24rem\">\n  <summary class=\"fx-coupon__toggle\">Promo-kodingiz bormi?</summary>\n  <div class=\"fx-coupon__form\"><input class=\"fx-input fx-coupon__input\" data-size=\"sm\" name=\"promo2\" aria-label=\"Promo-kod\"><button class=\"fx-btn\" data-size=\"sm\" data-coupon-apply>Qöllaş</button></div>\n</details>",
+    "dont": [
+      "Xato kodni faqat qizil çegara bilan bildirmang — sababini yozing («muddati tugagan», «faqat 500 000 sömdan»).",
+      "Promo-kod maydonini tölov sahifasining eng közga köringan joyiga qöymang — yiğilgan variant xaridni çalğitmaydi.",
+      "Qöllangan çegirmani faqat chipda qoldirmang — buyurtma xulosasida ham alohida qator bölsin."
+    ],
+    "a11y": "Xabar matni aria-live=polite va maydonning aria-describedby'ida; xatoda aria-invalid=true. Tekşiruv paytida tugma aria-busy. Qöllangaç fokus chipdagi «×» tugmaga ötadi (aria-label «Promo-kodni olib taşlaş: KUZ30»), olib taşlangaç maydonga qaytadi.",
+    "qisqa": "Çegirma kodini kiritişga yordam beradi. Kod qöllansa, çegirma miqdorini körsatadi.",
+    "category": "input",
+    "layer": "molecule",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Checkout, tarif tanlaş, buyurtma xulosasida çegirma kodini qöllaş.",
+      "Sovğa sertifikati yoki taklif kodini kiritiş."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Bir martalik SMS/email tasdiq kodi",
+        "use": "otp"
+      },
+      {
+        "text": "Oddiy matn maydoni (tekşiruvsiz)",
+        "use": "input"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-coupon",
+        "required": true
+      },
+      {
+        "part": "form",
+        "selector": ".fx-coupon__form",
+        "required": true
+      },
+      {
+        "part": "input",
+        "selector": ".fx-coupon__input",
+        "required": true
+      },
+      {
+        "part": "message",
+        "selector": ".fx-coupon__msg"
+      },
+      {
+        "part": "applied",
+        "selector": ".fx-coupon__applied"
+      },
+      {
+        "part": "code",
+        "selector": ".fx-coupon__code"
+      },
+      {
+        "part": "value",
+        "selector": ".fx-coupon__value"
+      },
+      {
+        "part": "remove",
+        "selector": ".fx-coupon__remove"
+      },
+      {
+        "part": "toggle",
+        "selector": ".fx-coupon__toggle"
+      }
+    ],
+    "options": {
+      "state": {
+        "attr": "data-state",
+        "default": "—",
+        "values": [
+          {
+            "value": "loading",
+            "note": "Tekşirilmoqda (xulq qöyadi)",
+            "selector": ".fx-coupon"
+          },
+          {
+            "value": "applied",
+            "note": "Qöllandi — chip"
+          },
+          {
+            "value": "error",
+            "note": "Xato matni + silkiniş"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "loading",
+        "trigger": "attribute",
+        "selector": "[aria-busy=\"true\"]"
+      },
+      {
+        "name": "applied",
+        "trigger": "attribute",
+        "selector": "[data-state=\"applied\"]"
+      },
+      {
+        "name": "error",
+        "trigger": "attribute",
+        "selector": "[data-state=\"error\"]"
+      }
+    ],
+    "accessibility": {
+      "role": "group",
+      "keyboard": [
+        {
+          "keys": "Enter (maydonda)",
+          "action": "Kodni qöllaydi (taşqi formani yubormaydi)"
+        },
+        {
+          "keys": "Enter / Space (×)",
+          "action": "Qöllangan kodni olib taşlaydi, fokus maydonga"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-muted",
+      "--fx-bg-pressed",
+      "--fx-bg-success-subtle",
+      "--fx-border-color-error",
+      "--fx-border-color-focus",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-control-h-sm",
+      "--fx-ease-standard",
+      "--fx-fg-success",
+      "--fx-font-adjust-mono",
+      "--fx-font-adjust-sans",
+      "--fx-font-family-mono",
+      "--fx-font-family-sans",
+      "--fx-font-size-lg",
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-font-weight-medium",
+      "--fx-font-weight-semibold",
+      "--fx-motion-slow",
+      "--fx-radius-badge",
+      "--fx-radius-circle",
+      "--fx-radius-control",
+      "--fx-space-1",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-text-brand",
+      "--fx-text-error",
+      "--fx-text-primary",
+      "--fx-text-secondary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.28.0",
+    "updated": "0.28.0",
+    "changes": [
+      {
+        "version": "0.28.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "new",
+            "text": "Promo-kod: qöllaş, chip, xato va ilova tekşiruvi"
+          }
+        ]
+      }
+    ]
+  }
+}

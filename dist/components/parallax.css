@@ -1,0 +1,24 @@
+@layer fx.components {
+  
+  .fx-parallax { position: relative; overflow: clip; min-inline-size: 0; max-inline-size: 100%; }
+  .fx-parallax__row { display: flex; gap: var(--fx-space-4); inline-size: max-content; }
+  [data-fx-parallax] { --_depth: 1; --_dist: calc(var(--fx-motion-shift-lg) * 3); }
+  [data-fx-parallax="slow"] { --_depth: 0.5; }
+  [data-fx-parallax="fast"] { --_depth: 2; }
+  [data-fx-parallax="reverse"] { --_depth: -1; }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      [data-fx-parallax] {
+        animation: fx-parallax-y linear both;
+        animation-duration: auto;
+        animation-timeline: view();
+        animation-range: cover;
+        will-change: translate;
+      }
+      [data-fx-parallax][data-axis="x"] { animation-name: fx-parallax-x; --_dist: calc(var(--fx-motion-shift-lg) * 8); }
+      [data-fx-motion="none"] [data-fx-parallax], [data-fx-parallax][data-fx-motion="none"] { animation: none; }
+    }
+  }
+  @keyframes fx-parallax-y { from { translate: 0 calc(var(--_dist) * var(--_depth)); } to { translate: 0 calc(var(--_dist) * var(--_depth) * -1); } }
+  @keyframes fx-parallax-x { from { translate: calc(var(--_dist) * var(--_depth) * -1) 0; } to { translate: calc(var(--_dist) * var(--_depth)) 0; } }
+}

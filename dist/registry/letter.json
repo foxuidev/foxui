@@ -1,0 +1,190 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "letter",
+  "type": "registry:style",
+  "title": "Xat (asosçiga taklif)",
+  "description": "Bitta odamga — asosçi, muallif, rahbarga — töğridan-töğri xat bloki: çapda kimga (sarlavha, bir gap, avatar va ism), öngda bitta yaxlit xat yuzasi — maydon, içidagi pastki qatorda yuboruvçi, belgilar sanoği va «Yuboriş». Uç holat: kirgan (forma), mehmon (butun yuza — kirişga havola, edge keşga mos), yuborildi (rahmat). Soyasiz, brend tusidagi fon. Fox MB sörovi (Manbaa «Asosçiga taklif», 21.10).",
+  "files": [
+    {
+      "path": "foxui/letter.css",
+      "type": "registry:file",
+      "target": "foxui/letter.css",
+      "content": "@layer fx.components {\n  \n  \n  .fx-letter { container-type: inline-size; box-sizing: border-box; inline-size: 100%; display: flex; flex-wrap: wrap; gap: var(--fx-space-6) var(--fx-space-10); align-items: center; padding: var(--fx-space-10); border-radius: var(--fx-radius-overlay); background: var(--fx-bg-brand-subtle); color: var(--fx-text-primary); }\n  .fx-letter > .fx-letter__intro { flex: 5 1 calc(var(--fx-space-12) * 5); }\n  .fx-letter > .fx-letter__main { flex: 7 1 calc(var(--fx-space-12) * 7); }\n  .fx-letter__intro { display: grid; gap: var(--fx-space-3); align-content: start; min-inline-size: 0; }\n  .fx-letter__kicker { margin: 0; color: var(--fx-text-brand); font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-semibold); letter-spacing: 0.08em; text-transform: uppercase; }\n  .fx-letter__title { margin: 0; font-family: var(--fx-font-family-display); font-size-adjust: var(--fx-font-adjust-display); font-size: var(--fx-font-size-display-sm); font-weight: var(--fx-font-weight-semibold); line-height: 1.1; text-wrap: balance; }\n  .fx-letter__title em { color: var(--fx-text-brand); font-style: normal; }\n  .fx-letter__text { margin: 0; max-inline-size: 42ch; color: var(--fx-text-secondary); }\n  .fx-letter__person { display: flex; align-items: center; gap: var(--fx-space-3); margin-block-start: var(--fx-space-2); }\n  .fx-letter__person b { display: block; font-size: var(--fx-font-size-sm); }\n  .fx-letter__person small { color: var(--fx-text-secondary); font-size: var(--fx-font-size-xs); }\n  .fx-letter__main { display: grid; gap: var(--fx-space-2); min-inline-size: 0; }\n  \n  .fx-letter__box { display: grid; border: var(--fx-border-width-default) solid var(--fx-border-color-default); border-radius: var(--fx-radius-surface); background: var(--fx-bg-surface); color: inherit; text-decoration: none; transition: border-color var(--fx-motion-fast) var(--fx-ease-standard); }\n  .fx-letter__box:focus-within { border-color: var(--fx-border-color-focus); outline: var(--fx-border-width-default) solid var(--fx-border-color-focus); }\n  a.fx-letter__box:hover { border-color: var(--fx-bg-brand-solid); }\n  a.fx-letter__box:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-default); }\n  .fx-letter__input { display: block; box-sizing: border-box; inline-size: 100%; min-block-size: calc(var(--fx-space-12) * 2.4); max-block-size: calc(var(--fx-space-12) * 6); padding: var(--fx-space-5) var(--fx-space-5) var(--fx-space-3); border: 0; background: transparent; color: var(--fx-text-primary); font: inherit; font-size: var(--fx-font-size-lg); line-height: 1.5; resize: none; field-sizing: content; }\n  .fx-letter__input:focus { outline: none; }\n  .fx-letter__input::placeholder, .fx-letter__ghost { color: var(--fx-text-tertiary); }\n  .fx-letter__ghost { display: block; min-block-size: calc(var(--fx-space-12) * 2.4); box-sizing: border-box; padding: var(--fx-space-5) var(--fx-space-5) var(--fx-space-3); font-size: var(--fx-font-size-lg); line-height: 1.5; }\n  .fx-letter__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--fx-space-2) var(--fx-space-4); padding: var(--fx-space-3) var(--fx-space-3) var(--fx-space-3) var(--fx-space-5); border-block-start: var(--fx-border-width-default) solid var(--fx-border-color-default); }\n  .fx-letter__from { min-inline-size: 0; color: var(--fx-text-secondary); font-size: var(--fx-font-size-sm); }\n  .fx-letter__from a { color: var(--fx-text-brand); font-weight: var(--fx-font-weight-medium); }\n  .fx-letter__end { display: flex; align-items: center; gap: var(--fx-space-3); margin-inline-start: auto; }\n  .fx-letter__count { color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); font-variant-numeric: tabular-nums; }\n  .fx-letter__count[data-low] { color: var(--fx-text-error); }\n  .fx-letter__send > svg { inline-size: var(--fx-size-icon-sm); block-size: var(--fx-size-icon-sm); transition: translate var(--fx-motion-fast) var(--fx-ease-standard); }\n  .fx-letter__send:hover > svg { translate: calc(var(--fx-space-1) / 2) 0; }\n  .fx-letter__note { margin: 0; color: var(--fx-text-secondary); font-size: var(--fx-font-size-xs); }\n  .fx-letter__note[data-tone=\"error\"] { color: var(--fx-text-error); }\n  \n  .fx-letter__done { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--fx-space-3) var(--fx-space-4); align-items: center; padding: var(--fx-space-6); border-radius: var(--fx-radius-surface); background: var(--fx-bg-surface); }\n  .fx-letter__done > svg { inline-size: var(--fx-space-10); block-size: var(--fx-space-10); padding: var(--fx-space-2); box-sizing: border-box; border-radius: var(--fx-radius-circle); background: var(--fx-bg-brand-solid); color: var(--fx-text-on-brand); }\n  .fx-letter__done b { font-size: var(--fx-font-size-lg); }\n  .fx-letter__done p { grid-column: 2; margin: 0; color: var(--fx-text-secondary); font-size: var(--fx-font-size-sm); }\n  @media (max-width: 599.98px) { .fx-letter { padding: var(--fx-space-6) var(--fx-space-5); } }\n  @container (max-width: 720px) {\n    .fx-letter__title { font-size: var(--fx-font-size-2xl); }\n    .fx-letter__bar { padding-inline-start: var(--fx-space-4); }\n  }\n  @media (forced-colors: active) { .fx-letter { border: var(--fx-border-width-default) solid CanvasText; } }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<section class=\"fx-letter\" aria-labelledby=\"lt1-t\" data-fx-letter>\n  <div class=\"fx-letter__intro\">\n    <p class=\"fx-letter__kicker\">Töğridan-töğri</p>\n    <h2 class=\"fx-letter__title\" id=\"lt1-t\">Taklifingizni <em>asosçiga</em> yozing</h2>\n    <p class=\"fx-letter__text\">Fikr, ğoya yoki tanqid — xatingiz töğridan-töğri asosçiga boradi.</p>\n    <div class=\"fx-letter__person\"><span class=\"fx-avatar\" data-size=\"md\" data-color=\"purple\" aria-hidden=\"true\">RS</span><span><b>Rahim Sadiy</b><small>Manbaa asosçisi</small></span></div>\n  </div>\n  <div class=\"fx-letter__main\">\n    <form class=\"fx-letter__box\" method=\"post\" action=\"#\">\n      <label class=\"fx-sr-only\" for=\"lt1-m\">Taklifingiz</label>\n      <textarea class=\"fx-letter__input\" id=\"lt1-m\" name=\"matn\" rows=\"3\" minlength=\"10\" maxlength=\"3000\" required placeholder=\"Manbaa'da nimani koʻrishni xohlaysiz?\"></textarea>\n      <div class=\"fx-letter__bar\"><span class=\"fx-letter__from\">Yuboruvçi: Dilnoza Karimova · @dilnoza_k</span><span class=\"fx-letter__end\"><span class=\"fx-letter__count\" aria-live=\"polite\">0 / 3000</span><button class=\"fx-btn fx-letter__send\" data-variant=\"primary\" type=\"submit\">Yuboriş<svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z\"/></svg></button></span></div>\n    </form>\n    <p class=\"fx-letter__note\">Javob Telegram orqali keladi.</p>\n  </div>\n</section>\n<!-- mehmon: butun yuza — kirishga havola (edge keshda hamma uchun bir xil) -->\n<section class=\"fx-letter\" aria-labelledby=\"lt2-t\">\n  <div class=\"fx-letter__intro\">\n    <p class=\"fx-letter__kicker\">Töğridan-töğri</p>\n    <h2 class=\"fx-letter__title\" id=\"lt2-t\">Taklifingizni <em>asosçiga</em> yozing</h2>\n    <p class=\"fx-letter__text\">Fikr, ğoya yoki tanqid — xatingiz töğridan-töğri asosçiga boradi.</p>\n    <div class=\"fx-letter__person\"><span class=\"fx-avatar\" data-size=\"md\" data-color=\"purple\" aria-hidden=\"true\">RS</span><span><b>Rahim Sadiy</b><small>Manbaa asosçisi</small></span></div>\n  </div>\n  <div class=\"fx-letter__main\">\n    <a class=\"fx-letter__box\" href=\"#kirish\"><span class=\"fx-letter__ghost\">Taklif yoziş uçun kiring — bir daqiqa, Telegram yoki Google bilan</span><span class=\"fx-letter__bar\"><span class=\"fx-letter__from\">Asosçi sizga javob qaytara olişi uçun</span><span class=\"fx-letter__end\"><span class=\"fx-btn fx-letter__send\" data-variant=\"primary\">Kiriş<svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z\"/></svg></span></span></span></a>\n  </div>\n</section>\n<!-- yuborildi -->\n<section class=\"fx-letter\" aria-labelledby=\"lt3-t\">\n  <div class=\"fx-letter__intro\">\n    <p class=\"fx-letter__kicker\">Töğridan-töğri</p>\n    <h2 class=\"fx-letter__title\" id=\"lt3-t\">Taklifingizni <em>asosçiga</em> yozing</h2>\n    <p class=\"fx-letter__text\">Fikr, ğoya yoki tanqid — xatingiz töğridan-töğri asosçiga boradi.</p>\n    <div class=\"fx-letter__person\"><span class=\"fx-avatar\" data-size=\"md\" data-color=\"purple\" aria-hidden=\"true\">RS</span><span><b>Rahim Sadiy</b><small>Manbaa asosçisi</small></span></div>\n  </div>\n  <div class=\"fx-letter__main\">\n    <div class=\"fx-letter__done\" role=\"status\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z\"/></svg><b>Rahmat! Taklifingiz asosçiga yetkazildi.</b><p>Javob Telegram orqali keladi. Yana yozmoqçimisiz? Sahifani yangilang.</p></div>\n  </div>\n</section>",
+    "dont": [
+      "Mehmonga öçirilgan (disabled) kulrang maydon körsatmang — u «buzuq» körinadi; butun yuza kirişga havola bölsin.",
+      "Maydon va tugmani ikki alohida obyekt qilib yonma-yon qöymang — tugma xat yuzasining içidagi pastki qatorda.",
+      "Soya qöşmang — blok fon tusi bilan ajraladi."
+    ],
+    "a11y": "Maydon — <textarea> (fx-sr-only label bilan), minlength/maxlength brauzerda ham tekshiriladi; sanoq aria-live=\"polite\". Yuborilgan holat role=\"status\". Mehmon yuzasi — oddiy <a>, matni oʻqiladi.",
+    "qisqa": "Asosçi, muallif yoki rahbarga töğridan-töğri xat yoziş va yuboriş uçun maydon.",
+    "category": "input",
+    "layer": "compound",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Boş sahifada asosçi yoki muallifga taklif, fikr-mulohaza.",
+      "«Rahbarga yozing», «Muharrirga xat» kabi bitta odamga murojaat."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Köp maydonli ariza (ism, telefon, xizmat)",
+        "use": "form"
+      },
+      {
+        "text": "Çat yoki suhbat oqimi",
+        "use": "composer"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-letter",
+        "required": true
+      },
+      {
+        "part": "intro",
+        "selector": ".fx-letter__intro"
+      },
+      {
+        "part": "kicker",
+        "selector": ".fx-letter__kicker"
+      },
+      {
+        "part": "title",
+        "selector": ".fx-letter__title",
+        "required": true
+      },
+      {
+        "part": "text",
+        "selector": ".fx-letter__text"
+      },
+      {
+        "part": "person",
+        "selector": ".fx-letter__person"
+      },
+      {
+        "part": "main",
+        "selector": ".fx-letter__main",
+        "required": true
+      },
+      {
+        "part": "box",
+        "selector": ".fx-letter__box",
+        "required": true
+      },
+      {
+        "part": "input",
+        "selector": ".fx-letter__input"
+      },
+      {
+        "part": "ghost",
+        "selector": ".fx-letter__ghost"
+      },
+      {
+        "part": "bar",
+        "selector": ".fx-letter__bar"
+      },
+      {
+        "part": "from",
+        "selector": ".fx-letter__from"
+      },
+      {
+        "part": "end",
+        "selector": ".fx-letter__end"
+      },
+      {
+        "part": "count",
+        "selector": ".fx-letter__count"
+      },
+      {
+        "part": "send",
+        "selector": ".fx-letter__send"
+      },
+      {
+        "part": "note",
+        "selector": ".fx-letter__note"
+      },
+      {
+        "part": "done",
+        "selector": ".fx-letter__done"
+      }
+    ],
+    "options": {},
+    "states": [
+      {
+        "name": "focus",
+        "trigger": "pseudo",
+        "selector": ":focus-within"
+      },
+      {
+        "name": "low",
+        "trigger": "attribute",
+        "selector": ".fx-letter__count[data-low]"
+      },
+      {
+        "name": "error",
+        "trigger": "attribute",
+        "selector": ".fx-letter__note[data-tone=\"error\"]"
+      }
+    ],
+    "accessibility": {
+      "role": null,
+      "keyboard": [
+        {
+          "keys": "Tab",
+          "action": "Maydon → Yuboriş"
+        },
+        {
+          "keys": "Enter (tugmada)",
+          "action": "Yuboradi"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-brand-solid",
+      "--fx-bg-brand-subtle",
+      "--fx-bg-surface",
+      "--fx-border-color-default",
+      "--fx-border-color-focus",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-ease-standard",
+      "--fx-font-adjust-display",
+      "--fx-font-family-display",
+      "--fx-font-size-2xl",
+      "--fx-font-size-display-sm",
+      "--fx-font-size-lg",
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-font-weight-medium",
+      "--fx-font-weight-semibold",
+      "--fx-motion-fast",
+      "--fx-radius-circle",
+      "--fx-radius-overlay",
+      "--fx-radius-surface",
+      "--fx-size-icon-sm",
+      "--fx-space-1",
+      "--fx-space-10",
+      "--fx-space-12",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-space-5",
+      "--fx-space-6",
+      "--fx-text-brand",
+      "--fx-text-error",
+      "--fx-text-on-brand",
+      "--fx-text-primary",
+      "--fx-text-secondary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.1.0",
+    "updated": "0.1.0",
+    "changes": []
+  }
+}

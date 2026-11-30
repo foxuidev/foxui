@@ -1,0 +1,111 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "reveal",
+  "type": "registry:style",
+  "title": "Raqamni köriş",
+  "description": "Sotuvçi raqami sahifaga yozilmaydi — «Raqamni köriş» bosilganda serverdan olinadi (har bosiş — lid, spam yiğuvçilar raqamni ölib ketolmaydi). Yuklanişda tugma band, oçilganda tugma örnida raqam (qöngiroq havolasi) va Telegram. Server javobi — JSON { tel, telegram? }; faqat öz origin, 10 soniya kutiladi.",
+  "files": [
+    {
+      "path": "foxui/reveal.css",
+      "type": "registry:file",
+      "target": "foxui/reveal.css",
+      "content": "@layer fx.components {\n  \n  .fx-reveal { display: flex; flex-wrap: wrap; gap: var(--fx-space-2); align-items: center; }\n  .fx-reveal > .fx-btn { flex: 1 1 auto; }\n  .fx-reveal[data-state=\"loading\"] [data-reveal-btn] { cursor: progress; }\n  .fx-reveal[data-state=\"loading\"] [data-reveal-btn] svg { animation: fx-reveal-puls var(--fx-duration-pulse) ease-in-out infinite alternate; }\n  \n  .fx-reveal__tg { flex: 0 0 auto; }\n  .fx-reveal__tel { font-variant-numeric: tabular-nums; letter-spacing: 0.01em; }\n  .fx-reveal__err { flex-basis: 100%; margin: 0; color: var(--fx-text-error); font-size: var(--fx-font-size-xs); }\n  @keyframes fx-reveal-puls { to { opacity: 0.35; } }\n  @media (prefers-reduced-motion: reduce) { .fx-reveal[data-state=\"loading\"] [data-reveal-btn] svg { animation: none; } }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div class=\"fx-reveal\" data-fx-reveal data-src=\"/data/namuna-raqam.json\" data-method=\"GET\" style=\"max-inline-size:22rem\"><button class=\"fx-btn\" type=\"button\" data-variant=\"primary\" data-size=\"sm\" data-reveal-btn><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-phone\"/></svg>Raqamni köriş</button></div>",
+    "dont": [
+      "Raqamlarni terib olişdan himoyani fx-reveal'ga topşirmang — u faqat körinish qatlami: serverda tezlik çegarasi (IP / sessiya / dökon böyiça), bot tekşiruvi va lid hisobi bölişi şart.",
+      "Raqamni HTML'ga yaşirib qöymang (data-tel, hidden) — sahifa manbasidan ölib ketiladi; faqat data-src.",
+      "Boşqa domendagi manzilni data-src qilmang — xulq rad etadi.",
+      "Lid hisobini GET bilan qilmang — brauzer va proksi keşlaydi; standart POST."
+    ],
+    "a11y": "Tugma — oddiy <button>; yuklanişda aria-busy va disabled. Oçilganda fokus raqam havolasiga ötadi. Xato — role=\"alert\" matn, tugma qayta faol.",
+    "qisqa": "Tugma bosilganda sotuvçining telefon raqamini qönğiroq havolasi bilan körsatadi.",
+    "category": "action",
+    "layer": "molecule",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Marketplace: taklif qatori, mahsulot va dökon sahifasidagi sotuvçi raqami.",
+      "E'lonlar taxtasi: e'lon beruvçining telefoni."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Kompaniyaning öz ommaviy raqami (sayt sarlavhasi, footer)",
+        "use": "link"
+      },
+      {
+        "text": "Matnni nusxalaş",
+        "use": "copy"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-reveal",
+        "required": true
+      },
+      {
+        "part": "button",
+        "selector": "[data-reveal-btn]",
+        "required": true
+      },
+      {
+        "part": "phone",
+        "selector": ".fx-reveal__tel"
+      },
+      {
+        "part": "telegram",
+        "selector": ".fx-reveal__tg"
+      },
+      {
+        "part": "error",
+        "selector": ".fx-reveal__err"
+      }
+    ],
+    "options": {},
+    "states": [
+      {
+        "name": "loading",
+        "trigger": "attribute",
+        "selector": ".fx-reveal[data-state=\"loading\"]"
+      },
+      {
+        "name": "open",
+        "trigger": "attribute",
+        "selector": ".fx-reveal[data-state=\"open\"]"
+      }
+    ],
+    "accessibility": {
+      "role": "group",
+      "keyboard": [
+        {
+          "keys": "Enter / Space",
+          "action": "Raqamni serverdan oladi va körsatadi"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-duration-pulse",
+      "--fx-font-size-xs",
+      "--fx-space-2",
+      "--fx-text-error"
+    ],
+    "since": "0.117.0",
+    "updated": "0.117.0",
+    "changes": [
+      {
+        "version": "0.117.0",
+        "date": "2026-10-31",
+        "items": [
+          {
+            "type": "new",
+            "text": "fx-reveal — sotuvçi raqami sahifaga yozilmaydi, «Raqamni köriş» bosilganda serverdan olinadi (har bosiş — lid; spam yiğuvçilar raqamni ölib ketolmaydi). Yuklaniş holati, tugma örnida raqam (qöngiroq havolasi) va Telegram, xato — qayta uriniş. Faqat öz origin, standart POST, 10 soniya; hodisalar fx-reveal-request (CSRF sarlavhasi qöşiş yoki bekor qiliş) va fx-reveal-open."
+          }
+        ]
+      }
+    ]
+  }
+}

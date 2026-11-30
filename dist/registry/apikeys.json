@@ -1,0 +1,205 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "apikeys",
+  "type": "registry:style",
+  "title": "API kalitlari",
+  "description": "API kalitlari boşqaruvi (naqş): «Yangi kalit» dialogi (nom, muddat, ruxsat) → kalit BIR MARTA körsatiladi (nusxalaş tugmasi va ogohlantiriş bilan) → röyxatda faqat prefiks qoladi. Har kalit: ruxsat, yaratilgan sana, oxirgi işlatilgan vaqt, muddat (tugaşiga oz qolsa «!»), «Bekor qiliş» (fxConfirm bilan).",
+  "files": [
+    {
+      "path": "foxui/apikeys.css",
+      "type": "registry:file",
+      "target": "foxui/apikeys.css",
+      "content": "@layer fx.components {\n  \n  .fx-apikeys { display: grid; gap: var(--fx-space-4); color: var(--fx-text-primary); }\n  .fx-apikeys__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--fx-space-3); }\n  .fx-apikeys__title { margin: 0; font-size: var(--fx-font-size-lg); font-weight: var(--fx-font-weight-semibold); }\n  .fx-apikeys__text { margin: var(--fx-space-1) 0 0; color: var(--fx-text-secondary); font-size: var(--fx-font-size-sm); }\n  \n  .fx-apikeys__reveal { display: grid; gap: var(--fx-space-3); padding: var(--fx-space-4); border: var(--fx-border-width-default) solid var(--fx-fg-warning); border-radius: var(--fx-radius-surface); background: var(--fx-bg-warning-subtle); }\n  .fx-apikeys__reveal[hidden] { display: none; }\n  .fx-apikeys__reveal-title { margin: 0; font-weight: var(--fx-font-weight-semibold); }\n  .fx-apikeys__reveal-title:focus { outline: none; }\n  .fx-apikeys__warn { margin: 0; color: var(--fx-text-primary); font-size: var(--fx-font-size-sm); }\n  .fx-apikeys__warn::before { content: \"! \"; color: var(--fx-fg-warning); font-weight: var(--fx-font-weight-semibold); }\n  .fx-apikeys__secret { display: flex; align-items: center; gap: var(--fx-space-2); padding: var(--fx-space-2) var(--fx-space-2) var(--fx-space-2) var(--fx-space-3); border: var(--fx-border-width-default) solid var(--fx-border-color-default); border-radius: var(--fx-radius-control); background: var(--fx-bg-surface); }\n  .fx-apikeys__key { flex: 1; min-inline-size: 0; overflow-wrap: anywhere; font-family: var(--fx-font-family-mono); font-size-adjust: var(--fx-font-adjust-mono); font-size: var(--fx-font-size-sm); user-select: all; }\n  .fx-apikeys__reveal-actions { display: flex; justify-content: flex-end; }\n  .fx-apikeys__prefix { font-family: var(--fx-font-family-mono); font-size-adjust: var(--fx-font-adjust-mono); font-size: var(--fx-font-size-xs); color: var(--fx-text-secondary); white-space: nowrap; }\n  .fx-apikeys__name { font-weight: var(--fx-font-weight-medium); }\n  .fx-apikeys__muted { color: var(--fx-text-tertiary); font-size: var(--fx-font-size-sm); white-space: nowrap; font-variant-numeric: tabular-nums; }\n  .fx-apikeys__row[data-state=\"expiring\"] .fx-apikeys__expires { color: var(--fx-text-primary); }\n  .fx-apikeys__row[data-state=\"expiring\"] .fx-apikeys__expires::before { content: \"! \"; color: var(--fx-fg-warning); font-weight: var(--fx-font-weight-semibold); }\n  .fx-apikeys__row[data-state=\"revoked\"] > td { color: var(--fx-text-tertiary); }\n  .fx-apikeys__row[data-state=\"revoked\"] .fx-apikeys__prefix { text-decoration: line-through; }\n  .fx-apikeys__row[data-state=\"new\"] { animation: fx-fade-in var(--fx-motion-base) var(--fx-ease-enter); }\n  .fx-apikeys__row[data-state=\"new\"] > td:first-child .fx-apikeys__name::after { content: \" · yangi\"; color: var(--fx-text-brand); font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-regular); }\n  .fx-apikeys__form { display: grid; gap: var(--fx-space-4); }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<section class=\"fx-apikeys\" data-fx-apikeys aria-labelledby=\"ak-t\">\n  <header class=\"fx-apikeys__head\">\n    <div><h2 class=\"fx-apikeys__title\" id=\"ak-t\">API kalitlari</h2><p class=\"fx-apikeys__text\">Saytingiz, bot yoki skriptlar CRM bilan şu kalitlar orqali işlaydi.</p></div>\n    <button class=\"fx-btn\" type=\"button\" data-variant=\"primary\" commandfor=\"ak-new\" command=\"show-modal\">Yangi kalit</button>\n  </header>\n  <div class=\"fx-apikeys__reveal\" hidden>\n    <p class=\"fx-apikeys__reveal-title\">Kalit yaratildi</p>\n    <p class=\"fx-apikeys__warn\">Kalitni hozir nusxalab, xavfsiz joyda saqlang — u boşqa körsatilmaydi.</p>\n    <div class=\"fx-apikeys__secret\"><code class=\"fx-apikeys__key\" id=\"ak-key\"></code><button class=\"fx-copy\" type=\"button\" data-fx-copy data-copy-target=\"#ak-key\" aria-label=\"Kalitni nusxalaş\"><svg data-fx-icon=\"copy\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V6a2 2 0 0 1 2-2h9\"/></svg><svg data-fx-icon=\"check\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"M5 12l5 5 9-10\"/></svg><span class=\"fx-copy__status\" role=\"status\"></span></button></div>\n    <div class=\"fx-apikeys__reveal-actions\"><button class=\"fx-btn\" type=\"button\" data-apikeys-done>Nusxaladim, yopiş</button></div>\n  </div>\n  <div class=\"fx-table-scroll\"><table class=\"fx-table fx-apikeys__table\">\n    <thead><tr><th scope=\"col\">Nomi</th><th scope=\"col\">Kalit</th><th scope=\"col\">Ruxsat</th><th scope=\"col\">Yaratilgan</th><th scope=\"col\">Oxirgi işlatilgan</th><th scope=\"col\">Muddati</th><th scope=\"col\"><span class=\"fx-sr-only\">Amallar</span></th></tr></thead>\n    <tbody>\n      <tr class=\"fx-apikeys__row\"><td><span class=\"fx-apikeys__name\">Sayt formasi → CRM</span></td><td><span class=\"fx-apikeys__prefix\">fx_live_7Qm2…</span></td><td>Faqat yoziş</td><td class=\"fx-apikeys__muted\">02.09.2026</td><td class=\"fx-apikeys__muted\">Bugun, 10:12</td><td class=\"fx-apikeys__muted fx-apikeys__expires\">02.09.2027</td><td><button class=\"fx-btn\" type=\"button\" data-variant=\"danger-ghost\" data-size=\"sm\" data-apikeys-revoke aria-label=\"«Sayt formasi → CRM» kalitini bekor qiliş\">Bekor qiliş</button></td></tr>\n      <tr class=\"fx-apikeys__row\" data-state=\"expiring\"><td><span class=\"fx-apikeys__name\">Telegram bot</span></td><td><span class=\"fx-apikeys__prefix\">fx_live_Hk9a…</span></td><td>Töliq</td><td class=\"fx-apikeys__muted\">14.07.2026</td><td class=\"fx-apikeys__muted\">Keça, 21:40</td><td class=\"fx-apikeys__muted fx-apikeys__expires\">21.10.2026 — 3 kun</td><td><button class=\"fx-btn\" type=\"button\" data-variant=\"danger-ghost\" data-size=\"sm\" data-apikeys-revoke aria-label=\"«Telegram bot» kalitini bekor qiliş\">Bekor qiliş</button></td></tr>\n      <tr class=\"fx-apikeys__row\" data-state=\"revoked\"><td><span class=\"fx-apikeys__name\">Eski eksport skripti</span></td><td><span class=\"fx-apikeys__prefix\">fx_live_b3Td…</span></td><td>Faqat öqiş</td><td class=\"fx-apikeys__muted\">11.01.2026</td><td class=\"fx-apikeys__muted\">28.03.2026</td><td class=\"fx-apikeys__muted fx-apikeys__expires\"><span class=\"fx-status\" data-tone=\"neutral\">Bekor qilingan</span></td><td><span class=\"fx-apikeys__muted\">—</span></td></tr>\n    </tbody>\n  </table></div>\n  <dialog class=\"fx-dialog\" id=\"ak-new\" aria-labelledby=\"ak-new-t\">\n    <form class=\"fx-apikeys__form\">\n      <h2 class=\"fx-dialog__title\" id=\"ak-new-t\">Yangi API kaliti</h2>\n      <label class=\"fx-field\"><span class=\"fx-label\" data-required>Nomi</span><input class=\"fx-input\" name=\"name\" required maxlength=\"60\" placeholder=\"Masalan, Sayt formasi\" autofocus></label>\n      <label class=\"fx-field\"><span class=\"fx-label\">Amal qiliş muddati</span><span class=\"fx-select-wrap\"><select class=\"fx-select\" name=\"expires\"><option value=\"30\">30 kun</option><option value=\"90\" selected>90 kun</option><option value=\"365\">1 yil</option><option value=\"0\">Muddatsiz (tavsiya etilmaydi)</option></select></span></label>\n      <fieldset class=\"fx-fieldset\"><legend class=\"fx-legend\">Ruxsat</legend>\n        <label class=\"fx-check\" data-type=\"radio\"><input type=\"radio\" name=\"scope\" value=\"read\" checked><span class=\"fx-check__box\"></span>Faqat öqiş</label>\n        <label class=\"fx-check\" data-type=\"radio\"><input type=\"radio\" name=\"scope\" value=\"write\"><span class=\"fx-check__box\"></span>Faqat yoziş</label>\n        <label class=\"fx-check\" data-type=\"radio\"><input type=\"radio\" name=\"scope\" value=\"full\"><span class=\"fx-check__box\"></span>Töliq</label>\n      </fieldset>\n      <div class=\"fx-dialog__actions\"><button class=\"fx-btn\" type=\"button\" commandfor=\"ak-new\" command=\"close\">Bekor qiliş</button><button class=\"fx-btn\" type=\"submit\" data-variant=\"primary\">Yaratiş</button></div>\n    </form>\n  </dialog>\n</section>",
+    "dont": [
+      "Kalitni röyxatda töliq körsatmang — faqat yaratilgan zahoti bir marta, keyin prefiks.",
+      "«Muddatsiz»ni standart qilmang — 90 kun yoki 1 yil xavfsizroq.",
+      "Bekor qilişni tasdiqsiz bajarmang: qaysi integratsiya töxtaşini ayting."
+    ],
+    "a11y": "Kalit yaratilgaç fokus bir martalik panel sarlavhasiga ötadi; nusxalaş fx-copy (role=status bilan e'lon). «Nusxaladim, yopiş» kalitni DOMdan öçiradi va fokusni yangi qatordagi amalga beradi. Muddati yaqin — «!» + sana va qolgan kun söz bilan; bekor qilingan — çizilgan prefiks va «Bekor qilingan» holati.",
+    "qisqa": "API kalitlarini yaratiş, ularning muddati va ruxsatlarini köriş hamda bekor qiliş uçun.",
+    "category": "data",
+    "layer": "pattern",
+    "implementation": "css+js",
+    "whenToUse": [
+      "SaaS sozlamalarida dasturçilar uçun şaxsiy/jamoa kalitlari va tokenlar.",
+      "Webhook, bot, sayt formasi kabi integratsiyalarni ulaş."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Bitta matnni nusxalaş",
+        "use": "copy"
+      },
+      {
+        "text": "Parol yoki maxfiy maydon kiritiş",
+        "use": "input"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-apikeys",
+        "required": true
+      },
+      {
+        "part": "head",
+        "selector": ".fx-apikeys__head"
+      },
+      {
+        "part": "title",
+        "selector": ".fx-apikeys__title"
+      },
+      {
+        "part": "text",
+        "selector": ".fx-apikeys__text"
+      },
+      {
+        "part": "reveal",
+        "selector": ".fx-apikeys__reveal",
+        "required": true
+      },
+      {
+        "part": "reveal-title",
+        "selector": ".fx-apikeys__reveal-title"
+      },
+      {
+        "part": "warn",
+        "selector": ".fx-apikeys__warn"
+      },
+      {
+        "part": "secret",
+        "selector": ".fx-apikeys__secret"
+      },
+      {
+        "part": "key",
+        "selector": ".fx-apikeys__key",
+        "required": true
+      },
+      {
+        "part": "reveal-actions",
+        "selector": ".fx-apikeys__reveal-actions"
+      },
+      {
+        "part": "row",
+        "selector": ".fx-apikeys__row"
+      },
+      {
+        "part": "name",
+        "selector": ".fx-apikeys__name"
+      },
+      {
+        "part": "prefix",
+        "selector": ".fx-apikeys__prefix"
+      },
+      {
+        "part": "muted",
+        "selector": ".fx-apikeys__muted"
+      },
+      {
+        "part": "expires",
+        "selector": ".fx-apikeys__expires"
+      },
+      {
+        "part": "form",
+        "selector": ".fx-apikeys__form",
+        "required": true
+      }
+    ],
+    "options": {
+      "state": {
+        "attr": "data-state",
+        "default": "—",
+        "selector": ".fx-apikeys__row",
+        "values": [
+          {
+            "value": "expiring",
+            "note": "Muddati tugaşiga oz qoldi"
+          },
+          {
+            "value": "revoked",
+            "note": "Bekor qilingan"
+          },
+          {
+            "value": "new",
+            "note": "Hozir yaratilgan (xulq qöyadi)"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "revealed",
+        "trigger": "attribute",
+        "selector": ".fx-apikeys__reveal:not([hidden])"
+      },
+      {
+        "name": "revoked",
+        "trigger": "attribute",
+        "selector": "[data-state=\"revoked\"]"
+      }
+    ],
+    "accessibility": {
+      "role": "region",
+      "keyboard": [
+        {
+          "keys": "Enter (dialogda)",
+          "action": "Kalitni yaratadi"
+        },
+        {
+          "keys": "Esc",
+          "action": "Dialogni yopadi"
+        },
+        {
+          "keys": "Tab",
+          "action": "Panel oçilganda: nusxalaş → yopiş tugmasi"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-surface",
+      "--fx-bg-warning-subtle",
+      "--fx-border-color-default",
+      "--fx-border-width-default",
+      "--fx-ease-enter",
+      "--fx-fg-warning",
+      "--fx-font-adjust-mono",
+      "--fx-font-family-mono",
+      "--fx-font-size-lg",
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-font-weight-medium",
+      "--fx-font-weight-regular",
+      "--fx-font-weight-semibold",
+      "--fx-motion-base",
+      "--fx-radius-control",
+      "--fx-radius-surface",
+      "--fx-space-1",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-text-brand",
+      "--fx-text-primary",
+      "--fx-text-secondary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.28.0",
+    "updated": "0.28.0",
+    "changes": [
+      {
+        "version": "0.28.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "new",
+            "text": "Naqş: API kalitlari — bir marta körsatiş, bekor qiliş"
+          }
+        ]
+      }
+    ]
+  }
+}

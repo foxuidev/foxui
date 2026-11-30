@@ -1,0 +1,20 @@
+@layer fx.components {
+  
+  .fx-barlist { display: grid; gap: var(--fx-space-2); margin: 0; padding: 0; list-style: none; }
+  .fx-barlist__item { --_c: var(--fx-viz-brand); --fx-barlist-value: 0%; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--fx-space-3); font-size: var(--fx-font-size-sm); }
+  .fx-barlist__item[data-role="ink"] { --_c: var(--fx-viz-ink); }
+  .fx-barlist__item[data-role="accent"] { --_c: var(--fx-viz-accent); }
+  .fx-barlist__item[data-role="risk"] { --_c: var(--fx-viz-risk); }
+  .fx-barlist__item[data-role="context"] { --_c: var(--fx-viz-context); }
+  .fx-barlist__bar { position: relative; display: flex; align-items: center; min-block-size: calc(var(--fx-control-h-sm) - var(--fx-space-1)); padding-inline: var(--fx-space-3); min-inline-size: 0; border-radius: var(--fx-radius-badge); isolation: isolate; }
+  .fx-barlist__bar::before { content: ""; position: absolute; inset-block: 0; inset-inline-start: 0; z-index: -1; inline-size: clamp(0%, var(--fx-barlist-value), 100%); border-radius: inherit; background: color-mix(in oklab, var(--_c) 22%, var(--fx-bg-surface)); transition: inline-size var(--fx-motion-slow) var(--fx-ease-standard); }
+  .fx-barlist__label { min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--fx-text-primary); text-decoration: none; }
+  a.fx-barlist__label:hover { text-decoration: underline; text-underline-offset: var(--fx-space-1); }
+  a.fx-barlist__label:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); border-radius: var(--fx-radius-badge); }
+  .fx-barlist__value { color: var(--fx-text-secondary); font-variant-numeric: tabular-nums; text-align: end; white-space: nowrap; }
+  
+  .fx-barlist[data-variant="track"] .fx-barlist__item { grid-template-columns: minmax(0, 1fr) auto; row-gap: var(--fx-space-1); }
+  .fx-barlist[data-variant="track"] .fx-barlist__bar { display: contents; }
+  .fx-barlist[data-variant="track"] .fx-barlist__bar::before { content: none; }
+  .fx-barlist[data-variant="track"] .fx-barlist__item::after { content: ""; grid-column: 1 / -1; grid-row: 2; block-size: var(--fx-space-1); border-radius: var(--fx-space-1); background: linear-gradient(var(--_c), var(--_c)) 0 0 / clamp(0%, var(--fx-barlist-value), 100%) 100% no-repeat, var(--fx-viz-track); }
+}

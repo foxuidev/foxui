@@ -1,0 +1,60 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "emoji",
+  "type": "registry:style",
+  "title": "Emoji (matn içida)",
+  "description": "Matn içidagi emoji belgilarini Noto 3D rasmga almaştiradi va faqat emojidan iborat xabarni belgilaydi. `data-fx-emoji` qöyilgan element (masalan, xabarlar röyxati) içida: `data-set=\"noto3d\"` bölsa har emoji `<img class=\"fx-emoji\" alt=\"😂\">` böladi — hamma qurilmada bir xil körinadi, copy qilganda belgi çiqadi; 1–3 emojidan iborat `fx-message` `data-emoji` oladi (katta köriniş, bir marta yengil sakraydi). Rasm ölçami şriftga boğliq va oldindan ma'lum — matn siljimaydi. Keyin qöşilgan xabarlar ham köriladi. Server tomonda — `foxui/emoji` (`faqatEmoji`, `emojiManzil`, `emojiRasm`). Rasmlar: `npx foxui emoji`.",
+  "files": [
+    {
+      "path": "foxui/emoji.css",
+      "type": "registry:file",
+      "target": "foxui/emoji.css",
+      "content": "@layer fx.components {\n  \n  .fx-emoji { display: inline-block; inline-size: 1.25em; block-size: 1.25em; margin-inline: 0.05em; vertical-align: -0.25em; object-fit: contain; }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div data-fx-emoji data-set=\"noto3d\">\n  <div class=\"fx-message\" data-variant=\"bubble\" data-dir=\"in\" data-group=\"single\">\n    <span class=\"fx-avatar\" data-color=\"coral\" role=\"img\" aria-label=\"Dilshod Rahmonov\">DR</span>\n    <div class=\"fx-message__body\">Logotip tayyor, juda yoqdi 🔥 Rahmat!</div>\n  </div>\n  <div class=\"fx-message\" data-variant=\"bubble\" data-dir=\"out\" data-group=\"single\">\n    <div class=\"fx-message__body\">👍</div>\n  </div>\n</div>",
+    "dont": [
+      "Tahrirlanadigan maydonga (textarea, contenteditable) qöymang — u yerda belgi matn bölib qoladi.",
+      "Emojini yolğiz ma'no taşuvçi qilmang — yonida söz bölsin.",
+      "Rasmlarni taşqi saytdan ulamang — töplam öz saytingizda turadi (`npx foxui emoji`)."
+    ],
+    "a11y": "Rasmda alt — emoji belgisining özi: ekran öquvçi uni emoji sifatida öqiydi, copy qilganda belgi çiqadi. Rasm yuklanmasa belgi qaytadi. «Sakraş» harakati prefers-reduced-motion'da öçadi.",
+    "qisqa": "Matndagi emojilarni rasmda körsatadi. Faqat emojidan iborat xabarni ajratib turadi.",
+    "category": "data",
+    "layer": "primitive",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Çat, izoh va lenta — emoji hamma qurilmada bir xil körinişi kerak bölganda.",
+      "Faqat emojidan iborat xabarni katta körsatiş."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Emoji tanlaş paneli",
+        "use": "emojipicker"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-emoji",
+        "required": true
+      }
+    ],
+    "options": {},
+    "states": [],
+    "accessibility": {
+      "role": "img",
+      "keyboard": [],
+      "aria": [
+        "img alt — emoji belgisi."
+      ]
+    },
+    "tokens": [],
+    "since": "0.1.0",
+    "updated": "0.1.0",
+    "changes": []
+  }
+}

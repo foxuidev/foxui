@@ -1,0 +1,53 @@
+@layer fx.components {
+  
+  .fx-knob {
+    --_s: calc(var(--fx-space-12) * 2);
+    --_ring: var(--fx-space-2);
+    --_p: 0;
+    --_a: 0deg;
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    inline-size: var(--_s);
+    block-size: var(--_s);
+    border-radius: var(--fx-radius-circle);
+    color: var(--fx-text-primary);
+    touch-action: none;
+    cursor: grab;
+    user-select: none;
+  }
+  .fx-knob[data-size="sm"] { --_s: calc(var(--fx-space-12) * 1.25); --_ring: var(--fx-space-1); }
+  .fx-knob[data-size="lg"] { --_s: calc(var(--fx-space-12) * 3); --_ring: var(--fx-space-3); }
+  .fx-knob:active { cursor: grabbing; }
+  .fx-knob:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); }
+  
+  .fx-knob__track {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: conic-gradient(from 225deg, var(--fx-bg-brand-solid) 0 calc(var(--_p) * 270deg), var(--fx-bg-muted) 0 270deg, transparent 0);
+    mask: radial-gradient(closest-side, transparent calc(100% - var(--_ring) - var(--fx-border-width-default)), black calc(100% - var(--_ring)));
+    pointer-events: none;
+  }
+  .fx-knob[data-type="angle"] .fx-knob__track { background: var(--fx-bg-muted); }
+  
+  .fx-knob__dial {
+    position: absolute;
+    inset: calc(var(--_ring) + var(--fx-space-1));
+    border-radius: inherit;
+    background: var(--fx-bg-surface);
+    box-shadow: var(--fx-shadow-sm);
+    rotate: var(--_a);
+    pointer-events: none;
+    transition: rotate var(--fx-motion-instant) var(--fx-ease-standard);
+  }
+  .fx-knob__dial::after { content: ""; position: absolute; inset-block-start: var(--fx-space-1); inset-inline-start: 50%; inline-size: var(--fx-border-width-focus); block-size: calc(var(--_s) / 6); translate: -50% 0; border-radius: var(--fx-radius-pill); background: var(--fx-bg-brand-solid); }
+  .fx-knob__value { position: relative; font-size: var(--fx-font-size-sm); font-weight: var(--fx-font-weight-semibold); font-variant-numeric: tabular-nums; pointer-events: none; }
+  .fx-knob[data-size="sm"] .fx-knob__value { font-size: var(--fx-font-size-xs); }
+  .fx-knob[data-size="lg"] .fx-knob__value { font-size: var(--fx-font-size-xl); }
+  .fx-knob[data-dragging] .fx-knob__dial { transition: none; }
+  .fx-knob[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; pointer-events: none; }
+  
+  .fx-knob-field { display: inline-grid; justify-items: center; gap: var(--fx-space-2); color: var(--fx-text-secondary); font-size: var(--fx-font-size-xs); }
+  @media (forced-colors: active) { .fx-knob__track { background: ButtonText; } .fx-knob__dial::after { background: Highlight; } }
+}

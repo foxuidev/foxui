@@ -1,0 +1,180 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "upsell",
+  "type": "registry:style",
+  "title": "Upsell va qulflangan funksiya",
+  "description": "Pullik funksiyani körsatiş va tarifni yangilaşga çaqiriş (naqş): «Pro» belgisi (qulf + söz), banner, foyda röyxatli karta (popover içida ham) va qulflangan köriniş — ostida xiralaşgan namuna, ustida qulf va taklif. Narx sömda, aniq foyda bilan.",
+  "files": [
+    {
+      "path": "foxui/upsell.css",
+      "type": "registry:file",
+      "target": "foxui/upsell.css",
+      "content": "@layer fx.components {\n  \n  .fx-upsell { display: grid; gap: var(--fx-space-3); color: var(--fx-text-primary); }\n  .fx-upsell__badge { display: inline-flex; align-items: center; gap: calc(var(--fx-space-1) / 2 * 3); padding: calc(var(--fx-space-1) / 2) var(--fx-space-2); border-radius: var(--fx-radius-tag); background: var(--fx-bg-brand-subtle); color: var(--fx-text-brand); font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-semibold); line-height: 1.3; white-space: nowrap; vertical-align: middle; justify-self: start; }\n  .fx-upsell__badge > svg, .fx-upsell__lock > svg { inline-size: var(--fx-size-icon-sm); block-size: var(--fx-size-icon-sm); }\n  .fx-upsell__title { margin: 0; font-size: var(--fx-font-size-md); font-weight: var(--fx-font-weight-semibold); }\n  .fx-upsell__text { margin: 0; color: var(--fx-text-secondary); font-size: var(--fx-font-size-sm); }\n  .fx-upsell__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--fx-space-2); }\n  .fx-upsell__price { color: var(--fx-text-secondary); font-size: var(--fx-font-size-xs); font-variant-numeric: tabular-nums; }\n  .fx-upsell__list { display: grid; gap: var(--fx-space-2); margin: 0; padding: 0; list-style: none; font-size: var(--fx-font-size-sm); }\n  .fx-upsell__list > li { display: flex; gap: var(--fx-space-2); }\n  .fx-upsell__list > li::before { content: \"✓\"; flex: none; color: var(--fx-text-brand); font-weight: var(--fx-font-weight-semibold); }\n  \n  .fx-upsell[data-variant=\"banner\"] { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--fx-space-3) var(--fx-space-4); padding: var(--fx-space-4); border: var(--fx-border-width-default) solid var(--fx-border-color-default); border-radius: var(--fx-radius-surface); background: linear-gradient(to right, var(--fx-bg-brand-subtle), var(--fx-bg-surface)); }\n  .fx-upsell[data-variant=\"banner\"] .fx-upsell__body { display: grid; gap: var(--fx-space-1); min-inline-size: 0; }\n  .fx-upsell__lock { display: grid; place-items: center; inline-size: var(--fx-control-h-md); block-size: var(--fx-control-h-md); border-radius: var(--fx-radius-control); background: var(--fx-bg-brand-solid); color: var(--fx-text-on-brand); }\n  \n  .fx-upsell[data-variant=\"card\"] { gap: var(--fx-space-4); max-inline-size: var(--fx-popover-width); padding: var(--fx-space-5); border: var(--fx-border-width-default) solid var(--fx-border-color-surface); border-radius: var(--fx-radius-surface); background: var(--fx-bg-surface); }\n  .fx-popover > .fx-upsell[data-variant=\"card\"] { padding: 0; border: 0; background: none; }\n  \n  .fx-upsell[data-variant=\"locked\"] { display: grid; gap: 0; overflow: hidden; border: var(--fx-border-width-default) solid var(--fx-border-color-default); border-radius: var(--fx-radius-surface); }\n  .fx-upsell[data-variant=\"locked\"] > * { grid-area: 1 / 1; }\n  .fx-upsell__preview { filter: blur(calc(var(--fx-space-1) * 0.75)) grayscale(0.4); opacity: 0.55; pointer-events: none; user-select: none; }\n  .fx-upsell__overlay { display: grid; place-content: center; justify-items: center; gap: var(--fx-space-3); padding: var(--fx-space-6); background: color-mix(in oklab, var(--fx-bg-surface) 55%, transparent); text-align: center; }\n  .fx-upsell__overlay .fx-upsell__text { max-inline-size: 36ch; }\n  .fx-upsell[data-variant=\"locked\"] .fx-upsell__lock { inline-size: var(--fx-control-h-lg); block-size: var(--fx-control-h-lg); border-radius: var(--fx-radius-circle); }\n  \n  .fx-upsell__item { display: inline-flex; align-items: center; gap: var(--fx-space-2); }\n  .fx-upsell__item[aria-disabled=\"true\"] { color: var(--fx-text-secondary); }\n  @media (max-width: 599.98px) { .fx-upsell[data-variant=\"banner\"] { grid-template-columns: auto minmax(0, 1fr); } .fx-upsell[data-variant=\"banner\"] > .fx-upsell__actions { grid-column: 1 / -1; } }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div class=\"fx-upsell\" data-variant=\"banner\">\n  <span class=\"fx-upsell__lock\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><rect x=\"4.5\" y=\"9\" width=\"11\" height=\"8\" rx=\"1.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><path d=\"M7 9V6.5a3 3 0 0 1 6 0V9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\"/></svg></span>\n  <div class=\"fx-upsell__body\"><p class=\"fx-upsell__title\">SMS limiti 93 % işlatildi</p><p class=\"fx-upsell__text\">Biznes tarifida oyiga 10 000 SMS va Telegram bot orqali çeksiz xabar.</p></div>\n  <div class=\"fx-upsell__actions\"><a class=\"fx-btn\" data-variant=\"primary\" href=\"#\">Biznesga ötiş</a></div>\n</div>\n<p style=\"margin:0;display:flex;gap:var(--fx-space-3);align-items:center\">\n  <button class=\"fx-btn fx-upsell__item\" type=\"button\" popovertarget=\"up-pop\" aria-disabled=\"true\">Avtomatik eslatmalar <span class=\"fx-upsell__badge\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><rect x=\"4.5\" y=\"9\" width=\"11\" height=\"8\" rx=\"1.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><path d=\"M7 9V6.5a3 3 0 0 1 6 0V9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\"/></svg>Pro</span></button>\n</p>\n<div class=\"fx-popover\" popover id=\"up-pop\">\n  <div class=\"fx-upsell\" data-variant=\"card\">\n    <span class=\"fx-upsell__badge\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><rect x=\"4.5\" y=\"9\" width=\"11\" height=\"8\" rx=\"1.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><path d=\"M7 9V6.5a3 3 0 0 1 6 0V9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\"/></svg>Pro tarifida</span>\n    <p class=\"fx-upsell__title\">Mijozga eslatmalar özi ketsin</p>\n    <ul class=\"fx-upsell__list\"><li>Tölov kunidan 1 kun oldin SMS</li><li>Tuğilgan kun tabrigi Telegramda</li><li>Uçraşuvdan 2 soat oldin eslatma</li></ul>\n    <div class=\"fx-upsell__actions\"><a class=\"fx-btn\" data-variant=\"primary\" href=\"#\">Pro tarifiga ötiş</a><span class=\"fx-upsell__price\">oyiga 490 000 söm</span></div>\n  </div>\n</div>\n<section class=\"fx-upsell\" data-variant=\"locked\" aria-labelledby=\"up-l\">\n  <div class=\"fx-upsell__preview\" inert aria-hidden=\"true\">\n    <table class=\"fx-table\"><thead><tr><th>Menejer</th><th data-type=\"num\">Bitimlar</th><th data-type=\"num\">Tuşum</th><th data-type=\"num\">Konversiya</th></tr></thead>\n    <tbody><tr><td>Dilnoza R.</td><td data-type=\"num\">42</td><td data-type=\"num\">186 400 000 söm</td><td data-type=\"num\">31 %</td></tr><tr><td>Bobur T.</td><td data-type=\"num\">35</td><td data-type=\"num\">142 900 000 söm</td><td data-type=\"num\">27 %</td></tr><tr><td>Madina Y.</td><td data-type=\"num\">29</td><td data-type=\"num\">118 300 000 söm</td><td data-type=\"num\">24 %</td></tr></tbody></table>\n  </div>\n  <div class=\"fx-upsell__overlay\">\n    <span class=\"fx-upsell__lock\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><rect x=\"4.5\" y=\"9\" width=\"11\" height=\"8\" rx=\"1.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><path d=\"M7 9V6.5a3 3 0 0 1 6 0V9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\"/></svg></span>\n    <h3 class=\"fx-upsell__title\" id=\"up-l\">Menejerlar reytingi — Biznes tarifida</h3>\n    <p class=\"fx-upsell__text\">Kim qança bitim yopgani, tuşum va konversiya — har kuni yangilanadi.</p>\n    <div class=\"fx-upsell__actions\"><a class=\"fx-btn\" data-variant=\"primary\" href=\"#\">Tariflarni köriş</a><button class=\"fx-btn\" type=\"button\" data-variant=\"ghost\">14 kun bepul sinaş</button></div>\n  </div>\n</section>",
+    "dont": [
+      "Qulflangan funksiyani butunlay yaşirmang — foydalanuvçi nima olişini körsin (xiralaşgan namuna).",
+      "Har sahifada upsell banneri qöymang — faqat çegara yaqinlaşganda yoki qulflangan funksiya bosilganda.",
+      "Qulflangan tugmani disabled qilmang — aria-disabled bölsin va bosilganda taklif oçilsin (sababini biliş uçun)."
+    ],
+    "a11y": "Qulflangan band — aria-disabled=\"true\" (fokus oladi, bosilganda popover taklif oçiladi). «Pro» belgisi qulf şakli + söz (rang yolğiz emas). Xiralaşgan namuna inert va aria-hidden — Tab va ekran öquvçi unga tuşmaydi; taklif sarlavhasi bilan section nomlanadi.",
+    "qisqa": "Funksiya qaysi pullik tarifda oçilişini körsatadi va tarifni yangilaşga yöl beradi.",
+    "category": "feedback",
+    "layer": "pattern",
+    "implementation": "css",
+    "whenToUse": [
+      "Limitga yaqinlaşganda yuqori tarifni taklif qiliş.",
+      "Joriy tarifda yöq funksiya menyuda körinib turişi, bosilganda tuşuntiriş.",
+      "Hisobot/dashboard bölimini qulflab, namunasini körsatiş."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Tizim xabari, xato yoki ogohlantiriş",
+        "use": "alert"
+      },
+      {
+        "text": "Tariflarni yonma-yon soliştiriş",
+        "use": "card"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-upsell",
+        "required": true
+      },
+      {
+        "part": "badge",
+        "selector": ".fx-upsell__badge"
+      },
+      {
+        "part": "lock",
+        "selector": ".fx-upsell__lock"
+      },
+      {
+        "part": "body",
+        "selector": ".fx-upsell__body"
+      },
+      {
+        "part": "title",
+        "selector": ".fx-upsell__title"
+      },
+      {
+        "part": "text",
+        "selector": ".fx-upsell__text"
+      },
+      {
+        "part": "list",
+        "selector": ".fx-upsell__list"
+      },
+      {
+        "part": "actions",
+        "selector": ".fx-upsell__actions"
+      },
+      {
+        "part": "price",
+        "selector": ".fx-upsell__price"
+      },
+      {
+        "part": "preview",
+        "selector": ".fx-upsell__preview"
+      },
+      {
+        "part": "overlay",
+        "selector": ".fx-upsell__overlay"
+      },
+      {
+        "part": "item",
+        "selector": ".fx-upsell__item"
+      }
+    ],
+    "options": {
+      "variant": {
+        "attr": "data-variant",
+        "default": "—",
+        "values": [
+          {
+            "value": "banner",
+            "note": "Gorizontal taklif"
+          },
+          {
+            "value": "card",
+            "note": "Foyda röyxati, popover içida ham"
+          },
+          {
+            "value": "locked",
+            "note": "Xiralaşgan namuna + qulf"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "locked-item",
+        "trigger": "attribute",
+        "selector": "[aria-disabled=\"true\"]"
+      }
+    ],
+    "accessibility": {
+      "role": "region",
+      "keyboard": [
+        {
+          "keys": "Enter / Space (qulflangan bandda)",
+          "action": "Taklif popoverini oçadi"
+        },
+        {
+          "keys": "Esc",
+          "action": "Popoverni yopadi"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-brand-solid",
+      "--fx-bg-brand-subtle",
+      "--fx-bg-surface",
+      "--fx-border-color-default",
+      "--fx-border-color-surface",
+      "--fx-border-width-default",
+      "--fx-control-h-lg",
+      "--fx-control-h-md",
+      "--fx-font-size-md",
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-font-weight-semibold",
+      "--fx-popover-width",
+      "--fx-radius-circle",
+      "--fx-radius-control",
+      "--fx-radius-surface",
+      "--fx-radius-tag",
+      "--fx-size-icon-sm",
+      "--fx-space-1",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-space-5",
+      "--fx-space-6",
+      "--fx-text-brand",
+      "--fx-text-on-brand",
+      "--fx-text-primary",
+      "--fx-text-secondary"
+    ],
+    "since": "0.28.0",
+    "updated": "0.28.0",
+    "changes": [
+      {
+        "version": "0.28.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "new",
+            "text": "Naqş: upsell banner, karta va qulflangan köriniş"
+          }
+        ]
+      }
+    ]
+  }
+}

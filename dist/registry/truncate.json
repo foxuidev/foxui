@@ -1,0 +1,131 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "truncate",
+  "type": "registry:style",
+  "title": "Qisqartiriş",
+  "description": "Matn 1–4 qatordan keyin «…» bilan kesiladi. Kesilgan bölsa «Köproq» tugmasi çiqadi (aria-expanded); bir qatorli holatda töliq matn title'da. Fayl yöli uçun örtadan kesiş.",
+  "files": [
+    {
+      "path": "foxui/truncate.css",
+      "type": "registry:file",
+      "target": "foxui/truncate.css",
+      "content": "@layer fx.components {\n  \n  .fx-truncate { display: grid; gap: var(--fx-space-1); justify-items: start; min-inline-size: 0; }\n  .fx-truncate__text { --_n: 1; min-inline-size: 0; max-inline-size: 100%; margin: 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--_n); line-clamp: var(--_n); overflow: hidden; overflow-wrap: anywhere; }\n  .fx-truncate[data-lines=\"2\"] > .fx-truncate__text { --_n: 2; }\n  .fx-truncate[data-lines=\"3\"] > .fx-truncate__text { --_n: 3; }\n  .fx-truncate[data-lines=\"4\"] > .fx-truncate__text { --_n: 4; }\n  .fx-truncate[data-expanded] > .fx-truncate__text { display: block; -webkit-line-clamp: unset; line-clamp: unset; }\n  .fx-truncate__toggle { position: relative; padding: 0; border: 0; background: none; color: var(--fx-text-brand); font: inherit; font-size: var(--fx-font-size-sm); cursor: pointer; border-radius: var(--fx-radius-badge); }\n  \n  .fx-truncate__toggle::before { content: \"\"; position: absolute; inset: calc(var(--fx-space-1) * -1) calc(var(--fx-space-2) * -1); }\n  .fx-truncate__toggle:hover { text-decoration: underline; }\n  .fx-truncate__toggle:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-default); }\n  .fx-truncate:not([data-overflow]) > .fx-truncate__toggle { display: none; }\n  \n  .fx-truncate[data-mode=\"middle\"] { display: flex; justify-items: normal; align-items: baseline; gap: 0; max-inline-size: 100%; }\n  .fx-truncate__start { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-inline-size: 0; }\n  .fx-truncate__end { flex: none; white-space: nowrap; }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div class=\"fx-truncate\" data-fx-truncate data-lines=\"2\" style=\"max-inline-size:20rem\">\n  <p class=\"fx-truncate__text\">Mijoz yangi tarif haqida söradi: yillik obuna narxi, qurilmalar soni va yangilanişlar qanday işlaşi. Javobni ertaga ertalab yuboriş kerak.</p>\n  <button class=\"fx-truncate__toggle\" type=\"button\" aria-expanded=\"false\">Köproq</button>\n</div>\n<div class=\"fx-truncate\" data-fx-truncate data-mode=\"middle\" style=\"max-inline-size:14rem\"><span class=\"fx-truncate__start\">loyiha/hujjatlar/şartnomalar/2026/oktabr/</span><span class=\"fx-truncate__end\">shartnoma.pdf</span></div>",
+    "dont": [
+      "Muhim ma'lumotni (narx, sana) kesmang.",
+      "Tugmasiz kesişda töliq matn boşqa joyda ham bölsin (title sensorli ekranda işlamaydi)."
+    ],
+    "a11y": "«Köproq» tugmasi aria-expanded. Tugmasiz variantda xulq title qöyadi (siçqonça uçun); kritik matnda tugmali variantni tanlang.",
+    "qisqa": "Joyga siğmagan matnni qisqartiradi. Qolgan qismini «Köproq» orqali öqiş mumkin.",
+    "category": "display",
+    "layer": "primitive",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Uzun izoh, mijoz xabari, fayl yöli kartada yoki jadvalda."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Bir neçta bölimni yiğiş",
+        "use": "accordion"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-truncate",
+        "required": true
+      },
+      {
+        "part": "text",
+        "selector": ".fx-truncate__text"
+      },
+      {
+        "part": "toggle",
+        "selector": ".fx-truncate__toggle"
+      },
+      {
+        "part": "start",
+        "selector": ".fx-truncate__start"
+      },
+      {
+        "part": "end",
+        "selector": ".fx-truncate__end"
+      }
+    ],
+    "options": {
+      "lines": {
+        "attr": "data-lines",
+        "default": "1",
+        "values": [
+          {
+            "value": "2"
+          },
+          {
+            "value": "3"
+          },
+          {
+            "value": "4"
+          }
+        ]
+      },
+      "mode": {
+        "attr": "data-mode",
+        "default": "lines",
+        "values": [
+          {
+            "value": "middle"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "expanded",
+        "trigger": "attribute",
+        "selector": "[data-expanded]"
+      },
+      {
+        "name": "overflow",
+        "trigger": "attribute",
+        "selector": "[data-overflow]"
+      }
+    ],
+    "accessibility": {
+      "keyboard": [
+        {
+          "keys": "Enter, Space",
+          "action": "Matnni oçadi / yiğadi"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-border-color-focus",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-font-size-sm",
+      "--fx-radius-badge",
+      "--fx-space-1",
+      "--fx-space-2",
+      "--fx-text-brand"
+    ],
+    "since": "0.22.0",
+    "updated": "0.22.0",
+    "changes": [
+      {
+        "version": "0.22.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Qisqartiriş: n qator, «Köproq», fayl yölini örtadan kesiş"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,188 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "terminal",
+  "type": "registry:style",
+  "title": "Terminal oynasi",
+  "description": "CLI va npm buyruqlarini «jonli» körsatiş oynasi (4.74): sarlavha qatori (uçta nuqta, fayl yoki papka nomi, ixtiyoriy nusxalaş tugmasi) va qatorlar — buyruq (cmd, oldida $), natija (out), muvaffaqiyat (ok, ✓), xato (err, ✕), ma'lumot (info). Körinişga kirganda buyruqlar harfma-harf yoziladi, natijalar ketma-ket çiqadi, oxirida kursor miltillaydi. Matn DOM'da doim töliq: nusxalaş va ekran öquvçi buzilmaydi. Harakat kamaytirilsa — hammasi darhol körinadi.",
+  "files": [
+    {
+      "path": "foxui/terminal.css",
+      "type": "registry:file",
+      "target": "foxui/terminal.css",
+      "content": "@layer fx.components {\n  \n  .fx-terminal {\n    --_bg: color-mix(in oklab, var(--fx-color-neutral-950) 96%, var(--fx-bg-brand-solid));\n    --_fg: var(--fx-color-neutral-100);\n    --_dim: var(--fx-color-neutral-400);\n    display: grid;\n    overflow: hidden;\n    border: var(--fx-border-width-default) solid color-mix(in oklab, var(--fx-color-neutral-100) 12%, transparent);\n    border-radius: var(--fx-radius-surface);\n    background: var(--_bg);\n    color: var(--_fg);\n    box-shadow: var(--fx-shadow-lg);\n    color-scheme: dark;\n  }\n  .fx-terminal__bar {\n    display: flex;\n    align-items: center;\n    gap: var(--fx-space-2);\n    padding: var(--fx-space-3) var(--fx-space-4);\n    border-block-end: var(--fx-border-width-default) solid color-mix(in oklab, var(--fx-color-neutral-100) 8%, transparent);\n  }\n  .fx-terminal__dots { display: flex; gap: calc(var(--fx-space-1) * 1.5); }\n  .fx-terminal__dots > i { inline-size: var(--fx-size-status-dot); block-size: var(--fx-size-status-dot); border-radius: var(--fx-radius-circle); background: color-mix(in oklab, var(--fx-color-neutral-100) 22%, transparent); }\n  .fx-terminal[data-dots=\"color\"] .fx-terminal__dots > i:nth-child(1) { background: var(--fx-color-pastel-coral); }\n  .fx-terminal[data-dots=\"color\"] .fx-terminal__dots > i:nth-child(2) { background: var(--fx-color-pastel-yellow); }\n  .fx-terminal[data-dots=\"color\"] .fx-terminal__dots > i:nth-child(3) { background: var(--fx-color-pastel-green); }\n  .fx-terminal__title { flex: 1; margin: 0; color: var(--_dim); font-size: var(--fx-font-size-xs); text-align: center; }\n  .fx-terminal__body {\n    display: grid;\n    align-content: start;\n    gap: calc(var(--fx-space-1) * 1.5);\n    margin: 0;\n    padding: var(--fx-space-4) var(--fx-space-5) var(--fx-space-5);\n    overflow-x: auto;\n    font-family: var(--fx-font-family-mono);\n    font-size-adjust: var(--fx-font-adjust-mono);\n    font-size: var(--fx-font-size-sm);\n    line-height: 1.6;\n  }\n  .fx-terminal__line { display: block; min-inline-size: max-content; white-space: pre; }\n  .fx-terminal__line[data-kind=\"cmd\"]::before { content: \"$ \"; color: var(--fx-color-pastel-green); }\n  .fx-terminal__line[data-kind=\"out\"] { color: var(--_dim); }\n  .fx-terminal__line[data-kind=\"ok\"] { color: var(--fx-color-pastel-green); }\n  .fx-terminal__line[data-kind=\"ok\"]::before { content: \"✓ \"; }\n  .fx-terminal__line[data-kind=\"err\"] { color: var(--fx-color-pastel-coral); }\n  .fx-terminal__line[data-kind=\"err\"]::before { content: \"✕ \"; }\n  .fx-terminal__line[data-kind=\"info\"] { color: var(--fx-color-pastel-blue); }\n  \n  .fx-terminal[data-armed]:not([data-in]) .fx-terminal__line { opacity: 0; }\n  .fx-terminal[data-in] .fx-terminal__line { animation: fx-terminal-show var(--fx-motion-fast) var(--fx-ease-enter) var(--_d, 0s) both; }\n  .fx-terminal[data-in] .fx-terminal__line[data-kind=\"cmd\"] { animation: fx-terminal-type var(--_t, 0s) steps(var(--_n, 1)) var(--_d, 0s) both; }\n  .fx-terminal__caret { display: inline-block; inline-size: 0.6em; block-size: 1.15em; vertical-align: text-bottom; margin-inline-start: calc(var(--fx-space-1) / 2); background: var(--_fg); opacity: 0.75; animation: fx-terminal-blink var(--fx-duration-pulse) steps(1) infinite; }\n  .fx-terminal__prompt { display: block; }\n  .fx-terminal__prompt::before { content: \"$ \"; color: var(--fx-color-pastel-green); }\n  .fx-terminal[data-armed]:not([data-done]) .fx-terminal__prompt { visibility: hidden; }\n  .fx-terminal[data-paused] .fx-terminal__caret { animation-play-state: paused; }\n  @keyframes fx-terminal-type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }\n  @keyframes fx-terminal-show { from { opacity: 0; translate: 0 var(--fx-motion-shift-sm); } }\n  @keyframes fx-terminal-blink { 50% { opacity: 0; } }\n  [data-fx-motion=\"none\"] .fx-terminal__caret { animation: none; }\n  @media (prefers-reduced-motion: reduce) { .fx-terminal__caret { animation: none; } }\n  @media (forced-colors: active) { .fx-terminal { border-color: CanvasText; } }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div class=\"fx-terminal\" data-fx-terminal data-fx-scheme=\"dark\" data-dots=\"color\" role=\"figure\" aria-label=\"FoxUI'ni örnatiş\">\n  <div class=\"fx-terminal__bar\">\n    <span class=\"fx-terminal__dots\" aria-hidden=\"true\"><i></i><i></i><i></i></span>\n    <p class=\"fx-terminal__title\">~/loyiha</p>\n    <button class=\"fx-btn\" data-variant=\"ghost\" data-size=\"xs\" type=\"button\" data-terminal=\"replay\">Qayta</button>\n  </div>\n  <pre class=\"fx-terminal__body\"><span class=\"fx-terminal__line\" data-kind=\"cmd\">npx foxui init</span><span class=\"fx-terminal__line\" data-kind=\"out\">Mavzu: amethyst · Uslub: Aylana · Shrift: Inter</span><span class=\"fx-terminal__line\" data-kind=\"ok\">foxui.css, foxui.js va AGENTS.md qoʻshildi</span><span class=\"fx-terminal__line\" data-kind=\"cmd\">npx foxui add pricing hero faq</span><span class=\"fx-terminal__line\" data-kind=\"out\">3 ta naqsh · 0 ta bogʻliqlik</span><span class=\"fx-terminal__line\" data-kind=\"ok\">Tayyor — npm run dev</span></pre>\n</div>",
+    "dont": [
+      "Uzun log yoki haqiqiy çiqişni bu oynaga tökmang — u namoyiş uçun (5–8 qator).",
+      "Kod faylini terminalda körsatmang — kod bloki.",
+      "Yoziş tezligini juda sekin qilmang — öquvçi kutmaydi (data-speed 30–60)."
+    ],
+    "a11y": "role=\"figure\" + aria-label — nima körsatilayotgani. Matn DOM'da töliq (animatsiya faqat clip-path) — ekran öquvçi va nusxalaş töliq matnni oladi. Belgilar (✓ ✕ $) CSS'da — ekran öquvçi ularni öqimaydi, holat söz bilan yozilsin. prefers-reduced-motion va data-fx-motion=\"none\"da animatsiya yöq; kursor ekrandan çiqsa töxtaydi.",
+    "qisqa": "Terminaldagi buyruq qanday yozilişi va natijasi qanday çiqişini ketma-ket namoyiş etadi.",
+    "category": "display",
+    "layer": "molecule",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Landing yoki hujjatda örnatiş qadamlarini «jonli» körsatiş.",
+      "CLI mahsulotining qanday işlaşini bitta oynada namoyiş qiliş."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Nusxalanadigan kod yoki buyruq",
+        "use": "code"
+      },
+      {
+        "text": "Bitta buyruqni sarlavhada yozdiriş",
+        "use": "textfx"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-terminal",
+        "required": true
+      },
+      {
+        "part": "bar",
+        "selector": ".fx-terminal__bar"
+      },
+      {
+        "part": "dots",
+        "selector": ".fx-terminal__dots"
+      },
+      {
+        "part": "title",
+        "selector": ".fx-terminal__title"
+      },
+      {
+        "part": "body",
+        "selector": ".fx-terminal__body",
+        "required": true
+      },
+      {
+        "part": "line",
+        "selector": ".fx-terminal__line",
+        "required": true
+      },
+      {
+        "part": "prompt (JS yaratadi)",
+        "selector": ".fx-terminal__prompt"
+      },
+      {
+        "part": "caret (JS yaratadi)",
+        "selector": ".fx-terminal__caret"
+      }
+    ],
+    "options": {
+      "kind": {
+        "attr": "data-kind",
+        "default": "out",
+        "selector": ".fx-terminal__line",
+        "values": [
+          {
+            "value": "cmd",
+            "note": "buyruq — yoziladi"
+          },
+          {
+            "value": "out",
+            "note": "natija"
+          },
+          {
+            "value": "ok",
+            "note": "✓ muvaffaqiyat"
+          },
+          {
+            "value": "err",
+            "note": "✕ xato"
+          },
+          {
+            "value": "info",
+            "note": "ma'lumot"
+          }
+        ]
+      },
+      "dots": {
+        "attr": "data-dots",
+        "default": "mono",
+        "values": [
+          {
+            "value": "color",
+            "note": "rangli nuqtalar"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "armed (JS tayyor)",
+        "trigger": "attribute",
+        "selector": "[data-armed]"
+      },
+      {
+        "name": "playing",
+        "trigger": "attribute",
+        "selector": "[data-in]"
+      },
+      {
+        "name": "done",
+        "trigger": "attribute",
+        "selector": "[data-done]"
+      }
+    ],
+    "accessibility": {
+      "role": "figure",
+      "keyboard": [
+        {
+          "keys": "Enter, Space",
+          "action": "«Qayta» tugmasi animatsiyani qayta ijro etadi"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-brand-solid",
+      "--fx-border-width-default",
+      "--fx-color-neutral-100",
+      "--fx-color-neutral-400",
+      "--fx-color-neutral-950",
+      "--fx-color-pastel-blue",
+      "--fx-color-pastel-coral",
+      "--fx-color-pastel-green",
+      "--fx-color-pastel-yellow",
+      "--fx-duration-pulse",
+      "--fx-ease-enter",
+      "--fx-font-adjust-mono",
+      "--fx-font-family-mono",
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-motion-fast",
+      "--fx-motion-shift-sm",
+      "--fx-radius-circle",
+      "--fx-radius-surface",
+      "--fx-shadow-lg",
+      "--fx-size-status-dot",
+      "--fx-space-1",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-space-5"
+    ],
+    "since": "0.28.0",
+    "updated": "0.28.0",
+    "changes": [
+      {
+        "version": "0.28.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "new",
+            "text": "Terminal oynasi: buyruqlar harfma-harf yoziladi, matn DOM'da töliq"
+          }
+        ]
+      }
+    ]
+  }
+}

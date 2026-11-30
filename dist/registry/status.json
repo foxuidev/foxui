@@ -1,0 +1,127 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "status",
+  "type": "registry:style",
+  "title": "Holat",
+  "description": "Holat belgisi: şakl + söz. Bajarildi — doira, ogohlantiriş — uçburçak, xato — romb, kutilmoqda — halqa, neytral — kvadrat. Kengaytma: data-pulse (“jonli” puls; pending — aylanadi), data-size=sm|lg.",
+  "files": [
+    {
+      "path": "foxui/status.css",
+      "type": "registry:file",
+      "target": "foxui/status.css",
+      "content": "@layer fx.components {\n  \n  .fx-status { display: inline-flex; align-items: center; gap: var(--fx-space-2); font-size: var(--fx-font-size-sm); color: var(--fx-text-primary); white-space: nowrap; }\n  .fx-status::before { content: \"\"; flex: none; inline-size: var(--fx-size-status-dot); block-size: var(--fx-size-status-dot); border-radius: var(--fx-radius-badge); background: var(--fx-text-tertiary); }\n  .fx-status[data-tone=\"success\"]::before { border-radius: var(--fx-radius-circle); background: var(--fx-fg-success); }\n  .fx-status[data-tone=\"warning\"]::before { clip-path: polygon(50% 0, 100% 100%, 0 100%); border-radius: 0; background: var(--fx-fg-warning); }\n  .fx-status[data-tone=\"error\"]::before { inline-size: calc(var(--fx-size-status-dot) * 0.85); block-size: calc(var(--fx-size-status-dot) * 0.85); rotate: 45deg; border-radius: 0; background: var(--fx-fg-error); }\n  .fx-status[data-tone=\"pending\"]::before { box-sizing: border-box; border-radius: var(--fx-radius-circle); background: transparent; border: var(--fx-border-width-focus) solid var(--fx-text-tertiary); }\n  .fx-status[data-tone=\"neutral\"] { color: var(--fx-text-secondary); }\n  \n  .fx-status[data-pulse]::before { animation: fx-pulse var(--fx-duration-pulse) var(--fx-ease-standard) infinite; }\n  .fx-status[data-tone=\"pending\"][data-pulse]::before { border-block-start-color: transparent; animation: fx-spin var(--fx-duration-spin) linear infinite; }\n  @media (prefers-reduced-motion: reduce) { .fx-status[data-pulse]::before { animation: none; } }\n  .fx-status[data-size=\"sm\"] { gap: var(--fx-space-1); font-size: var(--fx-font-size-xs); }\n  .fx-status[data-size=\"lg\"] { font-size: var(--fx-font-size-md); }\n  @media (forced-colors: active) { .fx-status::before { forced-color-adjust: none; background: CanvasText; } .fx-status[data-tone=\"pending\"]::before { background: transparent; border-color: CanvasText; } }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<span class=\"fx-status\" data-tone=\"success\">Tölangan</span>\n<span class=\"fx-status\" data-tone=\"warning\">Muddati yaqin</span>\n<span class=\"fx-status\" data-tone=\"error\">Muddati ötgan</span>\n<span class=\"fx-status\" data-tone=\"pending\">Kutilmoqda</span>\n<span class=\"fx-status\" data-tone=\"neutral\">Qoralama</span>\n<span class=\"fx-status\" data-tone=\"success\" data-pulse>Jonli efir</span> <span class=\"fx-status\" data-tone=\"pending\" data-pulse data-size=\"sm\">Sinxronlanmoqda</span>",
+    "dont": [
+      "Sözsiz faqat belgining özini qoldirmang."
+    ],
+    "a11y": "Holat söz bilan yoziladi — şakl va rang qöşimça.",
+    "qisqa": "Iş bajarilganini, kutilayotganini yoki xato bölganini belgi va söz bilan bildiradi.",
+    "category": "feedback",
+    "layer": "molecule",
+    "implementation": "css",
+    "whenToUse": [
+      "Jadval katagi, ziç röyxat — yozuv holatini körsatiş."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Alohida turgan yorliq",
+        "use": "badge"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-status",
+        "required": true
+      }
+    ],
+    "options": {
+      "tone": {
+        "attr": "data-tone",
+        "default": "neutral",
+        "values": [
+          {
+            "value": "success"
+          },
+          {
+            "value": "warning"
+          },
+          {
+            "value": "error"
+          },
+          {
+            "value": "pending"
+          },
+          {
+            "value": "neutral"
+          }
+        ]
+      },
+      "pulse": {
+        "attr": "data-pulse",
+        "default": null,
+        "values": [
+          {
+            "value": "true",
+            "selector": "[data-pulse]"
+          }
+        ]
+      },
+      "size": {
+        "attr": "data-size",
+        "default": null,
+        "values": [
+          {
+            "value": "sm"
+          },
+          {
+            "value": "lg"
+          }
+        ]
+      }
+    },
+    "states": [],
+    "accessibility": {
+      "keyboard": []
+    },
+    "tokens": [
+      "--fx-border-width-focus",
+      "--fx-duration-pulse",
+      "--fx-duration-spin",
+      "--fx-ease-standard",
+      "--fx-fg-error",
+      "--fx-fg-success",
+      "--fx-fg-warning",
+      "--fx-font-size-md",
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-radius-badge",
+      "--fx-radius-circle",
+      "--fx-size-status-dot",
+      "--fx-space-1",
+      "--fx-space-2",
+      "--fx-text-primary",
+      "--fx-text-secondary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.8.0",
+    "updated": "0.8.0",
+    "changes": [
+      {
+        "version": "0.8.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Holat — şakl + söz: doira, uçburçak, romb, halqa, kvadrat"
+          }
+        ]
+      }
+    ]
+  }
+}

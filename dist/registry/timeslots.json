@@ -1,0 +1,225 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "timeslots",
+  "type": "registry:style",
+  "title": "Vaqt slotlari",
+  "description": "Bron va uçraşuv uçun böş vaqtlar töri: har vaqt — tugmasimon radio, band vaqt — çizilgan va «band» deb yozilgan, oz qolgani — «1 joy». Kunning qismlari böyiça guruhlanadi (Ertalab · Tuşdan keyin). Kalendar bilan yonma-yon: çapda kun, öngda vaqt. JS kerak emas — native radio.",
+  "files": [
+    {
+      "path": "foxui/timeslots.css",
+      "type": "registry:file",
+      "target": "foxui/timeslots.css",
+      "content": "@layer fx.components {\n  \n  .fx-timeslots { --_cols: 4; --_h: var(--fx-control-h-md); display: grid; gap: var(--fx-space-4); min-inline-size: 0; margin: 0; padding: 0; border: 0; color: var(--fx-text-primary); }\n  .fx-timeslots[data-columns=\"3\"] { --_cols: 3; }\n  .fx-timeslots[data-columns=\"6\"] { --_cols: 6; }\n  .fx-timeslots[data-size=\"sm\"] { --_h: var(--fx-control-h-sm); }\n  .fx-timeslots__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--fx-space-1) var(--fx-space-3); }\n  .fx-timeslots__title { float: left; padding: 0; font-size: var(--fx-font-size-md); font-weight: var(--fx-font-weight-semibold); }\n  .fx-timeslots__title + * { clear: left; }\n  .fx-timeslots__meta { color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); }\n  .fx-timeslots__group { display: grid; gap: var(--fx-space-2); }\n  .fx-timeslots__label { color: var(--fx-text-secondary); font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-medium); }\n  .fx-timeslots__grid { display: grid; grid-template-columns: repeat(var(--_cols), minmax(0, 1fr)); gap: var(--fx-space-2); }\n  .fx-timeslots[data-layout=\"list\"] .fx-timeslots__grid { grid-template-columns: minmax(0, 1fr); max-block-size: calc(var(--_h) * 7 + var(--fx-space-2) * 6); overflow-y: auto; padding-inline-end: var(--fx-space-1); }\n  .fx-timeslots__slot {\n    position: relative;\n    display: grid;\n    place-content: center;\n    justify-items: center;\n    min-block-size: var(--_h);\n    box-sizing: border-box;\n    padding-inline: var(--fx-space-2);\n    border: var(--fx-border-width-default) solid var(--fx-border-color-strong);\n    border-radius: calc(var(--fx-knob-pill) * var(--_h) / 2 + (1 - var(--fx-knob-pill)) * var(--fx-radius-control));\n    background: var(--fx-bg-surface);\n    color: var(--fx-text-primary);\n    font-size: var(--fx-font-size-sm);\n    font-weight: var(--fx-font-weight-medium);\n    font-variant-numeric: tabular-nums;\n    line-height: 1.15;\n    cursor: pointer;\n    transition: background-color var(--fx-motion-fast) var(--fx-ease-standard), border-color var(--fx-motion-fast) var(--fx-ease-standard), color var(--fx-motion-fast) var(--fx-ease-standard), scale var(--fx-motion-instant) var(--fx-ease-standard);\n  }\n  .fx-timeslots__slot > input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: inherit; }\n  .fx-timeslots__slot:hover:not(:has(:disabled, :checked)) { border-color: var(--fx-border-color-focus); background: var(--fx-bg-brand-subtle); }\n  .fx-timeslots__slot:active:not(:has(:disabled)) { scale: var(--fx-motion-press); }\n  .fx-timeslots__slot:has(:focus-visible) { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); }\n  .fx-timeslots__slot:has(:checked) { border-color: var(--fx-bg-brand-solid); background: var(--fx-bg-brand-solid); color: var(--fx-text-on-brand); }\n  .fx-timeslots__slot:has(:checked) > span:first-of-type::before { content: \"✓ \"; }\n  .fx-timeslots__slot:has(:disabled) { border-style: dashed; border-color: var(--fx-border-color-default); background: transparent; color: var(--fx-text-disabled); cursor: not-allowed; }\n  .fx-timeslots__slot:has(:disabled) > span:first-of-type { text-decoration: line-through; }\n  .fx-timeslots__note { font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-regular); color: var(--fx-text-tertiary); }\n  .fx-timeslots__slot:has(:checked) .fx-timeslots__note { color: inherit; }\n  .fx-timeslots__slot[data-few] .fx-timeslots__note { color: var(--fx-text-error); }\n  .fx-timeslots[data-layout=\"list\"] .fx-timeslots__slot { grid-auto-flow: column; justify-content: space-between; padding-inline: var(--fx-space-4); }\n  .fx-timeslots__empty { margin: 0; padding: var(--fx-space-6) var(--fx-space-4); border: var(--fx-border-width-default) dashed var(--fx-border-color-default); border-radius: var(--fx-radius-surface); color: var(--fx-text-tertiary); font-size: var(--fx-font-size-sm); text-align: center; }\n  .fx-timeslots__foot { display: flex; align-items: center; justify-content: space-between; gap: var(--fx-space-3); padding-block-start: var(--fx-space-3); border-block-start: var(--fx-border-width-default) solid var(--fx-border-color-default); color: var(--fx-text-secondary); font-size: var(--fx-font-size-sm); }\n  @media (max-width: 599.98px) { .fx-timeslots:not([data-layout=\"list\"]) { --_cols: 3; } }\n  @media (forced-colors: active) { .fx-timeslots__slot:has(:checked) { outline: var(--fx-border-width-focus) solid Highlight; } }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div style=\"display:flex;flex-wrap:wrap;gap:var(--fx-space-8);align-items:start\">\n<div class=\"fx-calendar\" data-fx-calendar data-value=\"2026-10-23\" data-min=\"2026-10-19\" data-off-days=\"7\" aria-label=\"Uçraşuv kuni\"></div>\n<fieldset class=\"fx-timeslots\" data-columns=\"3\" style=\"inline-size:min(100%,22rem)\">\n  <legend class=\"fx-timeslots__title\">23-oktabr, juma</legend>\n  <div class=\"fx-timeslots__head\"><span class=\"fx-timeslots__meta\">Toşkent vaqti (UTC+5) · 30 daqiqa</span></div>\n  <div class=\"fx-timeslots__group\" role=\"group\" aria-labelledby=\"ts-am\"><span class=\"fx-timeslots__label\" id=\"ts-am\">Ertalab</span><div class=\"fx-timeslots__grid\"><label class=\"fx-timeslots__slot\"><input type=\"radio\" name=\"vaqt\" value=\"09:00\"><span>09:00</span></label><label class=\"fx-timeslots__slot\"><input type=\"radio\" name=\"vaqt\" value=\"09:30\" disabled><span>09:30</span><span class=\"fx-timeslots__note\">band</span></label><label class=\"fx-timeslots__slot\"><input type=\"radio\" name=\"vaqt\" value=\"10:00\"><span>10:00</span></label><label class=\"fx-timeslots__slot\" data-few><input type=\"radio\" name=\"vaqt\" value=\"10:30\"><span>10:30</span><span class=\"fx-timeslots__note\">1 joy</span></label><label class=\"fx-timeslots__slot\"><input type=\"radio\" name=\"vaqt\" value=\"11:00\" disabled><span>11:00</span><span class=\"fx-timeslots__note\">band</span></label><label class=\"fx-timeslots__slot\"><input type=\"radio\" name=\"vaqt\" value=\"11:30\"><span>11:30</span></label></div></div>\n  <div class=\"fx-timeslots__group\" role=\"group\" aria-labelledby=\"ts-pm\"><span class=\"fx-timeslots__label\" id=\"ts-pm\">Tuşdan keyin</span><div class=\"fx-timeslots__grid\"><label class=\"fx-timeslots__slot\"><input type=\"radio\" name=\"vaqt\" value=\"14:00\" checked><span>14:00</span></label><label class=\"fx-timeslots__slot\"><input type=\"radio\" name=\"vaqt\" value=\"14:30\"><span>14:30</span></label><label class=\"fx-timeslots__slot\"><input type=\"radio\" name=\"vaqt\" value=\"15:00\" disabled><span>15:00</span><span class=\"fx-timeslots__note\">band</span></label><label class=\"fx-timeslots__slot\"><input type=\"radio\" name=\"vaqt\" value=\"15:30\"><span>15:30</span></label><label class=\"fx-timeslots__slot\"><input type=\"radio\" name=\"vaqt\" value=\"16:00\"><span>16:00</span></label><label class=\"fx-timeslots__slot\"><input type=\"radio\" name=\"vaqt\" value=\"16:30\"><span>16:30</span></label></div></div>\n  <div class=\"fx-timeslots__foot\"><span>Tanlandi: 14:00 – 14:30</span><button class=\"fx-btn\" data-variant=\"primary\" type=\"button\">Bron qiliş</button></div>\n</fieldset>\n</div>\n<fieldset class=\"fx-timeslots\" data-layout=\"list\" data-size=\"sm\" style=\"inline-size:min(100%,16rem)\">\n  <legend class=\"fx-timeslots__title\">Şanba, 24-oktabr</legend>\n  <div class=\"fx-timeslots__grid\"><label class=\"fx-timeslots__slot\"><input type=\"radio\" name=\"vaqt2\" value=\"10:00\"><span>10:00</span><span class=\"fx-timeslots__note\">45 daq</span></label><label class=\"fx-timeslots__slot\"><input type=\"radio\" name=\"vaqt2\" value=\"11:00\" disabled><span>11:00</span><span class=\"fx-timeslots__note\">band</span></label><label class=\"fx-timeslots__slot\"><input type=\"radio\" name=\"vaqt2\" value=\"12:00\"><span>12:00</span><span class=\"fx-timeslots__note\">45 daq</span></label></div>\n</fieldset>\n<fieldset class=\"fx-timeslots\" style=\"inline-size:min(100%,22rem)\"><legend class=\"fx-timeslots__title\">Yakşanba, 25-oktabr</legend><p class=\"fx-timeslots__empty\">Bu kunda böş vaqt yöq. Keyingi böş kun — duşanba, 26-oktabr.</p></fieldset>",
+    "dont": [
+      "Band vaqtni butunlay yaşirmang — çizilgan holda körsating, aks holda jadval «teşik» bölib körinadi.",
+      "Vaqtni 12 soatlik (AM/PM) formatda yozmang — Özbekistonda 24 soatlik.",
+      "Vaqt zonasini yozmasdan qoldirmang, ayniqsa onlayn uçraşuvda."
+    ],
+    "a11y": "Tör — fieldset + legend (kun nomi), har guruh role=group va aria-labelledby. Har slot native radio: Tab bilan guruhga kiriladi, strelkalar bilan yuriladi, band (disabled) slot ötkazib yuboriladi. Band holat «band» sözi bilan, tanlangan — ✓ bilan (rang yolğiz emas).",
+    "qisqa": "Bron yoki uçraşuv uçun böş vaqtni tanlaşga yordam beradi va band soatlarni ajratadi.",
+    "category": "selection",
+    "layer": "molecule",
+    "implementation": "css",
+    "whenToUse": [
+      "Uçraşuv, konsultatsiya, xizmatga yoziliş: kun tanlangandan keyin böş vaqtni tanlaş.",
+      "Öqituvçi yoki usta jadvalidagi böş oynalarni körsatiş."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Istalgan vaqtni erkin kiritiş (masalan, eslatma vaqti)",
+        "use": "timefield"
+      },
+      {
+        "text": "Butun hafta jadvalini tahrirlaş",
+        "use": "schedule"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-timeslots",
+        "required": true
+      },
+      {
+        "part": "title",
+        "selector": ".fx-timeslots__title"
+      },
+      {
+        "part": "head",
+        "selector": ".fx-timeslots__head"
+      },
+      {
+        "part": "meta",
+        "selector": ".fx-timeslots__meta"
+      },
+      {
+        "part": "group",
+        "selector": ".fx-timeslots__group"
+      },
+      {
+        "part": "label",
+        "selector": ".fx-timeslots__label"
+      },
+      {
+        "part": "grid",
+        "selector": ".fx-timeslots__grid",
+        "required": true
+      },
+      {
+        "part": "slot",
+        "selector": ".fx-timeslots__slot",
+        "required": true
+      },
+      {
+        "part": "note",
+        "selector": ".fx-timeslots__note"
+      },
+      {
+        "part": "empty",
+        "selector": ".fx-timeslots__empty"
+      },
+      {
+        "part": "foot",
+        "selector": ".fx-timeslots__foot"
+      }
+    ],
+    "options": {
+      "columns": {
+        "attr": "data-columns",
+        "default": "4",
+        "values": [
+          {
+            "value": "3"
+          },
+          {
+            "value": "4"
+          },
+          {
+            "value": "6"
+          }
+        ]
+      },
+      "layout": {
+        "attr": "data-layout",
+        "default": "grid",
+        "values": [
+          {
+            "value": "grid"
+          },
+          {
+            "value": "list",
+            "note": "Tor yon panel uçun ustun röyxat (aylantiriladi)"
+          }
+        ]
+      },
+      "size": {
+        "attr": "data-size",
+        "default": "md",
+        "values": [
+          {
+            "value": "sm"
+          },
+          {
+            "value": "md"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "checked",
+        "trigger": "interaction",
+        "selector": ":has(:checked)"
+      },
+      {
+        "name": "busy",
+        "trigger": "attribute",
+        "selector": ":has(:disabled)"
+      },
+      {
+        "name": "few",
+        "trigger": "attribute",
+        "selector": "[data-few]"
+      },
+      {
+        "name": "focus",
+        "trigger": "interaction",
+        "selector": ":has(:focus-visible)"
+      }
+    ],
+    "accessibility": {
+      "apg": "radio",
+      "role": "radiogroup",
+      "keyboard": [
+        {
+          "keys": "Tab",
+          "action": "Tanlangan (yoki birinçi) slotga kiradi"
+        },
+        {
+          "keys": "← → ↑ ↓",
+          "action": "Keyingi/oldingi böş slotni tanlaydi (band slot ötkazib yuboriladi)"
+        },
+        {
+          "keys": "Space",
+          "action": "Fokusdagi slotni tanlaydi"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-brand-solid",
+      "--fx-bg-brand-subtle",
+      "--fx-bg-surface",
+      "--fx-border-color-default",
+      "--fx-border-color-focus",
+      "--fx-border-color-strong",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-control-h-md",
+      "--fx-control-h-sm",
+      "--fx-ease-standard",
+      "--fx-font-size-md",
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-font-weight-medium",
+      "--fx-font-weight-regular",
+      "--fx-font-weight-semibold",
+      "--fx-knob-pill",
+      "--fx-motion-fast",
+      "--fx-motion-instant",
+      "--fx-motion-press",
+      "--fx-radius-control",
+      "--fx-radius-surface",
+      "--fx-space-1",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-space-6",
+      "--fx-text-disabled",
+      "--fx-text-error",
+      "--fx-text-on-brand",
+      "--fx-text-primary",
+      "--fx-text-secondary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.28.0",
+    "updated": "0.28.0",
+    "changes": [
+      {
+        "version": "0.28.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "new",
+            "text": "Vaqt slotlari töri: band/oz qolgan holatlar, kalendar bilan juft"
+          }
+        ]
+      }
+    ]
+  }
+}

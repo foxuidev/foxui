@@ -1,0 +1,174 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "cascader",
+  "type": "registry:style",
+  "title": "Kaskad tanlov",
+  "description": "Içma-iç tanlov (viloyat → tuman → mahalla): tugma bosilsa ustunlar ketma-ket yonma-yon oçiladi, oxirgi bandni tanlaş butun yölni (“Samarqand / Urgut”) yozadi. Menyu naqşi: ↓ ↑ band, → içkariga, ← orqaga, Esc yopadi. Hodisa `fx-cascader-change`.",
+  "files": [
+    {
+      "path": "foxui/cascader.css",
+      "type": "registry:file",
+      "target": "foxui/cascader.css",
+      "content": "@layer fx.components {\n  \n  .fx-cascader { position: relative; display: inline-block; inline-size: min(100%, var(--fx-popover-width)); }\n  .fx-cascader__trigger {\n    display: flex; align-items: center; justify-content: space-between; gap: var(--fx-space-2);\n    inline-size: 100%; box-sizing: border-box; block-size: var(--fx-control-h-md); padding-inline: var(--fx-space-4);\n    border: var(--fx-border-width-default) solid var(--fx-border-color-field); border-radius: var(--fx-radius-control);\n    background: var(--fx-bg-field); color: var(--fx-text-primary); font: inherit; font-size: var(--fx-font-size-md); text-align: start; cursor: pointer;\n  }\n  .fx-cascader__trigger:hover { background: color-mix(in oklab, var(--fx-text-primary) calc(var(--fx-knob-field-fill) * 6%), var(--fx-bg-field)); }\n  .fx-cascader__trigger:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: calc(var(--fx-border-width-default) * -1); }\n  .fx-cascader__value { min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }\n  .fx-cascader__value[data-empty] { color: var(--fx-text-tertiary); }\n  .fx-cascader__trigger::after, .fx-cascader__item[aria-haspopup]::after {\n    content: \"\"; flex: none; inline-size: var(--fx-size-icon-sm); block-size: var(--fx-size-icon-sm); background: currentColor; opacity: 0.55;\n    mask: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E\") center / contain no-repeat;\n  }\n  .fx-cascader__item[aria-haspopup]::after { rotate: -90deg; }\n  .fx-cascader__trigger[aria-expanded=\"true\"]::after { rotate: 180deg; }\n  .fx-cascader__popup { position: absolute; inset-block-start: calc(100% + var(--fx-space-1)); inset-inline-start: 0; z-index: 20; }\n  .fx-cascader__popup[hidden] { display: none; }\n  .fx-cascader__list {\n    display: grid; gap: calc(var(--fx-space-1) / 2); margin: 0; padding: var(--fx-space-1); list-style: none;\n    inline-size: max-content; min-inline-size: calc(var(--fx-popover-width) * 0.6); box-sizing: border-box;\n    border: var(--fx-border-width-default) solid var(--fx-border-color-surface); border-radius: var(--fx-radius-overlay); background: var(--fx-bg-surface); box-shadow: var(--fx-shadow-lg);\n  }\n  .fx-cascader__list > li { position: relative; }\n  .fx-cascader__list .fx-cascader__list { position: absolute; inset-block-start: calc(var(--fx-space-1) * -1 - var(--fx-border-width-default)); inset-inline-start: calc(100% + var(--fx-space-1)); display: none; }\n  .fx-cascader__list > li[data-open] > .fx-cascader__list { display: grid; }\n  .fx-cascader__item {\n    display: flex; align-items: center; justify-content: space-between; gap: var(--fx-space-3); inline-size: 100%; box-sizing: border-box;\n    min-block-size: calc(var(--fx-control-h-sm) - var(--fx-space-1)); padding: 0 var(--fx-space-3); border: 0; border-radius: var(--fx-radius-nav);\n    background: transparent; color: var(--fx-text-primary); font: inherit; font-size: var(--fx-font-size-sm); text-align: start; cursor: pointer;\n  }\n  .fx-cascader__item:hover, li[data-open] > .fx-cascader__item { background: var(--fx-bg-muted); }\n  .fx-cascader__item:active { background: var(--fx-bg-pressed); }\n  .fx-cascader__item:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: calc(var(--fx-border-width-focus) * -1); }\n  .fx-cascader__item[aria-checked=\"true\"] { color: var(--fx-text-brand); font-weight: var(--fx-font-weight-medium); }\n  .fx-cascader[data-invalid] .fx-cascader__trigger { border-color: var(--fx-border-color-error); }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div class=\"fx-cascader\" data-fx-cascader>\n  <button type=\"button\" class=\"fx-cascader__trigger\" aria-label=\"Hudud tanlaş\"><span class=\"fx-cascader__value\" data-empty>Hududni tanlang</span></button>\n  <input type=\"hidden\" name=\"hudud\">\n  <div class=\"fx-cascader__popup\">\n    <ul class=\"fx-cascader__list\">\n      <li role=\"none\"><button class=\"fx-cascader__item\" data-value=\"tk\">Toşkent</button>\n        <ul class=\"fx-cascader__list\"><li role=\"none\"><button class=\"fx-cascader__item\" data-value=\"tk-ch\">Çilonzor</button></li><li role=\"none\"><button class=\"fx-cascader__item\" data-value=\"tk-yu\">Yunusobod</button></li><li role=\"none\"><button class=\"fx-cascader__item\" data-value=\"tk-mi\">Mirzo Ulugʻbek</button></li></ul></li>\n      <li role=\"none\"><button class=\"fx-cascader__item\" data-value=\"sm\">Samarqand</button>\n        <ul class=\"fx-cascader__list\"><li role=\"none\"><button class=\"fx-cascader__item\" data-value=\"sm-sh\">Samarqand şahri</button></li><li role=\"none\"><button class=\"fx-cascader__item\" data-value=\"sm-ur\">Urgut</button>\n          <ul class=\"fx-cascader__list\"><li role=\"none\"><button class=\"fx-cascader__item\" data-value=\"sm-ur-1\">Dahbed</button></li><li role=\"none\"><button class=\"fx-cascader__item\" data-value=\"sm-ur-2\">Qoraboğ</button></li></ul></li></ul></li>\n      <li role=\"none\"><button class=\"fx-cascader__item\" data-value=\"bx\">Buxoro</button></li>\n    </ul>\n  </div>\n</div>",
+    "dont": [
+      "3–4 darajadan çuqur qilmang; çuqur daraxt uçun `treeselect` (qidiruv bilan).",
+      "Tanlangan yölni faqat oxirgi nom bilan körsatmang — qaysi tumanligi noaniq qoladi.",
+      "Hover'ga tayanmang: sensorli qurilmada bosiş oçadi (komponent şunday)."
+    ],
+    "a11y": "Tugma aria-haspopup=\"menu\" + aria-expanded; röyxatlar role=\"menu\", bandlar role=\"menuitem\" (içkarisi borida aria-haspopup). ← → daraja almaşadi, Esc yopib fokusni tugmaga qaytaradi. Tanlangan yöl aria-checked bilan belgilanadi va tugmada matn sifatida körinadi.",
+    "qisqa": "Viloyat, tuman va mahalla kabi boğliq bandlarni ketma-ket tanlaşga yordam beradi.",
+    "category": "selection",
+    "layer": "compound",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Ierarxik tanlov: manzil, toifa → quyi toifa, mahsulot daraxti (2–3 daraja)."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Bir darajali röyxat",
+        "use": "select"
+      },
+      {
+        "text": "Çuqur yoki qidiriladigan daraxt",
+        "use": "treeselect"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-cascader",
+        "required": true
+      },
+      {
+        "part": "trigger",
+        "selector": ".fx-cascader__trigger",
+        "required": true
+      },
+      {
+        "part": "value",
+        "selector": ".fx-cascader__value"
+      },
+      {
+        "part": "popup",
+        "selector": ".fx-cascader__popup",
+        "required": true
+      },
+      {
+        "part": "list",
+        "selector": ".fx-cascader__list",
+        "required": true
+      },
+      {
+        "part": "item",
+        "selector": ".fx-cascader__item",
+        "required": true
+      }
+    ],
+    "options": {},
+    "states": [
+      {
+        "name": "open",
+        "trigger": "attribute",
+        "selector": "[aria-expanded=\"true\"]"
+      },
+      {
+        "name": "checked",
+        "trigger": "attribute",
+        "selector": "[aria-checked=\"true\"]"
+      },
+      {
+        "name": "invalid",
+        "trigger": "attribute",
+        "selector": "[data-invalid]"
+      }
+    ],
+    "accessibility": {
+      "apg": "menu-button",
+      "role": "menu",
+      "keyboard": [
+        {
+          "keys": "Enter, Space, ↓",
+          "action": "Tugmada: oçadi"
+        },
+        {
+          "keys": "↓ ↑",
+          "action": "Daraja içida band"
+        },
+        {
+          "keys": "→",
+          "action": "Içki daraja oçiladi"
+        },
+        {
+          "keys": "←",
+          "action": "Bir daraja orqaga"
+        },
+        {
+          "keys": "Enter, Space",
+          "action": "Barg bandni tanlaydi"
+        },
+        {
+          "keys": "Esc",
+          "action": "Yopadi, fokus tugmaga"
+        },
+        {
+          "keys": "Home, End",
+          "action": "Birinçi / oxirgi band"
+        }
+      ],
+      "aria": [
+        "aria-haspopup, aria-expanded, aria-checked."
+      ]
+    },
+    "tokens": [
+      "--fx-bg-field",
+      "--fx-bg-muted",
+      "--fx-bg-pressed",
+      "--fx-bg-surface",
+      "--fx-border-color-error",
+      "--fx-border-color-field",
+      "--fx-border-color-focus",
+      "--fx-border-color-surface",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-control-h-md",
+      "--fx-control-h-sm",
+      "--fx-font-size-md",
+      "--fx-font-size-sm",
+      "--fx-font-weight-medium",
+      "--fx-knob-field-fill",
+      "--fx-popover-width",
+      "--fx-radius-control",
+      "--fx-radius-nav",
+      "--fx-radius-overlay",
+      "--fx-shadow-lg",
+      "--fx-size-icon-sm",
+      "--fx-space-1",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-text-brand",
+      "--fx-text-primary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.24.0",
+    "updated": "0.24.0",
+    "changes": [
+      {
+        "version": "0.24.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Kaskad tanlov"
+          }
+        ]
+      }
+    ]
+  }
+}

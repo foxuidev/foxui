@@ -1,0 +1,226 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "carousel",
+  "type": "registry:style",
+  "title": "Karusel",
+  "description": "Slaydlar karuseli (APG carousel): scroll-snap — barmoq bilan suriş brauzerning özida; oldingi/keyingi tugmalar, nuqtalar (tab), ixtiyoriy avto-öynatiş (data-autoplay, siçqonça/fokus ustida pauza, «Pauza» tugmasi). Kamaytirilgan harakatda avto-öynatiş yöq. Kiçik rasmlar navigatsiyasi (4.159): .fx-carousel__thumbs — nuqtalar örnida pastdagi rasmlar qatori (mahsulot sahifasi), joriysi çegara bilan. Turlari (4.160, data-layout): multi — bir vaqtda bir neçta slayd (katta + kiçik), hero — bitta katta slayd va yonida tor köriniş, full — çetdan çetga (ekran eni); çekkaga yaqinlaşgan slayd torayadi (scroll-driven, harakat kamaytirilsa — öçadi).",
+  "files": [
+    {
+      "path": "foxui/carousel.css",
+      "type": "registry:file",
+      "target": "foxui/carousel.css",
+      "content": "@layer fx.components {\n  \n  .fx-carousel { display: grid; gap: var(--fx-space-3); }\n  .fx-carousel__viewport { position: relative; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; border-radius: var(--fx-radius-surface); }\n  .fx-carousel__viewport::-webkit-scrollbar { display: none; }\n  @media (prefers-reduced-motion: no-preference) { .fx-carousel__viewport { scroll-behavior: smooth; } }\n  .fx-carousel__viewport:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); }\n  .fx-carousel__slide { flex: 0 0 100%; min-inline-size: 0; scroll-snap-align: start; }\n  .fx-carousel[data-peek] .fx-carousel__slide { flex-basis: 84%; padding-inline-end: var(--fx-space-3); }\n  .fx-carousel__controls { display: flex; align-items: center; justify-content: center; gap: var(--fx-space-3); }\n  .fx-carousel__btn { display: inline-grid; place-items: center; inline-size: var(--fx-control-h-sm); block-size: var(--fx-control-h-sm); padding: 0; border: var(--fx-border-width-default) solid var(--fx-border-color-default); border-radius: var(--fx-radius-circle); background: var(--fx-bg-surface); color: var(--fx-text-primary); font: inherit; font-size: var(--fx-font-size-md); line-height: 1; cursor: pointer; transition: background-color var(--fx-motion-fast) var(--fx-ease-standard), scale var(--fx-motion-instant) var(--fx-ease-standard); }\n  .fx-carousel__btn:hover:not(:disabled) { background: var(--fx-bg-muted); }\n  .fx-carousel__btn:active:not(:disabled) { scale: var(--fx-motion-press); }\n  .fx-carousel__btn:disabled { color: var(--fx-text-disabled); cursor: not-allowed; }\n  .fx-carousel__btn:focus-visible, .fx-carousel__dot:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); }\n  .fx-carousel__dots { display: flex; align-items: center; gap: var(--fx-space-2); }\n  .fx-carousel__dot { position: relative; inline-size: var(--fx-size-status-dot); block-size: var(--fx-size-status-dot); padding: 0; border: 0; border-radius: var(--fx-radius-circle); background: var(--fx-border-color-strong); cursor: pointer; transition: inline-size var(--fx-motion-base) var(--fx-ease-emphasized), background-color var(--fx-motion-fast) var(--fx-ease-standard); }\n  .fx-carousel__dot::after { content: \"\"; position: absolute; inset: calc(var(--fx-space-2) * -1); }\n  .fx-carousel__dot[aria-selected=\"true\"] { inline-size: calc(var(--fx-size-status-dot) * 3); background: var(--fx-bg-brand-solid); }\n  .fx-carousel__play { inline-size: auto; padding-inline: var(--fx-space-3); border-radius: var(--fx-radius-control); font-size: var(--fx-font-size-xs); }\n  \n  .fx-carousel__thumbs { display: flex; gap: var(--fx-space-2); overflow-x: auto; padding: var(--fx-space-1); scrollbar-width: none; }\n  .fx-carousel__thumbs::-webkit-scrollbar { display: none; }\n  .fx-carousel__thumb { position: relative; flex: 0 0 calc(var(--fx-control-h-lg) * 1.6); aspect-ratio: 4 / 3; padding: 0; border: 0; border-radius: var(--fx-radius-control); background: var(--fx-bg-muted); overflow: hidden; cursor: pointer; opacity: 0.6; transition: opacity var(--fx-motion-fast) var(--fx-ease-standard); }\n  .fx-carousel__thumb > img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }\n  .fx-carousel__thumb::after { content: \"\"; position: absolute; inset: 0; border: var(--fx-border-width-focus) solid transparent; border-radius: inherit; transition: border-color var(--fx-motion-fast) var(--fx-ease-standard); }\n  .fx-carousel__thumb:hover { opacity: 0.85; }\n  .fx-carousel__thumb[aria-selected=\"true\"] { opacity: 1; }\n  .fx-carousel__thumb[aria-selected=\"true\"]::after { border-color: var(--fx-text-primary); }\n  .fx-carousel__thumb:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); }\n  \n  .fx-carousel:is([data-layout=\"multi\"], [data-layout=\"hero\"]) .fx-carousel__viewport { gap: var(--fx-space-2); border-radius: 0; }\n  .fx-carousel:is([data-layout=\"multi\"], [data-layout=\"hero\"]) .fx-carousel__slide { overflow: clip; border-radius: var(--fx-radius-surface); }\n  .fx-carousel[data-layout=\"multi\"] .fx-carousel__slide { flex-basis: calc((100% - var(--fx-space-2) * 2) * 0.42); }\n  .fx-carousel[data-layout=\"hero\"] .fx-carousel__slide { flex-basis: calc(100% - var(--fx-space-2) - var(--fx-control-h-lg) * 1.4); }\n  .fx-carousel:is([data-layout=\"multi\"], [data-layout=\"hero\"]) .fx-carousel__slide :is(.fx-image__frame, img) { border-radius: 0; }\n  .fx-carousel[data-layout=\"full\"] .fx-carousel__viewport { margin-inline: calc(50% - 50vw); border-radius: 0; }\n  .fx-carousel[data-layout=\"full\"] .fx-carousel__slide :is(.fx-image__frame, img) { border-radius: 0; }\n  @supports (animation-timeline: view()) {\n    @media (prefers-reduced-motion: no-preference) {\n      .fx-carousel:is([data-layout=\"multi\"], [data-layout=\"hero\"]) .fx-carousel__slide > * { animation: fx-carousel-narrow linear both; animation-timeline: view(inline); animation-range: cover 0% cover 100%; }\n      .fx-carousel:is([data-layout=\"multi\"], [data-layout=\"hero\"]):dir(rtl) .fx-carousel__slide > * { animation-name: fx-carousel-narrow-rtl; }\n    }\n  }\n  \n  @keyframes fx-carousel-narrow {\n    0% { translate: -30% 0; }\n    25%, 75% { translate: 0 0; }\n    100% { translate: 30% 0; }\n  }\n  @keyframes fx-carousel-narrow-rtl {\n    0% { translate: 30% 0; }\n    25%, 75% { translate: 0 0; }\n    100% { translate: -30% 0; }\n  }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div class=\"fx-carousel\" data-fx-carousel data-autoplay=\"6000\" data-loop aria-label=\"Loyiha suratlari\" style=\"max-inline-size: 30rem\">\n  <div class=\"fx-carousel__viewport\">\n    <div class=\"fx-carousel__slide\"><figure class=\"fx-image\" data-ratio=\"16/9\"><div class=\"fx-image__frame\"><img src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20640%20400%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23e8875a%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23c2410c%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22640%22%20height%3D%22400%22%20fill%3D%22url(%23g)%22%2F%3E%3Ctext%20x%3D%22320%22%20y%3D%22214%22%20font-family%3D%22sans-serif%22%20font-size%3D%2244%22%20text-anchor%3D%22middle%22%20fill%3D%22white%22%3EBozor%3C%2Ftext%3E%3C%2Fsvg%3E\" alt=\"Bozor\"></div></figure></div>\n    <div class=\"fx-carousel__slide\"><figure class=\"fx-image\" data-ratio=\"16/9\"><div class=\"fx-image__frame\"><img src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20640%20400%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%235a8be8%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%231d4ed8%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22640%22%20height%3D%22400%22%20fill%3D%22url(%23g)%22%2F%3E%3Ctext%20x%3D%22320%22%20y%3D%22214%22%20font-family%3D%22sans-serif%22%20font-size%3D%2244%22%20text-anchor%3D%22middle%22%20fill%3D%22white%22%3EOmbor%3C%2Ftext%3E%3C%2Fsvg%3E\" alt=\"Ombor\"></div></figure></div>\n    <div class=\"fx-carousel__slide\"><figure class=\"fx-image\" data-ratio=\"16/9\"><div class=\"fx-image__frame\"><img src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20640%20400%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%234fb286%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23047857%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22640%22%20height%3D%22400%22%20fill%3D%22url(%23g)%22%2F%3E%3Ctext%20x%3D%22320%22%20y%3D%22214%22%20font-family%3D%22sans-serif%22%20font-size%3D%2244%22%20text-anchor%3D%22middle%22%20fill%3D%22white%22%3EOfis%3C%2Ftext%3E%3C%2Fsvg%3E\" alt=\"Ofis\"></div></figure></div>\n    <div class=\"fx-carousel__slide\"><figure class=\"fx-image\" data-ratio=\"16/9\"><div class=\"fx-image__frame\"><img src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20640%20400%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23a78bfa%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%236d28d9%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22640%22%20height%3D%22400%22%20fill%3D%22url(%23g)%22%2F%3E%3Ctext%20x%3D%22320%22%20y%3D%22214%22%20font-family%3D%22sans-serif%22%20font-size%3D%2244%22%20text-anchor%3D%22middle%22%20fill%3D%22white%22%3EStudiya%3C%2Ftext%3E%3C%2Fsvg%3E\" alt=\"Studiya\"></div></figure></div>\n  </div>\n  <div class=\"fx-carousel__controls\">\n    <button class=\"fx-carousel__btn\" type=\"button\" data-dir=\"prev\" aria-label=\"Oldingi slayd\">‹</button>\n    <div class=\"fx-carousel__dots\"></div>\n    <button class=\"fx-carousel__btn\" type=\"button\" data-dir=\"next\" aria-label=\"Keyingi slayd\">›</button>\n    <button class=\"fx-carousel__btn fx-carousel__play\" type=\"button\">Pauza</button>\n  </div>\n</div>\n<!-- Kichik rasmlar (4.159) -->\n<div class=\"fx-carousel\" data-fx-carousel aria-label=\"Çarm sumka suratlari\" style=\"max-inline-size: 30rem\">\n  <div class=\"fx-carousel__viewport\">\n    <div class=\"fx-carousel__slide\"><figure class=\"fx-image\" data-ratio=\"16/9\"><div class=\"fx-image__frame\"><img src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20640%20400%22%3E%3Crect%20width%3D%22640%22%20height%3D%22400%22%20fill%3D%22%23d9cbb8%22/%3E%3Ccircle%20cx%3D%22320%22%20cy%3D%22200%22%20r%3D%22110%22%20fill%3D%22%23a8916f%22/%3E%3Ctext%20x%3D%22320%22%20y%3D%22214%22%20font-family%3D%22sans-serif%22%20font-size%3D%2240%22%20text-anchor%3D%22middle%22%20fill%3D%22white%22%3EOld%20tomoni%3C/text%3E%3C/svg%3E\" alt=\"Çarm sumka — old tomoni\"></div></figure></div>\n    <div class=\"fx-carousel__slide\"><figure class=\"fx-image\" data-ratio=\"16/9\"><div class=\"fx-image__frame\"><img src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20640%20400%22%3E%3Crect%20width%3D%22640%22%20height%3D%22400%22%20fill%3D%22%23c9d3dc%22/%3E%3Ccircle%20cx%3D%22320%22%20cy%3D%22200%22%20r%3D%22110%22%20fill%3D%22%237d8fa1%22/%3E%3Ctext%20x%3D%22320%22%20y%3D%22214%22%20font-family%3D%22sans-serif%22%20font-size%3D%2240%22%20text-anchor%3D%22middle%22%20fill%3D%22white%22%3EYon%20tomoni%3C/text%3E%3C/svg%3E\" alt=\"Çarm sumka — yon tomoni\"></div></figure></div>\n    <div class=\"fx-carousel__slide\"><figure class=\"fx-image\" data-ratio=\"16/9\"><div class=\"fx-image__frame\"><img src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20640%20400%22%3E%3Crect%20width%3D%22640%22%20height%3D%22400%22%20fill%3D%22%23d6d0e4%22/%3E%3Ccircle%20cx%3D%22320%22%20cy%3D%22200%22%20r%3D%22110%22%20fill%3D%22%238f84ad%22/%3E%3Ctext%20x%3D%22320%22%20y%3D%22214%22%20font-family%3D%22sans-serif%22%20font-size%3D%2240%22%20text-anchor%3D%22middle%22%20fill%3D%22white%22%3EIchki%20qismi%3C/text%3E%3C/svg%3E\" alt=\"Çarm sumka — içki qismi\"></div></figure></div>\n    <div class=\"fx-carousel__slide\"><figure class=\"fx-image\" data-ratio=\"16/9\"><div class=\"fx-image__frame\"><img src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20640%20400%22%3E%3Crect%20width%3D%22640%22%20height%3D%22400%22%20fill%3D%22%23cfdccb%22/%3E%3Ccircle%20cx%3D%22320%22%20cy%3D%22200%22%20r%3D%22110%22%20fill%3D%22%237f9b78%22/%3E%3Ctext%20x%3D%22320%22%20y%3D%22214%22%20font-family%3D%22sans-serif%22%20font-size%3D%2240%22%20text-anchor%3D%22middle%22%20fill%3D%22white%22%3EO%CA%BBlchami%3C/text%3E%3C/svg%3E\" alt=\"Çarm sumka — ölçami\"></div></figure></div>\n  </div>\n  <div class=\"fx-carousel__thumbs\" aria-label=\"Suratni tanlaş\">\n    <button class=\"fx-carousel__thumb\" type=\"button\"><img src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20640%20400%22%3E%3Crect%20width%3D%22640%22%20height%3D%22400%22%20fill%3D%22%23d9cbb8%22/%3E%3Ccircle%20cx%3D%22320%22%20cy%3D%22200%22%20r%3D%22110%22%20fill%3D%22%23a8916f%22/%3E%3Ctext%20x%3D%22320%22%20y%3D%22214%22%20font-family%3D%22sans-serif%22%20font-size%3D%2240%22%20text-anchor%3D%22middle%22%20fill%3D%22white%22%3EOld%20tomoni%3C/text%3E%3C/svg%3E\" alt=\"Old tomoni\"></button>\n    <button class=\"fx-carousel__thumb\" type=\"button\"><img src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20640%20400%22%3E%3Crect%20width%3D%22640%22%20height%3D%22400%22%20fill%3D%22%23c9d3dc%22/%3E%3Ccircle%20cx%3D%22320%22%20cy%3D%22200%22%20r%3D%22110%22%20fill%3D%22%237d8fa1%22/%3E%3Ctext%20x%3D%22320%22%20y%3D%22214%22%20font-family%3D%22sans-serif%22%20font-size%3D%2240%22%20text-anchor%3D%22middle%22%20fill%3D%22white%22%3EYon%20tomoni%3C/text%3E%3C/svg%3E\" alt=\"Yon tomoni\"></button>\n    <button class=\"fx-carousel__thumb\" type=\"button\"><img src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20640%20400%22%3E%3Crect%20width%3D%22640%22%20height%3D%22400%22%20fill%3D%22%23d6d0e4%22/%3E%3Ccircle%20cx%3D%22320%22%20cy%3D%22200%22%20r%3D%22110%22%20fill%3D%22%238f84ad%22/%3E%3Ctext%20x%3D%22320%22%20y%3D%22214%22%20font-family%3D%22sans-serif%22%20font-size%3D%2240%22%20text-anchor%3D%22middle%22%20fill%3D%22white%22%3EIchki%20qismi%3C/text%3E%3C/svg%3E\" alt=\"Içki qismi\"></button>\n    <button class=\"fx-carousel__thumb\" type=\"button\"><img src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20640%20400%22%3E%3Crect%20width%3D%22640%22%20height%3D%22400%22%20fill%3D%22%23cfdccb%22/%3E%3Ccircle%20cx%3D%22320%22%20cy%3D%22200%22%20r%3D%22110%22%20fill%3D%22%237f9b78%22/%3E%3Ctext%20x%3D%22320%22%20y%3D%22214%22%20font-family%3D%22sans-serif%22%20font-size%3D%2240%22%20text-anchor%3D%22middle%22%20fill%3D%22white%22%3EO%CA%BBlchami%3C/text%3E%3C/svg%3E\" alt=\"Ölçami\"></button>\n  </div>\n</div>\n<!-- Turlari (4.160): multi-browse — chekkadagi slaydlar torayadi -->\n<div class=\"fx-carousel\" data-fx-carousel data-layout=\"multi\" aria-label=\"Sayohat paketlari\" style=\"inline-size:100%;max-inline-size: 36rem\">\n  <div class=\"fx-carousel__viewport\">\n    <div class=\"fx-carousel__slide\"><figure class=\"fx-image\" data-ratio=\"4/3\"><div class=\"fx-image__frame\"><img src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20400%20300%22%3E%3Crect%20width%3D%22400%22%20height%3D%22300%22%20fill%3D%22%23b4876a%22/%3E%3Ctext%20x%3D%22200%22%20y%3D%22160%22%20font-family%3D%22sans-serif%22%20font-size%3D%2230%22%20text-anchor%3D%22middle%22%20fill%3D%22white%22%3ESamarqand%3C/text%3E%3C/svg%3E\" alt=\"Samarqand — sayohat paketi\"></div></figure></div>\n    <div class=\"fx-carousel__slide\"><figure class=\"fx-image\" data-ratio=\"4/3\"><div class=\"fx-image__frame\"><img src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20400%20300%22%3E%3Crect%20width%3D%22400%22%20height%3D%22300%22%20fill%3D%22%236a8fb4%22/%3E%3Ctext%20x%3D%22200%22%20y%3D%22160%22%20font-family%3D%22sans-serif%22%20font-size%3D%2230%22%20text-anchor%3D%22middle%22%20fill%3D%22white%22%3EBuxoro%3C/text%3E%3C/svg%3E\" alt=\"Buxoro — sayohat paketi\"></div></figure></div>\n    <div class=\"fx-carousel__slide\"><figure class=\"fx-image\" data-ratio=\"4/3\"><div class=\"fx-image__frame\"><img src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20400%20300%22%3E%3Crect%20width%3D%22400%22%20height%3D%22300%22%20fill%3D%22%237aa37a%22/%3E%3Ctext%20x%3D%22200%22%20y%3D%22160%22%20font-family%3D%22sans-serif%22%20font-size%3D%2230%22%20text-anchor%3D%22middle%22%20fill%3D%22white%22%3EXiva%3C/text%3E%3C/svg%3E\" alt=\"Xiva — sayohat paketi\"></div></figure></div>\n    <div class=\"fx-carousel__slide\"><figure class=\"fx-image\" data-ratio=\"4/3\"><div class=\"fx-image__frame\"><img src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20400%20300%22%3E%3Crect%20width%3D%22400%22%20height%3D%22300%22%20fill%3D%22%23a383b8%22/%3E%3Ctext%20x%3D%22200%22%20y%3D%22160%22%20font-family%3D%22sans-serif%22%20font-size%3D%2230%22%20text-anchor%3D%22middle%22%20fill%3D%22white%22%3EFarg%CA%BBona%3C/text%3E%3C/svg%3E\" alt=\"Farğona — sayohat paketi\"></div></figure></div>\n    <div class=\"fx-carousel__slide\"><figure class=\"fx-image\" data-ratio=\"4/3\"><div class=\"fx-image__frame\"><img src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20400%20300%22%3E%3Crect%20width%3D%22400%22%20height%3D%22300%22%20fill%3D%22%23c49a4e%22/%3E%3Ctext%20x%3D%22200%22%20y%3D%22160%22%20font-family%3D%22sans-serif%22%20font-size%3D%2230%22%20text-anchor%3D%22middle%22%20fill%3D%22white%22%3ETermiz%3C/text%3E%3C/svg%3E\" alt=\"Termiz — sayohat paketi\"></div></figure></div>\n  </div>\n  <div class=\"fx-carousel__controls\">\n    <button class=\"fx-carousel__btn\" type=\"button\" data-dir=\"prev\" aria-label=\"Oldingi slayd\">‹</button>\n    <button class=\"fx-carousel__btn\" type=\"button\" data-dir=\"next\" aria-label=\"Keyingi slayd\">›</button>\n  </div>\n</div>",
+    "dont": [
+      "Muhim mazmunni faqat karuselga yaşirmang — hamma ham keyingi slaydgaça yetmaydi.",
+      "Avto-öynatişni foydalanuvçi töxtata olmaydigan qilmang."
+    ],
+    "a11y": "role=region + aria-roledescription=karusel; har slayd role=group «n / jami»; nuqtalar tablist; avto-öynaşda aria-live=off, qölda — polite.",
+    "qisqa": "Rasm va kartalarni slaydlar lentasida körsatadi. Oldingi yoki keyingi slaydga ötiş mumkin.",
+    "category": "display",
+    "layer": "compound",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Bir joyda bir neçta teng huquqli slayd (suratlar, tavsiyalar) ketma-ket körsatilganda."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Rasmlarni birdan körsatiş va kattalaştiriş",
+        "use": "gallery"
+      },
+      {
+        "text": "Bölimlar orasida almaşiş",
+        "use": "tabs"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-carousel",
+        "required": true
+      },
+      {
+        "part": "viewport",
+        "selector": ".fx-carousel__viewport",
+        "required": true
+      },
+      {
+        "part": "slide",
+        "selector": ".fx-carousel__slide",
+        "required": true
+      },
+      {
+        "part": "controls",
+        "selector": ".fx-carousel__controls"
+      },
+      {
+        "part": "button",
+        "selector": ".fx-carousel__btn"
+      },
+      {
+        "part": "dots",
+        "selector": ".fx-carousel__dots"
+      },
+      {
+        "part": "dot",
+        "selector": ".fx-carousel__dot"
+      },
+      {
+        "part": "play",
+        "selector": ".fx-carousel__play"
+      },
+      {
+        "part": "thumbs",
+        "selector": ".fx-carousel__thumbs"
+      },
+      {
+        "part": "thumb",
+        "selector": ".fx-carousel__thumb"
+      }
+    ],
+    "options": {
+      "peek": {
+        "attr": "data-peek",
+        "default": "off",
+        "values": [
+          {
+            "value": "on",
+            "selector": "[data-peek]",
+            "note": "keyingi slayd çekkasi körinadi"
+          }
+        ]
+      },
+      "autoplay": {
+        "attr": "data-autoplay",
+        "default": "off",
+        "values": [
+          {
+            "value": "ms",
+            "selector": ".fx-carousel",
+            "note": "millisekund, masalan 5000"
+          }
+        ]
+      },
+      "layout": {
+        "attr": "data-layout",
+        "default": "single",
+        "values": [
+          {
+            "value": "single",
+            "note": "bitta slayd (standart)"
+          },
+          {
+            "value": "multi",
+            "note": "multi-browse"
+          },
+          {
+            "value": "hero",
+            "note": "hero"
+          },
+          {
+            "value": "full",
+            "note": "full-screen — çetdan çetga"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "active-dot",
+        "trigger": "attribute",
+        "selector": "[aria-selected=\"true\"]"
+      },
+      {
+        "name": "disabled",
+        "trigger": "attribute",
+        "selector": ":disabled"
+      }
+    ],
+    "accessibility": {
+      "apg": "carousel",
+      "role": "region",
+      "keyboard": [
+        {
+          "keys": "← →",
+          "action": "Oldingi/keyingi slayd (viewport yoki nuqtalarda)"
+        },
+        {
+          "keys": "Home End",
+          "action": "Birinçi/oxirgi slayd (nuqtalarda)"
+        },
+        {
+          "keys": "Tab",
+          "action": "Tugmalar va nuqtalar orasida"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-brand-solid",
+      "--fx-bg-muted",
+      "--fx-bg-surface",
+      "--fx-border-color-default",
+      "--fx-border-color-focus",
+      "--fx-border-color-strong",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-control-h-lg",
+      "--fx-control-h-sm",
+      "--fx-ease-emphasized",
+      "--fx-ease-standard",
+      "--fx-font-size-md",
+      "--fx-font-size-xs",
+      "--fx-motion-base",
+      "--fx-motion-fast",
+      "--fx-motion-instant",
+      "--fx-motion-press",
+      "--fx-radius-circle",
+      "--fx-radius-control",
+      "--fx-radius-surface",
+      "--fx-size-status-dot",
+      "--fx-space-1",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-text-disabled",
+      "--fx-text-primary"
+    ],
+    "since": "0.24.0",
+    "updated": "0.29.0",
+    "changes": [
+      {
+        "version": "0.29.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Karusel M3 turlari (4.160): data-layout multi · hero · full; çekkadagi slayd mazmuni körinadigan qismga suriladi (scroll-driven, harakat kamaytirilsa öçadi)."
+          }
+        ]
+      },
+      {
+        "version": "0.28.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Kiçik rasmlar navigatsiyasi (.fx-carousel__thumbs)"
+          }
+        ]
+      },
+      {
+        "version": "0.24.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Karusel: scroll-snap, nuqtalar, avto-öynatiş va pauza"
+          }
+        ]
+      }
+    ]
+  }
+}

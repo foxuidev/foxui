@@ -1,0 +1,299 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "calendar",
+  "type": "registry:style",
+  "title": "Kalendar",
+  "description": "Oy töri: kun tanlaş, oraliq (2 oy yonma-yon), oy va yil körinişi. Hafta Duşanbadan, oy va kun nomlari özbekça. Bugun — halqa, tanlangan — töldirilgan, öçirilgan kun — çizilgan, oraliq — tasma. APG sana töri klaviaturasi; xulq foxui.js'da çizadi. Içida fx-datepicker va fx-daterange işlatiladi. Bir neçta sana (4.99): data-mode=\"multiple\" — dam oliş kunlari, smenalar: har kun bosilganda qöşiladi yoki olinadi, pastda «N kun tanlandi». Hafta raqamlari (4.98): data-weeknums — çapda ISO hafta raqami (sprint, iş rejasi). Yil va ön yillik (4.100): data-mode=\"year\" — faqat yil tanlanadi (qiymat «2026»); data-level=\"decade|year|month\" — boşlanğiç köriniş: tuğilgan sanani ön yilliklardan (1990–1999) → yil → oy → kun tez tanlaş. Yillar sarlavhasi bosilsa — ön yilliklar (120 yil).",
+  "files": [
+    {
+      "path": "foxui/calendar.css",
+      "type": "registry:file",
+      "target": "foxui/calendar.css",
+      "content": "@layer fx.components {\n  \n  .fx-calendar {\n    --_cell: var(--fx-control-h-md);\n    --_r: calc(var(--fx-knob-pill) * var(--_cell) / 2 + (1 - var(--fx-knob-pill)) * var(--fx-radius-control));\n    display: inline-grid;\n    inline-size: max-content;\n    justify-self: start;\n    gap: var(--fx-space-2);\n    color: var(--fx-text-primary);\n    font-size: var(--fx-font-size-sm);\n  }\n  .fx-calendar[data-size=\"sm\"] { --_cell: var(--fx-control-h-sm); font-size: var(--fx-font-size-xs); }\n  .fx-calendar__head { display: flex; align-items: center; justify-content: space-between; gap: var(--fx-space-2); }\n  .fx-calendar__title { flex: 1; min-block-size: var(--fx-control-h-sm); padding-inline: var(--fx-space-3); border: 0; border-radius: var(--_r); background: transparent; color: inherit; font: inherit; font-weight: var(--fx-font-weight-semibold); cursor: pointer; transition: background-color var(--fx-motion-fast) var(--fx-ease-standard), scale var(--fx-motion-instant) var(--fx-ease-standard); }\n  .fx-calendar__title:hover:not(:disabled) { background: var(--fx-bg-muted); }\n  .fx-calendar__title:disabled { cursor: default; }\n  .fx-calendar__nav { flex: none; display: grid; place-items: center; inline-size: var(--fx-control-h-sm); block-size: var(--fx-control-h-sm); padding: 0; border: 0; border-radius: var(--_r); background: transparent; color: var(--fx-text-secondary); cursor: pointer; transition: background-color var(--fx-motion-fast) var(--fx-ease-standard), scale var(--fx-motion-instant) var(--fx-ease-standard); }\n  .fx-calendar__nav:hover { background: var(--fx-bg-muted); color: var(--fx-text-primary); }\n  .fx-calendar__nav > svg { inline-size: var(--fx-size-icon-md); block-size: var(--fx-size-icon-md); }\n  .fx-calendar__nav:active, .fx-calendar__title:active:not(:disabled) { scale: var(--fx-motion-press); }\n  .fx-calendar :is(.fx-calendar__nav, .fx-calendar__title, .fx-calendar__day):focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: calc(var(--fx-border-width-focus) * -1); }\n  .fx-calendar__months { display: flex; gap: var(--fx-space-6); }\n  \n  @media (max-width: 599.98px) { .fx-calendar__months { flex-direction: column; } }\n  .fx-calendar__grid { border-collapse: separate; border-spacing: 0; table-layout: fixed; }\n  .fx-calendar__dow { block-size: var(--fx-control-h-sm); font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-medium); color: var(--fx-text-tertiary); text-align: center; }\n  .fx-calendar__cell { inline-size: var(--_cell); block-size: var(--_cell); padding: 0; text-align: center; }\n  .fx-calendar__day { box-sizing: border-box; display: grid; place-items: center; inline-size: min(100%, var(--_cell)); block-size: auto; aspect-ratio: 1; margin-inline: auto;  padding: 0; border: 0; border-radius: var(--_r); background: transparent; color: var(--fx-text-primary); font: inherit; font-variant-numeric: tabular-nums; cursor: pointer; transition: background-color var(--fx-motion-fast) var(--fx-ease-standard), scale var(--fx-motion-instant) var(--fx-ease-standard), border-radius var(--fx-motion-base) var(--fx-ease-standard); }\n  .fx-calendar__grid[data-kind] .fx-calendar__cell { inline-size: calc(var(--_cell) * 7 / 3); block-size: var(--_cell); }\n  .fx-calendar__grid[data-kind] .fx-calendar__day { inline-size: 100%; block-size: 100%; aspect-ratio: auto; }\n  .fx-calendar__day:hover:not([data-selected]):not([aria-disabled=\"true\"]) { background: var(--fx-bg-muted); }\n  .fx-calendar__day:active:not([data-selected]):not([aria-disabled=\"true\"]) { background: var(--fx-bg-pressed); }\n  .fx-calendar__day:active:not([aria-disabled=\"true\"]) { scale: var(--fx-motion-press); }\n  .fx-calendar__day[data-outside] { color: var(--fx-text-tertiary); }\n  \n  .fx-calendar__day[data-today] { outline: var(--fx-border-width-focus) solid var(--fx-border-color-strong); outline-offset: calc(var(--fx-border-width-focus) * -1); font-weight: var(--fx-font-weight-semibold); }\n  \n  .fx-calendar__day[data-selected] { background: var(--fx-bg-brand-solid); color: var(--fx-text-on-brand); font-weight: var(--fx-font-weight-semibold); outline: 0; }\n  \n  .fx-calendar__day[aria-disabled=\"true\"] { color: var(--fx-text-disabled); text-decoration: line-through; cursor: not-allowed; }\n  \n  .fx-calendar__cell[data-in-range] { background: var(--fx-bg-brand-subtle); }\n  .fx-calendar__cell[data-in-range] .fx-calendar__day { border-radius: 0; }\n  .fx-calendar__cell[data-band=\"start\"] { background: linear-gradient(to right, transparent 50%, var(--fx-bg-brand-subtle) 50%); }\n  .fx-calendar__cell[data-band=\"end\"] { background: linear-gradient(to left, transparent 50%, var(--fx-bg-brand-subtle) 50%); }\n  .fx-calendar__cell[data-preview][data-range-end]:not([data-band]) { background: linear-gradient(to left, transparent 50%, var(--fx-bg-brand-subtle) 50%); }\n  .fx-calendar__cell[data-preview][data-range-end] .fx-calendar__day:not([data-selected]) { outline: var(--fx-border-width-default) solid var(--fx-bg-brand-solid); outline-offset: calc(var(--fx-border-width-default) * -1); }\n  .fx-calendar__cell[data-range-start]:has(~ [data-in-range], ~ [data-range-end]) .fx-calendar__day { border-start-end-radius: 0; border-end-end-radius: 0; }\n  .fx-calendar__foot { display: flex; justify-content: space-between; gap: var(--fx-space-2); padding-block-start: var(--fx-space-2); border-block-start: var(--fx-border-width-default) solid var(--fx-border-color-default); }\n\n  \n  .fx-calendar[data-mode=\"multiple\"] .fx-calendar__cell { padding: calc(var(--fx-space-1) / 2); }\n  .fx-calendar[data-mode=\"multiple\"] .fx-calendar__foot { align-items: center; }\n  .fx-calendar__count { margin-inline-end: auto; color: var(--fx-text-secondary); font-size: var(--fx-font-size-xs); font-variant-numeric: tabular-nums; }\n  \n  .fx-calendar__wk { inline-size: calc(var(--_cell) * 0.75); padding: 0; border-inline-end: var(--fx-border-width-default) solid var(--fx-border-color-default); color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-regular); font-variant-numeric: tabular-nums; text-align: center; }\n  .fx-calendar__grid .fx-calendar__wk + .fx-calendar__cell, .fx-calendar__grid .fx-calendar__wk + .fx-calendar__dow { padding-inline-start: var(--fx-space-1); }\n  \n  .fx-calendar__grid[data-kind=\"decades\"] .fx-calendar__day { font-size: var(--fx-font-size-xs); }\n  .fx-calendar[data-mode=\"year\"] .fx-calendar__grid[data-kind=\"years\"] .fx-calendar__day { font-weight: var(--fx-font-weight-medium); }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div class=\"fx-calendar\" data-fx-calendar data-value=\"2026-10-17\" data-min=\"2026-10-05\" data-disabled=\"2026-10-21\" data-off-days=\"7\" aria-label=\"Uçraşuv sanasi\"></div>\n<div class=\"fx-calendar\" data-fx-calendar data-mode=\"range\" data-months=\"2\" data-start=\"2026-10-12\" data-end=\"2026-10-19\" aria-label=\"Hisobot davri\"></div>\n<div class=\"fx-calendar\" data-fx-calendar data-mode=\"month\" data-value=\"2026-10\" aria-label=\"Hisobot oyi\"></div>\n<div class=\"fx-calendar\" data-fx-calendar data-mode=\"multiple\" data-value=\"2026-11-02,2026-11-03,2026-11-09,2026-11-16\" data-footer=\"clear\" aria-label=\"Smena kunlari, noyabr\"></div>\n<!-- Hafta raqamlari (4.98) -->\n<div class=\"fx-calendar\" data-fx-calendar data-weeknums data-value=\"2026-10-21\" aria-label=\"Sprint rejasi — hafta raqamlari bilan\"></div>\n<!-- Yil (4.100): faqat yil -->\n<div class=\"fx-calendar\" data-fx-calendar data-mode=\"year\" data-value=\"2024\" data-max=\"2026-12-31\" data-footer=\"today\" aria-label=\"Moliyaviy yil\"></div>\n<!-- Oʻn yilliklardan boshlab: tugʻilgan sana -->\n<div class=\"fx-calendar\" data-fx-calendar data-level=\"decade\" data-value=\"1994-05-12\" data-max=\"2008-12-31\" aria-label=\"Tuğilgan sana\"></div>",
+    "dont": [
+      "Tuğilgan sana kabi 20+ yil orqaga ketadigan sana uçun faqat kalendar qöymang — fx-dateinput (yozib kiritiş) bering.",
+      "Öçirilgan kunni yaşirmang — sababini hint bilan yozing."
+    ],
+    "a11y": "APG Date Picker: role=grid, har kun tugma (aria-label «17-oktyabr 2026, şanba»), aria-selected hujayrada, aria-current=date bugunda; roving tabindex. Öçirilgan kun aria-disabled (fokus oladi). Sarlavha aria-live=polite.",
+    "qisqa": "Kunlarni oy böyiça körsatadi va sana yoki vaqt oraliğini tanlaşga yordam beradi.",
+    "category": "input",
+    "layer": "compound",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Sanani köz bilan tanlaş, oy va hafta kunlari kontekstida.",
+      "Hisobot davri (oraliq rejimi)."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Maydon içida sana tanlaş",
+        "use": "datepicker"
+      },
+      {
+        "text": "Tayyor oraliqlar (Bugun, 7 kun) bilan davr tanlaş",
+        "use": "daterange"
+      },
+      {
+        "text": "Faqat soat va daqiqa",
+        "use": "timefield"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-calendar",
+        "required": true
+      },
+      {
+        "part": "head",
+        "selector": ".fx-calendar__head"
+      },
+      {
+        "part": "title",
+        "selector": ".fx-calendar__title"
+      },
+      {
+        "part": "nav",
+        "selector": ".fx-calendar__nav"
+      },
+      {
+        "part": "grid",
+        "selector": ".fx-calendar__grid"
+      },
+      {
+        "part": "dow",
+        "selector": ".fx-calendar__dow"
+      },
+      {
+        "part": "cell",
+        "selector": ".fx-calendar__cell"
+      },
+      {
+        "part": "day",
+        "selector": ".fx-calendar__day"
+      },
+      {
+        "part": "foot",
+        "selector": ".fx-calendar__foot"
+      },
+      {
+        "part": "weeknum",
+        "selector": ".fx-calendar__wk"
+      }
+    ],
+    "options": {
+      "mode": {
+        "attr": "data-mode",
+        "default": "single",
+        "values": [
+          {
+            "value": "single",
+            "note": "bitta sana"
+          },
+          {
+            "value": "range",
+            "note": "boshlanish–tugash",
+            "selector": "[data-in-range]"
+          },
+          {
+            "value": "month",
+            "note": "faqat oy (hisobot davri)",
+            "selector": "[data-kind]"
+          },
+          {
+            "value": "multiple",
+            "note": "Bir neçta alohida kun; change → detail.values"
+          },
+          {
+            "value": "year",
+            "note": "faqat yil (qiymat «2026»)",
+            "selector": "[data-mode=\"year\"]"
+          }
+        ]
+      },
+      "size": {
+        "attr": "data-size",
+        "default": "md",
+        "values": [
+          {
+            "value": "md"
+          },
+          {
+            "value": "sm"
+          }
+        ]
+      },
+      "weeknums": {
+        "attr": "data-weeknums",
+        "default": null,
+        "values": [
+          {
+            "value": "",
+            "selector": ".fx-calendar__wk",
+            "note": "ISO hafta raqami ustuni"
+          }
+        ]
+      },
+      "level": {
+        "attr": "data-level",
+        "default": "day",
+        "values": [
+          {
+            "value": "decade",
+            "selector": "[data-kind=\"decades\"]",
+            "note": "ön yilliklardan boşlaş"
+          },
+          {
+            "value": "year",
+            "selector": "[data-kind]",
+            "note": "yillardan"
+          },
+          {
+            "value": "month",
+            "selector": "[data-kind]",
+            "note": "oylardan"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "today",
+        "trigger": "attribute",
+        "selector": "[data-today]"
+      },
+      {
+        "name": "selected",
+        "trigger": "attribute",
+        "selector": "[data-selected]"
+      },
+      {
+        "name": "in-range",
+        "trigger": "attribute",
+        "selector": "[data-in-range]"
+      },
+      {
+        "name": "disabled",
+        "trigger": "attribute",
+        "selector": "[aria-disabled=\"true\"]"
+      },
+      {
+        "name": "outside-month",
+        "trigger": "attribute",
+        "selector": "[data-outside]"
+      }
+    ],
+    "accessibility": {
+      "apg": "grid",
+      "role": "grid",
+      "keyboard": [
+        {
+          "keys": "← →",
+          "action": "Oldingi/keyingi kun"
+        },
+        {
+          "keys": "↑ ↓",
+          "action": "Oldingi/keyingi hafta"
+        },
+        {
+          "keys": "Home / End",
+          "action": "Haftaning boşi / oxiri (Du / Ya)"
+        },
+        {
+          "keys": "PageUp / PageDown",
+          "action": "Oldingi/keyingi oy"
+        },
+        {
+          "keys": "Shift + PageUp / PageDown",
+          "action": "Oldingi/keyingi yil"
+        },
+        {
+          "keys": "Enter / Boʻshliq",
+          "action": "Kunni tanlaydi"
+        },
+        {
+          "keys": "Esc",
+          "action": "Oy/yil körinişidan kunlarga qaytadi"
+        },
+        {
+          "keys": "← → ↑ ↓ (oʻn yilliklarda)",
+          "action": "10 / 30 yil; PageUp/PageDown — 120 yil"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-brand-solid",
+      "--fx-bg-brand-subtle",
+      "--fx-bg-muted",
+      "--fx-bg-pressed",
+      "--fx-border-color-default",
+      "--fx-border-color-focus",
+      "--fx-border-color-strong",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-control-h-md",
+      "--fx-control-h-sm",
+      "--fx-ease-standard",
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-font-weight-medium",
+      "--fx-font-weight-regular",
+      "--fx-font-weight-semibold",
+      "--fx-knob-pill",
+      "--fx-motion-base",
+      "--fx-motion-fast",
+      "--fx-motion-instant",
+      "--fx-motion-press",
+      "--fx-radius-control",
+      "--fx-size-icon-md",
+      "--fx-space-1",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-6",
+      "--fx-text-disabled",
+      "--fx-text-on-brand",
+      "--fx-text-primary",
+      "--fx-text-secondary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.23.0",
+    "updated": "0.29.0",
+    "changes": [
+      {
+        "version": "0.29.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Hafta raqamlari (4.98, data-weeknums) va yil / ön yillik körinişi (4.100): data-mode=\"year\", data-level=\"decade\" — tuğilgan sanaga tez sakraş."
+          }
+        ]
+      },
+      {
+        "version": "0.28.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Bir neçta sanani tanlaş (data-mode=\"multiple\")"
+          }
+        ]
+      },
+      {
+        "version": "0.23.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Kalendar: kun, oraliq (2 oy), oy/yil tanlagiç; hafta Duşanbadan, özbekça nomlar, APG klaviaturasi"
+          }
+        ]
+      }
+    ]
+  }
+}

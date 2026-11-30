@@ -1,0 +1,233 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "features",
+  "type": "registry:style",
+  "title": "Xususiyatlar bölimi",
+  "description": "Landingdagi xususiyatlar bölimi (4.171): markazlaşgan sarlavha bloki (eyebrow, sarlavha, izoh) va ikonli tör — har bandda rangli ikon (toifa ranglari), nom va qisqa izoh; data-layout=\"cards\" — har band karta içida. Ikkinçi şakl — almaşinuvçi qatorlar (.fx-features__rows): matn va media yonma-yon, har keyingi qatorda örin almaşadi; matn ostida ✓ röyxat. Telefonda bitta ustun.",
+  "files": [
+    {
+      "path": "foxui/features.css",
+      "type": "registry:file",
+      "target": "foxui/features.css",
+      "content": "@layer fx.components {\n  \n  .fx-features { display: grid; gap: var(--fx-space-12); }\n  .fx-features__head { display: grid; justify-items: center; gap: var(--fx-space-3); max-inline-size: calc(var(--fx-dialog-width) * 1.5); margin-inline: auto; text-align: center; }\n  .fx-features__eyebrow { margin: 0; color: var(--fx-text-brand); font-size: var(--fx-font-size-sm); font-weight: var(--fx-font-weight-semibold); }\n  .fx-features__title { margin: 0; font-family: var(--fx-font-family-display); font-size-adjust: var(--fx-font-adjust-display); font-size: var(--fx-font-size-display-sm); font-weight: var(--fx-font-weight-semibold); line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; }\n  .fx-features__text { margin: 0; color: var(--fx-text-secondary); font-size: var(--fx-font-size-md); text-wrap: pretty; }\n  .fx-features__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--fx-popover-width) * 0.85)), 1fr)); gap: var(--fx-space-10) var(--fx-space-8); margin: 0; padding: 0; list-style: none; }\n  .fx-features__item { display: grid; align-content: start; gap: var(--fx-space-2); }\n  .fx-features__icon { display: grid; place-items: center; inline-size: var(--fx-size-control-md); block-size: var(--fx-size-control-md); margin-block-end: var(--fx-space-2); border-radius: var(--fx-radius-control); background: var(--fx-bg-brand-subtle); color: var(--fx-text-brand); }\n  .fx-features__icon > svg { inline-size: var(--fx-size-icon-lg); block-size: var(--fx-size-icon-lg); }\n  .fx-features__icon[data-color=\"blue\"] { background: var(--fx-bg-category-blue-subtle); color: var(--fx-text-primary); }\n  .fx-features__icon[data-color=\"green\"] { background: var(--fx-bg-category-green-subtle); color: var(--fx-text-primary); }\n  .fx-features__icon[data-color=\"pink\"] { background: var(--fx-bg-category-pink-subtle); color: var(--fx-text-primary); }\n  .fx-features__icon[data-color=\"yellow\"] { background: var(--fx-bg-category-yellow-subtle); color: var(--fx-text-primary); }\n  .fx-features__icon[data-color=\"coral\"] { background: var(--fx-bg-category-coral-subtle); color: var(--fx-text-primary); }\n  .fx-features__icon[data-color=\"purple\"] { background: var(--fx-bg-category-purple-subtle); color: var(--fx-text-primary); }\n  .fx-features__name { margin: 0; font-size: var(--fx-font-size-md); font-weight: var(--fx-font-weight-semibold); }\n  .fx-features__desc { margin: 0; color: var(--fx-text-secondary); font-size: var(--fx-font-size-sm); line-height: 1.6; text-wrap: pretty; }\n  .fx-features__more { justify-self: start; margin-block-start: var(--fx-space-1); font-size: var(--fx-font-size-sm); }\n  \n  .fx-features[data-layout=\"cards\"] .fx-features__grid { gap: var(--fx-space-4); }\n  .fx-features[data-layout=\"cards\"] .fx-features__item { padding: var(--fx-space-6); border: var(--fx-border-width-default) solid var(--fx-border-color-surface); border-radius: var(--fx-radius-surface); background: var(--fx-bg-surface); box-shadow: var(--fx-shadow-sm); }\n  \n  .fx-features[data-layout=\"list\"] .fx-features__grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--fx-popover-width) * 1.15)), 1fr)); gap: var(--fx-space-10) var(--fx-space-12); }\n  .fx-features[data-layout=\"list\"] .fx-features__item { grid-template-columns: auto minmax(0, 1fr); column-gap: var(--fx-space-4); row-gap: var(--fx-space-1); }\n  .fx-features[data-layout=\"list\"] .fx-features__item > :not(.fx-features__icon) { grid-column: 2; }\n  .fx-features[data-layout=\"list\"] .fx-features__icon { grid-column: 1; grid-row: 1; inline-size: auto; block-size: 1lh; margin: 0; border-radius: 0; background: none; color: var(--fx-text-primary); font-size: var(--fx-font-size-xl); line-height: 1.3; }\n  .fx-features[data-layout=\"list\"] .fx-features__icon > svg { inline-size: var(--fx-size-icon-md); block-size: var(--fx-size-icon-md); }\n  .fx-features[data-layout=\"list\"] .fx-features__name { font-size: var(--fx-font-size-xl); font-weight: var(--fx-font-weight-bold); line-height: 1.3; letter-spacing: -0.01em; text-wrap: balance; }\n  .fx-features[data-layout=\"list\"] .fx-features__desc { color: var(--fx-text-tertiary); font-size: var(--fx-font-size-lg); line-height: 1.7; }\n  \n  .fx-features__rows { display: grid; gap: calc(var(--fx-space-12) * 1.5); }\n  .fx-features__row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: var(--fx-space-12); }\n  .fx-features__row:nth-child(even) > .fx-features__media { order: -1; }\n  .fx-features__row > .fx-features__item { gap: var(--fx-space-3); }\n  .fx-features__row .fx-features__name { font-size: var(--fx-font-size-xl); }\n  .fx-features__row .fx-features__desc { font-size: var(--fx-font-size-md); }\n  .fx-features__media { position: relative; display: grid; place-items: center; min-block-size: calc(var(--fx-space-12) * 6); padding: var(--fx-space-6); overflow: hidden; isolation: isolate; border: var(--fx-border-width-default) solid var(--fx-border-color-surface); border-radius: var(--fx-radius-overlay); background: var(--fx-bg-subtle); }\n  .fx-features__media > :is(img, video) { inline-size: 100%; block-size: 100%; object-fit: cover; }\n  .fx-features__list { display: grid; gap: var(--fx-space-2); margin: var(--fx-space-2) 0 0; padding: 0; list-style: none; font-size: var(--fx-font-size-sm); }\n  .fx-features__list > li { display: flex; gap: var(--fx-space-2); }\n  .fx-features__list > li::before { content: \"\"; flex: none; inline-size: var(--fx-size-icon-md); block-size: var(--fx-size-icon-md); background: var(--fx-fg-success); mask: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='8' fill='black' opacity='.18'/%3E%3Cpath d='M6.5 10.2l2.4 2.4 4.6-5' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E\") center / contain no-repeat; }\n  .fx-features[data-align=\"start\"] .fx-features__head { justify-items: start; margin-inline: 0; text-align: start; }\n  @media (max-width: 839.98px) {\n    .fx-features__row { grid-template-columns: minmax(0, 1fr); gap: var(--fx-space-6); }\n    .fx-features__row:nth-child(even) > .fx-features__media { order: 0; }\n  }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<section class=\"fx-features\" aria-labelledby=\"ft-t\">\n  <header class=\"fx-features__head\"><p class=\"fx-features__eyebrow\">Nega FoxUI</p><h2 class=\"fx-features__title\" id=\"ft-t\">Bir marta quriladi — hamma joyda işlaydi</h2><p class=\"fx-features__text\">Şakl va tizim FoxUI'dan, rang va şrift — tanlanadigan kutubxonadan.</p></header>\n  <ul class=\"fx-features__grid\">\n    <li class=\"fx-features__item\"><span class=\"fx-features__icon\" data-color=\"purple\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.9 1.2-1.8-.5-1.1.3-2.2 1.5-2.2H17a4 4 0 0 0 4-4c0-5-4-10-9-10z\"/><circle cx=\"7.5\" cy=\"11\" r=\"1\"/><circle cx=\"10.5\" cy=\"7\" r=\"1\"/><circle cx=\"15.5\" cy=\"7.5\" r=\"1\"/></svg></span><h3 class=\"fx-features__name\">8 rang mavzusi</h3><p class=\"fx-features__desc\">Brendingizga eng yaqinini tanlang — pastel, neytral va holat ranglari mavzu bilan birga keladi.</p></li>\n    <li class=\"fx-features__item\"><span class=\"fx-features__icon\" data-color=\"green\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z\"/><path d=\"M8.5 12l2.5 2.5 4.5-5\"/></svg></span><h3 class=\"fx-features__name\">Kontrast qöriqçisi</h3><p class=\"fx-features__desc\">Har mavzu yoruğ va qoronği rejimda WCAG AA tekşiruvidan ötadi — build'da, avtomatik.</p></li>\n    <li class=\"fx-features__item\"><span class=\"fx-features__icon\" data-color=\"blue\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 7V5h16v2M9 19h6M12 5v14\"/></svg></span><h3 class=\"fx-features__name\">Özbekça şriftlar</h3><p class=\"fx-features__desc\">Kutubxonadagi har şrift ʻ belgisini töğri çiqaradi; almaşsa ham ölçam buzilmaydi.</p></li>\n    <li class=\"fx-features__item\"><span class=\"fx-features__icon\" data-color=\"pink\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z\"/><path d=\"M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z\"/></svg></span><h3 class=\"fx-features__name\">AI agent uçun MCP</h3><p class=\"fx-features__desc\">Agent komponent, token va qoidalarni özi oladi — öylab topmaydi.</p></li>\n    <li class=\"fx-features__item\"><span class=\"fx-features__icon\" data-color=\"yellow\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 11a8 8 0 0 0-14.5-4.5L4 8M4 4v4h4M4 13a8 8 0 0 0 14.5 4.5L20 16M20 20v-4h-4\"/></svg></span><h3 class=\"fx-features__name\">Yangilaniş — taklif</h3><p class=\"fx-features__desc\">npx foxui update nima özgarganini körsatadi; qabul qiliş sizning qölingizda.</p></li>\n    <li class=\"fx-features__item\"><span class=\"fx-features__icon\" data-color=\"coral\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M13 2L4 14h7l-1 8 9-12h-7z\"/></svg></span><h3 class=\"fx-features__name\">Yengil va tez</h3><p class=\"fx-features__desc\">Boğliqliksiz CSS va kiçik JS xulqlar; ikonlar sahifada bir marta.</p></li>\n  </ul>\n</section>\n<section class=\"fx-features\" style=\"margin-block-start:var(--fx-space-12)\" aria-label=\"Batafsil\">\n  <div class=\"fx-features__rows\">\n    <div class=\"fx-features__row\"><div class=\"fx-features__item\"><p class=\"fx-features__eyebrow\">Mexanizm va libos</p><h3 class=\"fx-features__name\">Avval işlaydi, keyin çiroyli böladi</h3><p class=\"fx-features__desc\">Sahifa, forma va ma'lumot «kulrang qolip»da quriladi; libos tokenlar orqali keyin kiyiladi — mexanizm özgarmaydi.</p><ul class=\"fx-features__list\"><li>Mavzu bitta atribut bilan almaşadi</li><li>Uslub: Qattiq, Örta, Momiq, Aylana</li><li>Yoruğ va qoronği — avtomatik</li></ul></div><div class=\"fx-features__media\" aria-hidden=\"true\"><div class=\"fx-bg\" data-pattern=\"dots\"></div><div class=\"fx-card\" style=\"inline-size:min(100%,20rem)\"><h4 class=\"fx-card__title\">Yangi ariza</h4><p class=\"fx-card__text\">Aziz Karimov · +998 90 123 45 67</p><button class=\"fx-btn\" data-variant=\"primary\" type=\"button\" tabindex=\"-1\">Qabul qiliş</button></div></div></div>\n    <div class=\"fx-features__row\"><div class=\"fx-features__item\"><p class=\"fx-features__eyebrow\">Qöriqçi</p><h3 class=\"fx-features__name\">Xato kodga yetib bormaydi</h3><p class=\"fx-features__desc\">HEX rang, qölda yozilgan oraliq yoki notöğri ʻ — npx foxui check hammasini topadi va qanday tuzatişni aytadi.</p></div><div class=\"fx-features__media\" aria-hidden=\"true\"><div class=\"fx-code\" data-variant=\"snippet\"><pre class=\"fx-code__pre\"><code>npx foxui check</code></pre></div></div></div>\n  </div>\n</section>\n<section class=\"fx-features\" data-layout=\"list\" data-align=\"start\" aria-labelledby=\"ft-l\">\n  <header class=\"fx-features__head\"><h2 class=\"fx-features__title\" id=\"ft-l\">Asosiy tamoyillar</h2></header>\n  <ul class=\"fx-features__grid\">\n    <li class=\"fx-features__item\"><span class=\"fx-features__icon\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18\"/></svg></span><h3 class=\"fx-features__name\">Har fakt — manbasi bilan</h3><p class=\"fx-features__desc\">Har sana, joy va raqam raqamli manbaga ulangan — bosing va öz közingiz bilan köring.</p></li>\n    <li class=\"fx-features__item\"><span class=\"fx-features__icon\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"13\" r=\"7\"/><path d=\"M12 10v3l2 2M5 4 3 6M19 4l2 2\"/></svg></span><h3 class=\"fx-features__name\">Har özgarişning tarixi</h3><p class=\"fx-features__desc\">Kim, qaçon va qaysi manba asosida özgartirgani sanadda saqlanadi — heç kim matnni jimgina özgartira olmaydi.</p></li>\n    <li class=\"fx-features__item\"><span class=\"fx-features__icon\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"M3 10h18M7 15h4\"/></svg></span><h3 class=\"fx-features__name\">Işonçni insonlar belgilaydi</h3><p class=\"fx-features__desc\">Ball sovğa qilinmaydi: manba, tekşiruv va öquvçilar bahosidan yiğiladi.</p></li>\n  </ul>\n</section>",
+    "dont": [
+      "Törga 9 tadan ortiq band qöymang — eng muhim 3–6 tasi.",
+      "Har bandga uzun abzats yozmang — nom + 1–2 qator.",
+      "Ikonlarni bezak uçun turli uslubda aralaştirmang — bitta çiziq qalinligi."
+    ],
+    "a11y": "<section aria-labelledby> + h2; bandlar — röyxat (ul/li), nomlar h3. Ikon va media bezak (aria-hidden). ✓ belgili röyxat CSS'da — matn özi tuşunarli bölsin.",
+    "qisqa": "Mahsulot xususiyatlarini nom, qisqa izoh va rasm yoki ikon bilan taniştiradi.",
+    "category": "layout",
+    "layer": "pattern",
+    "implementation": "css",
+    "whenToUse": [
+      "Landingda mahsulot imkoniyatlarini 3–6 band bilan körsatiş.",
+      "Muhim 2–3 imkoniyatni media bilan batafsil oçiş (rows)."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Turli ölçamdagi vizual mozaika",
+        "use": "bento"
+      },
+      {
+        "text": "Tariflarni taqqoslaş",
+        "use": "pricing"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-features",
+        "required": true
+      },
+      {
+        "part": "head",
+        "selector": ".fx-features__head"
+      },
+      {
+        "part": "eyebrow",
+        "selector": ".fx-features__eyebrow"
+      },
+      {
+        "part": "title",
+        "selector": ".fx-features__title"
+      },
+      {
+        "part": "text",
+        "selector": ".fx-features__text"
+      },
+      {
+        "part": "grid",
+        "selector": ".fx-features__grid"
+      },
+      {
+        "part": "item",
+        "selector": ".fx-features__item",
+        "required": true
+      },
+      {
+        "part": "icon",
+        "selector": ".fx-features__icon"
+      },
+      {
+        "part": "name",
+        "selector": ".fx-features__name",
+        "required": true
+      },
+      {
+        "part": "desc",
+        "selector": ".fx-features__desc"
+      },
+      {
+        "part": "more (havola)",
+        "selector": ".fx-features__more"
+      },
+      {
+        "part": "rows",
+        "selector": ".fx-features__rows"
+      },
+      {
+        "part": "row",
+        "selector": ".fx-features__row"
+      },
+      {
+        "part": "media",
+        "selector": ".fx-features__media"
+      },
+      {
+        "part": "list (✓ röyxat)",
+        "selector": ".fx-features__list"
+      }
+    ],
+    "options": {
+      "layout": {
+        "attr": "data-layout",
+        "default": "grid",
+        "values": [
+          {
+            "value": "cards",
+            "note": "har band karta içida"
+          },
+          {
+            "value": "list",
+            "note": "röyxat: çapda kiçik ikon, yirik sarlavha, och izoh — kartasiz, keng havo; kengda 2 ustun"
+          }
+        ]
+      },
+      "align": {
+        "attr": "data-align",
+        "default": "center",
+        "values": [
+          {
+            "value": "start",
+            "note": "sarlavha çapda"
+          }
+        ]
+      },
+      "color": {
+        "attr": "data-color",
+        "default": "brand",
+        "selector": ".fx-features__icon",
+        "values": [
+          {
+            "value": "blue"
+          },
+          {
+            "value": "green"
+          },
+          {
+            "value": "pink"
+          },
+          {
+            "value": "yellow"
+          },
+          {
+            "value": "coral"
+          },
+          {
+            "value": "purple"
+          }
+        ]
+      }
+    },
+    "states": [],
+    "accessibility": {
+      "role": "region",
+      "keyboard": []
+    },
+    "tokens": [
+      "--fx-bg-brand-subtle",
+      "--fx-bg-category-blue-subtle",
+      "--fx-bg-category-coral-subtle",
+      "--fx-bg-category-green-subtle",
+      "--fx-bg-category-pink-subtle",
+      "--fx-bg-category-purple-subtle",
+      "--fx-bg-category-yellow-subtle",
+      "--fx-bg-subtle",
+      "--fx-bg-surface",
+      "--fx-border-color-surface",
+      "--fx-border-width-default",
+      "--fx-dialog-width",
+      "--fx-fg-success",
+      "--fx-font-adjust-display",
+      "--fx-font-family-display",
+      "--fx-font-size-display-sm",
+      "--fx-font-size-lg",
+      "--fx-font-size-md",
+      "--fx-font-size-sm",
+      "--fx-font-size-xl",
+      "--fx-font-weight-bold",
+      "--fx-font-weight-semibold",
+      "--fx-popover-width",
+      "--fx-radius-control",
+      "--fx-radius-overlay",
+      "--fx-radius-surface",
+      "--fx-shadow-sm",
+      "--fx-size-control-md",
+      "--fx-size-icon-lg",
+      "--fx-size-icon-md",
+      "--fx-space-1",
+      "--fx-space-10",
+      "--fx-space-12",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-space-6",
+      "--fx-space-8",
+      "--fx-text-brand",
+      "--fx-text-primary",
+      "--fx-text-secondary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.28.0",
+    "updated": "0.99.8",
+    "changes": [
+      {
+        "version": "0.99.8",
+        "date": "2026-10-27",
+        "items": [
+          {
+            "type": "new",
+            "text": "Xususiyatlar bölimida röyxat körinişi (data-layout=\"list\"): çapda kiçik bir rangli ikon sarlavhaning birinçi qatori bilan bir tekisda, yirik qalin sarlavha, ostida och izoh keng qator oraliğida; karta, çiziq va ikon foni yöq, bandlar orasida katta havo; kengda 2 ustun, telefonda bitta (Ustoz: «tipografiya çiroyli»)."
+          }
+        ]
+      },
+      {
+        "version": "0.28.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "new",
+            "text": "Xususiyatlar bölimi: ikonli tör, kartalar, almaşinuvçi qatorlar"
+          }
+        ]
+      }
+    ]
+  }
+}

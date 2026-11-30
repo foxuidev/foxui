@@ -1,0 +1,126 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "count",
+  "type": "registry:style",
+  "title": "Son belgisi",
+  "description": "Ikon yoki tugma ustidagi kiçik son (öqilmagan xabarlar) yoki nuqta. Ota elementga position: relative kerak. Kengaytma: data-inline (ota elementsiz, oqim ichida), data-tone=neutral|brand|success.",
+  "files": [
+    {
+      "path": "foxui/count.css",
+      "type": "registry:file",
+      "target": "foxui/count.css",
+      "content": "@layer fx.components {\n  \n  .fx-count {\n    position: absolute;\n    inset-block-start: calc(var(--fx-space-1) * -1);\n    inset-inline-end: calc(var(--fx-space-1) * -1);\n    min-inline-size: var(--fx-size-icon-md);\n    block-size: var(--fx-size-icon-md);\n    box-sizing: border-box;\n    padding-inline: calc(var(--fx-space-1) / 2); \n    display: inline-grid;\n    place-items: center;\n    border-radius: var(--fx-radius-circle);\n    border: var(--fx-border-width-focus) solid var(--fx-bg-surface);\n    background: var(--fx-bg-error-solid);\n    color: var(--fx-text-on-error);\n    font-size: var(--fx-font-size-xs);\n    font-weight: var(--fx-font-weight-semibold);\n    font-variant-numeric: tabular-nums;\n    line-height: 1;\n  }\n  .fx-count[data-shape=\"dot\"] { min-inline-size: 0; inline-size: var(--fx-size-status-dot); block-size: var(--fx-size-status-dot); padding: 0; inset-block-start: 0; inset-inline-end: 0; }\n  \n  .fx-count[data-bump] { animation: fx-count-bump var(--fx-motion-slow) var(--fx-ease-spring); }\n  @keyframes fx-count-bump { 40% { scale: 1.25; } }\n  \n  .fx-count[data-inline] { position: static; display: inline-grid; border-width: 0; vertical-align: middle; }\n  .fx-count[data-tone=\"neutral\"] { background: var(--fx-bg-muted); color: var(--fx-text-secondary); }\n  .fx-count[data-tone=\"brand\"] { background: var(--fx-bg-brand-solid); color: var(--fx-text-on-brand); }\n  .fx-count[data-tone=\"success\"] { background: var(--fx-fg-success); color: var(--fx-bg-surface); }\n  @media (forced-colors: active) { .fx-count { border-color: ButtonText; background: Highlight; color: HighlightText; forced-color-adjust: none; } }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<button class=\"fx-btn\" data-shape=\"icon\" aria-label=\"Xabarlar, 3 ta yangi\" style=\"position: relative\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 6h16v12H4z\"/><path d=\"m4 7 8 6 8-6\"/></svg><span class=\"fx-count\" aria-hidden=\"true\">3</span></button>\n<button class=\"fx-btn\" data-shape=\"icon\" aria-label=\"Bildirişnomalar, yangisi bor\" style=\"position: relative\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15z\"/><path d=\"M10 21h4\"/></svg><span class=\"fx-count\" data-shape=\"dot\" aria-hidden=\"true\"></span></button>\n<span class=\"fx-count\" data-inline data-tone=\"neutral\">12</span>",
+    "dont": [
+      "99 dan katta sonni töliq yozmang — «99+»."
+    ],
+    "a11y": "Son ota elementning aria-label'ida söz bilan; belgining özi aria-hidden.",
+    "qisqa": "Tugma yoki ikon yonida öqilmagan xabarlar kabi yangiliklarning sonini körsatadi.",
+    "category": "display",
+    "layer": "molecule",
+    "implementation": "css",
+    "whenToUse": [
+      "Ikon ustida yangi narsalar soni yoki borligi."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Matn yonidagi son (filtr, tab)",
+        "use": "badge"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-count",
+        "required": true
+      }
+    ],
+    "options": {
+      "shape": {
+        "attr": "data-shape",
+        "default": "number",
+        "values": [
+          {
+            "value": "number"
+          },
+          {
+            "value": "dot"
+          }
+        ]
+      },
+      "inline": {
+        "attr": "data-inline",
+        "default": null,
+        "values": [
+          {
+            "value": "true",
+            "selector": "[data-inline]"
+          }
+        ]
+      },
+      "tone": {
+        "attr": "data-tone",
+        "default": null,
+        "values": [
+          {
+            "value": "neutral"
+          },
+          {
+            "value": "brand"
+          },
+          {
+            "value": "success"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "bump",
+        "trigger": "attribute",
+        "selector": "[data-bump]"
+      }
+    ],
+    "accessibility": {
+      "keyboard": []
+    },
+    "tokens": [
+      "--fx-bg-brand-solid",
+      "--fx-bg-error-solid",
+      "--fx-bg-muted",
+      "--fx-bg-surface",
+      "--fx-border-width-focus",
+      "--fx-ease-spring",
+      "--fx-fg-success",
+      "--fx-font-size-xs",
+      "--fx-font-weight-semibold",
+      "--fx-motion-slow",
+      "--fx-radius-circle",
+      "--fx-size-icon-md",
+      "--fx-size-status-dot",
+      "--fx-space-1",
+      "--fx-text-on-brand",
+      "--fx-text-on-error",
+      "--fx-text-secondary"
+    ],
+    "since": "0.8.0",
+    "updated": "0.8.0",
+    "changes": [
+      {
+        "version": "0.8.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Son belgisi — ikon ustida son yoki nuqta"
+          }
+        ]
+      }
+    ]
+  }
+}

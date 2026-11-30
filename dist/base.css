@@ -1,0 +1,85 @@
+@layer fx.reset, fx.tokens, fx.base, fx.components, fx.utilities;
+
+@layer fx.base {
+  :root {
+    color-scheme: light;
+    font-family: var(--fx-font-family-sans);
+    font-size-adjust: var(--fx-font-adjust-sans); 
+    color: var(--fx-text-primary);
+    background: var(--fx-bg-page);
+  }
+  [data-fx-scheme="dark"] { color-scheme: dark; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-fx-scheme="light"]) { color-scheme: dark; }
+  }
+  
+  [data-fx-scheme] { color: var(--fx-text-primary); background: var(--fx-bg-page); }
+  
+  [hidden]:not([hidden="until-found"]) { display: none !important; }
+  
+  ::selection { background: var(--fx-selection-bg); color: var(--fx-selection-text); }
+  :root { scrollbar-color: var(--fx-scrollbar-thumb) var(--fx-scrollbar-track); --fx-scroll-hide: 2s; }
+  
+  .fx-clock__s { color: var(--fx-clock-seconds); }
+  
+  :where(pre, .fx-table-scroll, .fx-gantt, .fx-board, .fx-schedule, .fx-datagrid):not([data-fx-vscroll]), [data-fx-hscroll] { scrollbar-width: thin; scrollbar-color: transparent transparent; }
+  :where(pre, .fx-table-scroll, .fx-gantt, .fx-board, .fx-schedule, .fx-datagrid, [data-fx-hscroll])[data-fx-scrolling] { scrollbar-color: var(--fx-scrollbar-thumb) transparent; }
+  
+  summary { list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  :where(details[data-fx-chevron] > summary, .fx-prose details > summary:not([class]))::before { content: ""; display: inline-block; inline-size: 1em; block-size: 1em; margin-inline-end: var(--fx-space-2); vertical-align: -0.125em; background: currentColor; opacity: 0.55; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; rotate: -90deg; transition: rotate var(--fx-motion-fast) var(--fx-ease-standard); }
+  :where(details[data-fx-chevron][open] > summary, .fx-prose details[open] > summary:not([class]))::before { rotate: 0deg; }
+  :where(details[data-fx-chevron] > summary, .fx-prose details > summary:not([class])) { cursor: pointer; }
+  
+  @property --_edge-s { syntax: '<length>'; inherits: false; initial-value: 0px; }
+  @property --_edge-e { syntax: '<length>'; inherits: false; initial-value: 0px; }
+  @keyframes fx-edge-x { 0% { --_edge-s: 0px; --_edge-e: var(--fx-space-8); } 8%, 92% { --_edge-s: var(--fx-space-8); --_edge-e: var(--fx-space-8); } 100% { --_edge-s: var(--fx-space-8); --_edge-e: 0px; } }
+  
+  @keyframes fx-pulse { 50% { opacity: 0.35; } }
+  @keyframes fx-spin { to { rotate: 1turn; } }
+  @keyframes fx-fade-in { from { opacity: 0; } }
+  
+  @media (prefers-reduced-motion: reduce) {
+    
+    :root, [data-fx-personality], [data-fx-motion] {
+      --fx-knob-motion: 0; --fx-knob-motion-press: 0; --fx-knob-motion-lift: 0; --fx-knob-motion-stagger: 0; --fx-knob-motion-loop: 0;
+      --fx-motion-shift-sm: 0px; --fx-motion-shift-md: 0px; --fx-motion-shift-lg: 0px; --fx-motion-scale-enter: 1;
+    }
+  }
+}
+
+@layer fx.utilities {
+  
+  .fx-sr-only:not(:focus-within, :focus) { position: absolute; inset-block-start: 0; inset-inline-start: 0; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  
+  table.fx-sr-only:not(:focus-within, :focus) { position: fixed; }
+  .fx-skip-link:not(:focus) { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .fx-skip-link:focus { position: fixed; inset-block-start: var(--fx-space-2); inset-inline-start: var(--fx-space-2); z-index: 10; padding: var(--fx-space-2) var(--fx-space-4); border-radius: var(--fx-radius-control); background: var(--fx-bg-brand-solid); color: var(--fx-text-on-brand); }
+}
+
+@layer fx.utilities {
+  
+  .fx-shimmer-text { background: linear-gradient(90deg, var(--fx-text-tertiary) 35%, var(--fx-text-primary) 50%, var(--fx-text-tertiary) 65%) 0 0 / 300% 100% text; color: transparent; animation: fx-shimmer-text var(--fx-duration-shimmer) linear infinite; }
+  @keyframes fx-shimmer-text { from { background-position: 100% 0; } to { background-position: 0 0; } }
+  @media (prefers-reduced-motion: reduce) { .fx-shimmer-text { animation: none; color: var(--fx-text-tertiary); background: none; } }
+  
+  [data-fx-stagger] > * { animation: fx-stagger-in calc(var(--fx-motion-base) * var(--fx-knob-motion-stagger)) var(--fx-ease-enter) both; }
+  [data-fx-stagger] > :nth-child(2) { animation-delay: calc(var(--fx-duration-stagger) * 1 * var(--fx-knob-motion-stagger)); }
+  [data-fx-stagger] > :nth-child(3) { animation-delay: calc(var(--fx-duration-stagger) * 2 * var(--fx-knob-motion-stagger)); }
+  [data-fx-stagger] > :nth-child(4) { animation-delay: calc(var(--fx-duration-stagger) * 3 * var(--fx-knob-motion-stagger)); }
+  [data-fx-stagger] > :nth-child(5) { animation-delay: calc(var(--fx-duration-stagger) * 4 * var(--fx-knob-motion-stagger)); }
+  [data-fx-stagger] > :nth-child(6) { animation-delay: calc(var(--fx-duration-stagger) * 5 * var(--fx-knob-motion-stagger)); }
+  [data-fx-stagger] > :nth-child(7) { animation-delay: calc(var(--fx-duration-stagger) * 6 * var(--fx-knob-motion-stagger)); }
+  [data-fx-stagger] > :nth-child(n + 8) { animation-delay: calc(var(--fx-duration-stagger) * 7 * var(--fx-knob-motion-stagger)); }
+  @keyframes fx-stagger-in { from { opacity: 0; translate: 0 var(--fx-motion-shift-md); } }
+  
+  @property --fx-glow-angle { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+  .fx-glow { border: var(--fx-border-width-default) solid transparent; background: linear-gradient(var(--fx-bg-surface), var(--fx-bg-surface)) padding-box, conic-gradient(from var(--fx-glow-angle), var(--fx-viz-brand), var(--fx-viz-accent), var(--fx-color-pastel-pink), var(--fx-viz-brand)) border-box; }
+  [data-fx-motion="expressive"] .fx-glow { animation: fx-glow-spin calc(var(--fx-duration-shimmer) * 3) linear infinite; }
+  @keyframes fx-glow-spin { to { --fx-glow-angle: 360deg; } }
+  @media (prefers-reduced-motion: reduce) { .fx-glow { animation: none; } }
+  
+  [data-fx-motion="none"] :is(*, *::before, *::after) { animation-iteration-count: 1 !important; }
+  
+  [data-fx-edge="hybrid"] :is(.fx-card, .fx-chartcard, .fx-plan, .fx-stat, .fx-dialog, .fx-sheet, .fx-popover, .fx-menu, .fx-hovercard, .fx-command, .fx-drawer, .fx-accordion, .fx-datagrid, .fx-kanban__col, .fx-shell__side, .fx-settings) * { --fx-border-color-surface: var(--fx-border-color-default); --fx-knob-outline: 1; }
+}

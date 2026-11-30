@@ -1,0 +1,140 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tags",
+  "type": "registry:style",
+  "title": "Teg kiritiş",
+  "description": "Maydon içida chiplar: yozib Enter yoki vergul bosilsa teg qöşiladi, böş joyda Backspace oxirgisini olib taşlaydi, joylangan matn vergul va qator böyiça bölinadi. Takror teg qöşilmaydi; ixtiyoriy çegara (data-max). Qiymatlar yaşirin maydonda vergul bilan.",
+  "files": [
+    {
+      "path": "foxui/tags.css",
+      "type": "registry:file",
+      "target": "foxui/tags.css",
+      "content": "@layer fx.components {\n  \n  .fx-tags {\n    --_h: var(--fx-control-h-md);\n    display: flex;\n    flex-wrap: wrap;\n    align-items: center;\n    gap: var(--fx-space-1);\n    box-sizing: border-box;\n    inline-size: 100%;\n    min-block-size: var(--_h);\n    padding: calc(var(--fx-space-1) + var(--fx-space-1) / 2) var(--fx-space-3);\n    background: var(--fx-bg-field);\n    border: var(--fx-border-width-default) solid var(--fx-border-color-field);\n    border-radius: calc(var(--fx-knob-pill) * var(--_h) / 2 + (1 - var(--fx-knob-pill)) * var(--fx-radius-control));\n    cursor: text;\n    transition: border-color var(--fx-motion-fast) var(--fx-ease-standard);\n  }\n  .fx-tags:hover { border-color: color-mix(in oklab, var(--fx-border-color-strong) calc((1 - var(--fx-knob-field-fill)) * 100%), transparent); }\n  .fx-tags:focus-within { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: calc(var(--fx-border-width-default) * -1); }\n  .fx-tags > .fx-chip { justify-self: auto; }\n  .fx-tags__input { flex: 1; min-inline-size: calc(var(--fx-space-12) * 2); block-size: calc(var(--_h) - var(--fx-space-4)); padding: 0 var(--fx-space-1); border: 0; background: transparent; color: var(--fx-text-primary); font: inherit; font-size: var(--fx-font-size-md); }\n  .fx-tags__input:focus { outline: none; }\n  .fx-tags__input::placeholder { color: var(--fx-text-tertiary); }\n  .fx-tags[data-size=\"sm\"] { --_h: var(--fx-control-h-sm); }\n  .fx-tags[data-full] .fx-tags__input { display: none; }\n  .fx-tags[data-disabled] { background: var(--fx-bg-muted); cursor: not-allowed; }\n  .fx-field[data-invalid] .fx-tags { border-color: var(--fx-border-color-error); }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<label class=\"fx-field\" for=\"tg1\"><span class=\"fx-label\">Mijoz teglari</span></label>\n<div class=\"fx-tags\" data-fx-tags data-max=\"8\">\n  <span class=\"fx-chip\" data-type=\"tag\" data-value=\"VIP\">VIP <button type=\"button\" class=\"fx-chip__remove\" aria-label=\"Olib taşlaş: VIP\">×</button></span>\n  <span class=\"fx-chip\" data-type=\"tag\" data-value=\"Ulgurji\">Ulgurji <button type=\"button\" class=\"fx-chip__remove\" aria-label=\"Olib taşlaş: Ulgurji\">×</button></span>\n  <input class=\"fx-tags__input\" id=\"tg1\" type=\"text\" autocomplete=\"off\" placeholder=\"Teg yozing, Enter bosing\" aria-describedby=\"tg1-h\">\n  <input type=\"hidden\" name=\"teglar\" value=\"VIP,Ulgurji\">\n</div>\n<p class=\"fx-hint\" id=\"tg1-h\">Enter yoki vergul — qöşadi; Backspace — oxirgisini olib taşlaydi.</p>",
+    "dont": [
+      "Tayyor röyxatdan tanlanadigan bölsa teg kiritiş emas — combobox (köp tanlov).",
+      "Teg uzun jumla bölmasin — qisqa söz."
+    ],
+    "a11y": "Qöşiş va olib taşlaş ekran öquvçiga aria-live orqali aytiladi; har chipda «Olib taşlaş: nom» tugmasi (Tab, Enter).",
+    "qisqa": "Maydonga bir neçta teg yozib qöşiş va kerak bölsa ularni olib taşlaşga imkon beradi.",
+    "category": "input",
+    "layer": "compound",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Erkin teglar, kalit sözlar, email röyxati."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Tayyor variantlardan köp tanlov",
+        "use": "combobox"
+      },
+      {
+        "text": "Filtr chiplari",
+        "use": "chip"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-tags",
+        "required": true
+      },
+      {
+        "part": "input",
+        "selector": ".fx-tags__input",
+        "required": true
+      }
+    ],
+    "options": {
+      "size": {
+        "attr": "data-size",
+        "default": "md",
+        "values": [
+          {
+            "value": "sm"
+          },
+          {
+            "value": "md"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "focus",
+        "trigger": "interaction",
+        "selector": ":focus-within"
+      },
+      {
+        "name": "full",
+        "trigger": "attribute",
+        "selector": "[data-full]"
+      },
+      {
+        "name": "disabled",
+        "trigger": "attribute",
+        "selector": "[data-disabled]"
+      }
+    ],
+    "accessibility": {
+      "role": "group",
+      "keyboard": [
+        {
+          "keys": "Enter, ,",
+          "action": "Tegni qöşadi"
+        },
+        {
+          "keys": "Backspace (boʻsh maydonda)",
+          "action": "Oxirgi tegni olib taşlaydi"
+        },
+        {
+          "keys": "Tab → ×, Enter",
+          "action": "Tanlangan tegni olib taşlaydi"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-field",
+      "--fx-bg-muted",
+      "--fx-border-color-error",
+      "--fx-border-color-field",
+      "--fx-border-color-focus",
+      "--fx-border-color-strong",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-control-h-md",
+      "--fx-control-h-sm",
+      "--fx-ease-standard",
+      "--fx-font-size-md",
+      "--fx-knob-field-fill",
+      "--fx-knob-pill",
+      "--fx-motion-fast",
+      "--fx-radius-control",
+      "--fx-space-1",
+      "--fx-space-12",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-text-primary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.23.0",
+    "updated": "0.23.0",
+    "changes": [
+      {
+        "version": "0.23.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Teg kiritiş"
+          }
+        ]
+      }
+    ]
+  }
+}

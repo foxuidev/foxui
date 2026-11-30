@@ -1,0 +1,22 @@
+@layer fx.components {
+  
+  .fx-featured { --_s: var(--fx-control-h-md); flex: none; display: inline-grid; place-items: center; inline-size: var(--_s); block-size: var(--_s); box-sizing: border-box; border: var(--fx-border-width-default) solid transparent; border-radius: var(--fx-radius-control); background: var(--fx-bg-brand-subtle); color: var(--fx-text-brand); }
+  .fx-featured > svg { inline-size: calc(var(--_s) / 2); block-size: calc(var(--_s) / 2); }
+  .fx-featured[data-size="sm"] { --_s: var(--fx-control-h-sm); }
+  .fx-featured[data-size="lg"] { --_s: var(--fx-control-h-lg); }
+  .fx-featured[data-size="xl"] { --_s: calc(var(--fx-control-h-lg) * 1.4); }
+  .fx-featured[data-shape="circle"] { border-radius: var(--fx-radius-circle); }
+  .fx-featured[data-tone="neutral"] { background: var(--fx-bg-muted); color: var(--fx-text-secondary); }
+  .fx-featured[data-tone="success"] { background: var(--fx-bg-success-subtle); color: var(--fx-fg-success); }
+  .fx-featured[data-tone="warning"] { background: var(--fx-bg-warning-subtle); color: var(--fx-fg-warning); }
+  .fx-featured[data-tone="error"] { background: var(--fx-bg-error-subtle); color: var(--fx-fg-error); }
+  .fx-featured[data-tone="info"] { background: var(--fx-bg-info-subtle); color: var(--fx-fg-info); }
+  
+  .fx-featured[data-style="solid"] { background: var(--fx-bg-brand-solid); color: var(--fx-text-on-brand); }
+  .fx-featured[data-style="solid"][data-tone="error"] { background: var(--fx-bg-error-solid); color: var(--fx-text-on-error); }
+  .fx-featured[data-style="solid"][data-tone="neutral"] { background: var(--fx-text-primary); color: var(--fx-bg-page); }
+  .fx-featured[data-style="solid"][data-tone="success"] { background: var(--fx-fg-success); color: var(--fx-bg-surface); }
+  .fx-featured[data-style="solid"][data-tone="warning"] { background: var(--fx-fg-warning); color: var(--fx-bg-surface); }
+  .fx-featured[data-style="solid"][data-tone="info"] { background: var(--fx-fg-info); color: var(--fx-bg-surface); }
+  .fx-featured[data-style="outline"] { background: var(--fx-bg-surface); border-color: currentColor; }
+}

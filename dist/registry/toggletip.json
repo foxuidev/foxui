@@ -1,0 +1,129 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toggletip",
+  "type": "registry:style",
+  "title": "Toggletip",
+  "description": "ⓘ / ? tugma BOSILGANDA kiçik izoh oçiladi (hover emas): native popover + strelka, içida havola bölişi mumkin. Tooltip'dan farqi: bosiladi, telefonda işlaydi, içida havola mumkin.",
+  "files": [
+    {
+      "path": "foxui/toggletip.css",
+      "type": "registry:file",
+      "target": "foxui/toggletip.css",
+      "content": "@layer fx.components {\n  \n  .fx-toggletip { display: inline-flex; vertical-align: middle; }\n  .fx-toggletip__btn {\n    display: inline-grid;\n    place-items: center;\n    inline-size: var(--fx-size-min-target);\n    block-size: var(--fx-size-min-target);\n    padding: 0;\n    border: 0;\n    border-radius: var(--fx-radius-circle);\n    background: transparent;\n    color: var(--fx-text-tertiary);\n    font: inherit;\n    cursor: pointer;\n    transition: color var(--fx-motion-fast) var(--fx-ease-standard), background-color var(--fx-motion-fast) var(--fx-ease-standard);\n  }\n  .fx-toggletip__btn::before {\n    content: \"i\";\n    display: grid;\n    place-items: center;\n    box-sizing: border-box;\n    inline-size: var(--fx-size-icon-md);\n    block-size: var(--fx-size-icon-md);\n    border: var(--fx-border-width-default) solid currentColor;\n    border-radius: var(--fx-radius-circle);\n    font-size: var(--fx-font-size-xs);\n    font-weight: var(--fx-font-weight-semibold);\n    font-style: italic;\n    line-height: 1;\n  }\n  .fx-toggletip[data-kind=\"help\"] > .fx-toggletip__btn::before { content: \"?\"; font-style: normal; }\n  .fx-toggletip__btn:hover, .fx-toggletip__btn[aria-expanded=\"true\"] { color: var(--fx-text-primary); background: var(--fx-bg-muted); }\n  .fx-toggletip__btn:active { scale: var(--fx-motion-press); }\n  .fx-toggletip__btn:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); }\n  .fx-toggletip__content { max-inline-size: min(100vw - var(--fx-space-8), calc(var(--fx-popover-width) * 0.85)); padding: var(--fx-space-3) var(--fx-space-4); line-height: 1.5; }\n  .fx-toggletip__content a { color: var(--fx-text-brand); }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<span class=\"fx-toggletip\">\n  <button class=\"fx-toggletip__btn\" type=\"button\" popovertarget=\"tt1\" aria-label=\"Izoh: narx\"></button>\n  <div class=\"fx-popover fx-toggletip__content\" id=\"tt1\" popover data-arrow>\n    Narx har oy yangilanadi. <a href=\"#\">Batafsil</a>\n  </div>\n</span>\n<span class=\"fx-toggletip\" data-kind=\"help\">\n  <button class=\"fx-toggletip__btn\" type=\"button\" popovertarget=\"tt2\" aria-label=\"Yordam\"></button>\n  <div class=\"fx-popover fx-toggletip__content\" id=\"tt2\" popover data-arrow>Maydon boş qolsa, standart qiymat olinadi.</div>\n</span>",
+    "dont": [
+      "Faqat hover bilan oçmang — bosiş va klaviatura şart.",
+      "Uzun matn yoki forma qöymang — popover yoki dialog.",
+      "Disabled sababini toggletip bilan yonida tuşuntiring («Nega?») — tugma öçiq bölsa ham toggletip fokus oladi."
+    ],
+    "a11y": "Tugmada aria-label (nima haqida izoh). popovertarget aria-expanded'ni brauzer özi beradi; Esc yopadi va fokus tugmaga qaytadi. Bosiş nişoni ≥ minimal.",
+    "qisqa": "Ma'lumot tugmasi bosilganda qisqa izoh oçadi. Izoh içida havola ham bölişi mumkin.",
+    "category": "overlay",
+    "layer": "molecule",
+    "implementation": "css",
+    "whenToUse": [
+      "Maydon yoki atama yonida qisqa izoh, içida havola bilan.",
+      "Disabled sababini aytiş."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Faqat qisqa nom (ikon-tugma)",
+        "use": "tip"
+      },
+      {
+        "text": "Katta mazmun yoki forma",
+        "use": "popover"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-toggletip",
+        "required": true
+      },
+      {
+        "part": "button",
+        "selector": ".fx-toggletip__btn",
+        "required": true
+      },
+      {
+        "part": "content",
+        "selector": ".fx-toggletip__content",
+        "required": true
+      }
+    ],
+    "options": {
+      "kind": {
+        "attr": "data-kind",
+        "default": "info",
+        "values": [
+          {
+            "value": "help",
+            "note": "«?» belgisi"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "open",
+        "trigger": "attribute",
+        "selector": "[aria-expanded=\"true\"]"
+      }
+    ],
+    "accessibility": {
+      "apg": "disclosure",
+      "role": null,
+      "keyboard": [
+        {
+          "keys": "Enter, Space",
+          "action": "Oçadi/yopadi"
+        },
+        {
+          "keys": "Esc",
+          "action": "Yopadi, fokus tugmaga qaytadi"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-muted",
+      "--fx-border-color-focus",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-ease-standard",
+      "--fx-font-size-xs",
+      "--fx-font-weight-semibold",
+      "--fx-motion-fast",
+      "--fx-motion-press",
+      "--fx-popover-width",
+      "--fx-radius-circle",
+      "--fx-size-icon-md",
+      "--fx-size-min-target",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-space-8",
+      "--fx-text-brand",
+      "--fx-text-primary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.22.0",
+    "updated": "0.22.0",
+    "changes": [
+      {
+        "version": "0.22.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Toggletip — ⓘ bosilganda izoh (strelkali popover)"
+          }
+        ]
+      }
+    ]
+  }
+}

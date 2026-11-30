@@ -1,0 +1,155 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "achievement",
+  "type": "registry:style",
+  "title": "Nişon kartasi",
+  "description": "Yutuq nişoni: belgi (emoji yoki ikon) + nom + sabab. Oçilgan — töliq rang, yaxlit çegara; yopiq (data-state=\"locked\") — belgi kulrang, uzuq çegara, ostida progress çiziği va «3/5» hisob; yangi oçilgan (data-state=\"new\") — brend halqasi va «Yangi» yorliği. Qoida: yopiq nişonlardan faqat eng yaqin 3 tasi körsatiladi — «uyum» emas. Röyxat — .fx-achievements töri. Manbaa'dan (③, Fox MB topşirdi, 20.10): köriniş — FoxUI, hisob va ma'lumot — loyihada.",
+  "files": [
+    {
+      "path": "foxui/achievement.css",
+      "type": "registry:file",
+      "target": "foxui/achievement.css",
+      "content": "@layer fx.components {\n  \n  .fx-achievements { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--fx-space-12) * 4.5)), 1fr)); gap: var(--fx-space-3); margin: 0; padding: 0; list-style: none; }\n  .fx-achievement { display: flex; align-items: center; gap: var(--fx-space-3); min-inline-size: 0; padding: var(--fx-space-3) var(--fx-space-4); border: var(--fx-border-width-default) solid var(--fx-border-color-default); border-radius: var(--fx-radius-surface); background: var(--fx-bg-surface); color: var(--fx-text-primary); }\n  .fx-achievement__icon { display: inline-grid; place-items: center; flex: none; inline-size: var(--fx-control-h-md); aspect-ratio: 1; font-size: var(--fx-font-size-2xl); line-height: 1; }\n  .fx-achievement__icon svg { inline-size: var(--fx-size-icon-md); block-size: var(--fx-size-icon-md); color: var(--fx-text-brand); }\n  .fx-achievement__body { display: grid; flex: 1; gap: calc(var(--fx-space-1) / 2); min-inline-size: 0; }\n  .fx-achievement__title { font-size: var(--fx-font-size-sm); font-weight: var(--fx-font-weight-semibold); line-height: 1.35; }\n  .fx-achievement__desc { color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); line-height: 1.4; }\n  .fx-achievement__bar { --fx-achievement-value: 0%; display: block; block-size: var(--fx-space-1); margin-block-start: var(--fx-space-1); overflow: hidden; border-radius: var(--fx-radius-pill); background: var(--fx-bg-muted); }\n  .fx-achievement__bar::before { content: \"\"; display: block; inline-size: var(--fx-achievement-value); block-size: 100%; border-radius: inherit; background: var(--fx-bg-brand-solid); }\n  .fx-achievement[data-state=\"locked\"] { border-style: dashed; background: transparent; }\n  .fx-achievement[data-state=\"locked\"] .fx-achievement__icon { filter: grayscale(1); opacity: 0.55; }\n  .fx-achievement[data-state=\"locked\"] .fx-achievement__title { color: var(--fx-text-secondary); }\n  \n  .fx-achievement[data-state=\"new\"] .fx-achievement__desc { color: var(--fx-text-secondary); }\n  .fx-achievement[data-state=\"new\"] { border-color: var(--fx-border-color-focus); outline: var(--fx-border-width-default) solid var(--fx-border-color-focus); outline-offset: calc(var(--fx-border-width-default) * -2); background: var(--fx-bg-brand-subtle); }\n  .fx-achievement__new { flex: none; padding: calc(var(--fx-space-1) / 2) var(--fx-space-2); border-radius: var(--fx-radius-tag); background: var(--fx-bg-brand-solid); color: var(--fx-text-on-brand); font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-semibold); }\n  @media (forced-colors: active) { .fx-achievement { border-color: CanvasText; } .fx-achievement__bar::before { background: Highlight; } }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<ul class=\"fx-achievements\" aria-label=\"Nişonlar\" style=\"inline-size:100%\">\n  <li class=\"fx-achievement\"><span class=\"fx-achievement__icon\" aria-hidden=\"true\">👣</span><span class=\"fx-achievement__body\"><b class=\"fx-achievement__title\">Birinçi qadam</b><span class=\"fx-achievement__desc\">Birinçi hissa</span></span></li>\n  <li class=\"fx-achievement\" data-state=\"new\"><span class=\"fx-achievement__icon\" aria-hidden=\"true\">👑</span><span class=\"fx-achievement__body\"><b class=\"fx-achievement__title\">Faxriy uçlik</b><span class=\"fx-achievement__desc\">Faxriylar reytingida 1-örin</span></span><span class=\"fx-achievement__new\">Yangi</span></li>\n  <li class=\"fx-achievement\" data-state=\"locked\" title=\"Yangi mavzu boşlang\"><span class=\"fx-achievement__icon\" aria-hidden=\"true\">⭐</span><span class=\"fx-achievement__body\"><b class=\"fx-achievement__title\">Birinçi manba</b><span class=\"fx-achievement__desc\">Yangi mavzu boşlang · 0/1</span><span class=\"fx-achievement__bar\" role=\"progressbar\" aria-label=\"Birinçi manba\" aria-valuenow=\"0\" aria-valuemin=\"0\" aria-valuemax=\"1\" style=\"--fx-achievement-value: 0%\"></span></span></li>\n  <li class=\"fx-achievement\" data-state=\"locked\" title=\"5 ta izoh etalon tanlansin\"><span class=\"fx-achievement__icon\" aria-hidden=\"true\">✍️</span><span class=\"fx-achievement__body\"><b class=\"fx-achievement__title\">Etalon muallifi</b><span class=\"fx-achievement__desc\">Izohingiz etalon tanlansin · 3/5</span><span class=\"fx-achievement__bar\" role=\"progressbar\" aria-label=\"Etalon muallifi\" aria-valuenow=\"3\" aria-valuemin=\"0\" aria-valuemax=\"5\" style=\"--fx-achievement-value: 60%\"></span></span></li>\n</ul>",
+    "dont": [
+      "Hamma yopiq nişonni birdan körsatmang — eng yaqin 3 tasi yetarli, qolgani «Hammasi» sahifasida.",
+      "Yopiq nişonni faqat rang bilan ajratmang — uzuq çegara va «0/1» hisob ham bor.",
+      "Sababni yozmasdan nişon bermang: odam nima uçun olganini bilsin."
+    ],
+    "a11y": "Röyxat — <ul>/<li>; progress — role=\"progressbar\" + aria-valuenow/min/max va aria-label; belgi — bezak (aria-hidden), ma'no nom va sababda; title — qanday oliş mumkinligi.",
+    "qisqa": "Erişilgan yutuqni körsatadi. Nişon hali olinmagan bölsa, unga qança qolganini bildiradi.",
+    "category": "display",
+    "layer": "molecule",
+    "implementation": "css",
+    "whenToUse": [
+      "Profil sahifasidagi yutuqlar, hissa nişonlari, öquv kursidagi bosqiçlar.",
+      "Geymifikatsiya: keyingi nişongaça qança qolganini körsatiş."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Holat yorliği",
+        "use": "badge"
+      },
+      {
+        "text": "Vazifalar röyxati (bajarildi/yöq)",
+        "use": "checklist"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "list",
+        "selector": ".fx-achievements"
+      },
+      {
+        "part": "root",
+        "selector": ".fx-achievement",
+        "required": true
+      },
+      {
+        "part": "icon",
+        "selector": ".fx-achievement__icon",
+        "required": true
+      },
+      {
+        "part": "body",
+        "selector": ".fx-achievement__body",
+        "required": true
+      },
+      {
+        "part": "title",
+        "selector": ".fx-achievement__title",
+        "required": true
+      },
+      {
+        "part": "desc",
+        "selector": ".fx-achievement__desc"
+      },
+      {
+        "part": "bar",
+        "selector": ".fx-achievement__bar"
+      },
+      {
+        "part": "new",
+        "selector": ".fx-achievement__new"
+      }
+    ],
+    "options": {
+      "state": {
+        "attr": "data-state",
+        "default": "unlocked",
+        "values": [
+          {
+            "value": "locked"
+          },
+          {
+            "value": "new"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "locked",
+        "trigger": "attribute",
+        "selector": ".fx-achievement[data-state=\"locked\"]"
+      },
+      {
+        "name": "new",
+        "trigger": "attribute",
+        "selector": ".fx-achievement[data-state=\"new\"]"
+      }
+    ],
+    "accessibility": {
+      "role": "listitem",
+      "keyboard": []
+    },
+    "tokens": [
+      "--fx-achievement-value",
+      "--fx-bg-brand-solid",
+      "--fx-bg-brand-subtle",
+      "--fx-bg-muted",
+      "--fx-bg-surface",
+      "--fx-border-color-default",
+      "--fx-border-color-focus",
+      "--fx-border-width-default",
+      "--fx-control-h-md",
+      "--fx-font-size-2xl",
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-font-weight-semibold",
+      "--fx-radius-pill",
+      "--fx-radius-surface",
+      "--fx-radius-tag",
+      "--fx-size-icon-md",
+      "--fx-space-1",
+      "--fx-space-12",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-text-brand",
+      "--fx-text-on-brand",
+      "--fx-text-primary",
+      "--fx-text-secondary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.55.0",
+    "updated": "0.55.0",
+    "changes": [
+      {
+        "version": "0.55.0",
+        "date": "2026-10-20",
+        "items": [
+          {
+            "type": "new",
+            "text": "Nişon kartasi (fx-achievement): oçilgan, yopiq (uzuq çegara, kulrang belgi, progress va «3/5» hisob) va yangi oçilgan holat — Manbaa'dan ③ (Fox MB topşirdi)"
+          }
+        ]
+      }
+    ]
+  }
+}

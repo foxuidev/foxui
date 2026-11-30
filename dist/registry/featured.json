@@ -1,0 +1,153 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "featured",
+  "type": "registry:style",
+  "title": "Rangli ikon plitkasi",
+  "description": "Ikon rangli yumşoq plitkada: böş holat, xususiyat röyxati, dialog tepasi. Ohang (brend, neytral, holat), uslub (yoruğ, töq, çiziqli), ölçam sm–xl, şakl kvadrat yoki doira.",
+  "files": [
+    {
+      "path": "foxui/featured.css",
+      "type": "registry:file",
+      "target": "foxui/featured.css",
+      "content": "@layer fx.components {\n  \n  .fx-featured { --_s: var(--fx-control-h-md); flex: none; display: inline-grid; place-items: center; inline-size: var(--_s); block-size: var(--_s); box-sizing: border-box; border: var(--fx-border-width-default) solid transparent; border-radius: var(--fx-radius-control); background: var(--fx-bg-brand-subtle); color: var(--fx-text-brand); }\n  .fx-featured > svg { inline-size: calc(var(--_s) / 2); block-size: calc(var(--_s) / 2); }\n  .fx-featured[data-size=\"sm\"] { --_s: var(--fx-control-h-sm); }\n  .fx-featured[data-size=\"lg\"] { --_s: var(--fx-control-h-lg); }\n  .fx-featured[data-size=\"xl\"] { --_s: calc(var(--fx-control-h-lg) * 1.4); }\n  .fx-featured[data-shape=\"circle\"] { border-radius: var(--fx-radius-circle); }\n  .fx-featured[data-tone=\"neutral\"] { background: var(--fx-bg-muted); color: var(--fx-text-secondary); }\n  .fx-featured[data-tone=\"success\"] { background: var(--fx-bg-success-subtle); color: var(--fx-fg-success); }\n  .fx-featured[data-tone=\"warning\"] { background: var(--fx-bg-warning-subtle); color: var(--fx-fg-warning); }\n  .fx-featured[data-tone=\"error\"] { background: var(--fx-bg-error-subtle); color: var(--fx-fg-error); }\n  .fx-featured[data-tone=\"info\"] { background: var(--fx-bg-info-subtle); color: var(--fx-fg-info); }\n  \n  .fx-featured[data-style=\"solid\"] { background: var(--fx-bg-brand-solid); color: var(--fx-text-on-brand); }\n  .fx-featured[data-style=\"solid\"][data-tone=\"error\"] { background: var(--fx-bg-error-solid); color: var(--fx-text-on-error); }\n  .fx-featured[data-style=\"solid\"][data-tone=\"neutral\"] { background: var(--fx-text-primary); color: var(--fx-bg-page); }\n  .fx-featured[data-style=\"solid\"][data-tone=\"success\"] { background: var(--fx-fg-success); color: var(--fx-bg-surface); }\n  .fx-featured[data-style=\"solid\"][data-tone=\"warning\"] { background: var(--fx-fg-warning); color: var(--fx-bg-surface); }\n  .fx-featured[data-style=\"solid\"][data-tone=\"info\"] { background: var(--fx-fg-info); color: var(--fx-bg-surface); }\n  .fx-featured[data-style=\"outline\"] { background: var(--fx-bg-surface); border-color: currentColor; }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<span class=\"fx-featured\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M12 3l2.5 6 6.5.5-5 4.3 1.6 6.4L12 16.8 6.4 20.2 8 13.8 3 9.5 9.5 9z\"/></svg></span>\n<span class=\"fx-featured\" data-tone=\"success\" data-shape=\"circle\" data-size=\"lg\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M5 12l5 5 9-10\"/></svg></span>\n<span class=\"fx-featured\" data-tone=\"error\" data-style=\"outline\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path stroke-linecap=\"round\" d=\"M12 7v6M12 17h.01\"/></svg></span>",
+    "dont": [
+      "Plitka ma'noni yolğiz rang bilan bermasin — yoniga sarlavha matni.",
+      "Bir ekranda 3 tadan köp turli ohang qöymang."
+    ],
+    "a11y": "Dekorativ: aria-hidden=\"true\". Ma'no yonidagi sarlavha va matnda.",
+    "qisqa": "Eslatma yoki xususiyat yonidagi ikonni rangli plitka ustida ajratib körsatadi.",
+    "category": "display",
+    "layer": "primitive",
+    "implementation": "css",
+    "whenToUse": [
+      "Böş holat, xususiyat kartasi, dialog tepasidagi belgi."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Foydalanuvçi tasviri",
+        "use": "avatar"
+      },
+      {
+        "text": "Matnli holat",
+        "use": "badge"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-featured",
+        "required": true
+      }
+    ],
+    "options": {
+      "tone": {
+        "attr": "data-tone",
+        "default": "brand",
+        "values": [
+          {
+            "value": "neutral"
+          },
+          {
+            "value": "success"
+          },
+          {
+            "value": "warning"
+          },
+          {
+            "value": "error"
+          },
+          {
+            "value": "info"
+          }
+        ]
+      },
+      "style": {
+        "attr": "data-style",
+        "default": "light",
+        "values": [
+          {
+            "value": "solid"
+          },
+          {
+            "value": "outline"
+          }
+        ]
+      },
+      "size": {
+        "attr": "data-size",
+        "default": "md",
+        "values": [
+          {
+            "value": "sm"
+          },
+          {
+            "value": "lg"
+          },
+          {
+            "value": "xl"
+          }
+        ]
+      },
+      "shape": {
+        "attr": "data-shape",
+        "default": "square",
+        "values": [
+          {
+            "value": "circle"
+          }
+        ]
+      }
+    },
+    "states": [],
+    "accessibility": {
+      "keyboard": []
+    },
+    "tokens": [
+      "--fx-bg-brand-solid",
+      "--fx-bg-brand-subtle",
+      "--fx-bg-error-solid",
+      "--fx-bg-error-subtle",
+      "--fx-bg-info-subtle",
+      "--fx-bg-muted",
+      "--fx-bg-page",
+      "--fx-bg-success-subtle",
+      "--fx-bg-surface",
+      "--fx-bg-warning-subtle",
+      "--fx-border-width-default",
+      "--fx-control-h-lg",
+      "--fx-control-h-md",
+      "--fx-control-h-sm",
+      "--fx-fg-error",
+      "--fx-fg-info",
+      "--fx-fg-success",
+      "--fx-fg-warning",
+      "--fx-radius-circle",
+      "--fx-radius-control",
+      "--fx-text-brand",
+      "--fx-text-on-brand",
+      "--fx-text-on-error",
+      "--fx-text-primary",
+      "--fx-text-secondary"
+    ],
+    "since": "0.22.0",
+    "updated": "0.22.0",
+    "changes": [
+      {
+        "version": "0.22.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Rangli ikon plitkasi: ohang, uslub, ölçam, şakl"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "faq",
+  "type": "registry:style",
+  "title": "FAQ bölimi",
+  "description": "Köp beriladigan savollar bölimi (4.173): sarlavha bloki, accordion asosidagi savol-javoblar (bir vaqtda bittasi oçiq — details name) va oxirida «Javob topmadingizmi?» bloki. data-layout: stack (standart — sarlavha tepada, markazda) yoki split (sarlavha çapda, scroll'da yopişib turadi; savollar öngda). Qidiruv natijalarida savollar çiqişi uçun bölim yoniga FAQPage strukturaviy ma'lumoti (application/ld+json) qöyiladi — sahifadagi matn bilan bir xil bölsin.",
+  "files": [
+    {
+      "path": "foxui/faq.css",
+      "type": "registry:file",
+      "target": "foxui/faq.css",
+      "content": "@layer fx.components {\n  \n  .fx-faq { display: grid; gap: var(--fx-space-10); }\n  .fx-faq__head { display: grid; justify-items: center; gap: var(--fx-space-3); max-inline-size: calc(var(--fx-dialog-width) * 1.4); margin-inline: auto; text-align: center; }\n  .fx-faq__title { margin: 0; font-family: var(--fx-font-family-display); font-size-adjust: var(--fx-font-adjust-display); font-size: var(--fx-font-size-display-sm); font-weight: var(--fx-font-weight-semibold); line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; }\n  .fx-faq__text { margin: 0; color: var(--fx-text-secondary); font-size: var(--fx-font-size-md); text-wrap: pretty; }\n  .fx-faq__list { inline-size: 100%; max-inline-size: calc(var(--fx-dialog-width) * 1.7); margin-inline: auto; }\n  .fx-faq__more {\n    box-sizing: border-box;\n    display: flex;\n    flex-wrap: wrap;\n    align-items: center;\n    justify-content: space-between;\n    gap: var(--fx-space-4);\n    inline-size: 100%;\n    max-inline-size: calc(var(--fx-dialog-width) * 1.7);\n    margin-inline: auto;\n    padding: var(--fx-space-5) var(--fx-space-6);\n    border-radius: var(--fx-radius-surface);\n    background: var(--fx-bg-subtle);\n  }\n  .fx-faq__more-text { display: grid; gap: calc(var(--fx-space-1) / 2); margin: 0; font-size: var(--fx-font-size-sm); }\n  .fx-faq__more-text > strong { font-size: var(--fx-font-size-md); font-weight: var(--fx-font-weight-semibold); }\n  .fx-faq__more-text > span { color: var(--fx-text-secondary); }\n  \n  .fx-faq[data-layout=\"split\"] { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: start; gap: var(--fx-space-6) var(--fx-space-12); }\n  .fx-faq[data-layout=\"split\"] .fx-faq__head { position: sticky; inset-block-start: calc(var(--fx-size-topbar) + var(--fx-space-6)); justify-items: start; margin: 0; text-align: start; }\n  .fx-faq[data-layout=\"split\"] :is(.fx-faq__list, .fx-faq__more) { max-inline-size: none; margin: 0; }\n  .fx-faq[data-layout=\"split\"] .fx-faq__more { grid-column: 2; }\n  @media (max-width: 839.98px) {\n    .fx-faq[data-layout=\"split\"] { grid-template-columns: minmax(0, 1fr); }\n    .fx-faq[data-layout=\"split\"] .fx-faq__head { position: static; }\n    .fx-faq[data-layout=\"split\"] .fx-faq__more { grid-column: auto; }\n  }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<section class=\"fx-faq\" data-layout=\"split\" aria-labelledby=\"faq-t\">\n  <header class=\"fx-faq__head\"><h2 class=\"fx-faq__title\" id=\"faq-t\">Köp beriladigan savollar</h2><p class=\"fx-faq__text\">Obuna, litsenziya va yangilanişlar haqida qisqaça.</p></header>\n  <div class=\"fx-accordion fx-faq__list\" data-variant=\"flush\">\n    <details class=\"fx-accordion__item\" name=\"faq-namuna\" open><summary class=\"fx-accordion__summary\">Obuna tugasa nima böladi?</summary><div class=\"fx-accordion__body\">Yuklab olingan versiyalar sizda abadiy qoladi va işlayveradi. Töxtaydi: yangilanişlar, MCP orqali AI agent va yangi bloklar.</div></details>\n    <details class=\"fx-accordion__item\" name=\"faq-namuna\"><summary class=\"fx-accordion__summary\">Bitta litsenziya neçta qurilmada işlaydi?</summary><div class=\"fx-accordion__body\">1 litsenziya — 1 kişi, 3 ta qurilma (masalan iş kompyuteri, uy kompyuteri va noutbuk).</div></details>\n    <details class=\"fx-accordion__item\" name=\"faq-namuna\"><summary class=\"fx-accordion__summary\">Umrbod (lifetime) litsenziya bormi?</summary><div class=\"fx-accordion__body\">Yöq. FoxUI har oy yangilanadi va yangi komponentlar qöşiladi — şuning uçun faqat oylik va yillik obuna.</div></details>\n    <details class=\"fx-accordion__item\" name=\"faq-namuna\"><summary class=\"fx-accordion__summary\">Figma fayli ham beriladimi?</summary><div class=\"fx-accordion__body\">Yöq — FoxUI faqat kod: npm paket, CLI va AI agent uçun MCP. Dizayn hujjat saytida jonli körinadi.</div></details>\n    <details class=\"fx-accordion__item\" name=\"faq-namuna\"><summary class=\"fx-accordion__summary\">Kerakli komponent bölmasa-çi?</summary><div class=\"fx-accordion__body\">Kabinetdan skrinşot yuborasiz — bir hafta içida komponent umumiy tizimga qöşiladi va npx foxui update bilan keladi.</div></details>\n  </div>\n  <div class=\"fx-faq__more\"><p class=\"fx-faq__more-text\"><strong>Javob topmadingizmi?</strong><span>Savolingizni yozing — bir iş kunida javob beramiz.</span></p><a class=\"fx-btn\" href=\"#\">Boğlaniş</a></div>\n</section>\n<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Obuna tugasa nima böladi?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Yuklab olingan versiyalar sizda abadiy qoladi va işlayveradi. Töxtaydi: yangilanişlar, MCP orqali AI agent va yangi bloklar.\"}},{\"@type\":\"Question\",\"name\":\"Bitta litsenziya neçta qurilmada işlaydi?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"1 litsenziya — 1 kişi, 3 ta qurilma (masalan iş kompyuteri, uy kompyuteri va noutbuk).\"}}]}</script>",
+    "dont": [
+      "Javobda «ha» yoki «yöq» bilan töxtamang — qisqa sababini ayting.",
+      "10 tadan ortiq savol qöymang — toifalarga böling yoki alohida yordam sahifasi.",
+      "Strukturaviy ma'lumotdagi matnni sahifadagidan farqli yozmang."
+    ],
+    "a11y": "Savollar — <details>/<summary> (fx-accordion): Enter/Space oçadi, ekran öquvçi holatni aytadi. <section aria-labelledby> + h2. «Boğlaniş» — aniq nomli havola.",
+    "qisqa": "Köp beriladigan savollarni yiğadi. Kerakli savol bosilsa, javobi oçiladi.",
+    "category": "layout",
+    "layer": "pattern",
+    "implementation": "css",
+    "whenToUse": [
+      "Narx sahifasi va landing oxirida — e'tirozlarga javob.",
+      "Yordam markazining qisqa boş sahifasi."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Bitta yiğiladigan blok",
+        "use": "accordion"
+      },
+      {
+        "text": "Töliq hujjat sahifasi",
+        "use": "prose"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-faq",
+        "required": true
+      },
+      {
+        "part": "head",
+        "selector": ".fx-faq__head"
+      },
+      {
+        "part": "title",
+        "selector": ".fx-faq__title"
+      },
+      {
+        "part": "text",
+        "selector": ".fx-faq__text"
+      },
+      {
+        "part": "list (fx-accordion)",
+        "selector": ".fx-faq__list",
+        "required": true
+      },
+      {
+        "part": "more",
+        "selector": ".fx-faq__more"
+      },
+      {
+        "part": "more-text",
+        "selector": ".fx-faq__more-text"
+      }
+    ],
+    "options": {
+      "layout": {
+        "attr": "data-layout",
+        "default": "stack",
+        "values": [
+          {
+            "value": "split",
+            "note": "sarlavha çapda, yopişqoq"
+          }
+        ]
+      }
+    },
+    "states": [],
+    "accessibility": {
+      "apg": "accordion",
+      "role": "region",
+      "keyboard": [
+        {
+          "keys": "Enter, Space",
+          "action": "Savolni oçadi / yopadi"
+        },
+        {
+          "keys": "Tab",
+          "action": "Savollar orasida"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-subtle",
+      "--fx-dialog-width",
+      "--fx-font-adjust-display",
+      "--fx-font-family-display",
+      "--fx-font-size-display-sm",
+      "--fx-font-size-md",
+      "--fx-font-size-sm",
+      "--fx-font-weight-semibold",
+      "--fx-radius-surface",
+      "--fx-size-topbar",
+      "--fx-space-1",
+      "--fx-space-10",
+      "--fx-space-12",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-space-5",
+      "--fx-space-6",
+      "--fx-text-secondary"
+    ],
+    "since": "0.28.0",
+    "updated": "0.28.0",
+    "changes": [
+      {
+        "version": "0.28.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "new",
+            "text": "FAQ bölimi: accordion, yopişqoq sarlavha, FAQPage ma'lumoti"
+          }
+        ]
+      }
+    ]
+  }
+}

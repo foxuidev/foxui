@@ -1,0 +1,134 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "listbox",
+  "type": "registry:style",
+  "title": "Variantlar röyxati",
+  "description": "Combobox va buyruqlar oynasining içki röyxati: guruh sarlavhasi, variant (ikonka yoki avatar, nom, izoh, öngda maslahat), faol variant, köp tanlovda ✓ (aria-multiselectable), «Yaratiş» varianti, böş holat. Özi alohida işlatilmaydi.",
+  "files": [
+    {
+      "path": "foxui/listbox.css",
+      "type": "registry:file",
+      "target": "foxui/listbox.css",
+      "content": "@layer fx.components {\n  \n  .fx-listbox { display: grid; gap: calc(var(--fx-space-1) / 2); margin: 0; padding: var(--fx-space-1); list-style: none; overflow: auto; }\n  .fx-listbox__group { padding: var(--fx-space-2) var(--fx-space-3) var(--fx-space-1); color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-medium); }\n  .fx-option { display: flex; align-items: center; gap: var(--fx-space-3); min-block-size: calc(var(--fx-control-h-sm) - var(--fx-space-1)); padding-inline: var(--fx-space-3); border-radius: var(--fx-radius-nav); color: var(--fx-text-primary); font-size: var(--fx-font-size-sm); text-decoration: none; cursor: pointer; }\n  .fx-option > svg { flex: none; inline-size: var(--fx-size-icon-sm); block-size: var(--fx-size-icon-sm); color: var(--fx-text-tertiary); }\n  .fx-option__hint { margin-inline-start: auto; color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); }\n  .fx-option__body { display: grid; min-inline-size: 0; }\n  .fx-option__desc { color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); }\n  .fx-option--lg { min-block-size: var(--fx-control-h-md); }\n  \n  [aria-multiselectable=\"true\"] > .fx-option::after { content: \"\"; flex: none; margin-inline-start: auto; inline-size: var(--fx-size-icon-sm); block-size: var(--fx-size-icon-sm); background: currentColor; opacity: 0; mask: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E\") center / contain no-repeat; }\n  [aria-multiselectable=\"true\"] > .fx-option[aria-selected=\"true\"]::after { opacity: 1; }\n  .fx-option[data-create] { color: var(--fx-text-brand); }\n  .fx-option:hover, .fx-option[data-active] { background: var(--fx-bg-muted); }\n  .fx-option:active { background: var(--fx-bg-pressed); }\n  .fx-option[aria-selected=\"true\"] { color: var(--fx-text-brand); font-weight: var(--fx-font-weight-medium); }\n  .fx-option[hidden] { display: none; }\n  .fx-listbox__empty { padding: var(--fx-space-6) var(--fx-space-3); color: var(--fx-text-tertiary); font-size: var(--fx-font-size-sm); text-align: center; }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<ul class=\"fx-listbox\" role=\"listbox\" aria-label=\"Viloyatlar\">\n  <li class=\"fx-listbox__group\" role=\"presentation\">Viloyatlar</li>\n  <li class=\"fx-option\" role=\"option\" id=\"o1\" data-active>Toşkent</li>\n  <li class=\"fx-option\" role=\"option\" id=\"o2\" aria-selected=\"true\">Samarqand</li>\n  <li class=\"fx-option\" role=\"option\" id=\"o3\">Farğona <span class=\"fx-option__hint\">vodiy</span></li>\n</ul>\n<ul class=\"fx-listbox\" role=\"listbox\" aria-multiselectable=\"true\" aria-label=\"Mas'ullar\">\n  <li class=\"fx-option fx-option--lg\" role=\"option\" id=\"p1\" aria-selected=\"true\"><span class=\"fx-avatar\" data-size=\"sm\" data-color=\"yellow\" aria-hidden=\"true\">AK</span><span class=\"fx-option__body\">Aziz Karimov<span class=\"fx-option__desc\">aziz@namuna.uz</span></span></li>\n  <li class=\"fx-option fx-option--lg\" role=\"option\" id=\"p2\"><span class=\"fx-avatar\" data-size=\"sm\" data-color=\"green\" aria-hidden=\"true\">BT</span><span class=\"fx-option__body\">Bobur Toshmatov<span class=\"fx-option__desc\">bobur@namuna.uz</span></span></li>\n</ul>",
+    "dont": [
+      "Röyxatni combobox yoki buyruqlar oynasisiz alohida qöymang."
+    ],
+    "a11y": "role=\"listbox\" / \"option\"; faol variant aria-activedescendant orqali (input'da).",
+    "qisqa": "Qidiruv maydoni yoki buyruqlar oynasida mos tanlovlarni izohi bilan körsatadi.",
+    "category": "selection",
+    "layer": "molecule",
+    "implementation": "css",
+    "whenToUse": [
+      "Combobox va buyruqlar oynasi içida."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Amallar röyxati",
+        "use": "menu"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-listbox",
+        "required": true
+      },
+      {
+        "part": "group",
+        "selector": ".fx-listbox__group"
+      },
+      {
+        "part": "option",
+        "selector": ".fx-option",
+        "required": true
+      },
+      {
+        "part": "hint",
+        "selector": ".fx-option__hint"
+      },
+      {
+        "part": "body",
+        "selector": ".fx-option__body"
+      },
+      {
+        "part": "description",
+        "selector": ".fx-option__desc"
+      },
+      {
+        "part": "empty",
+        "selector": ".fx-listbox__empty"
+      }
+    ],
+    "options": {},
+    "states": [
+      {
+        "name": "active",
+        "trigger": "attribute",
+        "selector": "[data-active]"
+      },
+      {
+        "name": "selected",
+        "trigger": "attribute",
+        "selector": "[aria-selected=\"true\"]"
+      },
+      {
+        "name": "create",
+        "trigger": "attribute",
+        "selector": "[data-create]"
+      }
+    ],
+    "accessibility": {
+      "apg": "listbox",
+      "role": "listbox",
+      "keyboard": []
+    },
+    "tokens": [
+      "--fx-bg-muted",
+      "--fx-bg-pressed",
+      "--fx-control-h-md",
+      "--fx-control-h-sm",
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-font-weight-medium",
+      "--fx-radius-nav",
+      "--fx-size-icon-sm",
+      "--fx-space-1",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-6",
+      "--fx-text-brand",
+      "--fx-text-primary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.15.0",
+    "updated": "0.23.0",
+    "changes": [
+      {
+        "version": "0.23.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Izoh, avatar, köp tanlovda ✓"
+          }
+        ]
+      },
+      {
+        "version": "0.15.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Variantlar röyxati — combobox va buyruqlar oynasining umumiy qismi"
+          }
+        ]
+      }
+    ]
+  }
+}

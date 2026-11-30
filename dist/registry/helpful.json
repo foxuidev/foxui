@@ -1,0 +1,227 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "helpful",
+  "type": "registry:style",
+  "title": "«Foydali böldimi?» vidjeti",
+  "description": "Sahifa yoki javob sifatini biliş uçun kiçik fikr vidjeti (4.199): savol va «Ha / Yöq» tugmalari (aria-pressed, ikon + söz). Tanlovdan keyin forma oçiladi — «Yöq» uçun sabab chip'lari (Tuşunarsiz, Eskirgan, Kerakli narsa yöq, Xato bor) va izoh, «Ha» uçun ixtiyoriy izoh («Nima yoqdi?»); «Yuboriş» yoki «Ötkazib yuboriş»dan keyin rahmat holati va «Fikrni özgartiriş». Xulq (data-fx-helpful): hodisa «fx-helpful» {id, value, reasons, comment}; javob localStorage'da «fx-helpful:<data-id>» — qayta kirganda yana söralmaydi (data-demo — saqlamaydi); Esc formani yopib, fokusni tugmaga qaytaradi. data-variant: bar (standart), card, inline (AI javobi ostida ixçam).",
+  "files": [
+    {
+      "path": "foxui/helpful.css",
+      "type": "registry:file",
+      "target": "foxui/helpful.css",
+      "content": "@layer fx.components {\n  \n  .fx-helpful { display: grid; gap: var(--fx-space-4); padding-block: var(--fx-space-5); border-block: var(--fx-border-width-default) solid var(--fx-border-color-default); color: var(--fx-text-primary); }\n  .fx-helpful__ask { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--fx-space-3) var(--fx-space-6); }\n  .fx-helpful__ask[hidden] { display: none; }\n  .fx-helpful__question { margin: 0; font-size: var(--fx-font-size-md); font-weight: var(--fx-font-weight-semibold); }\n  .fx-helpful__choices { display: flex; gap: var(--fx-space-2); }\n  .fx-helpful__choice {\n    display: inline-flex;\n    align-items: center;\n    gap: var(--fx-space-2);\n    min-block-size: var(--fx-control-h-md);\n    padding: 0 var(--fx-space-4);\n    border: var(--fx-border-width-default) solid var(--fx-border-color-default);\n    border-radius: var(--fx-radius-control);\n    background: var(--fx-bg-surface);\n    color: var(--fx-text-primary);\n    font: inherit;\n    font-size: var(--fx-font-size-sm);\n    font-weight: var(--fx-font-weight-medium);\n    cursor: pointer;\n    transition: background-color var(--fx-motion-fast) var(--fx-ease-standard), border-color var(--fx-motion-fast) var(--fx-ease-standard), scale var(--fx-motion-fast) var(--fx-ease-standard);\n  }\n  .fx-helpful__choice:hover { border-color: var(--fx-border-color-strong); background: var(--fx-bg-subtle); }\n  .fx-helpful__choice:active { scale: var(--fx-motion-press); }\n  .fx-helpful__choice:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); }\n  .fx-helpful__choice > svg { inline-size: var(--fx-size-icon-sm); block-size: var(--fx-size-icon-sm); transition: rotate var(--fx-motion-base) var(--fx-ease-spring), scale var(--fx-motion-base) var(--fx-ease-spring); }\n  .fx-helpful__choice[aria-pressed=\"true\"] { border-color: var(--fx-bg-brand-solid); background: var(--fx-bg-brand-subtle); color: var(--fx-text-brand); }\n  .fx-helpful__choice[aria-pressed=\"true\"] > svg { scale: 1.15; rotate: -8deg; }\n  .fx-helpful__form { display: grid; gap: var(--fx-space-4); padding: var(--fx-space-4); border-radius: var(--fx-radius-surface); background: var(--fx-bg-subtle); animation: fx-fade-in var(--fx-motion-base) var(--fx-ease-enter); }\n  .fx-helpful__form[hidden], .fx-helpful__form [hidden] { display: none; }\n  .fx-helpful__form:focus { outline: none; }\n  .fx-helpful__label { margin: 0; font-size: var(--fx-font-size-sm); font-weight: var(--fx-font-weight-semibold); }\n  .fx-helpful__reasons { display: flex; flex-wrap: wrap; gap: var(--fx-space-2); margin: 0; padding: 0; border: 0; }\n  .fx-helpful__reasons > legend { margin-block-end: var(--fx-space-2); padding: 0; font-size: var(--fx-font-size-sm); font-weight: var(--fx-font-weight-semibold); }\n  \n  .fx-helpful__reason { position: relative; display: inline-flex; align-items: center; gap: var(--fx-space-1); min-block-size: var(--fx-control-h-sm); padding: 0 var(--fx-space-3); border: var(--fx-border-width-default) solid var(--fx-border-color-default); border-radius: var(--fx-radius-pill); background: var(--fx-bg-surface); font-size: var(--fx-font-size-sm); cursor: pointer; transition: border-color var(--fx-motion-fast) var(--fx-ease-standard), background-color var(--fx-motion-fast) var(--fx-ease-standard); }\n  .fx-helpful__reason > input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }\n  .fx-helpful__reason:hover { border-color: var(--fx-border-color-strong); }\n  .fx-helpful__reason:has(input:checked) { border-color: var(--fx-bg-brand-solid); background: var(--fx-bg-brand-subtle); color: var(--fx-text-brand); }\n  .fx-helpful__reason:has(input:checked)::before { content: \"✓\"; font-weight: var(--fx-font-weight-semibold); }\n  .fx-helpful__reason:has(input:focus-visible) { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); }\n  .fx-helpful__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--fx-space-2); }\n  .fx-helpful__note { margin: 0 0 0 auto; color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); }\n  .fx-helpful__thanks { display: flex; flex-wrap: wrap; align-items: center; gap: var(--fx-space-2) var(--fx-space-3); margin: 0; color: var(--fx-text-secondary); font-size: var(--fx-font-size-sm); animation: fx-fade-in var(--fx-motion-base) var(--fx-ease-enter); }\n  .fx-helpful__thanks[hidden] { display: none; }\n  .fx-helpful__thanks:focus { outline: none; }\n  .fx-helpful__thanks::before { content: \"✓\"; display: grid; place-items: center; inline-size: var(--fx-size-icon-md); block-size: var(--fx-size-icon-md); border-radius: var(--fx-radius-circle); background: var(--fx-bg-success-subtle); color: var(--fx-fg-success); font-weight: var(--fx-font-weight-semibold); }\n  .fx-helpful__thanks > strong { color: var(--fx-text-primary); font-weight: var(--fx-font-weight-semibold); }\n  .fx-helpful__again { padding: 0; border: 0; background: none; color: var(--fx-text-brand); font: inherit; font-size: var(--fx-font-size-sm); text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }\n  .fx-helpful__again:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); border-radius: var(--fx-radius-badge); }\n  .fx-helpful[data-variant=\"card\"] { padding: var(--fx-space-5); border: var(--fx-border-width-default) solid var(--fx-border-color-surface); border-radius: var(--fx-radius-surface); background: var(--fx-bg-surface); }\n  .fx-helpful[data-variant=\"card\"] .fx-helpful__form { background: var(--fx-bg-subtle); }\n  .fx-helpful[data-variant=\"inline\"] { padding: 0; border: 0; gap: var(--fx-space-2); }\n  .fx-helpful[data-variant=\"inline\"] .fx-helpful__ask { justify-content: flex-start; gap: var(--fx-space-3); }\n  .fx-helpful[data-variant=\"inline\"] .fx-helpful__question { color: var(--fx-text-secondary); font-size: var(--fx-font-size-sm); font-weight: var(--fx-font-weight-regular); }\n  .fx-helpful[data-variant=\"inline\"] .fx-helpful__choice { min-block-size: var(--fx-control-h-sm); padding: 0 var(--fx-space-2); }\n  \n  .fx-helpful[data-variant=\"inline\"] .fx-helpful__choice > svg:only-child { inline-size: var(--fx-size-icon-md); block-size: var(--fx-size-icon-md); }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<section class=\"fx-helpful\" data-fx-helpful data-id=\"hujjat/tokenlar\" data-demo aria-labelledby=\"hp-q\">\n  <div class=\"fx-helpful__ask\">\n    <p class=\"fx-helpful__question\" id=\"hp-q\">Bu sahifa foydali böldimi?</p>\n    <div class=\"fx-helpful__choices\" role=\"group\" aria-labelledby=\"hp-q\"><button class=\"fx-helpful__choice\" type=\"button\" data-helpful=\"yes\" aria-pressed=\"false\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 11v9H4v-9zM7 11l4-8a2 2 0 0 1 2 2v4h5.5a2 2 0 0 1 2 2.3l-1.3 7A2 2 0 0 1 17.2 20H7\"/></svg>Ha</button><button class=\"fx-helpful__choice\" type=\"button\" data-helpful=\"no\" aria-pressed=\"false\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path transform=\"rotate(180 12 12)\" d=\"M7 11v9H4v-9zM7 11l4-8a2 2 0 0 1 2 2v4h5.5a2 2 0 0 1 2 2.3l-1.3 7A2 2 0 0 1 17.2 20H7\"/></svg>Yöq</button></div>\n  </div>\n  <form class=\"fx-helpful__form\" aria-label=\"Fikringiz\" hidden>\n    <fieldset class=\"fx-helpful__reasons\" data-helpful-for=\"no\"><legend>Nima yetişmadi?</legend><label class=\"fx-helpful__reason\"><input type=\"checkbox\" name=\"sabab\" value=\"tushunarsiz\">Tuşunarsiz</label><label class=\"fx-helpful__reason\"><input type=\"checkbox\" name=\"sabab\" value=\"eskirgan\">Eskirgan</label><label class=\"fx-helpful__reason\"><input type=\"checkbox\" name=\"sabab\" value=\"yoq\">Kerakli narsa yöq</label><label class=\"fx-helpful__reason\"><input type=\"checkbox\" name=\"sabab\" value=\"xato\">Xato bor</label></fieldset>\n    <label class=\"fx-field\" data-helpful-for=\"no\"><span class=\"fx-label\">Qanday yaxşilasak böladi? (ixtiyoriy)</span><textarea class=\"fx-textarea\" rows=\"3\" maxlength=\"500\" placeholder=\"Masalan: qorongʻi mavzu uchun misol qoʻshing\"></textarea></label>\n    <label class=\"fx-field\" data-helpful-for=\"yes\"><span class=\"fx-label\">Nima yoqdi? (ixtiyoriy)</span><textarea class=\"fx-textarea\" rows=\"2\" maxlength=\"500\"></textarea></label>\n    <div class=\"fx-helpful__actions\"><button class=\"fx-btn\" data-variant=\"primary\" data-size=\"sm\" type=\"submit\">Yuboriş</button><button class=\"fx-btn\" data-variant=\"ghost\" data-size=\"sm\" type=\"button\" data-helpful-skip>Ötkazib yuboriş</button><p class=\"fx-helpful__note\">Şaxsiy ma'lumot yozmang — izoh anonim.</p></div>\n  </form>\n  <p class=\"fx-helpful__thanks\" role=\"status\" hidden><strong>Rahmat!</strong> Fikringiz hujjatni yaxşilaşga yordam beradi. <button class=\"fx-helpful__again\" type=\"button\" data-helpful-again>Fikrni özgartiriş</button></p>\n</section>\n<div class=\"fx-helpful\" data-fx-helpful data-id=\"ai/javob-4821\" data-demo data-variant=\"inline\" style=\"margin-block-start: var(--fx-space-10)\">\n  <div class=\"fx-helpful__ask\"><p class=\"fx-helpful__question\" id=\"hp-q2\">Javob foydali böldimi?</p><div class=\"fx-helpful__choices\" role=\"group\" aria-labelledby=\"hp-q2\"><button class=\"fx-helpful__choice\" type=\"button\" data-helpful=\"yes\" aria-pressed=\"false\" aria-label=\"Ha, foydali\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 11v9H4v-9zM7 11l4-8a2 2 0 0 1 2 2v4h5.5a2 2 0 0 1 2 2.3l-1.3 7A2 2 0 0 1 17.2 20H7\"/></svg></button><button class=\"fx-helpful__choice\" type=\"button\" data-helpful=\"no\" aria-pressed=\"false\" aria-label=\"Yöq, foydali emas\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path transform=\"rotate(180 12 12)\" d=\"M7 11v9H4v-9zM7 11l4-8a2 2 0 0 1 2 2v4h5.5a2 2 0 0 1 2 2.3l-1.3 7A2 2 0 0 1 17.2 20H7\"/></svg></button></div></div>\n  <p class=\"fx-helpful__thanks\" role=\"status\" hidden>Rahmat, qayd etildi.</p>\n</div>",
+    "dont": [
+      "Har abzats ostiga qöymang — sahifa yoki javob oxirida bitta.",
+      "«Yöq»dan keyin majburiy izoh söramang — sabab chip'lari yetadi, izoh ixtiyoriy.",
+      "Rahmat holatisiz qoldirmang — bosilgani qabul qilinganini körsin.",
+      "Izohdan şaxsiy ma'lumot yiğmang — buni oçiq ayting."
+    ],
+    "a11y": "Tugmalar role=\"group\" aria-labelledby (savol) içida, aria-pressed bilan; ikonli ixçam variantda aria-label («Ha, foydali»). Forma oçilganda fokus birinçi maydonga ötadi, Esc yopib fokusni tanlangan tugmaga qaytaradi. Sabablar — <fieldset>/<legend> içida haqiqiy checkbox'lar (chip körinişida, belgilanganda ✓ şakli ham). Rahmat — role=\"status\", fokus unga ötadi.",
+    "qisqa": "Sahifa yoki javob foydali bölganini söraydi va izoh qoldirişga imkon beradi.",
+    "category": "feedback",
+    "layer": "molecule",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Hujjat, yordam markazi va bilim bazasi sahifalari oxirida.",
+      "AI javobi ostida (inline) — sifatni baholaş."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Batafsil sörovnoma",
+        "use": "questionnaire"
+      },
+      {
+        "text": "Yulduzli baho (mahsulot, xizmat)",
+        "use": "rating"
+      },
+      {
+        "text": "AI xabari amallari (nusxa, qayta yaratiş)",
+        "use": "msgactions"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-helpful",
+        "required": true
+      },
+      {
+        "part": "ask",
+        "selector": ".fx-helpful__ask",
+        "required": true
+      },
+      {
+        "part": "question",
+        "selector": ".fx-helpful__question",
+        "required": true
+      },
+      {
+        "part": "choices (group)",
+        "selector": ".fx-helpful__choices",
+        "required": true
+      },
+      {
+        "part": "choice (Ha/Yöq)",
+        "selector": ".fx-helpful__choice",
+        "required": true
+      },
+      {
+        "part": "form",
+        "selector": ".fx-helpful__form"
+      },
+      {
+        "part": "label",
+        "selector": ".fx-helpful__label"
+      },
+      {
+        "part": "reasons (fieldset)",
+        "selector": ".fx-helpful__reasons"
+      },
+      {
+        "part": "reason (checkbox chip)",
+        "selector": ".fx-helpful__reason"
+      },
+      {
+        "part": "actions",
+        "selector": ".fx-helpful__actions"
+      },
+      {
+        "part": "note",
+        "selector": ".fx-helpful__note"
+      },
+      {
+        "part": "thanks (role=status)",
+        "selector": ".fx-helpful__thanks",
+        "required": true
+      },
+      {
+        "part": "again",
+        "selector": ".fx-helpful__again"
+      }
+    ],
+    "options": {
+      "variant": {
+        "attr": "data-variant",
+        "default": "bar",
+        "values": [
+          {
+            "value": "bar"
+          },
+          {
+            "value": "card",
+            "note": "öz yuzasi bilan"
+          },
+          {
+            "value": "inline",
+            "note": "ixçam, faqat ikonlar"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "chosen",
+        "trigger": "attribute",
+        "selector": ".fx-helpful__choice[aria-pressed=\"true\"]"
+      },
+      {
+        "name": "answered (forma oçiq)",
+        "trigger": "attribute",
+        "selector": "[data-state=\"answered\"]"
+      },
+      {
+        "name": "done",
+        "trigger": "attribute",
+        "selector": "[data-state=\"done\"]"
+      },
+      {
+        "name": "reason checked",
+        "trigger": "attribute",
+        "selector": ":has(input:checked)"
+      }
+    ],
+    "accessibility": {
+      "apg": "button",
+      "role": "group",
+      "keyboard": [
+        {
+          "keys": "Enter, Space",
+          "action": "«Ha» yoki «Yöq» — formani oçadi"
+        },
+        {
+          "keys": "Space (chip'da)",
+          "action": "Sababni belgilaydi"
+        },
+        {
+          "keys": "Esc (formada)",
+          "action": "Formani yopadi, fokus tugmaga qaytadi"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-brand-solid",
+      "--fx-bg-brand-subtle",
+      "--fx-bg-subtle",
+      "--fx-bg-success-subtle",
+      "--fx-bg-surface",
+      "--fx-border-color-default",
+      "--fx-border-color-focus",
+      "--fx-border-color-strong",
+      "--fx-border-color-surface",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-control-h-md",
+      "--fx-control-h-sm",
+      "--fx-ease-enter",
+      "--fx-ease-spring",
+      "--fx-ease-standard",
+      "--fx-fg-success",
+      "--fx-font-size-md",
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-font-weight-medium",
+      "--fx-font-weight-regular",
+      "--fx-font-weight-semibold",
+      "--fx-motion-base",
+      "--fx-motion-fast",
+      "--fx-motion-press",
+      "--fx-radius-badge",
+      "--fx-radius-circle",
+      "--fx-radius-control",
+      "--fx-radius-pill",
+      "--fx-radius-surface",
+      "--fx-size-icon-md",
+      "--fx-size-icon-sm",
+      "--fx-space-1",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-space-5",
+      "--fx-space-6",
+      "--fx-text-brand",
+      "--fx-text-primary",
+      "--fx-text-secondary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.29.0",
+    "updated": "0.29.0",
+    "changes": [
+      {
+        "version": "0.29.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "new",
+            "text": "«Foydali böldimi?» vidjeti: Ha/Yöq, sabab chip'lari va izoh, rahmat holati, javob eslab qolinadi; bar/card/inline (4.199)"
+          }
+        ]
+      }
+    ]
+  }
+}

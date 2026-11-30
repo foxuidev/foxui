@@ -1,0 +1,1740 @@
+{
+  "name": "foxui",
+  "homepage": "https://foxui.dev",
+  "items": [
+    {
+      "name": "accordion",
+      "title": "Akkordeon",
+      "status": "stable",
+      "description": "Yiğiladigan bölimlar: native <details>; bir xil name bilan bittasi oçiq qoladi. Strelka (chevron) yopiqda −90°, oçiqda 0°. Kengaytma: data-variant=bordered|separated|fluş, data-chevron=start, .fx-accordion__icon/.fx-accordion__meta, içma-iç, data-focus=inset, bosmada hammasi oçiq."
+    },
+    {
+      "name": "achievement",
+      "title": "Nişon kartasi",
+      "status": "stable",
+      "description": "Yutuq nişoni: belgi (emoji yoki ikon) + nom + sabab. Oçilgan — töliq rang, yaxlit çegara; yopiq (data-state=\"locked\") — belgi kulrang, uzuq çegara, ostida progress çiziği va «3/5» hisob; yangi oçilgan (data-state=\"new\") — brend halqasi va «Yangi» yorliği. Qoida: yopiq nişonlardan faqat eng yaqin 3 tasi körsatiladi — «uyum» emas. Röyxat — .fx-achievements töri. Manbaa'dan (③, Fox MB topşirdi, 20.10): köriniş — FoxUI, hisob va ma'lumot — loyihada."
+    },
+    {
+      "name": "alert",
+      "title": "Ogohlantiriş",
+      "status": "stable",
+      "description": "Bölim yoki sahifadagi muhim xabar: töla tusli yuza, holat belgisi (şakl), sarlavha, matn, bitta havola, ixtiyoriy yopiş. Ohanglar: neytral, info, success, warning, error, brand. Kengaytma: .fx-alert__icon (ikon slot — şakl-belgi örniga ikon)."
+    },
+    {
+      "name": "anchor-heading",
+      "title": "Sarlavha havolasi",
+      "status": "stable",
+      "description": "Hujjat sarlavhasi yonida «#» havolasi: ustiga kelganda yoki fokusda çiqadi, bosilsa şu bölimga manzil. Sensorli qurilmada doim körinadi. Sarlavhaga scroll-margin beriladi — qotib turgan panel ostida qolmaydi."
+    },
+    {
+      "name": "apikeys",
+      "title": "API kalitlari",
+      "status": "stable",
+      "description": "API kalitlari boşqaruvi (naqş): «Yangi kalit» dialogi (nom, muddat, ruxsat) → kalit BIR MARTA körsatiladi (nusxalaş tugmasi va ogohlantiriş bilan) → röyxatda faqat prefiks qoladi. Har kalit: ruxsat, yaratilgan sana, oxirgi işlatilgan vaqt, muddat (tugaşiga oz qolsa «!»), «Bekor qiliş» (fxConfirm bilan)."
+    },
+    {
+      "name": "approval",
+      "title": "Tasdiqlaş sörovi (ruxsat / rad)",
+      "status": "stable",
+      "description": "Agent xavfli yoki qaytarib bölmaydigan amaldan oldin ruxsat söraydi: savol, nima özgarişi (tafsilot) va Ruxsat beriş / Rad etiş / Har doim ruxsat. Qaror tugmalarni natija satriga (ikon + söz) almaştiradi va fx-approval hodisasini çiqaradi."
+    },
+    {
+      "name": "article",
+      "title": "Maqola sahifasi",
+      "status": "stable",
+      "description": "Blog maqolasi sahifasi (4.178): tepada ortga havola va toifa, sarlavha, lid, muallif qatori (avatar, ism, sana, öqiş vaqti) va muqova; ostida uç ustun — çapda yopişqoq ulaşiş tugmalari (Telegram, Facebook, X, havolani nusxalaş — data-fx-copy), markazda matn (fx-prose, 68 belgi kenglik), öngda mundarija (fx-toc — öqilayotgan bölimni belgilaydi). Oxirida teglar, muallif kartasi va «Öxşaş maqolalar» (fx-blog kartalari). Ixtiyoriy tepada öqiş çiziği — fx-scroll-progress. Tor ekranda mundarija matn tepasida yiğiladigan blok, ulaşiş — matn ostida qator; çop etişda faqat matn qoladi."
+    },
+    {
+      "name": "assistant",
+      "title": "AI yordamçi (widget)",
+      "status": "stable",
+      "description": "Saytlar uçun AI yordamçi: öng pastda dumaloq tugma (çat ikonkasi yoki ixtiyoriy personaj) → suhbat oynasi. Admin, kabinet, login va checkout sahifalarida çiqmaydi (data-exclude bilan özgartiriladi); salom va tayyor savollar til böyiça (data-greeting-ru, data-suggestions-ru). Har sayt faqat sozlama beradi — nom, rang, endpoint, til (uz/ru/en), salom matni, tayyor savollar, menejer kanallari. Javob kelmasa — qayta uriniş; endpoint handoff qaytarsa (byudjet tugagan yoki odam kerak) — «menejer bilan boğlaning» kartasi. Personaj: tinç «nafas», bir martalik qöl silkitiş; jonli inline SVG personaj bölsa, unga holat sinfi qöyiladi: salom, oylayapti, gapiryapti, uzatyapti (Lottie şart emas). Telefonda suhbat pastdan çiqadigan varaq (72 % balandlik, yozişda 92 %), uzun javob ~7 qatordan keyin yiğiladi («Davomi»), salom pufakçasi 2 qatordan oşmaydi va 10 s da özi yöqoladi. Personaj berilmasa yuz — ovoz şari (fx-orb); eski çat ikonkasi — data-face=\"icon\". Panel foni va matni saytnikidan olinadi: CSS'da --assistant-surface / --assistant-text yoki data-surface / data-text (masalan var(--c-bg)); bölmasa saytdagi --surface/--bg, söng FoxUI. Mustaqil widget'da panel uslubi (assistant-panel.css) birinçi oçilişda yuklanadi. Panel (19.10 redizayni): yoziş maydoni va yuboriş — bitta karta; javob — pufaksiz toza matn (qalin, röyxat, havola), ostida nusxa; boşida tanişuv (şar, salom, savol namunalari röyxati); kutiş — «Öylayapman» ustida yoruğlik; «Yangi suhbat». Javobdagi [matn](https://…) — link; data-link-hosts=\"redfox.uz,t.me\" berilsa yorliq faqat şu saytlar (subdomen bilan) va öz sayt uçun, boşqasi yalanğoç URL bölib qoladi. Kirill (IDN) domen röyxatga punycode şaklida yoziladi (xn--…), çunki brauzer host'ni şunday solişiradi. data-greet=\"off\" — salom pufakçasi özi çiqmaydi."
+    },
+    {
+      "name": "attachment",
+      "title": "Biriktirma",
+      "status": "stable",
+      "description": "Fayl yoki rasm kartoçkasi: belgi (tur) yoki rasm, nom, hajm, olib taşlaş ×, yuklaniş çiziği. Composer içida ixçam (chip), xabar içida katta (card). Holatlar: yuklanmoqda, tayyor, xato (söz bilan)."
+    },
+    {
+      "name": "audioplayer",
+      "title": "Audio pleyer",
+      "status": "stable",
+      "description": "Ixçam audio pleyer: ijro tugmasi, sarlavha, tölqinsimon progress (bosib yoki ← → bilan suriladi), vaqt va tezlik (1× · 1,5× · 2×). Çiziqlar balandligi `data-peaks` dan yoki sarlavhadan hosil böladi. Bir vaqtda faqat bitta pleyer yangraydi. Ovozli xabar, podkast qismi, qönğiroq yozuvi uçun."
+    },
+    {
+      "name": "auditlog",
+      "title": "Audit jurnali",
+      "status": "stable",
+      "description": "Xavfsizlik va boşqaruv jurnali (4.191): «kim · nima · qaçon · qayerdan». Tepada sarlavha, saqlaş muddati va «Eksport (CSV)»; filtr qatori (qidiruv, foydalanuvçi, amal turi, davr); fx-table asosidagi jadval kunlar böyiça guruhlangan (.fx-auditlog__day). Har qator: vaqt (mono, aniq soniyagaça), aktor (fx-persona yoki «Tizim»), amal (fe'l + obyekt havolasi), IP va joy, muhimlik — data-severity: info, warning (▲ Diqqat), critical (■ Xavfli — qator foni ham). Tafsilot <details> içida: maydon özgarişlari farqi (− oldin, + keyin). Yozuvlar faqat öqiladi — tahrirlaş/öçiriş yöq. Tor ekranda IP ustuni yaşirinadi."
+    },
+    {
+      "name": "auth",
+      "title": "Kiriş sahifasi",
+      "status": "stable",
+      "description": "Kiriş / röyxatdan ötiş sahifasi qolipi: markazda karta yoki çapda forma + öngda brend paneli (split). Tayyor «havola yuborildi» (magic link) holati — email körsatiladi, «Qayta yuboriş» 30 soniya sanaladi. Ijtimoiy kiriş va «yoki» ajratgiçi bor. Bosqiçlar (4.109): data-step=\"verify|forgot|reset|done\" — SMS/email kodini kiritiş (fx-otp, tölsa özi yuboradi), parolni tiklaş havolasi, yangi parol (talablar röyxati ✓ bilan, takror tekşiruvi) va «Tayyor» — mavjud markaziy/split qolipda."
+    },
+    {
+      "name": "avatar",
+      "title": "Avatar",
+      "status": "stable",
+      "description": "Kvadrat avatar: ikki harf yoki surat, 6 toifa rangi, 3 ölçam (sm 22 · md 36 · lg 56), ixtiyoriy holat nuqtasi (active — puls, waiting, stopped, idle). Yoy = ölçam × 0,28. Guruh: .fx-avatar-group (ustma-ust, kesim yuza rangida), oxirida data-more bilan «+N». Kengaytma: xs · xl · 2xl ölçam; guruh hoverda yoyiladi (data-spread), tör (data-layout=grid), data-max; “+N” — <button>; surat zanjiri (img + onerror yaşiriş → .fx-avatar__fallback initsial/ikon); .fx-avatar__badge (✓/logotip); data-editable + .fx-avatar__edit."
+    },
+    {
+      "name": "back-link",
+      "title": "Orqaga havolasi",
+      "status": "stable",
+      "description": "Ota sahifaga qaytiş havolasi (#89): chevron + qisqa nom. Brauzerning «orqaga»si emas — doim aniq ota sahifaga. RTL'da chevron oğadi."
+    },
+    {
+      "name": "backtotop",
+      "title": "Yuqoriga qaytiş",
+      "status": "stable",
+      "description": "Uzun sahifa yoki panelda bir ekrandan köp aylantirilgaç pastki burçakda çiqadigan tugma (4.151). Bosilsa boşiga qaytaradi (harakat kamaytirilsa — darhol) va fokusni sahifa boşidagi nişonga ötkazadi — klaviatura foydalanuvçisi pastda qolib ketmaydi. Yaşirin holatda inert. Variantlar: faqat ikon (standart) yoki yozuvli; joylaşuv end · start · center · inline · sticky (içki panel); data-progress — atrofida öqilgan qism halqasi."
+    },
+    {
+      "name": "badge",
+      "title": "Belgi (badge)",
+      "status": "stable",
+      "description": "Holat yoki toifa yorliği. Ohanglar: standart, info, brand, success, warning, error; köriniş: yengil (standart), solid, outline; ölçam sm/lg; ikonli; nuqtali (data-marker=\"dot\") va son (data-type=\"count\")."
+    },
+    {
+      "name": "banner",
+      "title": "Banner",
+      "status": "stable",
+      "description": "Butun kenglikdagi sayt e'loni (texnik işlar, obuna tugadi): holat belgisi (şakl), qisqa matn, bitta havola, yopiş. Yopilgani eslab qolinadi (data-fx-banner=\"kalit\"). Tonlar: neytral, info, warning, error, brand."
+    },
+    {
+      "name": "barlist",
+      "title": "Ustunli röyxat",
+      "status": "stable",
+      "description": "Har satrda nom, uluş çiziği va qiymat: eng köp trafik manbalari, şaharlar, mahsulotlar. Çiziq nom ortida (standart) yoki nom ostida ingiçka (track). Qiymat har doim matn bilan; uluş CSS özgaruvçisida (--fx-barlist-value) (#60)."
+    },
+    {
+      "name": "beam",
+      "title": "Boğlovçi nur",
+      "status": "stable",
+      "description": "Integratsiya va ma'lumot oqimi sxemasi (4.70): tugunlar (logo yoki ikon) orasida yumşoq egri çiziq, ustidan yuguruvçi nur yönalişni körsatadi. Boğlanişlar bitta atributda: data-links=\"sayt>crm, bot>crm, crm>1c\" (`<` — teskari yönaliş). Çiziqlarni foxui.js çizadi va ölçam özgarsa qayta hisoblaydi; oxirida kiçik strelka — harakatsiz rejimda ham yönaliş körinadi. Joylaşuv: 3 ustun (manbalar · markaz · natija) yoki data-layout=\"row\"."
+    },
+    {
+      "name": "bento",
+      "title": "Bento tör",
+      "status": "stable",
+      "description": "Landing xususiyatlarini turli ölçamdagi kataklar mozaikasida körsatiş (4.72): data-span bilan 2×1, 1×2, 2×2 va 3×1 kataklar, böş joylar avtomatik töldiriladi (dense). Har katak — ixtiyoriy ikon, sarlavha, qisqa matn va çetigaça çiqadigan media (illyustratsiya yoki mini UI). Butun katak havola bölişi mumkin (.fx-bento__link) — hover'da media biroz kattalaşadi. Telefonda bitta ustun. Effektlar qatlami bilan (data-fx=\"spotlight\") kursor ortidan nur."
+    },
+    {
+      "name": "bg",
+      "title": "Fon: naqş va effektlar",
+      "status": "stable",
+      "description": "Hero, böş holat va CTA bloklari orqasidagi bezak fon (4.61): nuqtalar, katak yoki qiya çiziqlar — faqat CSS gradient va mask, rasm faylisiz. Çetga qarab yumşoq sönadi (data-fade: markaz — standart, tepa, past, yöq), data-glow bilan tepadan mavzu rangidagi yumşoq nur qöşiladi. Rang matn rangidan aralaştiriladi — yoruğ va qoronği rejimda, har mavzuda özi moslaşadi. Ota blok position: relative boʻlishi kifoya: fon butun maydonni egallaydi, bosilmaydi va matn ostida qoladi. 5-toʻlqin — fon effektlari: don teksturasi (data-texture=\"noise\", 4.62), avrora — mavzu ranglaridan sekin oqadigan doğlar (data-fx=\"aurora\", 4.63), retro perspektiv tör (data-fx=\"retro-grid\", 4.64), meteorlar (data-fx=\"meteors\", 4.65), tepadan tuşuvçi nur (data-fx=\"rays\", 4.67), miltillovçi tör — canvas, data-interactive bilan kursor yonida yonadi (data-fx=\"flicker\", 4.68) va markazdan tarqaluvçi halqalar (data-fx=\"ripple\", 4.69). Harakatli effektlar foxui.js (data-fx-bg) bilan faqat körinişda harakatlanadi; JS yöq, harakat kamaytirilgan yoki data-fx-motion=\"calm|none\" — statik kadr."
+    },
+    {
+      "name": "billing",
+      "title": "Tarif va hisob-kitob",
+      "status": "stable",
+      "description": "Tarif va hisob-kitob sahifasi (naqş): joriy reja (narx sömda, keyingi tölov sanasi, avtomatik uzaytiriş), foydalaniş meter'lari (çegara yaqin — ogohlantiriş), tölov usuli (karta turi, •••• 4417, muddat) va hisob-fakturalar jadvali (PDF). SaaS sozlamalari uçun — FoxUI obunasining özi ham şu naqşda."
+    },
+    {
+      "name": "bleed",
+      "title": "Bleed (manfiy çet)",
+      "status": "stable",
+      "description": "Içki elementni ota konteyner içki çetidan (padding) çiqarib, töliq enga yoyadi (4.19): karta içidagi jadval, rasm, ajratuvçi. .fx-card va .fx-container içida çet miqdori özi aniqlanadi; boşqa joyda data-space (ota içki çeti) bilan. Tomon: inline (standart) · top / bottom (rasm karta tepasida yoki pastida, yoyi kartaga mos) · all · start · end · viewport (ekran enigaça)."
+    },
+    {
+      "name": "blog",
+      "title": "Blog röyxati",
+      "status": "stable",
+      "description": "Blog boş sahifasi yoki bölimi (4.178): sarlavha, toifa filtri (fx-chip), ixtiyoriy «Tanlangan» katta maqola (data-featured — töliq kenglikda, rasm yonida), kartalar töri va sahifalaş (fx-pagination). Har karta: muqova (rasm yoki pastel fon), toifa havolasi, sarlavha (havola butun kartani bosiladigan qiladi — toifa havolasi ustida qoladi), 3 qatorgaça qisqartirilgan matn, muallif, sana va öqiş vaqti. data-layout: grid (standart) yoki list (rasm çapda — arxiv va qidiruv sahifasi). Maqolaning özi — fx-article."
+    },
+    {
+      "name": "breadcrumbs",
+      "title": "Yöl satri",
+      "status": "stable",
+      "description": "Breadcrumbs: ota bölimlar xira havola, joriy sahifa asosiy rangda (aria-current), ajratgiç «/». Uzun oxirgi nom «…» bilan. Ortiqça bölimlar «…» tugmasi ostidagi menyuda (2.100); ota bölimni almaştirgiç — tugma + menyu (2.101)."
+    },
+    {
+      "name": "bulkbar",
+      "title": "Ommaviy panel",
+      "status": "stable",
+      "description": "Röyxat yoki jadvalda qator belgilanganda pastda yopişib çiqadigan qora kapsula: «N ta tanlandi» chipi, ikonli amallar, xavfli amal — doim qizğiş, × — bekor qiliş. Esc ham bekor qiladi."
+    },
+    {
+      "name": "burst",
+      "title": "Portlaş va konfetti",
+      "status": "stable",
+      "description": "Yoqtiriş va muvaffaqiyat uçun qisqa, bir martalik quvonç effektlari. data-fx-burst — tugma yoqilganda (aria-pressed=\"true\") ikon atrofida halqa va 8 ta rangli nuqta tarqaladi, ikon prujina bilan sakraydi; öçirilganda — jim. data-toggle — tugma holatni özi almaştiradi va içidagi [data-count] ni ±1 qiladi; reactbar kabi guruhga qöyilsa — guruh xulqi holatni almaştiradi, portlaş natijaga qaraydi. data-fx-burst=\"confetti\" — bosilganda tugmadan konfetti otiladi. Global: fxConfetti({ origin, count }) — masalan tölov muvaffaqiyatli bölganda. Ranglar — toifa ranglaridan. Harakat kamaytirilsa, calm yoki none rejimda heç narsa uçmaydi — holat baribir aria-pressed'da."
+    },
+    {
+      "name": "button",
+      "title": "Tugma",
+      "status": "stable",
+      "description": "Amal tugmasi. Variantlar: primary (bölimda bitta), secondary, ghost, danger, link. Faqat ikonka (data-shape=\"icon\" + aria-label), töliq en, bosilgan holat (aria-pressed), yuklaniş (aria-busy — matn joyida qoladi, ustida aylana). Qöşimça: xs/xl ölçam, tonal, outline, danger-ghost/outline variantlari; guruh (fx-btn-group) va split; menyu chevron (fx-btn__chev); ikon almaşinuvi (fx-btn__on/off); matn bilan yuklaniş (data-loading=\"text\"); içki halqa (data-focus=\"inset\"). Holatli tugma (data-state=\"success|error\"): yuklanişdan keyin qisqa ✓ yoki ✕ belgisi (data-state-label bilan söz ham), ~1,6 s dan keyin özi asl körinişga qaytadi; xatoda yengil silkiniş."
+    },
+    {
+      "name": "calendar",
+      "title": "Kalendar",
+      "status": "stable",
+      "description": "Oy töri: kun tanlaş, oraliq (2 oy yonma-yon), oy va yil körinişi. Hafta Duşanbadan, oy va kun nomlari özbekça. Bugun — halqa, tanlangan — töldirilgan, öçirilgan kun — çizilgan, oraliq — tasma. APG sana töri klaviaturasi; xulq foxui.js'da çizadi. Içida fx-datepicker va fx-daterange işlatiladi. Bir neçta sana (4.99): data-mode=\"multiple\" — dam oliş kunlari, smenalar: har kun bosilganda qöşiladi yoki olinadi, pastda «N kun tanlandi». Hafta raqamlari (4.98): data-weeknums — çapda ISO hafta raqami (sprint, iş rejasi). Yil va ön yillik (4.100): data-mode=\"year\" — faqat yil tanlanadi (qiymat «2026»); data-level=\"decade|year|month\" — boşlanğiç köriniş: tuğilgan sanani ön yilliklardan (1990–1999) → yil → oy → kun tez tanlaş. Yillar sarlavhasi bosilsa — ön yilliklar (120 yil)."
+    },
+    {
+      "name": "callout",
+      "title": "Callout",
+      "status": "stable",
+      "description": "Hujjat içidagi eslatma: alert'dan yengilroq — yengil tus, çap çiziq, sarlavha sözi + şakl. Turlar: note, tip, important, warning, caution."
+    },
+    {
+      "name": "canvas",
+      "title": "AI artefakt paneli",
+      "status": "stable",
+      "description": "Suhbat yonidagi AI yaratgan hujjat, kod yoki sahifa paneli (4.203). Sarlavha qatori: tur belgisi, nom va meta («2 daqiqa oldin»), versiyalar («‹ v2 / 2 ›» — har tahrir yangi versiya), Köriniş ↔ Kod yorliqlari (role=\"tab\"), nusxalaş, töliq ekran va yopiş. Tana: har versiya .fx-canvas__version — içida natija (.fx-canvas__preview) va manba (.fx-canvas__code). data-state=\"streaming\" — AI hali yozmoqda: tepada yuguruvçi çiziq va «Yozilmoqda…». Xulq (data-fx-canvas): yorliqlar ← → bilan, versiyalar va natija jonli hududda aytiladi, töliq ekrandan Esc bilan çiqiladi, yopilsa fokus oçuvçi tugmaga ([data-canvas-open=\"id\"], aria-expanded) qaytadi. Hodisalar: fx-canvas-view, fx-canvas-version, fx-canvas-close; API: el.fxCanvas.add(versiya), .open(), .close(). Suhbat bilan yonma-yon — fx-split yoki ikki ustunli grid."
+    },
+    {
+      "name": "captcha",
+      "title": "Captcha ramkasi",
+      "status": "stable",
+      "description": "«Men robot emasman» (4.110, #27): uçinçi tomon captcha'si (Cloudflare Turnstile, reCAPTCHA, hCaptcha yoki öz serveringiz) uçun FoxUI ramkasi — forma içida begona körinmaydi, holatlar hamma provayderda bir xil: böş → «Tekşirilmoqda…» (halqa) → ✓ «Tasdiqlandi» / ! xato / ⟳ «Muddati tugadi». Belgi bosilganda «fx-captcha-verify» hodisasi çiqadi — integratsiya vidjetni .fx-captcha__slot'ga çaqiradi va natijani done(token) yoki fail(matn) bilan qaytaradi. Token yaşirin inputda; tasdiqsiz forma yuborilmaydi. data-expires — tokenning amal muddati (soniya). data-mode=\"invisible\" — körinmas tekşiruv uçun faqat xabar qatori."
+    },
+    {
+      "name": "card",
+      "title": "Karta",
+      "status": "stable",
+      "description": "Yuza: içki çet 20, içidagi oraliq 16. Bir qatordagi kartalar böyi teng (WDS r181). Anatomiya: sarlavha qatori (+amal), media, tana, pastki qator, amallar. Variantlar: gorizontal, ixçam, tanlanadigan (içida belgilaş katagi). Kengaytma: data-stretched + .fx-card__link (butun karta havola), aria-pressed (tanlanadigan), data-variant=outline|filled|ghost, <details class=fx-card> + .fx-card__summary, aria-busy, data-flush (jadval kartasi), .fx-card__well."
+    },
+    {
+      "name": "cardstack",
+      "title": "Kartalar dastasi",
+      "status": "stable",
+      "description": "Ustma-ust turgan kartalar (4.80): oldingisi töliq, orqadagilari biroz yuqorida va kiçikroq — «yana bor» hissi. Avtomatik (data-autoplay, ms) yoki tugmalar va ← → bilan almaşadi; oldingi karta pastga sirpanib ketadi. Mijozlar fikri, yangilik va e'lonlar uçun. Avtomatik almaşiş faqat körinişda, siçqonça yoki fokus ustida töxtaydi, harakat kamaytirilganda öçadi."
+    },
+    {
+      "name": "careers",
+      "title": "Karyera sahifasi",
+      "status": "stable",
+      "description": "Marketing saytining «Karyera / Vakansiyalar» sahifasi (4.177): sarlavha, afzalliklar töri (nega biz bilan işlaş), bölim filtri (fx-chip, aria-pressed — saralaşni ilova qiladi) va bölimlar böyiça guruhlangan vakansiyalar röyxati. Har qator — lavozim (havola butun qatorni bosiladigan qiladi), şahar, iş turi, tajriba va maoş oraliği; yangi vakansiya data-new bilan «Yangi» belgisini oladi. Oçiq vakansiya yöq bölsa — .fx-careers__empty (rezyume yuboriş taklifi). data-variant: list (standart) yoki cards."
+    },
+    {
+      "name": "carousel",
+      "title": "Karusel",
+      "status": "stable",
+      "description": "Slaydlar karuseli (APG carousel): scroll-snap — barmoq bilan suriş brauzerning özida; oldingi/keyingi tugmalar, nuqtalar (tab), ixtiyoriy avto-öynatiş (data-autoplay, siçqonça/fokus ustida pauza, «Pauza» tugmasi). Kamaytirilgan harakatda avto-öynatiş yöq. Kiçik rasmlar navigatsiyasi (4.159): .fx-carousel__thumbs — nuqtalar örnida pastdagi rasmlar qatori (mahsulot sahifasi), joriysi çegara bilan. Turlari (4.160, data-layout): multi — bir vaqtda bir neçta slayd (katta + kiçik), hero — bitta katta slayd va yonida tor köriniş, full — çetdan çetga (ekran eni); çekkaga yaqinlaşgan slayd torayadi (scroll-driven, harakat kamaytirilsa — öçadi)."
+    },
+    {
+      "name": "cart",
+      "title": "Savat",
+      "status": "stable",
+      "description": "Marketplace savati: qatorlar (rasm, nom, variant, sotuvçi, miqdor, summa, olib taşlaş) va xulosa (mahsulotlar, çegirma, yetkaziş — çegaradan oşsa bepul, jami, «Rasmiylaştiriş»). Xulq summalarni özi hisoblaydi va «fx-cart-change» hodisasini beradi; haqiqiy summa serverda. Yon panel uçun data-variant=\"panel\" (fx-sheet içida)."
+    },
+    {
+      "name": "cascader",
+      "title": "Kaskad tanlov",
+      "status": "stable",
+      "description": "Içma-iç tanlov (viloyat → tuman → mahalla): tugma bosilsa ustunlar ketma-ket yonma-yon oçiladi, oxirgi bandni tanlaş butun yölni (“Samarqand / Urgut”) yozadi. Menyu naqşi: ↓ ↑ band, → içkariga, ← orqaga, Esc yopadi. Hodisa `fx-cascader-change`."
+    },
+    {
+      "name": "category",
+      "title": "Toifa plitkalari",
+      "status": "stable",
+      "description": "Marketplace bosh sahifasi va katalog uçun toifa plitkalari: rasm yoki ikonli pastel kvadrat, nom va mahsulot soni. data-layout=\"scroll\" — bir qator surish (telefonda bosh sahifa tepasi). Katalog mega-menyusi yangi xulqsiz yiğiladi: fx-popover.fx-category-menu (telefonda pastki varaq) içida vertikal fx-tabs va bölim ustunlari (.fx-category-menu__cols)."
+    },
+    {
+      "name": "changelogfeed",
+      "title": "Changelog lentasi",
+      "status": "stable",
+      "description": "«Nima yangi» sahifasi (4.179) — har mijoz saytiga: versiyalar lentasi. Har yozuv — çapda versiya va sana (keng ekranda scroll'da yopişib turadi), öngda sarlavha (doimiy havola — #id), qisqa xulosa, ixtiyoriy rasm va özgarişlar röyxati. Har özgariş turi söz va belgi bilan, faqat rang emas: data-type=\"new\" (Yangi, +), \"improved\" (Yaxşilandi, ↑), \"fixed\" (Tuzatildi, ✓), \"breaking\" (Muhim — yangilaşda e'tibor, !). Yozuvlar vaqt öqi bilan boğlanadi, eng sönggisi data-latest bilan brend nuqtasini oladi. Tepada obuna havolalari (RSS, Telegram). data-density=\"compact\" — rasmlarsiz, ziçroq (ilova içidagi panel uçun). Bitta changelog manbasidan (JSON) çiziladi."
+    },
+    {
+      "name": "chart",
+      "title": "Grafik",
+      "status": "stable",
+      "description": "Grafik oilasi: ustun (guruh, ustma-ust), gorizontal ustun, çiziq (yakka seriyada sönuvçi maydon), mini-çiziq, donut (≤ 4 bölak), uluş çiziği, çiziqli ölçagiç va issiqlik xaritasi. Faqat ma'lumot API'si: mahsulot içiga jadval qöyadi, çiziş, öqlar, tooltip, klaviatura va «Jadval» körinişi — komponentda. Ranglar rol bilan: siyoh, brend, aksent, xavf, kontekst (60/30/10). Donut markazida — jami yoki data-center matni. 4-tölqin: köp seriyali va ustma-ust maydon (data-type=\"area\", data-stacked, data-stacked=\"percent\"), voronka (data-type=\"funnel\" — ötiş foizi va eng katta yöqotiş), maqsad/çegara çiziği (data-ref=\"100:Reja\") va bitta izoh (<td data-note>), interaktiv legenda (data-legend=\"interactive\") hamda taşqaridan seriyani yaşiriş (data-hidden — fx-legend, fx-stat tanlovi). 5-tölqin: radar — köp mezonli profil (data-type=\"radar\"), nuqtali va pufakli (data-type=\"scatter\": X, Y va ixtiyoriy hajm ustunlari), kombinatsiya — ikki panel, umumiy X (data-type=\"combo\", yuqorida çiziq data-unit2, pastda ustun; ikki Y öqi bitta panelda yöq), treemap (≤ 8 katak + «Boşqa»), şarşara (data-type=\"waterfall\", <tr data-total> — jami), sankey (manba → maqsad → qiymat), bullet (fakt, reja tayoqçasi va kulrang zonalar) hamda zoom/brush — line, area va bar ostida mini-grafik va ikki tutqiçli oraliq (data-brush, data-brush=\"12\" — oxirgi 12 nuqta)."
+    },
+    {
+      "name": "chartcard",
+      "title": "Grafik kartasi",
+      "status": "stable",
+      "description": "Grafikni örab turuvçi karta: sarlavha + izoh + amallar (davr segmenti, menyu), grafik, pastda legenda va manba. Grafik öz tuzilmasini saqlaydi (fx-chart), karta faqat qobiq va joylaşuv. Holatlar: yuklanmoqda, böş (#66)."
+    },
+    {
+      "name": "check",
+      "title": "Checkbox, radio, switch",
+      "status": "stable",
+      "description": "Checkbox, radio, switch — native input + körinadigan quti. Qisman tanlangan (indeterminate), öçiq holat. Tanlov kartasi (.fx-choice) — katta bosiş maydoni, sarlavha va izoh bilan. Kengaytma: ölçam (sm/lg), yorliq tomoni, sarlavha+tavsif, switch içida ikon yoki söz, switch yuklanmoqda, tanlov kartasi (rasm/ikon, narx, belgi öng çetda, nofaol), «hammasini belgilaş» guruhi (xulq data-fx-checkall), şartli oçiliş va raqamli şkala (0–10). Kengaytma: data-appearance=button (radio/checkbox tugma körinişida), forced-colors."
+    },
+    {
+      "name": "checklist",
+      "title": "Boşlaş röyxati",
+      "status": "stable",
+      "description": "Yangi foydalanuvçi uçun onboarding kartasi: jarayon çiziği va «2 / 5», qadamlar röyxati. Joriy qadam kengayib, izoh va amal tugmasini körsatadi; belgi bosilsa qadam bajariladi. Hammasi tugasa tabrik matni çiqadi; röyxatni yopiş eslab qolinadi."
+    },
+    {
+      "name": "checkout",
+      "title": "Checkout",
+      "status": "stable",
+      "description": "Tölov / checkout formasi (naqş): raqamlangan bölimlar — aloqa (telefon +998), yetkazib beriş usuli va manzil, tölov usuli (bank kartasi — raqam va muddat niqobi bilan, naqd, bölib tölaş); öngda yopişqoq buyurtma xulosasi — mahsulotlar, promo-kod, jami va «… söm tölaş». Yuborilayotganda forma öçadi, tugmada yuklaniş."
+    },
+    {
+      "name": "checkpoint",
+      "title": "AI checkpoint",
+      "status": "stable",
+      "description": "AI suhbati yoki agent lentasidagi «şu nuqtaga qaytiş» belgisi (4.204). Ajratuvçi çiziq ustida tabletka: bayroq, nom va vaqt, qisqa meta («3 fayl, 12 qator») va «Şu nuqtaga qaytiş» tugmasi. Bosilganda bekor qilinadigan «fx-checkpoint-restore» hodisasi {id, after} çiqadi — ilova fayl va ma'lumotlarni şu holatga qaytaradi; töxtatilmasa belgidan keyingi yozuvlar [data-reverted] (xira, kulrang, inert — bosilmaydi) böladi, belgi data-state=\"restored\" va tugma «Qaytarişni bekor qiliş»ga aylanadi (fx-checkpoint-undo). Lentada bir vaqtda bitta belgi qaytarilgan böladi. Natija jonli hududda aytiladi. data-variant: line (standart) yoki compact (çiziqsiz tabletka)."
+    },
+    {
+      "name": "chip",
+      "title": "Chip",
+      "status": "stable",
+      "description": "Filtr çipi (bosiladi, tanlangani teskari rangda, içida son — alohida belgi) yoki teg (× bilan olib taşlanadi). Kengaytma: avatarli chip, aria-haspopup chevron (filtr-dropdown), data-type=assist|suggestion, .fx-chip-group (öraş / scroll / data-max + data-more), sm ölçamda ≥24px bosiş maydoni. Forma varianti (FX-SELECT-02): <div class=\"fx-chip-group\" role=\"radiogroup\" aria-label=\"…\"><label class=\"fx-chip\"><input type=\"radio\" name=\"…\" value=\"…\">Matn</label>…</div> — JS'siz yuboriladi, tanlangani töq; 2–5 variantli bitta tanlov uçun dropdown örniga."
+    },
+    {
+      "name": "close",
+      "title": "Yopiş tugmasi",
+      "status": "stable",
+      "description": "Dialog, sheet, alert va chip uçun bir xil ✕ tugmasi: doira, yumşoq fon, 40 px (sensorli ekranda 44), sarlavha qatorida özi öng çetga suriladi (Ustoz 28.10). Bosiş maydoni körinişidan kattaroq; nomi aria-label'da. Ziç joyda — data-size=\"sm\" yoki şaffof data-variant=\"ghost\"."
+    },
+    {
+      "name": "code",
+      "title": "Kod bloki",
+      "status": "stable",
+      "description": "Monospace blok: fayl nomi va til sarlavhasi, nusxa tugmasi (fx-copy), qator raqamlari, ajratilgan va farq (+/−) qatorlari. Bir qatorli snippet (`$ npx …`) va matn içidagi kod ham şu yerda."
+    },
+    {
+      "name": "codediff",
+      "title": "Ikki ustunli kod farqi",
+      "status": "stable",
+      "description": "Eski va yangi kod yonma-yon (4.82): qatorlar tekislangan, har yon öz raqami bilan, öçirilgan qator − va qizil fon, qöşilgani + va yaşil fon (belgi matnda — rang yolğiz emas), qatordagi aniq özgariş <mark> bilan. Qöşilgan yoki öçirilgan qator qarşisida çiziqli böş katak. Tor joyda (konteyner < 40rem) yoki data-view=\"unified\" bilan bir ustunga ötadi. Faqat CSS — farqni server yoki build hisoblaydi."
+    },
+    {
+      "name": "colorpicker",
+      "title": "Rang tanlagiç",
+      "status": "stable",
+      "description": "Erkin rang tanlaş: töyinganlik/yorqinlik maydoni (siçqonça va klaviatura), ton çiziği, HEX va RGB maydonlari, tayyor ranglar qatori va pipetka (brauzer qöllasa). Qiymat — #rrggbb; hodisa `fx-colorpicker-change`. Faqat 6–12 ta tayyor rang kerak bölsa — `swatch`. Alfa va ğildirak (4.106): data-alpha — şaffoflik çiziği (şaxmat fon ustida), HEX 8 xonali (#1C7ED6CC), hodisada detail.alpha (0–1); data-shape=\"wheel\" — aylana: burçak — ton, markazdan masofa — töyinganlik, ostidagi çiziq — yorqinlik."
+    },
+    {
+      "name": "combobox",
+      "title": "Combobox",
+      "status": "stable",
+      "description": "Yozib qidiriladigan tanlov: köp variant (şahar, mijoz, mahsulot). Yozilsa röyxat filtrlanadi; ↑ ↓ Enter bilan tanlanadi. Qöşimça: köp tanlov (chiplar maydon içida, avatarli odam tanlagiç), «Yaratiş» varianti, yuklanmoqda holati va taşqi (async) qidiruv. Xulq foxui.js'da."
+    },
+    {
+      "name": "command",
+      "title": "Buyruqlar oynasi",
+      "status": "stable",
+      "description": "Ctrl/⌘+K: hamma sahifa va amalni bir joydan qidiriş. Native <dialog> tepada, qidiruv maydoni, guruhlangan variantlar, böş holat, pastda maslahat. Xulq foxui.js'da. Içma-iç sahifalar (variant bosilsa içiga kiradi, Backspace/Esc — orqaga) va «Oxirgi» tanlanganlar ham bor."
+    },
+    {
+      "name": "comments",
+      "title": "Izohlar ipi",
+      "status": "stable",
+      "description": "Izohlar ipi: avatar, muallif, vaqt, matn; amallar — javob, tahrirlaş (özining), hal qiliş. Javoblar bir qavat içida. Hal qilingan izoh xiralaşadi va «Hal qilingan» belgisi çiqadi. Javob/tahrir formasini xulq quradi."
+    },
+    {
+      "name": "compare",
+      "title": "Oldin/keyin taqqoslaş",
+      "status": "stable",
+      "description": "Ikki holatni ustma-ust qöyib, ajratgiçni sudrab soliştiriş (4.77): eski va yangi dizayn, «kulrang qolip» va tayyor libos, rasm tahriri. Boşqaruv — butun maydon ustidagi körinmas haqiqiy range: siçqonça bilan sudraş, bosiş, barmoq va klaviatura (← → Home End) özidan işlaydi. Tutqiç fokusda halqa oladi, «Oldin» / «Keyin» yorliqlari burçaklarda. Içida rasm, video yoki istalgan HTML (masalan jonli komponentlar) bölişi mumkin."
+    },
+    {
+      "name": "composer",
+      "title": "Yoziş paneli (composer)",
+      "status": "stable",
+      "description": "AI çat va messenjer uçun BITTA yoziş paneli: biriktiriş tugmasi, avto-ösuvçi maydon, ixtiyoriy emoji, matn bölmasa mikrofon — matn paydo bölsa yuboriş (ikon animatsiyali almaşadi), oqim ketayotganda «Töxtatiş». Tepada javob/tahrir qatori, @eslatma takliflari menyusi, ovoz yoziş holati (brend nuqta, mono taymer) va bloklangan holat (qulf + sabab). Enter yuboradi, Shift+Enter — yangi qator, Esc — javobni bekor qiladi; yuborilganda fx-send hodisasi çiqadi."
+    },
+    {
+      "name": "consent",
+      "title": "Cookie roziligi",
+      "status": "stable",
+      "description": "Cookie va kuzatuv roziligi naqşi (4.180, GOV.UK Cookie banner; GDPR 2-bosqiç uçun): pastki karta — nima uçun cookie kerakligi bir-ikki gapda, «Qabul qiliş», «Rad etiş» (bir xil vaznli — rad etiş yaşirilmaydi) va «Sozlaş». Sozlaşda toifalar: zarur (doim yoqiq), statistika, marketing — har biri izoh bilan. Tanlovdan keyin karta tasdiq xabariga aylanadi («Siz … qabul qildingiz», «Yaşiriş»), fokus xabarga ötadi. foxui.js tanlovni saqlaydi va \"fx-consent\" hodisasini yuboradi — skriptlar (analitika) faqat şundan keyin ulanadi. Footer'dagi [data-consent-open] tugmasi sozlamalarni qayta oçadi."
+    },
+    {
+      "name": "contact",
+      "title": "Aloqa bölimi",
+      "status": "stable",
+      "description": "Marketing saytining «Aloqa» sahifasi (4.177): çapda sarlavha, aloqa kanallari (telefon, email, Telegram, manzil — ikon, nom, izoh va bosiladigan qiymat: tel:, mailto:, https://t.me) va iş vaqti jadvali; öngda ariza formasi. Forma yuborilgaç ilova data-state=\"sent\" qöyadi — maydonlar yaşirinadi, .fx-contact__done (rahmat xabari) körinadi va fokus unga ötadi. Ostida ixtiyoriy filiallar qatori. data-layout: split (standart) yoki stack (forma markazda, kanallar ostida bir qatorda)."
+    },
+    {
+      "name": "context-meter",
+      "title": "Kontekst ölçagiçi",
+      "status": "stable",
+      "description": "AI kontekst oynasi qança işlatilganini körsatuvçi kiçik halqa va «48 %» matni. 80 % dan ogohlantiriş, 95 % dan «töla» holati — rang bilan birga söz va “!” belgisi."
+    },
+    {
+      "name": "context",
+      "title": "Kontekst menyu",
+      "status": "deprecated",
+      "description": "Maydon yoki qator ustida öng tugma, sensorda uzoq bosiş yoki klaviaturada Shift+F10 / ☰ bilan menyu kursor örnida oçiladi. Menyuning özi — oddiy fx-menu; ekran çetiga siğmasa suriladi. Kontekst menyuda faqat qöşimça tezkor amallar bölsin — asosiylari sahifada ham körinsin."
+    },
+    {
+      "name": "contextmenu",
+      "title": "Kontekst menyu",
+      "status": "stable",
+      "description": "Öng tugma, uzoq bosiş (telefon) yoki Shift+F10 / Menu tugmasi bilan kursor joyida oçiladigan menyu (4.147). Menyu — oddiy fx-menu (bandlar, ajratgiç, xavfli amal, klaviatura); bu komponent hudud, nişon qatorni belgilaş, joylaşuv va fokusni qaytarişni beradi. CRM röyxati, fayllar, kanban kartalari uçun."
+    },
+    {
+      "name": "conversation",
+      "title": "Suhbat oqimi",
+      "status": "stable",
+      "description": "Xabarlar lentasi (role=\"log\"): pastda bölsangiz yangi xabar va oqim matni avtomatik pastga tuşadi; yuqoriga çiqsangiz joyingiz saqlanadi va «↓ Yangi xabar» tugmasi (yangi xabarlar soni bilan) çiqadi. Pastda composer uçun joy. AI (72ch ustun) va messenjer variantlari."
+    },
+    {
+      "name": "convo",
+      "title": "Suhbatlar röyxati",
+      "status": "stable",
+      "description": "Messenjer çap paneli: avatar (onlayn nuqta), nom, vaqt, oxirgi xabar va belgilar. Holatlar — öqilmagan, eslatma (@), qadalgan, ovozsiz, qoralama, yozmoqda, öqildi, tanlangan — har biri söz yoki ikon bilan ham."
+    },
+    {
+      "name": "copy",
+      "title": "Nusxa tugmasi",
+      "status": "stable",
+      "description": "Bir bosişda matn clipboard'ga yoziladi: nusxa ikoni ✓ ga yumşoq almaşadi (2 soniya), natija e'lon qilinadi. data-copy-target — element, data-copy — matn."
+    },
+    {
+      "name": "count",
+      "title": "Son belgisi",
+      "status": "stable",
+      "description": "Ikon yoki tugma ustidagi kiçik son (öqilmagan xabarlar) yoki nuqta. Ota elementga position: relative kerak. Kengaytma: data-inline (ota elementsiz, oqim ichida), data-tone=neutral|brand|success."
+    },
+    {
+      "name": "countdown",
+      "title": "Teskari sanoq",
+      "status": "stable",
+      "description": "Qolgan vaqtni körsatadi: aksiya tugaşi (kun · soat · daqiqa · soniya), imtihon yoki test vaqti, SMS kodni qayta yuborişgaça («00:59»). Raqamlar tabular — sakramaydi; oz qolganda qizil + «!» va «oz qoldi» sözi, tugaganda matn. Ekran öquvçiga siyrak aytiladi: 5 daqiqa, 1 daqiqa, 10 soniya qolganda va tugaganda. Uzoq muddat uçun yil birligi: data-units=\"yd\" → «1 yil · 354 kun» (soniyasiz birliklarda daqiqada bir yangilanadi) — domen, obuna, litsenziya muddati."
+    },
+    {
+      "name": "coupon",
+      "title": "Promo-kod",
+      "status": "stable",
+      "description": "Promo-kod yoki kupon: kod kiritiladi → «Qöllaş» → tekşiruv (tugmada yuklaniş) → qöllangan chip (✓ kod, çegirma summasi, × olib taşlaş) yoki xato matni. Forma içida turadi (içki <form> yöq). Yiğilgan variant — «Promo-kodingiz bormi?» havolasi ostida."
+    },
+    {
+      "name": "cta",
+      "title": "CTA va obuna bölimi",
+      "status": "stable",
+      "description": "Sahifa oxiridagi çaqiriq bölimi (4.174): katta sarlavha, bir gaplik izoh va 1–2 tugma — standart holatda brend rangli panel (içida naqş va yoruğ doğ, tugmalar teskari rangda); data-tone=\"subtle\" — yengil fon. Obuna varianti: email maydoni + tugma, izoh qatori va holat xabari (data-state: loading, success — forma örniga rahmat xabari, error). data-layout=\"split\" — matn çapda, amal öngda (maqola içidagi CTA)."
+    },
+    {
+      "name": "currency",
+      "title": "Pul maydoni",
+      "status": "stable",
+      "description": "Söm miqdori: minglar böş joy bilan ajraladi (1 250 000), faqat raqam, tabular raqamlar; birlik («söm») input-group addon'ida. Formatsiz qiymat — dataset.raw. Kasr kerak bölsa data-decimals. Joylaştirişda «1,000,000», «1.000.000», «1 000 000,50» ni tuşunadi; forma yuborilganda server toza son oladi (1000000.50) — type=\"number\" kerak emas."
+    },
+    {
+      "name": "cursor",
+      "title": "Maxsus kursor",
+      "status": "stable",
+      "description": "Hudud içida kursorga belgi yoki yorliq ergaşadi: portfolio kartalari ustida «Loyihani köriş →» pufagi yoki jamoaviy doskadagi kabi ismli strelka. .fx-cursor__pointer içiga istalgan belgi qöyiladi (.fx-cursor__arrow, .fx-cursor__label); data-variant=\"bubble\" — pufak kursor markazida; data-color — toifa rangi. data-native=\"hide\" — tizim kursori yaşiriladi (faqat belgi aniq körinadigan joyda), data-follow=\"exact\" — keçikişsiz ergaşiş. Belgi berilmasa — data-label matni bilan pufak özi yaratiladi. Faqat siçqonçada; barmoq, klaviatura va harakat kamaytirilganda belgi yöq."
+    },
+    {
+      "name": "cursors",
+      "title": "Jonli hamkorlik kursorlari",
+      "status": "stable",
+      "description": "Umumiy iş maydonida boşqa foydalanuvçilar kursorlari (4.205): rangli strelka va ism yorliği, matndagi tanlov (.fx-cursors__selection — yarim şaffof fon, karetka va ism), kursor-çat pufakçasi (.fx-cursors__chat) va tepada kimlar borligi röyxati (.fx-cursors__people). Joylaşuvni ilova realtime orqali yangilaydi: --fx-cursors-x / --fx-cursors-y (% yoki px) — kursor silliq suriladi; uzoq qimirlamasa data-state=\"idle\" — yorliq yaşirinadi, kursor xiralaşadi. Rang data-color (6 pastel) — doim ism bilan birga. Kursorlar faqat bezak (aria-hidden); kim borligi va nima qilayotgani — röyxat va jonli hudud orqali."
+    },
+    {
+      "name": "dashboard",
+      "title": "Dashboard qolipi",
+      "status": "stable",
+      "description": "Körsatkiçlar sahifasi qolipi (4.185): tepada sarlavha, yangilangan vaqt va davr tanlaş; KPI qatori (≤ 4, bitta hero raqam); 12 ustunli grafik kartalar töri (data-span: 4, 6, 8 yoki 12 — konteyner kengligiga qarab 2 yoki 1 ustunga tuşadi); pastda sönggi faollik. Içi mavjud komponentlardan: fx-stat, fx-chartcard, fx-chart, fx-table, fx-timeline."
+    },
+    {
+      "name": "dateinput",
+      "title": "Sana maydoni",
+      "status": "stable",
+      "description": "Sanani yozib kiritish: KK.OO.YYYY niqobi nuqtalarni oʻzi qoʻyadi, toʻliq sana tekshiriladi (mavjudligi, eng erta/eng kech sana, oʻchirilgan kunlar). Formaga ISO (YYYY-MM-DD) yashirin input orqali ketadi. Kalendarsiz — tugʻilgan sana kabi uzoq sanalar uchun qulay; kalendar bilan — fx-datepicker."
+    },
+    {
+      "name": "datepicker",
+      "title": "Sana tanlagiç",
+      "status": "stable",
+      "description": "Sana maydoni + kalendar tugmasi: yozib ham, kalendardan ham tanlanadi. Kalendar popover'da oçiladi (↓ yoki tugma), kun tanlansa maydon töladi va yopiladi, Esc yopadi. Footerda Tozalaş va Bugun. Tayyor sanalar va tabiiy til (4.101): popover çap tomonida «Bugun · Ertaga · Keyingi duşanba» (yonida sana), data-natural bilan maydonga «ertaga 15:00», «3 kundan keyin», «keyingi juma», «25-oktabr» yoziş mumkin — ostida taxmin çiqadi, Enter qabul qiladi."
+    },
+    {
+      "name": "daterange",
+      "title": "Sana oraliği",
+      "status": "stable",
+      "description": "Boşlaniş–tugaş davri: bitta tugma-maydon, popover'da çapda tayyor oraliqlar (Bugun, Keça, Oxirgi 7 kun, Şu oy, Ötgan oy), öngda 2 oylik kalendar (birinçi bosiş — boşi, ikkinçisi — oxiri, orasi hoverda körinadi). Qöllaş bosilganda qiymat yoziladi, Bekor — özgarişsiz. Nisbiy oraliq va avto yangilaş (4.102): data-relative=\"15m 1h 24h 7d\" — röyxat boşida «Oxirgi 15 daqiqa / 1 soat / 24 soat / 7 kun»; qöllanganda qiymat «now-15m» / «now» (har safar qayta hisoblanadi, hodisada hisoblangan from/to ISO). data-refresh=\"off|10s|30s|1m|5m\" — maydon yonida «Yangilaş» tanlovi; yoqilsa har N soniyada «fx-range-refresh» (sahifa yaşirin bölsa töxtaydi) va «Jonli · har 30 s» yozuvi. Monitoring, loglar, sotuv paneli uçun."
+    },
+    {
+      "name": "daystrip",
+      "title": "Kunlar tasmasi",
+      "status": "stable",
+      "description": "Gorizontal 7 kunlik mini kalendar (4.104): bron, qabul, yetkazib beriş va jadval sahifalari tepasida — töliq oy törisiz tez kun tanlaş. ‹ › — hafta, hafta Duşanbadan (data-align=\"today\" — bugundan boşlab 7 kun). Bugun «Bugun» yozuvi va qalin halqa, band kun — burçakda nuqta (+ ekran öquvçiga «bron bor»), yopiq kun — çizilgan raqam va «yopiq». Kalendar bilan bir xil yordamçilar (oy nomlari, Du–Ya)."
+    },
+    {
+      "name": "delta",
+      "title": "Özgariş körsatkiçi",
+      "status": "stable",
+      "description": "Strelka + son + davr: «▲ +12,4% ötgan oyga nisbatan». Yönaliş (yuqori/past/özgarişsiz) va yaxşi/yomon ohang alohida beriladi; haqiqiy minus belgisi U+2212. Chip varianti (20.10): data-variant=\"chip\" — ohang fonli pill (yaxşi — yaşil, yomon — qizil, betaraf — kulrang), KPI kartaning yuqori öng çetida."
+    },
+    {
+      "name": "dialog",
+      "title": "Dialog",
+      "status": "stable",
+      "description": "Tasdiq va qisqa formalar uçun modal oyna. Native <dialog> + showModal(). Tasdiqlaş varianti (alertdialog, closedby=none), «yozib tasdiqlang» (matn mos kelsagina tugma yoqiladi), ölçamlar sm/lg/töliq ekran, uzun mazmunda yopişqoq sarlavha/amallar. Ustma-ust (4.154): data-stack'li dialog ustida ikkinçisi oçilsa, pastdagisi kiçrayib orqaga ketadi, parda ikki qavat qoraymaydi. Sudraladigan (data-draggable): sarlavha qatoridan siçqonça/barmoq bilan yoki .fx-dialog__grip tutqiçi + strelkalar; yopilganda markazga qaytadi. Forma oynasi (Ustoz 02.11): yopiş — sarlavha qatorida öngda ✕ (.fx-dialog__close, value=\"cancel\"), pastda bitta galoçkali asosiy tugma; matnli «Bekor qiliş» shart emas. Guruh maydoni — <fieldset class=\"fx-field\"> ramkasiz."
+    },
+    {
+      "name": "divider",
+      "title": "Ajratgiç",
+      "status": "stable",
+      "description": "Kontentni ikkiga ajratuvçi nozik çiziq. Böş yoki içida yorliq bilan («yoki»); gorizontal va vertikal; <hr> yoki role=\"separator\"."
+    },
+    {
+      "name": "dl",
+      "title": "Ta'rif röyxati",
+      "status": "stable",
+      "description": "Nom — qiymat juftliklari: tafsilot varaği, profil, buyurtma ma'lumoti. Ikki ustun (standart) yoki ustma-ust (tor joyda). Variantlar: çiziqli qatorlar, ixçam, ustunli guruhlar (<div> içida dt+dd). Kengaytma: qiymat yonida .fx-dl__action yoki .fx-copy, data-columns=2|3."
+    },
+    {
+      "name": "dock",
+      "title": "Dock",
+      "status": "stable",
+      "description": "Ilovalar yoki bölimlar uçun ikonlar qatori (4.76): kursor ostidagi ikon kattalaşadi, qöşnilari ozroq, klaviatura fokusida ham. Faqat CSS (:has bilan qöşnilar). Har bandda tepada çiqadigan yorliq, joriy sahifa — pastda nuqta (aria-current). Barmoqli qurilmada, harakat kamaytirilganda va data-magnify=\"off\" da — oddiy tugmalar qatori."
+    },
+    {
+      "name": "drag",
+      "title": "Prujinali sudraş",
+      "status": "stable",
+      "description": "Elementni barmoq yoki siçqonça bilan suriş: sudralayotganda körsatkiçga yopişadi va biroz kötariladi, qöyib yuborilganda tezligi bilan biroz davom etadi (inersiya) va prujina bilan joyiga qaytadi. data-release=\"dismiss\" — eni 40 %idan uzoq yoki tez surilsa, element şu tomonga uçib ketadi va yopiladi (swipe bilan yopiş: bildirişnoma, karta, varaq); çegaradan ötganda element xiralaşib ogohlantiradi. data-axis — x (standart), y yoki both. Hodisalar: fx-drag-dismiss (bekor qilsa böladi), fx-drag-dismissed, fx-drag-return. Qaytariladigan elementda rezina qarşilik bor. Harakat kamaytirilsa — inersiya va prujina yöq."
+    },
+    {
+      "name": "dropzone",
+      "title": "Fayl yuklaş",
+      "status": "stable",
+      "description": "Fayl tanlaş yoki sudrab taşlaş maydoni: bosilsa oyna oçiladi, ustiga olib kelinganda brend tusi, tanlangan fayllar nomi körinadi. Native input type=\"file\" içida. Kengaytma: data-variant=compact, .fx-dropzone__limit, fayl qatorlari .fx-dropzone__list/__file (progress, data-state=error|done, qayta uriniş, thumbnail). Buferdan joylaş va papka (4.105): data-paste bilan Ctrl+V skrinşotni qöşadi (nomi «skrinshot-sana-vaqt.png»), papka taşlansa içidagi hamma fayl olinadi, «Papka tanlaş» tugmasi ham bor."
+    },
+    {
+      "name": "effects",
+      "title": "Effektlar (spotlight, çegara nuri, yaltiraş, yönalişli hover)",
+      "status": "stable",
+      "description": "Landing va «wow» sahifalar uçun ixtiyoriy effektlar qatlami: istalgan yuzaga (karta, bento katagi, narx kartasi) data-fx atributi bilan qöşiladi. «spotlight» — kursorni kuzatuvçi yumşoq nur: kartaning çegarasi va foni kursor ostida yonadi; data-fx-effects konteyner içida kursor yaqinidagi qöşni kartalar çegarasi ham yonadi. «beam» — çegara böylab aylanib yuruvçi nur, «tavsiya» yoki «yangi» urğusi uçun; data-fx-glow bilan taşqi yumşoq nur. Ranglar mavzudan (brend yoki toifa rangi) — HEX yöq. Çeksiz aylaniş faqat ekranda körinib turganda; harakat kamaytirilsa, calm yoki none rejimda — nur statik turadi. «glare» (4.54) — hover yoki klaviatura fokusida karta ustidan bitta diagonal yaltiraş ötadi (::before işlatadi — beam data-fx-glow bilan birga qöyilmaydi). «direction» (4.55) — içidagi qoplama (.fx-effects__overlay) kursor kirgan tomondan sirpanib çiqadi va çiqqan tomonga ketadi; klaviatura fokusida pastdan çiqadi, hover yöq qurilmada qoplama doim pastda körinadi."
+    },
+    {
+      "name": "elevation",
+      "title": "Elevation va yuza qatlamlari",
+      "status": "stable",
+      "description": "Yuza qatlamlari poydevori. Elevation 0–5 (4.7): har daraja soya (--fx-elevation-N) + yuza tusi (--fx-elevation-tint-N) juftligi — yoruğda soya, qoronğida yuza yoruğroq bölib ajraladi; soya uslub tugmalariga (blur, depth) va «Çegara» öqiga böysunadi. data-hover=\"raise\" — hover'da bir daraja kötariladi. Şişa material (4.16): fx-material thin/regular/thick — şaffof yuza, orqa fon xiralaşuvi, nozik çegara; qöllanmasa yoki şaffoflik/kontrast sozlamasida tekis yuza. Viz palitralar (4.20): ketma-ket --fx-viz-seq-1…7 (kamdan köpga, brend) va ikki qutbli --fx-viz-div-1…7 (xavf ← kontekst → ösiş), mavzu bilan almaşadi; fx-viz-scale — legenda çiziği, data-viz-step — katakni böyaş."
+    },
+    {
+      "name": "email",
+      "title": "Email şablonlari",
+      "status": "stable",
+      "description": "Tranzaksion xatlar uçun naqş (4.181): tasdiq kodi, parol tiklaş, hisob-faktura va xabarnoma. Poçta mijozlari (Gmail, Outlook, Apple Mail, Mail.ru) flex/grid'ni bilmaydi — şuning uçun tuzilma JADVALLI: <table role=\"presentation\"> içma-iç, bitta ustun, eni ~600 px, tugma — jadval katagidagi havola. Uslub bu yerda FoxUI tokenlarida (hujjat saytida köriş, mavzu va qoronği rejim bilan almaşiş); yuborişdan oldin build bosqiçida tokenlar qiymatga aylantirilib, uslublar inline qilinadi (masalan juice) — şu sababli faqat inline'ga çidaydigan xossalar işlatilgan. .fx-email__preheader — xatlar röyxatida mavzu yonida çiqadigan yaşirin qisqa matn. data-tone — kartaning tepa çiziği: brand (standart), success (tölov), warning (xavfsizlik), error (muvaffaqiyatsiz tölov)."
+    },
+    {
+      "name": "emoji",
+      "title": "Emoji (matn içida)",
+      "status": "stable",
+      "description": "Matn içidagi emoji belgilarini Noto 3D rasmga almaştiradi va faqat emojidan iborat xabarni belgilaydi. `data-fx-emoji` qöyilgan element (masalan, xabarlar röyxati) içida: `data-set=\"noto3d\"` bölsa har emoji `<img class=\"fx-emoji\" alt=\"😂\">` böladi — hamma qurilmada bir xil körinadi, copy qilganda belgi çiqadi; 1–3 emojidan iborat `fx-message` `data-emoji` oladi (katta köriniş, bir marta yengil sakraydi). Rasm ölçami şriftga boğliq va oldindan ma'lum — matn siljimaydi. Keyin qöşilgan xabarlar ham köriladi. Server tomonda — `foxui/emoji` (`faqatEmoji`, `emojiManzil`, `emojiRasm`). Rasmlar: `npx foxui emoji`."
+    },
+    {
+      "name": "emojipicker",
+      "title": "Emoji tanlagiç",
+      "status": "stable",
+      "description": "Emoji tanlaş paneli — töliq töplam (Unicode 18.0: 1 900+ emoji): qidiruv (özbekça va inglizça, yozuvdan mustaqil — «kulgi», «zör», «кулги»), 9 toifa + «Oxirgilar» (brauzerda saqlanadi), teri rangi tanlovi (uzoq bosiş yoki öng tugma; tanlangani eslab qolinadi). Ikki köriniş: `data-set=\"native\"` (standart — brauzerning öz emojisi, rasm yuklanmaydi) va `data-set=\"noto3d\"` (Noto 3D rasmlari — hamma qurilmada bir xil). Ma'lumot panel birinçi oçilganda yuklanadi (`<baza>/uz.json`, baza — eng yaqin `data-emoji-base`, standart `/emoji`); örnatiş — `npx foxui emoji`. Tanlanganda `fx-emoji-select` hodisasi; `data-target` bilan maydonning kursor örniga yoziladi. Odatda popover içida, telefonda `data-variant=\"sheet\"` (töliq enli varaq)."
+    },
+    {
+      "name": "empty",
+      "title": "Böş holat",
+      "status": "stable",
+      "description": "Röyxat yoki jadvalda hali heç narsa yöq, qidiruv topmadi yoki yuklaşda xato: belgi, sarlavha, bitta qator izoh va keyingi qadam. Kengaytma: data-state=first|search|forbidden (xato bilan 4 tayyor holat), .fx-empty__art[data-size=sm|lg|illustration], .fx-empty__link."
+    },
+    {
+      "name": "error-summary",
+      "title": "Xatolar xulosasi",
+      "status": "stable",
+      "description": "Forma tepasida: «Quyidagilarni tuzating» sarlavhasi va har xatoga havola. Yuborişda fokus şu blokka ketadi, havola bosilsa tegişli maydonga fokus beriladi. Maydon ostidagi xato matni bilan birga işlaydi, uni almaştirmaydi."
+    },
+    {
+      "name": "errorpage",
+      "title": "Xato sahifalari töplami",
+      "status": "stable",
+      "description": "Töliq xato sahifasi şabloni (4.183): tepada sayt belgisi va kiriş, markazda naqşli fon ustida ulkan kod (404, 500, 503 — tepadan pastga sönuvçi, holat rangida), ostida fx-result (sarlavha, izoh, tugmalar — 500/503/offline holatlari result'da), qidiruv maydoni va foydali havolalar kartalari, pastda ingiçka footer (xato kodi, «xato haqida xabar beriş»). data-status kodning rangini beradi; data-size=\"block\" — hujjat içida namuna sifatida."
+    },
+    {
+      "name": "fab",
+      "title": "FAB va speed dial",
+      "status": "stable",
+      "description": "Ekran burçagidagi bitta asosiy amal (4.150): telefonda «Yangi bitim», «Ariza qöşiş». Speed dial — bosilsa 3–5 amal ikon va yozuv bilan yoyiladi, asosiy tugma ✕ ga aylanadi. Kengaytirilgan (data-extended) — ikon + yozuv. Klaviatura: APG «Menu Button»."
+    },
+    {
+      "name": "facets",
+      "title": "Faset filtr paneli",
+      "status": "stable",
+      "description": "Röyxat yonidagi guruhlangan filtrlar (4.167): har guruh yiğiladi, har variantda natijalar soni, uzun röyxatda «Yana N ta» va guruh içida qidiruv, guruh sarlavhasida tanlanganlar soni, yuqorida «Tozalaş». Natijasi 0 variant xira. CRM röyxati, katalog, hisobotlar uçun. Daraxt: li içida yana ul.fx-facets__list (ota → bola). Boğliq qisqariş: li[data-bog=\"guruh:qiymat\"] — öşa guruhda tanlov bölsa, faqat mos variantlar körinadi. data-submit=\"auto\" — özgarişdan 300 ms keyin forma yuboriladi (input form=\"\" bilan ham), [data-facets-apply] yaşiriladi; data-mobile=\"yigiq\" — tor ekranda guruhlar yiğiq. Admin andozasida: royxat({ faset }) (Fox RX 29.10)."
+    },
+    {
+      "name": "faq",
+      "title": "FAQ bölimi",
+      "status": "stable",
+      "description": "Köp beriladigan savollar bölimi (4.173): sarlavha bloki, accordion asosidagi savol-javoblar (bir vaqtda bittasi oçiq — details name) va oxirida «Javob topmadingizmi?» bloki. data-layout: stack (standart — sarlavha tepada, markazda) yoki split (sarlavha çapda, scroll'da yopişib turadi; savollar öngda). Qidiruv natijalarida savollar çiqişi uçun bölim yoniga FAQPage strukturaviy ma'lumoti (application/ld+json) qöyiladi — sahifadagi matn bilan bir xil bölsin."
+    },
+    {
+      "name": "featured",
+      "title": "Rangli ikon plitkasi",
+      "status": "stable",
+      "description": "Ikon rangli yumşoq plitkada: böş holat, xususiyat röyxati, dialog tepasi. Ohang (brend, neytral, holat), uslub (yoruğ, töq, çiziqli), ölçam sm–xl, şakl kvadrat yoki doira."
+    },
+    {
+      "name": "features",
+      "title": "Xususiyatlar bölimi",
+      "status": "stable",
+      "description": "Landingdagi xususiyatlar bölimi (4.171): markazlaşgan sarlavha bloki (eyebrow, sarlavha, izoh) va ikonli tör — har bandda rangli ikon (toifa ranglari), nom va qisqa izoh; data-layout=\"cards\" — har band karta içida. Ikkinçi şakl — almaşinuvçi qatorlar (.fx-features__rows): matn va media yonma-yon, har keyingi qatorda örin almaşadi; matn ostida ✓ röyxat. Telefonda bitta ustun."
+    },
+    {
+      "name": "file",
+      "title": "Fayl tugmasi",
+      "status": "stable",
+      "description": "Oddiy «Fayl tanlaş» maydoni: native input type=\"file\", maydon şaklida — tugma va tanlangan fayl nomi brauzerdan. Bitta yoki köp fayl, accept bilan tur çeklanadi. Sudrab taşlaş kerak bölsa — dropzone. Fayl turi belgisi (4.142): .fx-file__icon[data-type=pdf|doc|xls|ppt|zip|img|txt] — bukilgan burçakli varaq va kengaytma yorliği; .fx-file__item — belgi, nom va hajm qatori."
+    },
+    {
+      "name": "filterbar",
+      "title": "Filtr qatori",
+      "status": "stable",
+      "description": "Röyxat sahifasining filtr qatori: qidiruv, 2–3 faset chip, «Filtrlar» varaq tugmasi (faol filtrlar soni bilan), öng çetda köriniş menyusi; ostida faol filtrlar teglari va «Hammasini tozalaş». Xulq foxui.js'da: tegni olib taşlaş, tozalaş, son, fokusni saqlaş. Sörov quruvçi (4.168, data-builder): şart qatorlari (maydon · operator · qiymat) va VA/YOKI guruhlari, pastda sörovning öqiladigan matni."
+    },
+    {
+      "name": "flag",
+      "title": "Mamlakat bayroği",
+      "status": "stable",
+      "description": "Sodda geometrik bayroqlar (4.145) — telefon kodi (+998), til va valyuta tanlagiçlari, mijoz mamlakati ustuni uçun. Faqat CSS gradientlar: rasm yuklanmaydi, inline SVG va emoji yöq (emoji bayroq Windows'da «UZ» harflari bölib çiqadi). Çizma 4:3; data-shape=\"circle\" — avatar va til tugmasi uçun doira. 12 mamlakat: Özbekiston, Qozoğiston, Rossiya, Turkiya, AQSh, BAA, Xitoy, Koreya, Tojikiston, Qirğiziston, Germaniya, Yaponiya. Mayda detallar (yulduz, gerb) nuqta yoki halqaga soddalaştirilgan — 16–24 px'da baribir körinmaydi."
+    },
+    {
+      "name": "floatwin",
+      "title": "Suzuvçi oyna",
+      "status": "stable",
+      "description": "Sahifa ustida qoladigan, modal bölmagan panel (4.152): video qönğiroq, AI yordamçi, kalkulyator, tezkor eslatma — foydalanuvçi orqadagi sahifa bilan işlaşda davom etadi. Sarlavha qatoridan sudraladi (siçqonça, barmoq yoki tutqiç + strelkalar), pastki burçakdan ölçami özgaradi (Alt+strelka ham), yiğiladi (sarlavhaga ikki marta bosiş yoki tugma), yopiladi (Esc). Oyna ekrandan çiqib ketmaydi. Joylaşuv: end (standart, öng past) · start · top-end · inline (oqimda)."
+    },
+    {
+      "name": "flow",
+      "title": "Iş holati",
+      "status": "stable",
+      "description": "Vazifa holati doirasi: backlog (punktir), qilinadi (çegara), jarayonda (yarmi), tekşiruvda (¾), bajarildi (töla + ✓), bekor (xira + ×). Şakl va rang birga. Ustuvorlik rangi (Ustoz 21.10): data-priority=\"urgent|high|normal|low\" — şakl holatni, rang ustuvorlikni bildiradi (bajarilgan va bekor — öz rangida). Haqiqiy foiz: --fx-flow-value. Yorliq .fx-flow-tag — doira + söz kapsulada, data-variant=\"soft\" — rangli oç fon."
+    },
+    {
+      "name": "focus",
+      "title": "Fokus, holat qatlami va kontrast",
+      "status": "stable",
+      "description": "Özaro ta'sir poydevori. Fokus halqasi oilasi (4.10): taşqi (standart), içki (data-ring=\"inset\" — qirqiladigan konteyner, jadval katagi), ikki qavatli halo (rangli/qoronği fonda ham körinadi) va contrast (halqa matn rangida — brend banner, rels ustida); bitta elementga fx-focus-ring yoki butun blokka fx-focus-scope. Holat qatlami (4.17): fx-state — yuzada bitta qoplama, hover 8 % · fokus 10 % · bosiş 10 % · sudraş 16 %, rangi matn rangidan (har mavzu va fonda özi töğri). Yuqori kontrast (4.15): prefers-contrast: more yoki data-fx-contrast=\"more\" — çegaralar va xira matn töqlaşadi, fokus halqasi qalinlaşadi, havolalar tagiga çiziladi."
+    },
+    {
+      "name": "focuscards",
+      "title": "Fokusli kartalar",
+      "status": "stable",
+      "description": "Portfolio, loyiha yoki jamoa töri: bitta karta ustiga borilganda (yoki klaviatura bilan fokuslanganda) qolgan kartalar xiralaşadi va biroz kiçrayadi — köz bitta kartaga tuşadi. Sarlavha va izoh kartaning pastidan qoronği gradient ustida çiqadi; hover yöq qurilmada (telefon) sarlavha doim körinadi. Faqat CSS (:has). data-caption=\"always\" — sarlavha doim körinadi; data-ratio=\"wide\" — 4:3 kartalar; data-size — ustun kengligi."
+    },
+    {
+      "name": "format",
+      "title": "Formatlaş (fxFormat)",
+      "status": "stable",
+      "description": "Qiymatni özbekça körinişga keltiradigan yagona funksiya (4.23): son (1 250 000,5), pul («1 250 000 söm», USD/EUR/RUB), foiz («12 %»), bayt («1,2 MB»), birlik («3 dona»), ixçam son («1,3 mln», «12 ming»), sana («17 oktyabr 2026», «17.10.2026»), vaqt va nisbiy vaqt («5 daqiqa oldin», «keça»). Minglar — bölinmas böş joy, kasr — vergul, manfiy — «−». Brauzer ICU'siga tayanmaydi — hamma joyda bir xil. HTML'da data-fx-format (matnni yozadi, value/datetime özgarsa yangilaydi) yoki JS'da window.fxFormat(qiymat, tur, parametrlar)."
+    },
+    {
+      "name": "gallery",
+      "title": "Rasmlar töri",
+      "status": "stable",
+      "description": "Rasmlar töri: avto ustunlar yoki qotirilgan (data-cols 2–4), «mosaic» — birinçi rasm katta, oxirgisida «+N». Elementlar havola yoki tugma; lightbox bilan data-fx-lightbox-target orqali ulanadi (bosilsa katta körinadi)."
+    },
+    {
+      "name": "gradientpicker",
+      "title": "Gradient tanlagiç",
+      "status": "stable",
+      "description": "Gradient yasaş (4.107): banner, kartoçka foni, prezentatsiya sarlavhasi uçun. Töxtaş nuqtalari yölakda — bosib qöşiladi (şu joydagi rang bilan), sudraladi yoki klaviaturada suriladi (← →, Shift — 10 %), Delete öçiradi (kamida 2 ta). Tanlangan nuqta rangi — tizimning rang tanlagiçi, örni — son maydoni. Çiziqli / radial, burçak — knob (data-type=\"angle\"). Natija — tayyor CSS matni (nusxa oliş uçun) va yaşirin input."
+    },
+    {
+      "name": "gridlist",
+      "title": "Kartalar töri",
+      "status": "stable",
+      "description": "Kartalar töri (4.138, GridList): fayl menejeri, galereya, şablon tanlaş. Klaviaturada ← ↑ → ↓ joylaşuv böyiça yuradi (ustunlar soni ekran eniga qarab özgarsa ham), Home/End; Böşliq — tanlaş, Shift+strelka — oraliq, Ctrl+A — hammasi, Esc — tozalaş. Enter — karta amallariga kiradi (Oçiş, Yuklab oliş; Tab ular orasida, Esc qaytaradi), amali yöq kartada — «oçiş» hodisasi. data-select=\"multiple|single|none\". Tanlangan karta — brend çegara va ✓ doira; holat yonidagi «N ta tanlandi» qatorida."
+    },
+    {
+      "name": "heading",
+      "title": "Sarlavha",
+      "status": "stable",
+      "description": "Sarlavha uslubi: display, h1–h4 vizual darajalari. Vizual daraja semantik tegga boğliq emas — <h2 data-size=\"h4\"> mumkin. Ohang, vazn, qisqartiriş."
+    },
+    {
+      "name": "heatmap",
+      "title": "Faollik xaritasi",
+      "status": "stable",
+      "description": "GitHub uslubidagi faollik xaritasi: har kun — bitta katak, ustunlar haftalar (Duşanbadan), 5 daraja (0–4) viz-brand soyalarida, tepada oy, çapda hafta kunlari, pastda Kam…Köp şkalasi. Boşlaniş sanasi va kunlik qiymatlar (data-start, data-values) berilsa xulq kataklarni quradi; har katak nomi va qiymati matnda (aria-label, title) — daraja rangdan taşqari ham aytiladi. Xulq foxui.js'da (data-fx-heatmap)."
+    },
+    {
+      "name": "helpful",
+      "title": "«Foydali böldimi?» vidjeti",
+      "status": "stable",
+      "description": "Sahifa yoki javob sifatini biliş uçun kiçik fikr vidjeti (4.199): savol va «Ha / Yöq» tugmalari (aria-pressed, ikon + söz). Tanlovdan keyin forma oçiladi — «Yöq» uçun sabab chip'lari (Tuşunarsiz, Eskirgan, Kerakli narsa yöq, Xato bor) va izoh, «Ha» uçun ixtiyoriy izoh («Nima yoqdi?»); «Yuboriş» yoki «Ötkazib yuboriş»dan keyin rahmat holati va «Fikrni özgartiriş». Xulq (data-fx-helpful): hodisa «fx-helpful» {id, value, reasons, comment}; javob localStorage'da «fx-helpful:<data-id>» — qayta kirganda yana söralmaydi (data-demo — saqlamaydi); Esc formani yopib, fokusni tugmaga qaytaradi. data-variant: bar (standart), card, inline (AI javobi ostida ixçam)."
+    },
+    {
+      "name": "hero",
+      "title": "Hero bölimi",
+      "status": "stable",
+      "description": "Landingning birinçi ekrani (4.170): yangilik tabletkasi (eyebrow), katta sarlavha (urğu söz mavzu gradientida yoki aylanuvçi söz — textfx), bir-ikki gaplik izoh, ikki tugma, işonç qatori (✓ belgili qisqa da'volar) va katta media (skrinşot, terminal, jonli UI). data-layout: center (standart) yoki split (matn çapda, media öngda). Orqa fon — içidagi .fx-bg (katak/nuqta + mavzu nuri). Kirişda bloklar poğonali kötariladi; data-tilt bilan media scroll paytida egiklikdan tikka turadi (qöllamaydigan brauzerda — tekis). Sarlavha ölçami ekran eniga qarab silliq ösadi."
+    },
+    {
+      "name": "holo",
+      "title": "Gologramma karta",
+      "status": "stable",
+      "description": "A'zolik, sodiqlik va sovğa kartasi, çipta yoki kolleksiya uçun «jonli» karta: kursor ortidan 3D egiladi (mavjud xulq data-fx-tilt), yuzasida kamalak folga (pastel tokenlardan) va kursor ortidagi nur, ingiçka içki çegara va naqş (panjara, çiziq, nuqta). Fon — mavzuning brend rangi (standart), töq yoki yoruğ; şakl — bank kartasi (1,586) yoki çipta (data-shape=\"tall\"); rasm bilan — .fx-holo__media. Telefonda va harakat kamaytirilganda egilmaydi, folga sekin suzadi."
+    },
+    {
+      "name": "hovercard",
+      "title": "Hover karta",
+      "status": "stable",
+      "description": "Ism, havola yoki avatar ustida keçikiş bilan çiqadigan kartoçka (4.149): mijoz profili, bitim qisqaçasi, havola oldindan körinişi. Siçqonça va klaviatura fokusida oçiladi, karta ustida turganda yopilmaydi, Esc yopadi; ekran çetiga qarab nişon ostida yoki tepasida joylaşadi."
+    },
+    {
+      "name": "icon",
+      "title": "Ikon",
+      "status": "stable",
+      "description": "Sprite ikoni uçun öram: ölçam (sm/md/lg/xl/em), ohang va töldirilgan holat. <svg class=\"fx-icon\"><use href=\"#id\"/></svg>; rang matndan olinadi. Optik sozlamalar (4.21): qalinlik data-weight light/regular/bold (yoki --fx-icon-stroke; ota blokda data-icon-weight) — çiziqli ikonlar uçun, viewBox'dan qat'i nazar bir xil; data-grade high/low — töldirilgan ikonni qalinlaştiradi/ingiçkalaştiradi; kontur/töldirilgan juftligi data-fill=\"auto\" — tanlangan holatda (aria-pressed, aria-selected, aria-current, aria-checked) töldirilgani körinadi."
+    },
+    {
+      "name": "image",
+      "title": "Rasm",
+      "status": "stable",
+      "description": "Nisbati belgilangan rasm: yuklangunça xira joy (blur yoki kulrang), yuklanmasa zaxira holat («Rasm yuklanmadi»), ixtiyoriy imzo. Nisbat (CLS yöq) — data-ratio. Xulq ildizga data-state=\"loading|loaded|error\" qöyadi. Xira joy rasmi — ildizda --fx-image-blur: url(...)."
+    },
+    {
+      "name": "inbox",
+      "title": "Kiruvçilar",
+      "status": "stable",
+      "description": "Kiruvçi xabarlar röyxati (inbox): kun böyiça guruhlangan qatorlar — öqilmagan nuqta, ijroçi avatari, matn, vaqt. Siçqonça ustida vaqt örnini tezkor amallar (öqildi, keyinga qoldiriş, arxiv) egallaydi; sensorli qurilmada amallar doim körinadi. Klaviatura: E arxiv, H keyinga, U öqildi. Task Inbox kalibrida."
+    },
+    {
+      "name": "indicator",
+      "title": "Indikator",
+      "status": "stable",
+      "description": "Istalgan element (ikon-tugma, avatar) burçagiga nuqta yoki son boğlaydi. Içida mavjud .fx-count yoki .fx-indicator__dot. Jarayon — nuqta atrofida halqa."
+    },
+    {
+      "name": "inline-edit",
+      "title": "Joyida tahrir",
+      "status": "stable",
+      "description": "Matn oddiy körinadi; bosilsa yoki Enter bosilsa maydonga aylanadi. Enter yoki fokus ketişi — saqlaydi (qisqa yoritiş), Esc — bekor qiladi. Sarlavha, nom, yorliq uçun."
+    },
+    {
+      "name": "input-group",
+      "title": "Input guruhi (prefiks)",
+      "status": "stable",
+      "description": "Maydon + oldi/orqa qism (+998, söm, https://, ikon, tugma). Ramka, fon va fokus halqasi faqat guruhda; içki control çegarasiz — ikki qavat ramka bölmaydi. Ochiq sayt faqat şu faylni oladi (input.css'siz). Telefon mamlakat tanlovi bilan — fx-phone."
+    },
+    {
+      "name": "input",
+      "title": "Maydon (input, textarea)",
+      "status": "stable",
+      "description": "Matn maydoni (input, textarea), yorliq, izoh. Majburiy belgisi (data-required), faqat öqiş, xato (data-invalid) va muvaffaqiyat (data-valid) holati. Input guruhi — oldi/orqa qism (birlik, ikon). Fieldset — guruh sarlavhasi bilan. Kengaytma: lg ölçam, maydon eni (data-width), gorizontal forma (data-layout=\"inline\"), parolni körsatiş va Caps Lock ogohlantirişi, parol kuçliligi, tozalaş tugmasi, belgilar hisoblagiçi, textarea avto-ösişi, kod maydoni (xulq: data-fx-field). Kengaytma: data-variant=filled|borderless|underlined, .fx-field[data-float] (floating label), .fx-input-group__status (loading|valid|invalid), guruh içida .fx-btn."
+    },
+    {
+      "name": "install",
+      "title": "Ilovani örnating",
+      "status": "stable",
+      "description": "PWA örnatiş kartasi: Android, Chrome va Edge'da brauzer «beforeinstallprompt» bersa — bitta «Örnatiş» tugmasi; iOS'da — «Ulaşiş → Bosh ekranga qöşiş» qadamlari ikon bilan. Örnatilgan (standalone) ilovada, prompt bermaydigan brauzerda va yopilgandan keyin (data-again kun, standart 30) körinmaydi. Saytda manifest va 192/512 ikonlar bölişi şart. Xulq atributlari: data-again=\"30\" — yopilgandan keyin necha kun körinmaydi; data-platform=\"android|ios\" — namuna va sinov uçun platformani majburlaş."
+    },
+    {
+      "name": "integrations",
+      "title": "Integratsiyalar katalogi",
+      "status": "stable",
+      "description": "Ilovaning «Integratsiyalar» sahifasi (4.189): sarlavha va «N ta ulangan» hisobi, qidiruv, toifa chip'lari (Hammasi, Ulanganlar, Tölov, Yetkaziş, Xabar, Buxgalteriya) va kartalar töri. Har karta: logo (harf + pastel fon yoki rasm), nom, toifa, qisqa izoh, holat (fx-status — nuqta + söz) va amallar. Holatlar data-state: connected (Ulangan → «Uziş», «Sozlaş»), disconnected (Ulanmagan → «Ulaş»), pending (Ulanmoqda…, tugma band), error (Xato + sababi → «Qayta ulaş»). Xulq (data-fx-integrations): filtr va qidiruv (ʻ va katta-kiçik harfsiz), ulaşda bekor qilinadigan «fx-integrations-connect» hodisasi {id, done(ok, xato)} — ilova OAuth oynasini oçib natijani done() bilan qaytaradi; uziş fxConfirm bilan tasdiqlanadi («fx-integrations-disconnect»). Natijalar jonli hududda aytiladi. data-layout: grid (standart) yoki list."
+    },
+    {
+      "name": "interruption",
+      "title": "Interruption sahifasi",
+      "status": "stable",
+      "description": "Davom etişdan oldin biliş ŞART bölgan bitta muhim xabar sahifasi (4.198, GOV.UK «Interruption pages»): butun ekran (yoki katta blok) rangli panel — sarlavha, qisqa matn yoki 2–4 bandli röyxat, ixtiyoriy «Tuşundim» belgisi (required — forma özi tekşiradi, JS kerak emas) va bitta asosiy harakat: «Davom etiş» + ikkinçi darajali havola («Ortga», «Keyinroq»). Masalan: tölov qaytarilmasligi, tarif özgarişi oqibati, qonuniy talab, ma'lumot öçirilişidan oldin. data-tone: brand (standart — töq rangli panel), warning (ehtiyot — sariq fon, qalin çap çiziq), neutral. data-size: page (ekran balandligida, markazda) yoki block (sahifa içida)."
+    },
+    {
+      "name": "item",
+      "title": "Element kartasi",
+      "status": "stable",
+      "description": "Bitta qator-karta: çapda ikon plitkasi (yoki avatar), örtada sarlavha va izoh, öng çetda amal — tugma, almaştirgiç, tanlov, nişon, summa, menyu yoki strelka. Qurilmalar, ulangan hisoblar, sozlamalar, tölov usullari uçun. Bosiladigan bölsa — <a>/<button class=\"fx-item\">, almaştirgiçli qator — <label class=\"fx-item\">. Guruh (.fx-item-group): sarlavha + izoh + amal; data-layout=\"list\" — bitta yuza, ajratgiçlar bilan (iOS sozlamalari kabi), data-layout=\"grid\" — 2–3 ustunli tör. Variantlar: asosiy, secondary, tertiary, outline, ghost; ölçam sm/lg."
+    },
+    {
+      "name": "jsonfield",
+      "title": "JSON maydoni",
+      "status": "stable",
+      "description": "JSON matni uçun maydon (4.90): webhook tanasi, integratsiya sozlamasi, API sörovi. Çapda qator raqamlari, monoşrift; fokusdan çiqqanda (yoki Ctrl+Shift+F, «Formatlaş» tugmasi) tekşiradi va 2 böşliq bilan formatlaydi. Xato bölsa — xato qatori raqami «!» bilan belgilanadi, qator orqasi ajratiladi, pastda «4-qator, 1-ustun: xususiyat nomi qöştirnoqda bölişi kerak» kabi özbekça matn; textarea aria-invalid va setCustomValidity oladi (forma yuborilmaydi)."
+    },
+    {
+      "name": "kbd",
+      "title": "Tugma belgisi (kbd)",
+      "status": "stable",
+      "description": "Klaviatura tugmasi yoki birikmasi: çiziqsiz kulrang plitka, matn şriftida. Kengaytma: .fx-kbd-combo (kombinatsiya, ixtiyoriy .fx-kbd-combo__sep “+”), data-size=sm."
+    },
+    {
+      "name": "knob",
+      "title": "Burçak / knob",
+      "status": "stable",
+      "description": "Dumaloq tutqiç (4.89): qiymat yoki burçakni aylantirib tanlaş. Standart — min…max 270° yoy böylab (ovoz, harorat, intensivlik), data-type=\"angle\" — 0…359° töliq aylana (gradient yönalişi, soya burçagi). Sudraş markaz atrofida, klaviatura APG slider böyiça. Örtada raqam va birlik (holat söz bilan), yaşirin input formaga."
+    },
+    {
+      "name": "landmarks",
+      "title": "Hududlar navigatsiyasi (F6)",
+      "status": "stable",
+      "description": "Sahifa hududlari orasida klaviatura bilan sakraş (4.24): F6 — keyingi hudud (sarlavha → navigatsiya → asosiy mazmun → yon panel → pastki qism), Shift+F6 — oldingisi, oxiridan boşiga aylanadi. Hududga qaytilganda fokus u yerda oxirgi turgan elementga tuşadi (CRM'da: jadvaldan filtrga va qaytib aynan öşa qatorga). Pastda qisqa yorliq hudud nomini körsatadi. Hududlar — semantik teglar (header, nav, main, aside, footer, search) va nomli section/form/region."
+    },
+    {
+      "name": "langswitch",
+      "title": "Til almaştirgiç",
+      "status": "stable",
+      "description": "Sayt tilini tanlaş: pill tugma — globus, joriy til va strelka; bosilganda tillar menyusi (fx-menu) oçiladi. Balandligi va yoyi mavzu almaştirgiç bilan bir xil — footer'da ikkalasi bir qator bölib turadi (Ustoz 19.10). Bandlar havola (til boşqa manzilda, hreflang) yoki tugma (til şu sahifada, «fx-lang» hodisasi). Til nomi öz tilida yoziladi (endonim), tanlangani belgi bilan. data-apply=\"html\" — tanlanganda <html lang> ham özgaradi (faqat xulq)."
+    },
+    {
+      "name": "layout",
+      "title": "Joylaşuv primitivlari",
+      "status": "stable",
+      "description": "Oraliq tokeni bilan joylaş: fx-stack (vertikal), fx-cluster (qatorga öraladigan guruh), fx-grid (auto-fit yoki aniq ustun), fx-container (markazlangan eni), fx-ratio (tomonlar nisbati). Oraliq — data-gap=\"0…12\" (space-token)."
+    },
+    {
+      "name": "legal",
+      "title": "Huquqiy sahifa",
+      "status": "stable",
+      "description": "Maxfiylik siyosati, foydalaniş şartlari, ommaviy oferta va cookie siyosati uçun sahifa şabloni (4.177): sarlavha va meta (kuçga kirgan sana, oxirgi yangilaniş, versiya), çapda yopişqoq mundarija (fx-toc — öqilayotgan bölimni belgilaydi), öngda avtomatik raqamlangan bölimlar (1., 1.1. — CSS hisoblagiç) va har bölim boşida «Qisqaça» — oddiy tilda xulosa. FoxUI bergan matn — faqat NAMUNA: .fx-legal__sample ogohlantirişi şablon yuristsiz işlatilmasligini aniq körsatadi (haqiqiy matn qöyilgaç olib taşlanadi). Çop etişda mundarija yaşirinadi."
+    },
+    {
+      "name": "legend",
+      "title": "Legenda",
+      "status": "stable",
+      "description": "Mustaqil legenda: rang belgisi + nom (+ qiymat). Grafik, uluş çiziği va köp bölakli progress yonida. Rollar 60/30/10 (ink, brend, aksent, xavf, kontekst); belgi şakli — kvadrat, nuqta yoki çiziq. Tugma bölsa (aria-pressed) seriyani yoqib-öçiradi (#62). Interaktiv (4.126): data-interactive + data-fx-legend + aria-controls — bandni bosiş boğlangan grafik seriyasini yaşiradi yoki qaytaradi (aria-pressed, oxirgi seriya öçmaydi)."
+    },
+    {
+      "name": "lens",
+      "title": "Linza",
+      "status": "stable",
+      "description": "Rasm ustida kursor atrofidagi doira kattalaştirib körsatiladi — mahsulot tafsiloti, xarita, çizma yoki skrinşotdagi mayda yozuv uçun. data-zoom — kattalaştiriş (1,5–5, standart 2), data-size — oyna ölçami, data-shape=\"square\" — törtburçak oyna. Barmoqda bosib uşlab surilsa işlaydi; klaviaturada konteyner fokuslanadi — oyna markazda çiqadi, strelkalar suradi, + / − kattalaştiradi, Esc yopadi. .fx-lens__hint — ixtiyoriy yöl-yöriq yorliği."
+    },
+    {
+      "name": "letter",
+      "title": "Xat (asosçiga taklif)",
+      "status": "stable",
+      "description": "Bitta odamga — asosçi, muallif, rahbarga — töğridan-töğri xat bloki: çapda kimga (sarlavha, bir gap, avatar va ism), öngda bitta yaxlit xat yuzasi — maydon, içidagi pastki qatorda yuboruvçi, belgilar sanoği va «Yuboriş». Uç holat: kirgan (forma), mehmon (butun yuza — kirişga havola, edge keşga mos), yuborildi (rahmat). Soyasiz, brend tusidagi fon. Fox MB sörovi (Manbaa «Asosçiga taklif», 21.10)."
+    },
+    {
+      "name": "lightbox",
+      "title": "Lightbox",
+      "status": "stable",
+      "description": "Rasm körgiç: töliq ekran native <dialog> — katta rasm, yaqinlaştiriş faqat data-zoomable bilan (bosiş yoki ⊕; siçqonça siljitilsa rasm suriladi), oldingi/keyingi, sanagiç, imzo. Esc yopadi, ← → almaştiradi, gorizontal suriş ham almaştiradi. Içki tuzilmani xulq özi quradi; oçuvçilar data-fx-lightbox-target=\"<dialog id>\". Rasm atrofidagi böş joy bosilsa yopiladi; tugmalar — oq doira, Phosphor belgi."
+    },
+    {
+      "name": "link",
+      "title": "Havola",
+      "status": "stable",
+      "description": "Boşqa sahifa yoki manzilga ötadigan matn. Brend rangida, tagi çizilgan; ustiga borilganda çiziq yöqoladi. Kengaytma: target=_blank / data-external ↗ ikoni (matnda “yangi oynada” bölsin), data-variant=more (“Hammasi →”), data-visited (ixtiyoriy), bosmada manzil çiqadi. Harakat (4.37): data-underline=\"grow\" — tinç holatda xira çiziq, ustiga borilganda yoki fokusda töliq çiziq boşidan oxiriga çiziladi va çiqişda oxiriga qarab yiğiladi (RTL'da öngdan); data-weight=\"bold\" — qalinroq çiziq. Menyu, footer va maqola içida işlaydi; harakat kamaytirilsa çiziq darhol paydo böladi."
+    },
+    {
+      "name": "linkpreview",
+      "title": "Havola oldindan köriş",
+      "status": "stable",
+      "description": "Havola ustiga kursor olib borilganda (yoki fokusda) sahifaning kiçik rasmi, sarlavhasi, qisqa tavsifi va domeni çiqadi (4.81) — foydalanuvçi bosmasdan qayerga ketişini köradi. Xulq hover kartaniki (data-fx-hovercard: keçikiş, Esc, karta ustida yopilmaydi); bu komponent faqat körinişni beradi: class=\"fx-hovercard fx-linkpreview\". Rasm — oldindan tayyorlangan OG rasm (1,91:1)."
+    },
+    {
+      "name": "list",
+      "title": "Röyxat",
+      "status": "stable",
+      "description": "Qatorlar röyxati: çapda avatar yoki belgi, örtada sarlavha va meta (bitta qator, «…» bilan), öngda qiymat yoki amal. Butun qator havola bölişi mumkin. Variantlar: belgilanadigan qator (.fx-check), amalli qator, ixçam, kartali. Kengaytma: .fx-list__lead (çap slot), data-divider=none, data-focus=inset."
+    },
+    {
+      "name": "listbox",
+      "title": "Variantlar röyxati",
+      "status": "stable",
+      "description": "Combobox va buyruqlar oynasining içki röyxati: guruh sarlavhasi, variant (ikonka yoki avatar, nom, izoh, öngda maslahat), faol variant, köp tanlovda ✓ (aria-multiselectable), «Yaratiş» varianti, böş holat. Özi alohida işlatilmaydi."
+    },
+    {
+      "name": "listpage",
+      "title": "Röyxat sahifasi",
+      "status": "stable",
+      "description": "Röyxat sahifasi qolipi: sarlavha + son + asosiy amal → xulosa tasmasi → saqlangan körinişlar → filtr qatori → jadval → sahifalaş; ommaviy panel jadval ostida suzadi. Qolip faqat tartib beradi, komponentlar — alohida."
+    },
+    {
+      "name": "loading",
+      "title": "Yuklaniş qoplamasi",
+      "status": "stable",
+      "description": "Blok ustida xira qatlam + aylana: kontent joyida qoladi, ota aria-busy=\"true\" bölsa körinadi. Variantlar: xira (andoza), blur, butun sahifa."
+    },
+    {
+      "name": "logos",
+      "title": "Logolar bulutiga işonç",
+      "status": "stable",
+      "description": "Ijtimoiy isbot qatori (4.175): qisqa sarlavha («… jamoalar işonadi») va mijoz yoki hamkor logolari. Logolar kulrang va biroz xira — sahifani bezamaydi, hover yoki fokusda asl rangiga qaytadi. data-layout: row (standart — markazda oqim), grid (çegarali kataklar). Harakatli variant — röyxatni .fx-marquee içiga qöying (.fx-marquee__track fx-logos__list). Logo — currentColor'li SVG yoki rasm."
+    },
+    {
+      "name": "magnet",
+      "title": "Magnit tugma",
+      "status": "stable",
+      "description": "Kursor yaqinlaşganda tugma unga biroz tortiladi: tugmaning özi kuç uluşida, içidagi yozuv (.fx-magnet__label) yana biroz köproq siljiydi — qatlamli «tirik» his. Maydon tugma atrofida (data-range, px), kuç data-strength (0–1, standart 0,35), eng köp siljiş çegaralangan — tugma qoçib ketmaydi. Kursor ketsa, prujina bilan joyiga qaytadi. data-shape=\"orb\" — landing uçun katta yumaloq CTA. Faqat siçqonçada; klaviatura, barmoq, harakat kamaytirilgan, calm va none rejimda tugma joyida."
+    },
+    {
+      "name": "mapmarker",
+      "title": "Xarita markeri",
+      "status": "stable",
+      "description": "Xarita ustidagi marker (4.206): MapLibre, Leaflet yoki Yandex xaritasiga HTML marker sifatida qöyiladigan tugma. data-type: pin (standart — tomçi şaklli, içida ikon yoki harf, uçi aniq nuqtaga tegadi), price (narx tabletkasi dumli — kvartira, e'lon, yetkaziş narxi; körilgani data-seen bilan xira), dot (nuqta — «Siz şu yerdasiz», data-pulse bilan tölqin), cluster (yaqin markerlar soni, data-size sm/md/lg — bosilsa xarita yaqinlaşadi). Tanlangan — aria-pressed=\"true\": kattaroq, brend rangida, biroz kötariladi va nom yorliği oçiq qoladi. Hover/fokusda nom yorliği (.fx-mapmarker__tip) çiqadi. Rang data-color (6 pastel). Namuna uçun .fx-mapmarker__map — haqiqiy xaritasiz katak fon; joy --fx-mapmarker-x / --fx-mapmarker-y."
+    },
+    {
+      "name": "markdown",
+      "title": "Markdown muharrir",
+      "status": "stable",
+      "description": "Markdown muharrir: «Yoziş / Köriş» tablari, formatlaş paneli (qalin, qiya, sarlavha, havola, kod, iqtibos, röyxatlar, vazifalar, @eslatish), Ctrl+B/I/K, röyxatni Enter bilan davom ettiriş, @ bilan odamni tanlaş (fx-mention), rasm/faylni taşlaş, joylaş yoki biriktiriş. «Köriş» xavfsiz HTML çizadi."
+    },
+    {
+      "name": "marquee",
+      "title": "Yugurik qator (marquee)",
+      "status": "stable",
+      "description": "Logolar, fikrlar yoki teglar çeksiz suriladigan qator (4.71). Tasma bir marta nusxalanadi (nusxa ekran öquvçidan yaşirin), tezlik uzunlikdan hisoblanadi — har ekranda bir xil (data-speed, px/soniya, standart 40). Hover yoki klaviatura fokusi kelganda töxtaydi, ekrandan çiqsa pauza. Ikki çetda yumşoq söniş. Vertikal variant — fikrlar ustuni uçun; data-direction=\"reverse\" — teskari yönaliş (ikki qatorli «qarama-qarşi» bezak). JS bölmasa yoki harakat kamaytirilsa — oddiy gorizontal scroll."
+    },
+    {
+      "name": "mask",
+      "title": "Maskali kiritiş",
+      "status": "stable",
+      "description": "Şablon böyiça avtomatik formatlanadigan maydon: telefon +998 (__) ___-__-__, karta ____ ____ ____ ____. «#» — raqam, qolgani doimiy belgi; +998 bilan joylansa ham töğri kesiladi. Formatsiz qiymat — dataset.raw."
+    },
+    {
+      "name": "masonry",
+      "title": "Masonry",
+      "status": "stable",
+      "description": "Balandligi har xil kartalar (skrinşot, fikr, maqola) ustunlarga ziç joylanadi (4.73). Brauzer CSS masonry'ni qöllasa (display: grid-lanes yoki grid-template-rows: masonry) — kartalar qator tartibida; aks holda zaxira — CSS ustunlar (tartib ustun böylab yuqoridan pastga). Ustun soni kenglikka qarab özi özgaradi (eng tor ~15rem), data-cols — yuqori çegara. JS kerak emas."
+    },
+    {
+      "name": "material",
+      "title": "Material (şişa)",
+      "status": "stable",
+      "description": "Material öqi (tajriba, 20.10): data-fx-material=\"glass-weak | glass | glass-strong\" — uç daraja. Faqat ustki qatlamlar şişaga aylanadi: popover, menyu, dialog, varaq, buyruqlar oynasi, hover karta, yopişqoq tepa panel va sayt sarlavhasi; kartalar va jadvallar tekis qoladi (öqiliş birinçi). Tizimda «kamroq şaffoflik», «kontrastni oşiriş» yoki Harakat «yöq» bölsa — töliq tekis. Berilmasa — heç narsa özgarmaydi. <html> yoki istalgan blokka qöyiladi."
+    },
+    {
+      "name": "members",
+      "title": "Jamoa a'zolari",
+      "status": "stable",
+      "description": "Jamoa a'zolari va takliflar sahifasi (naqş): örinlar hisobi (5 / 10), email bilan taklif (rol tanlaş bilan), a'zolar jadvali — rol, holat (Faol / Kutilmoqda), oxirgi faollik, amallar. Taklif darhol «Kutilmoqda» qatori bölib qöşiladi; olib taşlaş va bekor qiliş fxConfirm bilan tasdiqlanadi."
+    },
+    {
+      "name": "mention",
+      "title": "Mention",
+      "status": "stable",
+      "description": "Matn maydonida «@» yozilsa odamlar röyxati oçiladi: yozgan sari filtrlanadi; ↑ ↓ va Enter/Tab «@nom» ni joylaydi, Esc yopadi. Izoh, topşiriq, xabar maydonlari uçun."
+    },
+    {
+      "name": "menu",
+      "title": "Menyu",
+      "status": "stable",
+      "description": "Tugma ostida oçiladigan amallar röyxati: bandlar, guruh sarlavhasi, ajratgiç, tugmalar maslahati, xavfli band, belgilanadigan bandlar. Native popover + foxui.js (klaviatura). Içki menyu (→ bilan oçiladi) va menyu içida qidiruv ham bor. Moslaşuvçi (4.26): data-fx-adaptive — telefonda (< 640 px) pastki varaqqa aylanadi."
+    },
+    {
+      "name": "menubar",
+      "title": "Menubar",
+      "status": "stable",
+      "description": "Ilova menyu qatori (4.148, APG menubar): «Fayl · Tahrir · Köriniş · Yordam» — hisobot konstruktori, hujjat tahrirlovçi, jadval muharriri kabi köp buyruqli ilovalar uçun. Har trigger ostida menyu; içki menyu (Eksport → Excel/PDF), belgilanadigan (menuitemcheckbox) va bittasi tanlanadigan (menuitemradio) bandlar, tugma yorliği (kbd), ajratuvçi, öçiq band. Bitta menyu oçiq bölsa, qöşni triggerga siçqonça yoki ← → bilan ötilganda u ham oçiladi. Tanlov — fx-menubar-select hodisasi."
+    },
+    {
+      "name": "message",
+      "title": "Xabar (AI)",
+      "status": "stable",
+      "description": "Suhbat xabari: AI agent yoki odam — avatar, ism, vaqt, matn; foydalanuvçi xabari öngda brend tusida. Qöşimça: «yozmoqda» belgisi (.fx-typing) va AI yorliği (.fx-ai-label). Kengaytma: data-group=cont (ketma-ket, avatarsiz), .fx-message__variants (2/3), data-state=editing|error, .fx-message__retry, matn içida kod va jadval. Pufakça (data-variant=bubble, data-dir=in|out, data-group=first|mid|last|single): guruh oxiri va yolğiz xabarda dum — rang pufakçadan, ölçam radiusdan; data-tail=none — dumsiz; data-deleted — hoşiyali, fonsiz, dumsiz."
+    },
+    {
+      "name": "meter",
+      "title": "Ölçagiç",
+      "status": "stable",
+      "description": "Ma'lum diapazondagi qiymat: siğim, ball, mezon. Progress'dan farqi — jarayon emas, holat: maqsad belgisi (--fx-meter-target), zonalar (past/örta/yuqori, data-zones), şkala yorliqlari. Asosiy şakl — çiziqli (#54, WDS «Grafiklar»); bitta yirik körsatkiç kartasi uçun yarim doira (data-shape=\"gauge\", 4.115): raqam markazda, maqsad çiziği, zonalar. Baholi şkala (data-variant=\"graded\", Manbaa'dan otaga 19.10): 0–100 işonç yoki sifat bali — qizildan yaşilgaça gradient, har 10 ballda kesik, ▼ belgi, katta son va daraja sözi; <details> bölsa oçilganda qismlar röyxati, data-shape=\"tile\" — kvadrat nişon."
+    },
+    {
+      "name": "minichat",
+      "title": "Pastga qadalgan yoziş oynalari",
+      "status": "stable",
+      "description": "Ekranning pastki öng burçagiga qadalgan kiçik oynalar (4.201): iş sahifasidan çiqmasdan bir neçta çat suhbati yoki yangi xat yonma-yon oçiq turadi. Har oyna: sarlavha tugmasi (avatar, nom, holat, yiğilganda öqilmaganlar soni) — bosilsa yiğiladi/oçiladi; «Kattalaştiriş» (aria-pressed) va «Yopiş»; tana — xabarlar (.fx-minichat__log) yoki xat maydonlari (.fx-minichat__fields) va pastda yoziş qatori. data-state: open, minimized (faqat sarlavha), expanded. Oçiq oynalar data-max dan oşsa eng eskisi özi yiğiladi. Xulq (data-fx-minichat): Esc oynani yiğadi va fokusni sarlavhaga qaytaradi; yopilganda fokus qöşni oynaga ötadi; hodisalar fx-minichat-toggle, fx-minichat-close (bekor qilinadigan — «Qoralama saqlansinmi?» uçun); root.fxMinichat.add(oyna). data-tone=\"brand\" — sarlavha brend rangida. data-size=\"block\" — hujjat namunasi (fixed emas). Telefonda oçiq oyna töliq kenglikda, yiğilganlar ostida qator böladi."
+    },
+    {
+      "name": "mockup",
+      "title": "Qurilma ramkasi",
+      "status": "stable",
+      "description": "Skrinşot yoki jonli HTML'ni brauzer (manzil qatori va uçta nuqta) yoki telefon (haqiqiy nisbatdagi grafit ramka, titan qirra, yon tugmalar, Dynamic Island; ixtiyoriy holat qatori va uy çiziği — .fx-mockup__status) ramkasida körsatiş (4.75) — landing, hujjat va taqdimot uçun. Ramka faqat CSS: rasm faylisiz, ranglar mavzudan, yoruğ va qoronğida moslaşadi. Ekran içiga img, video yoki FoxUI bloklari qöyiladi; brauzer nisbati 16:10 (data-ratio=\"auto\" — kontent balandligi), telefon 9:19,5 (data-ratio=\"auto\" — kontent balandligi, lekin telefon nisbatidan qisqa emas). data-size=\"real\" — ekran aynan 390 px: jonli sahifani iframe'da 1:1 körsatiş uçun (hujjat saytining Mobile körinişi). data-frame=\"none\" — telefon ramkasiz (ilova töliq enda, sirt çegarali karta); data-frame=\"desktop\" — ramka faqat kompyuterda (≥ 840 px), planşet va telefonda ramkasiz. Balandlik — --fx-mockup-h."
+    },
+    {
+      "name": "morph",
+      "title": "Şakl morfi",
+      "status": "stable",
+      "description": "Tugma bosilganda va tanlanganda yoyi prujina bilan özgaradi: standart — yumaloq tugma bosilganda yoki tanlanganda kvadratroq böladi; data-fx-morph=\"round\" — aksinça. Faqat burçak özgaradi, ölçam va joy sakramaydi. .fx-morph — tugma guruhi (oraliq bilan) yoki data-variant=\"connected\" — yopişgan guruh: içki burçaklar kiçik, tanlangan tugma töliq yumaloqlanadi. Tanlangan holat aria-pressed / aria-checked / aria-selected yoki içidagi radio/checkbox orqali — JS şart emas (aria-pressed uçun togglegroup xulqi). Harakat kamaytirilsa şakl darhol almaşadi."
+    },
+    {
+      "name": "motion",
+      "title": "Harakat qatlami",
+      "status": "stable",
+      "description": "Zamonaviy CSS harakat qatlami. Prujina sxemasi (4.25): --fx-spring-spatial-fast|default|slow — joy/ölçam uçun (biroz oşib ketadi), --fx-spring-effects-* — rang/şaffoflik uçun (oşib ketmaydi); qiymat transition'ga tayyor juftlik, calm'da sakramaydi, expressive'da sekin prujina sakraydi; fx-spring data-spring=\"spatial|effects|both\" — tayyor ötiş. Scroll'ga boğliq kiriş (4.31): data-fx-reveal=\"up|fade|blur|scale\" — blok köriniş maydoniga kirganda paydo böladi (animation-timeline: view()), qöllanmasa darhol körinadi. Öqiş progress çiziği (4.32): fx-scroll-progress — sahifa aylantirilgani sari töladi (scroll() timeline). Aylanuvçi raqam (4.35): fx-ticker + data-fx-ticker — qiymat özgarganda raqamlar barabandek aylanadi (özbekça format: 126 400 000), birinçi aylaniş körinişda."
+    },
+    {
+      "name": "msgactions",
+      "title": "Xabar amallari paneli",
+      "status": "stable",
+      "description": "Javob ostidagi ikonli amallar: nusxa (✓ bilan tasdiqlanadi), qayta yaratiş, yoqdi/yoqmadi, tahrir, variantlar tarmoği ‹ 2/3 ›. Toolbar naqşi: Tab bilan bitta kiriş, içida ← →. data-reveal=\"hover\" — desktop'da faqat xabar ustida körinadi."
+    },
+    {
+      "name": "multiselect",
+      "title": "Köp tanlov",
+      "status": "stable",
+      "description": "Bir neçta variant tanlanadigan maydon: tanlanganlar maydonda chip, ostida belgili (checkbox şaklli) röyxat. Yozib qidiradi, Enter/Space belgilaydi, Backspace oxirgi chipni olib taşlaydi; «+n» (data-visible), «3 ta tanlandi» (data-mode=\"count\"), eng köpi (data-max), «Hammasini tanlaş», forma uçun yaşirin maydonlar (data-name) (#28)."
+    },
+    {
+      "name": "nav",
+      "title": "Yon menyu",
+      "status": "stable",
+      "description": "Yon menyu (S1): band 40, ikonka + nom (bitta qator «…»), son — xira pill, tanlangan — brend tusi; guruh sarlavhasi, içki bandlar uzuq yöl çiziğida, pastki bandlar tagda. Yiğilgan holat (data-collapsed) — ikonkalar ustuni, karkas xulqi bilan. Kengaytma: data-pinned (sevimlilar guruhi), .fx-nav__new (“Yangi” belgisi) / [data-new] nuqta, .fx-nav__search."
+    },
+    {
+      "name": "notifprefs",
+      "title": "Bildirişnoma sozlamalari",
+      "status": "stable",
+      "description": "Bildirişnoma sozlamalari matritsasi (naqş): qatorlar — hodisalar (Savdo, Vazifalar, Xavfsizlik guruhlari), ustunlar — kanallar (Email, Telegram, Ilova). Ustun sarlavhasida va qator oxirida «hammasi» (qisman — «–»). Ulanmagan kanal öçiq va «Ulaş» havolasi bilan; xavfsizlik xati — «majburiy»."
+    },
+    {
+      "name": "notify",
+      "title": "Bildirişnomalar markazi",
+      "status": "stable",
+      "description": "Qönğiroq tugmasi (öqilmaganlar soni bilan) bosilsa panel oçiladi: «Hammasi / Eslatmalar» tablari, «hammasini öqilgan deb belgilaş», kun böyiça guruhlangan kiruvçilar (fx-inbox). Son va tugma yorliği özi yangilanadi."
+    },
+    {
+      "name": "now",
+      "title": "«Hozir» paneli",
+      "status": "stable",
+      "description": "Jonli holat plitkalari (2–4 ta): ikon + katta qiymat (soat, quyoş, harorat, kurs, bayram) + izoh + manba. Soat — data-fx-clock: har soniya yangilanadi, vaqt mintaqasi data-tz (IANA), JS'siz — server vaqti; qolgani serverdan. Manba eskirgan bölsa (data-stale) — manba qatori ogohlantiriş rangida, sana bilan. Tor joyda 2×2, toq oxirgisi butun qator. Manbaa'dan (⑤, Fox MB topşirdi, 20.10)."
+    },
+    {
+      "name": "number",
+      "title": "Son maydoni",
+      "status": "stable",
+      "description": "Butun yoki önli son: − / + tugmalari (çegarada öçadi) va qölda yoziş. Native input type=\"number\", min/max/step brauzerda; tugmalar foxui.js'da. Kengaytma: data-size=sm|lg, .fx-number__affix (valyuta/foiz/birlik), data-align=end. Formatlaş (4.96): data-format=\"number|percent|compact\" — yozilayotganda minglik ajratgiç (1 200 000), kasr vergul bilan, foiz va qisqa köriniş («1,2 mln»); formaga xom son yaşirin inputda ketadi. Sudrab qiymat va ğildirak (4.97): data-scrub — .fx-number__scrub yorliğini çapga-öngga sudraş qiymatni özgartiradi (data-scrub=\"4\" — bir qadam neça pikselda; Shift ×10, Alt ×0,1), data-wheel — maydon fokusda bölganda siçqonça ğildiragi (fokussiz sahifa odatdagidek aylanadi). Maket, rasm va grafik muharrirlari uçun."
+    },
+    {
+      "name": "offer",
+      "title": "Taklif qatori",
+      "status": "stable",
+      "description": "«Boşqa dökonlarda» — bitta mahsulotni sotayotgan dökonlar röyxati: dökon (logo, nom, tamğalar, reyting), narx (dona + ulgurji «10 tadan»), sotuvda borligi, yetkaziş, tölov usullari, iş vaqti va amal (raqamni köriş, Telegram). Platforma orqali tölovsiz marketplace uçun. Röyxat öz eniga qarab: tor joyda qator ustma-ust, keng joyda bir satr."
+    },
+    {
+      "name": "offline",
+      "title": "Ulaniş / oflayn banneri",
+      "status": "stable",
+      "description": "Internet uzilganini va qaytganini xotirjam bildiruvçi pastki tabletka (4.163, #74): «Internet yöq — özgarişlar qurilmada saqlanib turibdi» (+ «Qayta uriniş») va qaytganda qisqa «Internet qayta ulandi» (3 soniyadan keyin yaşirinadi). foxui.js navigator.onLine va online/offline hodisalarini kuzatadi — sahifaga bir marta qöyiladi. Teskari rangli (snackbar), belgi + söz bilan; data-position: pastda (standart), tepada yoki hujjat ichida (inline)."
+    },
+    {
+      "name": "onboarding",
+      "title": "Onboarding oqimi",
+      "status": "stable",
+      "description": "Yangi foydalanuvçini kutib oliş oqimi (4.182): Xuş kelibsiz (vazifa tanlaş kartalari) → Profil → Jamoa taklifi → Tayyor. fx-wizard ustiga qurilgan naqş: çap ustunda brend, vertikal qadamlar (holati bilan) va yordam havolasi; öngda joriy qadam paneli va Orqaga / Davom etiş tugmalari. Qadam almaşganda panel yondan suriladi, yakunda ✓ belgisi prujina bilan çiqadi. Tekşiruv, fokus va qadam holatlari — wizard xulqi; telefonda bitta ustun. data-layout=\"page\" — butun ekran (çegarasiz)."
+    },
+    {
+      "name": "orb",
+      "title": "Şar (orb)",
+      "status": "stable",
+      "description": "AI yordamçining abstrakt «yuzi» — nurli şar: yuz, qöl, köz yöq, şuning uçun çizgi xatosi bölmaydi. Bitta rangdan (standart — brend, data-color — 6 toifa rangi, AI yordamçida — saytning brend rangi) töq yadro, uçta suzuvçi rang tölqini va şişasimon yaltiroq yasaladi. Holatlar: tinç (sekin nafas), öylayapti (tölqinlar tezlaşadi va içkariga buraladi), gapiryapti (urib turadi), menejerga ulaş (bir marta çaqnaydi). Içida ovoz tölqinlari — data-fx-orb bilan canvas lentalar (JS ~2 KB; JS bölmasa yoki harakat kamaytirilsa — gradient şar); AI yordamçida data-face=\"orb\" bilan."
+    },
+    {
+      "name": "orbit",
+      "title": "Orbita",
+      "status": "stable",
+      "description": "Markaz (mahsulot logosi) atrofida bir yoki ikki halqada aylanuvçi ikonlar (4.78) — «qaysi xizmatlar bilan işlaydi» yoki modullar töplamini körsatiş uçun. Töliq CSS: halqa aylanadi, ikon teskari aylanib tik turadi, joyi avtomatik (halqada 8 tagaça). Çeksiz aylaniş faqat körinişda, hover yoki fokusda töxtaydi; harakat kamaytirilganda harakatsiz."
+    },
+    {
+      "name": "otp",
+      "title": "OTP / PIN kod",
+      "status": "stable",
+      "description": "Bir martalik kod yoki PIN: har belgi alohida katakda. Yozilganda keyingi katakka ötadi, Backspace böş katakda orqaga qaytaradi, qöyiş (paste) va SMS-avto-töldiriş hamma kataklarga taqsimlanadi. Raqam yoki harf-raqam, yaşirin (●), 4/6 katak, ajratgiç, xato (silkiniş) va «Qayta yuboriş» taymeri."
+    },
+    {
+      "name": "overflow",
+      "title": "Overflow «+n»",
+      "status": "stable",
+      "description": "Bitta qatorga siğmagan teglar, avatarlar yoki amallar yaşiriladi, oxirida «+n» tugmasi çiqadi (aria-label «yana 3 ta»). Bosilsa hammasi qatorlarga öraladi."
+    },
+    {
+      "name": "page-header",
+      "title": "Sahifa sarlavhasi",
+      "status": "stable",
+      "description": "Sahifa boşi: nom + soni, bitta qator izoh, öngda neytral amallar va bitta asosiy tugma. Sarlavha şrifti va moslaşuvi tokenlardan. Örinlar (2.140): tepada orqaga havola, meta qatori (holat, sana, muallif), ostida tablar, amallarning ortiqçasi «…» menyuda. Scrollda yiğiliş (4.155): data-collapse — yopişqoq, aylantirilganda katta sarlavha kiçik qatorga aylanadi, izoh va meta yaşirinadi (faqat CSS, scroll-driven)."
+    },
+    {
+      "name": "pager",
+      "title": "Oldingi / keyingi",
+      "status": "stable",
+      "description": "Hujjat va maqola oxiridagi ikki katta havola (#88): oldingi (çapda) va keyingi (öngda) sahifa nomi bilan. Bittasi bölmasa ikkinçisi öz joyida qoladi. Raqamli sahifalaş uçun — pagination."
+    },
+    {
+      "name": "pagination",
+      "title": "Sahifalaş",
+      "status": "stable",
+      "description": "Jadval ostida: «1–20 / 248» va oldingi/keyingi; kerak bölsa sahifa raqamlari (joriysi brend tusi), oraliq «…». Variantlar: minimal (faqat ‹ ›), sahifa hajmi tanlovi (native select), «Yana yuklaş» (cursor/çeksiz röyxat, körsatilgani çiziği bilan)."
+    },
+    {
+      "name": "parallax",
+      "title": "Parallaks qatlamlar",
+      "status": "stable",
+      "description": "Sahifa aylantirilganda qatlamlar turli tezlikda siljiydi: har [data-fx-parallax] element öz tezligida — slow, standart, fast yoki reverse (teskari). data-axis=\"x\" — gorizontal qatorlar (qöşni qatorlar teskari yönalişda sirpanadi). JS'siz: scroll-driven animatsiya (animation-timeline: view()), şuning uçun asosiy oqimni band qilmaydi. Siljiş masofasi --fx-motion-shift-lg tokenidan; harakat kamaytirilsa, data-fx-motion=\"none\" yoki brauzer qöllamasa — qatlamlar joyida turadi. .fx-parallax — çetidan çiqqanini kesuvçi konteyner."
+    },
+    {
+      "name": "particles",
+      "title": "Zarraçalar",
+      "status": "stable",
+      "description": "Hero yoki CTA bloki ortidagi canvas qatlam (4.66): sekin suzuvçi nuqtalar, kursor yaqinida itariladi; data-links bilan yaqin nuqtalar ingiçka çiziq bilan boğlanadi («tarmoq», integratsiya mavzusi). Ota blok position: relative boʻlsa, butun maydonni egallaydi, bosilmaydi va matn ostida qoladi. Rang mavzudan (matn yoki brend rangi) — yorugʻ va qorongʻida oʻzi moslashadi. Koʻrinmasa chizmaydi; harakat kamaytirilganda statik kadr."
+    },
+    {
+      "name": "path",
+      "title": "Bosqiç yöli",
+      "status": "stable",
+      "description": "CRM bitimi yoki ariza bosqiçlari chevronlar qatorida (4.140): ötilgan — ✓ belgisi, joriy — töldirilgan va qalin, keyingilari — xira, yöqotilgan — ✕. Bosqiçni bosib köriş (tafsilot, körsatma) va öngdagi tugma bilan «Bosqiçni yakunlaş» yoki boşqa bosqiçni joriy qiliş. Telefonda faqat joriy bosqiç nomi yoziladi."
+    },
+    {
+      "name": "peek",
+      "title": "Içkaridan köriş paneli",
+      "status": "stable",
+      "description": "Röyxat qatori bosilsa tafsilot paneli röyxat ustidan öng çetdan çiqadi — röyxat joyida qoladi, kontekst yöqolmaydi. Tepada oldingi/keyingi (J/K), hisoblagiç va yopiş (Esc). Modal emas."
+    },
+    {
+      "name": "persona",
+      "title": "Odam qatori",
+      "status": "stable",
+      "description": "Avatar + ism + ikkinçi qator (rol, poçta, holat) + ixtiyoriy öng tomonda amal. Jadval, röyxat, izoh, faoliyat lentasida takrorlanadi. Ism — haqiqiy matn."
+    },
+    {
+      "name": "phase",
+      "title": "Bosqiç banneri (Alfa / Beta)",
+      "status": "stable",
+      "description": "Sayt yoki xizmat tepasidagi ingiçka qator (4.164, GOV.UK Phase banner): «BETA — Bu sayt oçiq quriladi, fikringizni yozing». Mahsulot hali rivojlanayotganini halol aytadi va fikr bildiriş havolasini doim köz oldida tutadi («build in public»). data-phase: alpha, beta (standart), preview; ixtiyoriy öng tomonda versiya yoki sana. data-variant=\"pill\" — hero ustida markazdagi ixçam tabletka."
+    },
+    {
+      "name": "phone",
+      "title": "Telefon raqam",
+      "status": "stable",
+      "description": "Telefon maydoni mamlakat tanlagiçi bilan: çapda bayroq va kod (standart — Özbekiston +998), öngda raqam mamlakat niqobi bilan («90 123-45-67»). Formaga E.164 qiymat (+998901234567) yaşirin inputda ketadi. Töliq raqam yozilsa yoki joylansa («+7 701 …») mamlakat özi aniqlanadi."
+    },
+    {
+      "name": "pin",
+      "title": "Pin tugmasi (☆)",
+      "status": "stable",
+      "description": "Sahifa yoki körinişni çap relsga pin qiliş tugmasi: ☆ — pin qilinmagan, ★ — pin qilingan (ogohlantiriş rangida). Bosilganda holat almaşadi va «fx-pin» hodisasi çiqadi (detail: href, nom, on) — ilova saqlaydi (har a'zoning özi, serverda). Pinlar relsda ajratuvçi ostida — fx-rail .fx-rail__pins."
+    },
+    {
+      "name": "plan",
+      "title": "Reja / vazifalar navbati",
+      "status": "stable",
+      "description": "Agent rejasi: sarlavha, progress «3/7» va qadamlar. Holatlar: bajarildi (✓), joriy (halqa pulsatsiyasi, aria-current=\"step\"), kutmoqda (böş halqa), ötkazib yuborildi (çiziq). <details> bölsa yiğiladi."
+    },
+    {
+      "name": "popover",
+      "title": "Popover",
+      "status": "stable",
+      "description": "Tugma yonida oçiladigan qatlam: qisqa ma'lumot, kiçik forma, amallar röyxati. Native popover atributi + anchor positioning (qöllanmasa — ekran markazida). Eni köpi bilan 320; ixtiyoriy strelka (data-arrow), ölçam sm/lg, amallar qatori (popconfirm). Kod bilan oçilsa langarni bering: el.showPopover({ source: tugma }). Kengaytma: .fx-popover__head / .fx-popover__foot (çiziqli sarlavha va pastki qism). Moslaşuvçi (4.26): data-fx-adaptive — telefonda (< 640 px) pastki varaqqa aylanadi."
+    },
+    {
+      "name": "presence",
+      "title": "Hozir kim bor",
+      "status": "stable",
+      "description": "Hamkorlik belgilari: sahifada hozir kimlar borligini körsatuvçi ustma-ust avatarlar (hover/fokusda ism va holat), “yozmoqda” indikatori va jonli kursor yorliği. Faqat köriniş — ma'lumotni (kim, qayerda, nima qilyapti) ilova real vaqtda yangilaydi."
+    },
+    {
+      "name": "pricing",
+      "title": "Narx jadvali",
+      "status": "stable",
+      "description": "Obuna narxlari bölimi (4.169, #56) — FoxUI obunasining özi uçun ham: sarlavha, oylik/yillik almaştirgiç (radio guruh, JS'siz — narxlar [data-period] böyiça almaşadi, plita prujina bilan sirpanadi), tarif kartalari (nom, izoh, narx, CTA, ✓/— imkoniyatlar), tavsiya tarif (data-featured: brend çegarasi, «Eng ommabop» belgisi, data-fx=\"beam\" bilan çegara nuri), şartlar qatori (1 litsenziya = 1 kişi, 3 qurilma; lifetime yöq) va taqqoslaş jadvali (fx-table). Narx hali belgilanmagan bölsa — .fx-pricing__amount[data-soon] («Narx — tez kunda»)."
+    },
+    {
+      "name": "print",
+      "title": "Bosma qatlami",
+      "status": "stable",
+      "description": "Çop etiş (Ctrl+P) uçun global qatlam (4.14): navigatsiya, tugmalar, toast va suzuvçi oynalar yaşirinadi, ilova karkasi bitta ustunga yoyiladi, soyalar öçadi, jadval sarlavhasi har betda takrorlanadi, qator va kartalar betda bölinmaydi. data-print bilan boşqariladi: hide · only (faqat bosmada) · break-before / break-after (yangi bet) · avoid · urls (taşqi havola manzili qavsda). .fx-print — bosmaga tayyor hujjat örami (hisob-faktura, dalolatnoma, hisobot): sarlavha, rekvizitlar, amallar (bosmada yaşirin) va yakun."
+    },
+    {
+      "name": "prio",
+      "title": "Ustuvorlik",
+      "status": "stable",
+      "description": "Işning ustuvorligi: 3 ta ösib boruvçi ustunça — past, örta, yuqori; şoşilinç — xavf rangida; yöq — xira. Doim söz bilan (aria-label yoki yonida matn). Belgi varianti data-variant=\"mark\" (Ustoz Figma maketi, 21.10): 10 daraja — trivial, lowest/lower/low (moviy chevronlar pastga), minor, high/higher/highest (qizil yuqoriga), critical, blocker. Yorliq .fx-prio-tag: pastel kapsula, oq doirada belgi — urgent ★, high ✦, normal ▲, low ○."
+    },
+    {
+      "name": "product",
+      "title": "Mahsulot kartasi",
+      "status": "stable",
+      "description": "Marketplace mahsulot kartasi: rasm (3:4), çegirma belgisi, sevimli, narx (joriy + çizilgan eski), muddatli tölov qatori, 2 qatorli nom, baho va sharhlar soni, «Savatga». Butun karta bosiladi (nom havolasi kartani qoplaydi), tugmalar ustida qoladi. Töri — .fx-product-grid (telefonda 2 ustun), röyxat qatori — data-layout=\"row\"."
+    },
+    {
+      "name": "progress",
+      "title": "Progress",
+      "status": "stable",
+      "description": "Çiziqli ölçagiç, balandligi 8. Qiymat CSS özgaruvçisida: style=\"--fx-progress-value: 40%\". Rang: standart (brend), data-tone success/warning/error yoki data-color (toifa rangi). Qiymat noma'lum bölsa (aria-valuenow yöq) — bölak trekda sirpanadi. Ölçamlar xs/sm/lg; yorliq + qiymat qatori (.fx-progress-row); köp bölakli (data-variant=\"stacked\", .fx-progress__seg — rol bilan). Aylana (data-shape=\"circle\"): halqa, markazda foiz yoki ikon; aniq va noaniq holat; uç ölçam. Tölqinli variant (4.42): data-variant=\"wavy\" — tölgan qism tölqinsimon çiziq, qolgan yöl tekis trek (oraliğida böşliq); 100 %da tölqin tinçlanadi. Aylana bilan (data-shape=\"circle\") — halqaning özi tölqinsimon. Aniq qiymatda tölqin statik, noaniq holatda bölak sirpanadi. Aniq qiymatda trek tölgan qismdan kiçik böşliq bilan boşlanadi va öng uçida tugaş nuqtasi turadi — iş qayerda tugaşi körinadi; 100 % da yöqoladi."
+    },
+    {
+      "name": "prose",
+      "title": "Uzun matn (prose)",
+      "status": "stable",
+      "description": "CMS yoki Markdown'dan kelgan HTML'ga oraliq va uslub beradi: sarlavhalar, abzaslar, röyxatlar, iqtibos, kod, jadval, rasm, çiziq. Öqiş eni ~65 belgi; sm/md/lg."
+    },
+    {
+      "name": "qr",
+      "title": "QR kod",
+      "status": "stable",
+      "description": "Boğliqliksiz QR kod (4.143): matn yoki havola SVG içida çiziladi — öz kodlovçisi (bayt rejimi, UTF-8, xato tuzatiş M, 213 baytgaça), eng yaxşi niqob avtomatik. Doim yoruğ fonda qoronği modullar; markazda ixtiyoriy logo; holatlar: eskirgan (xira + «Yangilaş»), yuklanmoqda, xato. Tölov havolasi, Telegram bot, ilovaga kiriş uçun."
+    },
+    {
+      "name": "questionnaire",
+      "title": "AI savolnoma",
+      "status": "stable",
+      "description": "AI agent vazifani aniqlaştiriş uçun variantli savollarni bittadan söraydi: raqamli variantlar (klaviaturada 1–9), köp tanlovli savol, «Boşqa» bilan erkin javob, «Ötkazib yuboriş», jarayon çiziği va «2 / 3». Oxirida javoblar xulosasi çiqadi va agentga hodisa ketadi."
+    },
+    {
+      "name": "quickexit",
+      "title": "Tez çiqiş",
+      "status": "stable",
+      "description": "Xavfli vaziyatdagi foydalanuvçi uçun «Saytdan tez çiqiş» tugmasi (4.165, GOV.UK «Exit this page»): bir bosiş yoki Shift'ni 3 marta bosiş bilan sahifa darhol neytral saytga almaşadi (location.replace — «Orqaga» bu sahifaga qaytarmaydi), ötiş paytida mazmun parda bilan yopiladi. Shift hisobi nuqtalarda va ekran öquvçiga aytiladi; orada boşqa tugma bosilsa hisob yangidan boşlanadi (katta harf yoziş çiqarib yubormaydi). Joylaşuv: sticky (standart sahifa tepasida yopişqoq) · fixed · inline."
+    },
+    {
+      "name": "quote",
+      "title": "Iqtibos",
+      "status": "stable",
+      "description": "Iqtibos va muallifi: çap çiziqli (standart) yoki katta fikr-mulohaza körinişi. <figure> içida <blockquote> va <figcaption> (<cite> bilan)."
+    },
+    {
+      "name": "rail",
+      "title": "Rels",
+      "status": "stable",
+      "description": "Ilovaning eng yuqori bölimlari: çap çetdagi qoronği ustun (80), yuqorida belgi, papkalar — ikonka pill'da va yorliq (≤ 2 qator), tanlangani mavzu rangidagi pill va töldirilgan ikonka; pastda dumaloq tugmalar ustma-ust. Telefonda pastki panel. Karkas bilan: data-variant=\"rail\" (S3). Kengaytma: data-tip (hover/fokusda izoh), [data-dot] (bildirişnoma nuqtasi). Telefonda bandlar köp bölsa (Fox OS 21.10): data-fx-rail data-max=\"5\" — tor ekranda köpi bilan 5 band körinadi, data-pin bandlar (masalan oxirgi CRM) doim öz joyida, qolgani «Yana» varağida; joriy sahifa varaqda bölsa «Yana» tanlangan. Mobil qoidasi: pastki panelda 5 tadan köp band qöymang."
+    },
+    {
+      "name": "rating",
+      "title": "Reyting",
+      "status": "stable",
+      "description": "Yulduzli baho: bosiş yoki klaviatura (← → Home End), ixtiyoriy yarim qadam (data-step=\"0.5\"). Faqat öqiş variantida (data-readonly) rasm va matnli baho. Yulduz — maska, rang tokendan. Yurak va emoji (4.108): data-shape=\"heart\" — yulduz örniga yurak; data-shape=\"emoji\" — kayfiyat bahosi 5 ta yuz bilan (jahldor → xursand): töldirilmaydi, bittasi tanlanadi (kattaroq va rangli, qolganlari xira); aria-valuetext «4 / 5 — Yaxşi», yonidagi [data-fx-rating-word] da söz. 10 ballik forma maydoni (Kinopoisk kabi, 16.11): .fx-rating-field[data-scale=\"10\"] — bitta qator 1–10 raqam (.fx-rating-field__n, data-tone: ≥ 7 success, 5–6 neutral, < 5 error), tanlangani rangli; «Bahoni olib taşlaş» (.fx-rating-field__clear, '' radiosi) faqat baho bor bölsa körinadi. Shablonda — tahrir.mjs type: 'baho10'."
+    },
+    {
+      "name": "reactbar",
+      "title": "Reaksiyalar paneli",
+      "status": "stable",
+      "description": "Emoji + son tugmalari: bosilsa aria-pressed almaşadi va son ±1; bosilgani brend tusi, qalin yozuv va çegara bilan. Post, izoh, hujjat uçun. Xabarlardagi .fx-reaction körinişi, lekin mustaqil."
+    },
+    {
+      "name": "reasoning",
+      "title": "Fikrlaş (chain of thought)",
+      "status": "stable",
+      "description": "Yiğiladigan fikrlaş bloki: «12 soniya öyladi ▸» — oçilsa mulohaza matni. Öylaş paytida (data-state=\"thinking\") oçiq va sarlavha yaltiraydi; tugagaç özi yopiladi (foydalanuvçi oçgan bölsa — tegilmaydi)."
+    },
+    {
+      "name": "recordpage",
+      "title": "Yozuv sahifasi",
+      "status": "stable",
+      "description": "Bitta yozuv sahifasi qolipi (4.184, SLDS «Record home»): tepada belgi, tur va nom, amallar; asosiy maydonlar tasmasi (4–6 ta); bosqiç yöli; pastda ikki ustun — çapda tablar (tafsilot, boğliq röyxatlar, fayllar), öngda faoliyat va izohlar (yopişqoq). Konteyner kengligiga qarab bitta ustunga tuşadi. CRM bitimi, mijoz kartasi, ariza."
+    },
+    {
+      "name": "reltime",
+      "title": "Nisbiy vaqt",
+      "status": "stable",
+      "description": "<time datetime> matni «5 daqiqa oldin», «keça», «3 soatdan keyin» körinişida özi yangilanib turadi; hoverda va fokusda töliq sana (title). Intl.RelativeTimeFormat('uz') işlatiladi, bölmasa öz zaxira matnimiz. data-format: relative, absolute, auto (7 kundan keyin sana). Vaqt zonalari kartasi (4.146): data-card — hover yoki fokusda kiçik karta: nisbiy vaqt, mahalliy (brauzer zonasi), UTC va data-zones=\"Europe/Moscow:Moskva, …\" böyiça aniq sana-vaqt va UTC siljişi (UTC+5). Xalqaro mijozlar, server loglari, hamkor bilan uçraşuv vaqti uçun. <time> fokus oladi, karta role=\"tooltip\" (aria-describedby), Esc yopadi."
+    },
+    {
+      "name": "responsive",
+      "title": "Moslaşuv qatlami",
+      "status": "stable",
+      "description": "Moslaşuv poydevori. Container queries (4.11): örovçiga fx-cq yoki komponentga data-cq — karta, körsatkiç, röyxat, sozlamalar va grafik kartasi oyna eniga emas, öz joyining eniga qarab qayta tuziladi (tor ustunda, yon varaqda, dashboard plitkasida). Oyna sinflari (4.12): --fx-bp-compact · medium (600) · expanded (840) · large (1200) · xl (1600) tokenlari va data-hide-below / data-hide-above yordamçilari. 12 ustunli tör (4.18): fx-grid data-cols=\"12\" — compact 4, medium 8, expanded 12 ustun; bola data-span / data-span-md / data-span-sm va data-offset. RTL (4.13): data-fx-flip-rtl — yönalişli ikon öngdan-çapga yozuvda közgulanadi; --fx-dir (1 / −1) — siljiş yönalişi uçun."
+    },
+    {
+      "name": "result",
+      "title": "Natija sahifasi",
+      "status": "stable",
+      "description": "Jarayon yoki sahifa natijasi: muvaffaqiyat, xato, ogohlantiriş, 404, 403, server xatosi (500), texnik işlar (503) va internet yöq (offline). Belgi şakli (yoki katta kod) + sarlavha + bitta qator izoh + keyingi qadam; 500/503/offline'da ixtiyoriy meta qator (sörov raqami, taxminiy tugaş vaqti, oxirgi saqlaş). «Böş holat»dan farqi: kattaroq, sahifaning özi. Töliq sahifa şabloni — errorpage."
+    },
+    {
+      "name": "reveal",
+      "title": "Raqamni köriş",
+      "status": "stable",
+      "description": "Sotuvçi raqami sahifaga yozilmaydi — «Raqamni köriş» bosilganda serverdan olinadi (har bosiş — lid, spam yiğuvçilar raqamni ölib ketolmaydi). Yuklanişda tugma band, oçilganda tugma örnida raqam (qöngiroq havolasi) va Telegram. Server javobi — JSON { tel, telegram? }; faqat öz origin, 10 soniya kutiladi."
+    },
+    {
+      "name": "review",
+      "title": "Javoblarni tekşiring",
+      "status": "stable",
+      "description": "Yuborişdan oldingi xulosa sahifasi (naqş, GOV.UK «Check answers»): bölimlar böyiça «savol — javob — Özgartiriş» qatorlari; töldirilmagan majburiy javob «! Kiritilmagan» va «Kiritiş» havolasi bilan ajraladi; oxirida tasdiq va «Yuboriş». Uzun formalar, arizalar, buyurtmalar uçun."
+    },
+    {
+      "name": "richtext",
+      "title": "Boy matn tahrirlagiçi",
+      "status": "deprecated",
+      "description": "Izoh, tavsif, maqola yoziş uçun kiçik tahrirlagiç: vositalar paneli (qalin, qiya, tagiga çiziq, röyxatlar, sarlavha, havola) va contenteditable maydon. Tugma holati aria-pressed bilan, joylaştirilgan matn oddiy matnga aylanadi, HTML hodisa va yaşirin maydon orqali olinadi. Kiçik — native execCommand; murakkab hujjat tahrirlagiçi (jadval, rasm, hamkorlik) uçun taşqi kutubxona ulanadi."
+    },
+    {
+      "name": "rings",
+      "title": "Konsentrik halqalar",
+      "status": "stable",
+      "description": "2–3 maqsadning bajarilişi bitta içma-iç halqada (4.116) — Apple Activity halqalari kabi: menejerning kunlik rejasi, öquvçining haftalik maqsadi. Har halqa — bitta körsatkiç (style=\"--fx-rings-value: 72%\"), taşqisi birinçi; raqam, maqsad va foiz legendada doim matn bilan. Ranglar grafik rollaridan (brand · ink · accent). Faqat CSS, JS yöq. WDS qoidasi: bitta foiz uçun halqa emas, çiziqli ölçagiç — halqa faqat bir neçta maqsadni bir qaraşda körsatiş uçun."
+    },
+    {
+      "name": "ripple",
+      "title": "Ripple (tölqin)",
+      "status": "stable",
+      "description": "Bosilgan nuqtadan tarqaluvçi yumşoq tölqin. Bezak harakati, şuning uçun faqat expressive rejimda işlaydi (data-fx-motion=\"expressive\" ota yoki tugmaning özida); data-fx-ripple=\"always\" — standart rejimda ham. Klaviaturada (Enter/Space) tölqin markazdan çiqadi. Rang — matn rangi: asosiy tugmada oq, ikkilamçi tugmada qora — har mavzuda özi töğri. data-fx-ripple=\"soft\" — xiraroq. Harakat kamaytirilsa, calm yoki none rejimda tölqin yöq."
+    },
+    {
+      "name": "row",
+      "title": "Iş qatori",
+      "status": "stable",
+      "description": "Vazifa yoki murojaat qatori: boşida ustuvorlik — hover yoki fokusda örnida checkbox çiqadi (bitta katak, ikki rol); bittasi tanlansa — hamma qatorda checkbox. ID (mono), holat, sarlavha, oxirida yorliq, muddat (keçikkan — qizil), bajaruvçi. Guruhlar yiğiladi."
+    },
+    {
+      "name": "savebar",
+      "title": "Saqlaş paneli",
+      "status": "stable",
+      "description": "Saqlanmagan özgarişlar qöriqçisi: forma özgarsa pastda «Saqlanmagan özgarişlar · 2 ta — Bekor qiliş / Saqlaş» paneli çiqadi, özgargan maydon yorliği oldida nuqta paydo böladi, qiymat qaytsa belgi yöqoladi. Sahifadan ketişda brauzer ogohlantiradi, Ctrl+S saqlaydi. Sozlamalar, mijoz kartasi, profil sahifalari uçun."
+    },
+    {
+      "name": "scrollarea",
+      "title": "Aylanuvçi maydon",
+      "status": "stable",
+      "description": "Çegaralangan aylanuvçi maydon: kontent davom etayotgan çetda yumşoq söniş (data-fade-start/end xulq tomonidan qöyiladi) — «yana bor» işorasi. Vertikal (standart) yoki gorizontal (data-axis=\"x\"). Ingiçka çiziq; siğsa — söniş çiqmaydi. Progressiv xiralik (data-edge=\"blur\"): çetda söniş örniga kontent xiralaşib ostidan ötadi — vertikal maydonda; qöllanmasa oddiy söniş. Uşlab suriş (data-drag, 20.10 — Manbaa'dan): siçqonça bilan sudrab suriladi (5 px çegara, surilgandan keyingi bosiş bekor), çiziq yaşirin, çetdagi söniş qoladi; barmoq va klaviatura özgarmaydi. Sönişsiz (data-fade=\"none\", 21.10 — Manbaa/Ustoz): çetda kesilgan karta özi «davomi bor» deydi; uşlab suriladigan javon (data-drag) uçun standart. Içki çekinişli (padding) gorizontal qatorda scroll-padding-inline'ni şu padding qiymatiga teng bering — aks holda scroll-snap birinçi elementni surib qöyadi. Gorizontal çiziq (Ustoz 29.10): faqat surilayotganda körinadi, 2 soniya jimlikdan keyin yöqoladi (--fx-scroll-hide), joyi saqlanadi — foxui.js har qanday surilgan elementga data-fx-scrolling qöyadi; umumiy qoida _base.css'da (pre, fx-table-scroll, fx-gantt, fx-board, [data-fx-hscroll]), ölçagiç — test-ota SCROLLBAR-01."
+    },
+    {
+      "name": "scrollstory",
+      "title": "Yopişqoq scroll hikoyasi",
+      "status": "stable",
+      "description": "Mahsulot qanday işlaşini bosqiçma-bosqiç körsatadi: çapda matn qadamlari oddiy oqimda, öngda media yopişib turadi va köriniş markazidagi qadamga mos panel blur-fade bilan almaşadi. Faol qadam töq, çap çiziqda brend bölagi ösadi; qolganlari xira. Qadamlar va panellar tartib böyiça juftlanadi (yoki step[data-panel] = panel id). Tor joyda (telefon) media tepada yopişadi, qadamlar uning ostidan ötadi. data-media=\"start\" — media çapda. Hodisa: fx-scrollstory-change. JS bölmasa — birinçi panel va töliq matn."
+    },
+    {
+      "name": "search",
+      "title": "Qidiruv",
+      "status": "stable",
+      "description": "Qidiruv maydoni: ikon, input type=\"search\" va ixtiyoriy tugmalar maslahati (⌘K). Fokusda maslahat yaşiriladi. Kengaytma: aria-busy (yuklaniş spinneri), .fx-search__scope (qamrov select). Doira tanlagiçi va mobil töliq ekran (4.111): maydon ostida «Hammasi · Mijozlar · Bitimlar» (son bilan); data-mode=\"fullscreen\" — telefonda fokusda qidiruv tepaga yopişib, natijalar paneli butun ekranni egallaydi, «←» va Esc yopadi. Tepa panel uçun tugma varianti (data-variant=\"trigger\", 21.10): maydon emas, tugma — bosilsa buyruqlar oynasi oçiladi; kengda ~288 px, qisqaradi, tor ekranda özi ikon-tugmaga aylanadi."
+    },
+    {
+      "name": "searchresults",
+      "title": "Qidiruv natijalari sahifasi",
+      "status": "stable",
+      "description": "Sayt yoki ilova böyiça qidiruv natijalari sahifasi (4.196): katta qidiruv maydoni (sörov saqlangan), xulosa («narx» böyiça 48 ta natija), imlo taklifi («Balki … demoqçimisiz?»), qamrov yorliqlari (soni bilan, aria-current) va saralaş; çapda fx-facets, öngda natijalar. Har natija: joylaşuv yöli, sarlavha havolasi (körilgan havola biroz sönadi), parça — mos sözlar <mark> bilan (fon + qalin). Eng mos natija data-type=\"best\" bilan kartada. Natija yöq bölsa — .fx-searchresults__none: tekşiriş maslahatlari va maşhur sahifalar havolalari. Pastda fx-pagination. Qidiruv mexanizmi ilovada; naqş tuzilma va holatlarni beradi."
+    },
+    {
+      "name": "section-head",
+      "title": "Bölim sarlavhasi",
+      "status": "stable",
+      "description": "Sahifa içidagi bölim: sarlavha, izoh, öngda amallar, ixtiyoriy pastki çiziq. Sarlavha darajasi (h2/h3) mazmunga qarab tanlanadi."
+    },
+    {
+      "name": "segment",
+      "title": "Segment",
+      "status": "stable",
+      "description": "Bir xil ma'lumotning 2–4 körinişi orasida tanlaş (Oylik / Yillik, Röyxat / Jadval). Tugmalar guruhi: tanlangani aria-pressed=\"true\"; filtr havolalari bölsa aria-current=\"page\". Panelli tablar — fx-tabs. Kengaytma: data-fill (töliq en), data-icon-only, data-multi (toggle guruhi), sm ölçamda ≥24px bosiş maydoni. Forma varianti: <label class=\"fx-segment__item\"><input type=\"radio\"> — JS'siz yuboriladi, tanlangani :checked."
+    },
+    {
+      "name": "select",
+      "title": "Tanlov (select)",
+      "status": "stable",
+      "description": "Röyxatdan bitta qiymat: native <select> maydon şaklida. OTA QOIDA (FX-SELECT-01): har fx-select oçilganda tizim uslubidagi röyxatni körsatadi — sirt, yoy, soya, hover'da muted, tanlangani brend tusida ✓ bilan, strelka oçilganda aylanadi (appearance: base-select; qöllamaydigan brauzerda native). Brauzerning standart (kök fonli) röyxati heç qayerda qolmaydi; fx-input bilan select yozilmaydi — qöriqçi uşlaydi. .fx-select-wrap içiga oling. Böş birinçi variant (value=\"\") — xira matn. Kengaytma: optgroup, ikon/avatar va tavsifli boy röyxat (data-rich), telefonda pastki varaq (data-fx-adaptive). Matn içidagi tanlov (data-variant=\"inline\", 20.10 — heroui.pro Inline Select'dan): «Narx <tanlov> böyiça saralangan» — qutisiz, brend rangida, nuqtali tagçiziq, röyxat — öşa tizim ::picker'i."
+    },
+    {
+      "name": "sessionwarn",
+      "title": "Sessiya tugaşi ogohlantirişi",
+      "status": "stable",
+      "description": "Xavfsizlik uçun sessiya muddati tugaşidan oldingi ogohlantiriş (4.197): modal alertdialog (fx-dialog ustida) data-warn soniya (standart 120) qolganda özi oçiladi — soat belgisi, katta teskari sanoq, qolgan vaqt çiziği va ikki tugma: «Davom etiş» (asosiy, autofocus, Esc ham şu) va «Çiqiş». data-timeout — sessiya muddati (soniya); ogohlantirişgaça foydalanuvçi faolligi taymerni qayta boşlaydi (data-activity=\"off\" — faqat server muddati). 30 soniyadan kam qolganda data-state=\"urgent\". Tugaganda .fx-sessionwarn__expired körinadi va «fx-sessionwarn-expired» hodisasi çiqadi. Hodisalar: fx-sessionwarn-extend (ilova sessiyani serverda uzaytiradi), fx-sessionwarn-signout (data-signout-url bölsa — öşa manzilga). Dasturiy: el.fxSession.reset() / .warn(soniya)."
+    },
+    {
+      "name": "settings",
+      "title": "Sozlamalar sahifasi",
+      "status": "stable",
+      "description": "Sozlamalar uçun tayyor qolip: çapda bölimlar menyusi (mobilda gorizontal), öngda bölimlar — sarlavha, izoh va karta içida «yorliq çapda, boşqaruv öngda» qatorlari; xavfli hudud varianti va yopişqoq saqlaş paneli. Faqat CSS."
+    },
+    {
+      "name": "share",
+      "title": "Ulaşiş",
+      "status": "stable",
+      "description": "Ulaşiş mazmuni (odatda .fx-dialog içida): havola + «Nusxalaş» (holat aria-live bilan), ruxsat berilgan odamlar va rol tanlovi («Olib taşlaş» qatorni öçiradi), umumiy kiriş darajasi (izohi tanlovga qarab özgaradi)."
+    },
+    {
+      "name": "sheet",
+      "title": "Yon varaq",
+      "status": "stable",
+      "description": "Ekran çetidan çiqadigan panel: qator tafsiloti, filtrlar, telefonda menyu. Native <dialog> (showModal) — fokus tuzoği va Esc brauzerda. Öngdan (standart) yoki pastdan. Kengaytma: data-side=start, data-size=sm|lg|xl|full, RTL yönalişga moslaşadi, data-mode=push (modalsiz, .show(), kontent siqiladi), .fx-sheet__grip. Töxtaş nuqtalari (4.153): pastki varaq data-detents=\"half full\" — yarim va töliq balandlikda töxtaydi; tutqiç (button) sudraladi, ↑ ↓ bilan almaşadi, pastga taşlansa yopiladi."
+    },
+    {
+      "name": "shell",
+      "title": "Ilova karkasi",
+      "status": "stable",
+      "description": "Ilova sahifasi qobiği: çapda yon menyu (256, yiğilganda 60), tepada panel (60) — yiğiş tugmasi, yöl satri, global amallar; iş maydoni. < 840 px: menyu çapdan çiqadigan varaq. Xulq foxui.js'da (data-fx-shell): tugma va Ctrl/⌘+B. Rels varianti (data-variant=\"rail\", WDS S3): çapda rels (.fx-shell__rail içida .fx-rail), yonida bölim paneli — yiğilganda panel yöqoladi, rels qoladi; telefonda rels pastki panel; data-mobile=\"top\" — telefonda faqat tepa panel (rels yaşiriladi, bölimlar butun ekran yon varaq boşida). Öng yordamçi panel (2.139): .fx-shell__aside — tafsilot/izoh/faollik, [data-fx-shell-aside-toggle] bilan oçiladi-yopiladi; torda öngdan çiqadigan varaq. Suzuvçi va içki variantlar (4.157): data-variant=\"floating\" — yon menyu sahifa çetidan ajralgan karta; data-variant=\"inset\" — yon menyu fonda, tepa panel va iş maydoni bitta yumaloq yuza içida (iş maydoni özi aylanadi). Torda ikkalasi ham oddiy varaqqa qaytadi. Markaziy iş maydoni (0.204): data-layout=\"markaz\" — iş bloklari ekran markazida (.fx-shell__page data-width 8 · 10 · 12 — 1280 konteynerdan 8/12, 10/12, 12/12; kenglik qobiq darajasida :has bilan, sarlavha qatori ustun çetlariga tekislanadi); ≥ 1888 px menyu çap çetdan ajralib, ixçam karta bölib ustundan 24 px çapda turadi, sahifa eni almaşsa sirpanadi. Yiğiş tugmasi menyuning özida (.fx-shell__side-head), profil bloki (.fx-shell__user) oxirgi banddan 2 × öz balandligi. Faqat CSS, xulq standart (data-fx-shell)."
+    },
+    {
+      "name": "shortcuts",
+      "title": "Klaviatura yorliqlari oynasi",
+      "status": "stable",
+      "description": "«?» bosilganda oçiladigan yorliqlar röyxati: guruhlangan (umumiy, ötiş, röyxat), har qatorda amal va tugmalar (fx-kbd), «G keyin I» ketma-ketligi, qidiruv. Mac'da ⌘ ni ilova özi matnga yozadi."
+    },
+    {
+      "name": "site-drawer",
+      "title": "Telefon menyusi",
+      "status": "stable",
+      "description": "Burger tugma oçadigan çapdan çiquvçi menyu varaği (#86): sarlavha + yopiş, havolalar, oçiladigan guruhlar (details), pastda amallar. Modal <dialog> — fokus içida qoladi, Esc va fonga bosiş yopadi, havola bosilsa yopiladi (foxui.js, data-fx-sitedrawer)."
+    },
+    {
+      "name": "site-footer",
+      "title": "Sayt pastki qismi",
+      "status": "stable",
+      "description": "Footer (#97): tavsif + ijtimoiy havolalar, havola ustunlari, pastki qator (huquqiy matn) va til hamda mavzu almaştirgiç örinlari. Telefonda bir ustunga tuşadi. Tanlanadigan usul — havolasi köp footer uçun: ustun guruhlari <details class=\"fx-site-footer__group\"> bölsa, kengda oddiy ustun, telefonda (< 640 px) yiğiladigan qator «+» bilan, boşida yopiq — Hostinger kabi (xulq data-fx-footer, 20.10). Havolasi kam footer oddiy ustunda qoladi (<div> + sarlavha)."
+    },
+    {
+      "name": "site-header",
+      "title": "Sayt sarlavhasi",
+      "status": "stable",
+      "description": "Marketing/hujjat sayti tepa paneli (#85): belgi, asosiy menyu, mega menyu paneli (ustunlar + tavsiya bloki), amallar; telefonda burger tugma (site-drawer'ni oçadi). Mega panel hover (siçqonça) yoki bosiş bilan oçiladi, Esc yopadi, ← → bandlar orasida, ↓ panelga kiradi (foxui.js, data-fx-siteheader). Scroll xulqi (4.156, data-scroll): «hide» — pastga scroll'da yaşirinadi, tepaga qaytganda çiqadi; «shrink» — pastroq va şişasimon böladi; «float» — markazdagi suzuvçi tabletkaga aylanadi."
+    },
+    {
+      "name": "skeleton",
+      "title": "Skelet (karkas)",
+      "status": "stable",
+      "description": "Yuklanayotgan ma'lumot örnida kulrang şakllar (karkas): qator (standart), sarlavha, doira, blok, kvadrat, rasm, tugma; kompozitlar — .fx-skeleton-group (paragraf), .fx-skeleton-row (avatar+qatorlar; data-type=table, data-cols), .fx-skeleton-card. 24.10: 300 ms qoidasi — kontent şu vaqt içida kelsa skelet umuman körinmaydi (CSS, JS'siz; data-delay=\"0\" — darhol); yaltiraş (data-anim=\"shimmer\") faqat transform bilan, butun guruhga ham beriladi; .fx-skeleton-zone — skelet va kontent bitta katakda, aria-busy almaşganda joy siljimaydi. Jonli namuna: /namuna/karkas/."
+    },
+    {
+      "name": "slider",
+      "title": "Slider",
+      "status": "stable",
+      "description": "Diapazondan qiymat tanlaş: native input type=\"range\", öz körinişi; tölgan qism brend rangida (foxui.js). Aniq qiymat kerak bölsa yonida son maydoni. Kengaytma: diapazon (ikki tutqiç, kesişmaydi), belgilar va yorliqlar (marks/ticks), tutqiç ustida qiymat pufagi. Tik variant (4.93) — ovoz, ekvalayzer, xarita zoom uçun; gistogrammali diapazon (4.95) — narx filtri ostida taqsimot ustunçalari, tanlangan oraliq yoritiladi. Markazdan (4.94): data-origin=\"center\" — töldiriş noldan (yoki data-zero) qiymatgaça çapga yoki öngga; nol joyida belgi; aria-valuetext va yonidagi <output> işora bilan («+20», «−15%»); ikki marta bosiş yoki Delete — boşlanğiç qiymatga. Odatiy qiymat belgisi: marks içida <li data-value=\"10\" data-typical>odatiy</li> — çiziq örniga brend rangidagi uçburçak va yozuv."
+    },
+    {
+      "name": "sortable",
+      "title": "Tartiblanadigan röyxat",
+      "status": "stable",
+      "description": "Qatorlarni qayta tartiblaş: uşlagiç tugmasi — siçqonça bilan sudraş yoki klaviatura (Space oladi, ↑ ↓ siljitadi, Space qöyadi, Esc bekor qiladi). Har harakat aria-live bilan e'lon qilinadi («Dilnoza, 2-örin, 4 tadan»). Hodisa fx-sortable-change tartibni beradi."
+    },
+    {
+      "name": "sources",
+      "title": "Manbalar va iqtibos",
+      "status": "beta",
+      "description": "Matn ichida [1] iqtibos pill'i — ustiga kelinsa yoki fokus tushsa manba kartasi (sayt, sarlavha, parcha) chiqadi; javob oxirida yigʻiladigan manbalar roʻyxati. Pill roʻyxatdagi manbaga havola (:target ajratadi)."
+    },
+    {
+      "name": "span",
+      "title": "Davr çiziqlari",
+      "status": "stable",
+      "description": "Bir neçta davr yoki umrni bitta vaqt öqida taqqoslaş: tepada yil belgilari, har qator — nom va boşlaniş–tugaş çiziği; asosiy qahramon (data-current) — töliq brend rangi; davomi noma'lum (data-open) — oçiq uç; fonda davr soyasi (.fx-span__era). JS'siz: idişda --fx-span-min/--fx-span-max, qatorda --s/--e (yillar) — örni va eni CSS hisoblaydi. Keng bölsa öz içida suriladi (.fx-span-scroll). Manbaa'dan (④ umr çiziqlari, Fox MB topşirdi, 20.10)."
+    },
+    {
+      "name": "spinner",
+      "title": "Spinner",
+      "status": "stable",
+      "description": "Neytral yuklaniş aylanasi, matn rangida (ota element rangini oladi). Ölçam: sm 16 · md 20 · lg 36. Kengaytma: data-variant=dots (uç nuqta), .fx-spinner-text (matn bilan inline). Şakl morfli variant (4.43): data-variant=\"morph\" — brend rangidagi şakl navbat bilan boşqasiga oqib ötadi (portlaş → peçenye → beşburçak → kapsula → quyoş → tört barg) va prujina bilan aylanadi; .fx-spinner-shell — yumşoq doira fon içida. Uzoqroq kutiş (hisobot, AI javobi) uçun; harakat kamaytirilsa şakl joyida turadi."
+    },
+    {
+      "name": "splash",
+      "title": "Splash ekran",
+      "status": "stable",
+      "description": "PWA yoki ilova birinçi oçilayotganda körinadigan ekran (4.200, HIG «Launch screen»): markazda belgi va ilova nomi (kirişda yumşoq paydo böladi, keyin sekin «nafas oladi»), ostida yuklaniş çiziği va holat matni («Ma'lumotlar sinxronlanmoqda…»), pastda versiya. Çiziq role=\"progressbar\": aria-valuenow va --fx-splash-value berilsa — aniq, berilmasa — noaniq. Ilova tayyor bölgaç data-state=\"done\" qöyadi — ekran sönadi va bosilmaydi. data-size: screen (standart — fixed, butun ekran, eng yuqori qatlam) yoki block (hujjat namunasi). data-tone: page yoki brand (brend rangli fon — manifest'dagi background_color bilan bir xil qiling, oq miltillaş bölmasin). Kiriş animatsiyasi (data-variant=\"intro\"): telefonning statik splash'idan uzluksiz — fon va belgi öşa joyda, belgi qismlari harakatlanadi (data-intro=\"drop\" — tepadan tuşadi, \"pop\" — paydo böladi), ekran özi sönadi (≤ 700 ms), JS'siz; data-when=\"standalone\" — faqat örnatilgan ilovada. Sessiyada bir marta: <head>'ga <script>try{sessionStorage.fxIntro?document.documentElement.setAttribute('data-fx-launched',''):sessionStorage.fxIntro=1}catch(e){}</script>. Astro ClientRouter saytida sahifa ötişida splash'ni FoxUI sahifa xulqi özi olib taşlaydi (qöşimça kod kerak emas). Bosilmaydi, aria-hidden, harakat kamaytirilsa körinmaydi."
+    },
+    {
+      "name": "split",
+      "title": "Bölinadigan panellar",
+      "status": "stable",
+      "description": "Ikki panel (röyxat va tafsilot, kod va natija) örtasida tortiladigan ajratgiç. Siçqonça/sensor bilan tortiladi, klaviaturada ← → (ustma-ust bölsa ↑ ↓) qadamlab suradi, Enter yoki ikki marta bosiş birinçi panelni yiğadi. Qiymat foizda, istasangiz localStorage'da saqlanadi."
+    },
+    {
+      "name": "stat",
+      "title": "Körsatkiç (stat)",
+      "status": "stable",
+      "description": "Yorliq + katta raqam (tabular, --fx-font-family-numeric) + izoh. Neytral karta yoki rangli plitka (data-color, 6 toifa rangi). Ohang: data-tone warning/error raqamni böyaydi. Havola bölsa — <a class=\"fx-stat\">. KPI varianti: özgariş (.fx-delta), mini grafik örni (.fx-stat__viz — içiga fx-chart type=\"spark\"), pastki izoh; ölçam hero/ixçam; qator — .fx-stat-row. Kengaytma: .fx-stat__period (“ötgan oyga nisbatan”), aria-busy (skelet holati), data-tone=success. Tanlanadigan plitkalar (4.128): .fx-stat-row[data-selectable] tablist sifatida — plitka bosilsa boğlangan grafikda şu seriya körinadi; tanlangani tepadagi çiziq va çegara bilan. KPI sarlavhasi (20.10): .fx-stat__head — ikon plitkasi (.fx-stat__icon, data-tone), yorliq va öng çetda trend chip (.fx-delta data-variant=\"chip\") yoki menyu tugmasi; .fx-stat__chart — kartaning pastki çetiga tegib turadigan grafik (fx-chart area yoki spark). Dashboard vidjeti (Task #815): bitta savol — katta raqam, izoh yoki trend, bölaklar (.fx-stat__parts: faol · muddati ötgan · shu hafta, ohang bölakda) va eng muhim 1–3 band (.fx-stat__list); töliq sahifa havolasi — .fx-stat__foot. Tor: .fx-stat-row[data-layout=dashboard] — telefon va planşetda 2, kompyuterda (≥840) 3, keng ekranda (≥1200) 4 ustun; röyxatli vidjet data-span=2. Qizil (data-tone=error) — faqat odam harakati kerak bölganda."
+    },
+    {
+      "name": "stats",
+      "title": "Raqamlar bölimi",
+      "status": "stable",
+      "description": "Landing va «Biz haqimizda» sahifasi uçun raqamlar bölimi (4.176): ixtiyoriy sarlavha bloki va 3–4 ta katta raqam — har birida izoh va qisqa tuşuntiriş. Raqam fx-ticker bilan köriniş maydoniga kirganda aylanib çiqadi (JS bölmasa — oddiy matn, harakat kamaytirilsa — darhol). Tuzilma — <dl>: ekran öquvçi «izoh — raqam» juftini öqiydi, vizual tartibda raqam tepada. data-layout: row (standart) yoki split (sarlavha çapda, raqamlar 2×2). data-variant: plain, divided (ustunlar orasida çiziq), cards (har raqam kartada). Birlik (+, %, mln) .fx-stats__unit içida — kiçikroq va brend rangida."
+    },
+    {
+      "name": "statstrip",
+      "title": "Xulosa tasmasi",
+      "status": "stable",
+      "description": "Röyxat sarlavhasi ostidagi bir qatorli xulosa: joriy filtr böyiça 3–4 raqam (jami, muddati ötgan, tanlangan) va ixtiyoriy «eskiriş» çiziği (köp bölakli progress + legenda). Plitka emas — çegarasiz, ajratgiç çiziqlar orasida."
+    },
+    {
+      "name": "status",
+      "title": "Holat",
+      "status": "stable",
+      "description": "Holat belgisi: şakl + söz. Bajarildi — doira, ogohlantiriş — uçburçak, xato — romb, kutilmoqda — halqa, neytral — kvadrat. Kengaytma: data-pulse (“jonli” puls; pending — aylanadi), data-size=sm|lg."
+    },
+    {
+      "name": "steps",
+      "title": "Qadamlar",
+      "status": "stable",
+      "description": "Köp bosqiçli jarayon: bajarilganlar belgi bilan, joriysi halqa va qalin (aria-current=\"step\"), keyingilar xira; orasida çiziq. Xato qadam (data-state=\"error\") — «!» belgisi bilan. Kengaytma: data-orientation=vertical, data-style=dot, .fx-steps__text/.fx-steps__desc (tavsif qatori), bosiladigan qadam (<a>/<button> içida). Bosiladigan navigatsiya (4.141): data-clickable — ötilgan va joriy qadamlar tugmaga aylanadi (foxui.js → steps), bosilsa şu qadamga qaytiladi; erişilgan eng uzoq qadamgaça oldinga ham. Erişilmagan qadam aria-disabled. data-clickable=\"all\" — erkin tartibli forma. Har tugma aria-label: «2-qadam: Yetkaziş manzili, bajarildi». Hodisa fx-steps-change (bekor qiliş mumkin)."
+    },
+    {
+      "name": "suggestions",
+      "title": "Takliflar (tayyor savollar)",
+      "status": "stable",
+      "description": "Boş çatda yoki javobdan keyin tayyor savollar qatori. Bosilsa matn composer'ga yoziladi (data-target) yoki darhol yuboriladi (data-send); har holda fx-suggest hodisasi çiqadi. Joylaşuv: öraş, bir qatorli scroll yoki ustun kartalar."
+    },
+    {
+      "name": "swatch",
+      "title": "Rang tanlagiç",
+      "status": "stable",
+      "description": "Rang namunalaridan tanlaş: native radio (bitta) yoki checkbox (bir neçta), JS'siz. Rang — --fx-swatch (token); tanlangani ✓ va halqa bilan."
+    },
+    {
+      "name": "switcher",
+      "title": "Almaştirgiç",
+      "status": "stable",
+      "description": "Workspace, brend yoki korxona almaştirgiçi: yon panel tepasida brend örnida turadi — belgi, nom, ikkinçi qator va chevron; bosilsa menyu oçiladi, tanlangani ✓ bilan belgilanadi va tugmaga köçadi. Yiğilgan yon menyuda faqat belgi qoladi. Kengaytma: .fx-switcher__logo[data-add] (“+ Yangi” belgisi), .fx-switcher__search (menyu içidagi qidiruv maydoni; filtrlaş ilovada)."
+    },
+    {
+      "name": "tabbar",
+      "title": "Pastki menyu",
+      "status": "stable",
+      "description": "Telefonda ilova yoki saytning asosiy bölimlari: pastdan suzib turgan şisha kapsula, band — ikon ustida yorliq, tanlangani brend tusidagi pill va töldirilgan ikon. Ixtiyoriy asosiy harakat (brend doira), son belgisi, «Yana» varağı (JS'siz popover). Kompyuterda yaşirin; Telegram Mini App içida data-fx-tma-yashir bilan yaşiriladi."
+    },
+    {
+      "name": "table",
+      "title": "Jadval",
+      "status": "stable",
+      "description": "Ma'lumot jadvali: qotgan sarlavha, raqam ustuni öngda, jami — tfoot. Saralaş (th[aria-sort] + .fx-table__sort), qator tanlaş (belgi ustuni, «hammasi» qisman holat bilan), ommaviy amallar paneli, havola orqali kelingan qator (:target) belgilanadi. Xulq foxui.js'da (data-fx-table). Kengaytmalar (0.24): ziçlik (data-density), zebra va çegarali, qotgan birinçi ustun (data-pin-first), qotgan jami qatori (data-sticky-foot), kengaytiriladigan qator (.fx-table__expand + .fx-table__detail), qatordagi amallar (hover/fokusda), skelet qatorlar, ustun körinişi menyusi (data-fx-table-cols) va Shift+bosiş bilan oraliq tanlaş. Telefonda kartalar (4.134): data-stack=\"sm|md\" — tor ekranda har qator «yorliq : qiymat» juftlari bilan kartaga aylanadi. Ustun enini özgartiriş (4.135): data-resizable — sarlavha çetidagi tutqiç (datagrid'dagi kabi): sudraş, klaviaturada fokuslanadi (← → 16 px, Shift — 64, Home — eng tor, Enter yoki ikki marta bosiş — avtomatik en). Birinçi özgarişda jadval table-layout: fixed böladi; uzun matn «…» bilan kesiladi. Hodisa fx-table-resize {col, width}."
+    },
+    {
+      "name": "tabs",
+      "title": "Tablar",
+      "status": "stable",
+      "description": "Bir sahifa içidagi bölimlar, har tabning öz paneli. Variantlar: tagi çizilgan (standart), pill, enclosed; tik (data-orientation); ikonli va sonli tab; yopiladigan tab; siğmasa siljitiş tugmalari. Klaviatura foxui.js'da (data-fx-tabs). Dangasa panel (24.10): panelda data-src — faqat oçilganda yuklanadi, yuklaş paytida skelet (300 ms qoidasi), siçqonça/fokusda oldindan yuklaş, keş, xatoda «Qayta uriniş»; tablist'da data-url=\"tab\" — holat ?tab= da."
+    },
+    {
+      "name": "tags",
+      "title": "Teg kiritiş",
+      "status": "stable",
+      "description": "Maydon içida chiplar: yozib Enter yoki vergul bosilsa teg qöşiladi, böş joyda Backspace oxirgisini olib taşlaydi, joylangan matn vergul va qator böyiça bölinadi. Takror teg qöşilmaydi; ixtiyoriy çegara (data-max). Qiymatlar yaşirin maydonda vergul bilan."
+    },
+    {
+      "name": "team",
+      "title": "Jamoa bölimi",
+      "status": "stable",
+      "description": "Marketing saytining «Jamoa» sahifasi yoki bölimi (4.177): sarlavha bloki, a'zolar töri — rasm (yoki pastel fonda boş harflar), ism, lavozim, qisqa bio va ijtimoiy havolalar — hamda oxirida «Bizga qöşiling» kartasi (karyera sahifasiga). Rasm hover'da biroz kattalaşib rangga kiradi. data-layout: grid (standart — katta kartalar) yoki compact (doira rasm, markazda — 10+ kişilik jamoa yoki maslahat kengaşi uçun)."
+    },
+    {
+      "name": "terminal",
+      "title": "Terminal oynasi",
+      "status": "stable",
+      "description": "CLI va npm buyruqlarini «jonli» körsatiş oynasi (4.74): sarlavha qatori (uçta nuqta, fayl yoki papka nomi, ixtiyoriy nusxalaş tugmasi) va qatorlar — buyruq (cmd, oldida $), natija (out), muvaffaqiyat (ok, ✓), xato (err, ✕), ma'lumot (info). Körinişga kirganda buyruqlar harfma-harf yoziladi, natijalar ketma-ket çiqadi, oxirida kursor miltillaydi. Matn DOM'da doim töliq: nusxalaş va ekran öquvçi buzilmaydi. Harakat kamaytirilsa — hammasi darhol körinadi."
+    },
+    {
+      "name": "testimonials",
+      "title": "Mijozlar fikri",
+      "status": "stable",
+      "description": "Ijtimoiy isbot bölimi (4.172): sarlavha va iqtibos kartalari — ixtiyoriy yulduzli baho, fikr matni (muhim joyi <mark> bilan ajratiladi), avatar, ism va lavozim. data-layout: grid (standart — ustunli ziç joylaşuv, kartalar balandligi har xil) yoki featured (bitta katta iqtibos markazda, sarlavha şriftida). Harakatli variant — kartalarni .fx-marquee içiga qöying (gorizontal yoki vertikal ustunlar)."
+    },
+    {
+      "name": "text",
+      "title": "Matn",
+      "status": "stable",
+      "description": "Matn uslubi: ölçam (lg/md/sm/caption), ohang, vazn, tabular raqam, balance/pretty, bir qatorga yoki N qatorga qisqartiriş. Yordamçi: fx-muted (ikkinçi darajali), fx-eyebrow (yuqori yorliq)."
+    },
+    {
+      "name": "textfx",
+      "title": "Matn effektlari",
+      "status": "stable",
+      "description": "Hero va bölim sarlavhalari uçun törtta matn effekti (data-effect): «type» — yozuv maşinkasi, harfma-harf yoziladi va kursor miltillaydi (data-words bilan bir neçta ibora navbat bilan yoziladi); «rotate» — sarlavhadagi bitta söz navbat bilan almaşadi (pastdan blur bilan çiqadi, eng uzun söz eni saqlanadi — matn sakramaydi); «split» — sözlar (data-by=\"çar\" — harflar) körinişga kirganda poğonali blur-fade bilan çiqadi; «mark» — söz ostiga marker çizilib boradi (data-variant=\"underline\" — pastki çiziq). Ekran öquvçi töliq matnni darhol oladi; JS bölmasa yoki harakat kamaytirilsa — oddiy töliq matn. 5-tölqin: «shine» — matn ustidan nur ötadi (data-tone=\"brand\" — brend rangida); «gradient» — mavzu ranglaridan gradient bilan böyalgan sarlavha (data-flow — sekin oqadi, data-color=\"warm\" — iliq ranglar); «scramble» — harflar tasodifiy belgilardan asl matnga yeçiladi (körinişga kirganda; data-trigger=\"hover\" — kursor yoki fokusda qayta, data-mono — monoşrift); «morph» — bir söz ikkinçisiga blur orqali eriydi (rotate kabi .fx-textfx__word sözlari, siljişsiz). Shine va oqadigan gradient faqat körinişda harakatlanadi."
+    },
+    {
+      "name": "theme-switcher",
+      "title": "Mavzu almaştirgiç",
+      "status": "stable",
+      "description": "Yoruğ / Qoronği / Tizim tanlovi (#154): <html data-fx-scheme> ni örnatadi («Tizim» — atribut olib taşlanadi, qurilma sozlamasi işlaydi) va tanlovni eslab qoladi. fx-segment ustiga qurilgan. Ikon + yozuv (data-variant=\"icon-text\", Ustoz 18.11 — «mukammal versiya»: sozlamalar paneli) — eng tuşunarli; ixçam ikonli variant — tor joy uçun. Aylana oçiliş (data-reveal=\"circle\"): yangi mavzu bosilgan tugmadan aylana bölib butun ekranga yoyiladi (View Transitions + clip-path); qöllanmasa, harakat kamaytirilsa yoki data-fx-motion=\"none\"da — darhol almaşadi. Fokus (data-variant=\"focus\", Ustoz 19.11): bandlar butun enga teng, tanlangani kengayib ikon + nom, qolganlari faqat ikon. Bitta tugma (data-cycle — masalan admin qobiğı rels pastida): bosilsa yoruğ ↔ qoronği, aria-pressed = qoronği. Switch (data-variant=\"switch\", Ustoz 25.10): kun/tun — kapsula ustida quyoş va oy, tutqiç joriy rejim ostiga suriladi; bitta tugma role=\"switch\", aria-checked = qoronği. Ölçam: sm 48 × 24 · md 56 × 28 · lg 78 × 42 (katta format — sayt tepasi, sozlamalar; Ustoz 19.11). Boşlanğiç holat SSR'da aria-checked bilan beriladi; data-attr (masalan data-theme) va data-store=\"none\" — saqlaş loyihada, har almaşuvda «fx-themeswitch» hodisasi (detail.scheme). Aylana oçiliş — data-reveal=\"circle\"."
+    },
+    {
+      "name": "thinking",
+      "title": "Öylayapti (shimmer) va oqim kursori",
+      "status": "stable",
+      "description": "Javob hali boşlanmaganda «Öylayapti…» yozuvi (mavjud .fx-shimmer-text yaltiraşi) uçqun ikon bilan; oqim matni oxirida miltillovçi kursor ▍. Yakunda kursor olib taşlanadi."
+    },
+    {
+      "name": "tilt",
+      "title": "3D egiliş karta",
+      "status": "stable",
+      "description": "Kursorga qarab karta perspektivada egiladi: kursor turgan tomon pastga botadi, içidagi [data-depth] qismlar (1, 2, 3) turli masofaga oldinga çiqadi — qatlamli çuqurlik hissi. data-fx-tilt=\"glare\" — kursor ortidan yumşoq yaltiraş; data-max — eng katta burçak (standart 10°). Çiqişda karta prujina bilan tekislanadi. Faqat siçqonçada işlaydi: barmoq va klaviaturada karta tekis, hamma kontent öz joyida. Harakat kamaytirilsa, calm yoki none rejimda egilmaydi."
+    },
+    {
+      "name": "timefield",
+      "title": "Vaqt maydoni",
+      "status": "stable",
+      "description": "Soat va daqiqa (24 soatli, ixtiyoriy soniya) segmentlari. ↑ ↓ qiymatni özgartiradi (daqiqa data-step qadami bilan), raqam yozilsa keyingi segmentga ötadi, Backspace tozalaydi. Formaga HH:MM yaşirin input orqali ketadi. Siferblat va röyxat (4.103): data-variant=\"list\" — maydon yonidagi soat tugmasi 15 daqiqalik röyxatni oçadi (kompyuter; data-list-step, data-from, data-to), data-variant=\"dial\" — soat siferblati (telefon): avval soat (taşqi halqa 12, 1…11, içki — 00, 13…23), keyin daqiqa (00…55), tanlangaç yopiladi. Segmentlar bilan yoziş ham doim işlaydi."
+    },
+    {
+      "name": "timeline",
+      "title": "Faoliyat lentasi",
+      "status": "stable",
+      "description": "Vaqt böyiça hodisalar: vertikal çiziq, belgi (nuqta, ikon yoki avatar), kim/nima, vaqt, ilova (izoh, farq). Holatlar: bajarildi, kutilmoqda (halqa aylanadi), xato (romb)."
+    },
+    {
+      "name": "timeslots",
+      "title": "Vaqt slotlari",
+      "status": "stable",
+      "description": "Bron va uçraşuv uçun böş vaqtlar töri: har vaqt — tugmasimon radio, band vaqt — çizilgan va «band» deb yozilgan, oz qolgani — «1 joy». Kunning qismlari böyiça guruhlanadi (Ertalab · Tuşdan keyin). Kalendar bilan yonma-yon: çapda kun, öngda vaqt. JS kerak emas — native radio."
+    },
+    {
+      "name": "tip",
+      "title": "Tooltip",
+      "status": "stable",
+      "description": "Ikon-tugma yoki qisqartma uçun qisqa nom: öram ustiga borilganda yoki fokusda çiqadi (JS'siz). Teskari yuza; joylaşuv: yuqorida, pastda, yon tomonda (start/end/left/right). Içida tugma yorliği (kbd) bölişi mumkin. Tooltip guruhi (4.166): .fx-tip-group[data-fx-tip] — bitta tooltip oçilgaç qöşni tugmaga ötilganda keyingisi keçikişsiz çiqadi, guruhdan çiqilgaç ~300 ms (data-skip) dan keyin yana odatdagi keçikiş. Esc oçiq tooltipni yopadi."
+    },
+    {
+      "name": "tma",
+      "title": "Telegram Mini App rejimi",
+      "status": "stable",
+      "description": "<html data-fx-tma> — sahifa Telegram Mini App ičida oçilsa: rejim (yorug'/qorong'i) va neytral ranglar Telegram'dan (data-fx-tma=\"toliq\" — tugma va havola ham), safe-area, form[data-fx-tma-main] — Telegram'ning pastki tugmasi (yaroqsiz formada nofaol, yuborilganda jarayon), data-fx-tma-back — BackButton, tebraniş (fx-tma-ok / fx-tma-xato hodisalari yoki fxTma.haptic). Telegram'dan taşqarida heç narsa özgarmaydi — şu forma saytda oddiy işlaydi. data-fx-tma-yashir — Telegram ičida yaşirin, data-fx-tma-only — faqat Telegram ičida. telegram-web-app.js ni loyiha ulaydi."
+    },
+    {
+      "name": "toast",
+      "title": "Toast",
+      "status": "stable",
+      "description": "Qisqa xabar: teskari yuza, faqat sönadi. Ixtiyoriy bitta amal. Holat — data-tone success/warning/error/loading (nuqta/aylana + matndagi söz). Ikki usul: (1) popover=\"manual\" — bitta toast, showPopover(); (2) toaster hududi + window.fxToast() — andoza bitta toast, ixtiyoriy ustma-ust yiğiş (data-stack), promise (yuklanmoqda → tayyor/xato), hoverda pauza, taymer çiziği (data-timer), siljitib yopiş (data-swipe)."
+    },
+    {
+      "name": "toc",
+      "title": "Mundarija",
+      "status": "stable",
+      "description": "Uzun sahifaning yon mundarijasi (#87): sarlavhalarga havolalar, hozir körinayotgan bölim aria-current=\"location\" bilan belgilanadi (IntersectionObserver). Havola bosilsa tekis siljiydi (reduced-motion'da bir zumda). 2 daraja (h2/h3)."
+    },
+    {
+      "name": "togglegroup",
+      "title": "Toggle guruhi",
+      "status": "stable",
+      "description": "Yonma-yon ikonka yoki matn tugmalari: bittasi (single) yoki bir neçtasi (multi) bosiq — aria-pressed. Matn tekislaş, köriniş kabi tez tanlovlar. JS'siz variant: içida native radio/checkbox (segmentli radio guruhi)."
+    },
+    {
+      "name": "toggletip",
+      "title": "Toggletip",
+      "status": "stable",
+      "description": "ⓘ / ? tugma BOSILGANDA kiçik izoh oçiladi (hover emas): native popover + strelka, içida havola bölişi mumkin. Tooltip'dan farqi: bosiladi, telefonda işlaydi, içida havola mumkin."
+    },
+    {
+      "name": "toolbar",
+      "title": "Vositalar paneli",
+      "status": "stable",
+      "description": "Bir qatordagi amallar guruhi (tahrir paneli, jadval amallari): butun panel — bitta Tab nuqtasi, içida ← → Home End bilan yuriladi. Guruhlar ajratgiç bilan, toggle tugmalar aria-pressed. Tik variant — aria-orientation=\"vertical\" (#94). Suzuvçi (data-variant=\"floating\", 4.158) — hudud pastida yopişqoq kapsula; tanlov paneli (data-variant=\"bubble\" + data-for) — matn tanlanganda tanlov ustida çiqadigan formatlaş paneli, Alt+F10 bilan fokus."
+    },
+    {
+      "name": "toolcall",
+      "title": "Vosita çaqiruvi kartasi",
+      "status": "stable",
+      "description": "Agent çaqirgan bitta vosita: nomi (mono), vaqti, holati (şakl + söz) va oçilsa kiriş (JSON) hamda natija. Holatlar: navbatda, bajarilmoqda, ruxsat kutmoqda, bajarildi, xato."
+    },
+    {
+      "name": "toploader",
+      "title": "Sahifa yuklaniş çiziği",
+      "status": "stable",
+      "description": "Sahifa tepasida ingiçka çiziq: navigatsiya yoki katta yuklaniş ketayotganini körsatadi. Aniqlanmagan (yurib ötadi) yoki aniq (--_value)."
+    },
+    {
+      "name": "tour",
+      "title": "Tanişuv turi",
+      "status": "stable",
+      "description": "Yangi foydalanuvçiga interfeysni qadam-baqadam körsatiş: sahifa xiralaşadi, nişon element yoruğ “teşik”da qoladi, yonida qadam kartasi (oldingi, keyingi, ötkazib yuboriş, nuqtalar). Esc yopadi, ← → qadam almaştiradi. Qadamlar `.fx-tour__steps` röyxatida, nişon — data-target selektor. Puls nuqta — beacon (4.161): yangi funksiya yonida pulslovçi halqa (.fx-tour__beacon); bosilsa tur (data-tour-step — qaysi qadamdan) boşlanadi va nuqta «körildi» böladi. Harakat kamaytirilsa — qözğalmas halqa."
+    },
+    {
+      "name": "trace",
+      "title": "Agent izi",
+      "status": "stable",
+      "description": "AI agent bajargan qadamlar: holat belgisi (bajarildi — doira, işlayapti — pulsatsiyali halqa, kutyapti — halqa, xato — romb), nom, vaqt, oçiladigan tafsilot. Kengaytma: içma-iç .fx-trace, .fx-trace__io (kiriş/çiqiş), data-state=skipped, yiğilgan guruh .fx-trace-group."
+    },
+    {
+      "name": "tracker",
+      "title": "Tracker (uptime)",
+      "status": "stable",
+      "description": "Kunlar böyiça holat çiziqçalari (4.129): har kun — bitta tor ustun; işladi, qisman uziliş, töxtadi va ma'lumot yöq — rang bilan birga şakl (yaxlit, kesik, qisqa-çiziqli, xira) bilan farqlanadi. Hover va fokusda tafsilot, tepada umumiy foiz. Server, integratsiya, tölov şlyuzi holati uçun."
+    },
+    {
+      "name": "transfer",
+      "title": "Ötkazgiç",
+      "status": "stable",
+      "description": "Ikki röyxat: “Mavjud” va “Tanlangan”. Bandlarni belgilab, örtadagi tugma bilan boşqa tomonga ötkazasiz; har panelda hammasini belgilaş, qidiruv va sanagiç. Katta röyxatdan köp band tanlaş (ruxsatlar, ustunlar, a'zolar) uçun. Hodisa `fx-transfer-change`."
+    },
+    {
+      "name": "tree",
+      "title": "Daraxt",
+      "status": "stable",
+      "description": "Içma-iç röyxat (papkalar, bilim bazasi, bölimlar): papka — <details>, chevron yopiqda −90°; çapda yöl çiziği; joriy band brend tusida. Kengaytma: barg ikoni a[data-kind=file|image|code|folder], aria-busy (lazy yuklaniş spinneri), içida .fx-check, details oçiliş animatsiyasi. Sudrab köçiriş va qayta nomlaş (4.136, foxui.js → tree): data-dnd — bandni papkaga (içiga) yoki faylga (undan keyin) sudraş; klaviatura muqobili — Ctrl+X bilan oliş, boşqa papkada Ctrl+V, Esc — bekor; holat yaşirin jonli hududda söz bilan. data-rename — F2 yoki ikki marta bosiş: joyida maydon, Enter saqlaydi, Esc bekor qiladi, böş nom qabul qilinmaydi. Hodisalar fx-tree-move va fx-tree-rename (bekor qilinadi)."
+    },
+    {
+      "name": "treeselect",
+      "title": "Daraxtli tanlov",
+      "status": "stable",
+      "description": "Çuqur ierarxiyadan bitta qiymat tanlaş: combobox maydoni + oçiladigan daraxt. Yozilsa daraxt filtrlanadi (mos tugunlar ota-onalari bilan oçiladi), ← → tugunni yopadi/oçadi. Fokus doim maydonda (aria-activedescendant). `data-leaf-only` — faqat barglar tanlanadi."
+    },
+    {
+      "name": "truncate",
+      "title": "Qisqartiriş",
+      "status": "stable",
+      "description": "Matn 1–4 qatordan keyin «…» bilan kesiladi. Kesilgan bölsa «Köproq» tugmasi çiqadi (aria-expanded); bir qatorli holatda töliq matn title'da. Fayl yöli uçun örtadan kesiş."
+    },
+    {
+      "name": "trust",
+      "title": "Işonç tamğalari",
+      "status": "stable",
+      "description": "Marketplace sotuvçisining işonç zinapoyasi: telefon tasdiqlangan, video tasdiq, soliq ma'lumoti, «Işonçli», «Birinçi qöl», «Tasdiqlangan dökon». Uç körinişi: odatiy (ikon + yozuv), ixçam data-variant=\"icon\" (faqat ikon, yozuv ekran öqiydiganga, izoh title'da) va izohli data-variant=\"detail\" (nima tekşirilgani bilan)."
+    },
+    {
+      "name": "type",
+      "title": "Tipografiya rollari",
+      "status": "stable",
+      "description": "Tipografiya rol şkalasi (4.1–4.5): display · headline · title · body · label, har biri lg/md/sm. Rol ölçam, qator balandligi (--fx-line-height-*), vazn va harf oraliğini (--fx-tracking-*) birga beradi — komponent alohida font-size tanlamaydi, rolni tanlaydi. Display va headline sarlavha şriftida (data-fx-font) va moslaşuv bilan; data-fluid=\"on\" — ekran eniga silliq moslaşuvçi ölçam (clamp: 20→24, 24→36, 30→48, 36→72 px). Katta display ölçamlari: display-lg 48, display-xl 60, display-2xl 72."
+    },
+    {
+      "name": "uiscale",
+      "title": "Interfeys ölçami",
+      "status": "beta",
+      "description": "Butun interfeysni 80 % dan 150 % gaça kattalaştiradi yoki kiçraytiradi: matn, oraliq, ikon va tugmalar birga, nisbatlar buzilmaydi. data-fx-scale ildizga (sahifa yoki bitta ilova) qöyiladi; boşqaruv — slayder va «Standart ölçam» tugmasi, tanlov qurilmada saqlanadi."
+    },
+    {
+      "name": "upload",
+      "title": "Rasm yuklaş",
+      "status": "stable",
+      "description": "Rasmlar galereyasi: 1–5 rasm (data-max), birinçisi «Muqova», tartib sudrab yoki ← → bilan, har birida öçiriş. Brauzerda siqiş — WebP (bölmasa JPEG), uzun tomoni ≤ 1600 px (data-px), ≤ 2 MB (data-mb). Yuklaşning özi loyihaniki: fx-upload-file hodisasida siqilgan Blob keladi, natija el.fxUpload.holat(id, {progress} | {xato} | {url}) bilan qaytadi. data-name — tayyor URL'lar yaşirin maydonda JSON röyxat bölib formaga ketadi. Tanlaş — içidagi fx-dropzone (sudrab taşlaş, Ctrl+V)."
+    },
+    {
+      "name": "upsell",
+      "title": "Upsell va qulflangan funksiya",
+      "status": "stable",
+      "description": "Pullik funksiyani körsatiş va tarifni yangilaşga çaqiriş (naqş): «Pro» belgisi (qulf + söz), banner, foyda röyxatli karta (popover içida ham) va qulflangan köriniş — ostida xiralaşgan namuna, ustida qulf va taklif. Narx sömda, aniq foyda bilan."
+    },
+    {
+      "name": "videodialog",
+      "title": "Video dialog",
+      "status": "stable",
+      "description": "Muqova rasm va öynatiş tugmasi (4.83): bosilganda video modal oynada (native dialog) oçiladi va özi boşlanadi, yopilganda töxtaydi. Video manbasi faqat oçilganda yuklanadi (iframe data-src yoki video preload=\"none\") — sahifa yengil qoladi. Esc, fon yoki «Yopiş» bilan yopiladi, fokus muqovaga qaytadi. Landing sahifasidagi «2 daqiqada tanişuv» videosi uçun."
+    },
+    {
+      "name": "videoplayer",
+      "title": "Video pleyer",
+      "status": "stable",
+      "description": "Brauzer videosi ustida öz boşqaruvi: katta ijro tugmasi, progress (suriş), vaqt, ovoz, taglavha (CC) va töliq ekran. Boşqaruv JS bilan yaratiladi — HTMLda faqat <video> (va <track>). Ijro paytida 2,5 soniyadan keyin yaşirinadi; pleyer fokusda bölganda Space/K, ← →, J L, ↑ ↓, M, C, F işlaydi."
+    },
+    {
+      "name": "views",
+      "title": "Saqlangan körinişlar",
+      "status": "stable",
+      "description": "Röyxat sahifasi tepasida tayyor filtrlar qatori: «Hammasi 248 · Muddati ötgan 12 · Mening 31» — bosilsa jadval şu körinişga ötadi. Tab emas (panel yöq, jadval bitta): tugmalar, tanlangani aria-pressed; sonlar alohida belgi. «+» — yangi köriniş saqlaş. Havola bölsa (köriniş manzilda saqlanadi) — tanlangani aria-current=\"page\"."
+    },
+    {
+      "name": "vt",
+      "title": "Sahifa ötişlari (View Transitions)",
+      "status": "stable",
+      "description": "View Transitions presetlari (4.28): <html data-fx-vt=\"fade|axis|slide\"> — sahifalararo (MPA) ötiş: fade — öçib-yoniş, axis — gorizontal öq böyiça qisqa siljiş (shared axis), slide — mobil stek kabi suriliş; tarix böyiça orqaga ötişda yönaliş teskari, RTL'da közgulanadi. Bir sahifa içida: fxTransition(() => yangilaş, { type: 'back' }). Umumiy element — container transform (4.29): röyxatdagi karta va tafsilot sahifasida bir xil data-vt-name — rasm va sarlavha «uçib» ötadi; bir sahifa içida fxMorph(karta, panel, oçiş). fx-vt-static — ötişda joyida turadigan header. Hammasi prefers-reduced-motion va data-fx-motion=\"none\"da öçadi; qöllanmasa sahifa oddiy almaşadi."
+    },
+    {
+      "name": "wall",
+      "title": "Suhbat devori",
+      "status": "beta",
+      "description": "Xabarlar ortidagi sokin fon va naqş: nuqta, daftar katagi, girih yoki loyihaning öz naqşi. Devor joyida turadi, içidagi xabarlar röyxati aylanadi; naqş rangi matn rangidan olinadi — kun va tunda özi moslaşadi. Devor ustida kiruvçi pufakça yuza rangiga ötadi."
+    },
+    {
+      "name": "watermark",
+      "title": "Suv belgisi",
+      "status": "stable",
+      "description": "Maxfiy hujjat, hisobot yoki demo ustida takrorlanuvçi xira yozuv (4.144, #49): kim körayotgani va qaçon — skrinşot tarqalsa manbasi bilinadi. Qatlam aria-hidden, siçqonçani ötkazadi (matnni belgilaş va bosiş işlaydi), bosmada ham çiqadi. Matnni foxui.js törga yoyadi; qatlam DevTools'da öçirilsa yoki yaşirilsa qayta qöyiladi. Ekran öquvçi uçun bitta körinmas izoh «Suv belgisi: …»."
+    },
+    {
+      "name": "widget",
+      "title": "Vidjet",
+      "status": "stable",
+      "description": "Dashboard idişi: taşqi qobiq ikkinçi darajali fonda — sarlavha, izoh, amallar (davr, menyu) va legenda (data-role — grafik seriya rollari: brand, ink, accent; sarlavhada legenda bölsa grafikning öz legendasi yaşiriladi); içida kötarilgan yuza — grafik, jadval, KPI qatori (.fx-widget__kpis) yoki röyxat; pastda izoh va havola. Ikki qavat sarlavhani mazmundan ajratadi — sahifada önlab vidjet tursa ham tartibli. Içki burçak taşqidan qobiq qalinligiça kiçik (konsentrik). data-flush — jadval yuza çetigaça; data-variant=\"plain\" — qobiqsiz; aria-busy — yuklaniş (heroui.pro Widget'dan ilhom, kalibr — FoxUI)."
+    },
+    {
+      "name": "wizard",
+      "title": "Köp bosqiçli forma",
+      "status": "stable",
+      "description": "Murakkab formani qadamlarga böladi: Qadamlar, joriy panel, Orqaga/Keyingi/Yuboriş. «Keyingi» joriy qadamni tekşiradi (xato bölsa töxtaydi, qadam «xato» belgisini oladi), qadam almaşganda fokus sarlavhaga ketadi. Oxirgi panel — javoblar xulosasi, har qatorda «Özgartiriş»."
+    },
+    {
+      "name": "yozuv",
+      "title": "Yozuv tanlovi",
+      "status": "stable",
+      "description": "Öquvçi uçun yozuv tanlovi (Qaror 22.10 #4): Yangi (davlat alifbosi: ş ç ö ğ) · Eski lotin · Кирилл. Sahifa yangi alifboda yoziladi; tanlov brauzerda saqlanadi va matn DOM'da brauzerning özida ögiriladi — server, baza va manzillarga tegilmaydi. code, pre, kbd, input, [translate=\"no\"] va [data-yozuv-skip] ögirilmaydi; eski lotindagi blok — data-yozuv-manba=\"eski\" («Yangi»da yangi alifboga ötadi). Ögiriş yadrosi — foxui/yozuv (serverda ham işlatiladi). fx-segment ustiga qurilgan; ixçam variant data-variant=\"short\"."
+    }
+  ]
+}

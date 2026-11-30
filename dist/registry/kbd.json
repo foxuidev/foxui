@@ -1,0 +1,93 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "kbd",
+  "type": "registry:style",
+  "title": "Tugma belgisi (kbd)",
+  "description": "Klaviatura tugmasi yoki birikmasi: çiziqsiz kulrang plitka, matn şriftida. Kengaytma: .fx-kbd-combo (kombinatsiya, ixtiyoriy .fx-kbd-combo__sep “+”), data-size=sm.",
+  "files": [
+    {
+      "path": "foxui/kbd.css",
+      "type": "registry:file",
+      "target": "foxui/kbd.css",
+      "content": "@layer fx.components {\n  \n  .fx-kbd { display: inline-grid; place-items: center; box-sizing: border-box; min-inline-size: calc(var(--fx-space-5) + var(--fx-space-1) / 2); block-size: calc(var(--fx-space-5) + var(--fx-space-1) / 2); padding: 0 calc(var(--fx-space-1) * 1.5); border: 0; border-radius: var(--fx-radius-badge); background: var(--fx-bg-muted); color: var(--fx-text-secondary); font-family: inherit; font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-medium); line-height: 1; letter-spacing: 0; white-space: nowrap; vertical-align: middle; }\n  \n  .fx-kbd-combo { display: inline-flex; align-items: center; gap: calc(var(--fx-space-1) / 2); }\n  .fx-kbd-combo__sep { color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); }\n  .fx-kbd[data-size=\"sm\"] { min-inline-size: var(--fx-size-icon-sm); block-size: var(--fx-size-icon-sm); padding-inline: var(--fx-space-1); font-size: calc(var(--fx-font-size-xs) * 0.85); }\n  @media (forced-colors: active) { .fx-kbd { border: var(--fx-border-width-default) solid ButtonText; } }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<p>Qidiriş: <kbd class=\"fx-kbd\">Ctrl</kbd> + <kbd class=\"fx-kbd\">K</kbd>, menyuni yiğiş: <kbd class=\"fx-kbd\">⌘</kbd> <kbd class=\"fx-kbd\">B</kbd></p>\n<span class=\"fx-kbd-combo\"><kbd class=\"fx-kbd\">Ctrl</kbd><span class=\"fx-kbd-combo__sep\" aria-hidden=\"true\">+</span><kbd class=\"fx-kbd\">K</kbd></span>",
+    "dont": [
+      "Kbd'ni bosiladigan tugma qilmang."
+    ],
+    "a11y": "<kbd> elementi.",
+    "qisqa": "Yöriqnoma yoki menyuda klaviaturaning qaysi tugmalarini bosiş kerakligini körsatadi.",
+    "category": "display",
+    "layer": "primitive",
+    "implementation": "css-native",
+    "whenToUse": [
+      "Tugmalar birikmasini matnda körsatiş."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Kod parçasi",
+        "use": "code"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-kbd",
+        "required": true
+      },
+      {
+        "part": "combo",
+        "selector": ".fx-kbd-combo"
+      },
+      {
+        "part": "sep",
+        "selector": ".fx-kbd-combo__sep"
+      }
+    ],
+    "options": {
+      "size": {
+        "attr": "data-size",
+        "default": null,
+        "values": [
+          {
+            "value": "sm"
+          }
+        ]
+      }
+    },
+    "states": [],
+    "accessibility": {
+      "keyboard": []
+    },
+    "tokens": [
+      "--fx-bg-muted",
+      "--fx-border-width-default",
+      "--fx-font-size-xs",
+      "--fx-font-weight-medium",
+      "--fx-radius-badge",
+      "--fx-size-icon-sm",
+      "--fx-space-1",
+      "--fx-space-5",
+      "--fx-text-secondary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.14.0",
+    "updated": "0.14.0",
+    "changes": [
+      {
+        "version": "0.14.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Tugma belgisi — Ctrl + K kabi birikmalar"
+          }
+        ]
+      }
+    ]
+  }
+}

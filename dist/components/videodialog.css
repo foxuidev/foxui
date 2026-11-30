@@ -1,0 +1,65 @@
+@layer fx.components {
+  
+  .fx-videodialog { display: block; min-inline-size: 0; }
+  .fx-videodialog__cover {
+    position: relative;
+    display: grid;
+    inline-size: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    border: var(--fx-border-width-default) solid var(--fx-border-color-surface);
+    border-radius: var(--fx-radius-surface);
+    background: var(--fx-bg-muted);
+    color: var(--fx-text-on-brand);
+    cursor: pointer;
+    box-shadow: var(--fx-shadow-md);
+  }
+  .fx-videodialog__cover > img { grid-area: 1 / 1; display: block; inline-size: 100%; block-size: auto; aspect-ratio: 16 / 9; object-fit: cover; transition: scale var(--fx-motion-slow) var(--fx-ease-standard), filter var(--fx-motion-base) var(--fx-ease-standard); }
+  .fx-videodialog__cover:hover > img { scale: 1.03; filter: brightness(0.92); }
+  .fx-videodialog__cover:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); }
+  .fx-videodialog__play {
+    grid-area: 1 / 1;
+    place-self: center;
+    display: grid;
+    place-items: center;
+    inline-size: calc(var(--fx-control-h-lg) * 1.75);
+    aspect-ratio: 1;
+    border-radius: var(--fx-radius-circle);
+    background: color-mix(in oklab, var(--fx-bg-brand-solid) 88%, transparent);
+    box-shadow: var(--fx-shadow-lg);
+    transition: scale var(--fx-motion-base) var(--fx-ease-spring);
+  }
+  .fx-videodialog__play::before { content: ""; position: absolute; inset: calc(var(--fx-space-2) * -1); border-radius: inherit; background: color-mix(in oklab, var(--fx-bg-brand-solid) 25%, transparent); z-index: -1; }
+  .fx-videodialog__play { position: relative; isolation: isolate; }
+  .fx-videodialog__play > svg { inline-size: var(--fx-size-icon-lg); block-size: var(--fx-size-icon-lg); margin-inline-start: calc(var(--fx-space-1) / 2); fill: currentColor; }
+  .fx-videodialog__cover:hover .fx-videodialog__play { scale: 1.08; }
+  .fx-videodialog__cover:active .fx-videodialog__play { scale: var(--fx-motion-press); }
+  .fx-videodialog__caption { grid-area: 1 / 1; align-self: end; justify-self: start; margin: var(--fx-space-3); padding: var(--fx-space-1) var(--fx-space-3); border-radius: var(--fx-radius-pill); background: color-mix(in oklab, var(--fx-bg-surface) 88%, transparent); color: var(--fx-text-primary); font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-medium); font-variant-numeric: tabular-nums; }
+  .fx-videodialog__dialog {
+    inline-size: min(100vw - var(--fx-space-8), calc(var(--fx-space-12) * 20));
+    max-inline-size: none;
+    margin: auto;
+    padding: 0;
+    overflow: visible;
+    border: 0;
+    border-radius: var(--fx-radius-overlay);
+    background: transparent;
+    opacity: 0;
+    scale: var(--fx-motion-scale-enter);
+    transition: opacity var(--fx-motion-exit-base) var(--fx-ease-exit), scale var(--fx-motion-exit-base) var(--fx-ease-exit), display var(--fx-motion-exit-base) allow-discrete, overlay var(--fx-motion-exit-base) allow-discrete;
+  }
+  .fx-videodialog__dialog[open] { opacity: 1; scale: 1; transition-duration: var(--fx-motion-slow); transition-timing-function: var(--fx-ease-enter); }
+  @starting-style { .fx-videodialog__dialog[open] { opacity: 0; scale: var(--fx-motion-scale-enter); } }
+  .fx-videodialog__dialog::backdrop { background: color-mix(in oklab, var(--fx-color-black) 78%, transparent); backdrop-filter: blur(var(--fx-space-1)); }
+  .fx-videodialog__frame { position: relative; overflow: hidden; aspect-ratio: 16 / 9; border-radius: var(--fx-radius-overlay); background: var(--fx-color-black); }
+  .fx-videodialog__frame > :is(iframe, video) { display: block; inline-size: 100%; block-size: 100%; border: 0; }
+  .fx-videodialog__close { position: absolute; inset-block-end: calc(100% + var(--fx-space-2)); inset-inline-end: 0; margin: 0; }
+  .fx-videodialog__close > button { display: inline-flex; align-items: center; gap: var(--fx-space-2); min-block-size: var(--fx-size-min-target); padding: 0 var(--fx-space-3); border: 0; border-radius: var(--fx-radius-pill); background: color-mix(in oklab, var(--fx-color-white) 16%, transparent); color: var(--fx-color-white); font: inherit; font-size: var(--fx-font-size-sm); cursor: pointer; }
+  .fx-videodialog__close > button:hover { background: color-mix(in oklab, var(--fx-color-white) 26%, transparent); }
+  .fx-videodialog__close > button:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-color-white); }
+  .fx-videodialog__close svg { inline-size: var(--fx-size-icon-sm); block-size: var(--fx-size-icon-sm); fill: currentColor; }
+  .fx-videodialog[data-ratio="9/16"] :is(.fx-videodialog__cover > img, .fx-videodialog__frame) { aspect-ratio: 9 / 16; }
+  .fx-videodialog[data-ratio="9/16"] .fx-videodialog__dialog { inline-size: min(100vw - var(--fx-space-8), calc((100dvh - var(--fx-space-12) * 2) * 9 / 16)); }
+  @media (forced-colors: active) { .fx-videodialog__play { border: var(--fx-border-width-focus) solid ButtonText; } }
+}

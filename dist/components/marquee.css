@@ -1,0 +1,59 @@
+@layer fx.components {
+  
+  .fx-marquee {
+    --_gap: var(--fx-space-8);
+    --_dur: calc(var(--fx-duration-pulse) * 20);
+    --_fade: calc(var(--fx-space-12) * 1.5);
+    position: relative;
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+    mask: linear-gradient(to right, transparent, black var(--_fade), black calc(100% - var(--_fade)), transparent);
+  }
+  .fx-marquee::-webkit-scrollbar { display: none; }
+  .fx-marquee__track {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: var(--_gap);
+    min-inline-size: max-content;
+    margin: 0;
+    padding: 0 var(--_gap) 0 0;
+    list-style: none;
+  }
+  .fx-marquee__track > * { flex: none; }
+  .fx-marquee[data-fx-ready~="marquee"] { overflow: hidden; }
+  .fx-marquee[data-fx-ready~="marquee"] .fx-marquee__track { animation: fx-marquee-x var(--_dur) linear infinite; }
+  .fx-marquee[data-direction="reverse"] .fx-marquee__track { animation-direction: reverse; }
+  .fx-marquee:is(:hover, :focus-within, [data-paused], [data-stopped]) .fx-marquee__track { animation-play-state: paused; }
+  .fx-marquee[data-pause="none"]:not([data-paused], [data-stopped]) .fx-marquee__track { animation-play-state: running; }
+  .fx-marquee[data-gap="sm"] { --_gap: var(--fx-space-4); }
+  .fx-marquee[data-gap="lg"] { --_gap: var(--fx-space-12); }
+  @keyframes fx-marquee-x { to { translate: -100% 0; } }
+  
+  .fx-marquee[data-orientation="vertical"] {
+    --fx-marquee-height: calc(var(--fx-space-12) * 10);
+    flex-direction: column;
+    block-size: var(--fx-marquee-height);
+    overflow: hidden auto;
+    mask: linear-gradient(to bottom, transparent, black var(--_fade), black calc(100% - var(--_fade)), transparent);
+  }
+  .fx-marquee[data-orientation="vertical"] .fx-marquee__track { flex-direction: column; align-items: stretch; min-inline-size: 0; padding: 0 0 var(--_gap); }
+  .fx-marquee[data-orientation="vertical"][data-fx-ready~="marquee"] .fx-marquee__track { animation-name: fx-marquee-y; }
+  @keyframes fx-marquee-y { to { translate: 0 -100%; } }
+  
+  .fx-marquee:dir(rtl) .fx-marquee__track { animation-direction: reverse; }
+  .fx-marquee[data-direction="reverse"]:dir(rtl) .fx-marquee__track { animation-direction: normal; }
+  
+  .fx-marquee__toggle[aria-pressed="true"] { color: var(--fx-text-primary); }
+  
+  [data-fx-motion="none"] .fx-marquee .fx-marquee__track[data-clone] { display: none; }
+  [data-fx-motion="none"] .fx-marquee[data-fx-ready~="marquee"] { overflow-x: auto; }
+  [data-fx-motion="none"] .fx-marquee[data-fx-ready] .fx-marquee__track { animation: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .fx-marquee[data-fx-ready~="marquee"] { overflow-x: auto; }
+    .fx-marquee[data-orientation="vertical"][data-fx-ready~="marquee"] { overflow-y: auto; }
+    .fx-marquee[data-fx-ready] .fx-marquee__track { animation: none; }
+    .fx-marquee .fx-marquee__track[data-clone], .fx-marquee__toggle { display: none; }
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "rings",
+  "type": "registry:style",
+  "title": "Konsentrik halqalar",
+  "description": "2–3 maqsadning bajarilişi bitta içma-iç halqada (4.116) — Apple Activity halqalari kabi: menejerning kunlik rejasi, öquvçining haftalik maqsadi. Har halqa — bitta körsatkiç (style=\"--fx-rings-value: 72%\"), taşqisi birinçi; raqam, maqsad va foiz legendada doim matn bilan. Ranglar grafik rollaridan (brand · ink · accent). Faqat CSS, JS yöq. WDS qoidasi: bitta foiz uçun halqa emas, çiziqli ölçagiç — halqa faqat bir neçta maqsadni bir qaraşda körsatiş uçun.",
+  "files": [
+    {
+      "path": "foxui/rings.css",
+      "type": "registry:file",
+      "target": "foxui/rings.css",
+      "content": "@layer fx.components {\n  \n  @property --fx-rings-value { syntax: \"<percentage>\"; inherits: false; initial-value: 0%; }\n  .fx-rings { display: flex; flex-wrap: wrap; align-items: center; gap: var(--fx-space-4) var(--fx-space-6); margin: 0; }\n  .fx-rings__plot { --_d: calc(var(--fx-space-12) * 3.5); --_t: calc(var(--_d) / 11); --_g: calc(var(--_t) / 3.5); position: relative; display: grid; flex: none; inline-size: var(--_d); aspect-ratio: 1; }\n  .fx-rings__ring {\n    --fx-rings-value: 0%;\n    --_c: var(--fx-viz-brand);\n    --_k: 0;\n    grid-area: 1 / 1;\n    margin: calc(var(--_k) * (var(--_t) + var(--_g)));\n    border-radius: var(--fx-radius-circle);\n    background: conic-gradient(var(--_c) clamp(0%, var(--fx-rings-value), 100%), color-mix(in oklab, var(--_c) 16%, transparent) 0);\n    mask: radial-gradient(farthest-side, transparent calc(100% - var(--_t) - 0.5px), black calc(100% - var(--_t)));\n    transition: --fx-rings-value var(--fx-motion-slower) var(--fx-ease-emphasized);\n  }\n  .fx-rings__ring:nth-child(2) { --_k: 1; }\n  .fx-rings__ring:nth-child(3) { --_k: 2; }\n  .fx-rings__ring:nth-child(4) { --_k: 3; }\n  .fx-rings__ring[data-role=\"ink\"] { --_c: var(--fx-viz-ink); }\n  .fx-rings__ring[data-role=\"accent\"] { --_c: var(--fx-viz-accent); }\n  .fx-rings__ring[data-role=\"risk\"] { --_c: var(--fx-viz-risk); }\n  .fx-rings__ring[data-role=\"context\"] { --_c: var(--fx-viz-context); }\n  .fx-rings__center { grid-area: 1 / 1; place-self: center; display: grid; justify-items: center; font-size: var(--fx-font-size-lg); font-weight: var(--fx-font-weight-semibold); font-variant-numeric: tabular-nums; line-height: 1.1; }\n  .fx-rings__center small { color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-regular); }\n  .fx-rings__legend { display: grid; gap: var(--fx-space-3); min-inline-size: 0; margin: 0; padding: 0; list-style: none; font-size: var(--fx-font-size-sm); }\n  .fx-rings__legend li { --_c: var(--fx-viz-brand); display: grid; grid-template-columns: auto 1fr; column-gap: var(--fx-space-2); align-items: baseline; }\n  .fx-rings__legend li::before { content: \"\"; grid-row: span 2; align-self: center; inline-size: var(--fx-space-3); aspect-ratio: 1; border: calc(var(--fx-space-1) * 0.75) solid var(--_c); border-radius: var(--fx-radius-circle); }\n  .fx-rings__legend li[data-role=\"ink\"] { --_c: var(--fx-viz-ink); }\n  .fx-rings__legend li[data-role=\"accent\"] { --_c: var(--fx-viz-accent); }\n  .fx-rings__legend li[data-role=\"risk\"] { --_c: var(--fx-viz-risk); }\n  .fx-rings__legend li[data-role=\"context\"] { --_c: var(--fx-viz-context); }\n  .fx-rings__name { color: var(--fx-text-secondary); font-size: var(--fx-font-size-xs); }\n  .fx-rings__value { font-weight: var(--fx-font-weight-semibold); font-variant-numeric: tabular-nums; white-space: nowrap; }\n  .fx-rings__value small { color: var(--fx-text-tertiary); font-weight: var(--fx-font-weight-regular); }\n  .fx-rings[data-size=\"sm\"] .fx-rings__plot { --_d: calc(var(--fx-space-12) * 2); --_t: calc(var(--_d) / 9); }\n  .fx-rings[data-size=\"sm\"] .fx-rings__center { font-size: var(--fx-font-size-xs); }\n  .fx-rings[data-size=\"sm\"] .fx-rings__center small { display: none; }\n  .fx-rings[data-size=\"lg\"] .fx-rings__plot { --_d: calc(var(--fx-space-12) * 5); }\n  .fx-rings[data-layout=\"stack\"] { flex-direction: column; align-items: center; }\n  @media (forced-colors: active) { .fx-rings__ring { background: conic-gradient(Highlight clamp(0%, var(--fx-rings-value), 100%), GrayText 0); forced-color-adjust: none; } }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<figure class=\"fx-rings\" role=\"group\" aria-label=\"Bugungi reja: Aziz Karimov\">\n  <div class=\"fx-rings__plot\" aria-hidden=\"true\">\n    <span class=\"fx-rings__ring\" data-role=\"brand\" style=\"--fx-rings-value: 72%\"></span>\n    <span class=\"fx-rings__ring\" data-role=\"ink\" style=\"--fx-rings-value: 88%\"></span>\n    <span class=\"fx-rings__ring\" data-role=\"accent\" style=\"--fx-rings-value: 60%\"></span>\n    <span class=\"fx-rings__center\">73 %<small>örtaça</small></span>\n  </div>\n  <ul class=\"fx-rings__legend\">\n    <li data-role=\"brand\"><span class=\"fx-rings__name\">Qönğiroqlar</span><span class=\"fx-rings__value\">36 <small>/ 50 ta · 72 %</small></span></li>\n    <li data-role=\"ink\"><span class=\"fx-rings__name\">Uçraşuvlar</span><span class=\"fx-rings__value\">7 <small>/ 8 ta · 88 %</small></span></li>\n    <li data-role=\"accent\"><span class=\"fx-rings__name\">Yopilgan bitimlar</span><span class=\"fx-rings__value\">3 <small>/ 5 ta · 60 %</small></span></li>\n  </ul>\n</figure>\n<figure style=\"margin-block-start:var(--fx-space-6)\" class=\"fx-rings\" data-size=\"sm\" role=\"group\" aria-label=\"Haftalik maqsad: 9-«A» sinf\">\n  <div class=\"fx-rings__plot\" aria-hidden=\"true\">\n    <span class=\"fx-rings__ring\" data-role=\"brand\" style=\"--fx-rings-value: 90%\"></span>\n    <span class=\"fx-rings__ring\" data-role=\"ink\" style=\"--fx-rings-value: 68%\"></span>\n    <span class=\"fx-rings__center\">79 %<small>örtaça</small></span>\n  </div>\n  <ul class=\"fx-rings__legend\">\n    <li data-role=\"brand\"><span class=\"fx-rings__name\">Darslar</span><span class=\"fx-rings__value\">18 <small>/ 20 soat · 90 %</small></span></li>\n    <li data-role=\"ink\"><span class=\"fx-rings__name\">Uy vazifalari</span><span class=\"fx-rings__value\">41 <small>/ 60 ta · 68 %</small></span></li>\n  </ul>\n</figure>",
+    "dont": [
+      "Bitta foiz uçun işlatmang — çiziqli ölçagiç (fx-progress, fx-chart gauge) aniqroq.",
+      "3 tadan köp halqa qöymang — içkilari juda kiçrayadi.",
+      "Legendani olib taşlamang: raqam va nom faqat rangdan bilinmaydi.",
+      "Aksent rolini içki ingiçka halqaga emas, taşqi yoki örtadagisiga bering."
+    ],
+    "a11y": "figure role=\"group\" + aria-label; halqalar aria-hidden — ma'lumot legendada matn (nom, qiymat / maqsad, foiz). Rang yolğiz emas. forced-colors'da tizim ranglari.",
+    "qisqa": "Bir neçta maqsadning qança qismi bajarilganini içma-iç halqalarda körsatadi.",
+    "category": "data",
+    "layer": "molecule",
+    "implementation": "css",
+    "whenToUse": [
+      "Kunlik yoki haftalik 2–3 maqsad: qönğiroq, uçraşuv, bitim.",
+      "Profil yoki dashboard kartasida «bugungi faollik»."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Bitta jarayonning foizi (yuklaş, töldiriş)",
+        "use": "progress"
+      },
+      {
+        "text": "Bir neçta körsatkiçni maqsad bilan soliştiriş",
+        "use": "chart"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-rings",
+        "required": true
+      },
+      {
+        "part": "plot",
+        "selector": ".fx-rings__plot",
+        "required": true
+      },
+      {
+        "part": "ring",
+        "selector": ".fx-rings__ring",
+        "required": true
+      },
+      {
+        "part": "center",
+        "selector": ".fx-rings__center"
+      },
+      {
+        "part": "legend",
+        "selector": ".fx-rings__legend",
+        "required": true
+      },
+      {
+        "part": "name",
+        "selector": ".fx-rings__name"
+      },
+      {
+        "part": "value",
+        "selector": ".fx-rings__value"
+      }
+    ],
+    "options": {
+      "role": {
+        "attr": "data-role",
+        "default": "brand",
+        "values": [
+          {
+            "value": "ink"
+          },
+          {
+            "value": "accent"
+          },
+          {
+            "value": "risk"
+          },
+          {
+            "value": "context"
+          }
+        ]
+      },
+      "size": {
+        "attr": "data-size",
+        "default": "md",
+        "values": [
+          {
+            "value": "sm"
+          },
+          {
+            "value": "lg"
+          }
+        ]
+      },
+      "layout": {
+        "attr": "data-layout",
+        "default": "row",
+        "values": [
+          {
+            "value": "stack",
+            "note": "legenda ostida"
+          }
+        ]
+      }
+    },
+    "states": [],
+    "cssProperties": [
+      {
+        "name": "--fx-rings-value",
+        "type": "<percentage>",
+        "note": "halqa tölişi (0–100 %), har .fx-rings__ring elementida"
+      }
+    ],
+    "accessibility": {
+      "role": "group",
+      "keyboard": []
+    },
+    "tokens": [
+      "--fx-ease-emphasized",
+      "--fx-font-size-lg",
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-font-weight-regular",
+      "--fx-font-weight-semibold",
+      "--fx-motion-slower",
+      "--fx-radius-circle",
+      "--fx-space-1",
+      "--fx-space-12",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-space-6",
+      "--fx-text-secondary",
+      "--fx-text-tertiary",
+      "--fx-viz-accent",
+      "--fx-viz-brand",
+      "--fx-viz-context",
+      "--fx-viz-ink",
+      "--fx-viz-risk"
+    ],
+    "since": "0.29.0",
+    "updated": "0.29.0",
+    "changes": [
+      {
+        "version": "0.29.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "new",
+            "text": "Konsentrik halqalar — 2–3 maqsadning bajarilişi bitta içma-iç halqada, raqamlar legendada matn bilan; faqat CSS."
+          }
+        ]
+      }
+    ]
+  }
+}

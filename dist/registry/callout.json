@@ -1,0 +1,115 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "callout",
+  "type": "registry:style",
+  "title": "Callout",
+  "description": "Hujjat içidagi eslatma: alert'dan yengilroq — yengil tus, çap çiziq, sarlavha sözi + şakl. Turlar: note, tip, important, warning, caution.",
+  "files": [
+    {
+      "path": "foxui/callout.css",
+      "type": "registry:file",
+      "target": "foxui/callout.css",
+      "content": "@layer fx.components {\n  \n  .fx-callout {\n    --_c: var(--fx-text-secondary);\n    margin-block: var(--fx-space-4);\n    padding: var(--fx-space-3) var(--fx-space-4);\n    border-inline-start: calc(var(--fx-border-width-focus) * 2) solid var(--_c);\n    border-start-end-radius: var(--fx-radius-control);\n    border-end-end-radius: var(--fx-radius-control);\n    background: color-mix(in oklab, var(--_c) 8%, transparent);\n    color: var(--fx-text-primary);\n    font-size: var(--fx-font-size-sm);\n    line-height: 1.6;\n  }\n  .fx-callout[data-tone=\"tip\"] { --_c: var(--fx-fg-success); }\n  .fx-callout[data-tone=\"important\"] { --_c: var(--fx-text-brand); }\n  .fx-callout[data-tone=\"warning\"] { --_c: var(--fx-fg-warning); }\n  .fx-callout[data-tone=\"caution\"] { --_c: var(--fx-fg-error); }\n  .fx-callout__title { display: flex; align-items: center; gap: var(--fx-space-2); margin: 0 0 var(--fx-space-1); font-weight: var(--fx-font-weight-semibold); }\n  .fx-callout__title::before { content: \"\"; flex: none; inline-size: var(--fx-size-status-dot-sm); block-size: var(--fx-size-status-dot-sm); border-radius: var(--fx-radius-badge); background: var(--_c); }\n  .fx-callout[data-tone=\"tip\"] .fx-callout__title::before { border-radius: var(--fx-radius-circle); }\n  .fx-callout[data-tone=\"important\"] .fx-callout__title::before { rotate: 45deg; scale: 0.85; border-radius: 0; }\n  .fx-callout[data-tone=\"warning\"] .fx-callout__title::before { clip-path: polygon(50% 0, 100% 100%, 0 100%); border-radius: 0; }\n  .fx-callout[data-tone=\"caution\"] .fx-callout__title::before { clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%); border-radius: 0; }\n  .fx-callout__body > :first-child { margin-block-start: 0; }\n  .fx-callout__body > :last-child { margin-block-end: 0; }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<aside class=\"fx-callout\" data-tone=\"tip\">\n  <p class=\"fx-callout__title\">Maslahat</p>\n  <div class=\"fx-callout__body\"><p>Mavzuni <code>data-fx-theme</code> bilan almaştiring — komponentlar özgarmaydi.</p></div>\n</aside>\n<aside class=\"fx-callout\" data-tone=\"caution\">\n  <p class=\"fx-callout__title\">Ehtiyot böling</p>\n  <div class=\"fx-callout__body\"><p>Bu buyruq mijoz bazasini tozalaydi.</p></div>\n</aside>",
+    "dont": [
+      "Bir ekranda uçtadan ortiq callout qöymang — e'tibor yöqoladi.",
+      "Sarlavhasiz tonni faqat rangga tayantirmang — sarlavha sözi yoki matn holatni aytsin.",
+      "Vaqtinçalik yoki yopiladigan xabar uçun callout emas."
+    ],
+    "a11y": "Statik, roli yöq. Holat sarlavha sözi bilan aytiladi, şakl dekorativ. Muhim xatar bölsa sarlavhada söz yozing («Ehtiyot böling»).",
+    "qisqa": "Hujjat içidagi eslatma, maslahat yoki muhim ogohlantirişni asosiy matndan ajratadi.",
+    "category": "display",
+    "layer": "molecule",
+    "implementation": "css",
+    "whenToUse": [
+      "Hujjat/maqola içida eslatma, maslahat, ogohlantiriş."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Sahifa holati haqida muhim xabar",
+        "use": "alert"
+      },
+      {
+        "text": "Sayt böylab e'lon",
+        "use": "banner"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-callout",
+        "required": true
+      },
+      {
+        "part": "title",
+        "selector": ".fx-callout__title"
+      },
+      {
+        "part": "body",
+        "selector": ".fx-callout__body"
+      }
+    ],
+    "options": {
+      "tone": {
+        "attr": "data-tone",
+        "default": "note",
+        "values": [
+          {
+            "value": "tip"
+          },
+          {
+            "value": "important"
+          },
+          {
+            "value": "warning"
+          },
+          {
+            "value": "caution"
+          }
+        ]
+      }
+    },
+    "states": [],
+    "accessibility": {
+      "keyboard": []
+    },
+    "tokens": [
+      "--fx-border-width-focus",
+      "--fx-fg-error",
+      "--fx-fg-success",
+      "--fx-fg-warning",
+      "--fx-font-size-sm",
+      "--fx-font-weight-semibold",
+      "--fx-radius-badge",
+      "--fx-radius-circle",
+      "--fx-radius-control",
+      "--fx-size-status-dot-sm",
+      "--fx-space-1",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-text-brand",
+      "--fx-text-primary",
+      "--fx-text-secondary"
+    ],
+    "since": "0.22.0",
+    "updated": "0.22.0",
+    "changes": [
+      {
+        "version": "0.22.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Callout — hujjat içidagi eslatma: note, tip, important, warning, caution"
+          }
+        ]
+      }
+    ]
+  }
+}

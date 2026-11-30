@@ -1,0 +1,194 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "checklist",
+  "type": "registry:style",
+  "title": "Boşlaş röyxati",
+  "description": "Yangi foydalanuvçi uçun onboarding kartasi: jarayon çiziği va «2 / 5», qadamlar röyxati. Joriy qadam kengayib, izoh va amal tugmasini körsatadi; belgi bosilsa qadam bajariladi. Hammasi tugasa tabrik matni çiqadi; röyxatni yopiş eslab qolinadi.",
+  "files": [
+    {
+      "path": "foxui/checklist.css",
+      "type": "registry:file",
+      "target": "foxui/checklist.css",
+      "content": "@layer fx.components {\n  \n  .fx-checklist { display: grid; border: var(--fx-border-width-default) solid var(--fx-border-color-surface); border-radius: var(--fx-radius-surface); background: var(--fx-bg-surface); overflow: hidden; }\n  .fx-checklist[hidden] { display: none; }\n  .fx-checklist__head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--fx-space-1) var(--fx-space-3); align-items: center; padding: var(--fx-space-4) var(--fx-space-5) var(--fx-space-3); }\n  .fx-checklist__title { margin: 0; font-size: var(--fx-font-size-md); font-weight: var(--fx-font-weight-semibold); }\n  .fx-checklist__sub { grid-column: 1; margin: 0; font-size: var(--fx-font-size-sm); color: var(--fx-text-secondary); }\n  .fx-checklist__dismiss { grid-column: 2; grid-row: 1 / span 2; }\n  .fx-checklist__bar { grid-column: 1 / -1; display: flex; align-items: center; gap: var(--fx-space-3); }\n  .fx-checklist__track { --_val: 0; flex: 1; block-size: var(--fx-space-1); border-radius: var(--fx-radius-circle); background: var(--fx-bg-muted); overflow: hidden; }\n  .fx-checklist__track::before { content: \"\"; display: block; inline-size: calc(var(--_val) * 1%); block-size: 100%; border-radius: inherit; background: var(--fx-bg-brand-solid); transition: inline-size var(--fx-motion-slow) var(--fx-ease-standard); }\n  .fx-checklist__count { color: var(--fx-text-secondary); font-size: var(--fx-font-size-xs); font-variant-numeric: tabular-nums; }\n  .fx-checklist__list { margin: 0; padding: 0; list-style: none; border-block-start: var(--fx-border-width-default) solid var(--fx-border-color-default); }\n  .fx-checklist__item { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--fx-space-1) var(--fx-space-3); padding: var(--fx-space-3) var(--fx-space-5); }\n  .fx-checklist__item + .fx-checklist__item { border-block-start: var(--fx-border-width-default) solid var(--fx-border-color-default); }\n  .fx-checklist__box { grid-row: 1; inline-size: var(--fx-size-icon-md); block-size: var(--fx-size-icon-md); box-sizing: border-box; padding: 0; border: var(--fx-border-width-default) solid var(--fx-border-color-strong); border-radius: var(--fx-radius-circle); background: transparent; color: var(--fx-text-on-brand); cursor: pointer; display: grid; place-items: center; transition: background-color var(--fx-motion-fast) var(--fx-ease-standard), border-color var(--fx-motion-fast) var(--fx-ease-standard); }\n  .fx-checklist__box:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); }\n  .fx-checklist__box::after { content: \"\"; inline-size: var(--fx-size-icon-sm); block-size: var(--fx-size-icon-sm); background: currentColor; mask: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5 6.5 11.5 12.5 4.5' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E\") center / contain no-repeat; opacity: 0; scale: 0.6; transition: opacity var(--fx-motion-fast) var(--fx-ease-standard), scale var(--fx-motion-base) var(--fx-ease-spring); }\n  .fx-checklist__box[aria-checked=\"true\"] { background: var(--fx-bg-brand-solid); border-color: transparent; }\n  .fx-checklist__box[aria-checked=\"true\"]::after { opacity: 1; scale: 1; }\n  .fx-checklist__name { grid-row: 1; align-self: center; font-size: var(--fx-font-size-sm); font-weight: var(--fx-font-weight-medium); color: var(--fx-text-primary); }\n  .fx-checklist__item[data-state=\"done\"] .fx-checklist__name { color: var(--fx-text-tertiary); text-decoration: line-through; }\n  .fx-checklist__more { grid-column: 2; display: none; gap: var(--fx-space-3); justify-items: start; }\n  .fx-checklist__item[data-state=\"current\"] .fx-checklist__more { display: grid; }\n  .fx-checklist__text { margin: 0; font-size: var(--fx-font-size-sm); color: var(--fx-text-secondary); }\n  .fx-checklist__item[data-state=\"current\"] { background: var(--fx-bg-subtle); }\n  .fx-checklist__done { display: none; padding: var(--fx-space-5); text-align: center; color: var(--fx-text-secondary); font-size: var(--fx-font-size-sm); border-block-start: var(--fx-border-width-default) solid var(--fx-border-color-default); }\n  .fx-checklist[data-complete] .fx-checklist__done { display: block; }\n  \n  .fx-checklist__box { position: relative; }\n  .fx-checklist__box::before { content: \"\"; position: absolute; inset: calc(var(--fx-space-1) * -1); }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<section class=\"fx-checklist\" data-fx-checklist data-fx-checklist-key=\"boshlash\" aria-labelledby=\"cl-t\">\n  <div class=\"fx-checklist__head\">\n    <h2 class=\"fx-checklist__title\" id=\"cl-t\">Boşlaş</h2>\n    <button class=\"fx-btn fx-checklist__dismiss\" data-variant=\"ghost\" data-size=\"sm\" data-shape=\"icon\" data-checklist=\"dismiss\" aria-label=\"Röyxatni yopiş\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M4 4l8 8M12 4l-8 8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></button>\n    <p class=\"fx-checklist__sub\">Beşta qadamda iş muhitini sozlang.</p>\n    <div class=\"fx-checklist__bar\"><div class=\"fx-checklist__track\" role=\"progressbar\" aria-label=\"Boşlaş jarayoni\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"0\"></div><span class=\"fx-checklist__count\" aria-live=\"polite\"></span></div>\n  </div>\n  <ol class=\"fx-checklist__list\">\n    <li class=\"fx-checklist__item\" data-state=\"done\" data-id=\"profil\"><button type=\"button\" class=\"fx-checklist__box\" role=\"checkbox\" aria-checked=\"true\" aria-label=\"Profilni töldiring\"></button><span class=\"fx-checklist__name\">Profilni töldiring</span><div class=\"fx-checklist__more\"><p class=\"fx-checklist__text\">Ism va rasm qöying.</p><button class=\"fx-btn\" data-size=\"sm\" data-variant=\"primary\" data-checklist=\"done\">Profilga ötiş</button></div></li>\n    <li class=\"fx-checklist__item\" data-state=\"todo\" data-id=\"jamoa\"><button type=\"button\" class=\"fx-checklist__box\" role=\"checkbox\" aria-checked=\"false\" aria-label=\"Jamoadoşlarni taklif qiling\"></button><span class=\"fx-checklist__name\">Jamoadoşlarni taklif qiling</span><div class=\"fx-checklist__more\"><p class=\"fx-checklist__text\">Kamida bitta hamkasbingizni email orqali taklif qiling.</p><button class=\"fx-btn\" data-size=\"sm\" data-variant=\"primary\" data-checklist=\"done\">Taklif yuboriş</button></div></li>\n    <li class=\"fx-checklist__item\" data-state=\"todo\" data-id=\"vazifa\"><button type=\"button\" class=\"fx-checklist__box\" role=\"checkbox\" aria-checked=\"false\" aria-label=\"Birinçi vazifani yarating\"></button><span class=\"fx-checklist__name\">Birinçi vazifani yarating</span><div class=\"fx-checklist__more\"><p class=\"fx-checklist__text\">Vazifa yaratib, mas'ul belgilang.</p><button class=\"fx-btn\" data-size=\"sm\" data-variant=\"primary\" data-checklist=\"done\">Vazifa yaratiş</button></div></li>\n    <li class=\"fx-checklist__item\" data-state=\"todo\" data-id=\"bildirish\"><button type=\"button\" class=\"fx-checklist__box\" role=\"checkbox\" aria-checked=\"false\" aria-label=\"Bildirişnomalarni sozlang\"></button><span class=\"fx-checklist__name\">Bildirişnomalarni sozlang</span><div class=\"fx-checklist__more\"><p class=\"fx-checklist__text\">Qaysi xabarlar kerakligini tanlang.</p><button class=\"fx-btn\" data-size=\"sm\" data-variant=\"primary\" data-checklist=\"done\">Sozlamalarga ötiş</button></div></li>\n    <li class=\"fx-checklist__item\" data-state=\"todo\" data-id=\"integratsiya\"><button type=\"button\" class=\"fx-checklist__box\" role=\"checkbox\" aria-checked=\"false\" aria-label=\"Telegram'ni ulang\"></button><span class=\"fx-checklist__name\">Telegram'ni ulang</span><div class=\"fx-checklist__more\"><p class=\"fx-checklist__text\">Ariza kelganda guruhga xabar boradi.</p><button class=\"fx-btn\" data-size=\"sm\" data-variant=\"primary\" data-checklist=\"done\">Ulaş</button></div></li>\n  </ol>\n  <p class=\"fx-checklist__done\">Barakalla! Hammasi tayyor — endi işni boşlasangiz böladi.</p>\n</section>",
+    "dont": [
+      "5–7 tadan köp qadam qöymang — foydalanuvçi çarçaydi.",
+      "Majburiy emas qadamni majburiydek körsatmang; röyxatni yopiş imkoni doim bölsin."
+    ],
+    "a11y": "Karta aria-labelledby; qadam belgisi role=\"checkbox\" + aria-checked + aria-label; jarayon role=\"progressbar\" aria-valuenow; hisoblagiç aria-live=polite. Bajarilganlik çiziq + ✓ bilan ham bildiriladi (rangga tayanmaydi).",
+    "qisqa": "Yangi foydalanuvçiga boşlanğiç qadamlarni va ulardan qaysilari bajarilganini körsatadi.",
+    "category": "feedback",
+    "layer": "compound",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Yangi hisobda birinçi qadamlar: profil, taklif, birinçi yozuv, integratsiya."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Majburiy ketma-ket forma",
+        "use": "wizard"
+      },
+      {
+        "text": "Faqat jarayon holatini körsatiş",
+        "use": "steps"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-checklist",
+        "required": true
+      },
+      {
+        "part": "head",
+        "selector": ".fx-checklist__head"
+      },
+      {
+        "part": "title",
+        "selector": ".fx-checklist__title",
+        "required": true
+      },
+      {
+        "part": "sub",
+        "selector": ".fx-checklist__sub"
+      },
+      {
+        "part": "dismiss",
+        "selector": ".fx-checklist__dismiss"
+      },
+      {
+        "part": "bar",
+        "selector": ".fx-checklist__bar"
+      },
+      {
+        "part": "track",
+        "selector": ".fx-checklist__track"
+      },
+      {
+        "part": "count",
+        "selector": ".fx-checklist__count"
+      },
+      {
+        "part": "list",
+        "selector": ".fx-checklist__list"
+      },
+      {
+        "part": "item",
+        "selector": ".fx-checklist__item",
+        "required": true
+      },
+      {
+        "part": "box",
+        "selector": ".fx-checklist__box"
+      },
+      {
+        "part": "name",
+        "selector": ".fx-checklist__name"
+      },
+      {
+        "part": "more",
+        "selector": ".fx-checklist__more"
+      },
+      {
+        "part": "text",
+        "selector": ".fx-checklist__text"
+      },
+      {
+        "part": "done",
+        "selector": ".fx-checklist__done"
+      }
+    ],
+    "options": {
+      "state": {
+        "attr": "data-state",
+        "default": "todo",
+        "selector": ".fx-checklist__item",
+        "values": [
+          {
+            "value": "todo"
+          },
+          {
+            "value": "current",
+            "note": "Birinçi bajarilmagan — xulq qöyadi"
+          },
+          {
+            "value": "done"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "complete",
+        "trigger": "attribute",
+        "selector": "[data-complete]"
+      }
+    ],
+    "accessibility": {
+      "role": "group",
+      "keyboard": [
+        {
+          "keys": "Tab",
+          "action": "Qadam belgilari va amal tugmalari"
+        },
+        {
+          "keys": "Space, Enter",
+          "action": "Qadamni bajarildi/bajarilmadi"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-brand-solid",
+      "--fx-bg-muted",
+      "--fx-bg-subtle",
+      "--fx-bg-surface",
+      "--fx-border-color-default",
+      "--fx-border-color-focus",
+      "--fx-border-color-strong",
+      "--fx-border-color-surface",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-ease-spring",
+      "--fx-ease-standard",
+      "--fx-font-size-md",
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-font-weight-medium",
+      "--fx-font-weight-semibold",
+      "--fx-motion-base",
+      "--fx-motion-fast",
+      "--fx-motion-slow",
+      "--fx-radius-circle",
+      "--fx-radius-surface",
+      "--fx-size-icon-md",
+      "--fx-size-icon-sm",
+      "--fx-space-1",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-space-5",
+      "--fx-text-on-brand",
+      "--fx-text-primary",
+      "--fx-text-secondary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.23.0",
+    "updated": "0.23.0",
+    "changes": [
+      {
+        "version": "0.23.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Boşlaş (onboarding) röyxati"
+          }
+        ]
+      }
+    ]
+  }
+}

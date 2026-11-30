@@ -1,0 +1,19 @@
+@layer fx.components {
+  
+  .fx-trust { display: flex; flex-wrap: wrap; gap: var(--fx-space-2); margin: 0; padding: 0; list-style: none; }
+  .fx-trust__item { display: inline-flex; align-items: center; gap: var(--fx-space-1); min-block-size: var(--fx-space-6); padding: var(--fx-space-1) var(--fx-space-2); border-radius: var(--fx-radius-badge); background: var(--fx-bg-muted); color: var(--fx-text-secondary); font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-medium); line-height: var(--fx-line-height-snug); }
+  .fx-trust__item > svg { flex: none; inline-size: var(--fx-size-icon-sm); block-size: var(--fx-size-icon-sm); }
+  .fx-trust__item[data-tone="success"] { background: var(--fx-bg-success-subtle); color: var(--fx-fg-success); }
+  .fx-trust__item[data-tone="info"] { background: var(--fx-bg-info-subtle); color: var(--fx-fg-info); }
+  .fx-trust__item[data-tone="brand"] { background: var(--fx-bg-brand-subtle); color: var(--fx-text-brand); }
+  .fx-trust__izoh { display: none; }
+  
+  .fx-trust[data-variant="icon"] { gap: var(--fx-space-1); }
+  .fx-trust[data-variant="icon"] .fx-trust__item { inline-size: var(--fx-space-6); padding: 0; justify-content: center; border-radius: var(--fx-radius-circle); }
+  .fx-trust[data-variant="icon"] .fx-trust__t { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  
+  .fx-trust[data-variant="detail"] { display: grid; gap: var(--fx-space-2); }
+  .fx-trust[data-variant="detail"] .fx-trust__item { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; column-gap: var(--fx-space-3); padding: var(--fx-space-3); border-radius: var(--fx-radius-control); font-size: var(--fx-font-size-sm); }
+  .fx-trust[data-variant="detail"] .fx-trust__item > svg { inline-size: var(--fx-size-icon-md); block-size: var(--fx-size-icon-md); }
+  .fx-trust[data-variant="detail"] .fx-trust__izoh { display: block; grid-column: 2; color: var(--fx-text-secondary); font-weight: var(--fx-font-weight-regular); }
+}

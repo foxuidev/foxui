@@ -1,0 +1,22 @@
+@layer fx.components {
+  
+  .fx-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--fx-space-1); padding: var(--fx-space-1); border: var(--fx-border-width-default) solid var(--fx-border-color-surface); border-radius: var(--fx-radius-surface); background: var(--fx-bg-surface); }
+  .fx-toolbar[data-variant="flat"] { padding: 0; border-color: transparent; background: transparent; }
+  .fx-toolbar__group { display: flex; align-items: center; gap: calc(var(--fx-space-1) / 2); }
+  .fx-toolbar__sep { align-self: stretch; inline-size: var(--fx-border-width-default); margin-block: var(--fx-space-1); background: var(--fx-border-color-default); }
+  .fx-toolbar__spacer { flex: 1; }
+  .fx-toolbar .fx-btn[aria-pressed="true"] { background: var(--fx-bg-muted); color: var(--fx-text-primary); }
+  .fx-toolbar[aria-orientation="vertical"] { flex-direction: column; align-items: stretch; inline-size: max-content; }
+  .fx-toolbar[aria-orientation="vertical"] .fx-toolbar__group { flex-direction: column; align-items: stretch; }
+  .fx-toolbar[aria-orientation="vertical"] .fx-toolbar__sep { align-self: auto; inline-size: auto; block-size: var(--fx-border-width-default); margin-block: 0; margin-inline: var(--fx-space-1); }
+  
+  .fx-toolbar[data-variant="floating"] { position: sticky; inset-block-end: var(--fx-space-4); z-index: 4; inline-size: max-content; max-inline-size: calc(100% - var(--fx-space-8)); margin-inline: auto; padding: var(--fx-space-1) var(--fx-space-2); border-radius: calc(var(--fx-control-h-md) / 2 + var(--fx-space-1)); box-shadow: var(--fx-shadow-lg); } 
+  .fx-toolbar[data-variant="floating"] .fx-btn { border-radius: var(--fx-radius-circle); }
+  .fx-toolbar[data-variant="bubble"] { position: fixed; z-index: 30; inset-inline-start: var(--_x, 0); inset-block-start: var(--_y, 0); flex-wrap: nowrap; padding: calc(var(--fx-space-1) / 2); border-color: transparent; background: var(--fx-text-primary); color: var(--fx-bg-surface); box-shadow: var(--fx-shadow-lg); animation: fx-toolbar-pop var(--fx-motion-fast) var(--fx-ease-enter); }
+  .fx-toolbar[data-variant="bubble"][hidden] { display: none; }
+  .fx-toolbar[data-variant="bubble"] .fx-btn { color: inherit; }
+  .fx-toolbar[data-variant="bubble"] .fx-btn:hover, .fx-toolbar[data-variant="bubble"] .fx-btn[aria-pressed="true"] { background: color-mix(in oklab, var(--fx-bg-surface) 18%, transparent); color: var(--fx-bg-surface); }
+  .fx-toolbar[data-variant="bubble"] .fx-toolbar__sep { background: color-mix(in oklab, var(--fx-bg-surface) 25%, transparent); }
+  @keyframes fx-toolbar-pop { from { opacity: 0; translate: 0 var(--fx-motion-shift-sm); } }
+  @media (forced-colors: active) { .fx-toolbar[data-variant="bubble"] { border: var(--fx-border-width-default) solid CanvasText; } }
+}

@@ -1,0 +1,264 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "site-header",
+  "type": "registry:style",
+  "title": "Sayt sarlavhasi",
+  "description": "Marketing/hujjat sayti tepa paneli (#85): belgi, asosiy menyu, mega menyu paneli (ustunlar + tavsiya bloki), amallar; telefonda burger tugma (site-drawer'ni oçadi). Mega panel hover (siçqonça) yoki bosiş bilan oçiladi, Esc yopadi, ← → bandlar orasida, ↓ panelga kiradi (foxui.js, data-fx-siteheader). Scroll xulqi (4.156, data-scroll): «hide» — pastga scroll'da yaşirinadi, tepaga qaytganda çiqadi; «shrink» — pastroq va şişasimon böladi; «float» — markazdagi suzuvçi tabletkaga aylanadi.",
+  "files": [
+    {
+      "path": "foxui/site-header.css",
+      "type": "registry:file",
+      "target": "foxui/site-header.css",
+      "content": "@layer fx.components {\n  \n  .fx-site-header { position: sticky; inset-block-start: 0; z-index: 5; border-block-end: var(--fx-border-width-default) solid var(--fx-border-color-default); background: var(--fx-bg-page); color: var(--fx-text-primary); }\n  .fx-site-header__bar { display: flex; align-items: center; gap: var(--fx-space-6); min-block-size: var(--fx-size-topbar); padding-inline: var(--fx-space-6); }\n  .fx-site-header__brand { display: inline-flex; align-items: center; gap: var(--fx-space-2); flex: none; color: inherit; font-weight: var(--fx-font-weight-semibold); text-decoration: none; border-radius: var(--fx-radius-badge); }\n  .fx-site-header__brand > svg, .fx-site-header__brand > img { inline-size: var(--fx-size-icon-lg); block-size: var(--fx-size-icon-lg); }\n  \n  .fx-site-header__brand[data-logo=\"wordmark\"] > :is(svg, img) { inline-size: auto; block-size: var(--fx-size-icon-lg); max-inline-size: 12rem; }\n  .fx-site-header__nav { flex: 1 1 auto; min-inline-size: 0; }\n  .fx-site-header__list { display: flex; align-items: center; gap: var(--fx-space-1); margin: 0; padding: 0; list-style: none; }\n  .fx-site-header__link, .fx-site-header__trigger {\n    display: inline-flex; align-items: center; gap: var(--fx-space-1);\n    min-block-size: var(--fx-control-h-md); padding-inline: var(--fx-space-3);\n    border: 0; border-radius: var(--fx-radius-nav); background: transparent;\n    color: var(--fx-text-secondary); font: inherit; font-size: var(--fx-font-size-sm); font-weight: var(--fx-font-weight-medium); text-decoration: none; white-space: nowrap; cursor: pointer;\n    transition: background-color var(--fx-motion-fast) var(--fx-ease-standard), color var(--fx-motion-fast) var(--fx-ease-standard);\n  }\n  .fx-site-header__link:hover, .fx-site-header__trigger:hover, .fx-site-header__trigger[aria-expanded=\"true\"] { background: var(--fx-bg-muted); color: var(--fx-text-primary); }\n  .fx-site-header__link:active, .fx-site-header__trigger:active { background: var(--fx-bg-pressed); }\n  .fx-site-header__link[aria-current=\"page\"] { color: var(--fx-text-primary); background: var(--fx-bg-subtle); }\n  .fx-site-header :is(.fx-site-header__link, .fx-site-header__trigger, .fx-site-header__brand, .fx-site-header__mega-link):focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: calc(var(--fx-border-width-focus) * -1); }\n  .fx-site-header__trigger > svg { flex: none; inline-size: var(--fx-size-icon-sm); block-size: var(--fx-size-icon-sm); transition: rotate var(--fx-motion-base) var(--fx-ease-standard); }\n  .fx-site-header__trigger[aria-expanded=\"true\"] > svg { rotate: 180deg; }\n  .fx-site-header__actions { display: flex; align-items: center; gap: var(--fx-space-2); flex: none; margin-inline-start: auto; }\n  .fx-site-header__burger { display: none; margin-inline-start: auto; }\n  \n  .fx-site-header__mega {\n    position: absolute; inset: 100% 0 auto 0;\n    display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--fx-space-8);\n    padding: var(--fx-space-6);\n    border-block-end: var(--fx-border-width-default) solid var(--fx-border-color-default);\n    background: var(--fx-bg-surface); box-shadow: var(--fx-shadow-lg);\n    transition: opacity var(--fx-motion-base) var(--fx-ease-enter), translate var(--fx-motion-base) var(--fx-ease-enter);\n  }\n  .fx-site-header__mega[hidden] { display: none; }\n  .fx-site-header__mega:not([hidden]) { opacity: 1; translate: 0 0; }\n  @starting-style { .fx-site-header__mega:not([hidden]) { opacity: 0; translate: 0 calc(var(--fx-motion-shift-sm) * -1); } }\n  .fx-site-header__cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(calc(var(--fx-popover-width) * 0.7), 1fr)); gap: var(--fx-space-6); }\n  .fx-site-header__col { display: grid; align-content: start; gap: var(--fx-space-1); }\n  .fx-site-header__col-title { margin: 0 0 var(--fx-space-2); padding-inline: var(--fx-space-3); color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-medium); }\n  .fx-site-header__mega-link { display: grid; gap: calc(var(--fx-space-1) / 2); padding: var(--fx-space-2) var(--fx-space-3); border-radius: var(--fx-radius-nav); color: inherit; text-decoration: none; transition: background-color var(--fx-motion-fast) var(--fx-ease-standard); }\n  .fx-site-header__mega-link:hover { background: var(--fx-bg-muted); }\n  .fx-site-header__mega-link:active { background: var(--fx-bg-pressed); }\n  .fx-site-header__mega-link > strong { font-size: var(--fx-font-size-sm); font-weight: var(--fx-font-weight-medium); }\n  .fx-site-header__mega-link > span { color: var(--fx-text-secondary); font-size: var(--fx-font-size-xs); }\n  .fx-site-header__feature { display: grid; align-content: start; gap: var(--fx-space-2); inline-size: var(--fx-popover-width); padding: var(--fx-space-5); border-radius: var(--fx-radius-surface); background: var(--fx-bg-subtle); font-size: var(--fx-font-size-sm); }\n  \n  .fx-site-header[data-scroll] { transition: padding var(--fx-motion-slower) var(--fx-ease-emphasized), translate var(--fx-motion-slow) var(--fx-ease-emphasized), background-color var(--fx-motion-base) var(--fx-ease-standard), border-color var(--fx-motion-base) var(--fx-ease-standard), box-shadow var(--fx-motion-base) var(--fx-ease-standard); }\n  .fx-site-header[data-scroll] .fx-site-header__bar { transition: min-block-size var(--fx-motion-slow) var(--fx-ease-emphasized), max-inline-size var(--fx-motion-slower) var(--fx-ease-emphasized), margin var(--fx-motion-slower) var(--fx-ease-emphasized), padding var(--fx-motion-slower) var(--fx-ease-emphasized), border-radius var(--fx-motion-slower) var(--fx-ease-emphasized), background-color var(--fx-motion-base) var(--fx-ease-standard), box-shadow var(--fx-motion-base) var(--fx-ease-standard); }\n  \n  .fx-site-header[data-scroll=\"hide\"][data-hidden] { translate: 0 -100%; }\n  \n  .fx-site-header[data-scroll=\"shrink\"][data-scrolled] { border-color: transparent; background: color-mix(in oklab, var(--fx-bg-page) 78%, transparent); box-shadow: var(--fx-shadow-sm); backdrop-filter: saturate(1.4) blur(calc(var(--fx-space-3) * var(--fx-knob-blur))); }\n  .fx-site-header[data-scroll=\"shrink\"][data-scrolled] .fx-site-header__bar { min-block-size: calc(var(--fx-size-topbar) * 0.8); }\n  \n  .fx-site-header[data-scroll=\"float\"] .fx-site-header__bar { max-inline-size: 100%; margin-inline: auto; }\n  .fx-site-header[data-scroll=\"float\"] { padding-inline: 0; }\n  .fx-site-header[data-scroll=\"float\"][data-scrolled] { padding: var(--fx-space-3) var(--fx-space-4) 0; border-color: transparent; background: transparent; pointer-events: none; }\n  .fx-site-header[data-scroll=\"float\"][data-scrolled] .fx-site-header__bar {\n    position: relative;\n    pointer-events: auto;\n    max-inline-size: calc(var(--fx-dialog-width) * 2);\n    min-block-size: calc(var(--fx-size-topbar) * 0.8);\n    padding-inline: var(--fx-space-4) var(--fx-space-2);\n    border-radius: calc(var(--fx-radius-overlay) * 3);\n    background: color-mix(in oklab, var(--fx-bg-surface) 82%, transparent);\n    box-shadow: var(--fx-shadow-lg);\n    outline: var(--fx-border-width-default) solid var(--fx-border-color-surface);\n    backdrop-filter: saturate(1.4) blur(calc(var(--fx-space-3) * var(--fx-knob-blur)));\n  }\n  .fx-site-header[data-scroll=\"float\"][data-scrolled] .fx-site-header__mega { inset-block-start: calc(100% + var(--fx-space-2)); inset-inline: 0; border-radius: var(--fx-radius-overlay); border: var(--fx-border-width-default) solid var(--fx-border-color-surface); }\n  @media (max-width: 839.98px) {\n    .fx-site-header__bar { padding-inline: var(--fx-space-4); gap: var(--fx-space-3); }\n    .fx-site-header__nav, .fx-site-header__actions { display: none; }\n    .fx-site-header__burger { display: inline-flex; }\n  }\n  \n  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {\n    .fx-site-header[data-scroll=\"shrink\"][data-scrolled] { background: var(--fx-bg-page); backdrop-filter: none; }\n    .fx-site-header[data-scroll=\"float\"][data-scrolled] .fx-site-header__bar { background: var(--fx-bg-surface); backdrop-filter: none; }\n  }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<header class=\"fx-site-header\" data-fx-siteheader data-scroll=\"float\">\n  <div class=\"fx-site-header__bar\">\n    <a class=\"fx-site-header__brand\" href=\"#\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"5\" fill=\"currentColor\"/></svg>Çorsu</a>\n    <nav class=\"fx-site-header__nav\" aria-label=\"Asosiy\">\n      <ul class=\"fx-site-header__list\">\n        <li class=\"fx-site-header__item\">\n          <button class=\"fx-site-header__trigger\" type=\"button\" aria-expanded=\"false\" aria-controls=\"mega-mahsulot\">Mahsulot <svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"m4 6 4 4 4-4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button>\n          <div class=\"fx-site-header__mega\" id=\"mega-mahsulot\" hidden>\n            <div class=\"fx-site-header__cols\">\n              <div class=\"fx-site-header__col\">\n                <p class=\"fx-site-header__col-title\">Savdo</p>\n                <a class=\"fx-site-header__mega-link\" href=\"#\"><strong>Onlayn dökon</strong><span>Katalog, savat va tölov</span></a>\n                <a class=\"fx-site-header__mega-link\" href=\"#\"><strong>Buyurtmalar</strong><span>Qabul qiliş va yetkaziş</span></a>\n              </div>\n              <div class=\"fx-site-header__col\">\n                <p class=\"fx-site-header__col-title\">Mijozlar</p>\n                <a class=\"fx-site-header__mega-link\" href=\"#\"><strong>CRM</strong><span>Arizalar va mijozlar bazasi</span></a>\n                <a class=\"fx-site-header__mega-link\" href=\"#\"><strong>Hisobotlar</strong><span>Sotuv va faollik körsatkiçlari</span></a>\n              </div>\n            </div>\n            <div class=\"fx-site-header__feature\"><strong>Yangi: Dashboard</strong><span>Boş panel va grafiklar bir joyda.</span><a class=\"fx-link\" href=\"#\">Batafsil</a></div>\n          </div>\n        </li>\n        <li><a class=\"fx-site-header__link\" href=\"#\" aria-current=\"page\">Narxlar</a></li>\n        <li><a class=\"fx-site-header__link\" href=\"#\">Hujjatlar</a></li>\n      </ul>\n    </nav>\n    <div class=\"fx-site-header__actions\"><a class=\"fx-btn\" data-variant=\"ghost\" href=\"#\">Kiriş</a><a class=\"fx-btn\" data-variant=\"primary\" href=\"#\">Boşlaş</a></div>\n    <button class=\"fx-btn fx-site-header__burger\" data-variant=\"ghost\" data-shape=\"icon\" type=\"button\" commandfor=\"site-drawer\" command=\"show-modal\" aria-label=\"Menyu\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M3 5h14M3 10h14M3 15h14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\"/></svg></button>\n  </div>\n</header>",
+    "dont": [
+      "Mega panelga forma yoki uzun matn qöymang — havolalar va qisqa tavsif.",
+      "Telefonda mega panelni oçmang — burger va site-drawer.",
+      "Bitta havolali «mega» menyu yasamang — oddiy havola.",
+      "Hujjat yoki ilova sahifasida data-scroll=\"hide\" işlatmang — navigatsiya doim kerak; landing uçun."
+    ],
+    "a11y": "Disclosure naqşi: tugma aria-expanded + aria-controls; panel oçilganda fokus tugmada qoladi, ↓ panelga kiritadi, Esc yopib fokusni tugmaga qaytaradi. Joriy sahifa aria-current=\"page\". <nav aria-label>.",
+    "qisqa": "Sayt tepasida logotip, asosiy menyu va kerakli amallarni bir joyda körsatadi.",
+    "category": "navigation",
+    "layer": "pattern",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Marketing sayt, hujjatlar, hamma sahifalarda bir xil tepa navigatsiya."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Ilova (CRM, kabinet) karkasi",
+        "use": "shell"
+      },
+      {
+        "text": "Telefonda menyu",
+        "use": "site-drawer"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-site-header",
+        "required": true
+      },
+      {
+        "part": "bar",
+        "selector": ".fx-site-header__bar",
+        "required": true
+      },
+      {
+        "part": "brand",
+        "selector": ".fx-site-header__brand"
+      },
+      {
+        "part": "nav",
+        "selector": ".fx-site-header__nav"
+      },
+      {
+        "part": "list",
+        "selector": ".fx-site-header__list"
+      },
+      {
+        "part": "link",
+        "selector": ".fx-site-header__link"
+      },
+      {
+        "part": "trigger (mega oçuvçi)",
+        "selector": ".fx-site-header__trigger"
+      },
+      {
+        "part": "mega panel",
+        "selector": ".fx-site-header__mega"
+      },
+      {
+        "part": "cols",
+        "selector": ".fx-site-header__cols"
+      },
+      {
+        "part": "col",
+        "selector": ".fx-site-header__col"
+      },
+      {
+        "part": "col-title",
+        "selector": ".fx-site-header__col-title"
+      },
+      {
+        "part": "mega-link",
+        "selector": ".fx-site-header__mega-link"
+      },
+      {
+        "part": "feature",
+        "selector": ".fx-site-header__feature"
+      },
+      {
+        "part": "actions",
+        "selector": ".fx-site-header__actions"
+      },
+      {
+        "part": "burger",
+        "selector": ".fx-site-header__burger"
+      }
+    ],
+    "options": {
+      "scroll": {
+        "attr": "data-scroll",
+        "default": "static",
+        "values": [
+          {
+            "value": "hide",
+            "note": "pastga scroll'da yaşirinadi"
+          },
+          {
+            "value": "shrink",
+            "note": "pastroq, şişasimon"
+          },
+          {
+            "value": "float",
+            "note": "suzuvçi tabletka"
+          }
+        ]
+      },
+      "logo": {
+        "attr": "data-logo",
+        "default": "—",
+        "selector": ".fx-site-header__brand",
+        "values": [
+          {
+            "value": "wordmark",
+            "note": "keng logo — balandlik 24 px, eni nisbatda (12rem gaça)"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "open",
+        "trigger": "attribute",
+        "selector": "[aria-expanded=\"true\"]"
+      },
+      {
+        "name": "current",
+        "trigger": "attribute",
+        "selector": "[aria-current=\"page\"]"
+      },
+      {
+        "name": "hover",
+        "trigger": "interaction",
+        "selector": ":hover"
+      },
+      {
+        "name": "focus",
+        "trigger": "interaction",
+        "selector": ":focus-visible"
+      },
+      {
+        "name": "scrolled",
+        "trigger": "attribute",
+        "selector": "[data-scrolled]"
+      },
+      {
+        "name": "hidden (hide)",
+        "trigger": "attribute",
+        "selector": "[data-hidden]"
+      }
+    ],
+    "accessibility": {
+      "apg": "disclosure",
+      "role": "navigation",
+      "keyboard": [
+        {
+          "keys": "Enter, Space",
+          "action": "Mega panelni oçadi / yopadi"
+        },
+        {
+          "keys": "↓",
+          "action": "Oçiq panelning birinçi havolasiga"
+        },
+        {
+          "keys": "← →",
+          "action": "Menyu bandlari orasida"
+        },
+        {
+          "keys": "Esc",
+          "action": "Panelni yopadi, fokus tugmaga qaytadi"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-muted",
+      "--fx-bg-page",
+      "--fx-bg-pressed",
+      "--fx-bg-subtle",
+      "--fx-bg-surface",
+      "--fx-border-color-default",
+      "--fx-border-color-focus",
+      "--fx-border-color-surface",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-control-h-md",
+      "--fx-dialog-width",
+      "--fx-ease-emphasized",
+      "--fx-ease-enter",
+      "--fx-ease-standard",
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-font-weight-medium",
+      "--fx-font-weight-semibold",
+      "--fx-knob-blur",
+      "--fx-motion-base",
+      "--fx-motion-fast",
+      "--fx-motion-shift-sm",
+      "--fx-motion-slow",
+      "--fx-motion-slower",
+      "--fx-popover-width",
+      "--fx-radius-badge",
+      "--fx-radius-nav",
+      "--fx-radius-overlay",
+      "--fx-radius-surface",
+      "--fx-shadow-lg",
+      "--fx-shadow-sm",
+      "--fx-size-icon-lg",
+      "--fx-size-icon-sm",
+      "--fx-size-topbar",
+      "--fx-space-1",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-space-5",
+      "--fx-space-6",
+      "--fx-space-8",
+      "--fx-text-primary",
+      "--fx-text-secondary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.23.0",
+    "updated": "0.28.0",
+    "changes": [
+      {
+        "version": "0.28.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Scroll xulqi: yaşiriniş, kiçrayiş, suzuvçi tabletka"
+          }
+        ]
+      },
+      {
+        "version": "0.23.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Sayt sarlavhasi: mega menyu, burger"
+          }
+        ]
+      }
+    ]
+  }
+}

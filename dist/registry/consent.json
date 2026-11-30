@@ -1,0 +1,195 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "consent",
+  "type": "registry:style",
+  "title": "Cookie roziligi",
+  "description": "Cookie va kuzatuv roziligi naqşi (4.180, GOV.UK Cookie banner; GDPR 2-bosqiç uçun): pastki karta — nima uçun cookie kerakligi bir-ikki gapda, «Qabul qiliş», «Rad etiş» (bir xil vaznli — rad etiş yaşirilmaydi) va «Sozlaş». Sozlaşda toifalar: zarur (doim yoqiq), statistika, marketing — har biri izoh bilan. Tanlovdan keyin karta tasdiq xabariga aylanadi («Siz … qabul qildingiz», «Yaşiriş»), fokus xabarga ötadi. foxui.js tanlovni saqlaydi va \"fx-consent\" hodisasini yuboradi — skriptlar (analitika) faqat şundan keyin ulanadi. Footer'dagi [data-consent-open] tugmasi sozlamalarni qayta oçadi.",
+  "files": [
+    {
+      "path": "foxui/consent.css",
+      "type": "registry:file",
+      "target": "foxui/consent.css",
+      "content": "@layer fx.components {\n  \n  .fx-consent {\n    box-sizing: border-box;\n    position: fixed;\n    inset-block-end: var(--fx-space-4);\n    inset-inline: var(--fx-space-4);\n    z-index: 9;\n    display: grid;\n    gap: var(--fx-space-4);\n    max-inline-size: calc(var(--fx-dialog-width) * 1.5);\n    margin-inline: auto;\n    padding: var(--fx-space-5);\n    border: var(--fx-border-width-default) solid var(--fx-border-color-surface);\n    border-radius: var(--fx-radius-overlay);\n    background: var(--fx-bg-surface);\n    color: var(--fx-text-primary);\n    box-shadow: var(--fx-shadow-lg);\n    transition: opacity var(--fx-motion-slow) var(--fx-ease-enter), translate var(--fx-motion-slow) var(--fx-ease-enter);\n  }\n  @starting-style { .fx-consent { opacity: 0; translate: 0 var(--fx-motion-shift-lg); } }\n  .fx-consent[data-position=\"corner\"] { inset-inline: auto var(--fx-space-4); max-inline-size: var(--fx-dialog-width); }\n  .fx-consent[data-position=\"inline\"] { position: relative; inset: auto; z-index: auto; max-inline-size: none; margin-inline: 0; }\n  .fx-consent__main { display: grid; gap: var(--fx-space-4); }\n  .fx-consent__head { display: flex; align-items: flex-start; gap: var(--fx-space-3); }\n  .fx-consent__icon { flex: none; display: grid; place-items: center; inline-size: var(--fx-size-control-sm); block-size: var(--fx-size-control-sm); border-radius: var(--fx-radius-control); background: var(--fx-bg-category-yellow-subtle); color: var(--fx-text-primary); }\n  .fx-consent__icon > svg { inline-size: var(--fx-size-icon-md); block-size: var(--fx-size-icon-md); }\n  .fx-consent__title { margin: 0 0 var(--fx-space-1); font-size: var(--fx-font-size-md); font-weight: var(--fx-font-weight-semibold); }\n  .fx-consent__text { margin: 0; color: var(--fx-text-secondary); font-size: var(--fx-font-size-sm); text-wrap: pretty; }\n  .fx-consent__text a { color: var(--fx-text-primary); }\n  .fx-consent__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--fx-space-2); }\n  .fx-consent__actions > [data-consent=\"settings\"] { margin-inline-start: auto; }\n  \n  .fx-consent__prefs { display: grid; gap: var(--fx-space-1); margin: 0; padding: var(--fx-space-3) 0 0; border: 0; border-block-start: var(--fx-border-width-default) solid var(--fx-border-color-default); }\n  .fx-consent__pref { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--fx-space-4); padding-block: var(--fx-space-2); }\n  .fx-consent__pref + .fx-consent__pref { border-block-start: var(--fx-border-width-default) solid var(--fx-border-color-default); }\n  .fx-consent__pref-title { display: block; font-size: var(--fx-font-size-sm); font-weight: var(--fx-font-weight-medium); }\n  .fx-consent__pref-text { display: block; margin-block-start: calc(var(--fx-space-1) / 2); color: var(--fx-text-secondary); font-size: var(--fx-font-size-xs); }\n  \n  .fx-consent__done { display: flex; flex-wrap: wrap; align-items: center; gap: var(--fx-space-3); font-size: var(--fx-font-size-sm); }\n  .fx-consent__done:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-space-1); border-radius: var(--fx-radius-badge); }\n  .fx-consent__done-text { flex: 1 1 auto; margin: 0; }\n  @media (max-width: 599.98px) {\n    .fx-consent { inset-inline: var(--fx-space-2); inset-block-end: var(--fx-space-2); padding: var(--fx-space-4); }\n    .fx-consent__actions > .fx-btn { flex: 1 1 auto; }\n    .fx-consent__actions > [data-consent=\"settings\"] { margin-inline-start: 0; flex-basis: 100%; }\n  }\n  @media (forced-colors: active) { .fx-consent { border-color: CanvasText; } }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<section class=\"fx-consent\" data-fx-consent=\"namuna\" data-demo data-position=\"inline\" aria-labelledby=\"ck-t\">\n  <div class=\"fx-consent__main\">\n    <div class=\"fx-consent__head\">\n      <span class=\"fx-consent__icon\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"><path d=\"M21 12.5A9 9 0 1 1 11.5 3a3 3 0 0 0 4 3.5 3 3 0 0 0 3.5 4 3 3 0 0 0 2 2z\"/><path d=\"M8.5 9.5h.01M8 14h.01M12 12h.01M14 16h.01\"/></svg></span>\n      <div>\n        <h2 class=\"fx-consent__title\" id=\"ck-t\">Cookie fayllar haqida</h2>\n        <p class=\"fx-consent__text\">Sayt işlaşi uçun zarur cookie fayllardan foydalanamiz. Qöşimçalari — qaysi sahifalar foydali ekanini biliş uçun; ularni özingiz tanlaysiz. <a href=\"#\">Batafsil</a></p>\n      </div>\n    </div>\n    <fieldset class=\"fx-consent__prefs\">\n      <legend class=\"fx-sr-only\">Cookie toifalari</legend>\n      <div class=\"fx-consent__pref\"><span><span class=\"fx-consent__pref-title\" id=\"ck-z\">Zarur</span><span class=\"fx-consent__pref-text\">Kiriş, xavfsizlik va sizning tanlovingiz. Öçirib bölmaydi.</span></span><label class=\"fx-check\" data-type=\"switch\"><input type=\"checkbox\" role=\"switch\" name=\"zarur\" checked disabled aria-labelledby=\"ck-z\"><span class=\"fx-check__box\"></span></label></div>\n      <div class=\"fx-consent__pref\"><span><span class=\"fx-consent__pref-title\" id=\"ck-s\">Statistika</span><span class=\"fx-consent__pref-text\">Qaysi sahifa köp öqilişini nomsiz hisoblaydi.</span></span><label class=\"fx-check\" data-type=\"switch\"><input type=\"checkbox\" role=\"switch\" name=\"statistika\" aria-labelledby=\"ck-s\"><span class=\"fx-check__box\"></span></label></div>\n      <div class=\"fx-consent__pref\"><span><span class=\"fx-consent__pref-title\" id=\"ck-m\">Marketing</span><span class=\"fx-consent__pref-text\">Reklama samarasini ölçaydi.</span></span><label class=\"fx-check\" data-type=\"switch\"><input type=\"checkbox\" role=\"switch\" name=\"marketing\" aria-labelledby=\"ck-m\"><span class=\"fx-check__box\"></span></label></div>\n    </fieldset>\n    <div class=\"fx-consent__actions\">\n      <button class=\"fx-btn\" data-variant=\"primary\" type=\"button\" data-consent=\"accept\">Qabul qiliş</button>\n      <button class=\"fx-btn\" type=\"button\" data-consent=\"reject\">Rad etiş</button>\n      <button class=\"fx-btn\" data-variant=\"tonal\" type=\"button\" data-consent=\"save\">Tanlovni saqlaş</button>\n      <button class=\"fx-btn\" data-variant=\"ghost\" type=\"button\" data-consent=\"settings\" aria-expanded=\"false\">Sozlaş</button>\n    </div>\n  </div>\n  <div class=\"fx-consent__done\" hidden>\n    <p class=\"fx-consent__done-text\"></p>\n    <button class=\"fx-btn\" data-variant=\"ghost\" data-size=\"sm\" type=\"button\" data-consent-open=\"namuna\">Özgartiriş</button>\n    <button class=\"fx-btn\" data-size=\"sm\" type=\"button\" data-consent=\"hide\">Yaşiriş</button>\n  </div>\n</section>",
+    "dont": [
+      "«Rad etiş»ni kiçik havola qilib yaşirmang — «Qabul qiliş» bilan bir xil vaznda bölsin.",
+      "Statistika va marketing toifalarini oldindan yoqib qöymang — rozilik faol bölsin.",
+      "Bannerni sahifani tösuvçi modal qilmang — sayt işlab turaversin.",
+      "Tanlovdan oldin analitika skriptini ulamang — \"fx-consent\" hodisasini kuting."
+    ],
+    "a11y": "<section aria-labelledby> — landmark sifatida topiladi. Tugmalar matnli, «Sozlaş» aria-expanded + aria-controls bilan toifalarni oçadi. Toifalar — fieldset + legend, har kalit sarlavhaga aria-labelledby bilan boğlangan; zarur toifa disabled. Tanlovdan keyin fokus tasdiq xabariga ötadi (tabindex=-1), xabar söz bilan.",
+    "qisqa": "Sayt cookie fayllari haqida aytadi va ularni qabul qiliş, rad etiş yoki sozlaş imkonini beradi.",
+    "category": "feedback",
+    "layer": "pattern",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Sayt analitika, reklama yoki uçinçi tomon cookie fayllarini işlatsa.",
+      "Footer'da «Cookie sozlamalari» — tanlovni keyin özgartiriş uçun (data-consent-open)."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Sayt faqat zarur cookie işlatsa — oddiy eslatma",
+        "use": "banner"
+      },
+      {
+        "text": "Şartlarga rozilik (forma içida)",
+        "use": "check"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-consent",
+        "required": true
+      },
+      {
+        "part": "main",
+        "selector": ".fx-consent__main",
+        "required": true
+      },
+      {
+        "part": "head",
+        "selector": ".fx-consent__head"
+      },
+      {
+        "part": "icon",
+        "selector": ".fx-consent__icon"
+      },
+      {
+        "part": "title",
+        "selector": ".fx-consent__title",
+        "required": true
+      },
+      {
+        "part": "text",
+        "selector": ".fx-consent__text",
+        "required": true
+      },
+      {
+        "part": "prefs (toifalar)",
+        "selector": ".fx-consent__prefs"
+      },
+      {
+        "part": "pref",
+        "selector": ".fx-consent__pref"
+      },
+      {
+        "part": "pref-title",
+        "selector": ".fx-consent__pref-title"
+      },
+      {
+        "part": "pref-text",
+        "selector": ".fx-consent__pref-text"
+      },
+      {
+        "part": "actions",
+        "selector": ".fx-consent__actions",
+        "required": true
+      },
+      {
+        "part": "done (tasdiq)",
+        "selector": ".fx-consent__done"
+      },
+      {
+        "part": "done-text",
+        "selector": ".fx-consent__done-text"
+      }
+    ],
+    "options": {
+      "position": {
+        "attr": "data-position",
+        "default": "bottom",
+        "values": [
+          {
+            "value": "corner",
+            "note": "pastki burçakda ixçam"
+          },
+          {
+            "value": "inline",
+            "note": "hujjat içida"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "settings-open",
+        "trigger": "attribute",
+        "selector": "[aria-expanded=\"true\"]"
+      },
+      {
+        "name": "done",
+        "trigger": "attribute",
+        "selector": ".fx-consent__done:not([hidden])"
+      }
+    ],
+    "accessibility": {
+      "apg": "disclosure",
+      "role": "region",
+      "keyboard": [
+        {
+          "keys": "Tab",
+          "action": "Tugmalar va kalitlar orasida"
+        },
+        {
+          "keys": "Enter, Space",
+          "action": "Tanlov; «Sozlaş» toifalarni oçadi / yopadi"
+        },
+        {
+          "keys": "Space",
+          "action": "Toifa kalitini yoqadi / öçiradi"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-category-yellow-subtle",
+      "--fx-bg-surface",
+      "--fx-border-color-default",
+      "--fx-border-color-focus",
+      "--fx-border-color-surface",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-dialog-width",
+      "--fx-ease-enter",
+      "--fx-font-size-md",
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-font-weight-medium",
+      "--fx-font-weight-semibold",
+      "--fx-motion-shift-lg",
+      "--fx-motion-slow",
+      "--fx-radius-badge",
+      "--fx-radius-control",
+      "--fx-radius-overlay",
+      "--fx-shadow-lg",
+      "--fx-size-control-sm",
+      "--fx-size-icon-md",
+      "--fx-space-1",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-space-5",
+      "--fx-text-primary",
+      "--fx-text-secondary"
+    ],
+    "since": "0.28.0",
+    "updated": "0.28.0",
+    "changes": [
+      {
+        "version": "0.28.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "new",
+            "text": "Cookie roziligi: qabul, rad, toifalar böyiça sozlaş"
+          }
+        ]
+      }
+    ]
+  }
+}

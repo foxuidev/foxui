@@ -1,0 +1,163 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "offer",
+  "type": "registry:style",
+  "title": "Taklif qatori",
+  "description": "«Boşqa dökonlarda» — bitta mahsulotni sotayotgan dökonlar röyxati: dökon (logo, nom, tamğalar, reyting), narx (dona + ulgurji «10 tadan»), sotuvda borligi, yetkaziş, tölov usullari, iş vaqti va amal (raqamni köriş, Telegram). Platforma orqali tölovsiz marketplace uçun. Röyxat öz eniga qarab: tor joyda qator ustma-ust, keng joyda bir satr.",
+  "files": [
+    {
+      "path": "foxui/offer.css",
+      "type": "registry:file",
+      "target": "foxui/offer.css",
+      "content": "@layer fx.components {\n  \n  .fx-offers { container-type: inline-size; display: grid; gap: var(--fx-space-3); margin: 0; padding: 0; list-style: none; }\n  .fx-offer { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: \"shop price\" \"facts facts\" \"act act\"; gap: var(--fx-space-3) var(--fx-space-4); align-items: start; padding: var(--fx-space-4); border: var(--fx-border-width-default) solid var(--fx-border-color-surface); border-radius: var(--fx-radius-surface); background: var(--fx-bg-surface); }\n  .fx-offer[data-state=\"best\"] { border-color: var(--fx-text-brand); }\n\n  .fx-offer__shop { grid-area: shop; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--fx-space-1) var(--fx-space-3); align-items: center; min-inline-size: 0; }\n  .fx-offer__shop > .fx-avatar { grid-row: span 2; }\n  .fx-offer__name { display: inline-flex; align-items: center; gap: var(--fx-space-1); min-inline-size: 0; color: var(--fx-text-primary); font-weight: var(--fx-font-weight-semibold); text-decoration: none; overflow-wrap: anywhere; }\n  a.fx-offer__name:hover { text-decoration: underline; }\n  a.fx-offer__name:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-default); border-radius: var(--fx-radius-badge); }\n  .fx-offer__name svg { flex: none; inline-size: var(--fx-size-icon-sm); block-size: var(--fx-size-icon-sm); color: var(--fx-fg-info); }\n  .fx-offer__meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--fx-space-1) var(--fx-space-2); color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); }\n  .fx-offer__meta > svg { inline-size: var(--fx-size-icon-sm); block-size: var(--fx-size-icon-sm); color: var(--fx-fg-warning); }\n\n  .fx-offer__price { grid-area: price; display: grid; gap: var(--fx-space-1); justify-items: end; text-align: end; }\n  .fx-offer__price > b { font-size: var(--fx-font-size-lg); font-weight: var(--fx-font-weight-bold); font-variant-numeric: tabular-nums; white-space: nowrap; }\n  .fx-offer__unit { color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-regular); }\n  \n  .fx-offer__opt { padding: 0 var(--fx-space-2); border-radius: var(--fx-radius-badge); background: var(--fx-bg-success-subtle); color: var(--fx-fg-success); font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-medium); white-space: nowrap; }\n\n  .fx-offer__facts { grid-area: facts; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr)); gap: var(--fx-space-2) var(--fx-space-4); margin: 0; padding: 0; list-style: none; font-size: var(--fx-font-size-sm); }\n  .fx-offer__fact { display: flex; align-items: start; gap: var(--fx-space-2); min-inline-size: 0; color: var(--fx-text-secondary); }\n  .fx-offer__fact > svg { flex: none; inline-size: var(--fx-size-icon-md); block-size: var(--fx-size-icon-md); color: var(--fx-text-tertiary); }\n  .fx-offer__fact b { color: var(--fx-text-primary); font-weight: var(--fx-font-weight-medium); }\n  .fx-offer__fact[data-state=\"yes\"] > svg { color: var(--fx-fg-success); }\n  \n  .fx-offer__fact[data-state=\"no\"] { color: var(--fx-text-tertiary); }\n\n  .fx-offer__act { grid-area: act; display: flex; flex-wrap: wrap; gap: var(--fx-space-2); }\n  .fx-offer__act > * { flex: 1 1 auto; }\n\n  @container (min-width: 45rem) {\n    .fx-offer { grid-template-columns: minmax(12rem, 1.2fr) minmax(0, 2fr) auto auto; grid-template-areas: \"shop facts price act\"; align-items: center; }\n    .fx-offer__act { flex-direction: column; align-items: stretch; }\n    .fx-offer__act > * { flex: none; }\n    \n    .fx-offer__act > .fx-reveal { flex-direction: column; align-items: stretch; }\n  }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<ul class=\"fx-offers\" style=\"max-inline-size:60rem\"><li class=\"fx-offer\" data-state=\"best\"><div class=\"fx-offer__shop\"><span class=\"fx-avatar\" data-size=\"md\" data-color=\"green\" aria-hidden=\"true\">AU</span><a class=\"fx-offer__name\" href=\"#\">Audio Markaz</a><span class=\"fx-offer__meta\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-star-fill\"/></svg><b>4,7</b>(312)<span class=\"fx-badge\" data-tone=\"success\">Eng arzon</span></span></div><p class=\"fx-offer__price\"><b>379 000 söm</b><span class=\"fx-offer__unit\">dona uçun</span><span class=\"fx-offer__opt\">10 tadan — 349 000 söm</span></p><ul class=\"fx-offer__facts\"><li class=\"fx-offer__fact\" data-state=\"yes\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-package\"/></svg><span>Sotuvda: <b>24 ta</b></span></li><li class=\"fx-offer__fact\" data-state=\"yes\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-truck\"/></svg><span>Yetkaziş: <b>Toşkent böyiça, ertaga</b></span></li><li class=\"fx-offer__fact\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-money\"/></svg><span>Tölov: Naqd söm, Karta</span></li><li class=\"fx-offer__fact\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-clock\"/></svg><span>Iş vaqti: 09:00–20:00</span></li></ul><div class=\"fx-offer__act\"><button class=\"fx-btn\" type=\"button\" data-variant=\"primary\" data-size=\"sm\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-phone\"/></svg>Raqamni köriş</button></div></li><li class=\"fx-offer\"><div class=\"fx-offer__shop\"><span class=\"fx-avatar\" data-size=\"md\" data-color=\"coral\" aria-hidden=\"true\">GA</span><a class=\"fx-offer__name\" href=\"#\">Gadjet Rasta</a><span class=\"fx-offer__meta\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-star-fill\"/></svg><b>4,2</b>(48)</span></div><p class=\"fx-offer__price\"><b>395 000 söm</b><span class=\"fx-offer__unit\">dona uçun</span></p><ul class=\"fx-offer__facts\"><li class=\"fx-offer__fact\" data-state=\"yes\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-package\"/></svg><span>Sotuvda: <b>3 ta</b></span></li><li class=\"fx-offer__fact\" data-state=\"no\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-truck\"/></svg><span>Yetkaziş yöq — olib ketiş</span></li><li class=\"fx-offer__fact\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-money\"/></svg><span>Tölov: Naqd söm</span></li></ul><div class=\"fx-offer__act\"><button class=\"fx-btn\" type=\"button\" data-variant=\"primary\" data-size=\"sm\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-phone\"/></svg>Raqamni köriş</button></div></li></ul>",
+    "dont": [
+      "«Eng arzon»ni faqat ramka rangi bilan bildirmang — yonida yozuvli belgi bölsin.",
+      "Yöq faktni yaşirmang (masalan, yetkaziş yöq) — «yöq» deb yozing, xaridor oldindan bilsin.",
+      "Raqamni sahifaga oçiq yozmang — «Raqamni köriş» bosilganda oçilsin (lid hisobi va spam himoyasi)."
+    ],
+    "a11y": "Röyxat — <ul>, har taklif — <li>. Dökon nomi — havola; tamğalar yozuvi ekran öqiydiganga. Fakt holati matnda («Sotuvda yöq»), rang faqat qöşimça.",
+    "qisqa": "Bir mahsulotni sotayotgan dökonlarning narxi va sotuv şartlarini soliştirişga yordam beradi.",
+    "category": "display",
+    "layer": "molecule",
+    "implementation": "css",
+    "whenToUse": [
+      "Mahsulot sahifasida «Boşqa dökonlarda», narx taqqoslaş sahifasi, ulgurji bozor katalogi."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Mahsulotning öz kartasi (rasm, narx, savat)",
+        "use": "product"
+      },
+      {
+        "text": "Savatdagi qator",
+        "use": "cart"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "list",
+        "selector": ".fx-offers"
+      },
+      {
+        "part": "root",
+        "selector": ".fx-offer",
+        "required": true
+      },
+      {
+        "part": "shop",
+        "selector": ".fx-offer__shop",
+        "required": true
+      },
+      {
+        "part": "name",
+        "selector": ".fx-offer__name",
+        "required": true
+      },
+      {
+        "part": "meta",
+        "selector": ".fx-offer__meta"
+      },
+      {
+        "part": "price",
+        "selector": ".fx-offer__price",
+        "required": true
+      },
+      {
+        "part": "unit",
+        "selector": ".fx-offer__unit"
+      },
+      {
+        "part": "wholesale",
+        "selector": ".fx-offer__opt"
+      },
+      {
+        "part": "facts",
+        "selector": ".fx-offer__facts"
+      },
+      {
+        "part": "fact",
+        "selector": ".fx-offer__fact"
+      },
+      {
+        "part": "actions",
+        "selector": ".fx-offer__act"
+      }
+    ],
+    "options": {
+      "state": {
+        "attr": "data-state",
+        "values": [
+          {
+            "value": "best",
+            "note": "Eng yaxşi taklif — ramka brend rangida, yonida «Eng arzon» belgisi"
+          }
+        ]
+      }
+    },
+    "states": [],
+    "accessibility": {
+      "role": "list",
+      "keyboard": []
+    },
+    "tokens": [
+      "--fx-bg-success-subtle",
+      "--fx-bg-surface",
+      "--fx-border-color-focus",
+      "--fx-border-color-surface",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-fg-info",
+      "--fx-fg-success",
+      "--fx-fg-warning",
+      "--fx-font-size-lg",
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-font-weight-bold",
+      "--fx-font-weight-medium",
+      "--fx-font-weight-regular",
+      "--fx-font-weight-semibold",
+      "--fx-radius-badge",
+      "--fx-radius-surface",
+      "--fx-size-icon-md",
+      "--fx-size-icon-sm",
+      "--fx-space-1",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-text-brand",
+      "--fx-text-primary",
+      "--fx-text-secondary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.116.0",
+    "updated": "0.117.0",
+    "changes": [
+      {
+        "version": "0.117.0",
+        "date": "2026-10-31",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Marketplace şabloni: havola.raqam(id) berilsa taklif qatoridagi «Raqamni köriş» — fx-reveal (raqamUsul: 'GET' — statik namuna uçun). Namuna: /marketplace/mahsulot/ — «Boşqa dökonlarda» (Tojir)."
+          }
+        ]
+      },
+      {
+        "version": "0.116.0",
+        "date": "2026-10-31",
+        "items": [
+          {
+            "type": "new",
+            "text": "fx-offer — bitta mahsulotni sotayotgan dökonlar röyxati: dökon (logo, nom, tamğalar, reyting), narx (dona + ulgurji «10 tadan»), sotuvda, yetkaziş (yöq bölsa ham yoziladi), tölov usullari, iş vaqti, «Raqamni köriş» va Telegram. Röyxat öz eniga qarab: tor joyda ustma-ust, keng joyda bir satr."
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,241 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toast",
+  "type": "registry:style",
+  "title": "Toast",
+  "description": "Qisqa xabar: teskari yuza, faqat sönadi. Ixtiyoriy bitta amal. Holat — data-tone success/warning/error/loading (nuqta/aylana + matndagi söz). Ikki usul: (1) popover=\"manual\" — bitta toast, showPopover(); (2) toaster hududi + window.fxToast() — andoza bitta toast, ixtiyoriy ustma-ust yiğiş (data-stack), promise (yuklanmoqda → tayyor/xato), hoverda pauza, taymer çiziği (data-timer), siljitib yopiş (data-swipe).",
+  "files": [
+    {
+      "path": "foxui/toast.css",
+      "type": "registry:file",
+      "target": "foxui/toast.css",
+      "content": "@layer fx.components {\n  \n  .fx-toast {\n    position: fixed;\n    inset: auto 0 var(--fx-space-6);\n    inline-size: max-content;\n    max-inline-size: min(100vw - var(--fx-space-8), var(--fx-toast-width));\n    margin: 0 auto;\n    align-items: center;\n    gap: var(--fx-space-3);\n    padding: var(--fx-space-3) var(--fx-space-4);\n    border: 0;\n    border-radius: var(--fx-radius-control);\n    background: var(--fx-text-primary);\n    color: var(--fx-bg-page);\n    box-shadow: var(--fx-shadow-lg);\n    font-size: var(--fx-font-size-sm);\n    line-height: 1.4;\n  }\n  \n  .fx-toast:popover-open { display: flex; }\n  \n  .fx-toast { opacity: 0; transition: opacity var(--fx-motion-exit-base) var(--fx-ease-exit), display var(--fx-motion-exit-base) allow-discrete, overlay var(--fx-motion-exit-base) allow-discrete; }\n  .fx-toast:popover-open { opacity: 1; transition-duration: var(--fx-motion-base); transition-timing-function: var(--fx-ease-enter); }\n  @starting-style { .fx-toast:popover-open { opacity: 0; } }\n\n  \n  .fx-toast[data-tone]::before { content: \"\"; flex: none; inline-size: var(--fx-size-status-dot-sm); block-size: var(--fx-size-status-dot-sm); border-radius: var(--fx-radius-circle); background: currentColor; }\n  .fx-toast[data-tone=\"success\"]::before { background: var(--fx-fg-success); }\n  .fx-toast[data-tone=\"warning\"]::before { background: var(--fx-fg-warning); }\n  .fx-toast[data-tone=\"error\"]::before { background: var(--fx-fg-error); }\n  .fx-toast__action { margin-inline-start: var(--fx-space-2); padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: var(--fx-font-weight-semibold); text-decoration: underline; cursor: pointer; }\n\n  \n  .fx-toast[data-tone=\"loading\"]::before { content: \"\"; flex: none; box-sizing: border-box; inline-size: var(--fx-size-icon-sm); block-size: var(--fx-size-icon-sm); border: var(--fx-border-width-focus) solid color-mix(in oklab, currentColor 25%, transparent); border-block-start-color: currentColor; border-radius: var(--fx-radius-circle); background: none; animation: fx-spin var(--fx-duration-spin) linear infinite; }\n  @media (prefers-reduced-motion: reduce) { .fx-toast[data-tone=\"loading\"]::before { animation: fx-pulse var(--fx-duration-pulse) var(--fx-ease-standard) infinite; } }\n  .fx-toast__text { min-inline-size: 0; }\n\n  \n  .fx-toaster {\n    --_dir: -1;\n    position: fixed;\n    inset: auto;\n    inset-block-end: var(--fx-space-6);\n    inset-inline: 0;\n    inline-size: min(100vw - var(--fx-space-8), var(--fx-toast-width));\n    margin: 0 auto;\n    padding: 0;\n    border: 0;\n    background: none;\n    color: inherit;\n    overflow: visible;\n  }\n  .fx-toaster:popover-open { display: grid; gap: var(--fx-space-2); }\n  \n  @media (max-width: 839.98px) {\n    body:has(.fx-rail):not(:has(.fx-shell[data-mobile=\"top\"])) :is(.fx-toast:not(.fx-toaster > *), .fx-toaster:not([data-placement^=\"top\"])) { inset-block-end: calc(var(--fx-space-12) + var(--fx-space-4) + var(--fx-space-4) + env(safe-area-inset-bottom, 0px)); }\n    body:has(.fx-fab:not([data-position=\"inline\"])) :is(.fx-toast:not(.fx-toaster > *), .fx-toaster:not([data-placement^=\"top\"])) { inset-block-end: calc(var(--fx-space-6) + env(safe-area-inset-bottom, 0px) + var(--fx-control-h-lg) + var(--fx-space-2) + var(--fx-space-3)); }\n    body:has(.fx-rail):not(:has(.fx-shell[data-mobile=\"top\"])):has(.fx-fab:not([data-position=\"inline\"])) :is(.fx-toast:not(.fx-toaster > *), .fx-toaster:not([data-placement^=\"top\"])) { inset-block-end: calc(var(--fx-space-12) + var(--fx-space-4) + var(--fx-space-4) + env(safe-area-inset-bottom, 0px) + var(--fx-control-h-lg) + var(--fx-space-2) + var(--fx-space-3)); }\n  }\n  .fx-toaster[data-placement=\"top\"], .fx-toaster[data-placement=\"top-end\"] { --_dir: 1; inset-block: var(--fx-space-6) auto; }\n  .fx-toaster[data-placement=\"bottom-end\"], .fx-toaster[data-placement=\"top-end\"] { inset-inline: auto var(--fx-space-6); margin: 0; }\n  .fx-toaster > .fx-toast { position: relative; inset: auto; display: flex; inline-size: auto; max-inline-size: none; margin: 0; overflow: hidden; order: calc(var(--_i, 0) * var(--_dir)); touch-action: pan-y; }\n  .fx-toaster > .fx-toast { opacity: 1; translate: var(--_dx, 0) 0; transition: opacity var(--fx-motion-exit-base) var(--fx-ease-exit), translate var(--fx-motion-exit-base) var(--fx-ease-exit), scale var(--fx-motion-exit-base) var(--fx-ease-exit); }\n  @starting-style { .fx-toaster > .fx-toast { opacity: 0; translate: 0 calc(var(--fx-motion-shift-md) * var(--_dir) * -1); } }\n  .fx-toaster > .fx-toast[data-state=\"leaving\"] { opacity: 0; }\n  .fx-toaster > .fx-toast[data-dragging] { transition: none; cursor: grabbing; user-select: none; }\n  .fx-toast__text { flex: 1; }\n  .fx-toast__action:focus-visible { outline: var(--fx-border-width-focus) solid currentColor; outline-offset: var(--fx-space-1); }\n  \n  .fx-toast__timer { position: absolute; inset: auto 0 0; block-size: calc(var(--fx-border-width-focus) / 2); background: currentColor; opacity: 0.35; transform-origin: left center; animation: fx-toast-timer var(--_ms, 5s) linear forwards; }\n  .fx-toast[data-paused] .fx-toast__timer { animation-play-state: paused; }\n  @keyframes fx-toast-timer { from { scale: 1 1; } to { scale: 0 1; } }\n  \n  .fx-toaster[data-stack]:not(:hover, :focus-within) { grid-template-rows: 1fr; }\n  .fx-toaster[data-stack]:not(:hover, :focus-within) > .fx-toast { grid-area: 1 / 1; align-self: end; z-index: calc(100 - var(--_i, 0)); scale: calc(1 - var(--_i, 0) * 0.05); translate: var(--_dx, 0) calc(var(--_i, 0) * var(--_dir) * var(--fx-space-2)); }\n  .fx-toaster[data-stack][data-placement^=\"top\"]:not(:hover, :focus-within) > .fx-toast { align-self: start; }\n  .fx-toaster[data-stack]:not(:hover, :focus-within) > .fx-toast:nth-child(n + 4) { opacity: 0; pointer-events: none; }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div class=\"fx-toast\" id=\"t1\" popover=\"manual\" role=\"status\" data-tone=\"success\">\n  Saqlandi\n  <button class=\"fx-toast__action\" type=\"button\">Qaytariş</button>\n</div>\n<button class=\"fx-btn\" popovertarget=\"t1\" popovertargetaction=\"show\">Körsatiş</button>\n<div class=\"fx-toaster\" data-fx-toaster data-timer data-placement=\"bottom-end\"></div>\n<button class=\"fx-btn\" onclick=\"fxToast({text:'Ariza saqlandi', tone:'success', action:{label:'Qaytariş'}})\">Toast çiqariş</button>\n<button class=\"fx-btn\" onclick=\"fxToast.promise(new Promise(r=>setTimeout(r,1500)),{loading:'Yuborilmoqda…',success:'Yuborildi',error:'Yuborib bölmadi'})\">Promise</button>",
+    "dont": [
+      "Xatoni faqat toastda bildirmang — forma xatosi maydon yonida turadi.",
+      "Andozada bir vaqtda bitta toast; ustma-ust yiğiş (data-stack) faqat tez-tez natija beradigan ilovada (CRM, tahrirlovçi) yoqiladi. Bir toastda bittadan ortiq amal bölmasin.",
+      "Siljitib yopiş (data-swipe) va stack — ixtiyoriy; marketing saytda faqat sönadigan bitta toast.",
+      "Amal tugmali toast kamida 8 soniya turadi — undan qisqa qilmang."
+    ],
+    "a11y": "Hudud role=\"region\" aria-live=\"polite\"; xato toast role=\"alert\". Hover va fokusda taymer töxtaydi (amalga klaviaturada yetiş uçun); Esc hammasini yopadi. Amalsiz toast uçun siljitiş şart emas — baribir sönadi.",
+    "qisqa": "Amal natijasini qisqa xabar bilan bildiradi. Xabar birozdan keyin özi yopiladi.",
+    "category": "feedback",
+    "layer": "molecule",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Amal natijasi haqida qisqa xabar.",
+      "Promise natijasi: yuklanmoqda → tayyor/xato (fxToast.promise)."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Forma xatosi",
+        "use": "input"
+      },
+      {
+        "text": "Javob talab qiladigan savol",
+        "use": "dialog"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-toast",
+        "required": true
+      },
+      {
+        "part": "action",
+        "selector": ".fx-toast__action"
+      },
+      {
+        "part": "toaster",
+        "selector": ".fx-toaster"
+      },
+      {
+        "part": "text",
+        "selector": ".fx-toast__text"
+      },
+      {
+        "part": "timer",
+        "selector": ".fx-toast__timer"
+      }
+    ],
+    "options": {
+      "tone": {
+        "attr": "data-tone",
+        "default": null,
+        "values": [
+          {
+            "value": "success"
+          },
+          {
+            "value": "warning"
+          },
+          {
+            "value": "error"
+          },
+          {
+            "value": "loading",
+            "note": "promise: yuklanmoqda"
+          }
+        ]
+      },
+      "placement": {
+        "attr": "data-placement",
+        "default": "bottom",
+        "values": [
+          {
+            "value": "bottom-end",
+            "selector": ".fx-toaster[data-placement=\"bottom-end\"]"
+          },
+          {
+            "value": "top",
+            "selector": ".fx-toaster[data-placement=\"top\"]"
+          },
+          {
+            "value": "top-end",
+            "selector": ".fx-toaster[data-placement=\"top-end\"]"
+          }
+        ],
+        "selector": ".fx-toaster"
+      },
+      "stack": {
+        "attr": "data-stack",
+        "default": null,
+        "values": [
+          {
+            "value": "on",
+            "note": "toaster'da: ustma-ust yiğiladi, hoverda yoyiladi",
+            "selector": ".fx-toaster[data-stack]"
+          }
+        ]
+      },
+      "timer": {
+        "attr": "data-timer",
+        "default": null,
+        "values": [
+          {
+            "value": "on",
+            "note": "toaster'da: qolgan vaqt çiziği",
+            "selector": ".fx-toast__timer"
+          }
+        ]
+      },
+      "swipe": {
+        "attr": "data-swipe",
+        "default": null,
+        "values": [
+          {
+            "value": "on",
+            "note": "toaster'da: yon tomonga siljitib yopiş",
+            "selector": "data-dragging"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "open",
+        "trigger": "attribute",
+        "selector": ":popover-open"
+      },
+      {
+        "name": "leaving",
+        "trigger": "attribute",
+        "selector": "[data-state=\"leaving\"]"
+      },
+      {
+        "name": "paused",
+        "trigger": "interaction",
+        "selector": "[data-paused]"
+      }
+    ],
+    "accessibility": {
+      "apg": "alert",
+      "role": "status",
+      "keyboard": [
+        {
+          "keys": "Tab",
+          "action": "Amal tugmasiga; fokusda taymer töxtaydi"
+        },
+        {
+          "keys": "Esc",
+          "action": "Hududdagi toastlarni yopadi"
+        }
+      ],
+      "aria": [
+        "role=\"status\"; xato bölsa role=\"alert\"."
+      ]
+    },
+    "tokens": [
+      "--fx-bg-page",
+      "--fx-border-width-focus",
+      "--fx-control-h-lg",
+      "--fx-duration-pulse",
+      "--fx-duration-spin",
+      "--fx-ease-enter",
+      "--fx-ease-exit",
+      "--fx-ease-standard",
+      "--fx-fg-error",
+      "--fx-fg-success",
+      "--fx-fg-warning",
+      "--fx-font-size-sm",
+      "--fx-font-weight-semibold",
+      "--fx-motion-base",
+      "--fx-motion-exit-base",
+      "--fx-motion-shift-md",
+      "--fx-radius-circle",
+      "--fx-radius-control",
+      "--fx-shadow-lg",
+      "--fx-size-icon-sm",
+      "--fx-size-status-dot-sm",
+      "--fx-space-1",
+      "--fx-space-12",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-space-6",
+      "--fx-space-8",
+      "--fx-text-primary",
+      "--fx-toast-width"
+    ],
+    "since": "0.3.0",
+    "updated": "0.22.0",
+    "changes": [
+      {
+        "version": "0.22.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "improved",
+            "text": "fxToast(): promise (yuklanmoqda → tayyor/xato), hoverda pauza, taymer; ixtiyoriy stack va siljitib yopiş; andozada bitta toast"
+          }
+        ]
+      },
+      {
+        "version": "0.3.1",
+        "date": "2026-10-16",
+        "items": [
+          {
+            "type": "fixed",
+            "text": "Yopiq toast sahifa pastida böş tasma bölib körinib qolardi — display endi faqat oçiq holatda. Build qöriqçisi: popover komponenti display'ni faqat :popover-open içida beradi."
+          }
+        ]
+      },
+      {
+        "version": "0.3.0",
+        "date": "2026-10-16",
+        "items": [
+          {
+            "type": "new",
+            "text": "Toast — teskari yuza, pastda markazda, faqat sönadi; holat nuqtasi va bitta amal"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,228 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "auditlog",
+  "type": "registry:style",
+  "title": "Audit jurnali",
+  "description": "Xavfsizlik va boşqaruv jurnali (4.191): «kim · nima · qaçon · qayerdan». Tepada sarlavha, saqlaş muddati va «Eksport (CSV)»; filtr qatori (qidiruv, foydalanuvçi, amal turi, davr); fx-table asosidagi jadval kunlar böyiça guruhlangan (.fx-auditlog__day). Har qator: vaqt (mono, aniq soniyagaça), aktor (fx-persona yoki «Tizim»), amal (fe'l + obyekt havolasi), IP va joy, muhimlik — data-severity: info, warning (▲ Diqqat), critical (■ Xavfli — qator foni ham). Tafsilot <details> içida: maydon özgarişlari farqi (− oldin, + keyin). Yozuvlar faqat öqiladi — tahrirlaş/öçiriş yöq. Tor ekranda IP ustuni yaşirinadi.",
+  "files": [
+    {
+      "path": "foxui/auditlog.css",
+      "type": "registry:file",
+      "target": "foxui/auditlog.css",
+      "content": "@layer fx.components {\n  \n  .fx-auditlog { display: grid; gap: var(--fx-space-5); }\n  .fx-auditlog__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--fx-space-3) var(--fx-space-6); }\n  .fx-auditlog__title { margin: 0; color: var(--fx-text-primary); font-size: var(--fx-font-size-xl); font-weight: var(--fx-font-weight-semibold); }\n  .fx-auditlog__text { margin: var(--fx-space-1) 0 0; color: var(--fx-text-secondary); font-size: var(--fx-font-size-sm); }\n  .fx-auditlog__filters { display: flex; flex-wrap: wrap; align-items: end; gap: var(--fx-space-3); padding: var(--fx-space-3); border: var(--fx-border-width-default) solid var(--fx-border-color-default); border-radius: var(--fx-radius-surface); background: var(--fx-bg-subtle); }\n  .fx-auditlog__filters > .fx-search { flex: 1 1 calc(var(--fx-space-12) * 5); }\n  .fx-auditlog__filters > .fx-field { flex: 0 1 calc(var(--fx-space-12) * 3.5); }\n  .fx-auditlog__table td { vertical-align: top; }\n  .fx-auditlog__day > th { padding-block: var(--fx-space-3) var(--fx-space-2); background: var(--fx-bg-page); color: var(--fx-text-secondary); font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-semibold); text-align: start; text-transform: uppercase; letter-spacing: 0.04em; }\n  .fx-auditlog__time { color: var(--fx-text-secondary); font-family: var(--fx-font-family-mono); font-size-adjust: var(--fx-font-adjust-mono); font-size: var(--fx-font-size-sm); font-variant-numeric: tabular-nums; white-space: nowrap; }\n  .fx-auditlog__row > td:first-child { border-inline-start: var(--fx-border-width-focus) solid transparent; }\n  .fx-auditlog__row[data-severity=\"warning\"] > td:first-child { border-inline-start-color: var(--fx-fg-warning); }\n  .fx-auditlog__row[data-severity=\"critical\"] > td:first-child { border-inline-start-color: var(--fx-fg-error); }\n  .fx-auditlog__row[data-severity=\"critical\"] { background: color-mix(in oklab, var(--fx-bg-error-subtle) 45%, transparent); }\n  .fx-auditlog__system { display: inline-flex; align-items: center; gap: var(--fx-space-2); color: var(--fx-text-secondary); font-size: var(--fx-font-size-sm); }\n  .fx-auditlog__system::before { content: \"⚙\"; display: grid; place-items: center; inline-size: var(--fx-size-avatar-sm); block-size: var(--fx-size-avatar-sm); border-radius: var(--fx-radius-control); background: var(--fx-bg-muted); color: var(--fx-text-secondary); }\n  .fx-auditlog__action { display: grid; gap: calc(var(--fx-space-1) / 2); min-inline-size: calc(var(--fx-space-12) * 5); color: var(--fx-text-primary); font-size: var(--fx-font-size-sm); }\n  .fx-auditlog__verb { font-weight: var(--fx-font-weight-semibold); }\n  .fx-auditlog__object { color: var(--fx-text-brand); text-decoration: none; }\n  .fx-auditlog__object:hover { text-decoration: underline; }\n  .fx-auditlog__object:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); border-radius: var(--fx-radius-badge); }\n  .fx-auditlog__severity { display: inline-flex; align-items: center; gap: var(--fx-space-1); color: var(--fx-text-secondary); font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-medium); white-space: nowrap; }\n  .fx-auditlog__row[data-severity=\"warning\"] .fx-auditlog__severity { color: var(--fx-text-primary); }\n  .fx-auditlog__row[data-severity=\"warning\"] .fx-auditlog__severity::before { content: \"▲\"; color: var(--fx-fg-warning); }\n  .fx-auditlog__row[data-severity=\"critical\"] .fx-auditlog__severity { color: var(--fx-text-error); }\n  .fx-auditlog__row[data-severity=\"critical\"] .fx-auditlog__severity::before { content: \"■\"; color: var(--fx-fg-error); }\n  .fx-auditlog__where { display: grid; color: var(--fx-text-secondary); font-size: var(--fx-font-size-xs); white-space: nowrap; }\n  .fx-auditlog__where > code { color: var(--fx-text-primary); font-family: var(--fx-font-family-mono); font-size-adjust: var(--fx-font-adjust-mono); font-size: var(--fx-font-size-sm); }\n  .fx-auditlog__details > summary { inline-size: fit-content; color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); cursor: pointer; }\n  .fx-auditlog__details > summary:hover { color: var(--fx-text-primary); }\n  .fx-auditlog__details > summary:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); border-radius: var(--fx-radius-badge); }\n  .fx-auditlog__diff { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--fx-space-1) var(--fx-space-3); margin: var(--fx-space-2) 0 0; padding: var(--fx-space-3); border-radius: var(--fx-radius-control); background: var(--fx-bg-subtle); font-size: var(--fx-font-size-xs); }\n  .fx-auditlog__diff dt { color: var(--fx-text-secondary); }\n  .fx-auditlog__diff dd { display: flex; flex-wrap: wrap; gap: var(--fx-space-1) var(--fx-space-2); margin: 0; font-family: var(--fx-font-family-mono); font-size-adjust: var(--fx-font-adjust-mono); }\n  .fx-auditlog__diff del { padding: 0 var(--fx-space-1); border-radius: var(--fx-radius-badge); background: var(--fx-bg-error-subtle); color: var(--fx-text-primary); }\n  .fx-auditlog__diff ins { padding: 0 var(--fx-space-1); border-radius: var(--fx-radius-badge); background: var(--fx-bg-success-subtle); color: var(--fx-text-primary); text-decoration: none; }\n  .fx-auditlog__diff del::before { content: \"− \"; }\n  .fx-auditlog__diff ins::before { content: \"+ \"; }\n  .fx-auditlog__more { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--fx-space-3); color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); }\n  @media (max-width: 839.98px) {\n    .fx-auditlog__table .fx-auditlog__col-where { display: none; }\n  }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<section class=\"fx-auditlog\" aria-labelledby=\"au-t\">\n  <header class=\"fx-auditlog__head\"><div><h2 class=\"fx-auditlog__title\" id=\"au-t\">Audit jurnali</h2><p class=\"fx-auditlog__text\">Hisobdagi barça muhim amallar. Yozuvlar 365 kun saqlanadi va özgartirilmaydi.</p></div><button class=\"fx-btn\" type=\"button\">Eksport (CSV)</button></header>\n  <div class=\"fx-auditlog__filters\" role=\"search\" aria-label=\"Jurnalni filtrlaş\">\n    <label class=\"fx-search\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><circle cx=\"9\" cy=\"9\" r=\"5.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"m13.5 13.5 3.5 3.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg><input class=\"fx-search__input\" type=\"search\" placeholder=\"Obyekt, IP yoki amal\" aria-label=\"Jurnaldan qidiriş\"></label>\n    <label class=\"fx-field\"><span class=\"fx-label\">Foydalanuvçi</span><span class=\"fx-select-wrap\"><select class=\"fx-select\"><option>Hammasi</option><option>Dilnoza Yusupova</option><option>Aziz Karimov</option><option>Tizim</option></select></span></label>\n    <label class=\"fx-field\"><span class=\"fx-label\">Amal turi</span><span class=\"fx-select-wrap\"><select class=\"fx-select\"><option>Hammasi</option><option>Kiriş</option><option>Ruxsatlar</option><option>Tölov</option><option>Ma'lumot</option></select></span></label>\n    <label class=\"fx-field\"><span class=\"fx-label\">Davr</span><span class=\"fx-select-wrap\"><select class=\"fx-select\"><option>Oxirgi 7 kun</option><option>Oxirgi 30 kun</option><option>Şu yil</option></select></span></label>\n  </div>\n  <div class=\"fx-table-scroll\">\n  <table class=\"fx-table fx-auditlog__table\" data-density=\"compact\">\n    <caption class=\"fx-sr-only\">Audit jurnali yozuvlari, yangilari tepada</caption>\n    <thead><tr><th scope=\"col\">Vaqt</th><th scope=\"col\">Kim</th><th scope=\"col\">Amal</th><th scope=\"col\" class=\"fx-auditlog__col-where\">IP va joy</th><th scope=\"col\">Muhimlik</th></tr></thead>\n    <tbody>\n      <tr class=\"fx-auditlog__day\"><th colspan=\"5\" scope=\"rowgroup\">Bugun, 18-oktabr</th></tr>\n      <tr class=\"fx-auditlog__row\" data-severity=\"critical\"><td><time class=\"fx-auditlog__time\" datetime=\"2026-10-18T14:32:08+05:00\">14:32:08</time></td><td><div class=\"fx-persona\" data-size=\"sm\"><span class=\"fx-avatar\" data-size=\"sm\" data-color=\"coral\" aria-hidden=\"true\">AK</span><span class=\"fx-persona__text\"><span class=\"fx-persona__name\">Aziz Karimov</span><span class=\"fx-persona__meta\">Administrator</span></span></div></td><td><div class=\"fx-auditlog__action\"><span><span class=\"fx-auditlog__verb\">API kalitini yaratdi</span> <a class=\"fx-auditlog__object\" href=\"#\">«Hisobot skripti» (töliq ruxsat)</a></span></div></td><td class=\"fx-auditlog__col-where\"><span class=\"fx-auditlog__where\"><code>185.139.12.44</code>Toşkent, Chrome</span></td><td><span class=\"fx-auditlog__severity\">Xavfli</span></td></tr>\n      <tr class=\"fx-auditlog__row\" data-severity=\"warning\"><td><time class=\"fx-auditlog__time\" datetime=\"2026-10-18T11:05:51+05:00\">11:05:51</time></td><td><div class=\"fx-persona\" data-size=\"sm\"><span class=\"fx-avatar\" data-size=\"sm\" data-color=\"green\" aria-hidden=\"true\">DY</span><span class=\"fx-persona__text\"><span class=\"fx-persona__name\">Dilnoza Yusupova</span><span class=\"fx-persona__meta\">Egasi</span></span></div></td><td><div class=\"fx-auditlog__action\"><span><span class=\"fx-auditlog__verb\">rolini özgartirdi:</span> <a class=\"fx-auditlog__object\" href=\"#\">Jasur Toshpoʻlatov</a></span><details class=\"fx-auditlog__details\"><summary>Özgarişlar</summary><dl class=\"fx-auditlog__diff\"><dt>Rol</dt><dd><del>Köruvçi</del><ins>Administrator</ins></dd></dl></details></div></td><td class=\"fx-auditlog__col-where\"><span class=\"fx-auditlog__where\"><code>84.54.70.10</code>Samarqand, Safari</span></td><td><span class=\"fx-auditlog__severity\">Diqqat</span></td></tr>\n      <tr class=\"fx-auditlog__row\" data-severity=\"info\"><td><time class=\"fx-auditlog__time\" datetime=\"2026-10-18T09:14:22+05:00\">09:14:22</time></td><td><div class=\"fx-persona\" data-size=\"sm\"><span class=\"fx-avatar\" data-size=\"sm\" data-color=\"green\" aria-hidden=\"true\">DY</span><span class=\"fx-persona__text\"><span class=\"fx-persona__name\">Dilnoza Yusupova</span><span class=\"fx-persona__meta\">Egasi</span></span></div></td><td><div class=\"fx-auditlog__action\"><span><span class=\"fx-auditlog__verb\">tarifni yangiladi:</span> <a class=\"fx-auditlog__object\" href=\"#\">Jamoa, yillik</a></span><details class=\"fx-auditlog__details\"><summary>Özgarişlar</summary><dl class=\"fx-auditlog__diff\"><dt>Tarif</dt><dd><del>Pro, oylik</del><ins>Jamoa, yillik</ins></dd><dt>Örinlar</dt><dd><del>3</del><ins>5</ins></dd></dl></details></div></td><td class=\"fx-auditlog__col-where\"><span class=\"fx-auditlog__where\"><code>84.54.70.10</code>Samarqand, Safari</span></td><td><span class=\"fx-auditlog__severity\">Oddiy</span></td></tr>\n      <tr class=\"fx-auditlog__day\"><th colspan=\"5\" scope=\"rowgroup\">Keça, 17-oktabr</th></tr>\n      <tr class=\"fx-auditlog__row\" data-severity=\"warning\"><td><time class=\"fx-auditlog__time\" datetime=\"2026-10-17T23:47:03+05:00\">23:47:03</time></td><td><span class=\"fx-auditlog__system\">Tizim</span></td><td><div class=\"fx-auditlog__action\"><span><span class=\"fx-auditlog__verb\">5 marta muvaffaqiyatsiz kiriş</span> — <a class=\"fx-auditlog__object\" href=\"#\">aziz@ipakyoli.uz</a> 15 daqiqaga bloklandi</span></div></td><td class=\"fx-auditlog__col-where\"><span class=\"fx-auditlog__where\"><code>91.204.33.7</code>Noma'lum joy</span></td><td><span class=\"fx-auditlog__severity\">Diqqat</span></td></tr>\n      <tr class=\"fx-auditlog__row\" data-severity=\"info\"><td><time class=\"fx-auditlog__time\" datetime=\"2026-10-17T18:02:40+05:00\">18:02:40</time></td><td><div class=\"fx-persona\" data-size=\"sm\"><span class=\"fx-avatar\" data-size=\"sm\" data-color=\"coral\" aria-hidden=\"true\">AK</span><span class=\"fx-persona__text\"><span class=\"fx-persona__name\">Aziz Karimov</span><span class=\"fx-persona__meta\">Administrator</span></span></div></td><td><div class=\"fx-auditlog__action\"><span><span class=\"fx-auditlog__verb\">eksport qildi:</span> <a class=\"fx-auditlog__object\" href=\"#\">mijozlar-oktabr.csv</a> (1 284 qator)</span></div></td><td class=\"fx-auditlog__col-where\"><span class=\"fx-auditlog__where\"><code>185.139.12.44</code>Toşkent, Chrome</span></td><td><span class=\"fx-auditlog__severity\">Oddiy</span></td></tr>\n    </tbody>\n  </table>\n  </div>\n  <div class=\"fx-auditlog__more\"><span>5 / 1 284 yozuv körsatildi</span><button class=\"fx-btn\" type=\"button\" data-size=\"sm\">Köproq yuklaş</button></div>\n</section>",
+    "dont": [
+      "Jurnal yozuvini tahrirlaş yoki öçiriş tugmasini qöymang — audit özgarmas bölişi şart.",
+      "Muhimlikni faqat rang bilan bildirmang — «Diqqat / Xavfli» sözi va belgi bor.",
+      "Nisbiy vaqtni («3 soat oldin») yolğiz bermang — audit uçun aniq vaqt (soniyagaça) va vaqt zonasi kerak.",
+      "Parol, token yoki karta raqamini farqda körsatmang — «özgartirildi» deb yozing."
+    ],
+    "a11y": "Haqiqiy <table> + yaşirin <caption>, ustun sarlavhalari scope=\"col\", kun qatorlari <th scope=\"rowgroup\" colspan>. Vaqt <time datetime> (töliq ISO, vaqt zonasi bilan). Muhimlik — söz + belgi, çiziq qöşimça. Tafsilot <details>/<summary> — Enter/Space; farqda <del>/<ins> (ekran öquvçi «öçirildi/qöşildi» deydi) va «−/+» belgilari. Filtr qatori role=\"search\".",
+    "qisqa": "Tizimda kim, qaçon va qanday amal bajarganini körsatuvçi jurnal.",
+    "category": "data",
+    "layer": "pattern",
+    "implementation": "css",
+    "whenToUse": [
+      "Admin paneldagi «Xavfsizlik jurnali» / «Faoliyat tarixi».",
+      "Moliyaviy va ruxsat özgarişlarini tekşiriş (compliance)."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Bitta yozuvning oddiy tarixi (izohlar bilan)",
+        "use": "timeline"
+      },
+      {
+        "text": "Mahsulot versiyalari",
+        "use": "changelogfeed"
+      },
+      {
+        "text": "Server loglari oqimi",
+        "use": "terminal"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-auditlog",
+        "required": true
+      },
+      {
+        "part": "head",
+        "selector": ".fx-auditlog__head"
+      },
+      {
+        "part": "title",
+        "selector": ".fx-auditlog__title"
+      },
+      {
+        "part": "text",
+        "selector": ".fx-auditlog__text"
+      },
+      {
+        "part": "filters",
+        "selector": ".fx-auditlog__filters"
+      },
+      {
+        "part": "table (fx-table)",
+        "selector": ".fx-auditlog__table",
+        "required": true
+      },
+      {
+        "part": "day (guruh qatori)",
+        "selector": ".fx-auditlog__day"
+      },
+      {
+        "part": "row",
+        "selector": ".fx-auditlog__row",
+        "required": true
+      },
+      {
+        "part": "time",
+        "selector": ".fx-auditlog__time",
+        "required": true
+      },
+      {
+        "part": "system actor",
+        "selector": ".fx-auditlog__system"
+      },
+      {
+        "part": "action",
+        "selector": ".fx-auditlog__action",
+        "required": true
+      },
+      {
+        "part": "verb",
+        "selector": ".fx-auditlog__verb"
+      },
+      {
+        "part": "object",
+        "selector": ".fx-auditlog__object"
+      },
+      {
+        "part": "where (IP, joy)",
+        "selector": ".fx-auditlog__where"
+      },
+      {
+        "part": "col-where",
+        "selector": ".fx-auditlog__col-where"
+      },
+      {
+        "part": "severity",
+        "selector": ".fx-auditlog__severity"
+      },
+      {
+        "part": "details",
+        "selector": ".fx-auditlog__details"
+      },
+      {
+        "part": "diff",
+        "selector": ".fx-auditlog__diff"
+      },
+      {
+        "part": "more",
+        "selector": ".fx-auditlog__more"
+      }
+    ],
+    "options": {
+      "severity": {
+        "attr": "data-severity",
+        "default": "info",
+        "selector": ".fx-auditlog__row",
+        "values": [
+          {
+            "value": "info",
+            "note": "Oddiy"
+          },
+          {
+            "value": "warning",
+            "note": "Diqqat, ▲"
+          },
+          {
+            "value": "critical",
+            "note": "Xavfli, ■"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "details open",
+        "trigger": "attribute",
+        "selector": ".fx-auditlog__details[open]"
+      },
+      {
+        "name": "critical",
+        "trigger": "attribute",
+        "selector": "[data-severity=\"critical\"]"
+      }
+    ],
+    "accessibility": {
+      "apg": "table",
+      "role": "table",
+      "keyboard": [
+        {
+          "keys": "Tab",
+          "action": "Filtrlar → obyekt havolalari → «Özgarişlar» → «Köproq yuklaş»"
+        },
+        {
+          "keys": "Enter, Space",
+          "action": "Özgarişlar farqini oçadi / yopadi"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-error-subtle",
+      "--fx-bg-muted",
+      "--fx-bg-page",
+      "--fx-bg-subtle",
+      "--fx-bg-success-subtle",
+      "--fx-border-color-default",
+      "--fx-border-color-focus",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-fg-error",
+      "--fx-fg-warning",
+      "--fx-font-adjust-mono",
+      "--fx-font-family-mono",
+      "--fx-font-size-sm",
+      "--fx-font-size-xl",
+      "--fx-font-size-xs",
+      "--fx-font-weight-medium",
+      "--fx-font-weight-semibold",
+      "--fx-radius-badge",
+      "--fx-radius-control",
+      "--fx-radius-surface",
+      "--fx-size-avatar-sm",
+      "--fx-space-1",
+      "--fx-space-12",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-5",
+      "--fx-space-6",
+      "--fx-text-brand",
+      "--fx-text-error",
+      "--fx-text-primary",
+      "--fx-text-secondary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.29.0",
+    "updated": "0.29.0",
+    "changes": [
+      {
+        "version": "0.29.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "new",
+            "text": "Audit jurnali: kim · nima · qaçon · IP, kunlar böyiça guruh, muhimlik (söz + belgi), özgarişlar farqi, filtr va eksport (4.191)"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,211 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "file",
+  "type": "registry:style",
+  "title": "Fayl tugmasi",
+  "description": "Oddiy «Fayl tanlaş» maydoni: native input type=\"file\", maydon şaklida — tugma va tanlangan fayl nomi brauzerdan. Bitta yoki köp fayl, accept bilan tur çeklanadi. Sudrab taşlaş kerak bölsa — dropzone. Fayl turi belgisi (4.142): .fx-file__icon[data-type=pdf|doc|xls|ppt|zip|img|txt] — bukilgan burçakli varaq va kengaytma yorliği; .fx-file__item — belgi, nom va hajm qatori.",
+  "files": [
+    {
+      "path": "foxui/file.css",
+      "type": "registry:file",
+      "target": "foxui/file.css",
+      "content": "@layer fx.components {\n  \n  .fx-file {\n    --_h: var(--fx-control-h-md);\n    box-sizing: border-box;\n    inline-size: 100%;\n    block-size: var(--_h);\n    padding: 0 var(--fx-space-4) 0 0;\n    font: inherit;\n    font-size: var(--fx-font-size-sm);\n    color: var(--fx-text-secondary);\n    background: var(--fx-bg-field);\n    border: var(--fx-border-width-default) solid var(--fx-border-color-field);\n    border-radius: calc(var(--fx-knob-pill) * var(--_h) / 2 + (1 - var(--fx-knob-pill)) * var(--fx-radius-control));\n    overflow: hidden;\n    cursor: pointer;\n    transition: border-color var(--fx-motion-fast) var(--fx-ease-standard);\n  }\n  .fx-file::file-selector-button {\n    block-size: 100%;\n    margin-inline-end: var(--fx-space-3);\n    padding-inline: var(--fx-space-4);\n    border: 0;\n    border-inline-end: var(--fx-border-width-default) solid var(--fx-border-color-field);\n    background: var(--fx-bg-muted);\n    color: var(--fx-text-primary);\n    font: inherit;\n    font-weight: var(--fx-font-weight-medium);\n    cursor: pointer;\n    transition: background-color var(--fx-motion-fast) var(--fx-ease-standard);\n  }\n  .fx-file:hover { border-color: var(--fx-border-color-strong); }\n  .fx-file:hover::file-selector-button { background: var(--fx-bg-subtle); }\n  .fx-file:active::file-selector-button { background: var(--fx-bg-muted); }\n  .fx-file:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: calc(var(--fx-border-width-default) * -1); }\n  .fx-file[data-size=\"sm\"] { --_h: var(--fx-control-h-sm); }\n  .fx-file[data-size=\"lg\"] { --_h: var(--fx-control-h-lg); }\n  .fx-file:disabled { background: var(--fx-bg-muted); color: var(--fx-text-disabled); cursor: not-allowed; }\n  .fx-file:disabled::file-selector-button { color: var(--fx-text-disabled); cursor: not-allowed; }\n  .fx-field[data-invalid] .fx-file { border-color: var(--fx-border-color-error); }\n  \n  .fx-file__icon { --_c: var(--fx-bg-muted); --_s: var(--fx-control-h-md); position: relative; display: inline-grid; align-items: end; justify-items: start; flex: none; inline-size: calc(var(--_s) * 0.8); block-size: var(--_s); box-sizing: border-box; padding: 0 0 calc(var(--_s) * 0.14); border: var(--fx-border-width-default) solid var(--fx-border-color-strong); border-radius: calc(var(--fx-radius-badge) / 2); border-start-end-radius: calc(var(--_s) * 0.3); background: var(--fx-bg-surface); color: var(--fx-text-on-category); font-size: calc(var(--_s) * 0.22); font-weight: var(--fx-font-weight-semibold); line-height: 1.3; letter-spacing: 0.02em; text-transform: uppercase; font-variant-numeric: tabular-nums; }\n  .fx-file__icon::before { content: \"\"; position: absolute; inset-block-start: calc(var(--fx-border-width-default) * -1); inset-inline-end: calc(var(--fx-border-width-default) * -1); inline-size: calc(var(--_s) * 0.3); block-size: calc(var(--_s) * 0.3); border-end-start-radius: calc(var(--fx-radius-badge) / 2); border-inline-start: var(--fx-border-width-default) solid var(--fx-border-color-strong); border-block-end: var(--fx-border-width-default) solid var(--fx-border-color-strong); background: var(--fx-bg-subtle); }\n  .fx-file__icon > span { margin-inline-start: calc(var(--fx-border-width-default) * -1 - var(--_s) * 0.1); padding: 0 calc(var(--_s) * 0.08); border-radius: calc(var(--fx-radius-badge) / 3); background: var(--_c); }\n  .fx-file__icon[data-type=\"pdf\"] { --_c: var(--fx-bg-category-coral); }\n  .fx-file__icon[data-type=\"doc\"] { --_c: var(--fx-bg-category-blue); }\n  .fx-file__icon[data-type=\"xls\"] { --_c: var(--fx-bg-category-green); }\n  .fx-file__icon[data-type=\"ppt\"] { --_c: var(--fx-bg-category-pink); }\n  .fx-file__icon[data-type=\"zip\"] { --_c: var(--fx-bg-category-yellow); }\n  .fx-file__icon[data-type=\"img\"] { --_c: var(--fx-bg-category-purple); }\n  .fx-file__icon[data-type=\"txt\"] { --_c: var(--fx-bg-muted); color: var(--fx-text-primary); }\n  .fx-file__icon[data-size=\"sm\"] { --_s: var(--fx-control-h-sm); }\n  .fx-file__icon[data-size=\"lg\"] { --_s: var(--fx-control-h-lg); }\n  \n  .fx-file__item { display: flex; align-items: center; gap: var(--fx-space-3); min-inline-size: 0; font-size: var(--fx-font-size-sm); }\n  .fx-file__meta { display: grid; min-inline-size: 0; }\n  .fx-file__name { overflow: hidden; color: var(--fx-text-primary); font-weight: var(--fx-font-weight-medium); text-overflow: ellipsis; white-space: nowrap; }\n  .fx-file__size { color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); font-variant-numeric: tabular-nums; }\n  @media (forced-colors: active) { .fx-file__icon > span { border: var(--fx-border-width-default) solid CanvasText; } }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div class=\"fx-field\">\n  <label class=\"fx-label\" for=\"fayl1\">Şartnoma nusxasi</label>\n  <input class=\"fx-file\" id=\"fayl1\" type=\"file\" accept=\".pdf,image/*\" aria-describedby=\"fayl1-h\">\n  <span class=\"fx-hint\" id=\"fayl1-h\">PDF yoki rasm, 10 MB gaça.</span>\n</div>\n<div class=\"fx-field\" data-invalid>\n  <label class=\"fx-label\" for=\"fayl2\">Rasmlar</label>\n  <input class=\"fx-file\" id=\"fayl2\" type=\"file\" multiple accept=\"image/*\" aria-describedby=\"fayl2-h\">\n  <span class=\"fx-hint\" id=\"fayl2-h\">Eng köpi 5 ta rasm tanlang.</span>\n</div>\n<!-- Fayl turi belgilari (4.142) -->\n<div class=\"fx-file__item\"><span class=\"fx-file__icon\" data-type=\"pdf\" aria-hidden=\"true\"><span>PDF</span></span><span class=\"fx-file__meta\"><span class=\"fx-file__name\">Şartnoma №214 — Aziz Karimov.pdf</span><span class=\"fx-file__size\">PDF · 1,2 MB</span></span></div>\n<div class=\"fx-file__item\"><span class=\"fx-file__icon\" data-type=\"xls\" aria-hidden=\"true\"><span>XLS</span></span><span class=\"fx-file__meta\"><span class=\"fx-file__name\">Oktyabr savdo hisoboti.xlsx</span><span class=\"fx-file__size\">Excel · 384 KB</span></span></div>\n<div class=\"fx-file__item\"><span class=\"fx-file__icon\" data-type=\"doc\" aria-hidden=\"true\"><span>DOC</span></span><span class=\"fx-file__meta\"><span class=\"fx-file__name\">Tijoriy taklif.docx</span><span class=\"fx-file__size\">Word · 96 KB</span></span></div>\n<span class=\"fx-file__icon\" data-type=\"zip\" data-size=\"sm\" aria-hidden=\"true\"><span>ZIP</span></span> <span class=\"fx-file__icon\" data-type=\"img\" aria-hidden=\"true\"><span>JPG</span></span> <span class=\"fx-file__icon\" data-type=\"ppt\" data-size=\"lg\" aria-hidden=\"true\"><span>PPT</span></span>",
+    "dont": [
+      "Native input'ni yaşirib, örniga div-tugma yasamang — klaviatura va ekran öquvçi buziladi.",
+      "Hajm va turni faqat xatoda aytmang — hint'da oldindan yozing.",
+      "Fayl turini faqat rang bilan bildirmang — yorliq (PDF, XLS) va nom/hajm qatorida tur sözi bölsin."
+    ],
+    "a11y": "Native input: Tab bilan fokus, Space/Enter oynani oçadi; körinadigan label va aria-describedby (hint).",
+    "qisqa": "Qurilmadan fayl tanlaşga imkon beradi va tanlangan fayl nomini körsatadi.",
+    "category": "input",
+    "layer": "primitive",
+    "implementation": "css-native",
+    "whenToUse": [
+      "Bitta yoki bir neçta fayl tanlaş, sudrab taşlaş şart emas (forma, profil)."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Sudrab taşlaş va katta yuklaş maydoni",
+        "use": "dropzone"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "input",
+        "selector": ".fx-file",
+        "required": true
+      },
+      {
+        "part": "type-icon",
+        "selector": ".fx-file__icon"
+      },
+      {
+        "part": "item",
+        "selector": ".fx-file__item"
+      },
+      {
+        "part": "name",
+        "selector": ".fx-file__name"
+      },
+      {
+        "part": "size",
+        "selector": ".fx-file__size"
+      }
+    ],
+    "options": {
+      "size": {
+        "attr": "data-size",
+        "default": "md",
+        "values": [
+          {
+            "value": "sm"
+          },
+          {
+            "value": "lg"
+          }
+        ]
+      },
+      "type": {
+        "attr": "data-type",
+        "selector": ".fx-file__icon",
+        "default": null,
+        "values": [
+          {
+            "value": "pdf"
+          },
+          {
+            "value": "doc"
+          },
+          {
+            "value": "xls"
+          },
+          {
+            "value": "ppt"
+          },
+          {
+            "value": "zip"
+          },
+          {
+            "value": "img"
+          },
+          {
+            "value": "txt"
+          }
+        ]
+      },
+      "iconSize": {
+        "attr": "data-size",
+        "selector": ".fx-file__icon",
+        "default": "md",
+        "values": [
+          {
+            "value": "sm",
+            "selector": ".fx-file__icon[data-size=\"sm\"]"
+          },
+          {
+            "value": "lg",
+            "selector": ".fx-file__icon[data-size=\"lg\"]"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "hover",
+        "trigger": "interaction",
+        "selector": ":hover"
+      },
+      {
+        "name": "focus",
+        "trigger": "interaction",
+        "selector": ":focus-visible"
+      },
+      {
+        "name": "disabled",
+        "trigger": "attribute",
+        "selector": ":disabled"
+      },
+      {
+        "name": "invalid",
+        "trigger": "attribute",
+        "selector": "[data-invalid]"
+      }
+    ],
+    "accessibility": {
+      "role": "button",
+      "keyboard": [
+        {
+          "keys": "Space / Enter",
+          "action": "Fayl tanlaş oynasini oçadi"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-category-blue",
+      "--fx-bg-category-coral",
+      "--fx-bg-category-green",
+      "--fx-bg-category-pink",
+      "--fx-bg-category-purple",
+      "--fx-bg-category-yellow",
+      "--fx-bg-field",
+      "--fx-bg-muted",
+      "--fx-bg-subtle",
+      "--fx-bg-surface",
+      "--fx-border-color-error",
+      "--fx-border-color-field",
+      "--fx-border-color-focus",
+      "--fx-border-color-strong",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-control-h-lg",
+      "--fx-control-h-md",
+      "--fx-control-h-sm",
+      "--fx-ease-standard",
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-font-weight-medium",
+      "--fx-font-weight-semibold",
+      "--fx-knob-pill",
+      "--fx-motion-fast",
+      "--fx-radius-badge",
+      "--fx-radius-control",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-text-disabled",
+      "--fx-text-on-category",
+      "--fx-text-primary",
+      "--fx-text-secondary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.22.0",
+    "updated": "0.28.0",
+    "changes": [
+      {
+        "version": "0.28.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Fayl turi belgilari (pdf, doc, xls, ppt, zip, img, txt) va fayl qatori"
+          }
+        ]
+      },
+      {
+        "version": "0.22.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Fayl tugmasi: oddiy «Fayl tanlaş» maydoni"
+          }
+        ]
+      }
+    ]
+  }
+}

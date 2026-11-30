@@ -1,0 +1,113 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "listpage",
+  "type": "registry:style",
+  "title": "Röyxat sahifasi",
+  "description": "Röyxat sahifasi qolipi: sarlavha + son + asosiy amal → xulosa tasmasi → saqlangan körinişlar → filtr qatori → jadval → sahifalaş; ommaviy panel jadval ostida suzadi. Qolip faqat tartib beradi, komponentlar — alohida.",
+  "files": [
+    {
+      "path": "foxui/listpage.css",
+      "type": "registry:file",
+      "target": "foxui/listpage.css",
+      "content": "@layer fx.components {\n  \n  .fx-listpage { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--fx-space-4); align-content: start; min-inline-size: 0; }\n  .fx-listpage__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--fx-space-3); }\n  .fx-listpage__title { display: flex; align-items: baseline; gap: var(--fx-space-3); margin: 0; font-size: var(--fx-font-size-xl); font-weight: var(--fx-font-weight-semibold); line-height: 1.2; }\n  .fx-listpage__n { color: var(--fx-text-tertiary); font-size: var(--fx-font-size-md); font-weight: var(--fx-font-weight-regular); font-variant-numeric: tabular-nums; }\n  .fx-listpage__actions { display: flex; align-items: center; gap: var(--fx-space-2); }\n  .fx-listpage__table { min-inline-size: 0; border: var(--fx-border-width-default) solid var(--fx-border-color-surface); border-radius: var(--fx-radius-surface); background: var(--fx-bg-surface); overflow: clip; }\n  .fx-listpage__table .fx-table-scroll { max-block-size: calc(var(--fx-control-h-lg) * 12); }\n  .fx-listpage__foot { padding-inline: var(--fx-space-1); }\n  \n  .fx-listpage__body { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--fx-space-5); align-items: start; }\n  .fx-listpage__main { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--fx-space-4); align-content: start; min-inline-size: 0; }\n  @media (max-width: 839.98px) { .fx-listpage__body > .fx-facets { max-inline-size: none; } }\n  @media (min-width: 840px) {\n    .fx-listpage__body { grid-template-columns: calc(var(--fx-nav-width) * 1.1) minmax(0, 1fr); }\n    .fx-listpage__body > .fx-facets { position: sticky; inset-block-start: var(--fx-space-4); max-block-size: calc(100dvh - var(--fx-space-8)); overflow: auto; overscroll-behavior: contain; }\n  }\n  \n  @media (max-width: 599.98px) { .fx-listpage__actions { inline-size: 100%; } }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div class=\"fx-listpage\">\n  <header class=\"fx-listpage__head\"><h2 class=\"fx-listpage__title\">Arizalar <span class=\"fx-listpage__n\">248</span></h2><div class=\"fx-listpage__actions\"><button class=\"fx-btn\" data-variant=\"primary\" type=\"button\">Yangi ariza</button></div></header>\n  <div class=\"fx-views\" role=\"group\" aria-label=\"Körinişlar\"><button class=\"fx-views__item\" type=\"button\" aria-pressed=\"true\">Hammasi <span class=\"fx-views__count\">248</span></button><button class=\"fx-views__item\" type=\"button\" aria-pressed=\"false\">Muddati ötgan <span class=\"fx-views__count\" data-tone=\"error\">12</span></button></div>\n  <div class=\"fx-filterbar\" data-fx-filterbar><div class=\"fx-filterbar__main\" role=\"search\" aria-label=\"Filtrlaş\"><div class=\"fx-filterbar__search\"><label class=\"fx-search\" data-size=\"sm\"><input class=\"fx-search__input\" type=\"search\" placeholder=\"Qidiriş\" aria-label=\"Qidiriş\"></label></div></div></div>\n  <div class=\"fx-listpage__table\"><div class=\"fx-table-scroll\"><table class=\"fx-table\"><caption class=\"fx-sr-only\">Arizalar</caption><thead><tr><th scope=\"col\">Mijoz</th><th scope=\"col\" data-type=\"num\">Summa</th></tr></thead><tbody><tr><td>Aziz</td><td data-type=\"num\">1 200 000</td></tr><tr><td>Bobur</td><td data-type=\"num\">450 000</td></tr></tbody></table></div></div>\n  <div class=\"fx-listpage__foot\"><nav class=\"fx-pagination\" data-variant=\"minimal\" aria-label=\"Sahifalar\"><span class=\"fx-pagination__info\">1–2 / 248</span><a class=\"fx-pagination__page\" aria-disabled=\"true\" aria-label=\"Oldingi\">‹</a><a class=\"fx-pagination__page\" href=\"#\" aria-label=\"Keyingi\">›</a></nav></div>\n</div>",
+    "dont": [
+      "Qolipga dashboard grafiklarini qöymang — u boş panel.",
+      "Jadvalni sahifa bilan birga aylantirmang — jadval öz hududida (fx-table-scroll).",
+      "Ommaviy panelni jadval içiga qöymang — pastda suzadi (fx-bulkbar)."
+    ],
+    "a11y": "Sarlavha <h2>, filtr qatori role=\"search\", jadvalda <caption>; tanlov özgarganda ommaviy panel aria-live bilan e'lon qiladi (bulkbar).",
+    "qisqa": "Röyxat sahifasida sarlavha, filtrlar, jadval va sahifalar orasida ötiş joyini belgilaydi.",
+    "category": "layout",
+    "layer": "pattern",
+    "implementation": "css",
+    "whenToUse": [
+      "CRM/ERP'da jadvalli röyxat ekrani."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Boş panel (körsatkiçlar, grafiklar)",
+        "use": "layout"
+      },
+      {
+        "text": "Karta körinişidagi röyxat",
+        "use": "list"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-listpage",
+        "required": true
+      },
+      {
+        "part": "head",
+        "selector": ".fx-listpage__head"
+      },
+      {
+        "part": "title",
+        "selector": ".fx-listpage__title"
+      },
+      {
+        "part": "n",
+        "selector": ".fx-listpage__n"
+      },
+      {
+        "part": "actions",
+        "selector": ".fx-listpage__actions"
+      },
+      {
+        "part": "table",
+        "selector": ".fx-listpage__table"
+      },
+      {
+        "part": "foot",
+        "selector": ".fx-listpage__foot"
+      }
+    ],
+    "options": {},
+    "states": [],
+    "accessibility": {
+      "role": "region",
+      "keyboard": []
+    },
+    "tokens": [
+      "--fx-bg-surface",
+      "--fx-border-color-surface",
+      "--fx-border-width-default",
+      "--fx-control-h-lg",
+      "--fx-font-size-md",
+      "--fx-font-size-xl",
+      "--fx-font-weight-regular",
+      "--fx-font-weight-semibold",
+      "--fx-nav-width",
+      "--fx-radius-surface",
+      "--fx-space-1",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-space-5",
+      "--fx-space-8",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.23.0",
+    "updated": "0.23.0",
+    "changes": [
+      {
+        "version": "0.23.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Röyxat sahifasi qolipi (sarlavha, körinişlar, filtr, jadval, sahifalaş)"
+          }
+        ]
+      }
+    ]
+  }
+}

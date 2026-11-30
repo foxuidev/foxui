@@ -1,0 +1,160 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "link",
+  "type": "registry:style",
+  "title": "Havola",
+  "description": "Boşqa sahifa yoki manzilga ötadigan matn. Brend rangida, tagi çizilgan; ustiga borilganda çiziq yöqoladi. Kengaytma: target=_blank / data-external ↗ ikoni (matnda “yangi oynada” bölsin), data-variant=more (“Hammasi →”), data-visited (ixtiyoriy), bosmada manzil çiqadi. Harakat (4.37): data-underline=\"grow\" — tinç holatda xira çiziq, ustiga borilganda yoki fokusda töliq çiziq boşidan oxiriga çiziladi va çiqişda oxiriga qarab yiğiladi (RTL'da öngdan); data-weight=\"bold\" — qalinroq çiziq. Menyu, footer va maqola içida işlaydi; harakat kamaytirilsa çiziq darhol paydo böladi.",
+  "files": [
+    {
+      "path": "foxui/link.css",
+      "type": "registry:file",
+      "target": "foxui/link.css",
+      "content": "@layer fx.components {\n  \n  .fx-link {\n    color: var(--fx-text-brand);\n    font-weight: var(--fx-font-weight-medium);\n    text-decoration: underline;\n    text-decoration-thickness: var(--fx-border-width-default);\n    text-underline-offset: calc(var(--fx-space-1) * 0.75);\n    border-radius: var(--fx-radius-badge);\n    transition: color var(--fx-motion-fast) var(--fx-ease-standard), text-decoration-color var(--fx-motion-fast) var(--fx-ease-standard);\n  }\n  .fx-link:hover { text-decoration-color: transparent; }\n  .fx-link:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); }\n  .fx-link[data-tone=\"muted\"] { color: var(--fx-text-secondary); }\n  \n  [data-fx-motion=\"expressive\"] .fx-link { text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0% var(--fx-border-width-default) no-repeat; transition: color var(--fx-motion-fast) var(--fx-ease-standard), background-size var(--fx-motion-base) var(--fx-ease-enter); }\n  [data-fx-motion=\"expressive\"] .fx-link:hover { background-size: 100% var(--fx-border-width-default); }\n  \n  .fx-link[data-underline=\"grow\"] {\n    --_line: var(--fx-border-width-default);\n    text-decoration: none;\n    background:\n      linear-gradient(currentColor, currentColor) 100% 100% / 0% var(--_line) no-repeat,\n      linear-gradient(color-mix(in oklab, currentColor 28%, transparent), color-mix(in oklab, currentColor 28%, transparent)) 0 100% / 100% var(--_line) no-repeat;\n    padding-block-end: calc(var(--fx-space-1) / 4);\n    box-decoration-break: clone;\n    -webkit-box-decoration-break: clone;\n    transition: color var(--fx-motion-fast) var(--fx-ease-standard), background-size var(--fx-motion-slow) var(--fx-ease-emphasized);\n  }\n  .fx-link[data-underline=\"grow\"]:is(:hover, :focus-visible) { background-position: 0 100%, 0 100%; background-size: 100% var(--_line), 100% var(--_line); }\n  .fx-link[data-underline=\"grow\"]:dir(rtl) { background-position: 0 100%, 0 100%; }\n  .fx-link[data-underline=\"grow\"]:dir(rtl):is(:hover, :focus-visible) { background-position: 100% 100%, 0 100%; }\n  .fx-link[data-underline=\"grow\"][data-weight=\"bold\"] { --_line: var(--fx-border-width-focus); }\n  \n  .fx-link[target=\"_blank\"]::after, .fx-link[data-external]::after { content: \"\"; display: inline-block; inline-size: 0.85em; block-size: 0.85em; margin-inline-start: calc(var(--fx-space-1) / 2); vertical-align: -0.05em; background: currentColor; mask: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 11.5 11.5 4.5 M5.5 4.5h6v6' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E\") center / contain no-repeat; }\n  \n  .fx-link:is([target=\"_blank\"], [data-external])::after { transition: translate var(--fx-motion-fast) var(--fx-ease-standard); }\n  .fx-link:is([target=\"_blank\"], [data-external]):hover::after { translate: 0.08em -0.08em; }\n  \n  .fx-link[data-variant=\"more\"] { display: inline-flex; align-items: center; gap: var(--fx-space-1); text-decoration: none; }\n  .fx-link[data-variant=\"more\"]::after { content: \"→\"; transition: translate var(--fx-motion-base) var(--fx-ease-standard); }\n  .fx-link[data-variant=\"more\"]:dir(rtl)::after { content: \"←\"; }\n  .fx-link[data-variant=\"more\"]:hover { text-decoration: underline; text-decoration-color: currentColor; }\n  .fx-link[data-variant=\"more\"]:hover::after { translate: var(--fx-space-1) 0; }\n  .fx-link[data-variant=\"more\"]:dir(rtl):hover::after { translate: calc(var(--fx-space-1) * -1) 0; }\n  \n  .fx-link[data-visited]:visited { color: var(--fx-text-secondary); }\n  @media print { .fx-link[href^=\"http\"]:not([data-variant=\"more\"])::after { content: \" (\" attr(href) \")\"; display: inline; inline-size: auto; block-size: auto; background: none; mask: none; color: var(--fx-text-secondary); font-size: 0.85em; word-break: break-all; } }\n  @media (forced-colors: active) { .fx-link { color: LinkText; } .fx-link[data-underline=\"grow\"] { background: none; text-decoration: underline; } .fx-link:visited { color: VisitedText; } }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<p>Batafsil: <a class=\"fx-link\" href=\"#\">foydalaniş şartlari</a>.</p>\n<p><a class=\"fx-link\" data-tone=\"muted\" href=\"#\">Yordam markazi</a></p>\n<a class=\"fx-link\" href=\"https://example.uz\" target=\"_blank\" rel=\"noopener\">Hujjatlar<span class=\"fx-sr-only\"> (yangi oynada)</span></a> <a class=\"fx-link\" data-variant=\"more\" href=\"#\">Hammasi</a>\n<nav aria-label=\"Pastki menyu\" style=\"display:flex;flex-wrap:wrap;gap:var(--fx-space-5);margin-block-start:var(--fx-space-4)\"><a class=\"fx-link\" data-underline=\"grow\" data-tone=\"muted\" href=\"#\">Narxlar</a><a class=\"fx-link\" data-underline=\"grow\" data-tone=\"muted\" href=\"#\">Hujjatlar</a><a class=\"fx-link\" data-underline=\"grow\" data-tone=\"muted\" href=\"#\">Nima yangi</a><a class=\"fx-link\" data-underline=\"grow\" data-weight=\"bold\" href=\"#\">Boğlaniş</a></nav>",
+    "dont": [
+      "Amal uçun havola işlatmang (saqlaş, öçiriş) — tugma.",
+      "data-underline=\"grow\"ni uzun abzatsdagi har havolaga qöymang — menyu, footer va kartalar uçun."
+    ],
+    "a11y": "Havola matni özi ma'noli bölsin («bu yerga bosing» emas).",
+    "qisqa": "Foydalanuvçini boşqa sahifa yoki kerakli manzilga olib boradigan bosiluvçi matn.",
+    "category": "navigation",
+    "layer": "molecule",
+    "implementation": "css-native",
+    "whenToUse": [
+      "Boşqa sahifaga yoki manzilga ötiş matn içida."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Amal bajariş",
+        "use": "button"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-link",
+        "required": true
+      }
+    ],
+    "options": {
+      "tone": {
+        "attr": "data-tone",
+        "default": "brand",
+        "values": [
+          {
+            "value": "brand"
+          },
+          {
+            "value": "muted"
+          }
+        ]
+      },
+      "variant": {
+        "attr": "data-variant",
+        "default": null,
+        "values": [
+          {
+            "value": "more"
+          }
+        ]
+      },
+      "underline": {
+        "attr": "data-underline",
+        "default": null,
+        "values": [
+          {
+            "value": "grow",
+            "note": "hover/fokusda çiziq çiziladi (4.37)"
+          }
+        ]
+      },
+      "weight": {
+        "attr": "data-weight",
+        "default": null,
+        "values": [
+          {
+            "value": "bold",
+            "note": "qalin çiziq (faqat grow bilan)"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "hover",
+        "trigger": "interaction",
+        "selector": ":hover"
+      },
+      {
+        "name": "focus",
+        "trigger": "interaction",
+        "selector": ":focus-visible"
+      }
+    ],
+    "accessibility": {
+      "apg": "link",
+      "role": "link",
+      "keyboard": [
+        {
+          "keys": "Enter",
+          "action": "Ötadi"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-border-color-focus",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-ease-emphasized",
+      "--fx-ease-enter",
+      "--fx-ease-standard",
+      "--fx-font-weight-medium",
+      "--fx-motion-base",
+      "--fx-motion-fast",
+      "--fx-motion-slow",
+      "--fx-radius-badge",
+      "--fx-space-1",
+      "--fx-text-brand",
+      "--fx-text-secondary"
+    ],
+    "since": "0.8.0",
+    "updated": "0.35.1",
+    "changes": [
+      {
+        "version": "0.35.1",
+        "date": "2026-10-19",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Taşqi havola belgisi qutili ikon örniga oddiy ↗ strelka; hover'da strelka yönalişi böyiça siljiydi"
+          }
+        ]
+      },
+      {
+        "version": "0.29.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Havola: data-underline=\"grow\" (4.37) — xira asos çiziq ustida töliq çiziq boşidan çiziladi va oxiriga yiğiladi, RTL'da öngdan, fokusda ham."
+          }
+        ]
+      },
+      {
+        "version": "0.8.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Havola — brend rangida, tagi çizilgan, fokus halqasi"
+          }
+        ]
+      }
+    ]
+  }
+}

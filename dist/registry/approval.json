@@ -1,0 +1,154 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "approval",
+  "type": "registry:style",
+  "title": "Tasdiqlaş sörovi (ruxsat / rad)",
+  "description": "Agent xavfli yoki qaytarib bölmaydigan amaldan oldin ruxsat söraydi: savol, nima özgarişi (tafsilot) va Ruxsat beriş / Rad etiş / Har doim ruxsat. Qaror tugmalarni natija satriga (ikon + söz) almaştiradi va fx-approval hodisasini çiqaradi.",
+  "files": [
+    {
+      "path": "foxui/approval.css",
+      "type": "registry:file",
+      "target": "foxui/approval.css",
+      "content": "@layer fx.components {\n  \n  .fx-approval { display: grid; gap: var(--fx-space-3); padding: var(--fx-space-4); border: var(--fx-border-width-default) solid var(--fx-fg-warning); border-radius: var(--fx-radius-overlay); background: var(--fx-bg-surface); font-size: var(--fx-font-size-sm); }\n  .fx-approval[data-state=\"approved\"] { border-color: var(--fx-border-color-default); }\n  .fx-approval[data-state=\"denied\"] { border-color: var(--fx-border-color-default); }\n  .fx-approval__head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--fx-space-1) var(--fx-space-3); align-items: start; }\n  .fx-approval__head > svg { grid-row: span 2; inline-size: var(--fx-size-icon-lg); block-size: var(--fx-size-icon-lg); fill: none; stroke: var(--fx-fg-warning); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }\n  .fx-approval__title { margin: 0; color: var(--fx-text-primary); font-size: var(--fx-font-size-md); font-weight: var(--fx-font-weight-semibold); }\n  .fx-approval__text { margin: 0; color: var(--fx-text-secondary); line-height: 1.5; }\n  .fx-approval__detail { margin: 0; padding: var(--fx-space-2) var(--fx-space-3); overflow-x: auto; border-radius: var(--fx-radius-badge); background: var(--fx-bg-muted); color: var(--fx-text-primary); font-family: var(--fx-font-family-mono); font-size-adjust: var(--fx-font-adjust-mono); font-size: var(--fx-font-size-xs); line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }\n  .fx-approval__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--fx-space-2); }\n  .fx-approval[data-state=\"approved\"] .fx-approval__actions, .fx-approval[data-state=\"denied\"] .fx-approval__actions { display: none; }\n  .fx-approval__result { display: flex; align-items: center; gap: var(--fx-space-2); margin: 0; font-weight: var(--fx-font-weight-medium); }\n  .fx-approval__result:empty { display: none; }\n  .fx-approval__result:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-default); border-radius: var(--fx-radius-badge); }\n  .fx-approval__result::before { content: \"\"; flex: none; inline-size: var(--fx-size-icon-md); block-size: var(--fx-size-icon-md); background: currentColor; mask: center / contain no-repeat url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 3a9 9 0 100 18 9 9 0 000-18zm-1.2 12.4l-3.3-3.3 1.1-1.1 2.2 2.2 4.6-4.6 1.1 1.1-5.7 5.7z'/%3E%3C/svg%3E\"); }\n  .fx-approval[data-state=\"approved\"] .fx-approval__result { color: var(--fx-fg-success); }\n  .fx-approval[data-state=\"denied\"] .fx-approval__result { color: var(--fx-fg-error); }\n  .fx-approval[data-state=\"denied\"] .fx-approval__result::before { mask-image: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 3a9 9 0 100 18 9 9 0 000-18zm-3.2 5.7l1.1-1.1L12 9.7l2.1-2.1 1.1 1.1-2.1 2.1 2.1 2.1-1.1 1.1-2.1-2.1-2.1 2.1-1.1-1.1 2.1-2.1z'/%3E%3C/svg%3E\"); }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div style=\"display:grid;gap:var(--fx-space-3)\"><section class=\"fx-approval\" data-autofocus data-fx-approval aria-labelledby=\"ap-t0\">\n  <div class=\"fx-approval__head\"><svg data-fx-icon=\"shield\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z\"/></svg><h4 class=\"fx-approval__title\" id=\"ap-t0\">Mijozlar bazasidan 12 ta yozuvni öçirişga ruxsat berasizmi?</h4><p class=\"fx-approval__text\">Oxirgi faollik 2 yildan oldin. Amalni qaytarib bölmaydi.</p></div>\n  <pre class=\"fx-approval__detail\">crm.yozuvlar.oʻchirish({ holat: \"faol\", oxirgi_faollik: \"&gt; 2 yil\" })  →  12 ta yozuv</pre>\n  <div class=\"fx-approval__actions\"><button type=\"button\" class=\"fx-btn\" data-variant=\"primary\" data-approve>Ruxsat beriş</button><button type=\"button\" class=\"fx-btn\" data-deny>Rad etiş</button><button type=\"button\" class=\"fx-btn\" data-variant=\"ghost\" data-always>Har doim ruxsat</button></div>\n  <p class=\"fx-approval__result\" role=\"status\"></p>\n</section><section class=\"fx-approval\" data-fx-approval data-state=\"approved\" aria-labelledby=\"ap-tapproved\">\n  <div class=\"fx-approval__head\"><svg data-fx-icon=\"shield\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z\"/></svg><h4 class=\"fx-approval__title\" id=\"ap-tapproved\">Mijozlar bazasidan 12 ta yozuvni öçirişga ruxsat berasizmi?</h4><p class=\"fx-approval__text\">Oxirgi faollik 2 yildan oldin. Amalni qaytarib bölmaydi.</p></div>\n  <pre class=\"fx-approval__detail\">crm.yozuvlar.oʻchirish({ holat: \"faol\", oxirgi_faollik: \"&gt; 2 yil\" })  →  12 ta yozuv</pre>\n  <div class=\"fx-approval__actions\"><button type=\"button\" class=\"fx-btn\" data-variant=\"primary\" data-approve>Ruxsat beriş</button><button type=\"button\" class=\"fx-btn\" data-deny>Rad etiş</button><button type=\"button\" class=\"fx-btn\" data-variant=\"ghost\" data-always>Har doim ruxsat</button></div>\n  <p class=\"fx-approval__result\" role=\"status\">Ruxsat berildi</p>\n</section><section class=\"fx-approval\" data-fx-approval data-state=\"denied\" aria-labelledby=\"ap-tdenied\">\n  <div class=\"fx-approval__head\"><svg data-fx-icon=\"shield\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z\"/></svg><h4 class=\"fx-approval__title\" id=\"ap-tdenied\">Mijozlar bazasidan 12 ta yozuvni öçirişga ruxsat berasizmi?</h4><p class=\"fx-approval__text\">Oxirgi faollik 2 yildan oldin. Amalni qaytarib bölmaydi.</p></div>\n  <pre class=\"fx-approval__detail\">crm.yozuvlar.oʻchirish({ holat: \"faol\", oxirgi_faollik: \"&gt; 2 yil\" })  →  12 ta yozuv</pre>\n  <div class=\"fx-approval__actions\"><button type=\"button\" class=\"fx-btn\" data-variant=\"primary\" data-approve>Ruxsat beriş</button><button type=\"button\" class=\"fx-btn\" data-deny>Rad etiş</button><button type=\"button\" class=\"fx-btn\" data-variant=\"ghost\" data-always>Har doim ruxsat</button></div>\n  <p class=\"fx-approval__result\" role=\"status\">Rad etildi</p>\n</section></div>",
+    "dont": [
+      "“Ruxsat”ni xavfsiz tugma qilib birinçi fokusga qöymang — fokus Rad etiş tugmasida (data-autofocus).",
+      "Nima özgarişini yaşirmang — aniq son va nom bilan tafsilot yozing.",
+      "“Har doim”ni qaytarib bölmaydigan amalga taklif qilmang."
+    ],
+    "a11y": "Savol aria-labelledby bilan. data-autofocus bölsa fokus xavfsiz tugmaga (Rad etiş) tuşadi. Qarordan keyin tugmalar yaşiriladi va fokus natija satriga (role=\"status\", tabindex=-1) ötadi — fokus yöqolmaydi. Natija ikon + söz.",
+    "qisqa": "Agent amalni bajarişdan oldin nima özgarişini aytadi va foydalanuvçidan ruxsat söraydi.",
+    "category": "feedback",
+    "layer": "compound",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Agent öçiriş, yuboriş, tölov kabi amaldan oldin ruxsat olişi kerak."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Foydalanuvçi boşlagan amalni tasdiqlaş (öçiriş tugmasi)",
+        "use": "dialog"
+      },
+      {
+        "text": "Oddiy xabar",
+        "use": "toast"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-approval",
+        "required": true
+      },
+      {
+        "part": "head",
+        "selector": ".fx-approval__head"
+      },
+      {
+        "part": "title",
+        "selector": ".fx-approval__title",
+        "required": true
+      },
+      {
+        "part": "text",
+        "selector": ".fx-approval__text"
+      },
+      {
+        "part": "detail",
+        "selector": ".fx-approval__detail"
+      },
+      {
+        "part": "actions",
+        "selector": ".fx-approval__actions",
+        "required": true
+      },
+      {
+        "part": "result",
+        "selector": ".fx-approval__result"
+      }
+    ],
+    "options": {
+      "state": {
+        "attr": "data-state",
+        "default": "pending",
+        "values": [
+          {
+            "value": "approved",
+            "note": "Ruxsat berilgan"
+          },
+          {
+            "value": "denied",
+            "note": "Rad etilgan"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "focus",
+        "trigger": "interaction",
+        "selector": ":focus-visible"
+      }
+    ],
+    "accessibility": {
+      "role": "group",
+      "keyboard": [
+        {
+          "keys": "Tab",
+          "action": "Tugmalar orasida"
+        },
+        {
+          "keys": "Enter, Space",
+          "action": "Qarorni qabul qiladi"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-muted",
+      "--fx-bg-surface",
+      "--fx-border-color-default",
+      "--fx-border-color-focus",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-fg-error",
+      "--fx-fg-success",
+      "--fx-fg-warning",
+      "--fx-font-adjust-mono",
+      "--fx-font-family-mono",
+      "--fx-font-size-md",
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-font-weight-medium",
+      "--fx-font-weight-semibold",
+      "--fx-radius-badge",
+      "--fx-radius-overlay",
+      "--fx-size-icon-lg",
+      "--fx-size-icon-md",
+      "--fx-space-1",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-text-primary",
+      "--fx-text-secondary"
+    ],
+    "since": "0.23.0",
+    "updated": "0.23.0",
+    "changes": [
+      {
+        "version": "0.23.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Tasdiqlaş sörovi — Ruxsat / Rad etiş / Har doim"
+          }
+        ]
+      }
+    ]
+  }
+}

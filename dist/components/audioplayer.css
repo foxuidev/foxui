@@ -1,0 +1,35 @@
+@layer fx.components {
+  
+  .fx-audioplayer { --fx-audio-bars: 48; box-sizing: border-box; max-inline-size: 100%; min-inline-size: 0; display: flex; align-items: center; gap: var(--fx-space-3); padding: var(--fx-space-3); border: var(--fx-border-width-default) solid var(--fx-border-color-surface); border-radius: var(--fx-radius-surface); background: var(--fx-bg-surface); color: var(--fx-text-primary); }
+  .fx-audioplayer__play {
+    flex: none; display: grid; place-items: center; inline-size: var(--fx-size-control-lg); block-size: var(--fx-size-control-lg); padding: 0;
+    border: 0; border-radius: var(--fx-radius-circle); background: var(--fx-bg-brand-solid); color: var(--fx-text-on-brand); cursor: pointer;
+    transition: background var(--fx-motion-fast) var(--fx-ease-standard), scale var(--fx-motion-instant) var(--fx-ease-standard);
+  }
+  .fx-audioplayer__play:hover { background: var(--fx-bg-brand-solid-hover); }
+  .fx-audioplayer__play:active { scale: var(--fx-motion-press); }
+  .fx-audioplayer__play:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); }
+  .fx-audioplayer__play::before { content: ""; inline-size: 50%; block-size: 50%; background: currentColor; mask: var(--_ic) center / contain no-repeat; }
+  .fx-audioplayer__play[data-icon="play"] { --_ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 4.5v15l12-7.5z' fill='black'/%3E%3C/svg%3E"); }
+  .fx-audioplayer__play[data-icon="pause"] { --_ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z' fill='black'/%3E%3C/svg%3E"); }
+  .fx-audioplayer__body { display: grid; gap: var(--fx-space-1); flex: 1; min-inline-size: 0; }
+  .fx-audioplayer__meta { display: flex; align-items: baseline; gap: var(--fx-space-2); min-inline-size: 0; }
+  .fx-audioplayer__title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--fx-font-size-sm); font-weight: var(--fx-font-weight-medium); }
+  .fx-audioplayer__sub { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); }
+  .fx-audioplayer__wave { min-inline-size: 0; overflow: hidden; display: flex; align-items: center; gap: calc(var(--fx-space-1) / 2); block-size: var(--fx-size-control-md); cursor: pointer; touch-action: none; border-radius: var(--fx-radius-nav); }
+  .fx-audioplayer__wave:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); }
+  .fx-audioplayer__bar { flex: 1; min-inline-size: calc(var(--fx-space-1) / 2); block-size: calc(var(--_h) * 1%); border-radius: var(--fx-radius-circle); background: var(--fx-border-color-strong); transition: background var(--fx-motion-fast) var(--fx-ease-standard); }
+  .fx-audioplayer__bar[data-played] { background: var(--fx-bg-brand-solid); }
+  .fx-audioplayer__time { color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .fx-audioplayer__speed {
+    flex: none; min-inline-size: var(--fx-size-control-md); block-size: var(--fx-size-control-sm); padding-inline: var(--fx-space-2);
+    border: var(--fx-border-width-default) solid var(--fx-border-color-default); border-radius: var(--fx-radius-control); background: transparent; color: var(--fx-text-secondary);
+    font: inherit; font-size: var(--fx-font-size-xs); font-variant-numeric: tabular-nums; cursor: pointer;
+  }
+  .fx-audioplayer__speed:hover { background: var(--fx-bg-muted); }
+  .fx-audioplayer__speed:active { background: var(--fx-bg-pressed); }
+  .fx-audioplayer__speed:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); }
+  .fx-audioplayer[data-size="sm"] { padding: var(--fx-space-2); gap: var(--fx-space-2); }
+  .fx-audioplayer[data-size="sm"] .fx-audioplayer__play { inline-size: var(--fx-size-control-md); block-size: var(--fx-size-control-md); }
+  .fx-audioplayer[data-size="sm"] .fx-audioplayer__wave { block-size: var(--fx-size-control-sm); }
+}

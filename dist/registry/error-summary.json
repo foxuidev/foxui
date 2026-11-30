@@ -1,0 +1,116 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "error-summary",
+  "type": "registry:style",
+  "title": "Xatolar xulosasi",
+  "description": "Forma tepasida: «Quyidagilarni tuzating» sarlavhasi va har xatoga havola. Yuborişda fokus şu blokka ketadi, havola bosilsa tegişli maydonga fokus beriladi. Maydon ostidagi xato matni bilan birga işlaydi, uni almaştirmaydi.",
+  "files": [
+    {
+      "path": "foxui/error-summary.css",
+      "type": "registry:file",
+      "target": "foxui/error-summary.css",
+      "content": "@layer fx.components {\n  \n  .fx-errors {\n    display: grid;\n    gap: var(--fx-space-2);\n    padding: var(--fx-space-4);\n    border-radius: var(--fx-radius-surface);\n    background: var(--fx-bg-error-subtle);\n    color: var(--fx-text-primary);\n    font-size: var(--fx-font-size-sm);\n  }\n  .fx-errors[hidden] { display: none; }\n  .fx-errors:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); }\n  \n  .fx-errors__title { display: flex; align-items: center; gap: var(--fx-space-2); margin: 0; font-size: inherit; font-weight: var(--fx-font-weight-semibold); color: var(--fx-fg-error); }\n  .fx-errors__title::before { content: \"\"; flex: none; inline-size: var(--fx-size-status-dot); block-size: var(--fx-size-status-dot); background: currentColor; rotate: 45deg; scale: 0.85; }\n  .fx-errors__list { display: grid; gap: var(--fx-space-1); margin: 0; padding: 0; padding-inline-start: var(--fx-space-5); }\n  .fx-errors__list a { color: var(--fx-fg-error); font-weight: var(--fx-font-weight-medium); text-decoration: underline; text-underline-offset: var(--fx-space-1); border-radius: var(--fx-radius-control); }\n  .fx-errors__list a:hover { text-decoration-thickness: var(--fx-border-width-focus); }\n  .fx-errors__list a:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div class=\"fx-errors\" data-fx-errsummary role=\"alert\" tabindex=\"-1\" aria-labelledby=\"xx-t\">\n  <h2 class=\"fx-errors__title\" id=\"xx-t\">Quyidagilarni tuzating</h2>\n  <ul class=\"fx-errors__list\">\n    <li><a href=\"#xx-ism\">Ismni yozing</a></li>\n    <li><a href=\"#xx-tel\">Telefon raqami 9 ta raqamdan iborat bölsin</a></li>\n  </ul>\n</div>\n<div class=\"fx-field\" data-invalid>\n  <label class=\"fx-label\" for=\"xx-ism\">Ism</label>\n  <input class=\"fx-input\" id=\"xx-ism\" aria-invalid=\"true\" aria-describedby=\"xx-ism-h\">\n  <span class=\"fx-hint\" id=\"xx-ism-h\">Ismni yozing.</span>\n</div>",
+    "dont": [
+      "Faqat bitta xato bölsa ham maydon ostidagi matnni olib taşlamang — xulosa qöşimça, almaştiriş emas.",
+      "Havola matnini maydon ostidagi matn bilan bir xil yozing — foydalanuvçi ikki xil gap öqimasin."
+    ],
+    "a11y": "role=\"alert\" va tabindex=\"-1\": yuborişda fokus blokka ketadi, ekran öquvçi sarlavhani öqiydi. Havola maydonning öziga (label emas) fokus beradi; har havola maydon id'siga işora qiladi.",
+    "qisqa": "Formadagi xatolarni tepada bir joyga yiğadi. Har bir havola tegişli maydonga olib boradi.",
+    "category": "feedback",
+    "layer": "molecule",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Forma yuborilganda bir neçta maydonda xato çiqqan."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Bitta umumiy xabar (server xatosi, tarmoq)",
+        "use": "alert"
+      },
+      {
+        "text": "Qisqa vaqtli xabar",
+        "use": "toast"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-errors",
+        "required": true
+      },
+      {
+        "part": "title",
+        "selector": ".fx-errors__title",
+        "required": true
+      },
+      {
+        "part": "list",
+        "selector": ".fx-errors__list",
+        "required": true
+      }
+    ],
+    "options": {},
+    "states": [
+      {
+        "name": "hidden",
+        "trigger": "attribute",
+        "selector": "[hidden]"
+      },
+      {
+        "name": "focus",
+        "trigger": "interaction",
+        "selector": ":focus-visible"
+      }
+    ],
+    "accessibility": {
+      "role": "alert",
+      "keyboard": [
+        {
+          "keys": "Tab",
+          "action": "Xato havolalari orasida"
+        },
+        {
+          "keys": "Enter",
+          "action": "Havola — tegişli maydonga fokus"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-error-subtle",
+      "--fx-border-color-focus",
+      "--fx-border-width-focus",
+      "--fx-fg-error",
+      "--fx-font-size-sm",
+      "--fx-font-weight-medium",
+      "--fx-font-weight-semibold",
+      "--fx-radius-control",
+      "--fx-radius-surface",
+      "--fx-size-status-dot",
+      "--fx-space-1",
+      "--fx-space-2",
+      "--fx-space-4",
+      "--fx-space-5",
+      "--fx-text-primary"
+    ],
+    "since": "0.22.0",
+    "updated": "0.22.0",
+    "changes": [
+      {
+        "version": "0.22.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Xatolar xulosasi: havola maydonga fokus beradi, fokus blokka ketadi"
+          }
+        ]
+      }
+    ]
+  }
+}

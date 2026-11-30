@@ -1,0 +1,24 @@
+@layer fx.components {
+  
+  .fx-install { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--fx-space-3) var(--fx-space-4); align-items: start; padding: var(--fx-space-4); padding-inline-end: calc(var(--fx-control-h-sm) + var(--fx-space-3)); border: var(--fx-border-width-default) solid var(--fx-border-color-surface); border-radius: var(--fx-radius-surface); background: var(--fx-bg-surface); }
+  .fx-install[hidden] { display: none; }
+  .fx-install__icon { inline-size: var(--fx-control-h-lg); block-size: var(--fx-control-h-lg); border-radius: calc(var(--fx-control-h-lg) * 0.22); object-fit: cover; background: var(--fx-bg-muted); }
+  
+  span.fx-install__icon { display: grid; place-items: center; background: var(--fx-bg-brand-subtle); color: var(--fx-text-brand); }
+  span.fx-install__icon svg { inline-size: var(--fx-size-icon-lg); block-size: var(--fx-size-icon-lg); }
+  .fx-install__body { display: grid; gap: var(--fx-space-1); min-inline-size: 0; }
+  .fx-install__title { margin: 0; font-size: var(--fx-font-size-md); font-weight: var(--fx-font-weight-semibold); line-height: var(--fx-line-height-snug); }
+  .fx-install__text { margin: 0; color: var(--fx-text-secondary); font-size: var(--fx-font-size-sm); line-height: var(--fx-line-height-normal); }
+  .fx-install__actions { grid-column: 2; display: flex; flex-wrap: wrap; gap: var(--fx-space-2); }
+  .fx-install__actions:not(:has(> :not([hidden]))) { display: none; }
+  .fx-install__steps { display: grid; gap: var(--fx-space-2); margin: 0; padding: 0; list-style: none; counter-reset: fx-install; font-size: var(--fx-font-size-sm); }
+  .fx-install__steps li { display: flex; align-items: center; gap: var(--fx-space-2); counter-increment: fx-install; }
+  .fx-install__steps li::before { content: counter(fx-install); display: inline-grid; place-items: center; flex: none; inline-size: var(--fx-space-5); block-size: var(--fx-space-5); border-radius: var(--fx-radius-circle); background: var(--fx-bg-muted); color: var(--fx-text-secondary); font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-semibold); }
+  .fx-install__steps svg { flex: none; inline-size: var(--fx-size-icon-md); block-size: var(--fx-size-icon-md); color: var(--fx-fg-info); }
+  .fx-install__steps b { font-weight: var(--fx-font-weight-semibold); }
+  .fx-install__close { position: absolute; inset-block-start: var(--fx-space-2); inset-inline-end: var(--fx-space-2); }
+  @media (max-width: 599.98px) {
+    .fx-install__actions { grid-column: 1 / -1; }
+    .fx-install__actions > .fx-btn { flex: 1 1 auto; }
+  }
+}

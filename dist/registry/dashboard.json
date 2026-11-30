@@ -1,0 +1,155 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "dashboard",
+  "type": "registry:style",
+  "title": "Dashboard qolipi",
+  "description": "Körsatkiçlar sahifasi qolipi (4.185): tepada sarlavha, yangilangan vaqt va davr tanlaş; KPI qatori (≤ 4, bitta hero raqam); 12 ustunli grafik kartalar töri (data-span: 4, 6, 8 yoki 12 — konteyner kengligiga qarab 2 yoki 1 ustunga tuşadi); pastda sönggi faollik. Içi mavjud komponentlardan: fx-stat, fx-chartcard, fx-chart, fx-table, fx-timeline.",
+  "files": [
+    {
+      "path": "foxui/dashboard.css",
+      "type": "registry:file",
+      "target": "foxui/dashboard.css",
+      "content": "@layer fx.components {\n  \n  .fx-dashboard { container-type: inline-size; display: grid; gap: var(--fx-space-5); min-inline-size: 0; }\n  .fx-dashboard__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--fx-space-3) var(--fx-space-5); }\n  .fx-dashboard__titles { display: grid; gap: var(--fx-space-1); min-inline-size: 0; }\n  .fx-dashboard__title { margin: 0; font-family: var(--fx-font-family-display); font-size-adjust: var(--fx-font-adjust-display); font-size: var(--fx-font-size-display-sm); font-weight: var(--fx-font-weight-semibold); line-height: 1.15; }\n  .fx-dashboard__updated { color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); font-variant-numeric: tabular-nums; }\n  .fx-dashboard__controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--fx-space-2); }\n  .fx-dashboard__kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(calc(var(--fx-popover-width) * 0.7), 1fr)); gap: var(--fx-space-4); }\n  .fx-dashboard__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--fx-space-4); align-items: stretch; }\n  .fx-dashboard__grid > * { grid-column: span 12; min-inline-size: 0; }\n  .fx-dashboard__section-title { grid-column: 1 / -1; margin: var(--fx-space-2) 0 0; color: var(--fx-text-secondary); font-size: var(--fx-font-size-sm); font-weight: var(--fx-font-weight-semibold); }\n  @container (min-width: 48rem) {\n    .fx-dashboard__grid > [data-span=\"4\"], .fx-dashboard__grid > [data-span=\"6\"] { grid-column: span 6; }\n    .fx-dashboard__grid > [data-span=\"8\"] { grid-column: span 12; }\n  }\n  @container (min-width: 72rem) {\n    .fx-dashboard__grid > [data-span=\"4\"] { grid-column: span 4; }\n    .fx-dashboard__grid > [data-span=\"8\"] { grid-column: span 8; }\n  }\n  \n  .fx-dashboard[aria-busy=\"true\"] :is(.fx-dashboard__kpis, .fx-dashboard__grid) { opacity: 0.5; pointer-events: none; transition: opacity var(--fx-motion-fast) var(--fx-ease-standard); }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<section class=\"fx-dashboard\" aria-labelledby=\"db-t\">\n  <header class=\"fx-dashboard__head\">\n    <div class=\"fx-dashboard__titles\"><h1 class=\"fx-dashboard__title\" id=\"db-t\">Savdo</h1><span class=\"fx-dashboard__updated\">Yangilandi: bugun, 10:42</span></div>\n    <div class=\"fx-dashboard__controls\"><div class=\"fx-segment\" data-size=\"sm\" role=\"group\" aria-label=\"Davr\"><button class=\"fx-segment__item\" type=\"button\" aria-pressed=\"false\">7 kun</button><button class=\"fx-segment__item\" type=\"button\" aria-pressed=\"true\">30 kun</button><button class=\"fx-segment__item\" type=\"button\" aria-pressed=\"false\">Yil</button></div></div>\n  </header>\n  <div class=\"fx-dashboard__kpis\">\n    <div class=\"fx-stat\" data-size=\"hero\"><span class=\"fx-stat__label\">Tuşum</span><span class=\"fx-stat__value\">132 mln</span><span class=\"fx-delta\" data-dir=\"up\" data-tone=\"good\">+8,2% <span class=\"fx-delta__period\">30 kunda</span></span></div>\n    <div class=\"fx-stat\"><span class=\"fx-stat__label\">Yopilgan bitimlar</span><span class=\"fx-stat__value\">48</span><span class=\"fx-delta\" data-dir=\"down\" data-tone=\"bad\">−4 <span class=\"fx-delta__period\">30 kunda</span></span></div>\n    <div class=\"fx-stat\"><span class=\"fx-stat__label\">Konversiya</span><span class=\"fx-stat__value\">10,6 %</span><span class=\"fx-delta\" data-dir=\"up\" data-tone=\"good\">+1,1 <span class=\"fx-delta__period\">30 kunda</span></span></div>\n  </div>\n  <div class=\"fx-dashboard__grid\">\n    <section class=\"fx-chartcard\" data-span=\"8\" aria-labelledby=\"db-c1\"><div class=\"fx-chartcard__head\"><div class=\"fx-chartcard__titles\"><h3 class=\"fx-chartcard__title\" id=\"db-c1\">Tuşum oylar böyiça</h3><span class=\"fx-chartcard__sub\">mln söm</span></div></div>\n      <div class=\"fx-chartcard__body\"><figure class=\"fx-chart\" data-fx-chart data-type=\"bar\" data-unit=\"mln söm\" data-ref=\"120:Reja\"><figcaption class=\"fx-sr-only\">Tuşum oylar böyiça</figcaption><table class=\"fx-chart__data\"><thead><tr><th>Oy</th><th>Tuşum</th></tr></thead><tbody><tr><th>May</th><td>86</td></tr><tr><th>Iyun</th><td>94</td></tr><tr><th>Iyul</th><td>90</td></tr><tr><th>Avg</th><td>108</td></tr><tr><th>Sen</th><td>121</td></tr><tr><th>Okt</th><td data-role=\"accent\">132</td></tr></tbody></table></figure></div></section>\n    <section class=\"fx-chartcard\" data-span=\"4\" aria-labelledby=\"db-c2\"><div class=\"fx-chartcard__head\"><div class=\"fx-chartcard__titles\"><h3 class=\"fx-chartcard__title\" id=\"db-c2\">Voronka</h3><span class=\"fx-chartcard__sub\">bitimlar · oktyabr</span></div></div>\n      <div class=\"fx-chartcard__body\"><figure class=\"fx-chart\" data-fx-chart data-type=\"funnel\"><figcaption class=\"fx-sr-only\">Savdo voronkasi</figcaption><table class=\"fx-chart__data\"><thead><tr><th>Bosqiç</th><th>Bitimlar</th></tr></thead><tbody><tr><th>Lid</th><td>452</td></tr><tr><th>Taklif</th><td>190</td></tr><tr><th>Muzokara</th><td>74</td></tr><tr><th>Yutildi</th><td>48</td></tr></tbody></table></figure></div></section>\n    <h2 class=\"fx-dashboard__section-title\">Sönggi faollik</h2>\n    <section class=\"fx-card\" data-span=\"12\"><ol class=\"fx-timeline\"><li class=\"fx-timeline__item\"><span class=\"fx-timeline__marker\"></span><div class=\"fx-timeline__content\"><p class=\"fx-timeline__title\">Dilnoza Yusupova bitim №209 ni yopdi — 12 mln söm</p><span class=\"fx-timeline__time\">09:58</span></div></li><li class=\"fx-timeline__item\"><span class=\"fx-timeline__marker\"></span><div class=\"fx-timeline__content\"><p class=\"fx-timeline__title\">Yangi lid: «Bek Quriliş» MChJ</p><span class=\"fx-timeline__time\">09:31</span></div></li></ol></section>\n  </div>\n</section>",
+    "dont": [
+      "Birinçi ekranga 7 dan köp karta va bittadan köp hero raqam qöymang.",
+      "Bitta dashboard'da 3 dan köp grafik turi işlatmang; har karta — bitta savol.",
+      "Sarlavhada ma'lumot yangilangan vaqtini tuşirib qoldirmang.",
+      "Karta içida içki aylantiriş qilmang — kartani kattalaştiring yoki «Hammasi» sahifasiga havola bering."
+    ],
+    "a11y": "Ildiz <section aria-labelledby> sarlavhaga; har karta öz sarlavhasi bilan (aria-labelledby); yangilanayotganda aria-busy=\"true\". Grafiklar «Jadval» körinişi bilan (fx-chart).",
+    "qisqa": "Asosiy körsatkiçlar, grafiklar va sönggi faollikni bir sahifada körsatadi.",
+    "category": "layout",
+    "layer": "pattern",
+    "implementation": "css",
+    "whenToUse": [
+      "Bölim yoki biznesning asosiy körsatkiçlari bir sahifada: savdo, arizalar, moliya."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Yozuvlar röyxati va filtr",
+        "use": "listpage"
+      },
+      {
+        "text": "Bitta yozuv tafsiloti",
+        "use": "recordpage"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-dashboard",
+        "required": true
+      },
+      {
+        "part": "head",
+        "selector": ".fx-dashboard__head",
+        "required": true
+      },
+      {
+        "part": "titles",
+        "selector": ".fx-dashboard__titles"
+      },
+      {
+        "part": "title",
+        "selector": ".fx-dashboard__title",
+        "required": true
+      },
+      {
+        "part": "updated",
+        "selector": ".fx-dashboard__updated"
+      },
+      {
+        "part": "controls",
+        "selector": ".fx-dashboard__controls"
+      },
+      {
+        "part": "kpis",
+        "selector": ".fx-dashboard__kpis"
+      },
+      {
+        "part": "grid",
+        "selector": ".fx-dashboard__grid",
+        "required": true
+      },
+      {
+        "part": "section-title",
+        "selector": ".fx-dashboard__section-title"
+      }
+    ],
+    "options": {
+      "span": {
+        "attr": "data-span",
+        "default": "12",
+        "values": [
+          {
+            "value": "4"
+          },
+          {
+            "value": "6"
+          },
+          {
+            "value": "8"
+          },
+          {
+            "value": "12"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "busy",
+        "trigger": "attribute",
+        "selector": "[aria-busy=\"true\"]"
+      }
+    ],
+    "accessibility": {
+      "apg": "landmarks",
+      "role": "region",
+      "keyboard": [
+        {
+          "keys": "Tab",
+          "action": "Davr tanlaş, KPI, grafiklar (← → nuqtalar), faollik — tartib bilan"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-ease-standard",
+      "--fx-font-adjust-display",
+      "--fx-font-family-display",
+      "--fx-font-size-display-sm",
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-font-weight-semibold",
+      "--fx-motion-fast",
+      "--fx-popover-width",
+      "--fx-space-1",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-space-5",
+      "--fx-text-secondary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.28.0",
+    "updated": "0.28.0",
+    "changes": [
+      {
+        "version": "0.28.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "new",
+            "text": "Dashboard qolipi: KPI qatori, 12 ustunli grafik töri, faollik"
+          }
+        ]
+      }
+    ]
+  }
+}

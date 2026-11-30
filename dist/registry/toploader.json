@@ -1,0 +1,98 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toploader",
+  "type": "registry:style",
+  "title": "Sahifa yuklaniş çiziği",
+  "description": "Sahifa tepasida ingiçka çiziq: navigatsiya yoki katta yuklaniş ketayotganini körsatadi. Aniqlanmagan (yurib ötadi) yoki aniq (--_value).",
+  "files": [
+    {
+      "path": "foxui/toploader.css",
+      "type": "registry:file",
+      "target": "foxui/toploader.css",
+      "content": "@layer fx.components {\n  \n  .fx-toploader { position: fixed; inset: 0 0 auto; z-index: 60; block-size: calc(var(--fx-border-width-focus) * 1.5); overflow: hidden; pointer-events: none;background: none; }\n  .fx-toploader[hidden] { display: none; }\n  .fx-toploader__bar { display: block; block-size: 100%; inline-size: var(--_value, 40%); background: var(--fx-bg-brand-solid); transition: inline-size var(--fx-motion-base) var(--fx-ease-standard); }\n  .fx-toploader:not([data-state=\"determinate\"]) .fx-toploader__bar { inline-size: 40%; animation: fx-toploader var(--fx-duration-indeterminate) var(--fx-ease-standard) infinite; }\n  @keyframes fx-toploader { from { translate: -100% 0; } to { translate: 250% 0; } }\n  @media (prefers-reduced-motion: reduce) { .fx-toploader:not([data-state=\"determinate\"]) .fx-toploader__bar { inline-size: 100%; animation: fx-pulse var(--fx-duration-pulse) var(--fx-ease-standard) infinite; } }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div class=\"fx-toploader\" role=\"progressbar\" aria-label=\"Sahifa yuklanmoqda\"><span class=\"fx-toploader__bar\"></span></div>\n<div class=\"fx-toploader\" data-state=\"determinate\" role=\"progressbar\" aria-label=\"Yuklanmoqda\" aria-valuenow=\"60\" aria-valuemin=\"0\" aria-valuemax=\"100\" style=\"--_value: 60%; inset-block-start: 8px\"><span class=\"fx-toploader__bar\"></span></div>",
+    "dont": [
+      "Doimiy qoldirmang — jarayon tugagaç hidden qiling.",
+      "Bu çiziq yagona signal bölmasin — uzoq jarayonda matnli holat ham bering."
+    ],
+    "a11y": "role=\"progressbar\" + aria-label; aniq bölsa aria-valuenow. Dekorativ işlatilsa aria-hidden va ota aria-busy.",
+    "qisqa": "Sahifa oçilayotgani yoki ma'lumot yuklanayotganini tepadagi ingiçka çiziq bilan bildiradi.",
+    "category": "feedback",
+    "layer": "primitive",
+    "implementation": "css",
+    "whenToUse": [
+      "Sahifalararo ötiş, katta yuklaniş."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Blok içidagi yuklaniş",
+        "use": "loading"
+      },
+      {
+        "text": "Bajariliş foizi ekranda asosiy",
+        "use": "progress"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-toploader",
+        "required": true
+      },
+      {
+        "part": "bar",
+        "selector": ".fx-toploader__bar",
+        "required": true
+      }
+    ],
+    "options": {
+      "state": {
+        "attr": "data-state",
+        "default": "indeterminate",
+        "values": [
+          {
+            "value": "determinate"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "hidden",
+        "trigger": "attribute",
+        "selector": "[hidden]"
+      }
+    ],
+    "accessibility": {
+      "role": "progressbar",
+      "keyboard": []
+    },
+    "tokens": [
+      "--fx-bg-brand-solid",
+      "--fx-border-width-focus",
+      "--fx-duration-indeterminate",
+      "--fx-duration-pulse",
+      "--fx-ease-standard",
+      "--fx-motion-base"
+    ],
+    "since": "0.22.0",
+    "updated": "0.22.0",
+    "changes": [
+      {
+        "version": "0.22.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Sahifa yuklaniş çiziği"
+          }
+        ]
+      }
+    ]
+  }
+}

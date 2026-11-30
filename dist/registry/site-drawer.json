@@ -1,0 +1,156 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "site-drawer",
+  "type": "registry:style",
+  "title": "Telefon menyusi",
+  "description": "Burger tugma oçadigan çapdan çiquvçi menyu varaği (#86): sarlavha + yopiş, havolalar, oçiladigan guruhlar (details), pastda amallar. Modal <dialog> — fokus içida qoladi, Esc va fonga bosiş yopadi, havola bosilsa yopiladi (foxui.js, data-fx-sitedrawer).",
+  "files": [
+    {
+      "path": "foxui/site-drawer.css",
+      "type": "registry:file",
+      "target": "foxui/site-drawer.css",
+      "content": "@layer fx.components {\n  \n  .fx-site-drawer {\n    inline-size: min(100vw - var(--fx-space-8), var(--fx-popover-width));\n    max-inline-size: none; block-size: 100dvh; max-block-size: 100dvh;\n    margin: 0 auto 0 0; padding: 0; overflow: auto;\n    border: 0; border-inline-end: var(--fx-border-width-default) solid var(--fx-border-color-default);\n    background: var(--fx-bg-page); color: var(--fx-text-primary); box-shadow: var(--fx-shadow-lg);\n  }\n  .fx-site-drawer:not([open]) { display: none; }\n  .fx-site-drawer[open] { display: flex; flex-direction: column; }\n  .fx-site-drawer::backdrop { background: color-mix(in oklab, var(--fx-bg-overlay) 40%, transparent); }\n  .fx-site-drawer { translate: calc(var(--fx-motion-shift-lg) * -1) 0; opacity: 0; transition: translate var(--fx-motion-exit-base) var(--fx-ease-exit), opacity var(--fx-motion-exit-base) var(--fx-ease-exit), display var(--fx-motion-exit-base) allow-discrete, overlay var(--fx-motion-exit-base) allow-discrete; }\n  .fx-site-drawer[open] { translate: 0 0; opacity: 1; transition-duration: var(--fx-motion-base); transition-timing-function: var(--fx-ease-enter); }\n  @starting-style { .fx-site-drawer[open] { translate: calc(var(--fx-motion-shift-lg) * -1) 0; opacity: 0; } }\n  .fx-site-drawer__head { display: flex; align-items: center; justify-content: space-between; gap: var(--fx-space-3); flex: none; min-block-size: var(--fx-size-topbar); padding-inline: var(--fx-space-4); border-block-end: var(--fx-border-width-default) solid var(--fx-border-color-default); font-weight: var(--fx-font-weight-semibold); }\n  .fx-site-drawer__body { display: grid; align-content: start; gap: var(--fx-space-1); flex: 1 1 auto; padding: var(--fx-space-3); }\n  .fx-site-drawer__link, .fx-site-drawer__group > summary {\n    display: flex; align-items: center; justify-content: space-between; gap: var(--fx-space-2);\n    min-block-size: var(--fx-size-control-lg); padding-inline: var(--fx-space-3);\n    border-radius: var(--fx-radius-nav); color: var(--fx-text-primary); font-size: var(--fx-font-size-md); font-weight: var(--fx-font-weight-medium); text-decoration: none; list-style: none; cursor: pointer;\n    transition: background-color var(--fx-motion-fast) var(--fx-ease-standard);\n  }\n  .fx-site-drawer__group > summary::-webkit-details-marker { display: none; }\n  .fx-site-drawer__link:hover, .fx-site-drawer__group > summary:hover { background: var(--fx-bg-muted); }\n  .fx-site-drawer__link:active, .fx-site-drawer__group > summary:active { background: var(--fx-bg-pressed); }\n  .fx-site-drawer__link[aria-current=\"page\"] { background: var(--fx-bg-subtle); }\n  .fx-site-drawer :is(.fx-site-drawer__link, .fx-site-drawer__group > summary):focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: calc(var(--fx-border-width-focus) * -1); }\n  .fx-site-drawer__group > summary::after { content: \"\"; flex: none; inline-size: var(--fx-size-icon-sm); block-size: var(--fx-size-icon-sm); background: var(--fx-text-tertiary); mask: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E\") center / contain no-repeat; transition: rotate var(--fx-motion-base) var(--fx-ease-standard); }\n  .fx-site-drawer__group[open] > summary::after { rotate: 180deg; }\n  .fx-site-drawer__sub { display: grid; gap: var(--fx-space-1); padding-inline-start: var(--fx-space-4); }\n  .fx-site-drawer__sub .fx-site-drawer__link { min-block-size: var(--fx-size-control-md); color: var(--fx-text-secondary); font-size: var(--fx-font-size-sm); }\n  .fx-site-drawer__foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--fx-space-2); flex: none; padding: var(--fx-space-4); border-block-start: var(--fx-border-width-default) solid var(--fx-border-color-default); }\n  .fx-site-drawer__foot > .fx-btn { flex: 1 1 auto; }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<button class=\"fx-btn\" commandfor=\"site-drawer\" command=\"show-modal\" aria-label=\"Menyu\">Menyu</button>\n<dialog class=\"fx-site-drawer\" id=\"site-drawer\" aria-label=\"Asosiy menyu\" data-fx-sitedrawer>\n  <div class=\"fx-site-drawer__head\"><span>Çorsu</span><button class=\"fx-close\" type=\"button\" commandfor=\"site-drawer\" command=\"close\" aria-label=\"Yopiş\"></button></div>\n  <nav class=\"fx-site-drawer__body\" aria-label=\"Asosiy\">\n    <details class=\"fx-site-drawer__group\">\n      <summary>Mahsulot</summary>\n      <div class=\"fx-site-drawer__sub\">\n        <a class=\"fx-site-drawer__link\" href=\"#\">Onlayn dökon</a>\n        <a class=\"fx-site-drawer__link\" href=\"#\">CRM</a>\n      </div>\n    </details>\n    <a class=\"fx-site-drawer__link\" href=\"#\" aria-current=\"page\">Narxlar</a>\n    <a class=\"fx-site-drawer__link\" href=\"#\">Hujjatlar</a>\n  </nav>\n  <div class=\"fx-site-drawer__foot\"><a class=\"fx-btn\" href=\"#\">Kiriş</a><a class=\"fx-btn\" data-variant=\"primary\" href=\"#\">Boşlaş</a></div>\n</dialog>",
+    "dont": [
+      "Menyuni keng ekranda varaq qilmang — site-header.",
+      "Guruhlarni 2 darajadan çuqur içma-iç qilmang."
+    ],
+    "a11y": "<dialog> + aria-label; showModal fokusni içida uşlaydi va Esc bilan yopadi; guruhlar — native details/summary.",
+    "qisqa": "Telefonda sayt bölimlari va amallarini ekran çetidan oçiladigan menyuda körsatadi.",
+    "category": "navigation",
+    "layer": "compound",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Telefonda sayt menyusi (burger)."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Ilova yon menyusi",
+        "use": "shell"
+      },
+      {
+        "text": "Tafsilot paneli (öng tomondan)",
+        "use": "sheet"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-site-drawer",
+        "required": true
+      },
+      {
+        "part": "head",
+        "selector": ".fx-site-drawer__head"
+      },
+      {
+        "part": "body",
+        "selector": ".fx-site-drawer__body",
+        "required": true
+      },
+      {
+        "part": "link",
+        "selector": ".fx-site-drawer__link"
+      },
+      {
+        "part": "group",
+        "selector": ".fx-site-drawer__group"
+      },
+      {
+        "part": "sub",
+        "selector": ".fx-site-drawer__sub"
+      },
+      {
+        "part": "foot",
+        "selector": ".fx-site-drawer__foot"
+      }
+    ],
+    "options": {},
+    "states": [
+      {
+        "name": "open",
+        "trigger": "attribute",
+        "selector": "[open]"
+      },
+      {
+        "name": "current",
+        "trigger": "attribute",
+        "selector": "[aria-current=\"page\"]"
+      }
+    ],
+    "accessibility": {
+      "apg": "dialog-modal",
+      "role": "dialog",
+      "keyboard": [
+        {
+          "keys": "Esc",
+          "action": "Menyuni yopadi"
+        },
+        {
+          "keys": "Tab",
+          "action": "Varaq içida aylanadi"
+        },
+        {
+          "keys": "Enter, Space",
+          "action": "Guruhni oçadi / yopadi"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-muted",
+      "--fx-bg-overlay",
+      "--fx-bg-page",
+      "--fx-bg-pressed",
+      "--fx-bg-subtle",
+      "--fx-border-color-default",
+      "--fx-border-color-focus",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-ease-enter",
+      "--fx-ease-exit",
+      "--fx-ease-standard",
+      "--fx-font-size-md",
+      "--fx-font-size-sm",
+      "--fx-font-weight-medium",
+      "--fx-font-weight-semibold",
+      "--fx-motion-base",
+      "--fx-motion-exit-base",
+      "--fx-motion-fast",
+      "--fx-motion-shift-lg",
+      "--fx-popover-width",
+      "--fx-radius-nav",
+      "--fx-shadow-lg",
+      "--fx-size-control-lg",
+      "--fx-size-control-md",
+      "--fx-size-icon-sm",
+      "--fx-size-topbar",
+      "--fx-space-1",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-space-8",
+      "--fx-text-primary",
+      "--fx-text-secondary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.23.0",
+    "updated": "0.23.0",
+    "changes": [
+      {
+        "version": "0.23.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Telefon menyusi: modal varaq, oçiladigan guruhlar"
+          }
+        ]
+      }
+    ]
+  }
+}

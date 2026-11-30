@@ -1,0 +1,424 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "assistant",
+  "type": "registry:style",
+  "title": "AI yordamçi (widget)",
+  "description": "Saytlar uçun AI yordamçi: öng pastda dumaloq tugma (çat ikonkasi yoki ixtiyoriy personaj) → suhbat oynasi. Admin, kabinet, login va checkout sahifalarida çiqmaydi (data-exclude bilan özgartiriladi); salom va tayyor savollar til böyiça (data-greeting-ru, data-suggestions-ru). Har sayt faqat sozlama beradi — nom, rang, endpoint, til (uz/ru/en), salom matni, tayyor savollar, menejer kanallari. Javob kelmasa — qayta uriniş; endpoint handoff qaytarsa (byudjet tugagan yoki odam kerak) — «menejer bilan boğlaning» kartasi. Personaj: tinç «nafas», bir martalik qöl silkitiş; jonli inline SVG personaj bölsa, unga holat sinfi qöyiladi: salom, oylayapti, gapiryapti, uzatyapti (Lottie şart emas). Telefonda suhbat pastdan çiqadigan varaq (72 % balandlik, yozişda 92 %), uzun javob ~7 qatordan keyin yiğiladi («Davomi»), salom pufakçasi 2 qatordan oşmaydi va 10 s da özi yöqoladi. Personaj berilmasa yuz — ovoz şari (fx-orb); eski çat ikonkasi — data-face=\"icon\". Panel foni va matni saytnikidan olinadi: CSS'da --assistant-surface / --assistant-text yoki data-surface / data-text (masalan var(--c-bg)); bölmasa saytdagi --surface/--bg, söng FoxUI. Mustaqil widget'da panel uslubi (assistant-panel.css) birinçi oçilişda yuklanadi. Panel (19.10 redizayni): yoziş maydoni va yuboriş — bitta karta; javob — pufaksiz toza matn (qalin, röyxat, havola), ostida nusxa; boşida tanişuv (şar, salom, savol namunalari röyxati); kutiş — «Öylayapman» ustida yoruğlik; «Yangi suhbat». Javobdagi [matn](https://…) — link; data-link-hosts=\"redfox.uz,t.me\" berilsa yorliq faqat şu saytlar (subdomen bilan) va öz sayt uçun, boşqasi yalanğoç URL bölib qoladi. Kirill (IDN) domen röyxatga punycode şaklida yoziladi (xn--…), çunki brauzer host'ni şunday solişiradi. data-greet=\"off\" — salom pufakçasi özi çiqmaydi.",
+  "files": [
+    {
+      "path": "foxui/assistant.css",
+      "type": "registry:file",
+      "target": "foxui/assistant.css",
+      "content": "@layer fx.components {\n  \n  .fx-assistant { --_c: var(--fx-bg-brand-solid); --_edge: var(--fx-space-5);  --_r: min(var(--fx-radius-overlay), var(--fx-space-5)); --_rt: min(var(--fx-radius-badge), var(--fx-space-1)); position: fixed; inset: auto max(var(--_edge), env(safe-area-inset-right, 0px)) max(var(--_edge), env(safe-area-inset-bottom, 0px)) auto; z-index: 50; display: grid; justify-items: end; gap: var(--fx-space-3); font-size: var(--fx-font-size-sm); color: var(--fx-text-primary);background: none; }\n  \n  .fx-assistant[data-color=\"light\"] { --_c: var(--fx-bg-static-light); }\n  .fx-assistant[data-color=\"light\"] :is(.fx-assistant__launcher, .fx-assistant__avatar) { color: var(--fx-text-on-static-light); }\n  \n  .fx-assistant {\n    --_surface: var(--assistant-surface, var(--surface, var(--bg, var(--fx-bg-surface))));\n    --_fg: var(--assistant-text, var(--text, var(--fx-text-primary)));\n    --_muted: color-mix(in oklab, var(--_fg) 7%, var(--_surface));\n    --_line: color-mix(in oklab, var(--_fg) 12%, var(--_surface));\n    --_dim: color-mix(in oklab, var(--_fg) 58%, var(--_surface));\n  }\n  .fx-assistant > .fx-assistant__mascot { display: none; } \n  .fx-assistant__launcher {\n    position: relative; display: grid; place-items: center; inline-size: calc(var(--fx-space-12) + var(--fx-space-2)); block-size: calc(var(--fx-space-12) + var(--fx-space-2)); padding: 0; border: 0; border-radius: var(--fx-radius-circle);\n    background: var(--_c); color: var(--_ink, var(--fx-text-on-category)); box-shadow: var(--fx-shadow-lg); cursor: pointer;\n    transition: scale var(--fx-motion-instant) var(--fx-ease-standard), translate var(--fx-motion-base) var(--fx-ease-spring);\n  }\n  .fx-assistant__launcher:hover { translate: 0 calc(var(--fx-space-1) * -0.5); }\n  .fx-assistant__launcher:active { scale: var(--fx-motion-press); }\n  .fx-assistant__launcher:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); }\n  .fx-assistant__launcher > .fx-assistant__face { position: absolute; inset: var(--fx-space-1); inline-size: calc(100% - var(--fx-space-1) * 2); block-size: calc(100% - var(--fx-space-1) * 2); border-radius: var(--fx-radius-circle); object-fit: cover; }\n  .fx-assistant__launcher > .fx-assistant__face:not(img, svg, canvas) { display: grid; place-items: center; font-size: var(--fx-font-size-lg); font-weight: var(--fx-font-weight-semibold); }\n  .fx-assistant__icon { display: none; }\n  .fx-assistant__launcher[aria-expanded=\"true\"] > .fx-assistant__face { opacity: 0; }\n  .fx-assistant__launcher[aria-expanded=\"true\"] .fx-assistant__icon { display: grid; }\n  .fx-assistant__icon > svg { inline-size: var(--fx-size-icon-lg); block-size: var(--fx-size-icon-lg); }\n  .fx-assistant__glyph > svg { inline-size: var(--fx-size-icon-lg); block-size: var(--fx-size-icon-lg); }\n  .fx-assistant__badge { position: absolute; inset-block-start: 0; inset-inline-end: 0; min-inline-size: var(--fx-size-icon-md); block-size: var(--fx-size-icon-md); border-radius: var(--fx-radius-circle); background: var(--fx-bg-error-solid); color: var(--fx-text-on-error); font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-semibold); line-height: var(--fx-size-icon-md); outline: var(--fx-border-width-focus) solid var(--fx-bg-page); }\n  \n  .fx-assistant[data-mascot=\"idle\"] .fx-assistant__launcher > .fx-assistant__face:not(svg, .fx-orb) { animation: fx-assistant-breath calc(var(--fx-duration-pulse) * 2.5) var(--fx-ease-standard) infinite; }\n  .fx-assistant[data-mascot=\"wave\"] .fx-assistant__launcher > .fx-assistant__face:not(svg, .fx-orb) { transform-origin: 70% 90%; animation: fx-assistant-wave calc(var(--fx-motion-slow) * 4) var(--fx-ease-standard) 1; }\n  .fx-assistant[data-paused] .fx-assistant__launcher > .fx-assistant__face { animation-play-state: paused; }\n  \n  .fx-assistant[data-paused] .fx-assistant__launcher > .fx-assistant__face :is(*, *::before, *::after), .fx-assistant__launcher[aria-expanded=\"true\"] > .fx-assistant__face :is(*, *::before, *::after) { animation-play-state: paused !important; }\n  .fx-assistant[data-paused] .fx-assistant__avatar :is(*, *::before, *::after) { animation-play-state: paused !important; }\n  .fx-assistant[data-mascot=\"thinking\"] .fx-assistant__launcher > .fx-assistant__face:not(svg, .fx-orb) { animation: fx-pulse var(--fx-duration-pulse) var(--fx-ease-standard) infinite; }\n  .fx-assistant[data-mascot=\"talking\"] .fx-assistant__launcher > .fx-assistant__face:not(svg, .fx-orb) { animation: fx-assistant-breath var(--fx-motion-slow) var(--fx-ease-spring) 2; }\n  \n  .fx-assistant:is([data-mascot=\"idle\"], [data-mascot=\"wave\"], [data-mascot=\"thinking\"], [data-mascot=\"talking\"], [data-mascot=\"handoff\"]) .fx-assistant__launcher > svg.fx-assistant__face { animation: none; }\n  \n  .fx-assistant .fx-orb { --_o: var(--_c); }\n  .fx-assistant__launcher > .fx-orb.fx-assistant__face { inset: 0; inline-size: 100%; block-size: 100%; }\n  .fx-assistant__avatar > .fx-orb { inline-size: 100%; }\n  @keyframes fx-assistant-breath { 50% { scale: 1.04; } }\n  @keyframes fx-assistant-wave { 15%, 45% { rotate: -12deg; } 30%, 60% { rotate: 10deg; } 75% { rotate: 0deg; } }\n  @media (prefers-reduced-motion: reduce) { .fx-assistant__launcher > .fx-assistant__face { animation: none !important; } }\n  \n  \n  .fx-assistant__greet { color: var(--_fg); display: flex; align-items: center; gap: var(--fx-space-2); max-inline-size: calc(var(--fx-space-12) * 6); padding: var(--fx-space-3) var(--fx-space-2) var(--fx-space-3) var(--fx-space-4); border: var(--fx-border-width-default) solid var(--_line); border-radius: var(--_r); border-end-end-radius: var(--_rt); background: var(--_surface); box-shadow: var(--fx-shadow-lg); line-height: 1.45; cursor: pointer; animation: fx-stagger-in var(--fx-motion-base) var(--fx-ease-enter); }\n  .fx-assistant__x { display: grid; place-items: center; flex: none; inline-size: var(--fx-space-8); block-size: var(--fx-space-8); padding: 0; border: 0; border-radius: var(--fx-radius-circle); background: none; color: var(--_dim); cursor: pointer; transition: background-color var(--fx-motion-fast) var(--fx-ease-standard), color var(--fx-motion-fast) var(--fx-ease-standard); }\n  .fx-assistant__x[hidden], .fx-assistant__reset[hidden] { display: none; }\n  .fx-assistant__x:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: calc(var(--fx-border-width-focus) * -1); }\n  .fx-assistant__x:hover { background: var(--_muted); color: var(--_fg); }\n  .fx-assistant__x > svg { inline-size: var(--fx-size-icon-sm); block-size: var(--fx-size-icon-sm); }\n  \n  @media (max-width: 599.98px) {\n    .fx-assistant__greet { max-inline-size: min(calc(100vw - var(--_edge) * 3 - var(--fx-control-h-lg)), calc(var(--fx-space-12) * 5)); padding-block: var(--fx-space-2); font-size: var(--fx-font-size-sm); }\n    .fx-assistant__greet > span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }\n    .fx-assistant:has(> .fx-assistant__panel:not([hidden])) .fx-assistant__launcher { display: none; }\n  }\n}\n\n@layer fx.components {\n  \n  .fx-assistant__panel {\n    --_pr: min(var(--fx-radius-overlay), calc(var(--fx-space-5) + var(--fx-space-1)));\n    --_ir: min(var(--fx-radius-surface), var(--fx-space-4));\n    --_ctl: max(var(--fx-radius-control), calc(var(--fx-knob-pill) * var(--fx-radius-circle)));   \n    color: var(--_fg); display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto auto;\n    inline-size: min(calc(100vw - var(--_edge) * 2), calc(var(--fx-space-12) * 8.5)); block-size: min(calc(100dvh - var(--fx-space-12) * 3), calc(var(--fx-space-12) * 13));\n    border: var(--fx-border-width-default) solid var(--_line); border-radius: var(--_pr); background: var(--_surface);\n    box-shadow: var(--fx-shadow-lg);\n    overflow: hidden; transform-origin: bottom right; animation: fx-assistant-in var(--fx-motion-slow) var(--fx-ease-enter);\n  }\n  @keyframes fx-assistant-in { from { opacity: 0; scale: 0.96; translate: 0 var(--fx-space-3); } }\n  .fx-assistant__panel:focus:not(:focus-visible) { outline: none; }\n  \n  .fx-assistant__head { display: flex; align-items: center; gap: var(--fx-space-3); padding: var(--fx-space-4) var(--fx-space-3) var(--fx-space-2) var(--fx-space-4); }\n  .fx-assistant__avatar { display: grid; place-items: center; flex: none; inline-size: var(--fx-space-8); block-size: var(--fx-space-8); border-radius: var(--fx-radius-circle); background: var(--_c); color: var(--_ink, var(--fx-text-on-category)); overflow: hidden; font-weight: var(--fx-font-weight-semibold); }\n  .fx-assistant__avatar > :is(img, svg, canvas) { inline-size: 100%; block-size: 100%; object-fit: cover; }\n  .fx-assistant__who { display: grid; flex: 1; min-inline-size: 0; line-height: 1.25; }\n  .fx-assistant__who b { font-size: var(--fx-font-size-md); font-weight: var(--fx-font-weight-semibold); letter-spacing: -0.01em; }\n  .fx-assistant__who small { overflow: hidden; color: var(--_dim); font-size: var(--fx-font-size-xs); text-overflow: ellipsis; white-space: nowrap; }\n  .fx-assistant[data-state=\"error\"] .fx-assistant__who small { color: var(--fx-fg-error); }\n  .fx-assistant[data-state=\"handoff\"] .fx-assistant__who small { color: color-mix(in oklab, var(--fx-fg-warning) 75%, var(--_fg)); }\n  .fx-assistant[data-state=\"sending\"] .fx-assistant__chips { opacity: 0.5; pointer-events: none; }\n  \n  .fx-assistant__log { display: flex; flex-direction: column; gap: var(--fx-space-3); padding: var(--fx-space-3) var(--fx-space-5) var(--fx-space-4); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--_line) transparent; }\n  .fx-assistant__msg { max-inline-size: 100%; line-height: 1.6; overflow-wrap: anywhere; animation: fx-assistant-rise var(--fx-motion-base) var(--fx-ease-enter); }\n  @keyframes fx-assistant-rise { from { opacity: 0; translate: 0 var(--fx-space-2); } }\n  .fx-assistant__msg[data-who=\"user\"] { align-self: end; max-inline-size: 82%; margin-block-start: var(--fx-space-2); padding: var(--fx-space-2) var(--fx-space-4); border-radius: calc(var(--_ir) + var(--fx-space-1)); background: var(--_muted); white-space: pre-wrap; }\n  .fx-assistant__msg[data-who=\"bot\"] { align-self: stretch; font-size: var(--fx-font-size-md); }\n  .fx-assistant__msg[data-who=\"bot\"] > :is(p, ul) { margin: 0; }\n  .fx-assistant__msg[data-who=\"bot\"] > :is(p, ul) + :is(p, ul) { margin-block-start: var(--fx-space-3); }\n  .fx-assistant__msg[data-who=\"bot\"] ul { display: grid; gap: var(--fx-space-1); padding-inline-start: var(--fx-space-5); }\n  .fx-assistant__msg[data-who=\"bot\"] li::marker { color: var(--_dim); }\n  .fx-assistant__msg[data-who=\"bot\"] strong { font-weight: var(--fx-font-weight-semibold); }\n  .fx-assistant__msg a { color: var(--_c); text-decoration: underline; text-decoration-color: color-mix(in oklab, var(--_c) 40%, transparent); text-underline-offset: 0.2em; }\n  \n  .fx-assistant__acts { display: flex; gap: var(--fx-space-1); margin-block-start: calc(var(--fx-space-2) * -1); }\n  .fx-assistant__act { display: grid; place-items: center; inline-size: var(--fx-space-8); block-size: var(--fx-space-8); margin-inline-start: calc(var(--fx-space-2) * -1); padding: 0; border: 0; border-radius: var(--_ctl); background: none; color: var(--_dim); cursor: pointer; opacity: 0.7; transition: opacity var(--fx-motion-fast) var(--fx-ease-standard), background-color var(--fx-motion-fast) var(--fx-ease-standard); }\n  .fx-assistant__act:hover, .fx-assistant__act:focus-visible { opacity: 1; background: var(--_muted); color: var(--_fg); }\n  .fx-assistant__act > svg { inline-size: var(--fx-size-icon-sm); block-size: var(--fx-size-icon-sm); }\n  \n  .fx-assistant__intro { display: grid; justify-items: start; gap: var(--fx-space-2); margin-block: auto 0; padding-block: var(--fx-space-4) var(--fx-space-1); animation: fx-assistant-rise var(--fx-motion-slow) var(--fx-ease-enter); }\n  .fx-assistant__hero { display: grid; place-items: center; inline-size: calc(var(--fx-space-12) * 1.15); block-size: calc(var(--fx-space-12) * 1.15); margin-block-end: var(--fx-space-2); border-radius: var(--fx-radius-circle); background: var(--_c); color: var(--_ink, var(--fx-text-on-category)); overflow: hidden; font-size: var(--fx-font-size-xl); font-weight: var(--fx-font-weight-semibold); }\n  .fx-assistant__hero > :is(img, svg, canvas, .fx-orb) { inline-size: 100%; block-size: 100%; object-fit: cover; }\n  .fx-assistant__intro h2 { margin: 0; font-family: var(--fx-font-family-display, inherit); font-size-adjust: var(--fx-font-adjust-display, none); font-size: var(--fx-font-size-2xl); font-weight: var(--fx-font-weight-semibold); line-height: 1.2; letter-spacing: -0.02em; text-wrap: balance; }\n  .fx-assistant__intro > p { margin: 0; max-inline-size: 36ch; color: var(--_dim); font-size: var(--fx-font-size-md); line-height: 1.5; text-wrap: pretty; }\n  .fx-assistant__starters { display: grid; justify-self: stretch; margin-block-start: var(--fx-space-4); border: var(--fx-border-width-default) solid var(--_line); border-radius: var(--_ir); overflow: hidden; }\n  .fx-assistant__starter { display: flex; align-items: center; justify-content: space-between; gap: var(--fx-space-3); min-block-size: var(--fx-control-h-md); padding: var(--fx-space-2) var(--fx-space-4); border: 0; background: none; color: inherit; font: inherit; font-size: var(--fx-font-size-sm); text-align: start; cursor: pointer; transition: background-color var(--fx-motion-fast) var(--fx-ease-standard); }\n  .fx-assistant__starter + .fx-assistant__starter { border-block-start: var(--fx-border-width-default) solid var(--_line); }\n  .fx-assistant__starter > svg { flex: none; inline-size: var(--fx-size-icon-sm); block-size: var(--fx-size-icon-sm); color: var(--_dim); transition: translate var(--fx-motion-fast) var(--fx-ease-standard), color var(--fx-motion-fast) var(--fx-ease-standard); }\n  .fx-assistant__starter:hover { background: var(--_muted); }\n  .fx-assistant__starter:hover > svg { translate: var(--fx-space-1) 0; color: var(--_fg); }\n  .fx-assistant__starter:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: calc(var(--fx-border-width-focus) * -1); }\n  \n  .fx-assistant__thinking { align-self: start; color: var(--_dim); font-size: var(--fx-font-size-sm); font-weight: var(--fx-font-weight-medium); }\n  .fx-assistant__thinking > span { background: linear-gradient(90deg, var(--_dim) 0 35%, var(--_fg) 50%, var(--_dim) 65% 100%) 0 0 / 300% 100%; background-clip: text; color: transparent; animation: fx-assistant-shimmer calc(var(--fx-duration-pulse) * 1.2) linear infinite; }\n  .fx-assistant__thinking > span::after { content: \"…\"; }\n  @keyframes fx-assistant-shimmer { from { background-position: 100% 0; } to { background-position: 0 0; } }\n  \n  .fx-assistant__msg[data-long]:not([data-open]) { max-block-size: calc(1.6em * 9); overflow: hidden; mask-image: linear-gradient(var(--fx-color-black) 55%, transparent); }\n  .fx-assistant__more, .fx-assistant__link { align-self: start; margin-block-start: calc(var(--fx-space-2) * -1); padding: 0; border: 0; background: none; color: var(--_c); font: inherit; font-size: var(--fx-font-size-sm); font-weight: var(--fx-font-weight-medium); cursor: pointer; }\n  .fx-assistant__more:hover, .fx-assistant__link:hover { text-decoration: underline; text-underline-offset: 0.2em; }\n  :is(.fx-assistant__more, .fx-assistant__link):focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-space-1); border-radius: var(--fx-radius-badge); }\n  \n  .fx-assistant__handoff, .fx-assistant__error { display: grid; gap: var(--fx-space-3); padding: var(--fx-space-4); border: var(--fx-border-width-default) solid var(--_line); border-radius: var(--_ir); background: color-mix(in oklab, var(--_muted) 50%, var(--_surface)); animation: fx-assistant-rise var(--fx-motion-base) var(--fx-ease-enter); }\n  .fx-assistant__handoff > p { margin: 0; line-height: 1.5; }\n  .fx-assistant__handoff { grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--fx-space-12) * 3)), 1fr)); }\n  .fx-assistant__handoff > p { grid-column: 1 / -1; }\n  \n  .fx-assistant__contact { display: grid; gap: var(--fx-space-3); padding: var(--fx-space-4); border: var(--fx-border-width-default) solid var(--_line); border-radius: var(--_ir); background: var(--_surface); animation: fx-assistant-rise var(--fx-motion-base) var(--fx-ease-enter); }\n  .fx-assistant__cf { display: grid; gap: var(--fx-space-1); font-size: var(--fx-font-size-xs); color: var(--_dim); }\n  \n  .fx-assistant__cf input, .fx-assistant__tel { box-sizing: border-box; inline-size: 100%; min-block-size: var(--fx-control-h-md); border: var(--fx-border-width-default) solid var(--_line); border-radius: calc(var(--fx-knob-pill) * var(--fx-control-h-md) / 2 + (1 - var(--fx-knob-pill)) * var(--fx-radius-control)); background: var(--_muted); color: var(--_fg); font: inherit; font-size: var(--fx-font-size-md); }\n  .fx-assistant__cf > input { padding: 0 var(--fx-space-3); }\n  .fx-assistant__tel { display: flex; align-items: center; gap: var(--fx-space-2); padding-inline-start: var(--fx-space-3); }\n  .fx-assistant__tel > b { color: var(--_dim); font-weight: var(--fx-font-weight-medium); }\n  .fx-assistant__tel > input { flex: 1; min-inline-size: 0; min-block-size: 0; padding: 0 var(--fx-space-3) 0 0; border: 0; background: none; font-variant-numeric: tabular-nums; }\n  .fx-assistant__cf input:focus, .fx-assistant__tel:focus-within { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: calc(var(--fx-border-width-default) * -1); }\n  .fx-assistant__tel > input:focus { outline: none; }\n  .fx-assistant__cerr { margin: 0; color: var(--fx-text-error); font-size: var(--fx-font-size-xs); }\n  \n  .fx-assistant__csend { inline-size: 100%; min-block-size: var(--fx-control-h-md); border: 0; border-radius: calc(var(--fx-knob-pill) * var(--fx-control-h-md) / 2 + (1 - var(--fx-knob-pill)) * var(--fx-radius-control)); background: var(--_c); color: var(--_ink, var(--fx-text-on-brand)); font-weight: var(--fx-font-weight-semibold); cursor: pointer; }\n  .fx-assistant__csend:disabled { background: var(--_muted); color: var(--_dim); cursor: default; }\n  .fx-assistant__csend:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-default); }\n  .fx-assistant__csent { display: flex; align-items: center; gap: var(--fx-space-2); margin: 0; color: var(--fx-fg-success); font-weight: var(--fx-font-weight-semibold); }\n  \n  .fx-assistant__ui { display: grid; gap: var(--fx-space-3); min-inline-size: 0; }\n  .fx-assistant__ui .fx-ai__cards { grid-template-columns: minmax(0, 1fr); }\n  .fx-assistant__ui .fx-card { border: var(--fx-border-width-default) solid var(--_line); box-shadow: none; }\n  .fx-assistant__ui .fx-card__footer { flex-wrap: wrap; }\n  .fx-assistant__csent > svg { inline-size: var(--fx-size-icon-md); block-size: var(--fx-size-icon-md); }\n  .fx-assistant__error { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--fx-space-1) var(--fx-space-3); color: var(--_fg); }\n  .fx-assistant__error > span::before { content: \"\"; display: inline-block; inline-size: var(--fx-size-status-dot-sm); block-size: var(--fx-size-status-dot-sm); margin-inline-end: var(--fx-space-2); border-radius: var(--fx-radius-circle); background: var(--fx-fg-error); vertical-align: 0.1em; }\n  .fx-assistant__error .fx-assistant__link { margin: 0; }\n  .fx-assistant__panel .fx-btn { --_h: var(--fx-control-h-sm); justify-content: center; border-radius: var(--_ctl); }\n  .fx-assistant__panel .fx-btn:not([data-variant=\"primary\"]) { border-color: var(--_line); background: var(--_surface); color: var(--_fg); }\n  .fx-assistant__panel .fx-btn[data-variant=\"primary\"] { border-color: transparent; background: var(--_c); color: var(--_ink, var(--fx-text-on-brand)); }\n  \n  .fx-assistant__chips { display: flex; gap: var(--fx-space-2); padding: 0 var(--fx-space-4); overflow-x: auto; scrollbar-width: none; } \n  .fx-assistant__chips::-webkit-scrollbar { display: none; }\n  .fx-assistant__chips:not(:empty) { padding-block-end: var(--fx-space-2); }\n  .fx-assistant__chip { flex: none; block-size: var(--fx-control-h-sm); padding: 0 var(--fx-space-3); border: var(--fx-border-width-default) solid var(--_line); border-radius: var(--_ctl); background: var(--_surface); color: var(--_fg); font: inherit; font-size: var(--fx-font-size-sm); white-space: nowrap; cursor: pointer; transition: background-color var(--fx-motion-fast) var(--fx-ease-standard), border-color var(--fx-motion-fast) var(--fx-ease-standard); }\n  .fx-assistant__chip:hover { border-color: color-mix(in oklab, var(--_fg) 24%, var(--_surface)); background: var(--_muted); }\n  .fx-assistant__chip:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-default); }\n  \n  .fx-assistant__form { margin: 0; padding: var(--fx-space-1) var(--fx-space-3) var(--fx-space-2); }\n  .fx-assistant__box { display: flex; align-items: end; gap: var(--fx-space-2); padding: var(--fx-space-2) var(--fx-space-2) var(--fx-space-2) var(--fx-space-4); border: var(--fx-border-width-default) solid var(--_line); border-radius: calc(var(--_ir) + var(--fx-space-1)); background: var(--_surface); box-shadow: var(--fx-shadow-sm); transition: border-color var(--fx-motion-fast) var(--fx-ease-standard), box-shadow var(--fx-motion-fast) var(--fx-ease-standard); }\n  .fx-assistant__box:focus-within { border-color: color-mix(in oklab, var(--_fg) 30%, var(--_surface)); box-shadow: var(--fx-shadow-md); }\n  .fx-assistant__box textarea { flex: 1; min-inline-size: 0; min-block-size: calc(var(--fx-control-h-sm)); max-block-size: calc(var(--fx-control-h-md) * 3); margin: 0; padding: var(--fx-space-2) 0; box-sizing: border-box; border: 0; background: none; color: inherit; font: inherit; font-size: var(--fx-font-size-md); line-height: 1.4; resize: none; outline: none; }\n  \n  .fx-assistant__box textarea:is(:focus, :focus-visible, :hover) { border: 0 !important; outline: none !important; box-shadow: none !important; background: none !important; }\n  .fx-assistant__box textarea::placeholder { color: var(--_dim); }\n  .fx-assistant__send { display: grid; place-items: center; flex: none; inline-size: var(--fx-control-h-sm); block-size: var(--fx-control-h-sm); padding: 0; border: 0; border-radius: var(--_ctl); background: var(--_c); color: var(--_ink, var(--fx-text-on-brand)); cursor: pointer; transition: opacity var(--fx-motion-fast) var(--fx-ease-standard), scale var(--fx-motion-instant) var(--fx-ease-standard), background-color var(--fx-motion-fast) var(--fx-ease-standard); }\n  .fx-assistant__send:not(:disabled):active { scale: var(--fx-motion-press); }\n  .fx-assistant__send:disabled { background: var(--_muted); color: var(--_dim); cursor: default; }\n  .fx-assistant__send:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-default); }\n  .fx-assistant__send > svg { inline-size: var(--fx-size-icon-sm); block-size: var(--fx-size-icon-sm); }\n  .fx-assistant__note { margin: 0; padding: 0 var(--fx-space-4) var(--fx-space-3); color: var(--_dim); font-size: calc(var(--fx-font-size-xs) * 0.92); text-align: center; }\n  @media (prefers-reduced-motion: reduce) { .fx-assistant__panel, .fx-assistant__msg, .fx-assistant__intro, .fx-assistant__thinking > span { animation: none; } }\n  \n  @media (max-width: 599.98px) {\n    .fx-assistant__panel { position: fixed; inset: auto 0 0 0; inline-size: auto; block-size: 78dvh; border: 0; border-radius: var(--_pr) var(--_pr) 0 0; padding-block-end: env(safe-area-inset-bottom, 0px); transition: block-size var(--fx-motion-base) var(--fx-ease-standard); animation-name: fx-assistant-sheet; }\n    @keyframes fx-assistant-sheet { from { translate: 0 100%; } }\n    .fx-assistant__panel:has(textarea:focus) { block-size: 92dvh; }\n    .fx-assistant__head { position: relative; padding-block-start: var(--fx-space-5); }\n    .fx-assistant__head::before { content: \"\"; position: absolute; inset-block-start: var(--fx-space-2); inset-inline-start: 50%; translate: -50% 0; inline-size: var(--fx-space-8); block-size: var(--fx-space-1); border-radius: var(--fx-radius-pill); background: color-mix(in oklab, var(--_fg) 22%, var(--_surface)); }\n    .fx-assistant__log { padding-inline: var(--fx-space-4); }\n    .fx-assistant__msg[data-who=\"bot\"], .fx-assistant__intro > p { font-size: var(--fx-font-size-sm); }\n    .fx-assistant__intro h2 { font-size: var(--fx-font-size-xl); }\n    .fx-assistant__act { opacity: 1; }\n  }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div class=\"fx-assistant\" data-fx-assistant data-site=\"namuna\" data-name=\"Guli\" data-color=\"pink\" data-greet-delay=\"1500\" data-suggestions=\"Narxlar qancha?|Qancha vaqtda bitadi?|Portfolio\" data-handoff-telegram=\"@namuna_uz\" data-handoff-phone=\"+998 71 200 00 00\"></div>",
+    "dont": [
+      "Har saytda alohida çat yozmang — şu ota komponentni sozlang.",
+      "Personaj animatsiyasini doimiy diqqat tortuvçi qilmang: qöl silkitiş sessiyada bir marta.",
+      "Ovoz qöşmang; harakat kamaytirilsa — personaj qimirlamaydi."
+    ],
+    "a11y": "Tugma aria-label va aria-expanded; panel role=dialog (modal emas), Esc yopadi va fokus tugmaga qaytadi; javoblar role=log aria-live; matnlar uz/ru/en.",
+    "qisqa": "Saytdan çiqmasdan savol beriş va javob oliş uçun suhbat oynasini oçadi.",
+    "category": "overlay",
+    "layer": "pattern",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Saytga taşrif buyuruvçining savollariga AI javob beradi, kerak bölsa menejerga ötkazadi."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Içki jamoa çati",
+        "use": "message"
+      },
+      {
+        "text": "Bir martalik maslahat",
+        "use": "toggletip"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-assistant",
+        "required": true
+      },
+      {
+        "part": "mascot",
+        "selector": ".fx-assistant__mascot"
+      },
+      {
+        "part": "launcher",
+        "selector": ".fx-assistant__launcher"
+      },
+      {
+        "part": "badge",
+        "selector": ".fx-assistant__badge"
+      },
+      {
+        "part": "greeting",
+        "selector": ".fx-assistant__greet"
+      },
+      {
+        "part": "panel",
+        "selector": ".fx-assistant__panel"
+      },
+      {
+        "part": "head",
+        "selector": ".fx-assistant__head"
+      },
+      {
+        "part": "log",
+        "selector": ".fx-assistant__log"
+      },
+      {
+        "part": "message",
+        "selector": ".fx-assistant__msg"
+      },
+      {
+        "part": "chips",
+        "selector": ".fx-assistant__chips"
+      },
+      {
+        "part": "form",
+        "selector": ".fx-assistant__form"
+      },
+      {
+        "part": "handoff",
+        "selector": ".fx-assistant__handoff"
+      },
+      {
+        "part": "note",
+        "selector": ".fx-assistant__note"
+      },
+      {
+        "part": "more",
+        "selector": ".fx-assistant__more"
+      },
+      {
+        "part": "intro",
+        "selector": ".fx-assistant__intro"
+      },
+      {
+        "part": "starters",
+        "selector": ".fx-assistant__starters"
+      },
+      {
+        "part": "starter",
+        "selector": ".fx-assistant__starter"
+      },
+      {
+        "part": "chip",
+        "selector": ".fx-assistant__chip"
+      },
+      {
+        "part": "composer",
+        "selector": ".fx-assistant__box"
+      },
+      {
+        "part": "send",
+        "selector": ".fx-assistant__send"
+      },
+      {
+        "part": "thinking",
+        "selector": ".fx-assistant__thinking"
+      },
+      {
+        "part": "actions",
+        "selector": ".fx-assistant__acts"
+      },
+      {
+        "part": "reset",
+        "selector": ".fx-assistant__reset"
+      }
+    ],
+    "options": {
+      "state": {
+        "attr": "data-state",
+        "default": "idle",
+        "values": [
+          {
+            "value": "idle"
+          },
+          {
+            "value": "open",
+            "selector": ".fx-assistant__launcher[aria-expanded=\"true\"]",
+            "note": "panel oçiq — köriniş aria-expanded'ga qarab (holat xato yoki menejer bölsa ham)"
+          },
+          {
+            "value": "sending"
+          },
+          {
+            "value": "error"
+          },
+          {
+            "value": "handoff"
+          }
+        ]
+      },
+      "mascot": {
+        "attr": "data-mascot",
+        "default": "idle",
+        "values": [
+          {
+            "value": "idle"
+          },
+          {
+            "value": "wave"
+          },
+          {
+            "value": "thinking"
+          },
+          {
+            "value": "talking"
+          },
+          {
+            "value": "handoff"
+          }
+        ]
+      },
+      "color": {
+        "attr": "data-color",
+        "default": "brand",
+        "values": [
+          {
+            "value": "light",
+            "note": "oç doira — qora konturli personaj uçun (ikkala rejimda oç); boşqa qiymat — kategoriya rangi nomi (coral, pink …)"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "paused",
+        "trigger": "attribute",
+        "selector": "[data-paused]"
+      }
+    ],
+    "accessibility": {
+      "apg": "dialog-modal",
+      "role": "dialog",
+      "keyboard": [
+        {
+          "keys": "Enter",
+          "action": "Yuboradi (Shift+Enter — yangi qator)"
+        },
+        {
+          "keys": "Esc",
+          "action": "Yopadi, fokus tugmaga qaytadi"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-brand-solid",
+      "--fx-bg-error-solid",
+      "--fx-bg-page",
+      "--fx-bg-static-light",
+      "--fx-bg-surface",
+      "--fx-border-color-focus",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-color-black",
+      "--fx-control-h-lg",
+      "--fx-control-h-md",
+      "--fx-control-h-sm",
+      "--fx-duration-pulse",
+      "--fx-ease-enter",
+      "--fx-ease-spring",
+      "--fx-ease-standard",
+      "--fx-fg-error",
+      "--fx-fg-success",
+      "--fx-fg-warning",
+      "--fx-font-adjust-display",
+      "--fx-font-family-display",
+      "--fx-font-size-2xl",
+      "--fx-font-size-lg",
+      "--fx-font-size-md",
+      "--fx-font-size-sm",
+      "--fx-font-size-xl",
+      "--fx-font-size-xs",
+      "--fx-font-weight-medium",
+      "--fx-font-weight-semibold",
+      "--fx-knob-pill",
+      "--fx-motion-base",
+      "--fx-motion-fast",
+      "--fx-motion-instant",
+      "--fx-motion-press",
+      "--fx-motion-slow",
+      "--fx-radius-badge",
+      "--fx-radius-circle",
+      "--fx-radius-control",
+      "--fx-radius-overlay",
+      "--fx-radius-pill",
+      "--fx-radius-surface",
+      "--fx-shadow-lg",
+      "--fx-shadow-md",
+      "--fx-shadow-sm",
+      "--fx-size-icon-lg",
+      "--fx-size-icon-md",
+      "--fx-size-icon-sm",
+      "--fx-size-status-dot-sm",
+      "--fx-space-1",
+      "--fx-space-12",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-space-5",
+      "--fx-space-8",
+      "--fx-text-error",
+      "--fx-text-on-brand",
+      "--fx-text-on-category",
+      "--fx-text-on-error",
+      "--fx-text-on-static-light",
+      "--fx-text-primary"
+    ],
+    "since": "0.23.0",
+    "updated": "0.99.6",
+    "changes": [
+      {
+        "version": "0.99.6",
+        "date": "2026-10-26",
+        "items": [
+          {
+            "type": "fixed",
+            "text": "Suzuvçi ögramalar (AI yordamçi, FAB, tur, yuklaş çizigi) data-fx-scheme olsa ham böyalmaydi: rejim qoidasi ularning ildizini sahifa foni bilan kvadrat qilib böyardi — yordamçi tugmasi orqasida 56×56 oq (qoronğida töq) kvadrat, oçiq panel orqasida töğri burçak çiqardi (Nozim, NomLab). Oddiy rejim tasmalari (qora footer) foni bilan qoladi."
+          }
+        ]
+      },
+      {
+        "version": "0.42.3",
+        "date": "2026-10-19",
+        "items": [
+          {
+            "type": "new",
+            "text": "data-okina=\"‘\": sayt şriftida ʻ (U+02BB) bölmasa, Guli körsatişda şu belgini qöyadi — salom, savollar, javoblar (RedFox — ‘)"
+          }
+        ]
+      },
+      {
+        "version": "0.42.2",
+        "date": "2026-10-19",
+        "items": [
+          {
+            "type": "fixed",
+            "text": "Sayt umumiy input:focus uslubi Guli yoziş kartasi içida ikkinçi ramka çizardi — endi fokusni faqat karta körsatadi (Fox NB topdi)"
+          }
+        ]
+      },
+      {
+        "version": "0.42.1",
+        "date": "2026-10-19",
+        "items": [
+          {
+            "type": "fixed",
+            "text": "Mustaqil Guli widget'i endi sayt şriftini oladi (avval tizim şrifti — ba'zi qurilmada ʻ belgisi ´ bölib körinardi; Fox RX topdi). Boşqa şrift kerak bölsa — --assistant-font"
+          }
+        ]
+      },
+      {
+        "version": "0.42.0",
+        "date": "2026-10-19",
+        "items": [
+          {
+            "type": "improved",
+            "text": "AI yordamçi oynasi qayta loyihalandi (Claude, Gemini, Copilot, Notion AI tajribasi): yoziş maydoni va yuboriş tugmasi — bitta karta; javob — pufaksiz toza matn (qalin, röyxat, havola); savol — öngda yumşoq pufak; brend rangi faqat yuborişda"
+          },
+          {
+            "type": "new",
+            "text": "Tanişuv ekrani: şar, salom sarlavhasi va savol namunalari bitta röyxatda; kutişda «Öylayapman» ustida yoruğlik; javob ostida «Nusxa»; sarlavhada «Yangi suhbat»; keyingi takliflar — bir xil chiplar bir qatorda"
+          }
+        ]
+      },
+      {
+        "version": "0.33.2",
+        "date": "2026-10-19",
+        "items": [
+          {
+            "type": "improved",
+            "text": "data-panel-css=\"<url>\" — Vite va boşqa bundler işlatadigan saytlar panel CSS'ini öz manzilidan birinçi oçilişda yuklaydi; globalThis.__fxAssistantPanelCss = false — panel CSS sahifada allaqaçon bor"
+          }
+        ]
+      },
+      {
+        "version": "0.33.1",
+        "date": "2026-10-19",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Mustaqil widget: boşlanğiç CSS 20 → 6 KB (gzip) — faqat tugma va kerakli tokenlar; panel uslubi (8 KB) birinçi oçilişda yuklanadi, tugmaga yaqinlaşganda oldindan"
+          },
+          {
+            "type": "improved",
+            "text": "Panel foni va matni saytnikidan: --assistant-surface / --assistant-text yoki data-surface / data-text — qoronği saytda panel sayt fonida, tugma va chiplar ham sayt ranglarida"
+          },
+          {
+            "type": "fixed",
+            "text": "Telefonda panel oçiq turganda (xato yoki menejer holatida ham) şar tugmasi «Yuboriş»ni yopmaydi"
+          }
+        ]
+      },
+      {
+        "version": "0.32.0",
+        "date": "2026-10-19",
+        "items": [
+          {
+            "type": "improved",
+            "text": "AI yordamçi telefonda: suhbat pastdan çiqadigan varaq (sahifa tepada körinib turadi), klaviatura özi çiqmaydi, uzun javob 7 qatordan keyin yiğiladi («Davomi»), salom pufakçasi 2 qator va 10 soniyada yöqoladi"
+          },
+          {
+            "type": "improved",
+            "text": "AI yordamçi yuzi standart — ovoz şari (fx-orb); eski çat ikonkasi kerak bölsa data-face=\"icon\""
+          },
+          {
+            "type": "fixed",
+            "text": "AI yordamçi: «Aylana» uslubida xabar pufaklarining burçagi çegaralangan — şakl buzilmaydi"
+          }
+        ]
+      },
+      {
+        "version": "0.26.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Yordamçi: data-face=\"orb\" — tugma va sarlavhada şar, holatlarga harakat bilan javob beradi; mustaqil widget töplamiga ham kiradi"
+          }
+        ]
+      },
+      {
+        "version": "0.25.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Yordamçi personajsiz: tugmada çat ikonkasi, oçiqda — yopiş belgisi"
+          },
+          {
+            "type": "improved",
+            "text": "Yordamçi: salom va tayyor savollar til böyiça (uz/ru), admin, kabinet, login va checkout sahifalarida çiqmaydi"
+          },
+          {
+            "type": "new",
+            "text": "Yordamçi: saytning brend rangi (data-color=\"#hex\") — ikon rangi özi tanlanadi; mustaqil widget töplami dist/widget/ (FoxUI'siz saytlar uçun 2 fayl)"
+          },
+          {
+            "type": "new",
+            "text": "Yordamçi: oç doira varianti (data-color=\"light\") va personaj holat sinflari"
+          }
+        ]
+      },
+      {
+        "version": "0.23.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "AI yordamçi widget'i («Guli saytda»): tugma → suhbat, uz/ru/en, salom pufakçasi, tayyor savollar, menejerga ötkaziş (byudjet tugasa ham), xato va qayta uriniş; personaj sloti (Lottie/Rive uçun)"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,181 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "videoplayer",
+  "type": "registry:style",
+  "title": "Video pleyer",
+  "description": "Brauzer videosi ustida öz boşqaruvi: katta ijro tugmasi, progress (suriş), vaqt, ovoz, taglavha (CC) va töliq ekran. Boşqaruv JS bilan yaratiladi — HTMLda faqat <video> (va <track>). Ijro paytida 2,5 soniyadan keyin yaşirinadi; pleyer fokusda bölganda Space/K, ← →, J L, ↑ ↓, M, C, F işlaydi.",
+  "files": [
+    {
+      "path": "foxui/videoplayer.css",
+      "type": "registry:file",
+      "target": "foxui/videoplayer.css",
+      "content": "@layer fx.components {\n  \n  .fx-videoplayer { position: relative; overflow: hidden; border-radius: var(--fx-radius-surface); background: var(--fx-bg-overlay); color: var(--fx-text-on-brand); }\n  .fx-videoplayer:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); }\n  .fx-videoplayer__video { display: block; inline-size: 100%; block-size: auto; max-block-size: 100%; background: var(--fx-bg-overlay); }\n  .fx-videoplayer:fullscreen { border-radius: 0; }\n  .fx-videoplayer:fullscreen .fx-videoplayer__video { block-size: 100%; object-fit: contain; }\n  .fx-videoplayer__big {\n    position: absolute; inset: 0; margin: auto; inline-size: var(--fx-size-control-lg); block-size: var(--fx-size-control-lg); padding: 0;\n    border: 0; border-radius: var(--fx-radius-circle); background: color-mix(in oklab, var(--fx-bg-overlay) 70%, transparent); color: var(--fx-text-on-brand); cursor: pointer;\n    transition: opacity var(--fx-motion-base) var(--fx-ease-standard), scale var(--fx-motion-fast) var(--fx-ease-standard);\n  }\n  .fx-videoplayer__big::before { content: \"\"; display: block; inline-size: 50%; block-size: 50%; margin: auto; background: currentColor; mask: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 4.5v15l12-7.5z' fill='black'/%3E%3C/svg%3E\") center / contain no-repeat; }\n  .fx-videoplayer__big:hover { scale: 1.06; }\n  .fx-videoplayer__big:active { scale: var(--fx-motion-press); }\n  .fx-videoplayer__big:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); }\n  .fx-videoplayer[data-playing] .fx-videoplayer__big { opacity: 0; pointer-events: none; }\n  .fx-videoplayer__bar {\n    position: absolute; inset-inline: 0; inset-block-end: 0; display: grid; gap: calc(var(--fx-space-1) / 2); padding: var(--fx-space-6) var(--fx-space-3) var(--fx-space-2);\n    background: linear-gradient(to top, color-mix(in oklab, var(--fx-bg-overlay) 85%, transparent), transparent);\n    transition: opacity var(--fx-motion-base) var(--fx-ease-standard), translate var(--fx-motion-base) var(--fx-ease-standard);\n  }\n  .fx-videoplayer[data-idle] .fx-videoplayer__bar { opacity: 0; translate: 0 var(--fx-motion-shift-sm); pointer-events: none; }\n  .fx-videoplayer[data-idle] { cursor: none; }\n  .fx-videoplayer__seek { --fx-slider-value: 0%; block-size: var(--fx-space-6); } \n  .fx-videoplayer__row { display: flex; align-items: center; gap: var(--fx-space-1); }\n  .fx-videoplayer__btn {\n    display: grid; place-items: center; flex: none; inline-size: var(--fx-size-control-md); block-size: var(--fx-size-control-md); padding: 0;\n    border: 0; border-radius: var(--fx-radius-control); background: transparent; color: inherit; cursor: pointer;\n    transition: background var(--fx-motion-fast) var(--fx-ease-standard), scale var(--fx-motion-instant) var(--fx-ease-standard);\n  }\n  .fx-videoplayer__btn:hover { background: color-mix(in oklab, var(--fx-text-on-brand) 18%, transparent); }\n  .fx-videoplayer__btn:active { scale: var(--fx-motion-press); }\n  .fx-videoplayer__btn:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: calc(var(--fx-border-width-focus) * -1); }\n  .fx-videoplayer__btn[hidden] { display: none; }\n  .fx-videoplayer__btn::before { content: \"\"; inline-size: var(--fx-size-icon-md); block-size: var(--fx-size-icon-md); background: currentColor; mask: var(--_ic) center / contain no-repeat; }\n  .fx-videoplayer__btn[data-icon=\"play\"] { --_ic: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 4.5v15l12-7.5z' fill='black'/%3E%3C/svg%3E\"); }\n  .fx-videoplayer__btn[data-icon=\"pause\"] { --_ic: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z' fill='black'/%3E%3C/svg%3E\"); }\n  .fx-videoplayer__btn[data-icon=\"volume\"] { --_ic: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z' fill='black'/%3E%3Cpath d='M15.5 9a4 4 0 010 6M18 6.5a8 8 0 010 11' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E\"); }\n  .fx-videoplayer__btn[data-icon=\"mute\"] { --_ic: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z' fill='black'/%3E%3Cpath d='M16 9.5l5 5M21 9.5l-5 5' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E\"); }\n  .fx-videoplayer__btn[data-icon=\"cc\"] { --_ic: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='5' width='18' height='14' rx='3' fill='none' stroke='black' stroke-width='2'/%3E%3Cpath d='M10 10.2a2.2 2.2 0 100 3.6M17 10.2a2.2 2.2 0 100 3.6' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E\"); }\n  .fx-videoplayer__btn[data-icon=\"fs\"] { --_ic: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E\"); }\n  .fx-videoplayer__btn[data-icon=\"fsx\"] { --_ic: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E\"); }\n  \n  .fx-videoplayer__btn { position: relative; }\n  .fx-videoplayer__btn[aria-pressed=\"true\"] { background: color-mix(in oklab, var(--fx-text-on-brand) 24%, transparent); }\n  .fx-videoplayer__btn[aria-pressed=\"true\"]::after { content: \"\"; position: absolute; inset-inline: var(--fx-space-2); inset-block-end: calc(var(--fx-space-1) / 2); block-size: var(--fx-border-width-focus); border-radius: var(--fx-radius-circle); background: currentColor; }\n  .fx-videoplayer .fx-slider::-webkit-slider-runnable-track { background: linear-gradient(to right, var(--fx-text-on-brand) var(--fx-slider-value), color-mix(in oklab, var(--fx-text-on-brand) 30%, transparent) var(--fx-slider-value)); }\n  .fx-videoplayer .fx-slider::-moz-range-track { background: color-mix(in oklab, var(--fx-text-on-brand) 30%, transparent); }\n  .fx-videoplayer .fx-slider::-moz-range-progress { background: var(--fx-text-on-brand); }\n  .fx-videoplayer__vol { inline-size: calc(var(--fx-size-control-lg) * 1.4); --fx-slider-value: 100%; }\n  .fx-videoplayer__time { margin-inline-start: var(--fx-space-2); font-size: var(--fx-font-size-xs); font-variant-numeric: tabular-nums; white-space: nowrap; }\n  .fx-videoplayer__spacer { flex: 1; }\n  .fx-videoplayer video::cue { font-size: var(--fx-font-size-md); }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div class=\"fx-videoplayer\" data-fx-videoplayer aria-label=\"FoxUI tanişuv videosi\">\n  <video class=\"fx-videoplayer__video\" preload=\"metadata\" playsinline src=\"https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.webm\">\n    <track kind=\"captions\" srclang=\"uz\" label=\"Özbekça\" src=\"data:text/vtt;charset=utf-8,WEBVTT%0A%0A00:00.000%20--%3E%2000:03.000%0AGul%20ochilmoqda\">\n  </video>\n</div>",
+    "dont": [
+      "Video avtomatik ovozli boşlanmasin — ovozsiz `muted autoplay` faqat bezak uçun.",
+      "Muhim videoga taglavhasiz qöymang — `<track kind=\"captions\">` qöşing (CC tugmasi özi çiqadi).",
+      "Boşqaruvni yaşirib qöyib, klaviatura bilan oçilmaydigan qilmang (fokus uni qaytaradi)."
+    ],
+    "a11y": "Pleyer role=\"group\" + aria-label, tabindex=0 (klaviatura yorliqlari şu yerda). Barça tugmalarda aria-label (holatga qarab “Ijro etiş” / “Pauza”), CC va töliq ekran aria-pressed (yoniq — tagiga çiziq). Progress — native range, aria-valuetext “0:12 / 3:40”. Boşqaruv fokus içida yaşirinmaydi.",
+    "qisqa": "Videoni öynatiş, kerakli joyiga ötiş, ovoz va taglavhani boşqarişga imkon beradi.",
+    "category": "display",
+    "layer": "compound",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Öz saytingizdagi video (dars, mahsulot tanişuvi, yozuv) — brend uslubidagi boşqaruv bilan."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Faqat ovoz",
+        "use": "audioplayer"
+      },
+      {
+        "text": "YouTube/Vimeo iframe",
+        "use": "peek"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-videoplayer",
+        "required": true
+      },
+      {
+        "part": "video",
+        "selector": ".fx-videoplayer__video",
+        "required": true
+      },
+      {
+        "part": "big",
+        "selector": ".fx-videoplayer__big"
+      },
+      {
+        "part": "bar",
+        "selector": ".fx-videoplayer__bar"
+      },
+      {
+        "part": "seek",
+        "selector": ".fx-videoplayer__seek"
+      },
+      {
+        "part": "row",
+        "selector": ".fx-videoplayer__row"
+      },
+      {
+        "part": "button",
+        "selector": ".fx-videoplayer__btn"
+      },
+      {
+        "part": "volume",
+        "selector": ".fx-videoplayer__vol"
+      },
+      {
+        "part": "time",
+        "selector": ".fx-videoplayer__time"
+      }
+    ],
+    "options": {},
+    "states": [
+      {
+        "name": "playing",
+        "trigger": "attribute",
+        "selector": "[data-playing]"
+      },
+      {
+        "name": "idle",
+        "trigger": "attribute",
+        "selector": "[data-idle]"
+      },
+      {
+        "name": "pressed",
+        "trigger": "attribute",
+        "selector": "[aria-pressed=\"true\"]"
+      }
+    ],
+    "accessibility": {
+      "apg": "slider",
+      "role": "group",
+      "keyboard": [
+        {
+          "keys": "Space, K",
+          "action": "Ijro / pauza"
+        },
+        {
+          "keys": "← →",
+          "action": "5 soniya orqaga / oldinga"
+        },
+        {
+          "keys": "J, L",
+          "action": "10 soniya orqaga / oldinga"
+        },
+        {
+          "keys": "↑ ↓",
+          "action": "Ovoz ±10 %"
+        },
+        {
+          "keys": "M",
+          "action": "Ovozni öçiriş / yoqiş"
+        },
+        {
+          "keys": "C",
+          "action": "Taglavha"
+        },
+        {
+          "keys": "F",
+          "action": "Töliq ekran"
+        },
+        {
+          "keys": "0–9",
+          "action": "Videoning 0–90 % ga ötiş"
+        }
+      ],
+      "aria": [
+        "Progress aria-valuetext; CC va töliq ekran aria-pressed."
+      ]
+    },
+    "tokens": [
+      "--fx-bg-overlay",
+      "--fx-border-color-focus",
+      "--fx-border-width-focus",
+      "--fx-ease-standard",
+      "--fx-font-size-md",
+      "--fx-font-size-xs",
+      "--fx-motion-base",
+      "--fx-motion-fast",
+      "--fx-motion-instant",
+      "--fx-motion-press",
+      "--fx-motion-shift-sm",
+      "--fx-radius-circle",
+      "--fx-radius-control",
+      "--fx-radius-surface",
+      "--fx-size-control-lg",
+      "--fx-size-control-md",
+      "--fx-size-icon-md",
+      "--fx-slider-value",
+      "--fx-space-1",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-6",
+      "--fx-text-on-brand"
+    ],
+    "since": "0.24.0",
+    "updated": "0.24.0",
+    "changes": [
+      {
+        "version": "0.24.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Video pleyer: öz boşqaruvi, taglavha, töliq ekran, klaviatura"
+          }
+        ]
+      }
+    ]
+  }
+}

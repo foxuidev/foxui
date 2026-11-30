@@ -1,0 +1,147 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "morph",
+  "type": "registry:style",
+  "title": "Şakl morfi",
+  "description": "Tugma bosilganda va tanlanganda yoyi prujina bilan özgaradi: standart — yumaloq tugma bosilganda yoki tanlanganda kvadratroq böladi; data-fx-morph=\"round\" — aksinça. Faqat burçak özgaradi, ölçam va joy sakramaydi. .fx-morph — tugma guruhi (oraliq bilan) yoki data-variant=\"connected\" — yopişgan guruh: içki burçaklar kiçik, tanlangan tugma töliq yumaloqlanadi. Tanlangan holat aria-pressed / aria-checked / aria-selected yoki içidagi radio/checkbox orqali — JS şart emas (aria-pressed uçun togglegroup xulqi). Harakat kamaytirilsa şakl darhol almaşadi.",
+  "files": [
+    {
+      "path": "foxui/morph.css",
+      "type": "registry:file",
+      "target": "foxui/morph.css",
+      "content": "@layer fx.components {\n  \n  [data-fx-morph] {\n    --_mh: var(--_h, var(--fx-control-h-md));\n    --_round: calc(var(--_mh) / 2);\n    --_square: calc(var(--fx-radius-control) * 1.25);\n    --_r: var(--_round);\n    --_r-on: var(--_square);\n    border-radius: var(--_r);\n    transition: border-radius var(--fx-motion-slow) var(--fx-ease-spring), background-color var(--fx-motion-fast) var(--fx-ease-standard), color var(--fx-motion-fast) var(--fx-ease-standard), scale var(--fx-motion-instant) var(--fx-ease-standard);\n  }\n  [data-fx-morph=\"round\"] { --_r: var(--_square); --_r-on: var(--_round); }\n  [data-fx-morph]:active:not(:disabled, [aria-disabled=\"true\"]) { border-radius: var(--_r-on); transition-duration: var(--fx-motion-fast), var(--fx-motion-fast), var(--fx-motion-fast), var(--fx-motion-instant); }\n  [data-fx-morph]:is([aria-pressed=\"true\"], [aria-checked=\"true\"], [aria-selected=\"true\"], :has(> input:checked)) { border-radius: var(--_r-on); }\n  \n  [data-fx-morph] > input { position: absolute; opacity: 0; pointer-events: none; }\n  [data-fx-morph]:has(> input:focus-visible) { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); }\n\n  \n  .fx-morph { display: flex; flex-wrap: wrap; align-items: center; gap: var(--fx-space-1); inline-size: fit-content; max-inline-size: 100%; }\n  \n  .fx-morph > [data-fx-morph] { background: var(--fx-bg-muted); border-color: transparent; color: var(--fx-text-primary); }\n  .fx-morph > [data-fx-morph]:hover { background: color-mix(in oklab, var(--fx-bg-muted) 80%, var(--fx-text-primary)); }\n  .fx-morph > [data-fx-morph]:is([aria-pressed=\"true\"], [aria-checked=\"true\"], [aria-selected=\"true\"], :has(> input:checked)) {\n    background: var(--fx-bg-brand-solid);\n    border-color: transparent;\n    color: var(--fx-text-on-brand);\n  }\n  .fx-morph > [data-fx-morph]:is([aria-pressed=\"true\"], [aria-checked=\"true\"], [aria-selected=\"true\"], :has(> input:checked)):hover { background: var(--fx-bg-brand-solid-hover); }\n  \n  .fx-morph[data-variant=\"connected\"] { gap: calc(var(--fx-space-1) / 2); flex-wrap: nowrap; }\n  .fx-morph[data-variant=\"connected\"] > [data-fx-morph] { --_inner: calc(var(--fx-radius-control) / 2); border-radius: var(--_inner); }\n  .fx-morph[data-variant=\"connected\"] > [data-fx-morph]:first-child { border-start-start-radius: var(--_round); border-end-start-radius: var(--_round); }\n  .fx-morph[data-variant=\"connected\"] > [data-fx-morph]:last-child { border-start-end-radius: var(--_round); border-end-end-radius: var(--_round); }\n  .fx-morph[data-variant=\"connected\"] > [data-fx-morph]:active:not(:disabled) { border-radius: var(--_square); }\n  .fx-morph[data-variant=\"connected\"] > [data-fx-morph]:is([aria-pressed=\"true\"], [aria-checked=\"true\"], [aria-selected=\"true\"], :has(> input:checked)) { border-radius: var(--_round); }\n  @media (forced-colors: active) {\n    .fx-morph > [data-fx-morph]:is([aria-pressed=\"true\"], [aria-checked=\"true\"], [aria-selected=\"true\"], :has(> input:checked)) { background: Highlight; color: HighlightText; forced-color-adjust: none; }\n  }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div class=\"fx-morph\" role=\"group\" aria-label=\"Davr\" data-fx-togglegroup data-required>\n  <button type=\"button\" class=\"fx-btn fx-togglegroup__item\" data-fx-morph aria-pressed=\"false\">Kun</button>\n  <button type=\"button\" class=\"fx-btn fx-togglegroup__item\" data-fx-morph aria-pressed=\"true\">Hafta</button>\n  <button type=\"button\" class=\"fx-btn fx-togglegroup__item\" data-fx-morph aria-pressed=\"false\">Oy</button>\n  <button type=\"button\" class=\"fx-btn fx-togglegroup__item\" data-fx-morph aria-pressed=\"false\">Yil</button>\n</div>\n<fieldset class=\"fx-morph\" data-variant=\"connected\" style=\"border:0;padding:0;margin:var(--fx-space-4) 0 0\">\n  <legend class=\"fx-sr-only\">Köriniş</legend>\n  <label class=\"fx-btn\" data-fx-morph><input type=\"radio\" name=\"morph-view\" value=\"list\" checked>Röyxat</label>\n  <label class=\"fx-btn\" data-fx-morph><input type=\"radio\" name=\"morph-view\" value=\"board\">Kanban</label>\n  <label class=\"fx-btn\" data-fx-morph><input type=\"radio\" name=\"morph-view\" value=\"calendar\">Kalendar</label>\n</fieldset>\n<p style=\"display:flex;gap:var(--fx-space-3);margin-block-start:var(--fx-space-4)\">\n  <button type=\"button\" class=\"fx-btn\" data-variant=\"primary\" data-size=\"lg\" data-fx-morph>Buyurtma beriş</button>\n  <button type=\"button\" class=\"fx-btn\" data-size=\"lg\" data-fx-morph=\"round\">Savatga</button>\n</p>",
+    "dont": [
+      "Şakl özgarişini yagona belgi qilmang — tanlangan tugma rangi ham boşqaça (guruhda avtomatik).",
+      "Jadval va ziç forma içidagi tugmalarga qöymang — bu ifodali (expressive) ekranlar uçun.",
+      "Bir guruhda morfli va morfsiz tugmalarni aralaştirmang."
+    ],
+    "a11y": "Tanlov holati aria-pressed (tugma) yoki radio/checkbox orqali — ekran öquvçi «bosilgan»/«belgilangan» deb aytadi. Radio yorliğida fokus halqasi yorliqning öziga çiziladi. Şakl bezak, ma'no rangda va holatda ham bor. prefers-reduced-motion va data-fx-motion=\"none\"da ötiş darhol.",
+    "qisqa": "Tugma bosilganda yoki tanlanganda uning burçaklari yumaloqligi özgaradi.",
+    "category": "action",
+    "layer": "primitive",
+    "implementation": "css",
+    "whenToUse": [
+      "Davr tanlaş (Kun · Hafta · Oy), köriniş almaştiriş — landing yoki dashboard sarlavhasida.",
+      "Asosiy CTA tugmasiga «tirik» bosiliş hissi beriş (expressive ekran)."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Ilova içidagi oddiy segment tanlov",
+        "use": "togglegroup"
+      },
+      {
+        "text": "Vositalar paneli tugmalari",
+        "use": "toolbar"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "item",
+        "selector": "[data-fx-morph]",
+        "required": true
+      },
+      {
+        "part": "group",
+        "selector": ".fx-morph"
+      }
+    ],
+    "options": {
+      "morph": {
+        "attr": "data-fx-morph",
+        "default": "square",
+        "values": [
+          {
+            "value": "square",
+            "note": "yumaloq → kvadratroq (standart, atribut qiymatsiz)"
+          },
+          {
+            "value": "round",
+            "note": "kvadratroq → yumaloq"
+          }
+        ]
+      },
+      "variant": {
+        "attr": "data-variant",
+        "default": "gap",
+        "selector": ".fx-morph",
+        "values": [
+          {
+            "value": "gap",
+            "note": "tugmalar orasida böşliq"
+          },
+          {
+            "value": "connected",
+            "note": "yopişgan guruh"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "pressed",
+        "trigger": "interaction",
+        "selector": ":active"
+      },
+      {
+        "name": "selected",
+        "trigger": "attribute",
+        "selector": "[aria-pressed=\"true\"]"
+      }
+    ],
+    "accessibility": {
+      "apg": "button",
+      "role": "group",
+      "keyboard": [
+        {
+          "keys": "Tab",
+          "action": "Guruhga kiradi (togglegroup bilan — tanlangan tugmaga)"
+        },
+        {
+          "keys": "← →",
+          "action": "Guruh içida keyingi tugma (togglegroup yoki radio)"
+        },
+        {
+          "keys": "Space / Enter",
+          "action": "Tanlaydi"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-brand-solid",
+      "--fx-bg-brand-solid-hover",
+      "--fx-bg-muted",
+      "--fx-border-color-focus",
+      "--fx-border-width-focus",
+      "--fx-control-h-md",
+      "--fx-ease-spring",
+      "--fx-ease-standard",
+      "--fx-motion-fast",
+      "--fx-motion-instant",
+      "--fx-motion-slow",
+      "--fx-radius-control",
+      "--fx-space-1",
+      "--fx-text-on-brand",
+      "--fx-text-primary"
+    ],
+    "since": "0.29.0",
+    "updated": "0.29.0",
+    "changes": [
+      {
+        "version": "0.29.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "new",
+            "text": "Şakl morfi (4.33): tugma bosilganda va tanlanganda yoyi prujina bilan özgaradi; .fx-morph guruhi va yopişgan (connected) guruh, JS'siz radio yoki togglegroup bilan."
+          }
+        ]
+      }
+    ]
+  }
+}

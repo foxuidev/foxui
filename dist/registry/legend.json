@@ -1,0 +1,200 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "legend",
+  "type": "registry:style",
+  "title": "Legenda",
+  "description": "Mustaqil legenda: rang belgisi + nom (+ qiymat). Grafik, uluş çiziği va köp bölakli progress yonida. Rollar 60/30/10 (ink, brend, aksent, xavf, kontekst); belgi şakli — kvadrat, nuqta yoki çiziq. Tugma bölsa (aria-pressed) seriyani yoqib-öçiradi (#62). Interaktiv (4.126): data-interactive + data-fx-legend + aria-controls — bandni bosiş boğlangan grafik seriyasini yaşiradi yoki qaytaradi (aria-pressed, oxirgi seriya öçmaydi).",
+  "files": [
+    {
+      "path": "foxui/legend.css",
+      "type": "registry:file",
+      "target": "foxui/legend.css",
+      "content": "@layer fx.components {\n  \n  \n  .fx-legend:not(legend) { display: flex; flex-wrap: wrap; align-items: center; gap: var(--fx-space-2) var(--fx-space-4); margin: 0; padding: 0; list-style: none; font-size: var(--fx-font-size-xs); color: var(--fx-text-secondary); }\n  .fx-legend[data-direction=\"column\"] { flex-direction: column; align-items: stretch; gap: var(--fx-space-2); }\n  .fx-legend__item { display: inline-flex; align-items: center; gap: var(--fx-space-2); min-inline-size: 0; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; }\n  .fx-legend[data-direction=\"column\"] .fx-legend__item { justify-content: space-between; }\n  .fx-legend__swatch { --_c: var(--fx-viz-brand); flex: none; inline-size: var(--fx-space-3); block-size: var(--fx-space-3); border-radius: calc(var(--fx-space-1) / 2); background: var(--_c); }\n  .fx-legend__swatch[data-role=\"ink\"] { --_c: var(--fx-viz-ink); }\n  .fx-legend__swatch[data-role=\"accent\"] { --_c: var(--fx-viz-accent); }\n  .fx-legend__swatch[data-role=\"risk\"] { --_c: var(--fx-viz-risk); }\n  .fx-legend__swatch[data-role=\"context\"] { --_c: var(--fx-viz-context); }\n  .fx-legend__swatch[data-shape=\"dot\"] { border-radius: var(--fx-radius-circle); }\n  .fx-legend__swatch[data-shape=\"line\"] { block-size: var(--fx-border-width-focus); inline-size: var(--fx-space-4); border-radius: var(--fx-border-width-focus); }\n  .fx-legend__label { min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }\n  .fx-legend__value { color: var(--fx-text-primary); font-variant-numeric: tabular-nums; font-weight: var(--fx-font-weight-medium); }\n  button.fx-legend__item { padding: calc(var(--fx-space-1) / 2) var(--fx-space-2); margin-inline: calc(var(--fx-space-2) * -1); border-radius: var(--fx-radius-badge); cursor: pointer; }\n  button.fx-legend__item:hover { background: var(--fx-bg-muted); color: var(--fx-text-primary); }\n  button.fx-legend__item:active { background: var(--fx-bg-pressed); }\n  button.fx-legend__item:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); }\n  button.fx-legend__item[aria-pressed=\"false\"] { color: var(--fx-text-tertiary); text-decoration: line-through; }\n  button.fx-legend__item[aria-pressed=\"false\"] .fx-legend__swatch { background: var(--fx-viz-track); }\n  \n  .fx-legend[data-interactive] { gap: var(--fx-space-1) var(--fx-space-3); }\n  .fx-legend[data-interactive] button.fx-legend__item { min-block-size: var(--fx-size-min-target); margin-inline: 0; }\n  \n  button.fx-legend__item { min-block-size: var(--fx-size-icon-lg); }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<ul class=\"fx-legend\" aria-label=\"Seriyalar\">\n  <li class=\"fx-legend__item\"><span class=\"fx-legend__swatch\" data-role=\"ink\"></span><span class=\"fx-legend__label\">Bu yil</span><span class=\"fx-legend__value\">1 240</span></li>\n  <li class=\"fx-legend__item\"><span class=\"fx-legend__swatch\" data-role=\"context\"></span><span class=\"fx-legend__label\">Ötgan yil</span><span class=\"fx-legend__value\">980</span></li>\n  <li class=\"fx-legend__item\"><span class=\"fx-legend__swatch\" data-role=\"risk\"></span><span class=\"fx-legend__label\">Bekor qilingan</span><span class=\"fx-legend__value\">34</span></li>\n</ul>\n<div class=\"fx-legend\" role=\"group\" aria-label=\"Seriyalarni körsatiş\">\n  <button class=\"fx-legend__item\" type=\"button\" aria-pressed=\"true\"><span class=\"fx-legend__swatch\" data-role=\"ink\" data-shape=\"line\"></span><span class=\"fx-legend__label\">Tuşum</span></button>\n  <button class=\"fx-legend__item\" type=\"button\" aria-pressed=\"false\"><span class=\"fx-legend__swatch\" data-role=\"accent\" data-shape=\"line\"></span><span class=\"fx-legend__label\">Xarajat</span></button>\n</div>\n<div class=\"fx-legend\" data-interactive data-fx-legend aria-controls=\"lg-chart\" aria-label=\"Seriyalarni körsatiş\">\n  <button class=\"fx-legend__item\" type=\"button\" aria-pressed=\"true\"><span class=\"fx-legend__swatch\" data-role=\"ink\"></span><span class=\"fx-legend__label\">Toşkent</span></button>\n  <button class=\"fx-legend__item\" type=\"button\" aria-pressed=\"true\"><span class=\"fx-legend__swatch\" data-role=\"brand\"></span><span class=\"fx-legend__label\">Samarqand</span></button>\n  <button class=\"fx-legend__item\" type=\"button\" aria-pressed=\"false\"><span class=\"fx-legend__swatch\" data-role=\"context\"></span><span class=\"fx-legend__label\">Buxoro</span></button>\n</div>\n<figure class=\"fx-chart\" id=\"lg-chart\" data-fx-chart data-type=\"line\" data-roles=\"ink,brand,context\">\n  <figcaption><span class=\"fx-chart__title\">Filiallar böyiça buyurtmalar</span><span class=\"fx-chart__sub\">dona · haftalik</span></figcaption>\n  <table class=\"fx-chart__data\"><thead><tr><th>Hafta</th><th>Toşkent</th><th>Samarqand</th><th>Buxoro</th></tr></thead>\n  <tbody><tr><th>1</th><td>42</td><td>18</td><td>9</td></tr><tr><th>2</th><td>48</td><td>22</td><td>11</td></tr><tr><th>3</th><td>45</td><td>27</td><td>10</td></tr><tr><th>4</th><td>53</td><td>31</td><td>14</td></tr></tbody></table>\n</figure>",
+    "dont": [
+      "Rangni yolğiz belgi qilmang — nom doim yoziladi.",
+      "5 tadan köp seriya uçun legenda emas, bevosita yorliq yoki jadval.",
+      "HEX bermang — rol (data-role)."
+    ],
+    "a11y": "Röyxat <ul> + aria-label (yoki tugmalar guruhi role=\"group\"); tugma holati aria-pressed, öçirilgan seriya çizilgan matn bilan ham körinadi; belgi bezak (matn bor).",
+    "qisqa": "Grafikdagi rang va belgilar qaysi ma'lumotga tegişli ekanini izohlaydi.",
+    "category": "data",
+    "layer": "primitive",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Grafik yoki köp bölakli çiziq ranglarini izohlaş."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Yagona seriya",
+        "use": "chart"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-legend",
+        "required": true
+      },
+      {
+        "part": "item",
+        "selector": ".fx-legend__item",
+        "required": true
+      },
+      {
+        "part": "swatch",
+        "selector": ".fx-legend__swatch",
+        "required": true
+      },
+      {
+        "part": "label",
+        "selector": ".fx-legend__label",
+        "required": true
+      },
+      {
+        "part": "value",
+        "selector": ".fx-legend__value"
+      }
+    ],
+    "options": {
+      "direction": {
+        "attr": "data-direction",
+        "default": "row",
+        "values": [
+          {
+            "value": "column"
+          }
+        ]
+      },
+      "role": {
+        "attr": "data-role",
+        "selector": ".fx-legend__swatch",
+        "default": "brand",
+        "values": [
+          {
+            "value": "brand"
+          },
+          {
+            "value": "ink"
+          },
+          {
+            "value": "accent"
+          },
+          {
+            "value": "risk"
+          },
+          {
+            "value": "context"
+          }
+        ]
+      },
+      "shape": {
+        "attr": "data-shape",
+        "selector": ".fx-legend__swatch",
+        "default": "square",
+        "values": [
+          {
+            "value": "dot"
+          },
+          {
+            "value": "line"
+          }
+        ]
+      },
+      "interactive": {
+        "attr": "data-interactive",
+        "default": null,
+        "values": [
+          {
+            "value": "true",
+            "selector": ".fx-legend[data-interactive]",
+            "note": "tugmali; aria-controls — fx-chart id"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "off",
+        "trigger": "attribute",
+        "selector": "[aria-pressed=\"false\"]"
+      }
+    ],
+    "accessibility": {
+      "role": "list",
+      "keyboard": [
+        {
+          "keys": "Tab, Enter, Space",
+          "action": "Interaktiv legendada seriyani yoqadi/öçiradi"
+        }
+      ],
+      "aria": [
+        "aria-pressed interaktiv elementda."
+      ]
+    },
+    "tokens": [
+      "--fx-bg-muted",
+      "--fx-bg-pressed",
+      "--fx-border-color-focus",
+      "--fx-border-width-focus",
+      "--fx-font-size-xs",
+      "--fx-font-weight-medium",
+      "--fx-radius-badge",
+      "--fx-radius-circle",
+      "--fx-size-icon-lg",
+      "--fx-size-min-target",
+      "--fx-space-1",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-text-primary",
+      "--fx-text-secondary",
+      "--fx-text-tertiary",
+      "--fx-viz-accent",
+      "--fx-viz-brand",
+      "--fx-viz-context",
+      "--fx-viz-ink",
+      "--fx-viz-risk",
+      "--fx-viz-track"
+    ],
+    "since": "0.23.0",
+    "updated": "0.56.1",
+    "changes": [
+      {
+        "version": "0.56.1",
+        "date": "2026-10-20",
+        "items": [
+          {
+            "type": "fixed",
+            "text": "Grafik legendasi (ul.fx-legend) va fieldset sarlavhasi (legend.fx-legend) bir klassda edi: grafik legendasiga qalin şrift, fieldset sarlavhasiga flex tuşardi — endi har biri faqat öz elementiga tegadi; mavjud belgilaş özgarmaydi"
+          }
+        ]
+      },
+      {
+        "version": "0.28.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Interaktiv legenda: boğlangan grafik seriyasini yaşiradi (aria-pressed)"
+          }
+        ]
+      },
+      {
+        "version": "0.23.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Mustaqil legenda: rollar, şakllar, yoqib-öçiriladigan"
+          }
+        ]
+      }
+    ]
+  }
+}

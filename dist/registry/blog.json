@@ -1,0 +1,248 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "blog",
+  "type": "registry:style",
+  "title": "Blog röyxati",
+  "description": "Blog boş sahifasi yoki bölimi (4.178): sarlavha, toifa filtri (fx-chip), ixtiyoriy «Tanlangan» katta maqola (data-featured — töliq kenglikda, rasm yonida), kartalar töri va sahifalaş (fx-pagination). Har karta: muqova (rasm yoki pastel fon), toifa havolasi, sarlavha (havola butun kartani bosiladigan qiladi — toifa havolasi ustida qoladi), 3 qatorgaça qisqartirilgan matn, muallif, sana va öqiş vaqti. data-layout: grid (standart) yoki list (rasm çapda — arxiv va qidiruv sahifasi). Maqolaning özi — fx-article.",
+  "files": [
+    {
+      "path": "foxui/blog.css",
+      "type": "registry:file",
+      "target": "foxui/blog.css",
+      "content": "@layer fx.components {\n  \n  .fx-blog { display: grid; gap: var(--fx-space-8); }\n  .fx-blog__head { display: grid; justify-items: center; gap: var(--fx-space-3); max-inline-size: calc(var(--fx-dialog-width) * 1.4); margin-inline: auto; text-align: center; }\n  .fx-blog__eyebrow { margin: 0; color: var(--fx-text-brand); font-size: var(--fx-font-size-sm); font-weight: var(--fx-font-weight-semibold); }\n  .fx-blog__title { margin: 0; font-family: var(--fx-font-family-display); font-size-adjust: var(--fx-font-adjust-display); font-size: var(--fx-font-size-display-sm); font-weight: var(--fx-font-weight-semibold); line-height: var(--fx-line-height-tight); letter-spacing: -0.02em; text-wrap: balance; color: var(--fx-text-primary); }\n  .fx-blog__text { margin: 0; color: var(--fx-text-secondary); font-size: var(--fx-font-size-md); text-wrap: pretty; }\n  .fx-blog__filters { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--fx-space-2); margin: 0; padding: 0; list-style: none; }\n  .fx-blog__list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--fx-space-12) * 7)), 1fr)); gap: var(--fx-space-10) var(--fx-space-6); margin: 0; padding: 0; list-style: none; }\n  .fx-blog__post { position: relative; display: grid; grid-template-rows: auto 1fr; align-content: start; gap: var(--fx-space-4); min-inline-size: 0; }\n  .fx-blog__post:has(.fx-blog__link:focus-visible) { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-space-2); border-radius: var(--fx-radius-surface); }\n  .fx-blog__cover { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-radius: var(--fx-radius-surface); background: var(--fx-bg-muted); }\n  .fx-blog__cover > img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; transition: scale var(--fx-motion-slow) var(--fx-ease-standard); }\n  .fx-blog__post:hover .fx-blog__cover > img { scale: 1.04; }\n  .fx-blog__cover[data-color=\"yellow\"] { background: var(--fx-bg-category-yellow); }\n  .fx-blog__cover[data-color=\"pink\"] { background: var(--fx-bg-category-pink); }\n  .fx-blog__cover[data-color=\"blue\"] { background: var(--fx-bg-category-blue); }\n  .fx-blog__cover[data-color=\"coral\"] { background: var(--fx-bg-category-coral); }\n  .fx-blog__cover[data-color=\"green\"] { background: var(--fx-bg-category-green); }\n  .fx-blog__cover[data-color=\"purple\"] { background: var(--fx-bg-category-purple); }\n  .fx-blog__content { display: grid; align-content: start; gap: var(--fx-space-2); min-inline-size: 0; }\n  .fx-blog__category { justify-self: start; position: relative; z-index: 1; margin: 0; color: var(--fx-text-brand); font-size: var(--fx-font-size-sm); font-weight: var(--fx-font-weight-semibold); text-decoration: none; }\n  .fx-blog__post-title { margin: 0; font-size: var(--fx-font-size-xl); font-weight: var(--fx-font-weight-semibold); line-height: var(--fx-line-height-snug); text-wrap: balance; }\n  .fx-blog__link { color: var(--fx-text-primary); text-decoration: none; outline: none; }\n  .fx-blog__link::after { content: \"\"; position: absolute; inset: 0; }\n  .fx-blog__post:hover .fx-blog__link { text-decoration: underline; text-decoration-thickness: from-font; text-underline-offset: 0.2em; }\n  .fx-blog__excerpt { margin: 0; color: var(--fx-text-secondary); font-size: var(--fx-font-size-md); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }\n  .fx-blog__byline { display: flex; align-items: center; gap: var(--fx-space-3); margin-block-start: var(--fx-space-2); color: var(--fx-text-secondary); font-size: var(--fx-font-size-sm); }\n  .fx-blog__author { display: grid; gap: 0; min-inline-size: 0; }\n  .fx-blog__author > b { color: var(--fx-text-primary); font-weight: var(--fx-font-weight-semibold); }\n  .fx-blog__author > span { color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); font-variant-numeric: tabular-nums; }\n  \n  .fx-blog__post[data-featured] { grid-column: 1 / -1; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); grid-template-rows: none; align-items: center; gap: var(--fx-space-8); }\n  .fx-blog__post[data-featured] .fx-blog__post-title { font-family: var(--fx-font-family-display); font-size-adjust: var(--fx-font-adjust-display); font-size: var(--fx-font-size-display-sm); letter-spacing: -0.02em; }\n  .fx-blog__pager { display: flex; justify-content: center; padding-block-start: var(--fx-space-6); border-block-start: var(--fx-border-width-default) solid var(--fx-border-color-default); }\n  \n  .fx-blog[data-layout=\"list\"] .fx-blog__list { grid-template-columns: minmax(0, 1fr); gap: var(--fx-space-6); }\n  .fx-blog[data-layout=\"list\"] .fx-blog__post:not([data-featured]) { grid-template-columns: minmax(0, calc(var(--fx-space-12) * 5)) minmax(0, 1fr); grid-template-rows: none; gap: var(--fx-space-6); padding-block-end: var(--fx-space-6); border-block-end: var(--fx-border-width-default) solid var(--fx-border-color-default); }\n  @media (max-width: 599.98px) {\n    .fx-blog__post[data-featured], .fx-blog[data-layout=\"list\"] .fx-blog__post:not([data-featured]) { grid-template-columns: minmax(0, 1fr); gap: var(--fx-space-4); }\n  }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<section class=\"fx-blog\" aria-labelledby=\"bl-t\">\n  <header class=\"fx-blog__head\"><p class=\"fx-blog__eyebrow\">Blog</p><h2 class=\"fx-blog__title\" id=\"bl-t\">Dizayn tizimlari haqida özbekça</h2><p class=\"fx-blog__text\">Har payşanba: amaliy maqolalar, reliz tafsilotlari va mijozlar tajribasi.</p></header>\n  <ul class=\"fx-blog__filters\" aria-label=\"Toifalar\">\n    <li><button class=\"fx-chip\" type=\"button\" aria-pressed=\"true\">Hammasi</button></li>\n    <li><button class=\"fx-chip\" type=\"button\" aria-pressed=\"false\">Qöllanma</button></li>\n    <li><button class=\"fx-chip\" type=\"button\" aria-pressed=\"false\">Relizlar</button></li>\n    <li><button class=\"fx-chip\" type=\"button\" aria-pressed=\"false\">Mijoz tajribasi</button></li>\n  </ul>\n  <ul class=\"fx-blog__list\">\n    <li class=\"fx-blog__post\" data-featured><div class=\"fx-blog__cover\" data-color=\"purple\" aria-hidden=\"true\"></div><div class=\"fx-blog__content\"><a class=\"fx-blog__category\" href=\"#\">Qöllanma</a><h3 class=\"fx-blog__post-title\"><a class=\"fx-blog__link\" href=\"#\">Tokenlar bilan mavzu yasaş: bitta HEX'dan butun palitragaça</a></h3><p class=\"fx-blog__excerpt\">Brend rangingizni bergan holda kontrast qöriqçisidan ötadigan yoruğ va qoronği mavzuni qanday oliş mumkin — qadamma-qadam, kod bilan.</p><div class=\"fx-blog__byline\"><span class=\"fx-avatar\" data-size=\"sm\" data-color=\"green\" aria-hidden=\"true\">DY</span><span class=\"fx-blog__author\"><b>Dilnoza Yusupova</b><span><time datetime=\"2026-10-16\">16-oktabr 2026</time> · 9 daq öqiş</span></span></div></div></li>\n    <li class=\"fx-blog__post\"><div class=\"fx-blog__cover\" data-color=\"yellow\" aria-hidden=\"true\"></div><div class=\"fx-blog__content\"><a class=\"fx-blog__category\" href=\"#\">Relizlar</a><h3 class=\"fx-blog__post-title\"><a class=\"fx-blog__link\" href=\"#\">0.28: 100 ta yangi naqş va «Işxona»</a></h3><p class=\"fx-blog__excerpt\">Tipografiya rollari, z-qatlamlar, narx jadvali, xato sahifalari va yana 96 ta band — nima özgardi va qanday yangilaş kerak.</p><div class=\"fx-blog__byline\"><span class=\"fx-avatar\" data-size=\"sm\" data-color=\"purple\" aria-hidden=\"true\">RS</span><span class=\"fx-blog__author\"><b>Rahim Sadiy</b><span><time datetime=\"2026-10-14\">14-oktabr 2026</time> · 5 daq öqiş</span></span></div></div></li>\n    <li class=\"fx-blog__post\"><div class=\"fx-blog__cover\" data-color=\"blue\" aria-hidden=\"true\"></div><div class=\"fx-blog__content\"><a class=\"fx-blog__category\" href=\"#\">Mijoz tajribasi</a><h3 class=\"fx-blog__post-title\"><a class=\"fx-blog__link\" href=\"#\">«Ipak Yöli Savdo» admin panelini 3 haftada qanday yangiladi</a></h3><p class=\"fx-blog__excerpt\">Eski Bootstrap'dan FoxUI'ga ötiş: jadval, filtrlar va forma — qaysi qismi oson, qaysi biri vaqt oldi.</p><div class=\"fx-blog__byline\"><span class=\"fx-avatar\" data-size=\"sm\" data-color=\"coral\" aria-hidden=\"true\">AK</span><span class=\"fx-blog__author\"><b>Aziz Karimov</b><span><time datetime=\"2026-10-09\">9-oktabr 2026</time> · 7 daq öqiş</span></span></div></div></li>\n    <li class=\"fx-blog__post\"><div class=\"fx-blog__cover\" data-color=\"green\" aria-hidden=\"true\"></div><div class=\"fx-blog__content\"><a class=\"fx-blog__category\" href=\"#\">Qöllanma</a><h3 class=\"fx-blog__post-title\"><a class=\"fx-blog__link\" href=\"#\">Klaviatura bilan işlaş: har komponentda nimani tekşiramiz</a></h3><p class=\"fx-blog__excerpt\">Tab tartibi, roving tabindex, Esc va fokusni qaytariş — WAI-ARIA naqşlari böyiça qisqa röyxat.</p><div class=\"fx-blog__byline\"><span class=\"fx-avatar\" data-size=\"sm\" data-color=\"blue\" aria-hidden=\"true\">JT</span><span class=\"fx-blog__author\"><b>Jasur Toshpoʻlatov</b><span><time datetime=\"2026-10-02\">2-oktabr 2026</time> · 6 daq öqiş</span></span></div></div></li>\n  </ul>\n  <nav class=\"fx-blog__pager fx-pagination\" aria-label=\"Blog sahifalari\"><a class=\"fx-pagination__page\" aria-disabled=\"true\" aria-label=\"Oldingi\">‹</a><a class=\"fx-pagination__page\" href=\"#\" aria-current=\"page\">1</a><a class=\"fx-pagination__page\" href=\"#\">2</a><a class=\"fx-pagination__page\" href=\"#\">3</a><a class=\"fx-pagination__page\" href=\"#\" aria-label=\"Keyingi\">›</a></nav>\n</section>",
+    "dont": [
+      "Kartaga içma-iç köp havola qöymang — sarlavha havolasi butun kartani qoplaydi; faqat toifa havolasi ustida qoladi.",
+      "Muqovasiz kartani böş joy bilan qoldirmang — pastel fon (data-color) yoki toifa rasmi qöying, tör tekis tursin.",
+      "Sana va öqiş vaqtini yaşirmang — öquvçi maqola eskirganmi, qança vaqt olişini birinçi qaraydi."
+    ],
+    "a11y": "Röyxat <ul>, har maqola h3 içida havola; butun karta bosiladi, lekin Tab'da bitta töxtaş (+ toifa havolasi), fokus halqasi karta atrofida. Muqova bezak bölsa aria-hidden, ma'noli rasm bölsa alt. Muallif avatari aria-hidden (ism matnda). Sana <time datetime>. Filtr — aria-pressed tugmalar, sahifalaş <nav aria-label>.",
+    "qisqa": "Blog maqolalarini muqova va qisqa matn bilan körsatadi. Öquvçi ularni toifa böyiça saralay oladi.",
+    "category": "layout",
+    "layer": "pattern",
+    "implementation": "css",
+    "whenToUse": [
+      "Blog boş sahifasi, toifa va muallif arxivi.",
+      "Landing'da «Sönggi maqolalar» bölimi (3 karta, filtrsiz)."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Maqolaning özi",
+        "use": "article"
+      },
+      {
+        "text": "Versiyalar va özgarişlar lentasi",
+        "use": "changelogfeed"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-blog",
+        "required": true
+      },
+      {
+        "part": "head",
+        "selector": ".fx-blog__head"
+      },
+      {
+        "part": "eyebrow",
+        "selector": ".fx-blog__eyebrow"
+      },
+      {
+        "part": "title",
+        "selector": ".fx-blog__title"
+      },
+      {
+        "part": "text",
+        "selector": ".fx-blog__text"
+      },
+      {
+        "part": "filters (fx-chip)",
+        "selector": ".fx-blog__filters"
+      },
+      {
+        "part": "list",
+        "selector": ".fx-blog__list",
+        "required": true
+      },
+      {
+        "part": "post",
+        "selector": ".fx-blog__post",
+        "required": true
+      },
+      {
+        "part": "cover",
+        "selector": ".fx-blog__cover"
+      },
+      {
+        "part": "content",
+        "selector": ".fx-blog__content"
+      },
+      {
+        "part": "category",
+        "selector": ".fx-blog__category"
+      },
+      {
+        "part": "post-title (h3)",
+        "selector": ".fx-blog__post-title",
+        "required": true
+      },
+      {
+        "part": "link (butun karta)",
+        "selector": ".fx-blog__link",
+        "required": true
+      },
+      {
+        "part": "excerpt",
+        "selector": ".fx-blog__excerpt"
+      },
+      {
+        "part": "byline",
+        "selector": ".fx-blog__byline"
+      },
+      {
+        "part": "author",
+        "selector": ".fx-blog__author"
+      },
+      {
+        "part": "pager (fx-pagination)",
+        "selector": ".fx-blog__pager"
+      }
+    ],
+    "options": {
+      "layout": {
+        "attr": "data-layout",
+        "default": "grid",
+        "values": [
+          {
+            "value": "grid"
+          },
+          {
+            "value": "list",
+            "note": "rasm çapda — arxiv"
+          }
+        ]
+      },
+      "featured": {
+        "attr": "data-featured",
+        "default": "off",
+        "values": [
+          {
+            "value": "on",
+            "note": "töliq kenglikdagi tanlangan maqola",
+            "selector": "[data-featured]"
+          }
+        ]
+      },
+      "color": {
+        "attr": "data-color",
+        "default": "none",
+        "selector": ".fx-blog__cover",
+        "values": [
+          {
+            "value": "yellow"
+          },
+          {
+            "value": "pink"
+          },
+          {
+            "value": "blue"
+          },
+          {
+            "value": "coral"
+          },
+          {
+            "value": "green"
+          },
+          {
+            "value": "purple"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "hover (rasm kattalaşadi, sarlavha tagiga çiziladi)",
+        "trigger": "interaction",
+        "selector": ".fx-blog__post:hover"
+      },
+      {
+        "name": "focus",
+        "trigger": "interaction",
+        "selector": ":has(.fx-blog__link:focus-visible)"
+      }
+    ],
+    "accessibility": {
+      "apg": "landmarks",
+      "role": "region",
+      "keyboard": [
+        {
+          "keys": "Tab",
+          "action": "Filtr, keyin har karta (toifa va sarlavha), oxirida sahifalaş"
+        },
+        {
+          "keys": "Enter",
+          "action": "Maqolani oçadi"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-category-blue",
+      "--fx-bg-category-coral",
+      "--fx-bg-category-green",
+      "--fx-bg-category-pink",
+      "--fx-bg-category-purple",
+      "--fx-bg-category-yellow",
+      "--fx-bg-muted",
+      "--fx-border-color-default",
+      "--fx-border-color-focus",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-dialog-width",
+      "--fx-ease-standard",
+      "--fx-font-adjust-display",
+      "--fx-font-family-display",
+      "--fx-font-size-display-sm",
+      "--fx-font-size-md",
+      "--fx-font-size-sm",
+      "--fx-font-size-xl",
+      "--fx-font-size-xs",
+      "--fx-font-weight-semibold",
+      "--fx-line-height-snug",
+      "--fx-line-height-tight",
+      "--fx-motion-slow",
+      "--fx-radius-surface",
+      "--fx-space-10",
+      "--fx-space-12",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-space-6",
+      "--fx-space-8",
+      "--fx-text-brand",
+      "--fx-text-primary",
+      "--fx-text-secondary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.29.0",
+    "updated": "0.29.0",
+    "changes": [
+      {
+        "version": "0.29.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "new",
+            "text": "Blog röyxati: toifa filtri, tanlangan katta maqola, butun karta bosiladigan kartalar (muallif, sana, öqiş vaqti), sahifalaş (4.178)"
+          }
+        ]
+      }
+    ]
+  }
+}

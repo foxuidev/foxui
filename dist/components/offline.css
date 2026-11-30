@@ -1,0 +1,39 @@
+@layer fx.components {
+  
+  .fx-offline {
+    box-sizing: border-box;
+    position: fixed;
+    inset-block-end: var(--fx-space-4);
+    inset-inline: 0;
+    z-index: 9;
+    display: flex;
+    align-items: center;
+    gap: var(--fx-space-3);
+    inline-size: max-content;
+    max-inline-size: calc(100% - var(--fx-space-8));
+    margin-inline: auto;
+    padding: var(--fx-space-2) var(--fx-space-2) var(--fx-space-2) var(--fx-space-4);
+    border-radius: min(calc(var(--fx-radius-overlay) * 3), calc(var(--fx-control-h-md) / 2 + var(--fx-space-2)));
+    background: var(--fx-text-primary);
+    color: var(--fx-bg-surface);
+    box-shadow: var(--fx-shadow-lg);
+    font-size: var(--fx-font-size-sm);
+    transition: opacity var(--fx-motion-base) var(--fx-ease-enter), translate var(--fx-motion-base) var(--fx-ease-enter);
+  }
+  @starting-style { .fx-offline { opacity: 0; translate: 0 var(--fx-motion-shift-md); } }
+  .fx-offline:not(:has(.fx-offline__action)) { padding-inline-end: var(--fx-space-4); }
+  .fx-offline__icon { flex: none; display: grid; place-items: center; inline-size: var(--fx-size-icon-md); block-size: var(--fx-size-icon-md); }
+  .fx-offline__icon > svg { inline-size: 100%; block-size: 100%; }
+  .fx-offline__text { margin: 0; min-inline-size: 0; }
+  .fx-offline__action { flex: none; }
+  .fx-offline__action.fx-btn { color: var(--fx-bg-surface); background: color-mix(in oklab, var(--fx-bg-surface) 14%, transparent); }
+  .fx-offline__action.fx-btn:hover { background: color-mix(in oklab, var(--fx-bg-surface) 24%, transparent); }
+  
+  .fx-offline[data-state="offline"] .fx-offline__icon { color: var(--fx-color-pastel-yellow); }
+  .fx-offline[data-state="online"] .fx-offline__icon { color: var(--fx-color-pastel-green); }
+  .fx-offline[data-state="online"] .fx-offline__action { display: none; }
+  .fx-offline[data-state="online"] .fx-offline__icon[data-for="offline"], .fx-offline[data-state="offline"] .fx-offline__icon[data-for="online"] { display: none; }
+  .fx-offline[data-position="top"] { inset-block: var(--fx-space-4) auto; }
+  .fx-offline[data-position="inline"] { position: relative; inset: auto; z-index: auto; margin-inline: 0; }
+  @media (forced-colors: active) { .fx-offline { border: var(--fx-border-width-default) solid CanvasText; } }
+}

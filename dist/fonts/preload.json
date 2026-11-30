@@ -1,0 +1,53 @@
+{
+  "body-google-sans": [
+    "files/google-sans-latin-f5ace5d1.woff2"
+  ],
+  "body-inter": [
+    "files/inter-latin-e3237528.woff2"
+  ],
+  "body-jakarta": [
+    "files/plus-jakarta-sans-latin-d8c30647.woff2"
+  ],
+  "body-onest": [
+    "files/onest-latin-a1981c57.woff2"
+  ],
+  "body-public": [
+    "files/public-sans-latin-9f34cd99.woff2"
+  ],
+  "body-source": [
+    "files/source-sans-3-latin-181da826.woff2"
+  ],
+  "condensed": [
+    "files/ibm-plex-mono-latin-7e3d7e3c.woff2",
+    "files/ibm-plex-mono-latin-eb889034.woff2",
+    "files/ibm-plex-mono-latin-86628368.woff2",
+    "files/oswald-latin-b2de6009.woff2"
+  ],
+  "editorial": [
+    "files/ibm-plex-mono-latin-7e3d7e3c.woff2",
+    "files/ibm-plex-mono-latin-eb889034.woff2",
+    "files/ibm-plex-mono-latin-86628368.woff2",
+    "files/lora-latin-ebd7f0a7.woff2"
+  ],
+  "friendly": [
+    "files/ibm-plex-mono-latin-7e3d7e3c.woff2",
+    "files/ibm-plex-mono-latin-eb889034.woff2",
+    "files/ibm-plex-mono-latin-86628368.woff2",
+    "files/quicksand-latin-ce9300a4.woff2"
+  ],
+  "grotesk": [
+    "files/ibm-plex-mono-latin-7e3d7e3c.woff2",
+    "files/ibm-plex-mono-latin-eb889034.woff2",
+    "files/ibm-plex-mono-latin-86628368.woff2",
+    "files/space-grotesk-latin-98a0d4ac.woff2"
+  ],
+  "onest": [
+    "files/onest-latin-a1981c57.woff2"
+  ],
+  "wide": [
+    "files/ibm-plex-mono-latin-7e3d7e3c.woff2",
+    "files/ibm-plex-mono-latin-eb889034.woff2",
+    "files/ibm-plex-mono-latin-86628368.woff2",
+    "files/unbounded-latin-9b396391.woff2"
+  ]
+}

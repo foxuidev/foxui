@@ -1,0 +1,102 @@
+@layer fx.components {
+  
+  .fx-mapmarker__map {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-block-size: calc(var(--fx-space-12) * 8);
+    border: var(--fx-border-width-default) solid var(--fx-border-color-surface);
+    border-radius: var(--fx-radius-surface);
+    background:
+      linear-gradient(90deg, var(--fx-viz-grid) var(--fx-border-width-default), transparent 0) 0 0 / calc(var(--fx-space-12) * 1.5) 100%,
+      linear-gradient(var(--fx-viz-grid) var(--fx-border-width-default), transparent 0) 0 0 / 100% calc(var(--fx-space-12) * 1.5),
+      var(--fx-bg-subtle);
+  }
+  .fx-mapmarker {
+    --fx-mapmarker-x: 50%;
+    --fx-mapmarker-y: 50%;
+    --_c: var(--fx-bg-surface);
+    --_ink: var(--fx-text-primary);
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--_ink);
+    font: inherit;
+    cursor: pointer;
+    translate: -50% -100%;
+    transition: scale var(--fx-motion-fast) var(--fx-ease-spring), translate var(--fx-motion-base) var(--fx-ease-spring);
+  }
+  .fx-mapmarker__map > .fx-mapmarker { position: absolute; inset-inline-start: var(--fx-mapmarker-x); inset-block-start: var(--fx-mapmarker-y); }
+  .fx-mapmarker:focus-visible { outline: none; }
+  .fx-mapmarker:focus-visible .fx-mapmarker__body { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); }
+  .fx-mapmarker:hover, .fx-mapmarker:focus-visible { z-index: var(--fx-z-raised); }
+  .fx-mapmarker:active { scale: var(--fx-motion-press); }
+  
+  .fx-mapmarker__body {
+    display: grid;
+    place-items: center;
+    inline-size: var(--fx-control-h-md);
+    block-size: var(--fx-control-h-md);
+    border: var(--fx-border-width-focus) solid var(--fx-bg-surface);
+    border-radius: var(--fx-radius-circle) var(--fx-radius-circle) var(--fx-radius-circle) 0;
+    background: var(--_c);
+    box-shadow: var(--fx-shadow-md);
+    rotate: -45deg;
+    transition: background-color var(--fx-motion-fast) var(--fx-ease-standard), scale var(--fx-motion-base) var(--fx-ease-spring);
+  }
+  .fx-mapmarker__body > * { rotate: 45deg; }
+  .fx-mapmarker__body svg { inline-size: var(--fx-size-icon-sm); block-size: var(--fx-size-icon-sm); }
+  .fx-mapmarker__glyph { font-size: var(--fx-font-size-sm); font-weight: var(--fx-font-weight-semibold); line-height: 1; }
+  .fx-mapmarker[data-color="yellow"] { --_c: var(--fx-bg-category-yellow); --_ink: var(--fx-text-on-category); }
+  .fx-mapmarker[data-color="pink"] { --_c: var(--fx-bg-category-pink); --_ink: var(--fx-text-on-category); }
+  .fx-mapmarker[data-color="blue"] { --_c: var(--fx-bg-category-blue); --_ink: var(--fx-text-on-category); }
+  .fx-mapmarker[data-color="coral"] { --_c: var(--fx-bg-category-coral); --_ink: var(--fx-text-on-category); }
+  .fx-mapmarker[data-color="green"] { --_c: var(--fx-bg-category-green); --_ink: var(--fx-text-on-category); }
+  .fx-mapmarker[data-color="purple"] { --_c: var(--fx-bg-category-purple); --_ink: var(--fx-text-on-category); }
+  
+  .fx-mapmarker[aria-pressed="true"] { --_c: var(--fx-bg-brand-solid); --_ink: var(--fx-text-on-brand); z-index: var(--fx-z-raised); translate: -50% calc(-100% - var(--fx-space-1)); }
+  .fx-mapmarker[aria-pressed="true"] .fx-mapmarker__body { scale: 1.25; }
+  
+  .fx-mapmarker__tip {
+    position: absolute;
+    inset-block-end: calc(100% + var(--fx-space-2));
+    inset-inline-start: 50%;
+    translate: -50% var(--fx-motion-shift-sm);
+    padding: var(--fx-space-1) var(--fx-space-2);
+    border-radius: var(--fx-radius-control);
+    background: var(--fx-bg-surface);
+    color: var(--fx-text-primary);
+    box-shadow: var(--fx-shadow-md);
+    font-size: var(--fx-font-size-xs);
+    font-weight: var(--fx-font-weight-medium);
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--fx-motion-fast) var(--fx-ease-standard), translate var(--fx-motion-fast) var(--fx-ease-standard);
+  }
+  .fx-mapmarker:is(:hover, :focus-visible, [aria-pressed="true"]) .fx-mapmarker__tip { opacity: 1; translate: -50% 0; }
+  .fx-mapmarker__tip > small { display: block; color: var(--fx-text-secondary); font-weight: var(--fx-font-weight-regular); }
+  
+  .fx-mapmarker[data-type="price"] .fx-mapmarker__body { inline-size: auto; block-size: auto; padding: var(--fx-space-1) var(--fx-space-2); border-width: var(--fx-border-width-default); border-color: var(--fx-border-color-surface); border-radius: var(--fx-radius-pill); rotate: none; font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-semibold); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .fx-mapmarker[data-type="price"] .fx-mapmarker__body > * { rotate: none; }
+  .fx-mapmarker[data-type="price"]::after { content: ""; inline-size: var(--fx-space-2); block-size: var(--fx-space-2); margin-block-start: calc(var(--fx-space-1) * -1); background: var(--_c); clip-path: polygon(0 0, 100% 0, 50% 100%); }
+  .fx-mapmarker[data-type="price"][aria-pressed="true"] .fx-mapmarker__body { scale: 1.1; border-color: var(--_c); }
+  .fx-mapmarker[data-type="price"][data-seen] .fx-mapmarker__body { background: var(--fx-bg-muted); color: var(--fx-text-secondary); }
+  
+  .fx-mapmarker[data-type="dot"] { translate: -50% -50%; }
+  .fx-mapmarker[data-type="dot"] .fx-mapmarker__body { inline-size: var(--fx-space-4); block-size: var(--fx-space-4); border-radius: var(--fx-radius-circle); background: var(--fx-fg-info); rotate: none; }
+  .fx-mapmarker[data-pulse]::before { content: ""; position: absolute; inset: calc(var(--fx-space-3) * -1); border-radius: var(--fx-radius-circle); background: color-mix(in oklab, var(--fx-fg-info) 25%, transparent); animation: fx-mapmarker-pulse calc(var(--fx-duration-pulse) * max(var(--fx-knob-motion-loop), 0.001)) var(--fx-ease-standard) infinite; }
+  
+  .fx-mapmarker[data-type="cluster"] { translate: -50% -50%; }
+  .fx-mapmarker[data-type="cluster"] .fx-mapmarker__body { inline-size: var(--fx-control-h-md); block-size: var(--fx-control-h-md); border-radius: var(--fx-radius-circle); rotate: none; background: var(--fx-bg-brand-solid); color: var(--fx-text-on-brand); outline: var(--fx-space-1) solid color-mix(in oklab, var(--fx-bg-brand-solid) 25%, transparent); font-size: var(--fx-font-size-sm); font-weight: var(--fx-font-weight-semibold); font-variant-numeric: tabular-nums; }
+  .fx-mapmarker[data-type="cluster"] .fx-mapmarker__body > * { rotate: none; }
+  .fx-mapmarker[data-type="cluster"][data-size="sm"] .fx-mapmarker__body { inline-size: var(--fx-control-h-sm); block-size: var(--fx-control-h-sm); font-size: var(--fx-font-size-xs); }
+  .fx-mapmarker[data-type="cluster"][data-size="lg"] .fx-mapmarker__body { inline-size: var(--fx-control-h-lg); block-size: var(--fx-control-h-lg); outline-width: var(--fx-space-2); }
+  .fx-mapmarker[data-type="cluster"]:hover .fx-mapmarker__body { scale: 1.08; }
+  @keyframes fx-mapmarker-pulse { from { scale: 0.4; opacity: 1; } to { scale: 1.6; opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .fx-mapmarker[data-pulse]::before { animation: none; opacity: 0.6; } }
+  @media (forced-colors: active) { .fx-mapmarker__body { border-color: CanvasText; forced-color-adjust: none; } .fx-mapmarker[aria-pressed="true"] .fx-mapmarker__body { background: Highlight; color: HighlightText; } }
+}

@@ -1,0 +1,353 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "table",
+  "type": "registry:style",
+  "title": "Jadval",
+  "description": "Ma'lumot jadvali: qotgan sarlavha, raqam ustuni öngda, jami — tfoot. Saralaş (th[aria-sort] + .fx-table__sort), qator tanlaş (belgi ustuni, «hammasi» qisman holat bilan), ommaviy amallar paneli, havola orqali kelingan qator (:target) belgilanadi. Xulq foxui.js'da (data-fx-table). Kengaytmalar (0.24): ziçlik (data-density), zebra va çegarali, qotgan birinçi ustun (data-pin-first), qotgan jami qatori (data-sticky-foot), kengaytiriladigan qator (.fx-table__expand + .fx-table__detail), qatordagi amallar (hover/fokusda), skelet qatorlar, ustun körinişi menyusi (data-fx-table-cols) va Shift+bosiş bilan oraliq tanlaş. Telefonda kartalar (4.134): data-stack=\"sm|md\" — tor ekranda har qator «yorliq : qiymat» juftlari bilan kartaga aylanadi. Ustun enini özgartiriş (4.135): data-resizable — sarlavha çetidagi tutqiç (datagrid'dagi kabi): sudraş, klaviaturada fokuslanadi (← → 16 px, Shift — 64, Home — eng tor, Enter yoki ikki marta bosiş — avtomatik en). Birinçi özgarişda jadval table-layout: fixed böladi; uzun matn «…» bilan kesiladi. Hodisa fx-table-resize {col, width}.",
+  "files": [
+    {
+      "path": "foxui/table.css",
+      "type": "registry:file",
+      "target": "foxui/table.css",
+      "content": "@layer fx.components {\n  \n  .fx-table-scroll { position: relative; overflow: auto; max-inline-size: 100%; } \n  .fx-table {\n    --_py: calc(var(--fx-space-3) * var(--fx-knob-density));\n    --fx-table-surface: var(--fx-bg-surface); \n    inline-size: 100%;\n    border-collapse: separate;\n    border-spacing: 0;\n    font-size: var(--fx-font-size-sm);\n    font-variant-numeric: tabular-nums;\n    color: var(--fx-text-primary);\n  }\n  .fx-table th, .fx-table td {\n    padding: var(--_py) var(--fx-space-3);\n    text-align: start;\n    vertical-align: middle;\n    border-block-end: var(--fx-border-width-default) solid var(--fx-border-color-default);\n  }\n  .fx-table thead th {\n    position: sticky;\n    inset-block-start: 0;\n    z-index: 1;\n    background: var(--fx-table-surface);\n    color: var(--fx-text-tertiary);\n    font-size: var(--fx-font-size-xs);\n    font-weight: var(--fx-font-weight-medium);\n    white-space: nowrap;\n  }\n  .fx-table tbody tr:last-child > * { border-block-end: 0; }\n  .fx-table tbody tr:hover > * { background: var(--fx-bg-subtle); }\n  .fx-table tbody tr:active > * { background: var(--fx-bg-muted); }\n  .fx-table tfoot td, .fx-table tfoot th { border-block-start: var(--fx-border-width-default) solid var(--fx-border-color-strong); border-block-end: 0; font-weight: var(--fx-font-weight-semibold); }\n  \n  .fx-table [data-type=\"num\"] { text-align: end; white-space: nowrap; }\n  .fx-table [data-type=\"nowrap\"] { white-space: nowrap; }\n  .fx-table[data-size=\"sm\"] { --_py: calc(var(--fx-space-2) * var(--fx-knob-density)); }\n  .fx-table caption { padding-block-end: var(--fx-space-3); text-align: start; color: var(--fx-text-secondary); font-size: var(--fx-font-size-sm); }\n  \n  .fx-table__sort { display: inline-flex; align-items: center; gap: var(--fx-space-1); margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }\n  .fx-table__sort::after { content: \"\"; inline-size: var(--fx-size-icon-sm); block-size: var(--fx-size-icon-sm); background: currentColor; opacity: 0.35; mask: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M5 6.5 8 3.5l3 3M5 9.5l3 3 3-3' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E\") center / contain no-repeat; }\n  .fx-table__sort:hover { color: var(--fx-text-primary); }\n  .fx-table__sort:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); border-radius: var(--fx-radius-badge); }\n  .fx-table th[aria-sort=\"ascending\"], .fx-table th[aria-sort=\"descending\"] { color: var(--fx-text-primary); }\n  .fx-table th[aria-sort=\"ascending\"] .fx-table__sort::after { opacity: 1; mask-image: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M5 9.5l3-3 3 3' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E\"); }\n  .fx-table th[aria-sort=\"descending\"] .fx-table__sort::after { opacity: 1; mask-image: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M5 6.5l3 3 3-3' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E\"); }\n  .fx-table [data-type=\"num\"] .fx-table__sort { flex-direction: row-reverse; }\n  \n  .fx-table__check { inline-size: var(--fx-size-checkbox); padding-inline-end: 0; }\n  .fx-table tbody tr:has(.fx-table__check input:checked) > *, .fx-table tbody tr[aria-selected=\"true\"] > *, .fx-table tbody tr:target > * { background: var(--fx-bg-brand-subtle); }\n  \n  .fx-table-bulk { display: flex; flex-wrap: wrap; align-items: center; gap: var(--fx-space-3); padding: var(--fx-space-2) var(--fx-space-3); border-radius: var(--fx-radius-control); background: var(--fx-text-primary); color: var(--fx-bg-page); font-size: var(--fx-font-size-sm); }\n  .fx-table-bulk[hidden] { display: none; }\n  .fx-table-bulk__count { margin-inline-end: auto; font-weight: var(--fx-font-weight-semibold); font-variant-numeric: tabular-nums; }\n  \n  .fx-table[data-density=\"compact\"] { --_py: calc(var(--fx-space-1) * var(--fx-knob-density)); }\n  .fx-table[data-density=\"comfortable\"] { --_py: calc(var(--fx-space-4) * var(--fx-knob-density)); }\n  \n  .fx-table[data-zebra] tbody tr:nth-child(even) > * { background: var(--fx-bg-subtle); }\n  .fx-table[data-bordered] th, .fx-table[data-bordered] td { border-inline-end: var(--fx-border-width-default) solid var(--fx-border-color-default); }\n  .fx-table[data-bordered] th:last-child, .fx-table[data-bordered] td:last-child { border-inline-end: 0; }\n  \n  .fx-table[data-pin-first] :is(th, td):first-child { position: sticky; inset-inline-start: 0; z-index: 1; background: var(--fx-table-surface); border-inline-end: var(--fx-border-width-default) solid var(--fx-border-color-default); }\n  .fx-table[data-pin-first] thead th:first-child { z-index: 2; }\n  .fx-table[data-pin-first] tbody tr:hover > :first-child { background: var(--fx-bg-subtle); }\n  .fx-table[data-pin-first] tbody tr:active > :first-child { background: var(--fx-bg-muted); }\n  .fx-table[data-pin-first] tbody tr:has(.fx-table__check input:checked) > :first-child, .fx-table[data-pin-first] tbody tr[aria-selected=\"true\"] > :first-child { background: var(--fx-bg-brand-subtle); }\n  \n  .fx-table[data-sticky-foot] tfoot :is(td, th) { position: sticky; inset-block-end: 0; z-index: 1; background: var(--fx-table-surface); }\n  .fx-table tfoot [data-type=\"num\"] { font-variant-numeric: tabular-nums; }\n  \n  .fx-table__expand { display: inline-grid; place-items: center; inline-size: var(--fx-size-min-target); block-size: var(--fx-size-min-target); margin: calc(var(--fx-space-2) * -1) 0; padding: 0; border: 0; border-radius: var(--fx-radius-badge); background: transparent; color: var(--fx-text-tertiary); cursor: pointer; }\n  .fx-table__expand:hover { background: var(--fx-bg-muted); color: var(--fx-text-primary); }\n  .fx-table__expand:active { background: var(--fx-bg-pressed); }\n  .fx-table__expand:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); }\n  .fx-table__expand > svg { inline-size: var(--fx-size-icon-sm); block-size: var(--fx-size-icon-sm); transition: rotate var(--fx-motion-fast) var(--fx-ease-standard); }\n  .fx-table__expand[aria-expanded=\"true\"] > svg { rotate: 90deg; }\n  .fx-table__detail[hidden] { display: none; }\n  .fx-table__detail > td { padding-block: var(--fx-space-4); background: var(--fx-bg-subtle); color: var(--fx-text-secondary); }\n  .fx-table tbody tr:hover + .fx-table__detail > *, .fx-table tbody tr:has(+ .fx-table__detail:not([hidden])):hover > * { background: var(--fx-bg-subtle); }\n  .fx-table tbody tr:active + .fx-table__detail > *, .fx-table tbody tr:has(+ .fx-table__detail:not([hidden])):active > * { background: var(--fx-bg-muted); }\n  \n  .fx-table__actions { inline-size: 1%; white-space: nowrap; text-align: end; }\n  .fx-table__actions > * { opacity: 0; transition: opacity var(--fx-motion-fast) var(--fx-ease-standard); }\n  .fx-table tbody tr:hover .fx-table__actions > *, .fx-table tbody tr:focus-within .fx-table__actions > *, .fx-table__actions:has([aria-expanded=\"true\"]) > * { opacity: 1; }\n  @media (hover: none) { .fx-table__actions > * { opacity: 1; } }\n  \n  .fx-table tbody tr.fx-table__skeleton > * { background: transparent; }\n  .fx-table__skeleton .fx-skeleton { inline-size: 80%; }\n  .fx-table__skeleton:nth-child(3n+1) .fx-skeleton { inline-size: 55%; }\n  .fx-table__skeleton:nth-child(3n+2) .fx-skeleton { inline-size: 70%; }\n  \n  .fx-table-opts { display: grid; gap: var(--fx-space-1); margin: 0; padding: 0; border: 0; }\n  .fx-table-opts legend { float: inline-start; inline-size: 100%; margin-block-end: var(--fx-space-1); padding: 0; color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-medium); }\n  \n  .fx-table[data-stack] td::before { content: none; }\n  @media (max-width: 599.98px) { .fx-table[data-stack=\"sm\"] :is(thead) { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); } .fx-table[data-stack=\"sm\"], .fx-table[data-stack=\"sm\"] :is(tbody, tr, td, th) { display: block; } .fx-table[data-stack=\"sm\"] tbody tr { display: grid; gap: var(--fx-space-2); margin-block-end: var(--fx-space-3); padding: var(--fx-space-3) var(--fx-space-4); border: var(--fx-border-width-default) solid var(--fx-border-color-default); border-radius: var(--fx-radius-surface); background: var(--fx-table-surface); } .fx-table[data-stack=\"sm\"] tbody :is(td, th) { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: baseline; gap: var(--fx-space-3); padding: 0; border: 0; text-align: start; white-space: normal; } .fx-table[data-stack=\"sm\"] tbody :is(td, th)[data-label]::before { content: attr(data-label); color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-medium); } .fx-table[data-stack=\"sm\"] tbody :is(td, th):first-child:not(.fx-table__check) { grid-template-columns: 1fr; font-weight: var(--fx-font-weight-semibold); } .fx-table[data-stack=\"sm\"] tbody :is(td, th):first-child:not(.fx-table__check)::before { content: none; } .fx-table[data-stack=\"sm\"] tbody td[data-type=\"num\"] { text-align: start; } .fx-table[data-stack=\"sm\"] .fx-table__check { position: absolute; inset-block-start: var(--fx-space-3); inset-inline-end: var(--fx-space-3); } .fx-table[data-stack=\"sm\"] tbody tr { position: relative; } }\n  @media (max-width: 839.98px) { .fx-table[data-stack=\"md\"] :is(thead) { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); } .fx-table[data-stack=\"md\"], .fx-table[data-stack=\"md\"] :is(tbody, tr, td, th) { display: block; } .fx-table[data-stack=\"md\"] tbody tr { display: grid; gap: var(--fx-space-2); margin-block-end: var(--fx-space-3); padding: var(--fx-space-3) var(--fx-space-4); border: var(--fx-border-width-default) solid var(--fx-border-color-default); border-radius: var(--fx-radius-surface); background: var(--fx-table-surface); } .fx-table[data-stack=\"md\"] tbody :is(td, th) { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: baseline; gap: var(--fx-space-3); padding: 0; border: 0; text-align: start; white-space: normal; } .fx-table[data-stack=\"md\"] tbody :is(td, th)[data-label]::before { content: attr(data-label); color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-medium); } .fx-table[data-stack=\"md\"] tbody :is(td, th):first-child:not(.fx-table__check) { grid-template-columns: 1fr; font-weight: var(--fx-font-weight-semibold); } .fx-table[data-stack=\"md\"] tbody :is(td, th):first-child:not(.fx-table__check)::before { content: none; } .fx-table[data-stack=\"md\"] tbody td[data-type=\"num\"] { text-align: start; } .fx-table[data-stack=\"md\"] .fx-table__check { position: absolute; inset-block-start: var(--fx-space-3); inset-inline-end: var(--fx-space-3); } .fx-table[data-stack=\"md\"] tbody tr { position: relative; } }\n  \n  .fx-table[data-resizable] thead th { position: sticky; }\n  .fx-table__resize { position: absolute; inset-block: 0; inset-inline-end: 0; inline-size: var(--fx-space-2); cursor: col-resize; touch-action: none; z-index: 1; }\n  .fx-table__resize::after { content: \"\"; position: absolute; inset-block: var(--fx-space-2); inset-inline-end: 0; inline-size: var(--fx-border-width-default); background: var(--fx-border-color-default); transition: background-color var(--fx-motion-fast) var(--fx-ease-standard); }\n  .fx-table__resize:hover::after, .fx-table__resize:focus-visible::after, .fx-table__resize[data-active]::after { inline-size: var(--fx-border-width-focus); background: var(--fx-bg-brand-solid); }\n  .fx-table__resize:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: calc(var(--fx-border-width-focus) * -1); }\n  .fx-table[data-resizing] { cursor: col-resize; user-select: none; }\n  .fx-table[data-resizable] :is(th, td) { box-sizing: border-box; overflow: hidden; text-overflow: ellipsis; }\n  \n  \n  .fx-table__sort { position: relative; }\n  .fx-table__sort::before { content: \"\"; position: absolute; inset: calc(var(--fx-space-2) * -1) calc(var(--fx-space-1) * -1); }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div class=\"fx-table-bulk\" hidden data-fx-table-bulk=\"t1\"><span class=\"fx-table-bulk__count\"><span data-count>0</span> ta tanlandi</span><button class=\"fx-btn\" data-size=\"sm\">Holatni özgartiriş</button></div>\n<div class=\"fx-table-scroll\">\n<table class=\"fx-table\" id=\"t1\" data-fx-table>\n  <thead><tr>\n    <th class=\"fx-table__check\"><label class=\"fx-check\"><input type=\"checkbox\" aria-label=\"Hammasini tanlaş\" data-select-all><span class=\"fx-check__box\"></span></label></th>\n    <th aria-sort=\"none\"><button class=\"fx-table__sort\">Mijoz</button></th>\n    <th data-type=\"nowrap\">Holat</th>\n    <th data-type=\"num\" aria-sort=\"descending\"><button class=\"fx-table__sort\">Summa</button></th>\n  </tr></thead>\n  <tbody>\n    <tr><td class=\"fx-table__check\"><label class=\"fx-check\"><input type=\"checkbox\" aria-label=\"Tanlaş: Aziz\"><span class=\"fx-check__box\"></span></label></td><td>Aziz</td><td data-type=\"nowrap\"><span class=\"fx-status\" data-tone=\"success\">Tölangan</span></td><td data-type=\"num\" data-value=\"1200000\">1 200 000</td></tr>\n    <tr><td class=\"fx-table__check\"><label class=\"fx-check\"><input type=\"checkbox\" aria-label=\"Tanlaş: Bobur\"><span class=\"fx-check__box\"></span></label></td><td>Bobur</td><td data-type=\"nowrap\"><span class=\"fx-status\" data-tone=\"warning\">Kutilmoqda</span></td><td data-type=\"num\" data-value=\"450000\">450 000</td></tr>\n  </tbody>\n</table>\n</div>\n\n<!-- Kengaytmalar -->\n<div class=\"fx-table-scroll\">\n<table class=\"fx-table\" id=\"t2\" data-fx-table data-pin-first data-sticky-foot data-zebra>\n  <caption class=\"fx-sr-only\">Oktyabr buyurtmalari</caption>\n  <thead><tr>\n    <th data-col=\"mijoz\" scope=\"col\">Mijoz</th><th data-col=\"shahar\" scope=\"col\">Şahar</th><th data-col=\"holat\" scope=\"col\" data-type=\"nowrap\">Holat</th><th data-col=\"summa\" scope=\"col\" data-type=\"num\">Summa</th><th scope=\"col\"><span class=\"fx-sr-only\">Amallar</span></th>\n  </tr></thead>\n  <tbody>\n    <tr><td><button class=\"fx-table__expand\" aria-expanded=\"false\" aria-label=\"Tafsilot: Aziz\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M6 3.5 10.5 8 6 12.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button> Aziz</td><td>Toşkent</td><td data-type=\"nowrap\"><span class=\"fx-status\" data-tone=\"success\">Tölangan</span></td><td data-type=\"num\">1 200 000</td><td class=\"fx-table__actions\"><button class=\"fx-btn\" data-variant=\"ghost\" data-size=\"sm\">Oçiş</button></td></tr>\n    <tr class=\"fx-table__detail\" hidden><td colspan=\"5\">Buyurtma №128 · 3 ta mahsulot · yetkaziş 18-oktyabr.</td></tr>\n    <tr><td><button class=\"fx-table__expand\" aria-expanded=\"false\" aria-label=\"Tafsilot: Bobur\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M6 3.5 10.5 8 6 12.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button> Bobur</td><td>Samarqand</td><td data-type=\"nowrap\"><span class=\"fx-status\" data-tone=\"warning\">Kutilmoqda</span></td><td data-type=\"num\">450 000</td><td class=\"fx-table__actions\"><button class=\"fx-btn\" data-variant=\"ghost\" data-size=\"sm\">Oçiş</button></td></tr>\n    <tr class=\"fx-table__detail\" hidden><td colspan=\"5\">Buyurtma №131 · tölov kutilmoqda.</td></tr>\n    <tr class=\"fx-table__skeleton\" aria-hidden=\"true\"><td><span class=\"fx-skeleton\"></span></td><td><span class=\"fx-skeleton\"></span></td><td><span class=\"fx-skeleton\"></span></td><td><span class=\"fx-skeleton\"></span></td><td></td></tr>\n  </tbody>\n  <tfoot><tr><th scope=\"row\">Jami</th><td></td><td></td><td data-type=\"num\">1 650 000</td><td></td></tr></tfoot>\n</table>\n</div>\n<button class=\"fx-btn\" data-size=\"sm\" type=\"button\" popovertarget=\"t2-cols\">Ustunlar</button>\n<div class=\"fx-popover\" id=\"t2-cols\" popover data-fx-table-cols=\"t2\">\n  <fieldset class=\"fx-table-opts\"><legend>Körinadigan ustunlar</legend>\n    <label class=\"fx-check\"><input type=\"checkbox\" value=\"shahar\" checked><span class=\"fx-check__box\"></span>Şahar</label>\n    <label class=\"fx-check\"><input type=\"checkbox\" value=\"holat\" checked><span class=\"fx-check__box\"></span>Holat</label>\n    <label class=\"fx-check\"><input type=\"checkbox\" value=\"summa\" checked><span class=\"fx-check__box\"></span>Summa</label>\n  </fieldset>\n</div>\n<fieldset class=\"fx-table-opts\" data-fx-table-density=\"t2\"><legend>Ziçlik</legend>\n  <label class=\"fx-check\"><input type=\"radio\" name=\"t2-d\" value=\"compact\"><span class=\"fx-check__box\"></span>Ixçam</label>\n  <label class=\"fx-check\"><input type=\"radio\" name=\"t2-d\" value=\"default\" checked><span class=\"fx-check__box\"></span>Standart</label>\n  <label class=\"fx-check\"><input type=\"radio\" name=\"t2-d\" value=\"comfortable\"><span class=\"fx-check__box\"></span>Keng</label>\n</fieldset>\n<!-- Telefonda kartalar (4.134) -->\n<table class=\"fx-table\" data-stack=\"sm\" data-fx-table>\n  <caption class=\"fx-sr-only\">Bugungi buyurtmalar</caption>\n  <thead><tr><th scope=\"col\">Mijoz</th><th scope=\"col\">Telefon</th><th scope=\"col\" data-type=\"nowrap\">Holat</th><th scope=\"col\" data-type=\"num\">Summa</th></tr></thead>\n  <tbody>\n    <tr><td>Aziz Karimov</td><td>+998 90 123 45 67</td><td data-type=\"nowrap\"><span class=\"fx-status\" data-tone=\"success\">Tölangan</span></td><td data-type=\"num\">1 200 000 söm</td></tr>\n    <tr><td>Shahnoza Olimova</td><td>+998 93 555 12 40</td><td data-type=\"nowrap\"><span class=\"fx-status\" data-tone=\"warning\">Kutilmoqda</span></td><td data-type=\"num\">640 000 söm</td></tr>\n  </tbody>\n</table>\n<!-- Ustun enini oʻzgartirish (4.135) -->\n<div class=\"fx-table-scroll\">\n<table class=\"fx-table\" id=\"t-rs\" data-fx-table data-resizable>\n  <caption class=\"fx-sr-only\">Omborxona qoldiqlari</caption>\n  <thead><tr><th scope=\"col\">Mahsulot</th><th scope=\"col\">Ombor</th><th scope=\"col\" data-type=\"num\">Qoldiq, dona</th><th scope=\"col\" data-type=\"num\">Narx, söm</th></tr></thead>\n  <tbody>\n    <tr><td>Paxta mato, 150 sm, oq</td><td>Toşkent, Sergeli</td><td data-type=\"num\">1 240</td><td data-type=\"num\">38 000</td></tr>\n    <tr><td>Ipak mato «Atlas», naqşli</td><td>Marğilon</td><td data-type=\"num\">310</td><td data-type=\"num\">145 000</td></tr>\n    <tr><td>Trikotaj, qora</td><td>Samarqand</td><td data-type=\"num\">2 080</td><td data-type=\"num\">27 500</td></tr>\n  </tbody>\n</table>\n</div>",
+    "dont": [
+      "Holatni katakda faqat rang bilan bermang — belgi (badge) va söz.",
+      "Kurs yoki narx ustunini jamlamang — faqat pul summasi jamlanadi.",
+      "Butun sahifani gorizontal aylantirmang — jadval öz hududida (.fx-table-scroll) aylanadi.",
+      "Qotgan birinçi ustunga 3 tadan köp ustun qöşmang — kiçik ekranda özi siğmay qoladi.",
+      "Qator amallarini faqat hover'da qoldirib, klaviatura va sensorli qurilmani unutmang — fokusda va sensorda doim körinadi."
+    ],
+    "a11y": "<caption> yoki aria-label bilan nom; sarlavha kataklari <th scope=\"col\">, jami qatori <th scope=\"row\">. Saralanadigan ustunda aria-sort. Tutqiç role=\"separator\" (aria-orientation=vertical, aria-valuenow — piksel, aria-label «Ustun eni: Mahsulot»), fokuslanadi.",
+    "qisqa": "Ma'lumotni qator va ustunlarda körsatadi. Qatorlarni saralaş va belgilaş mumkin.",
+    "category": "data",
+    "layer": "compound",
+    "implementation": "js",
+    "whenToUse": [
+      "Bir xil tuzilmadagi köp yozuvni soliştiriş."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "1–3 ta yozuv",
+        "use": "card"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "scroll",
+        "selector": ".fx-table-scroll"
+      },
+      {
+        "part": "root",
+        "selector": ".fx-table",
+        "required": true
+      },
+      {
+        "part": "sort",
+        "selector": ".fx-table__sort"
+      },
+      {
+        "part": "check",
+        "selector": ".fx-table__check"
+      },
+      {
+        "part": "bulk",
+        "selector": ".fx-table-bulk"
+      },
+      {
+        "part": "bulk-count",
+        "selector": ".fx-table-bulk__count"
+      },
+      {
+        "part": "expand",
+        "selector": ".fx-table__expand"
+      },
+      {
+        "part": "detail",
+        "selector": ".fx-table__detail"
+      },
+      {
+        "part": "actions",
+        "selector": ".fx-table__actions"
+      },
+      {
+        "part": "skeleton",
+        "selector": ".fx-table__skeleton"
+      },
+      {
+        "part": "options-list",
+        "selector": ".fx-table-opts"
+      },
+      {
+        "part": "resize",
+        "selector": ".fx-table__resize"
+      }
+    ],
+    "options": {
+      "size": {
+        "attr": "data-size",
+        "default": "md",
+        "values": [
+          {
+            "value": "sm"
+          },
+          {
+            "value": "md"
+          }
+        ]
+      },
+      "density": {
+        "attr": "data-density",
+        "default": "default",
+        "values": [
+          {
+            "value": "compact",
+            "note": "Ixçam — qator 4 padding"
+          },
+          {
+            "value": "default"
+          },
+          {
+            "value": "comfortable",
+            "note": "Keng — qator 16 padding"
+          }
+        ]
+      },
+      "zebra": {
+        "attr": "data-zebra",
+        "default": null,
+        "values": [
+          {
+            "value": "true",
+            "selector": "[data-zebra]"
+          }
+        ]
+      },
+      "bordered": {
+        "attr": "data-bordered",
+        "default": null,
+        "values": [
+          {
+            "value": "true",
+            "selector": "[data-bordered]"
+          }
+        ]
+      },
+      "pinFirst": {
+        "attr": "data-pin-first",
+        "default": null,
+        "values": [
+          {
+            "value": "true",
+            "selector": "[data-pin-first]"
+          }
+        ]
+      },
+      "stickyFoot": {
+        "attr": "data-sticky-foot",
+        "default": null,
+        "values": [
+          {
+            "value": "true",
+            "selector": "[data-sticky-foot]"
+          }
+        ]
+      },
+      "stack": {
+        "attr": "data-stack",
+        "default": null,
+        "values": [
+          {
+            "value": "sm",
+            "note": "< 640 px kartalar"
+          },
+          {
+            "value": "md",
+            "note": "< 840 px kartalar"
+          }
+        ]
+      },
+      "resizable": {
+        "attr": "data-resizable",
+        "default": null,
+        "values": [
+          {
+            "value": "",
+            "selector": ".fx-table__resize",
+            "note": "ustun enini sudrab özgartiriş"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "hover",
+        "trigger": "interaction",
+        "selector": ":hover"
+      },
+      {
+        "name": "sorted",
+        "trigger": "attribute",
+        "selector": "th[aria-sort=\"ascending\"], th[aria-sort=\"descending\"]"
+      },
+      {
+        "name": "selected",
+        "trigger": "attribute",
+        "selector": "tr:has(input:checked), tr[aria-selected=\"true\"]"
+      },
+      {
+        "name": "target",
+        "trigger": "attribute",
+        "selector": "tr:target"
+      },
+      {
+        "name": "expanded",
+        "trigger": "attribute",
+        "selector": ".fx-table__expand[aria-expanded=\"true\"]"
+      },
+      {
+        "name": "resizing",
+        "trigger": "attribute",
+        "selector": "[data-resizing]"
+      }
+    ],
+    "cssProperties": [
+      {
+        "name": "--fx-table-surface",
+        "type": "<color>",
+        "note": "Qotgan sarlavha foni — jadval turgan yuza"
+      }
+    ],
+    "accessibility": {
+      "apg": "table",
+      "role": "table",
+      "keyboard": [
+        {
+          "keys": "Tab, Enter",
+          "action": "Saralaş tugmasi — ustun böyiça saralaydi (ösiş ↔ kamayiş)"
+        },
+        {
+          "keys": "Space",
+          "action": "Qatorni tanlaydi"
+        },
+        {
+          "keys": "Shift + bosish",
+          "action": "Belgi katakçasida — oxirgi bosilgan bilan hozirgisi orasidagi qatorlarni tanlaydi"
+        },
+        {
+          "keys": "Enter, Space",
+          "action": "Qator çevroni — tafsilot qatorini oçadi/yopadi (aria-expanded)"
+        },
+        {
+          "keys": "← → (tutqichda)",
+          "action": "Ustun eni 16 px (Shift — 64 px)"
+        },
+        {
+          "keys": "Home (tutqichda)",
+          "action": "Eng tor en"
+        },
+        {
+          "keys": "Enter (tutqichda)",
+          "action": "Avtomatik en"
+        }
+      ],
+      "aria": [
+        "Saralangan ustunda aria-sort; belgi katakçasida aria-label «Tanlaş: <nom>».",
+        "Chevron tugmada aria-expanded va aria-label «Tafsilot: <nom>»; skelet qatorlarda aria-hidden; yaşirin ustun hamma qatorda hidden."
+      ]
+    },
+    "tokens": [
+      "--fx-bg-brand-solid",
+      "--fx-bg-brand-subtle",
+      "--fx-bg-muted",
+      "--fx-bg-page",
+      "--fx-bg-pressed",
+      "--fx-bg-subtle",
+      "--fx-bg-surface",
+      "--fx-border-color-default",
+      "--fx-border-color-focus",
+      "--fx-border-color-strong",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-ease-standard",
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-font-weight-medium",
+      "--fx-font-weight-semibold",
+      "--fx-knob-density",
+      "--fx-motion-fast",
+      "--fx-radius-badge",
+      "--fx-radius-control",
+      "--fx-radius-surface",
+      "--fx-size-checkbox",
+      "--fx-size-icon-sm",
+      "--fx-size-min-target",
+      "--fx-space-1",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-text-primary",
+      "--fx-text-secondary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.3.0",
+    "updated": "0.29.0",
+    "changes": [
+      {
+        "version": "0.29.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Ustun enini özgartiriş (4.135): data-resizable — tutqiçni sudraş yoki klaviatura (← →, Home, Enter)."
+          }
+        ]
+      },
+      {
+        "version": "0.28.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Telefonda kartalarga aylaniş (data-stack=\"sm|md\")"
+          }
+        ]
+      },
+      {
+        "version": "0.23.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Ziçlik, zebra, qotgan 1-ustun va jami, kengaytiriladigan qator, qator amallari, skelet qatorlar, ustun körinişi, Shift+bosiş oraliq tanlaş"
+          }
+        ]
+      },
+      {
+        "version": "0.12.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Jadval: ustun böyiça saralaş (raqam va özbekça matn), qator tanlaş, «hammasi» qisman holat bilan, ommaviy amallar paneli, havola orqali kelingan qator belgilanadi"
+          }
+        ]
+      },
+      {
+        "version": "0.3.0",
+        "date": "2026-10-16",
+        "items": [
+          {
+            "type": "new",
+            "text": "Jadval — qotgan sarlavha, raqam ustuni öngda, jami qatori, ziçlik; sarlavha foni --fx-table-surface"
+          }
+        ]
+      }
+    ]
+  }
+}

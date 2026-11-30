@@ -1,0 +1,16 @@
+@layer fx.components {
+  
+  .fx-suggestions { display: flex; flex-wrap: wrap; gap: var(--fx-space-2); margin: 0; padding: 0; list-style: none; }
+  .fx-suggestions[data-layout="scroll"] { flex-wrap: nowrap; padding-block: var(--fx-space-1); overflow-x: auto; scrollbar-width: none; }
+  .fx-suggestions[data-layout="stack"] { display: grid; }
+  .fx-suggestions__item { display: inline-flex; align-items: center; gap: var(--fx-space-2); flex: none; min-block-size: var(--fx-control-h-sm); padding: var(--fx-space-1) var(--fx-space-4); border: var(--fx-border-width-default) solid var(--fx-border-color-default); border-radius: calc(var(--fx-knob-pill) * var(--fx-control-h-sm) / 2 + (1 - var(--fx-knob-pill)) * var(--fx-radius-control)); background: var(--fx-bg-surface); color: var(--fx-text-secondary); font: inherit; font-size: var(--fx-font-size-sm); text-align: start; cursor: pointer; transition: background-color var(--fx-motion-fast) var(--fx-ease-standard), color var(--fx-motion-fast) var(--fx-ease-standard), border-color var(--fx-motion-fast) var(--fx-ease-standard), scale var(--fx-motion-instant) var(--fx-ease-standard); }
+  .fx-suggestions__item:hover { border-color: var(--fx-border-color-strong); background: var(--fx-bg-subtle); color: var(--fx-text-primary); }
+  .fx-suggestions__item:active { scale: var(--fx-motion-press); }
+  .fx-suggestions__item:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-default); }
+  .fx-suggestions__item > svg { flex: none; inline-size: var(--fx-size-icon-sm); block-size: var(--fx-size-icon-sm); fill: none; stroke: var(--fx-text-brand); stroke-width: 2; stroke-linejoin: round; }
+  .fx-suggestions[data-layout="stack"] .fx-suggestions__item { border-radius: var(--fx-radius-overlay); padding: var(--fx-space-3) var(--fx-space-4); }
+  .fx-suggestions[data-stagger] .fx-suggestions__item { animation: fx-stagger-in var(--fx-motion-slow) var(--fx-ease-enter) backwards; }
+  .fx-suggestions[data-stagger] .fx-suggestions__item:nth-child(2) { animation-delay: var(--fx-duration-stagger); }
+  .fx-suggestions[data-stagger] .fx-suggestions__item:nth-child(3) { animation-delay: calc(var(--fx-duration-stagger) * 2); }
+  .fx-suggestions[data-stagger] .fx-suggestions__item:nth-child(4) { animation-delay: calc(var(--fx-duration-stagger) * 3); }
+}

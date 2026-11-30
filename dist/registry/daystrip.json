@@ -1,0 +1,215 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "daystrip",
+  "type": "registry:style",
+  "title": "Kunlar tasmasi",
+  "description": "Gorizontal 7 kunlik mini kalendar (4.104): bron, qabul, yetkazib beriş va jadval sahifalari tepasida — töliq oy törisiz tez kun tanlaş. ‹ › — hafta, hafta Duşanbadan (data-align=\"today\" — bugundan boşlab 7 kun). Bugun «Bugun» yozuvi va qalin halqa, band kun — burçakda nuqta (+ ekran öquvçiga «bron bor»), yopiq kun — çizilgan raqam va «yopiq». Kalendar bilan bir xil yordamçilar (oy nomlari, Du–Ya).",
+  "files": [
+    {
+      "path": "foxui/daystrip.css",
+      "type": "registry:file",
+      "target": "foxui/daystrip.css",
+      "content": "@layer fx.components {\n  \n  .fx-daystrip { display: grid; gap: var(--fx-space-2); inline-size: 100%; max-inline-size: calc(var(--fx-popover-width) * 1.75); color: var(--fx-text-primary); }\n  .fx-daystrip__head { display: flex; align-items: center; gap: var(--fx-space-2); }\n  .fx-daystrip__title { flex: 1; margin: 0; font-size: var(--fx-font-size-sm); font-weight: var(--fx-font-weight-semibold); }\n  .fx-daystrip__nav { display: grid; place-items: center; inline-size: var(--fx-control-h-sm); block-size: var(--fx-control-h-sm); padding: 0; border: 0; border-radius: var(--fx-radius-control); background: transparent; color: var(--fx-text-secondary); cursor: pointer; transition: background-color var(--fx-motion-fast) var(--fx-ease-standard), scale var(--fx-motion-instant) var(--fx-ease-standard); }\n  .fx-daystrip__nav:hover:not(:disabled) { background: var(--fx-bg-muted); color: var(--fx-text-primary); }\n  .fx-daystrip__nav:active:not(:disabled) { scale: var(--fx-motion-press); }\n  .fx-daystrip__nav:disabled { color: var(--fx-text-disabled); cursor: not-allowed; }\n  .fx-daystrip__nav > svg { inline-size: var(--fx-size-icon-md); block-size: var(--fx-size-icon-md); }\n  .fx-daystrip__days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--fx-space-1); }\n  .fx-daystrip__day {\n    position: relative;\n    display: grid;\n    justify-items: center;\n    gap: calc(var(--fx-space-1) / 2);\n    min-inline-size: 0;\n    padding: var(--fx-space-2) var(--fx-space-1);\n    border: var(--fx-border-width-default) solid var(--fx-border-color-default);\n    border-radius: var(--fx-radius-control);\n    background: var(--fx-bg-surface);\n    color: var(--fx-text-primary);\n    font: inherit;\n    font-variant-numeric: tabular-nums;\n    cursor: pointer;\n    transition: background-color var(--fx-motion-fast) var(--fx-ease-standard), border-color var(--fx-motion-fast) var(--fx-ease-standard), scale var(--fx-motion-instant) var(--fx-ease-standard);\n  }\n  .fx-daystrip__day:hover:not([aria-checked=\"true\"], [aria-disabled=\"true\"]) { background: var(--fx-bg-muted); }\n  .fx-daystrip__day:active:not([aria-checked=\"true\"], [aria-disabled=\"true\"]) { background: var(--fx-bg-pressed); }\n  .fx-daystrip__day:active:not([aria-disabled=\"true\"]) { scale: var(--fx-motion-press); }\n  .fx-daystrip__day:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-default); }\n  .fx-daystrip__dow { color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); }\n  .fx-daystrip__num { font-size: var(--fx-font-size-lg); font-weight: var(--fx-font-weight-semibold); line-height: var(--fx-line-height-tight); }\n  .fx-daystrip__sub { min-block-size: 1lh; color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); }\n  .fx-daystrip__day[data-today] { border-color: var(--fx-border-color-strong); border-width: var(--fx-border-width-focus); }\n  .fx-daystrip__day[data-today] .fx-daystrip__sub { color: var(--fx-text-brand); font-weight: var(--fx-font-weight-medium); }\n  \n  .fx-daystrip__day[data-mark]::after { content: \"\"; position: absolute; inset-block-start: var(--fx-space-1); inset-inline-end: var(--fx-space-1); inline-size: var(--fx-size-status-dot-sm); block-size: var(--fx-size-status-dot-sm); border-radius: var(--fx-radius-circle); background: var(--fx-fg-warning); }\n  .fx-daystrip__day[aria-checked=\"true\"] { border-color: transparent; background: var(--fx-bg-brand-solid); color: var(--fx-text-on-brand); }\n  .fx-daystrip__day[aria-checked=\"true\"] :is(.fx-daystrip__dow, .fx-daystrip__sub) { color: var(--fx-text-on-brand); }\n  .fx-daystrip__day[aria-checked=\"true\"][data-mark]::after { background: var(--fx-text-on-brand); }\n  .fx-daystrip__day[aria-disabled=\"true\"] { background: transparent; color: var(--fx-text-disabled); cursor: not-allowed; }\n  .fx-daystrip__day[aria-disabled=\"true\"] .fx-daystrip__num { text-decoration: line-through; }\n  .fx-daystrip[data-size=\"sm\"] .fx-daystrip__day { padding-block: var(--fx-space-1); }\n  .fx-daystrip[data-size=\"sm\"] .fx-daystrip__num { font-size: var(--fx-font-size-md); }\n  .fx-daystrip[data-size=\"sm\"] .fx-daystrip__sub { display: none; }\n  @media (forced-colors: active) { .fx-daystrip__day[aria-checked=\"true\"] { forced-color-adjust: none; background: Highlight; color: HighlightText; } }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<section class=\"fx-card\" style=\"padding:var(--fx-space-4);display:grid;gap:var(--fx-space-3);max-inline-size:36rem\">\n  <h3 style=\"margin:0\">Stomatologiya qabuli — «Mehr Klinikasi», Yunusobod</h3>\n  <div class=\"fx-daystrip\" data-fx-daystrip data-name=\"sana\" data-value=\"2026-10-21\" data-min=\"2026-10-01\" data-marks=\"2026-10-22,2026-10-24\" data-disabled=\"2026-10-23\" data-off-days=\"7\" aria-label=\"Qabul sanasi\"></div>\n  <p style=\"margin:0;color:var(--fx-text-secondary);font-size:var(--fx-font-size-sm)\">Nuqta — böş vaqt kam qolgan kun. Yakşanba — dam oliş.</p>\n</section>\n<div class=\"fx-daystrip\" data-fx-daystrip data-size=\"sm\" data-align=\"today\" aria-label=\"Yetkazib beriş kuni\" style=\"margin-block-start:var(--fx-space-4)\"></div>",
+    "dont": [
+      "Uzoq sanani (tuğilgan kun) tasma bilan tanlatmang — kalendar yoki sana maydoni.",
+      "Band kunni faqat rang bilan bildirmang — nuqta va matn bor.",
+      "Bir sahifada ikkita tasmani bir xil sana uçun qöymang."
+    ],
+    "a11y": "APG radio group: tasma role=\"radiogroup\" (sarlavha bilan nomlangan), har kun role=\"radio\" aria-checked, töliq nom aria-label'da («21-oktyabr 2026, çorşanba, bron bor»). Bitta Tab bekati (roving tabindex). Yopiq kun aria-disabled. Hafta sarlavhasi aria-live.",
+    "qisqa": "Qabul yoki bron uçun hafta kunlarini bitta qatorda körsatadi. Boşqa haftaga ötiş mumkin.",
+    "category": "input",
+    "layer": "molecule",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Bron / qabul / yetkazib beriş sahifasida yaqin kunlardan birini tanlaş.",
+      "Jadval yoki vaqt slotlari ustida kun almaştirgiç."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Istalgan sana, oy töri kerak",
+        "use": "calendar"
+      },
+      {
+        "text": "Sana oraliği",
+        "use": "daterange"
+      },
+      {
+        "text": "Kun içidagi vaqt",
+        "use": "timeslots"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-daystrip",
+        "required": true
+      },
+      {
+        "part": "head",
+        "selector": ".fx-daystrip__head"
+      },
+      {
+        "part": "title",
+        "selector": ".fx-daystrip__title"
+      },
+      {
+        "part": "nav",
+        "selector": ".fx-daystrip__nav"
+      },
+      {
+        "part": "days",
+        "selector": ".fx-daystrip__days",
+        "required": true
+      },
+      {
+        "part": "day",
+        "selector": ".fx-daystrip__day",
+        "required": true
+      },
+      {
+        "part": "dow",
+        "selector": ".fx-daystrip__dow"
+      },
+      {
+        "part": "num",
+        "selector": ".fx-daystrip__num"
+      },
+      {
+        "part": "sub",
+        "selector": ".fx-daystrip__sub"
+      }
+    ],
+    "options": {
+      "size": {
+        "attr": "data-size",
+        "default": "md",
+        "values": [
+          {
+            "value": "md"
+          },
+          {
+            "value": "sm",
+            "note": "ixçam, pastki yozuvsiz"
+          }
+        ]
+      },
+      "align": {
+        "attr": "data-align",
+        "default": "week",
+        "values": [
+          {
+            "value": "week",
+            "selector": ".fx-daystrip",
+            "note": "Duşanbadan"
+          },
+          {
+            "value": "today",
+            "selector": ".fx-daystrip",
+            "note": "bugundan 7 kun"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "selected",
+        "trigger": "attribute",
+        "selector": "[aria-checked=\"true\"]"
+      },
+      {
+        "name": "today",
+        "trigger": "attribute",
+        "selector": "[data-today]"
+      },
+      {
+        "name": "marked",
+        "trigger": "attribute",
+        "selector": "[data-mark]"
+      },
+      {
+        "name": "disabled",
+        "trigger": "attribute",
+        "selector": "[aria-disabled=\"true\"]"
+      }
+    ],
+    "accessibility": {
+      "apg": "radio",
+      "role": "radiogroup",
+      "keyboard": [
+        {
+          "keys": "← →",
+          "action": "Oldingi / keyingi kun (tanlanadi); hafta çetidan ötsa — hafta almaşadi"
+        },
+        {
+          "keys": "Home / End",
+          "action": "Haftaning birinçi / oxirgi kuni (fokus)"
+        },
+        {
+          "keys": "PageUp / PageDown",
+          "action": "Oldingi / keyingi hafta"
+        },
+        {
+          "keys": "Boʻshliq / Enter",
+          "action": "Fokusdagi kunni tanlaydi"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-brand-solid",
+      "--fx-bg-muted",
+      "--fx-bg-pressed",
+      "--fx-bg-surface",
+      "--fx-border-color-default",
+      "--fx-border-color-focus",
+      "--fx-border-color-strong",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-control-h-sm",
+      "--fx-ease-standard",
+      "--fx-fg-warning",
+      "--fx-font-size-lg",
+      "--fx-font-size-md",
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-font-weight-medium",
+      "--fx-font-weight-semibold",
+      "--fx-line-height-tight",
+      "--fx-motion-fast",
+      "--fx-motion-instant",
+      "--fx-motion-press",
+      "--fx-popover-width",
+      "--fx-radius-circle",
+      "--fx-radius-control",
+      "--fx-size-icon-md",
+      "--fx-size-status-dot-sm",
+      "--fx-space-1",
+      "--fx-space-2",
+      "--fx-text-brand",
+      "--fx-text-disabled",
+      "--fx-text-on-brand",
+      "--fx-text-primary",
+      "--fx-text-secondary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.29.0",
+    "updated": "0.29.0",
+    "changes": [
+      {
+        "version": "0.29.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "new",
+            "text": "Kunlar tasmasi (4.104): 7 kunlik gorizontal mini kalendar — hafta ötiş, bugun, band va yopiq kunlar; APG radio guruh."
+          }
+        ]
+      }
+    ]
+  }
+}

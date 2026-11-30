@@ -1,0 +1,135 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "prose",
+  "type": "registry:style",
+  "title": "Uzun matn (prose)",
+  "description": "CMS yoki Markdown'dan kelgan HTML'ga oraliq va uslub beradi: sarlavhalar, abzaslar, röyxatlar, iqtibos, kod, jadval, rasm, çiziq. Öqiş eni ~65 belgi; sm/md/lg.",
+  "files": [
+    {
+      "path": "foxui/prose.css",
+      "type": "registry:file",
+      "target": "foxui/prose.css",
+      "content": "@layer fx.components {\n  \n  \n  .fx-prose { --_gap: var(--fx-space-4); --_fs: var(--fx-font-size-md); max-inline-size: 65ch; overflow-wrap: break-word; }\n  .fx-prose[data-size=\"sm\"] { --_gap: var(--fx-space-3); --_fs: var(--fx-font-size-sm); }\n  .fx-prose[data-size=\"lg\"] { --_gap: var(--fx-space-5); --_fs: var(--fx-font-size-lg); }\n  .fx-prose[data-width=\"full\"] { max-inline-size: none; }\n  .fx-prose > * { margin-block: 0; }\n  .fx-prose > * + * { margin-block-start: var(--_gap); }\n  .fx-prose > :is(h1, h2, h3, h4) { margin-block-start: calc(var(--_gap) * 2); }\n  .fx-prose > :is(h1, h2, h3, h4) + * { margin-block-start: var(--fx-space-2); }\n  \n  .fx-prose > :where(:not([class^=\"fx-\"], [class*=\" fx-\"], .fx-not-prose)) { color: var(--fx-text-primary); font-size: var(--_fs); line-height: 1.7; }\n  .fx-prose :is(h1, h2, h3, h4):where(:not(.fx-prose :is([class^=\"fx-\"], [class*=\" fx-\"], .fx-not-prose) *, [class^=\"fx-\"], [class*=\" fx-\"], .fx-not-prose)) { font-family: var(--fx-font-family-display); font-size-adjust: var(--fx-font-adjust-display); font-weight: var(--fx-font-weight-semibold); line-height: 1.25; text-wrap: balance; color: var(--fx-text-primary); }\n  .fx-prose h1:where(:not(.fx-prose :is([class^=\"fx-\"], [class*=\" fx-\"], .fx-not-prose) *, [class^=\"fx-\"], [class*=\" fx-\"], .fx-not-prose)) { font-size: var(--fx-font-size-display-sm); }\n  .fx-prose h2:where(:not(.fx-prose :is([class^=\"fx-\"], [class*=\" fx-\"], .fx-not-prose) *, [class^=\"fx-\"], [class*=\" fx-\"], .fx-not-prose)) { font-size: var(--fx-font-size-xl); }\n  .fx-prose h3:where(:not(.fx-prose :is([class^=\"fx-\"], [class*=\" fx-\"], .fx-not-prose) *, [class^=\"fx-\"], [class*=\" fx-\"], .fx-not-prose)) { font-size: var(--fx-font-size-lg); }\n  .fx-prose h4:where(:not(.fx-prose :is([class^=\"fx-\"], [class*=\" fx-\"], .fx-not-prose) *, [class^=\"fx-\"], [class*=\" fx-\"], .fx-not-prose)) { font-size: var(--fx-font-size-md); }\n  .fx-prose a:where(:not(.fx-prose :is([class^=\"fx-\"], [class*=\" fx-\"], .fx-not-prose) *, [class^=\"fx-\"], [class*=\" fx-\"], .fx-not-prose)) { color: var(--fx-text-brand); text-decoration: underline; text-underline-offset: calc(var(--fx-space-1) * 0.75); }\n  .fx-prose a:hover:where(:not(.fx-prose :is([class^=\"fx-\"], [class*=\" fx-\"], .fx-not-prose) *, [class^=\"fx-\"], [class*=\" fx-\"], .fx-not-prose)) { text-decoration-color: transparent; }\n  .fx-prose a:focus-visible:where(:not(.fx-prose :is([class^=\"fx-\"], [class*=\" fx-\"], .fx-not-prose) *, [class^=\"fx-\"], [class*=\" fx-\"], .fx-not-prose)) { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); border-radius: var(--fx-radius-badge); }\n  .fx-prose :is(ul, ol):where(:not(.fx-prose :is([class^=\"fx-\"], [class*=\" fx-\"], .fx-not-prose) *, [class^=\"fx-\"], [class*=\" fx-\"], .fx-not-prose)) { padding-inline-start: var(--fx-space-6); }\n  .fx-prose li + li:where(:not(.fx-prose :is([class^=\"fx-\"], [class*=\" fx-\"], .fx-not-prose) *, [class^=\"fx-\"], [class*=\" fx-\"], .fx-not-prose)) { margin-block-start: var(--fx-space-2); }\n  .fx-prose li > :is(ul, ol):where(:not(.fx-prose :is([class^=\"fx-\"], [class*=\" fx-\"], .fx-not-prose) *, [class^=\"fx-\"], [class*=\" fx-\"], .fx-not-prose)) { margin-block-start: var(--fx-space-2); }\n  .fx-prose li:where(:not(.fx-prose :is([class^=\"fx-\"], [class*=\" fx-\"], .fx-not-prose) *, [class^=\"fx-\"], [class*=\" fx-\"], .fx-not-prose))::marker { color: var(--fx-text-tertiary); }\n  .fx-prose blockquote:where(:not(.fx-prose :is([class^=\"fx-\"], [class*=\" fx-\"], .fx-not-prose) *, [class^=\"fx-\"], [class*=\" fx-\"], .fx-not-prose)) { margin-inline: 0; padding-inline-start: var(--fx-space-4); border-inline-start: var(--fx-border-width-focus) solid var(--fx-border-color-strong); color: var(--fx-text-secondary); }\n  .fx-prose :not(pre) > code:where(:not(.fx-prose :is([class^=\"fx-\"], [class*=\" fx-\"], .fx-not-prose) *, [class^=\"fx-\"], [class*=\" fx-\"], .fx-not-prose)) { padding: calc(var(--fx-space-1) / 2) var(--fx-space-1); border-radius: var(--fx-radius-badge); background: var(--fx-bg-muted); font-family: var(--fx-font-family-mono); font-size-adjust: var(--fx-font-adjust-mono); font-size: 0.9em; }\n  .fx-prose pre:where(:not(.fx-prose :is([class^=\"fx-\"], [class*=\" fx-\"], .fx-not-prose) *, [class^=\"fx-\"], [class*=\" fx-\"], .fx-not-prose)) { padding: var(--fx-space-4); border-radius: var(--fx-radius-control); background: var(--fx-bg-subtle); border: var(--fx-border-width-default) solid var(--fx-border-color-default); overflow-x: auto; font-family: var(--fx-font-family-mono); font-size-adjust: var(--fx-font-adjust-mono); font-size: var(--fx-font-size-sm); line-height: 1.6; }\n  .fx-prose :is(kbd):where(:not(.fx-prose :is([class^=\"fx-\"], [class*=\" fx-\"], .fx-not-prose) *, [class^=\"fx-\"], [class*=\" fx-\"], .fx-not-prose)) { padding: 0 var(--fx-space-1); border: var(--fx-border-width-default) solid var(--fx-border-color-default); border-radius: var(--fx-radius-badge); font-family: var(--fx-font-family-mono); font-size-adjust: var(--fx-font-adjust-mono); font-size: 0.85em; }\n  .fx-prose hr:where(:not(.fx-prose :is([class^=\"fx-\"], [class*=\" fx-\"], .fx-not-prose) *, [class^=\"fx-\"], [class*=\" fx-\"], .fx-not-prose)) { border: 0; block-size: var(--fx-border-width-default); background: var(--fx-border-color-default); margin-block: calc(var(--_gap) * 1.5); }\n  .fx-prose :is(img, video, svg, figure):where(:not(.fx-prose :is([class^=\"fx-\"], [class*=\" fx-\"], .fx-not-prose) *, [class^=\"fx-\"], [class*=\" fx-\"], .fx-not-prose)) { max-inline-size: 100%; block-size: auto; }\n  .fx-prose img:where(:not(.fx-prose :is([class^=\"fx-\"], [class*=\" fx-\"], .fx-not-prose) *, [class^=\"fx-\"], [class*=\" fx-\"], .fx-not-prose)) { border-radius: var(--fx-radius-control); }\n  .fx-prose figcaption:where(:not(.fx-prose :is([class^=\"fx-\"], [class*=\" fx-\"], .fx-not-prose) *, [class^=\"fx-\"], [class*=\" fx-\"], .fx-not-prose)) { margin-block-start: var(--fx-space-2); color: var(--fx-text-tertiary); font-size: var(--fx-font-size-sm); }\n  .fx-prose table:where(:not(.fx-prose :is([class^=\"fx-\"], [class*=\" fx-\"], .fx-not-prose) *, [class^=\"fx-\"], [class*=\" fx-\"], .fx-not-prose)) { inline-size: 100%; border-collapse: collapse; font-size: var(--fx-font-size-sm); font-variant-numeric: tabular-nums; }\n  .fx-prose :is(th, td):where(:not(.fx-prose :is([class^=\"fx-\"], [class*=\" fx-\"], .fx-not-prose) *, [class^=\"fx-\"], [class*=\" fx-\"], .fx-not-prose)) { padding: var(--fx-space-2) var(--fx-space-3); border-block-end: var(--fx-border-width-default) solid var(--fx-border-color-default); text-align: start; }\n  .fx-prose th:where(:not(.fx-prose :is([class^=\"fx-\"], [class*=\" fx-\"], .fx-not-prose) *, [class^=\"fx-\"], [class*=\" fx-\"], .fx-not-prose)) { font-weight: var(--fx-font-weight-semibold); color: var(--fx-text-secondary); border-block-end-color: var(--fx-border-color-strong); }\n  .fx-prose strong:where(:not(.fx-prose :is([class^=\"fx-\"], [class*=\" fx-\"], .fx-not-prose) *, [class^=\"fx-\"], [class*=\" fx-\"], .fx-not-prose)) { font-weight: var(--fx-font-weight-semibold); }\n  .fx-prose mark:where(:not(.fx-prose :is([class^=\"fx-\"], [class*=\" fx-\"], .fx-not-prose) *, [class^=\"fx-\"], [class*=\" fx-\"], .fx-not-prose)) { background: var(--fx-bg-warning-subtle); color: inherit; border-radius: var(--fx-radius-badge); }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<article class=\"fx-prose\">\n  <h2>Obuna qanday işlaydi</h2>\n  <p>FoxUI'ni <strong>bir marta örnatasiz</strong>, yangilanişlar esa <code>npx foxui update</code> bilan keladi. <a href=\"#\">Batafsil</a>.</p>\n  <ul><li>Yuklab olingan versiya abadiy qoladi</li><li>Yangilaniş va MCP — obuna davomida</li></ul>\n  <blockquote>Tizim bir joyda özgarsa, hamma joyda yangilanadi.</blockquote>\n  <h3>Narxlar</h3>\n  <table><thead><tr><th>Reja</th><th>Narx</th></tr></thead><tbody><tr><td>Oylik</td><td>19 $</td></tr><tr><td>Yillik</td><td>190 $</td></tr></tbody></table>\n  <hr>\n  <p>Savol bölsa yozing.</p>\n</article>",
+    "dont": [
+      "Interfeys elementlarini (forma, tugma panellari) fx-prose içiga qöymang — faqat oqib boruvçi matn uçun.",
+      "Enni 65 belgidan kengaytirmang, agar matn uzun bölsa (data-width=\"full\" faqat jadval/rasm uçun)."
+    ],
+    "a11y": "Tegişli teglardan foydalaning (h2–h4, ul/ol, blockquote, table + th); havolalar tagi çizilgan.",
+    "qisqa": "Uzun matndagi sarlavha, xatboşi, röyxat va rasmlarni öqişga qulay joylaydi.",
+    "category": "display",
+    "layer": "pattern",
+    "implementation": "css",
+    "whenToUse": [
+      "Maqola, hujjat, yangiliklar, CMS'dan kelgan matn.",
+      "Matn içida FoxUI komponenti (karta, changelog, jadval) — matn uslubi unga yetmaydi, öz oraliği va ölçamini saqlaydi. Oddiy teglardan iborat blokni ham matn uslubidan çiqariş — .fx-not-prose."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Interfeys matni, yorliq, izoh",
+        "use": "text"
+      },
+      {
+        "text": "Sahifa bölimi sarlavhasi",
+        "use": "heading"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-prose",
+        "required": true
+      },
+      {
+        "part": "not-prose",
+        "selector": ".fx-not-prose",
+        "required": false
+      }
+    ],
+    "options": {
+      "size": {
+        "attr": "data-size",
+        "default": "md",
+        "values": [
+          {
+            "value": "sm"
+          },
+          {
+            "value": "md"
+          },
+          {
+            "value": "lg"
+          }
+        ]
+      },
+      "width": {
+        "attr": "data-width",
+        "default": "measure",
+        "values": [
+          {
+            "value": "measure",
+            "note": "~65 belgi."
+          },
+          {
+            "value": "full"
+          }
+        ]
+      }
+    },
+    "states": [],
+    "accessibility": {
+      "keyboard": []
+    },
+    "tokens": [
+      "--fx-bg-muted",
+      "--fx-bg-subtle",
+      "--fx-bg-warning-subtle",
+      "--fx-border-color-default",
+      "--fx-border-color-focus",
+      "--fx-border-color-strong",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-font-adjust-display",
+      "--fx-font-adjust-mono",
+      "--fx-font-family-display",
+      "--fx-font-family-mono",
+      "--fx-font-size-display-sm",
+      "--fx-font-size-lg",
+      "--fx-font-size-md",
+      "--fx-font-size-sm",
+      "--fx-font-size-xl",
+      "--fx-font-weight-semibold",
+      "--fx-radius-badge",
+      "--fx-radius-control",
+      "--fx-space-1",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-space-5",
+      "--fx-space-6",
+      "--fx-text-brand",
+      "--fx-text-primary",
+      "--fx-text-secondary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.22.0",
+    "updated": "0.22.0",
+    "changes": [
+      {
+        "version": "0.22.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Uzun matn bloki: CMS/Markdown HTML uçun oraliq va uslub"
+          }
+        ]
+      }
+    ]
+  }
+}

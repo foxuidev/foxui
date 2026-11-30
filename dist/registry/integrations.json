@@ -1,0 +1,276 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "integrations",
+  "type": "registry:style",
+  "title": "Integratsiyalar katalogi",
+  "description": "Ilovaning «Integratsiyalar» sahifasi (4.189): sarlavha va «N ta ulangan» hisobi, qidiruv, toifa chip'lari (Hammasi, Ulanganlar, Tölov, Yetkaziş, Xabar, Buxgalteriya) va kartalar töri. Har karta: logo (harf + pastel fon yoki rasm), nom, toifa, qisqa izoh, holat (fx-status — nuqta + söz) va amallar. Holatlar data-state: connected (Ulangan → «Uziş», «Sozlaş»), disconnected (Ulanmagan → «Ulaş»), pending (Ulanmoqda…, tugma band), error (Xato + sababi → «Qayta ulaş»). Xulq (data-fx-integrations): filtr va qidiruv (ʻ va katta-kiçik harfsiz), ulaşda bekor qilinadigan «fx-integrations-connect» hodisasi {id, done(ok, xato)} — ilova OAuth oynasini oçib natijani done() bilan qaytaradi; uziş fxConfirm bilan tasdiqlanadi («fx-integrations-disconnect»). Natijalar jonli hududda aytiladi. data-layout: grid (standart) yoki list.",
+  "files": [
+    {
+      "path": "foxui/integrations.css",
+      "type": "registry:file",
+      "target": "foxui/integrations.css",
+      "content": "@layer fx.components {\n  \n  .fx-integrations { display: grid; gap: var(--fx-space-6); }\n  .fx-integrations__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--fx-space-3) var(--fx-space-6); }\n  .fx-integrations__title { margin: 0; color: var(--fx-text-primary); font-size: var(--fx-font-size-xl); font-weight: var(--fx-font-weight-semibold); }\n  .fx-integrations__text { margin: var(--fx-space-1) 0 0; color: var(--fx-text-secondary); font-size: var(--fx-font-size-sm); }\n  .fx-integrations__count { color: var(--fx-text-secondary); font-size: var(--fx-font-size-sm); font-variant-numeric: tabular-nums; }\n  .fx-integrations__toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--fx-space-3); }\n  .fx-integrations__toolbar > .fx-search { flex: 0 1 calc(var(--fx-space-12) * 6); }\n  .fx-integrations__filters { display: flex; flex-wrap: wrap; gap: var(--fx-space-2); margin: 0; padding: 0; list-style: none; }\n  .fx-integrations__list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--fx-space-12) * 6.5)), 1fr)); gap: var(--fx-space-4); margin: 0; padding: 0; list-style: none; }\n  .fx-integrations__item {\n    display: grid;\n    grid-template-columns: auto minmax(0, 1fr);\n    grid-template-rows: auto 1fr auto;\n    gap: var(--fx-space-3) var(--fx-space-4);\n    padding: var(--fx-space-5);\n    border: var(--fx-border-width-default) solid var(--fx-border-color-surface);\n    border-radius: var(--fx-radius-surface);\n    background: var(--fx-bg-surface);\n    transition: border-color var(--fx-motion-fast) var(--fx-ease-standard), box-shadow var(--fx-motion-base) var(--fx-ease-standard);\n  }\n  .fx-integrations__item[hidden] { display: none; }\n  .fx-integrations__item:hover { border-color: var(--fx-border-color-strong); box-shadow: var(--fx-shadow-sm); }\n  .fx-integrations__item[data-state=\"connected\"] { border-color: color-mix(in oklab, var(--fx-fg-success) 35%, var(--fx-border-color-surface)); }\n  .fx-integrations__item[data-state=\"error\"] { border-color: var(--fx-border-color-error); }\n  .fx-integrations__item[data-state=\"pending\"] { opacity: 0.85; }\n  .fx-integrations__item[data-state=\"disconnected\"] .fx-integrations__logo { filter: saturate(0.6); }\n  .fx-integrations__logo {\n    display: grid;\n    place-items: center;\n    inline-size: var(--fx-size-avatar-lg);\n    block-size: var(--fx-size-avatar-lg);\n    overflow: hidden;\n    border-radius: var(--fx-radius-control);\n    background: var(--fx-bg-muted);\n    color: var(--fx-text-on-category);\n    font-size: var(--fx-font-size-lg);\n    font-weight: var(--fx-font-weight-semibold);\n  }\n  .fx-integrations__logo > img { inline-size: 100%; block-size: 100%; object-fit: contain; }\n  .fx-integrations__logo[data-color=\"yellow\"] { background: var(--fx-bg-category-yellow); }\n  .fx-integrations__logo[data-color=\"pink\"] { background: var(--fx-bg-category-pink); }\n  .fx-integrations__logo[data-color=\"blue\"] { background: var(--fx-bg-category-blue); }\n  .fx-integrations__logo[data-color=\"coral\"] { background: var(--fx-bg-category-coral); }\n  .fx-integrations__logo[data-color=\"green\"] { background: var(--fx-bg-category-green); }\n  .fx-integrations__logo[data-color=\"purple\"] { background: var(--fx-bg-category-purple); }\n  .fx-integrations__info { display: grid; align-content: center; gap: calc(var(--fx-space-1) / 2); min-inline-size: 0; }\n  .fx-integrations__name { margin: 0; color: var(--fx-text-primary); font-size: var(--fx-font-size-md); font-weight: var(--fx-font-weight-semibold); }\n  .fx-integrations__category { color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); }\n  .fx-integrations__desc { grid-column: 1 / -1; margin: 0; color: var(--fx-text-secondary); font-size: var(--fx-font-size-sm); text-wrap: pretty; }\n  .fx-integrations__footer { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--fx-space-2); padding-block-start: var(--fx-space-3); border-block-start: var(--fx-border-width-default) solid var(--fx-border-color-default); }\n  .fx-integrations__status { min-inline-size: 0; }\n  .fx-integrations__actions { display: flex; gap: var(--fx-space-1); margin-inline-start: auto; }\n  .fx-integrations__empty { display: grid; justify-items: center; gap: var(--fx-space-2); padding: var(--fx-space-10) var(--fx-space-6); border: var(--fx-border-width-default) dashed var(--fx-border-color-strong); border-radius: var(--fx-radius-surface); color: var(--fx-text-secondary); font-size: var(--fx-font-size-sm); text-align: center; }\n  .fx-integrations__empty[hidden] { display: none; }\n  .fx-integrations__empty > strong { color: var(--fx-text-primary); font-size: var(--fx-font-size-md); }\n  \n  .fx-integrations[data-layout=\"list\"] .fx-integrations__list { grid-template-columns: minmax(0, 1fr); gap: 0; border: var(--fx-border-width-default) solid var(--fx-border-color-surface); border-radius: var(--fx-radius-surface); overflow: hidden; }\n  .fx-integrations[data-layout=\"list\"] .fx-integrations__item { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: auto; align-items: center; border: 0; border-block-end: var(--fx-border-width-default) solid var(--fx-border-color-default); border-radius: 0; }\n  .fx-integrations[data-layout=\"list\"] .fx-integrations__item:hover { box-shadow: none; background: var(--fx-bg-subtle); }\n  .fx-integrations[data-layout=\"list\"] .fx-integrations__item:active { background: var(--fx-bg-muted); }\n  .fx-integrations[data-layout=\"list\"] .fx-integrations__desc { display: none; }\n  .fx-integrations[data-layout=\"list\"] .fx-integrations__footer { grid-column: auto; padding: 0; border: 0; }\n  @media (max-width: 599.98px) {\n    .fx-integrations[data-layout=\"list\"] .fx-integrations__item { grid-template-columns: auto minmax(0, 1fr); }\n    .fx-integrations[data-layout=\"list\"] .fx-integrations__footer { grid-column: 1 / -1; }\n  }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<section class=\"fx-integrations\" data-fx-integrations aria-labelledby=\"in-t\">\n  <header class=\"fx-integrations__head\"><div><h2 class=\"fx-integrations__title\" id=\"in-t\">Integratsiyalar</h2><p class=\"fx-integrations__text\">«Ipak Yöli Savdo» dökonini tölov, yetkaziş va xabar xizmatlariga ulang.</p></div><span class=\"fx-integrations__count\" data-integrations-count>2 ta ulangan</span></header>\n  <div class=\"fx-integrations__toolbar\">\n    <label class=\"fx-search\" data-size=\"sm\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><circle cx=\"9\" cy=\"9\" r=\"5.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"m13.5 13.5 3.5 3.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg><input class=\"fx-search__input\" type=\"search\" placeholder=\"Integratsiya qidiriş\" aria-label=\"Integratsiya qidiriş\" data-integrations-search></label>\n    <ul class=\"fx-integrations__filters\" aria-label=\"Toifa\">\n      <li><button class=\"fx-chip\" type=\"button\" aria-pressed=\"true\" data-integrations-filter=\"all\">Hammasi</button></li>\n      <li><button class=\"fx-chip\" type=\"button\" aria-pressed=\"false\" data-integrations-filter=\"connected\">Ulanganlar</button></li>\n      <li><button class=\"fx-chip\" type=\"button\" aria-pressed=\"false\" data-integrations-filter=\"tolov\">Tölov</button></li>\n      <li><button class=\"fx-chip\" type=\"button\" aria-pressed=\"false\" data-integrations-filter=\"yetkazish\">Yetkaziş</button></li>\n      <li><button class=\"fx-chip\" type=\"button\" aria-pressed=\"false\" data-integrations-filter=\"xabar\">Xabar</button></li>\n    </ul>\n  </div>\n  <ul class=\"fx-integrations__list\">\n    <li class=\"fx-integrations__item\" data-id=\"click\" data-category=\"tolov\" data-state=\"connected\">\n      <span class=\"fx-integrations__logo\" data-color=\"blue\" aria-hidden=\"true\">C</span>\n      <div class=\"fx-integrations__info\"><h3 class=\"fx-integrations__name\">Click</h3><span class=\"fx-integrations__category\">Tölov</span></div>\n      <p class=\"fx-integrations__desc\">Karta va Click hamyon orqali onlayn tölov. Pul ertasi kuni hisobingizga tuşadi.</p>\n      <div class=\"fx-integrations__footer\"><span class=\"fx-status fx-integrations__status\" data-tone=\"success\">Ulangan</span><div class=\"fx-integrations__actions\"><a class=\"fx-btn\" data-variant=\"ghost\" data-size=\"sm\" href=\"#\">Sozlaş</a><button class=\"fx-btn\" type=\"button\" data-size=\"sm\" data-variant=\"secondary\" data-integrations=\"toggle\">Uziş</button></div></div>\n    </li>\n    <li class=\"fx-integrations__item\" data-id=\"payme\" data-category=\"tolov\" data-state=\"disconnected\">\n      <span class=\"fx-integrations__logo\" data-color=\"green\" aria-hidden=\"true\">P</span>\n      <div class=\"fx-integrations__info\"><h3 class=\"fx-integrations__name\">Payme</h3><span class=\"fx-integrations__category\">Tölov</span></div>\n      <p class=\"fx-integrations__desc\">Payme orqali tölov va avtomatik çek. Obuna tölovlari uçun ham.</p>\n      <div class=\"fx-integrations__footer\"><span class=\"fx-status fx-integrations__status\" data-tone=\"neutral\">Ulanmagan</span><div class=\"fx-integrations__actions\"><button class=\"fx-btn\" type=\"button\" data-size=\"sm\" data-variant=\"primary\" data-integrations=\"toggle\">Ulaş</button></div></div>\n    </li>\n    <li class=\"fx-integrations__item\" data-id=\"telegram\" data-category=\"xabar\" data-state=\"connected\">\n      <span class=\"fx-integrations__logo\" data-color=\"purple\" aria-hidden=\"true\">T</span>\n      <div class=\"fx-integrations__info\"><h3 class=\"fx-integrations__name\">Telegram bot</h3><span class=\"fx-integrations__category\">Xabar</span></div>\n      <p class=\"fx-integrations__desc\">Yangi buyurtma va arizalar haqida guruhga darhol xabar.</p>\n      <div class=\"fx-integrations__footer\"><span class=\"fx-status fx-integrations__status\" data-tone=\"success\">Ulangan</span><div class=\"fx-integrations__actions\"><a class=\"fx-btn\" data-variant=\"ghost\" data-size=\"sm\" href=\"#\">Sozlaş</a><button class=\"fx-btn\" type=\"button\" data-size=\"sm\" data-variant=\"secondary\" data-integrations=\"toggle\">Uziş</button></div></div>\n    </li>\n    <li class=\"fx-integrations__item\" data-id=\"eskiz\" data-category=\"xabar\" data-state=\"error\" data-error=\"token eskirgan\">\n      <span class=\"fx-integrations__logo\" data-color=\"yellow\" aria-hidden=\"true\">E</span>\n      <div class=\"fx-integrations__info\"><h3 class=\"fx-integrations__name\">Eskiz SMS</h3><span class=\"fx-integrations__category\">Xabar</span></div>\n      <p class=\"fx-integrations__desc\">Buyurtma holati va tasdiq kodlarini SMS orqali yuboriş.</p>\n      <div class=\"fx-integrations__footer\"><span class=\"fx-status fx-integrations__status\" data-tone=\"error\">Xato: token eskirgan</span><div class=\"fx-integrations__actions\"><button class=\"fx-btn\" type=\"button\" data-size=\"sm\" data-variant=\"primary\" data-integrations=\"toggle\">Qayta ulaş</button></div></div>\n    </li>\n    <li class=\"fx-integrations__item\" data-id=\"yandex\" data-category=\"yetkazish\" data-state=\"disconnected\">\n      <span class=\"fx-integrations__logo\" data-color=\"coral\" aria-hidden=\"true\">Y</span>\n      <div class=\"fx-integrations__info\"><h3 class=\"fx-integrations__name\">Yandex Yetkaziş</h3><span class=\"fx-integrations__category\">Yetkaziş</span></div>\n      <p class=\"fx-integrations__desc\">Toşkent böylab kuryer çaqiriş va yetkaziş narxini hisoblaş.</p>\n      <div class=\"fx-integrations__footer\"><span class=\"fx-status fx-integrations__status\" data-tone=\"neutral\">Ulanmagan</span><div class=\"fx-integrations__actions\"><button class=\"fx-btn\" type=\"button\" data-size=\"sm\" data-variant=\"primary\" data-integrations=\"toggle\">Ulaş</button></div></div>\n    </li>\n  </ul>\n  <div class=\"fx-integrations__empty\" hidden><strong>Heç narsa topilmadi</strong><span>Kerakli xizmat yöqmi? <a href=\"#\">Integratsiya sörang</a> — bir haftada körib çiqamiz.</span></div>\n</section>",
+    "dont": [
+      "Holatni faqat rang bilan körsatmang — «Ulangan / Ulanmagan / Xato» sözi doim tursin.",
+      "Uzişni tasdiqsiz bajarmang — ma'lumot almaşinuvi töxtaydi.",
+      "Xato holatida sababini yaşirmang («token eskirgan», «ruxsat bekor qilingan») va «Qayta ulaş»ni bering."
+    ],
+    "a11y": "Kartalar — röyxat, har biri h3 nomli. Toifa chip'lari aria-pressed tugmalar, qidiruv <input type=\"search\" aria-label>. Amal tugmasi aria-label'da xizmat nomi bor («Ulaş: Payme»); ulanayotganda disabled + aria-busy. Filtr, ulaş va uziş natijasi aria-live hududida aytiladi; uziş tasdiq oynasidan keyin fokus tugmaga qaytadi. Logo bezak (aria-hidden), nom matnda.",
+    "qisqa": "Tizimga ulana oladigan xizmatlarni topiş, ularni ulaş yoki mavjud ulanişni sozlaş uçun.",
+    "category": "data",
+    "layer": "pattern",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Ilova sozlamalaridagi «Integratsiyalar» / «Ilovalar» sahifasi.",
+      "Onboarding'da kerakli xizmatlarni ulaş qadami."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "API kalitlarini boşqariş",
+        "use": "apikeys"
+      },
+      {
+        "text": "Oddiy yoqiş/öçiriş sozlamalari röyxati",
+        "use": "settings"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-integrations",
+        "required": true
+      },
+      {
+        "part": "head",
+        "selector": ".fx-integrations__head"
+      },
+      {
+        "part": "title",
+        "selector": ".fx-integrations__title"
+      },
+      {
+        "part": "text",
+        "selector": ".fx-integrations__text"
+      },
+      {
+        "part": "count",
+        "selector": ".fx-integrations__count"
+      },
+      {
+        "part": "toolbar",
+        "selector": ".fx-integrations__toolbar"
+      },
+      {
+        "part": "filters (fx-chip)",
+        "selector": ".fx-integrations__filters"
+      },
+      {
+        "part": "list",
+        "selector": ".fx-integrations__list",
+        "required": true
+      },
+      {
+        "part": "item",
+        "selector": ".fx-integrations__item",
+        "required": true
+      },
+      {
+        "part": "logo",
+        "selector": ".fx-integrations__logo"
+      },
+      {
+        "part": "info",
+        "selector": ".fx-integrations__info"
+      },
+      {
+        "part": "name (h3)",
+        "selector": ".fx-integrations__name",
+        "required": true
+      },
+      {
+        "part": "category",
+        "selector": ".fx-integrations__category"
+      },
+      {
+        "part": "desc",
+        "selector": ".fx-integrations__desc"
+      },
+      {
+        "part": "footer",
+        "selector": ".fx-integrations__footer"
+      },
+      {
+        "part": "status (fx-status)",
+        "selector": ".fx-integrations__status"
+      },
+      {
+        "part": "actions",
+        "selector": ".fx-integrations__actions"
+      },
+      {
+        "part": "empty",
+        "selector": ".fx-integrations__empty"
+      }
+    ],
+    "options": {
+      "state": {
+        "attr": "data-state",
+        "default": "disconnected",
+        "selector": ".fx-integrations__item",
+        "values": [
+          {
+            "value": "connected"
+          },
+          {
+            "value": "disconnected"
+          },
+          {
+            "value": "pending"
+          },
+          {
+            "value": "error"
+          }
+        ]
+      },
+      "layout": {
+        "attr": "data-layout",
+        "default": "grid",
+        "values": [
+          {
+            "value": "grid"
+          },
+          {
+            "value": "list",
+            "note": "ixçam qatorlar"
+          }
+        ]
+      },
+      "color": {
+        "attr": "data-color",
+        "default": "none",
+        "selector": ".fx-integrations__logo",
+        "values": [
+          {
+            "value": "yellow"
+          },
+          {
+            "value": "pink"
+          },
+          {
+            "value": "blue"
+          },
+          {
+            "value": "coral"
+          },
+          {
+            "value": "green"
+          },
+          {
+            "value": "purple"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "connected",
+        "trigger": "attribute",
+        "selector": "[data-state=\"connected\"]"
+      },
+      {
+        "name": "pending",
+        "trigger": "attribute",
+        "selector": "[data-state=\"pending\"]"
+      },
+      {
+        "name": "error",
+        "trigger": "attribute",
+        "selector": "[data-state=\"error\"]"
+      },
+      {
+        "name": "filtered out",
+        "trigger": "attribute",
+        "selector": ".fx-integrations__item[hidden]"
+      }
+    ],
+    "accessibility": {
+      "role": "region",
+      "keyboard": [
+        {
+          "keys": "Tab",
+          "action": "Qidiruv → toifa chip'lari → har kartaning amallari"
+        },
+        {
+          "keys": "Enter, Space",
+          "action": "Chip — toifani tanlaydi; tugma — ulaydi / uzadi"
+        },
+        {
+          "keys": "Esc (tasdiq oynasida)",
+          "action": "Uzişni bekor qiladi"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-category-blue",
+      "--fx-bg-category-coral",
+      "--fx-bg-category-green",
+      "--fx-bg-category-pink",
+      "--fx-bg-category-purple",
+      "--fx-bg-category-yellow",
+      "--fx-bg-muted",
+      "--fx-bg-subtle",
+      "--fx-bg-surface",
+      "--fx-border-color-default",
+      "--fx-border-color-error",
+      "--fx-border-color-strong",
+      "--fx-border-color-surface",
+      "--fx-border-width-default",
+      "--fx-ease-standard",
+      "--fx-fg-success",
+      "--fx-font-size-lg",
+      "--fx-font-size-md",
+      "--fx-font-size-sm",
+      "--fx-font-size-xl",
+      "--fx-font-size-xs",
+      "--fx-font-weight-semibold",
+      "--fx-motion-base",
+      "--fx-motion-fast",
+      "--fx-radius-control",
+      "--fx-radius-surface",
+      "--fx-shadow-sm",
+      "--fx-size-avatar-lg",
+      "--fx-space-1",
+      "--fx-space-10",
+      "--fx-space-12",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-space-5",
+      "--fx-space-6",
+      "--fx-text-on-category",
+      "--fx-text-primary",
+      "--fx-text-secondary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.29.0",
+    "updated": "0.29.0",
+    "changes": [
+      {
+        "version": "0.29.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "new",
+            "text": "Integratsiyalar katalogi: qidiruv, toifa filtri, Ulangan/Ulanmagan/Xato holatlari, ulaş hodisasi done() bilan, uzişda tasdiq (4.189)"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,458 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chart",
+  "type": "registry:style",
+  "title": "Grafik",
+  "description": "Grafik oilasi: ustun (guruh, ustma-ust), gorizontal ustun, çiziq (yakka seriyada sönuvçi maydon), mini-çiziq, donut (≤ 4 bölak), uluş çiziği, çiziqli ölçagiç va issiqlik xaritasi. Faqat ma'lumot API'si: mahsulot içiga jadval qöyadi, çiziş, öqlar, tooltip, klaviatura va «Jadval» körinişi — komponentda. Ranglar rol bilan: siyoh, brend, aksent, xavf, kontekst (60/30/10). Donut markazida — jami yoki data-center matni. 4-tölqin: köp seriyali va ustma-ust maydon (data-type=\"area\", data-stacked, data-stacked=\"percent\"), voronka (data-type=\"funnel\" — ötiş foizi va eng katta yöqotiş), maqsad/çegara çiziği (data-ref=\"100:Reja\") va bitta izoh (<td data-note>), interaktiv legenda (data-legend=\"interactive\") hamda taşqaridan seriyani yaşiriş (data-hidden — fx-legend, fx-stat tanlovi). 5-tölqin: radar — köp mezonli profil (data-type=\"radar\"), nuqtali va pufakli (data-type=\"scatter\": X, Y va ixtiyoriy hajm ustunlari), kombinatsiya — ikki panel, umumiy X (data-type=\"combo\", yuqorida çiziq data-unit2, pastda ustun; ikki Y öqi bitta panelda yöq), treemap (≤ 8 katak + «Boşqa»), şarşara (data-type=\"waterfall\", <tr data-total> — jami), sankey (manba → maqsad → qiymat), bullet (fakt, reja tayoqçasi va kulrang zonalar) hamda zoom/brush — line, area va bar ostida mini-grafik va ikki tutqiçli oraliq (data-brush, data-brush=\"12\" — oxirgi 12 nuqta).",
+  "files": [
+    {
+      "path": "foxui/chart.css",
+      "type": "registry:file",
+      "target": "foxui/chart.css",
+      "content": "@layer fx.components {\n  \n  .fx-chart { position: relative; display: grid; align-content: start; gap: var(--fx-space-3); margin: 0; min-inline-size: 0; color: var(--fx-text-primary); }\n  .fx-chart > figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--fx-space-1) var(--fx-space-3); }\n  .fx-chart__title { font-size: var(--fx-font-size-md); font-weight: var(--fx-font-weight-semibold); }\n  .fx-chart__sub { flex-basis: 100%; order: 3; color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); }\n  .fx-chart__toggle { display: inline-flex; align-items: center; gap: var(--fx-space-1); margin-inline-start: auto; padding: var(--fx-space-1) var(--fx-space-2); border: 0; border-radius: var(--fx-radius-control); background: none; color: var(--fx-text-tertiary); font: inherit; font-size: var(--fx-font-size-xs); cursor: pointer; }\n  \n  .fx-chart__toggle::after { content: \"\"; inline-size: 0.875em; block-size: 0.875em; flex: none; background: currentColor;\n    mask: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z'/%3E%3C/svg%3E\") center / contain no-repeat; }\n  .fx-chart__toggle:dir(rtl)::after { transform: scaleX(-1); }\n  .fx-chart__toggle:hover { background: var(--fx-bg-muted); color: var(--fx-text-primary); }\n  .fx-chart__toggle:active { background: var(--fx-bg-pressed); }\n  .fx-chart__toggle:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: 1px; }\n  .fx-chart__plot { position: relative; min-inline-size: 0; }\n  .fx-chart__plot > svg { display: block; inline-size: 100%; block-size: auto; overflow: visible; font-family: var(--fx-font-family-sans); font-size: calc(var(--fx-font-size-xs) * 0.92); font-variant-numeric: tabular-nums; }\n  .fx-chart__plot > svg:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-space-1); border-radius: var(--fx-radius-control); }\n\n  \n  .fx-chart [data-role] { --_c: var(--fx-viz-brand); }\n  .fx-chart [data-role=\"ink\"] { --_c: var(--fx-viz-ink); }\n  .fx-chart [data-role=\"accent\"] { --_c: var(--fx-viz-accent); }\n  .fx-chart [data-role=\"risk\"] { --_c: var(--fx-viz-risk); }\n  .fx-chart [data-role=\"context\"] { --_c: var(--fx-viz-context); }\n  .fx-chart__mark { fill: var(--_c); transition: opacity var(--fx-motion-fast) var(--fx-ease-standard); }\n  .fx-chart__line { fill: none; stroke: var(--_c); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }\n  .fx-chart__line[data-dash] { stroke-width: 1.5; stroke-dasharray: 4 4; }\n  .fx-chart__stop { stop-color: var(--_c); }\n  .fx-chart__dot { fill: var(--_c); stroke: var(--fx-bg-surface); stroke-width: 2; opacity: 0; transition: opacity var(--fx-motion-fast) var(--fx-ease-standard); }\n  .fx-chart__dot:is([data-last], [data-on]) { opacity: 1; }\n  .fx-chart svg[data-active] .fx-chart__mark:not([data-on]) { opacity: 0.45; }\n  .fx-chart__grid line { stroke: var(--fx-viz-grid); stroke-width: 1; }\n  .fx-chart__grid line[data-zero] { stroke: var(--fx-border-color-strong); }\n  .fx-chart__grid text, .fx-chart__cat { fill: var(--fx-text-tertiary); }\n  .fx-chart__total { fill: var(--fx-text-primary); font-size: var(--fx-font-size-lg); font-weight: var(--fx-font-weight-semibold); }\n\n  \n  .fx-chart--enter .fx-chart__bar { animation: fx-chart-grow var(--fx-motion-slow) var(--fx-ease-emphasized) both; }\n  .fx-chart--enter .fx-chart__line { stroke-dasharray: 1; animation: fx-chart-draw calc(var(--fx-motion-slow) * 2) var(--fx-ease-standard) both; }\n  .fx-chart--enter .fx-chart__line[data-dash] { animation: none; stroke-dasharray: 4 4; }\n  .fx-chart--enter :is(.fx-chart__area, .fx-chart__dot[data-last]) { animation: fx-fade-in var(--fx-motion-slow) var(--fx-ease-standard) both; }\n  .fx-chart[data-type=\"hbar\"] .fx-chart--enter .fx-chart__bar { animation-name: fx-chart-grow-x; }\n  @keyframes fx-chart-grow { from { transform: scaleY(0); } }\n  @keyframes fx-chart-grow-x { from { transform: scaleX(0); } }\n  @keyframes fx-chart-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }\n\n  \n  .fx-chart__tip { position: absolute; z-index: 2; display: grid; gap: var(--fx-space-1); min-inline-size: max-content; padding: var(--fx-space-2) var(--fx-space-3); border: var(--fx-border-width-default) solid var(--fx-border-color-surface); border-radius: var(--fx-radius-control); background: var(--fx-bg-surface); box-shadow: var(--fx-shadow-md); pointer-events: none; }\n  .fx-chart__tip-row { display: grid; grid-template-columns: auto 1fr; align-items: baseline; column-gap: var(--fx-space-2); }\n  .fx-chart__tip-row::before { content: \"\"; grid-row: span 2; align-self: center; inline-size: var(--fx-space-2); block-size: var(--fx-space-2); border-radius: calc(var(--fx-radius-badge) / 3); background: var(--_c); }\n  .fx-chart__tip-row b { font-size: var(--fx-font-size-sm); font-weight: var(--fx-font-weight-semibold); font-variant-numeric: tabular-nums; }\n  .fx-chart__tip-row span { color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); }\n\n  \n  .fx-chart__legend { display: flex; flex-wrap: wrap; gap: var(--fx-space-1) var(--fx-space-4); margin: 0; padding: 0; list-style: none; color: var(--fx-text-secondary); font-size: var(--fx-font-size-xs); }\n  .fx-chart__legend:empty { display: none; }\n  .fx-chart__legend li { display: inline-flex; align-items: center; gap: var(--fx-space-2); }\n  .fx-chart__legend li::before { content: \"\"; inline-size: var(--fx-space-2); block-size: var(--fx-space-2); border-radius: calc(var(--fx-radius-badge) / 3); background: var(--_c); }\n  .fx-chart__legend b { color: var(--fx-text-primary); font-weight: var(--fx-font-weight-semibold); font-variant-numeric: tabular-nums; }\n\n  \n  .fx-chart__gauges { display: grid; gap: var(--fx-space-4); }\n  .fx-chart__gauge { display: grid; gap: var(--fx-space-1); }\n  .fx-chart__gauge-name { color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); }\n  .fx-chart__gauge-value { font-family: var(--fx-font-family-display); font-size-adjust: var(--fx-font-adjust-display); font-size: var(--fx-font-size-display-sm); font-variant-numeric: tabular-nums; line-height: 1.1; }\n  .fx-chart__gauge-bar { position: relative; display: block; block-size: var(--fx-space-2); border-radius: var(--fx-radius-badge); background: var(--fx-viz-track); }\n  .fx-chart__gauge-bar > i { display: block; block-size: 100%; border-radius: inherit; background: var(--_c); transition: inline-size var(--fx-motion-slow) var(--fx-ease-emphasized); }\n  .fx-chart__gauge-bar > b { position: absolute; inset-block: calc(var(--fx-space-1) * -1); inline-size: 2px; translate: -1px 0; background: var(--fx-text-primary); }\n\n  \n  .fx-chart__heat { display: grid; grid-template-columns: auto repeat(var(--_cols), minmax(var(--fx-space-8), 1fr)); gap: calc(var(--fx-space-1) / 2); font-size: var(--fx-font-size-xs); font-variant-numeric: tabular-nums; }\n  .fx-chart__heat-h { padding: var(--fx-space-1) var(--fx-space-2); color: var(--fx-text-tertiary); white-space: nowrap; }\n  .fx-chart__heat-col { text-align: center; }\n  .fx-chart__heat-cell { display: grid; place-items: center; min-block-size: var(--fx-space-8); border-radius: calc(var(--fx-radius-badge) / 2); color: var(--fx-text-primary); }\n  .fx-chart__heat-cell[data-step=\"0\"] { background: var(--fx-viz-track); }\n  .fx-chart__heat-cell[data-step=\"1\"] { background: color-mix(in oklab, var(--fx-viz-brand) 25%, var(--fx-bg-surface)); }\n  .fx-chart__heat-cell[data-step=\"2\"] { background: color-mix(in oklab, var(--fx-viz-brand) 45%, var(--fx-bg-surface)); }\n  .fx-chart__heat-cell[data-step=\"3\"] { background: color-mix(in oklab, var(--fx-viz-brand) 70%, var(--fx-bg-surface)); color: var(--fx-text-on-brand); }\n  .fx-chart__heat-cell[data-step=\"4\"] { background: var(--fx-viz-brand); color: var(--fx-text-on-brand); }\n\n  \n  .fx-chart__empty { display: grid; place-items: center; min-block-size: calc(var(--fx-space-12) * 3); margin: 0; border: var(--fx-border-width-default) dashed var(--fx-border-color-default); border-radius: var(--fx-radius-control); color: var(--fx-text-tertiary); font-size: var(--fx-font-size-sm); }\n  .fx-chart[aria-busy=\"true\"] .fx-chart__plot { min-block-size: calc(var(--fx-space-12) * 3); border-radius: var(--fx-radius-control); background: var(--fx-bg-muted); animation: fx-pulse calc(var(--fx-duration-pulse) * var(--fx-knob-motion)) ease-in-out infinite; }\n  .fx-chart[aria-busy=\"true\"] .fx-chart__plot > * { visibility: hidden; }\n  .fx-chart[data-type=\"spark\"] { gap: 0; }\n}\n@layer fx.components {\n  \n  .fx-chart:is([data-type=\"bar\"], [data-type=\"hbar\"], [data-type=\"line\"]) .fx-chart__plot { min-block-size: calc(var(--fx-space-12) * 3); }\n  .fx-chart[data-type=\"donut\"] .fx-chart__plot { inline-size: min(100%, calc(var(--fx-space-12) * 5)); justify-self: center; }\n  .fx-chart[data-type=\"share\"] .fx-chart__legend { display: grid; grid-template-columns: repeat(auto-fit, minmax(calc(var(--fx-space-12) * 2), 1fr)); }\n  .fx-chart:is([data-type=\"gauge\"], [data-type=\"heatmap\"]) .fx-chart__legend { display: none; }\n  .fx-chart[data-type=\"heatmap\"] .fx-chart__plot { overflow-x: auto; }\n}\n@layer fx.components {\n  \n  \n  .fx-chart__data.fx-sr-only { inline-size: 1px; table-layout: fixed; }\n  .fx-chart__data { inline-size: 100%; border-collapse: collapse; font-size: var(--fx-font-size-sm); font-variant-numeric: tabular-nums; }\n  .fx-chart__data :is(th, td) { padding: var(--fx-space-2) var(--fx-space-3); border-block-end: var(--fx-border-width-default) solid var(--fx-border-color-default); text-align: start; }\n  .fx-chart__data td { text-align: end; }\n  .fx-chart__data thead th { color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-medium); }\n}\n@layer fx.components {\n  \n  \n  .fx-chart__band { fill: var(--_c); fill-opacity: 0.12; stroke: none; transition: opacity var(--fx-motion-fast) var(--fx-ease-standard); }\n  .fx-chart__band[data-stacked] { fill-opacity: 0.22; stroke: var(--fx-bg-surface); stroke-width: 1; }\n  .fx-chart--enter .fx-chart__band { animation: fx-fade-in var(--fx-motion-slow) var(--fx-ease-standard) both; }\n  .fx-chart:is([data-type=\"area\"], [data-type=\"funnel\"]) .fx-chart__plot { min-block-size: calc(var(--fx-space-12) * 3); }\n  \n  .fx-chart__ref line { stroke: var(--fx-text-secondary); stroke-width: 1; stroke-dasharray: 4 3; }\n  .fx-chart__ref-label { fill: var(--fx-text-secondary); font-weight: var(--fx-font-weight-medium); }\n  \n  .fx-chart__lead { stroke: var(--fx-text-tertiary); stroke-width: 1; }\n  .fx-chart__note { fill: var(--fx-text-primary); font-weight: var(--fx-font-weight-semibold); }\n  \n  .fx-chart__fval { fill: var(--fx-text-primary); font-weight: var(--fx-font-weight-semibold); }\n  .fx-chart__fpct { fill: var(--fx-text-tertiary); font-weight: var(--fx-font-weight-regular); }\n  .fx-chart__conv { fill: var(--fx-text-tertiary); }\n  .fx-chart__conv[data-max] { fill: var(--fx-text-error); font-weight: var(--fx-font-weight-semibold); }\n  .fx-chart[data-type=\"funnel\"] .fx-chart--enter .fx-chart__bar { animation-name: fx-chart-grow-x; }\n  \n  .fx-chart__legend-btn { display: inline-flex; align-items: center; min-block-size: var(--fx-size-min-target); margin-inline: calc(var(--fx-space-2) * -1); padding: 0 var(--fx-space-2); border: 0; border-radius: var(--fx-radius-badge); background: none; color: inherit; font: inherit; cursor: pointer; }\n  .fx-chart__legend li:has(> .fx-chart__legend-btn) { gap: 0; }\n  .fx-chart__legend li:has(> .fx-chart__legend-btn)::before { order: 0; margin-inline-end: var(--fx-space-1); }\n  .fx-chart__legend li:has(> .fx-chart__legend-btn) { position: relative; padding-inline-start: 0; }\n  .fx-chart__legend-btn:hover { background: var(--fx-bg-muted); color: var(--fx-text-primary); }\n  .fx-chart__legend-btn:active { background: var(--fx-bg-pressed); }\n  .fx-chart__legend-btn:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); }\n  .fx-chart__legend li[data-off] { color: var(--fx-text-tertiary); }\n  .fx-chart__legend li[data-off]::before { background: var(--fx-viz-track); }\n  .fx-chart__legend li[data-off] .fx-chart__legend-btn { text-decoration: line-through; }\n}\n@layer fx.components {\n  \n  .fx-chart:is([data-type=\"radar\"], [data-type=\"scatter\"], [data-type=\"combo\"], [data-type=\"treemap\"], [data-type=\"waterfall\"], [data-type=\"sankey\"]) .fx-chart__plot { min-block-size: calc(var(--fx-space-12) * 3); }\n  .fx-chart[data-type=\"radar\"] .fx-chart__plot { inline-size: min(100%, calc(var(--fx-space-12) * 11)); justify-self: center; }\n  .fx-chart[data-type=\"bullet\"] .fx-chart__plot { min-block-size: var(--fx-space-8); }\n  .fx-chart__grid polygon { fill: none; stroke: var(--fx-viz-grid); stroke-width: 1; }\n  .fx-chart__spoke { stroke: var(--fx-viz-grid); stroke-width: 1; }\n  .fx-chart__axis-title { fill: var(--fx-text-tertiary); font-weight: var(--fx-font-weight-medium); }\n  \n  .fx-chart__pt { fill-opacity: 0.72; stroke: var(--fx-bg-surface); stroke-width: 1; }\n  .fx-chart__pt[data-on] { fill-opacity: 1; stroke: var(--fx-text-primary); stroke-width: 2; }\n  .fx-chart__pt-label { fill: var(--fx-text-primary); font-weight: var(--fx-font-weight-semibold); }\n  \n  .fx-chart__tile { stroke: none; }\n  .fx-chart__tile[data-step=\"1\"] { fill-opacity: 0.78; }\n  .fx-chart__tile[data-step=\"2\"] { fill-opacity: 0.56; }\n  .fx-chart__tile[data-step=\"3\"] { fill-opacity: 0.38; }\n  .fx-chart__tile-label { fill: var(--fx-text-primary); font-weight: var(--fx-font-weight-semibold); pointer-events: none; }\n  .fx-chart__tile-label[data-on=\"dark\"] { fill: var(--fx-bg-surface); }\n  .fx-chart__tile-sub { font-weight: var(--fx-font-weight-regular); fill-opacity: 0.85; }\n  \n  .fx-chart__conn { stroke: var(--fx-text-tertiary); stroke-width: 1; }\n  .fx-chart__wval { fill: var(--fx-text-secondary); font-weight: var(--fx-font-weight-medium); }\n  \n  .fx-chart__link { fill: var(--_c); fill-opacity: 0.3; stroke: none; transition: opacity var(--fx-motion-fast) var(--fx-ease-standard), fill-opacity var(--fx-motion-fast) var(--fx-ease-standard); }\n  .fx-chart__link[data-on] { fill-opacity: 0.55; }\n  .fx-chart svg[data-active] .fx-chart__link:not([data-on]) { opacity: 0.45; }\n  .fx-chart__node { fill: var(--_c); }\n  .fx-chart__node-label { fill: var(--fx-text-primary); font-weight: var(--fx-font-weight-medium); paint-order: stroke; stroke: var(--fx-bg-surface); stroke-width: 3px; stroke-linejoin: round; }\n  .fx-chart--enter :is(.fx-chart__link, .fx-chart__pt, .fx-chart__tile) { animation: fx-fade-in var(--fx-motion-slow) var(--fx-ease-standard) both; }\n  \n  .fx-chart__zone { fill: color-mix(in oklab, var(--fx-viz-context) 22%, var(--fx-bg-surface)); }\n  .fx-chart__zone[data-step=\"0\"] { fill: color-mix(in oklab, var(--fx-viz-context) 70%, var(--fx-bg-surface)); }\n  .fx-chart__zone[data-step=\"1\"] { fill: color-mix(in oklab, var(--fx-viz-context) 45%, var(--fx-bg-surface)); }\n  .fx-chart__target { stroke: var(--fx-text-primary); stroke-width: 2.5; stroke-linecap: round; }\n  .fx-chart[data-type=\"bullet\"] .fx-chart--enter .fx-chart__bar { animation-name: fx-chart-grow-x; }\n  \n  .fx-chart__brush { --_a: 0%; --_b: 100%; position: relative; block-size: var(--fx-space-10); margin-inline: var(--fx-space-3); touch-action: none; user-select: none; cursor: crosshair; }\n  .fx-chart__brush-mini { display: block; inline-size: 100%; block-size: 100%; border-radius: var(--fx-radius-control); background: var(--fx-bg-subtle); }\n  .fx-chart__brush-line { fill: none; stroke: var(--fx-viz-context); stroke-width: 1.5; vector-effect: non-scaling-stroke; }\n  .fx-chart__brush-area { fill: var(--fx-viz-track); stroke: none; }\n  .fx-chart__brush-win { position: absolute; inset-block: 0; left: var(--_a); inline-size: calc(var(--_b) - var(--_a)); border: var(--fx-border-width-default) solid var(--fx-border-color-strong); border-radius: var(--fx-radius-control); background: color-mix(in oklab, var(--fx-viz-brand) 14%, transparent); cursor: grab; }\n  .fx-chart__brush-win:active { cursor: grabbing; }\n  .fx-chart__brush-handle { position: absolute; inset-block: var(--fx-space-2); inline-size: var(--fx-space-2); translate: -50% 0; border: var(--fx-border-width-default) solid var(--fx-border-color-strong); border-radius: var(--fx-radius-badge); background: var(--fx-bg-surface); cursor: ew-resize; }\n  .fx-chart__brush-handle::before { content: \"\"; position: absolute; inset: calc(var(--fx-space-2) * -1); }\n  .fx-chart__brush-handle[data-edge=\"0\"] { left: var(--_a); }\n  .fx-chart__brush-handle[data-edge=\"1\"] { left: var(--_b); }\n  .fx-chart__brush-handle:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-default); }\n  @media (forced-colors: active) { .fx-chart__brush-win, .fx-chart__brush-handle { border-color: CanvasText; } .fx-chart__zone { fill: Canvas; stroke: GrayText; } .fx-chart__target { stroke: CanvasText; } }\n  \n  .fx-chart__toggle { min-block-size: var(--fx-size-icon-lg); }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<figure class=\"fx-chart\" data-fx-chart data-type=\"bar\" data-unit=\"mln söm\">\n  <figcaption><span class=\"fx-chart__title\">Tuşum oktyabrda 18 % ösdi</span><span class=\"fx-chart__sub\">mln söm · 2026 · CRM</span></figcaption>\n  <table class=\"fx-chart__data\">\n    <thead><tr><th>Oy</th><th>Tuşum</th></tr></thead>\n    <tbody>\n      <tr><th>May</th><td>62</td></tr><tr><th>Iyun</th><td>71</td></tr><tr><th>Iyul</th><td>58</td></tr>\n      <tr><th>Avg</th><td>80</td></tr><tr><th>Sen</th><td>94</td></tr><tr><th>Okt</th><td data-role=\"accent\">111</td></tr>\n    </tbody>\n  </table>\n</figure>\n<figure class=\"fx-chart\" data-fx-chart data-type=\"line\" data-roles=\"ink,context\">\n  <figcaption><span class=\"fx-chart__title\">Arizalar: bu yil va ötgan yil</span><span class=\"fx-chart__sub\">dona · haftalik</span></figcaption>\n  <table class=\"fx-chart__data\">\n    <thead><tr><th>Hafta</th><th>2026</th><th>2025</th></tr></thead>\n    <tbody>\n      <tr><th>1</th><td>12</td><td>9</td></tr><tr><th>2</th><td>18</td><td>11</td></tr><tr><th>3</th><td>15</td><td>13</td></tr>\n      <tr><th>4</th><td>24</td><td>12</td></tr><tr><th>5</th><td>29</td><td>16</td></tr><tr><th>6</th><td>27</td><td>18</td></tr>\n    </tbody>\n  </table>\n</figure>\n<figure class=\"fx-chart\" data-fx-chart data-type=\"share\">\n  <figcaption><span class=\"fx-chart__title\">Tölov keçikişi</span><span class=\"fx-chart__sub\">buyurtmalar soni</span></figcaption>\n  <table class=\"fx-chart__data\">\n    <thead><tr><th>Kun</th><th>Soni</th></tr></thead>\n    <tbody><tr><th>0–30</th><td>14</td></tr><tr><th>31–60</th><td>6</td></tr><tr><th>61–90</th><td>3</td></tr><tr><th>90+</th><td data-role=\"risk\">2</td></tr></tbody>\n  </table>\n</figure>\n<figure class=\"fx-chart\" data-fx-chart data-type=\"gauge\" data-unit=\"%\" data-target=\"90\">\n  <figcaption><span class=\"fx-chart__title\">Davomat</span></figcaption>\n  <table class=\"fx-chart__data\"><thead><tr><th>Guruh</th><th>Davomat</th></tr></thead><tbody><tr><th>Frontend 12</th><td>86</td></tr><tr><th>Dizayn 7</th><td>93</td></tr></tbody></table>\n</figure>\n<figure class=\"fx-chart\" data-fx-chart data-type=\"funnel\" data-unit=\"ta\">\n  <figcaption><span class=\"fx-chart__title\">Savdo voronkasi: eng köp yöqotiş — taklifdan keyin</span><span class=\"fx-chart__sub\">bitimlar · oktyabr · CRM</span></figcaption>\n  <table class=\"fx-chart__data\">\n    <thead><tr><th>Bosqiç</th><th>Bitimlar</th></tr></thead>\n    <tbody><tr><th>Yangi lid</th><td>480</td></tr><tr><th>Aloqa</th><td>312</td></tr><tr><th>Taklif</th><td>190</td></tr><tr><th>Muzokara</th><td>74</td></tr><tr><th>Yutildi</th><td>51</td></tr></tbody>\n  </table>\n</figure>\n<figure class=\"fx-chart\" data-fx-chart data-type=\"area\" data-stacked data-legend=\"interactive\" data-roles=\"ink,brand,context\" data-ref=\"160:Reja\" data-unit=\"mln söm\">\n  <figcaption><span class=\"fx-chart__title\">Tuşum kanallar böyiça</span><span class=\"fx-chart__sub\">mln söm · 2026</span></figcaption>\n  <table class=\"fx-chart__data\">\n    <thead><tr><th>Oy</th><th>Dökon</th><th>Sayt</th><th>Telegram</th></tr></thead>\n    <tbody>\n      <tr><th>May</th><td>60</td><td>28</td><td>12</td></tr><tr><th>Iyun</th><td>64</td><td>34</td><td>14</td></tr><tr><th>Iyul</th><td>58</td><td>41</td><td>15</td></tr>\n      <tr><th>Avg</th><td>66</td><td data-note=\"Sayt aksiyasi\">55</td><td>18</td></tr><tr><th>Sen</th><td>70</td><td>52</td><td>21</td></tr><tr><th>Okt</th><td>72</td><td>60</td><td>24</td></tr>\n    </tbody>\n  </table>\n</figure>\n<figure class=\"fx-chart\" data-fx-chart data-type=\"radar\" data-roles=\"brand,context\" data-max=\"5\">\n  <figcaption><span class=\"fx-chart__title\">Menejer baholari: Aziz jamoa örtaçasidan kuçliroq</span><span class=\"fx-chart__sub\">ball, 0–5 · oktyabr</span></figcaption>\n  <table class=\"fx-chart__data\">\n    <thead><tr><th>Mezon</th><th>Aziz Karimov</th><th>Jamoa örtaçasi</th></tr></thead>\n    <tbody>\n      <tr><th>Javob tezligi</th><td>4.6</td><td>3.8</td></tr>\n      <tr><th>Konversiya</th><td>4.1</td><td>3.5</td></tr>\n      <tr><th>Örtaça çek</th><td>3.2</td><td>3.6</td></tr>\n      <tr><th>Takroriy savdo</th><td>4.4</td><td>3.1</td></tr>\n      <tr><th>Mijoz bahosi</th><td>4.8</td><td>4.2</td></tr>\n      <tr><th>Hisobot intizomi</th><td>3.6</td><td>3.9</td></tr>\n    </tbody>\n  </table>\n</figure>\n<figure class=\"fx-chart\" data-fx-chart data-type=\"scatter\" data-unit=\"mln söm\">\n  <figcaption><span class=\"fx-chart__title\">Reklama xarajati va tuşum: Telegram eng samarali</span><span class=\"fx-chart__sub\">kanallar · pufak — lidlar soni</span></figcaption>\n  <table class=\"fx-chart__data\">\n    <thead><tr><th>Kanal</th><th>Xarajat, mln söm</th><th>Tuşum, mln söm</th><th>Lidlar</th></tr></thead>\n    <tbody>\n      <tr><th>Instagram</th><td>12</td><td>48</td><td>310</td></tr>\n      <tr><th>Telegram</th><td data-role=\"accent\">6</td><td>52</td><td>280</td></tr>\n      <tr><th>Google</th><td>18</td><td>61</td><td>190</td></tr>\n      <tr><th>Yandex</th><td>9</td><td>22</td><td>120</td></tr>\n      <tr><th>Billboard</th><td>25</td><td>30</td><td>60</td></tr>\n      <tr><th>Radio</th><td>7</td><td>11</td><td>40</td></tr>\n      <tr><th>Körgazma</th><td>15</td><td>44</td><td>95</td></tr>\n    </tbody>\n  </table>\n</figure>\n<figure class=\"fx-chart\" data-fx-chart data-type=\"combo\" data-unit=\"mln söm\" data-unit2=\"%\">\n  <figcaption><span class=\"fx-chart__title\">Tuşum ösdi, marja barqaror</span><span class=\"fx-chart__sub\">2026 · CRM</span></figcaption>\n  <table class=\"fx-chart__data\">\n    <thead><tr><th>Oy</th><th>Tuşum</th><th>Marja</th></tr></thead>\n    <tbody>\n      <tr><th>May</th><td>62</td><td>21</td></tr>\n      <tr><th>Iyun</th><td>71</td><td>22</td></tr>\n      <tr><th>Iyul</th><td>58</td><td>19</td></tr>\n      <tr><th>Avg</th><td>80</td><td>23</td></tr>\n      <tr><th>Sen</th><td>94</td><td>24</td></tr>\n      <tr><th>Okt</th><td>111</td><td>23</td></tr>\n    </tbody>\n  </table>\n</figure>\n<figure class=\"fx-chart\" data-fx-chart data-type=\"treemap\" data-unit=\"mln söm\">\n  <figcaption><span class=\"fx-chart__title\">Tuşum tarkibi: mebel — yarmidan köpi</span><span class=\"fx-chart__sub\">toifalar · oktyabr</span></figcaption>\n  <table class=\"fx-chart__data\">\n    <thead><tr><th>Toifa</th><th>Tuşum</th></tr></thead>\n    <tbody>\n      <tr><th>Mebel</th><td data-role=\"brand\">184</td></tr>\n      <tr><th>Maişiy texnika</th><td>96</td></tr>\n      <tr><th>Yoritgiçlar</th><td>41</td></tr>\n      <tr><th>Gilam</th><td>38</td></tr>\n      <tr><th>Oşxona</th><td>27</td></tr>\n      <tr><th>Tekstil</th><td>19</td></tr>\n      <tr><th>Bolalar</th><td>12</td></tr>\n      <tr><th>Boğ</th><td>8</td></tr>\n      <tr><th>Sovğalar</th><td>6</td></tr>\n      <tr><th>Boşqa mayda</th><td>4</td></tr>\n    </tbody>\n  </table>\n</figure>\n<figure class=\"fx-chart\" data-fx-chart data-type=\"waterfall\" data-unit=\"mln söm\">\n  <figcaption><span class=\"fx-chart__title\">Sof foyda: tuşumdan qolgani</span><span class=\"fx-chart__sub\">oktyabr · mln söm</span></figcaption>\n  <table class=\"fx-chart__data\">\n    <thead><tr><th>Modda</th><th>Summa</th></tr></thead>\n    <tbody>\n      <tr><th>Tuşum</th><td>420</td></tr>\n      <tr><th>Tannarx</th><td>-238</td></tr>\n      <tr><th>Iş haqi</th><td>-64</td></tr>\n      <tr><th>Ijara</th><td>-22</td></tr>\n      <tr><th>Reklama</th><td>-18</td></tr>\n      <tr><th>Boşqa daromad</th><td>9</td></tr>\n      <tr data-total><th>Sof foyda</th><td></td></tr>\n    </tbody>\n  </table>\n</figure>\n<figure class=\"fx-chart\" data-fx-chart data-type=\"sankey\" data-unit=\"ta\">\n  <figcaption><span class=\"fx-chart__title\">Arizalar qayerdan kelib, qanday tugadi</span><span class=\"fx-chart__sub\">oktyabr · 600 ariza</span></figcaption>\n  <table class=\"fx-chart__data\">\n    <thead><tr><th>Manba</th><th>Natija</th><th>Soni</th></tr></thead>\n    <tbody>\n      <tr><th>Sayt</th><td>Aloqa</td><td>180</td></tr>\n      <tr><th>Telegram</th><td>Aloqa</td><td>150</td></tr>\n      <tr><th>Qönğiroq</th><td>Aloqa</td><td>90</td></tr>\n      <tr><th>Sayt</th><td>Rad etildi</td><td>60</td></tr>\n      <tr><th>Telegram</th><td>Rad etildi</td><td>40</td></tr>\n      <tr><th>Qönğiroq</th><td>Rad etildi</td><td>20</td></tr>\n      <tr><th>Instagram</th><td>Aloqa</td><td>40</td></tr>\n      <tr><th>Instagram</th><td>Rad etildi</td><td>20</td></tr>\n      <tr><th>Aloqa</th><td>Yutildi</td><td data-role=\"brand\">150</td></tr>\n      <tr><th>Aloqa</th><td>Yutqazildi</td><td>310</td></tr>\n    </tbody>\n  </table>\n</figure>\n<figure class=\"fx-chart\" data-fx-chart data-type=\"bullet\" data-unit=\"mln söm\">\n  <figcaption><span class=\"fx-chart__title\">Filiallar: oylik reja</span><span class=\"fx-chart__sub\">fakt / reja · zonalar: yomon · örta · yaxşi</span></figcaption>\n  <table class=\"fx-chart__data\">\n    <thead><tr><th>Filial</th><th>Fakt</th><th>Reja</th><th>Yomon</th><th>Örta</th><th>Yaxşi</th></tr></thead>\n    <tbody>\n      <tr><th>Toşkent</th><td>312</td><td>300</td><td>200</td><td>280</td><td>360</td></tr>\n      <tr><th>Samarqand</th><td>148</td><td>180</td><td>120</td><td>160</td><td>220</td></tr>\n      <tr><th>Farğona</th><td>96</td><td>140</td><td>90</td><td>120</td><td>170</td></tr>\n      <tr><th>Buxoro</th><td>71</td><td>80</td><td>50</td><td>70</td><td>100</td></tr>\n    </tbody>\n  </table>\n</figure>\n<figure class=\"fx-chart\" data-fx-chart data-type=\"line\" data-brush=\"12\" data-unit=\"ta\">\n  <figcaption><span class=\"fx-chart__title\">Kunlik arizalar: duşanba çöqqisi</span><span class=\"fx-chart__sub\">oxirgi 30 kun · pastdagi oraliqni suring</span></figcaption>\n  <table class=\"fx-chart__data\">\n    <thead><tr><th>Kun</th><th>Arizalar</th></tr></thead>\n    <tbody>\n      <tr><th>19.09</th><td>40</td></tr>\n      <tr><th>20.09</th><td>31</td></tr>\n      <tr><th>21.09</th><td>78</td></tr>\n      <tr><th>22.09</th><td>61</td></tr>\n      <tr><th>23.09</th><td>66</td></tr>\n      <tr><th>24.09</th><td>67</td></tr>\n      <tr><th>25.09</th><td>55</td></tr>\n      <tr><th>26.09</th><td>52</td></tr>\n      <tr><th>27.09</th><td>27</td></tr>\n      <tr><th>28.09</th><td>50</td></tr>\n      <tr><th>29.09</th><td>38</td></tr>\n      <tr><th>30.09</th><td>33</td></tr>\n      <tr><th>1.10</th><td>42</td></tr>\n      <tr><th>2.10</th><td>53</td></tr>\n      <tr><th>3.10</th><td>55</td></tr>\n      <tr><th>4.10</th><td>46</td></tr>\n      <tr><th>5.10</th><td>92</td></tr>\n      <tr><th>6.10</th><td>75</td></tr>\n      <tr><th>7.10</th><td>79</td></tr>\n      <tr><th>8.10</th><td>80</td></tr>\n      <tr><th>9.10</th><td>67</td></tr>\n      <tr><th>10.10</th><td>64</td></tr>\n      <tr><th>11.10</th><td>28</td></tr>\n      <tr><th>12.10</th><td>63</td></tr>\n      <tr><th>13.10</th><td>52</td></tr>\n      <tr><th>14.10</th><td>47</td></tr>\n      <tr><th>15.10</th><td>56</td></tr>\n      <tr><th>16.10</th><td>68</td></tr>\n      <tr><th>17.10</th><td>70</td></tr>\n      <tr><th>18.10</th><td>60</td></tr>\n    </tbody>\n  </table>\n</figure>",
+    "dont": [
+      "SVG qölda çizilmaydi va HEX bermang — jadval va rol kaliti (data-roles, data-role) bering.",
+      "Ikki y öqi, halqa (foiz uçun), spidometr işlatmang — çiziqli ölçagiç yoki ikki panel.",
+      "Donutda 4 dan köp bölak, bitta dashboard'da 3 dan köp grafik turi bölmasin.",
+      "Aksentni ingiçka belgida (çiziq, nuqta, matn) işlatmang — faqat yaxlit ustun, bölak, maydon.",
+      "Ustma-ust maydonda 3 dan köp seriya bermang; voronkada bitta seriya, eng katta yöqotişdan boşqa urğu qöymang.",
+      "Punktirni faqat maqsad, çegara va prognoz uçun işlating; izoh (data-note) grafikda bitta.",
+      "Ikki öqli grafik örniga combo: bitta panelda ikki Y öqi yöq — çiziq va ustun alohida panelda, umumiy X.",
+      "Radarni dashboard'da asosiy grafik qilmang — u profil taqqoslaş uçun (≤ 3 seriya, ≥ 3 mezon).",
+      "Treemap'da 8 tadan köp katak bermang — qolgani «Boşqa»ga yiğiladi; sankey faqat hisobot sahifasida.",
+      "Şarşarada kamayişni faqat rang bilan bildirmang — yorliqdagi − belgisi qoladi; qizil (risk) faqat bitta muhim moddaga."
+    ],
+    "a11y": "Jadval doim ekran öquvçida (fx-sr-only), «Jadval» tugmasi uni körsatadi; SVG role=img va qisqa xulosa; ← → Home End bilan nuqtalar böylab, tooltip role=status. Scatter, treemap va sankey'da ← → nuqta/katak/oqim böylab yuradi; brush tutqiçlari — role=\"slider\" (aria-valuetext — sana yoki toifa nomi).",
+    "qisqa": "Ma'lumotdagi farq, uluş va vaqt böyiça özgarişlarni grafikda körsatadi.",
+    "category": "data",
+    "layer": "pattern",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Vaqt böyiça özgariş, toifalar taqqoslaş, uluş yoki maqsadga yaqinlikni körsatiş.",
+      "Ikki ölçov boğliqligi (scatter), özgarişlar yiğindisi (waterfall), oqim taqsimoti (sankey), plan va fakt (bullet), uzun qatorda oraliq tanlaş (data-brush)."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Aniq qiymatlarni soliştiriş va qidiriş",
+        "use": "table"
+      },
+      {
+        "text": "Bitta raqam va özgariş",
+        "use": "stat"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-chart",
+        "required": true
+      },
+      {
+        "part": "title",
+        "selector": ".fx-chart__title"
+      },
+      {
+        "part": "sub",
+        "selector": ".fx-chart__sub"
+      },
+      {
+        "part": "data",
+        "selector": ".fx-chart__data",
+        "required": true
+      },
+      {
+        "part": "plot",
+        "selector": ".fx-chart__plot"
+      },
+      {
+        "part": "legend",
+        "selector": ".fx-chart__legend"
+      },
+      {
+        "part": "tooltip",
+        "selector": ".fx-chart__tip"
+      },
+      {
+        "part": "toggle",
+        "selector": ".fx-chart__toggle"
+      },
+      {
+        "part": "band",
+        "selector": ".fx-chart__band"
+      },
+      {
+        "part": "ref",
+        "selector": ".fx-chart__ref"
+      },
+      {
+        "part": "ref-label",
+        "selector": ".fx-chart__ref-label"
+      },
+      {
+        "part": "note",
+        "selector": ".fx-chart__note"
+      },
+      {
+        "part": "lead",
+        "selector": ".fx-chart__lead"
+      },
+      {
+        "part": "funnel-conversion",
+        "selector": ".fx-chart__conv"
+      },
+      {
+        "part": "legend-button",
+        "selector": ".fx-chart__legend-btn"
+      },
+      {
+        "part": "axis-title",
+        "selector": ".fx-chart__axis-title"
+      },
+      {
+        "part": "radar-spoke",
+        "selector": ".fx-chart__spoke"
+      },
+      {
+        "part": "scatter-point",
+        "selector": ".fx-chart__pt"
+      },
+      {
+        "part": "point-label",
+        "selector": ".fx-chart__pt-label"
+      },
+      {
+        "part": "tile",
+        "selector": ".fx-chart__tile"
+      },
+      {
+        "part": "tile-label",
+        "selector": ".fx-chart__tile-label"
+      },
+      {
+        "part": "waterfall-connector",
+        "selector": ".fx-chart__conn"
+      },
+      {
+        "part": "waterfall-value",
+        "selector": ".fx-chart__wval"
+      },
+      {
+        "part": "sankey-link",
+        "selector": ".fx-chart__link"
+      },
+      {
+        "part": "sankey-node",
+        "selector": ".fx-chart__node"
+      },
+      {
+        "part": "node-label",
+        "selector": ".fx-chart__node-label"
+      },
+      {
+        "part": "bullet-zone",
+        "selector": ".fx-chart__zone"
+      },
+      {
+        "part": "bullet-target",
+        "selector": ".fx-chart__target"
+      },
+      {
+        "part": "brush",
+        "selector": ".fx-chart__brush"
+      },
+      {
+        "part": "brush-mini",
+        "selector": ".fx-chart__brush-mini"
+      },
+      {
+        "part": "brush-window",
+        "selector": ".fx-chart__brush-win"
+      },
+      {
+        "part": "brush-handle",
+        "selector": ".fx-chart__brush-handle"
+      }
+    ],
+    "options": {
+      "type": {
+        "attr": "data-type",
+        "default": "bar",
+        "values": [
+          {
+            "value": "bar"
+          },
+          {
+            "value": "hbar"
+          },
+          {
+            "value": "line"
+          },
+          {
+            "value": "spark"
+          },
+          {
+            "value": "donut"
+          },
+          {
+            "value": "share"
+          },
+          {
+            "value": "gauge"
+          },
+          {
+            "value": "heatmap"
+          },
+          {
+            "value": "area",
+            "note": "Köp seriyali maydon; data-stacked — ustma-ust, \"percent\" — 100 %"
+          },
+          {
+            "value": "funnel",
+            "note": "Voronka: 1 seriya, bosqiçlar kamayib boradi"
+          },
+          {
+            "value": "radar",
+            "note": "Köp mezonli profil; ≤ 3 seriya, data-max"
+          },
+          {
+            "value": "scatter",
+            "note": "Nuqtali/pufakli: X, Y, [hajm] ustunlari"
+          },
+          {
+            "value": "combo",
+            "note": "Ikki panel, umumiy X: çiziq (data-unit2) + ustun"
+          },
+          {
+            "value": "treemap",
+            "note": "Ierarxik uluş, ≤ data-max (8) katak + «Boşqa»"
+          },
+          {
+            "value": "waterfall",
+            "note": "Şarşara: özgarişlar va <tr data-total> jami"
+          },
+          {
+            "value": "sankey",
+            "note": "Oqim: manba → maqsad → qiymat"
+          },
+          {
+            "value": "bullet",
+            "note": "Fakt, reja tayoqçasi, zonalar"
+          }
+        ]
+      },
+      "stacked": {
+        "attr": "data-stacked",
+        "default": null,
+        "values": [
+          {
+            "value": "true",
+            "selector": ".fx-chart__band[data-stacked]",
+            "note": "bar va area: ustma-ust"
+          },
+          {
+            "value": "percent",
+            "selector": ".fx-chart__band[data-stacked]",
+            "note": "area/bar: har davr 100 %"
+          }
+        ]
+      },
+      "legend": {
+        "attr": "data-legend",
+        "default": null,
+        "values": [
+          {
+            "value": "interactive",
+            "selector": ".fx-chart__legend-btn",
+            "note": "Legenda bandi — tugma (aria-pressed), seriyani yaşiradi"
+          }
+        ]
+      },
+      "ref": {
+        "attr": "data-ref",
+        "default": null,
+        "values": [
+          {
+            "value": "qiymat:yorliq; …",
+            "selector": ".fx-chart__ref",
+            "note": "punktir maqsad/çegara çiziği, yorliği öng çetda"
+          }
+        ]
+      },
+      "hidden": {
+        "attr": "data-hidden",
+        "default": null,
+        "values": [
+          {
+            "value": "seriya nomlari, vergul bilan",
+            "selector": ".fx-chart__legend li[data-off]",
+            "note": "taşqaridan boşqariş (fx-legend, fx-stat)"
+          }
+        ]
+      },
+      "brush": {
+        "attr": "data-brush",
+        "default": null,
+        "values": [
+          {
+            "value": "N",
+            "selector": ".fx-chart__brush",
+            "note": "line/area/bar: mini-grafik va oraliq; raqam — boşida oxirgi N nuqta"
+          }
+        ]
+      },
+      "unit2": {
+        "attr": "data-unit2",
+        "default": null,
+        "values": [
+          {
+            "value": "%",
+            "selector": ".fx-chart__axis-title",
+            "note": "combo: yuqori panel (çiziq) birligi"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "hover",
+        "trigger": "interaction",
+        "selector": "[data-active]"
+      },
+      {
+        "name": "busy",
+        "trigger": "attribute",
+        "selector": "[aria-busy=\"true\"]"
+      },
+      {
+        "name": "series-off",
+        "trigger": "attribute",
+        "selector": ".fx-chart__legend li[data-off]"
+      }
+    ],
+    "accessibility": {
+      "apg": "table",
+      "role": "img",
+      "keyboard": [
+        {
+          "keys": "← →, Home, End",
+          "action": "Nuqtalar böylab yuradi, tooltip çiqadi"
+        },
+        {
+          "keys": "Esc",
+          "action": "Tooltip yopiladi"
+        },
+        {
+          "keys": "Tab, Enter/Boʻsh joy (legenda)",
+          "action": "Interaktiv legendada seriya yaşiriladi yoki qaytadi (aria-pressed)"
+        },
+        {
+          "keys": "← → (tutqichda), PageUp/PageDown, Home/End",
+          "action": "Brush: oraliq boşi yoki oxirini suradi (role=slider)"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-muted",
+      "--fx-bg-pressed",
+      "--fx-bg-subtle",
+      "--fx-bg-surface",
+      "--fx-border-color-default",
+      "--fx-border-color-focus",
+      "--fx-border-color-strong",
+      "--fx-border-color-surface",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-duration-pulse",
+      "--fx-ease-emphasized",
+      "--fx-ease-standard",
+      "--fx-font-adjust-display",
+      "--fx-font-family-display",
+      "--fx-font-family-sans",
+      "--fx-font-size-display-sm",
+      "--fx-font-size-lg",
+      "--fx-font-size-md",
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-font-weight-medium",
+      "--fx-font-weight-regular",
+      "--fx-font-weight-semibold",
+      "--fx-knob-motion",
+      "--fx-motion-fast",
+      "--fx-motion-slow",
+      "--fx-radius-badge",
+      "--fx-radius-control",
+      "--fx-shadow-md",
+      "--fx-size-icon-lg",
+      "--fx-size-min-target",
+      "--fx-space-1",
+      "--fx-space-10",
+      "--fx-space-12",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-space-8",
+      "--fx-text-error",
+      "--fx-text-on-brand",
+      "--fx-text-primary",
+      "--fx-text-secondary",
+      "--fx-text-tertiary",
+      "--fx-viz-accent",
+      "--fx-viz-brand",
+      "--fx-viz-context",
+      "--fx-viz-grid",
+      "--fx-viz-ink",
+      "--fx-viz-risk",
+      "--fx-viz-track"
+    ],
+    "since": "0.20.0",
+    "updated": "0.206.0",
+    "changes": [
+      {
+        "version": "0.206.0",
+        "date": "2026-11-22",
+        "items": [
+          {
+            "type": "fixed",
+            "text": "Grafikda pastki yorliq katakka siğmasa «…» bilan qisqaradi, töliq nomi ustiga borganda körinadi — yorliqlar ustma-ust tuşmaydi."
+          }
+        ]
+      },
+      {
+        "version": "0.29.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Grafik: radar, nuqtali/pufakli (scatter), kombinatsiya (ikki panel, umumiy X), treemap, şarşara (waterfall), sankey va bullet turlari; data-brush — mini-grafik va ikki tutqiçli oraliq tanlagiç (role=slider)."
+          }
+        ]
+      },
+      {
+        "version": "0.28.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Voronka, köp seriyali va ustma-ust maydon (100 % ham), maqsad çiziği va izoh, interaktiv legenda, data-hidden"
+          }
+        ]
+      },
+      {
+        "version": "0.20.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Grafik oilasi: ustun (guruh, ustma-ust), gorizontal ustun, çiziq va maydon, mini-çiziq, donut, uluş çiziği, çiziqli ölçagiç, issiqlik xaritasi — ma'lumot jadvaldan, tooltip, klaviatura, «Jadval» körinişi"
+          }
+        ]
+      }
+    ]
+  }
+}

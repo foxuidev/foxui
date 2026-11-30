@@ -1,0 +1,149 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "install",
+  "type": "registry:style",
+  "title": "Ilovani örnating",
+  "description": "PWA örnatiş kartasi: Android, Chrome va Edge'da brauzer «beforeinstallprompt» bersa — bitta «Örnatiş» tugmasi; iOS'da — «Ulaşiş → Bosh ekranga qöşiş» qadamlari ikon bilan. Örnatilgan (standalone) ilovada, prompt bermaydigan brauzerda va yopilgandan keyin (data-again kun, standart 30) körinmaydi. Saytda manifest va 192/512 ikonlar bölişi şart. Xulq atributlari: data-again=\"30\" — yopilgandan keyin necha kun körinmaydi; data-platform=\"android|ios\" — namuna va sinov uçun platformani majburlaş.",
+  "files": [
+    {
+      "path": "foxui/install.css",
+      "type": "registry:file",
+      "target": "foxui/install.css",
+      "content": "@layer fx.components {\n  \n  .fx-install { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--fx-space-3) var(--fx-space-4); align-items: start; padding: var(--fx-space-4); padding-inline-end: calc(var(--fx-control-h-sm) + var(--fx-space-3)); border: var(--fx-border-width-default) solid var(--fx-border-color-surface); border-radius: var(--fx-radius-surface); background: var(--fx-bg-surface); }\n  .fx-install[hidden] { display: none; }\n  .fx-install__icon { inline-size: var(--fx-control-h-lg); block-size: var(--fx-control-h-lg); border-radius: calc(var(--fx-control-h-lg) * 0.22); object-fit: cover; background: var(--fx-bg-muted); }\n  \n  span.fx-install__icon { display: grid; place-items: center; background: var(--fx-bg-brand-subtle); color: var(--fx-text-brand); }\n  span.fx-install__icon svg { inline-size: var(--fx-size-icon-lg); block-size: var(--fx-size-icon-lg); }\n  .fx-install__body { display: grid; gap: var(--fx-space-1); min-inline-size: 0; }\n  .fx-install__title { margin: 0; font-size: var(--fx-font-size-md); font-weight: var(--fx-font-weight-semibold); line-height: var(--fx-line-height-snug); }\n  .fx-install__text { margin: 0; color: var(--fx-text-secondary); font-size: var(--fx-font-size-sm); line-height: var(--fx-line-height-normal); }\n  .fx-install__actions { grid-column: 2; display: flex; flex-wrap: wrap; gap: var(--fx-space-2); }\n  .fx-install__actions:not(:has(> :not([hidden]))) { display: none; }\n  .fx-install__steps { display: grid; gap: var(--fx-space-2); margin: 0; padding: 0; list-style: none; counter-reset: fx-install; font-size: var(--fx-font-size-sm); }\n  .fx-install__steps li { display: flex; align-items: center; gap: var(--fx-space-2); counter-increment: fx-install; }\n  .fx-install__steps li::before { content: counter(fx-install); display: inline-grid; place-items: center; flex: none; inline-size: var(--fx-space-5); block-size: var(--fx-space-5); border-radius: var(--fx-radius-circle); background: var(--fx-bg-muted); color: var(--fx-text-secondary); font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-semibold); }\n  .fx-install__steps svg { flex: none; inline-size: var(--fx-size-icon-md); block-size: var(--fx-size-icon-md); color: var(--fx-fg-info); }\n  .fx-install__steps b { font-weight: var(--fx-font-weight-semibold); }\n  .fx-install__close { position: absolute; inset-block-start: var(--fx-space-2); inset-inline-end: var(--fx-space-2); }\n  @media (max-width: 599.98px) {\n    .fx-install__actions { grid-column: 1 / -1; }\n    .fx-install__actions > .fx-btn { flex: 1 1 auto; }\n  }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<section class=\"fx-install\" data-fx-install=\"ix-a\" data-platform=\"android\" hidden aria-labelledby=\"ix-a-t\" style=\"max-inline-size:28rem\">\n  <span class=\"fx-install__icon\" aria-hidden=\"true\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-device-mobile\"/></svg></span>\n  <div class=\"fx-install__body\"><h2 class=\"fx-install__title\" id=\"ix-a-t\">Ilovani örnating</h2><p class=\"fx-install__text\">Bosh ekranda belgisi bilan — bir bosişda oçiladi, internet sekin bölsa ham tez işlaydi.</p></div>\n  <div class=\"fx-install__actions\">\n    <button class=\"fx-btn\" type=\"button\" data-variant=\"primary\" data-size=\"sm\" data-install-prompt hidden><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-download-simple\"/></svg>Örnatiş</button>\n    <ol class=\"fx-install__steps\" data-install-ios hidden><li>Pastdagi <svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-export\"/></svg> <b>Ulaşiş</b> tugmasini bosing</li><li><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-plus-square\"/></svg> <b>Bosh ekranga qöşiş</b> ni tanlang</li><li>Öng tepadagi <b>Qöşiş</b> ni bosing</li></ol>\n  </div>\n  <button class=\"fx-close fx-install__close\" type=\"button\" data-install-close aria-label=\"Yopiş\"></button>\n</section>\n<section class=\"fx-install\" data-fx-install=\"ix-i\" data-platform=\"ios\" hidden aria-labelledby=\"ix-i-t\" style=\"max-inline-size:28rem\">\n  <span class=\"fx-install__icon\" aria-hidden=\"true\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-device-mobile\"/></svg></span>\n  <div class=\"fx-install__body\"><h2 class=\"fx-install__title\" id=\"ix-i-t\">Ilovani örnating</h2><p class=\"fx-install__text\">Bosh ekranda belgisi bilan — bir bosişda oçiladi, internet sekin bölsa ham tez işlaydi.</p></div>\n  <div class=\"fx-install__actions\">\n    <button class=\"fx-btn\" type=\"button\" data-variant=\"primary\" data-size=\"sm\" data-install-prompt hidden><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-download-simple\"/></svg>Örnatiş</button>\n    <ol class=\"fx-install__steps\" data-install-ios hidden><li>Pastdagi <svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-export\"/></svg> <b>Ulaşiş</b> tugmasini bosing</li><li><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-plus-square\"/></svg> <b>Bosh ekranga qöşiş</b> ni tanlang</li><li>Öng tepadagi <b>Qöşiş</b> ni bosing</li></ol>\n  </div>\n  <button class=\"fx-close fx-install__close\" type=\"button\" data-install-close aria-label=\"Yopiş\"></button>\n</section>",
+    "dont": [
+      "Kartani sahifa oçilişi bilan modal qilib çiqarmang — foydalanuvçi avval saytni körsin; karta sahifa içida yoki pastki qismda tursin.",
+      "iOS'da «Örnatiş» tugmasini körsatmang — Safari bunday tugmani bermaydi, faqat qadamlar işlaydi.",
+      "Yopilgan kartani har tashrifda qayta çiqarmang — data-again (kun) dan keyingina."
+    ],
+    "a11y": "Karta — <section aria-labelledby> sarlavha bilan. Qadamlar — tartibli röyxat, ikonlar aria-hidden, matnda tugma nomi yozilgan. Yopiş — fx-close, aria-label «Yopiş». Örnatiş tugmasi brauzer oynasi oçilganda disabled.",
+    "qisqa": "Saytni ilova sifatida örnatişni taklif qiladi yoki uni boş ekranga qöşiş yölini körsatadi.",
+    "category": "feedback",
+    "layer": "molecule",
+    "implementation": "css+js",
+    "whenToUse": [
+      "PWA ilova (manifest, ikonlar bor) — foydalanuvçini bosh ekranga örnatişga taklif qiliş.",
+      "Kabinet yoki ilova bosh sahifasida, Sozlamalarda «Ilova» bölimida."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Umumiy e'lon yoki ogohlantiriş",
+        "use": "banner"
+      },
+      {
+        "text": "Ilova oçilişidagi logo animatsiyasi",
+        "use": "splash"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-install",
+        "required": true
+      },
+      {
+        "part": "icon",
+        "selector": ".fx-install__icon"
+      },
+      {
+        "part": "body",
+        "selector": ".fx-install__body",
+        "required": true
+      },
+      {
+        "part": "title",
+        "selector": ".fx-install__title",
+        "required": true
+      },
+      {
+        "part": "text",
+        "selector": ".fx-install__text"
+      },
+      {
+        "part": "actions",
+        "selector": ".fx-install__actions",
+        "required": true
+      },
+      {
+        "part": "steps",
+        "selector": ".fx-install__steps"
+      },
+      {
+        "part": "close",
+        "selector": ".fx-install__close"
+      }
+    ],
+    "options": {},
+    "states": [
+      {
+        "name": "prompt",
+        "trigger": "attribute",
+        "selector": ".fx-install[data-tur=\"prompt\"]"
+      },
+      {
+        "name": "ios",
+        "trigger": "attribute",
+        "selector": ".fx-install[data-tur=\"ios\"]"
+      }
+    ],
+    "accessibility": {
+      "role": "region",
+      "keyboard": [
+        {
+          "keys": "Enter / Space (Örnatiş)",
+          "action": "Brauzerning örnatiş oynasini oçadi"
+        },
+        {
+          "keys": "Enter / Space (×)",
+          "action": "Kartani yopadi va eslab qoladi"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-brand-subtle",
+      "--fx-bg-muted",
+      "--fx-bg-surface",
+      "--fx-border-color-surface",
+      "--fx-border-width-default",
+      "--fx-control-h-lg",
+      "--fx-control-h-sm",
+      "--fx-fg-info",
+      "--fx-font-size-md",
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-font-weight-semibold",
+      "--fx-line-height-normal",
+      "--fx-line-height-snug",
+      "--fx-radius-circle",
+      "--fx-radius-surface",
+      "--fx-size-icon-lg",
+      "--fx-size-icon-md",
+      "--fx-space-1",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-space-5",
+      "--fx-text-brand",
+      "--fx-text-secondary"
+    ],
+    "since": "0.109.0",
+    "updated": "0.109.0",
+    "changes": [
+      {
+        "version": "0.109.0",
+        "date": "2026-10-30",
+        "items": [
+          {
+            "type": "new",
+            "text": "«Ilovani örnating» kartasi fx-install (PWA): Android, Chrome va Edge'da — bitta «Örnatiş» tugmasi (brauzerning örnatiş oynasi), iOS'da — «Ulaşiş → Bosh ekranga qöşiş» qadamlari ikon bilan. Örnatilgan ilovada, örnatiş taklif qilinmaydigan brauzerda va yopilgandan keyin (30 kun) körinmaydi (Olim, Ustoz)."
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+@layer fx.components {
+  
+  .fx-faq { display: grid; gap: var(--fx-space-10); }
+  .fx-faq__head { display: grid; justify-items: center; gap: var(--fx-space-3); max-inline-size: calc(var(--fx-dialog-width) * 1.4); margin-inline: auto; text-align: center; }
+  .fx-faq__title { margin: 0; font-family: var(--fx-font-family-display); font-size-adjust: var(--fx-font-adjust-display); font-size: var(--fx-font-size-display-sm); font-weight: var(--fx-font-weight-semibold); line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; }
+  .fx-faq__text { margin: 0; color: var(--fx-text-secondary); font-size: var(--fx-font-size-md); text-wrap: pretty; }
+  .fx-faq__list { inline-size: 100%; max-inline-size: calc(var(--fx-dialog-width) * 1.7); margin-inline: auto; }
+  .fx-faq__more {
+    box-sizing: border-box;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--fx-space-4);
+    inline-size: 100%;
+    max-inline-size: calc(var(--fx-dialog-width) * 1.7);
+    margin-inline: auto;
+    padding: var(--fx-space-5) var(--fx-space-6);
+    border-radius: var(--fx-radius-surface);
+    background: var(--fx-bg-subtle);
+  }
+  .fx-faq__more-text { display: grid; gap: calc(var(--fx-space-1) / 2); margin: 0; font-size: var(--fx-font-size-sm); }
+  .fx-faq__more-text > strong { font-size: var(--fx-font-size-md); font-weight: var(--fx-font-weight-semibold); }
+  .fx-faq__more-text > span { color: var(--fx-text-secondary); }
+  
+  .fx-faq[data-layout="split"] { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: start; gap: var(--fx-space-6) var(--fx-space-12); }
+  .fx-faq[data-layout="split"] .fx-faq__head { position: sticky; inset-block-start: calc(var(--fx-size-topbar) + var(--fx-space-6)); justify-items: start; margin: 0; text-align: start; }
+  .fx-faq[data-layout="split"] :is(.fx-faq__list, .fx-faq__more) { max-inline-size: none; margin: 0; }
+  .fx-faq[data-layout="split"] .fx-faq__more { grid-column: 2; }
+  @media (max-width: 839.98px) {
+    .fx-faq[data-layout="split"] { grid-template-columns: minmax(0, 1fr); }
+    .fx-faq[data-layout="split"] .fx-faq__head { position: static; }
+    .fx-faq[data-layout="split"] .fx-faq__more { grid-column: auto; }
+  }
+}

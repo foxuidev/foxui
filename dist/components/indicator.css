@@ -1,0 +1,14 @@
+@layer fx.components {
+  
+  .fx-indicator { position: relative; display: inline-flex; justify-self: start; vertical-align: middle; }
+  .fx-indicator__dot { position: absolute; inset-block-start: 0; inset-inline-end: 0; inline-size: var(--fx-size-status-dot); block-size: var(--fx-size-status-dot); box-sizing: border-box; border-radius: var(--fx-radius-circle); border: var(--fx-border-width-focus) solid var(--fx-bg-surface); background: var(--fx-bg-error-solid); translate: 25% -25%; }
+  .fx-indicator[data-placement="top-start"] > :is(.fx-count, .fx-indicator__dot) { inset-inline-start: 0; inset-inline-end: auto; translate: -25% -25%; }
+  .fx-indicator[data-placement="bottom-end"] > :is(.fx-count, .fx-indicator__dot) { inset-block-start: auto; inset-block-end: 0; translate: 25% 25%; }
+  .fx-indicator[data-placement="bottom-start"] > :is(.fx-count, .fx-indicator__dot) { inset-block-start: auto; inset-block-end: 0; inset-inline-start: 0; inset-inline-end: auto; translate: -25% 25%; }
+  .fx-indicator[data-tone="success"] > :is(.fx-count, .fx-indicator__dot) { background: var(--fx-fg-success); }
+  .fx-indicator[data-tone="brand"] > :is(.fx-count, .fx-indicator__dot) { background: var(--fx-bg-brand-solid); }
+  
+  .fx-indicator[data-processing] > .fx-indicator__dot::after { content: ""; position: absolute; inset: calc(var(--fx-border-width-focus) * -1); border-radius: inherit; background: inherit; animation: fx-indicator-ping var(--fx-duration-pulse) var(--fx-ease-standard) infinite; }
+  @keyframes fx-indicator-ping { from { opacity: 0.6; scale: 1; } to { opacity: 0; scale: 2.4; } }
+  @media (prefers-reduced-motion: reduce) { .fx-indicator[data-processing] > .fx-indicator__dot::after { animation: none; } }
+}

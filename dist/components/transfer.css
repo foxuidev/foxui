@@ -1,0 +1,24 @@
+@layer fx.components {
+  
+  .fx-transfer { display: grid; grid-template-columns: 1fr auto 1fr; align-items: stretch; gap: var(--fx-space-3); }
+  .fx-transfer__pane { display: grid; grid-template-rows: auto auto 1fr; gap: var(--fx-space-2); min-inline-size: 0; padding: var(--fx-space-3); border: var(--fx-border-width-default) solid var(--fx-border-color-surface); border-radius: var(--fx-radius-surface); background: var(--fx-bg-surface); }
+  .fx-transfer__head { display: flex; align-items: center; justify-content: space-between; gap: var(--fx-space-2); font-size: var(--fx-font-size-sm); font-weight: var(--fx-font-weight-medium); }
+  .fx-transfer__count { color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-regular); }
+  .fx-transfer__list { display: grid; align-content: start; gap: calc(var(--fx-space-1) / 2); margin: 0; padding: 0; list-style: none; block-size: calc(var(--fx-control-h-lg) * 4); overflow: auto; }
+  .fx-transfer__list > li[hidden] { display: none; }
+  .fx-transfer__item { display: flex; align-items: center; padding-inline: var(--fx-space-2); border-radius: var(--fx-radius-nav); }
+  .fx-transfer__item:hover { background: var(--fx-bg-muted); }
+  .fx-transfer__item:active { background: var(--fx-bg-pressed); }
+  .fx-transfer__item:has(input:checked) { background: var(--fx-bg-brand-subtle); }
+  .fx-transfer__item .fx-check { inline-size: 100%; }
+  .fx-transfer__empty { padding: var(--fx-space-6) var(--fx-space-3); color: var(--fx-text-tertiary); font-size: var(--fx-font-size-sm); text-align: center; }
+  .fx-transfer__empty[hidden] { display: none; }
+  .fx-transfer__actions { display: flex; flex-direction: column; justify-content: center; gap: var(--fx-space-2); }
+  .fx-transfer__actions .fx-btn { font-size: var(--fx-font-size-md); }
+  .fx-transfer__actions .fx-btn:disabled { opacity: 0.4; }
+  @media (max-width: 599.98px) {
+    .fx-transfer { grid-template-columns: 1fr; }
+    .fx-transfer__actions { flex-direction: row; justify-content: center; }
+    .fx-transfer__actions .fx-btn { rotate: 90deg; }
+  }
+}

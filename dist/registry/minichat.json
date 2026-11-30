@@ -1,0 +1,252 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "minichat",
+  "type": "registry:style",
+  "title": "Pastga qadalgan yoziş oynalari",
+  "description": "Ekranning pastki öng burçagiga qadalgan kiçik oynalar (4.201): iş sahifasidan çiqmasdan bir neçta çat suhbati yoki yangi xat yonma-yon oçiq turadi. Har oyna: sarlavha tugmasi (avatar, nom, holat, yiğilganda öqilmaganlar soni) — bosilsa yiğiladi/oçiladi; «Kattalaştiriş» (aria-pressed) va «Yopiş»; tana — xabarlar (.fx-minichat__log) yoki xat maydonlari (.fx-minichat__fields) va pastda yoziş qatori. data-state: open, minimized (faqat sarlavha), expanded. Oçiq oynalar data-max dan oşsa eng eskisi özi yiğiladi. Xulq (data-fx-minichat): Esc oynani yiğadi va fokusni sarlavhaga qaytaradi; yopilganda fokus qöşni oynaga ötadi; hodisalar fx-minichat-toggle, fx-minichat-close (bekor qilinadigan — «Qoralama saqlansinmi?» uçun); root.fxMinichat.add(oyna). data-tone=\"brand\" — sarlavha brend rangida. data-size=\"block\" — hujjat namunasi (fixed emas). Telefonda oçiq oyna töliq kenglikda, yiğilganlar ostida qator böladi.",
+  "files": [
+    {
+      "path": "foxui/minichat.css",
+      "type": "registry:file",
+      "target": "foxui/minichat.css",
+      "content": "@layer fx.components {\n  \n  .fx-minichat {\n    position: fixed;\n    inset-block-end: 0;\n    inset-inline-end: var(--fx-space-6);\n    z-index: var(--fx-z-overlay);\n    display: flex;\n    flex-direction: row-reverse;\n    align-items: flex-end;\n    gap: var(--fx-space-3);\n    max-inline-size: calc(100vw - var(--fx-space-6) * 2);\n    pointer-events: none;\n  }\n  .fx-minichat[data-size=\"block\"] { position: relative; inset: auto; z-index: auto; justify-content: flex-start; min-block-size: calc(var(--fx-space-12) * 10); max-inline-size: none; padding-inline-end: var(--fx-space-4); border-block-end: var(--fx-border-width-default) solid var(--fx-border-color-strong); }\n  .fx-minichat__window {\n    display: grid;\n    grid-template-rows: auto minmax(0, 1fr);\n    inline-size: calc(var(--fx-space-12) * 7.5);\n    max-inline-size: 100%;\n    overflow: hidden;\n    border: var(--fx-border-width-default) solid var(--fx-border-color-surface);\n    border-block-end: 0;\n    border-start-start-radius: var(--fx-radius-overlay);\n    border-start-end-radius: var(--fx-radius-overlay);\n    background: var(--fx-bg-surface);\n    box-shadow: var(--fx-shadow-lg);\n    pointer-events: auto;\n    animation: fx-minichat-in var(--fx-motion-base) var(--fx-ease-enter);\n  }\n  .fx-minichat__window[data-state=\"minimized\"] { inline-size: calc(var(--fx-space-12) * 5.5); }\n  .fx-minichat__window[data-state=\"expanded\"] { inline-size: calc(var(--fx-space-12) * 11); }\n  .fx-minichat__head { display: flex; align-items: center; gap: var(--fx-space-1); padding: var(--fx-space-1) var(--fx-space-1) var(--fx-space-1) 0; background: var(--fx-bg-subtle); border-block-end: var(--fx-border-width-default) solid var(--fx-border-color-default); }\n  .fx-minichat__window[data-state=\"minimized\"] .fx-minichat__head { border-block-end: 0; }\n  .fx-minichat__window[data-tone=\"brand\"] .fx-minichat__head { background: var(--fx-bg-brand-solid); color: var(--fx-text-on-brand); }\n  .fx-minichat__toggle {\n    display: flex;\n    flex: 1 1 auto;\n    align-items: center;\n    gap: var(--fx-space-2);\n    min-inline-size: 0;\n    min-block-size: var(--fx-control-h-md);\n    padding: 0 var(--fx-space-3);\n    border: 0;\n    background: none;\n    color: inherit;\n    font: inherit;\n    text-align: start;\n    cursor: pointer;\n  }\n  .fx-minichat__toggle:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: calc(var(--fx-border-width-focus) * -1); border-radius: var(--fx-radius-control); }\n  .fx-minichat__title { flex: 1 1 auto; min-inline-size: 0; overflow: hidden; font-size: var(--fx-font-size-sm); font-weight: var(--fx-font-weight-semibold); text-overflow: ellipsis; white-space: nowrap; }\n  .fx-minichat__sub { display: block; color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-regular); }\n  .fx-minichat__window[data-tone=\"brand\"] .fx-minichat__sub { color: inherit; }\n  .fx-minichat__unread { flex: none; min-inline-size: var(--fx-size-icon-md); padding: 0 var(--fx-space-1); border-radius: var(--fx-radius-pill); background: var(--fx-bg-error-solid); color: var(--fx-text-on-error); font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-semibold); text-align: center; font-variant-numeric: tabular-nums; }\n  .fx-minichat__window:not([data-state=\"minimized\"]) .fx-minichat__unread { display: none; }\n  .fx-minichat__action {\n    flex: none;\n    display: grid;\n    place-items: center;\n    inline-size: var(--fx-control-h-sm);\n    block-size: var(--fx-control-h-sm);\n    padding: 0;\n    border: 0;\n    border-radius: var(--fx-radius-control);\n    background: none;\n    color: inherit;\n    opacity: 0.85;\n    cursor: pointer;\n    transition: background-color var(--fx-motion-fast) var(--fx-ease-standard), opacity var(--fx-motion-fast) var(--fx-ease-standard);\n  }\n  .fx-minichat__action[hidden] { display: none; }\n  .fx-minichat__action:hover { opacity: 1; background: color-mix(in oklab, currentColor 10%, transparent); }\n  .fx-minichat__action:focus-visible { opacity: 1; outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: calc(var(--fx-border-width-focus) * -1); }\n  .fx-minichat__action > svg { inline-size: var(--fx-size-icon-md); block-size: var(--fx-size-icon-md); }\n  .fx-minichat__body { display: grid; grid-template-rows: minmax(0, 1fr) auto; block-size: calc(var(--fx-space-12) * 8); min-block-size: 0; }\n  .fx-minichat__body[hidden] { display: none; }\n  .fx-minichat__window[data-state=\"expanded\"] .fx-minichat__body { block-size: min(calc(var(--fx-space-12) * 12), 80dvh); }\n  .fx-minichat__log { display: grid; align-content: end; gap: var(--fx-space-2); padding: var(--fx-space-3); overflow-y: auto; overscroll-behavior: contain; }\n  .fx-minichat__log:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: calc(var(--fx-border-width-focus) * -1); }\n  .fx-minichat__msg { justify-self: start; max-inline-size: 85%; margin: 0; padding: var(--fx-space-2) var(--fx-space-3); border-radius: var(--fx-radius-surface); border-end-start-radius: var(--fx-radius-badge); background: var(--fx-bg-subtle); color: var(--fx-text-primary); font-size: var(--fx-font-size-sm); }\n  .fx-minichat__msg[data-from=\"me\"] { justify-self: end; border-end-start-radius: var(--fx-radius-surface); border-end-end-radius: var(--fx-radius-badge); background: var(--fx-bg-brand-solid); color: var(--fx-text-on-brand); }\n  .fx-minichat__time { justify-self: center; color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); }\n  .fx-minichat__fields { display: grid; align-content: start; padding: 0 var(--fx-space-3); overflow-y: auto; }\n  .fx-minichat__fields > :is(label, .fx-minichat__line) { display: flex; align-items: center; gap: var(--fx-space-2); padding-block: var(--fx-space-2); border-block-end: var(--fx-border-width-default) solid var(--fx-border-color-default); color: var(--fx-text-tertiary); font-size: var(--fx-font-size-sm); }\n  .fx-minichat__fields input { flex: 1; min-inline-size: 0; border: 0; background: none; color: var(--fx-text-primary); font: inherit; outline: none; }\n  .fx-minichat__fields textarea { min-block-size: calc(var(--fx-space-12) * 3); margin-block-start: var(--fx-space-2); padding: 0; border: 0; background: none; color: var(--fx-text-primary); font: inherit; font-size: var(--fx-font-size-sm); resize: none; outline: none; }\n  .fx-minichat__fields > :focus-within { border-block-end-color: var(--fx-border-color-focus); }\n  .fx-minichat__foot { display: flex; align-items: center; gap: var(--fx-space-2); padding: var(--fx-space-2); border-block-start: var(--fx-border-width-default) solid var(--fx-border-color-default); }\n  .fx-minichat__foot > .fx-input { flex: 1 1 auto; min-inline-size: 0; }\n  \n  .fx-minichat__foot > .fx-input + .fx-btn:not([data-width]) { flex: none; inline-size: auto; }\n  @keyframes fx-minichat-in { from { opacity: 0; translate: 0 var(--fx-motion-shift-md); } }\n  @media (max-width: 599.98px) {\n    .fx-minichat { inset-inline: var(--fx-space-2); flex-wrap: wrap-reverse; max-inline-size: none; gap: var(--fx-space-1); }\n    .fx-minichat__window:not([data-state=\"minimized\"]) { inline-size: 100%; }\n    .fx-minichat__window[data-state=\"minimized\"] { flex: 1 1 0; inline-size: auto; min-inline-size: 0; }\n  }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div class=\"fx-minichat\" data-fx-minichat data-max=\"2\" data-size=\"block\" role=\"region\" aria-label=\"Oçiq suhbatlar\">\n  <section class=\"fx-minichat__window\" data-state=\"open\" aria-label=\"Aziz Karimov bilan suhbat\">\n    <header class=\"fx-minichat__head\"><button class=\"fx-minichat__toggle\" type=\"button\" aria-expanded=\"true\"><span class=\"fx-avatar\" data-size=\"sm\" data-color=\"coral\" data-status=\"active\" aria-hidden=\"true\">AK</span><span class=\"fx-minichat__title\">Aziz Karimov<span class=\"fx-minichat__sub\">onlayn · «Ipak Yöli Savdo»</span></span><span class=\"fx-minichat__unread\" aria-label=\"2 ta öqilmagan\">2</span></button><button class=\"fx-minichat__action\" type=\"button\" data-minichat=\"expand\" aria-pressed=\"false\" aria-label=\"Kattalaştiriş: Aziz Karimov\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7\"/></svg></button><button class=\"fx-minichat__action\" type=\"button\" data-minichat=\"close\" aria-label=\"Yopiş: Aziz Karimov\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 6l12 12M18 6 6 18\"/></svg></button></header>\n    <div class=\"fx-minichat__body\">\n      <div class=\"fx-minichat__log\" role=\"log\" aria-label=\"Xabarlar\" tabindex=\"0\"><span class=\"fx-minichat__time\">Bugun, 10:42</span><p class=\"fx-minichat__msg\">Assalomu alaykum! Hisob-faktura FX-2026-0412 ni olsak böladimi?</p><p class=\"fx-minichat__msg\" data-from=\"me\">Vaalaykum assalom, hozir yuboraman.</p><p class=\"fx-minichat__msg\">Rahmat, 5 ta örin uçun edi.</p></div>\n      <form class=\"fx-minichat__foot\"><input class=\"fx-input\" data-size=\"sm\" placeholder=\"Xabar yozing\" aria-label=\"Xabar: Aziz Karimov\"><button class=\"fx-btn\" data-variant=\"primary\" data-size=\"sm\" type=\"submit\">Yuboriş</button></form>\n    </div>\n  </section>\n  <section class=\"fx-minichat__window\" data-state=\"open\" data-tone=\"brand\" aria-label=\"Yangi xat\">\n    <header class=\"fx-minichat__head\"><button class=\"fx-minichat__toggle\" type=\"button\" aria-expanded=\"true\"><span class=\"fx-minichat__title\">Yangi xat<span class=\"fx-minichat__sub\">Qoralama saqlandi</span></span></button><button class=\"fx-minichat__action\" type=\"button\" data-minichat=\"expand\" aria-pressed=\"false\" aria-label=\"Kattalaştiriş: Yangi xat\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7\"/></svg></button><button class=\"fx-minichat__action\" type=\"button\" data-minichat=\"close\" aria-label=\"Yopiş: Yangi xat\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 6l12 12M18 6 6 18\"/></svg></button></header>\n    <form class=\"fx-minichat__body\">\n      <div class=\"fx-minichat__fields\"><label>Kimga <input type=\"email\" value=\"dilnoza@foxui.dev\" aria-label=\"Kimga\"></label><label>Mavzu <input value=\"Oktabr hisoboti\" aria-label=\"Mavzu\"></label><textarea aria-label=\"Xat matni\" placeholder=\"Xat matni\"></textarea></div>\n      <div class=\"fx-minichat__foot\"><button class=\"fx-btn\" data-variant=\"primary\" data-size=\"sm\" type=\"submit\">Yuboriş</button></div>\n    </form>\n  </section>\n  <section class=\"fx-minichat__window\" data-state=\"minimized\" aria-label=\"Malika Nazarova bilan suhbat\">\n    <header class=\"fx-minichat__head\"><button class=\"fx-minichat__toggle\" type=\"button\" aria-expanded=\"false\"><span class=\"fx-avatar\" data-size=\"sm\" data-color=\"pink\" aria-hidden=\"true\">MN</span><span class=\"fx-minichat__title\">Malika Nazarova</span><span class=\"fx-minichat__unread\" aria-label=\"5 ta öqilmagan\">5</span></button><button class=\"fx-minichat__action\" type=\"button\" data-minichat=\"expand\" aria-pressed=\"false\" aria-label=\"Kattalaştiriş: Malika Nazarova\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7\"/></svg></button><button class=\"fx-minichat__action\" type=\"button\" data-minichat=\"close\" aria-label=\"Yopiş: Malika Nazarova\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 6l12 12M18 6 6 18\"/></svg></button></header>\n    <div class=\"fx-minichat__body\" hidden>\n      <div class=\"fx-minichat__log\" role=\"log\" aria-label=\"Xabarlar\" tabindex=\"0\"><p class=\"fx-minichat__msg\">Ertangi uçraşuv 15:00 da, Çilonzordagi ofisda.</p></div>\n      <form class=\"fx-minichat__foot\"><input class=\"fx-input\" data-size=\"sm\" placeholder=\"Xabar yozing\" aria-label=\"Xabar: Malika Nazarova\"><button class=\"fx-btn\" data-variant=\"primary\" data-size=\"sm\" type=\"submit\">Yuboriş</button></form>\n    </div>\n  </section>\n</div>",
+    "dont": [
+      "3 tadan ortiq oynani oçiq qoldirmang — data-max bilan çeklang, qolganlari yiğiladi.",
+      "Yozilgan matnni yopişda jimgina yöqotmang — fx-minichat-close'ni töxtatib qoralamani saqlang yoki sörang.",
+      "Muhim forma (tölov, röyxatdan ötiş) uçun işlatmang — u alohida sahifa yoki dialog."
+    ],
+    "a11y": "Ildiz role=\"region\" aria-label, har oyna <section aria-label>. Sarlavha — bitta tugma (aria-expanded, aria-controls → tana): Enter/Space yiğadi/oçadi. Ikonli tugmalarda aria-label oyna nomi bilan («Yopiş: Aziz Karimov»), kattalaştiriş aria-pressed. Xabarlar role=\"log\" (tabindex=\"0\" — klaviatura bilan aylantiriş). Esc oyna içida — yiğadi, fokus sarlavhaga; yopilganda fokus qöşni oynaga ötadi. Öqilmaganlar soni aria-label bilan sözda.",
+    "qisqa": "Iş sahifasidan çiqmasdan, uning pastki burçagida bir neçta suhbat yoki xat oynasini oçadi.",
+    "category": "overlay",
+    "layer": "pattern",
+    "implementation": "css+js",
+    "whenToUse": [
+      "CRM, helpdesk va poçta ilovasida iş sahifasidan çiqmasdan suhbat yoki xat yoziş.",
+      "Bir vaqtda 2–3 mijoz bilan yozişma."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Töliq suhbat sahifasi",
+        "use": "conversation"
+      },
+      {
+        "text": "Yordamçi AI paneli",
+        "use": "assistant"
+      },
+      {
+        "text": "Bitta yon panel (yozuv tafsiloti)",
+        "use": "sheet"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-minichat",
+        "required": true
+      },
+      {
+        "part": "window",
+        "selector": ".fx-minichat__window",
+        "required": true
+      },
+      {
+        "part": "head",
+        "selector": ".fx-minichat__head",
+        "required": true
+      },
+      {
+        "part": "toggle (sarlavha tugmasi)",
+        "selector": ".fx-minichat__toggle",
+        "required": true
+      },
+      {
+        "part": "title",
+        "selector": ".fx-minichat__title",
+        "required": true
+      },
+      {
+        "part": "sub",
+        "selector": ".fx-minichat__sub"
+      },
+      {
+        "part": "unread",
+        "selector": ".fx-minichat__unread"
+      },
+      {
+        "part": "action (kattalaştiriş, yopiş)",
+        "selector": ".fx-minichat__action"
+      },
+      {
+        "part": "body",
+        "selector": ".fx-minichat__body",
+        "required": true
+      },
+      {
+        "part": "log (role=log)",
+        "selector": ".fx-minichat__log"
+      },
+      {
+        "part": "msg",
+        "selector": ".fx-minichat__msg"
+      },
+      {
+        "part": "time",
+        "selector": ".fx-minichat__time"
+      },
+      {
+        "part": "fields (xat)",
+        "selector": ".fx-minichat__fields"
+      },
+      {
+        "part": "foot",
+        "selector": ".fx-minichat__foot"
+      }
+    ],
+    "options": {
+      "state": {
+        "attr": "data-state",
+        "default": "open",
+        "selector": ".fx-minichat__window",
+        "values": [
+          {
+            "value": "open"
+          },
+          {
+            "value": "minimized"
+          },
+          {
+            "value": "expanded"
+          }
+        ]
+      },
+      "tone": {
+        "attr": "data-tone",
+        "default": "default",
+        "selector": ".fx-minichat__window",
+        "values": [
+          {
+            "value": "brand",
+            "note": "sarlavha brend rangida"
+          }
+        ]
+      },
+      "size": {
+        "attr": "data-size",
+        "default": "fixed",
+        "values": [
+          {
+            "value": "block",
+            "note": "hujjat namunasi"
+          }
+        ]
+      },
+      "from": {
+        "attr": "data-from",
+        "default": "them",
+        "selector": ".fx-minichat__msg",
+        "values": [
+          {
+            "value": "me",
+            "note": "öz xabari"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "minimized",
+        "trigger": "attribute",
+        "selector": "[data-state=\"minimized\"]"
+      },
+      {
+        "name": "expanded",
+        "trigger": "attribute",
+        "selector": "[data-state=\"expanded\"]"
+      },
+      {
+        "name": "unread (yiğilganda)",
+        "trigger": "attribute",
+        "selector": ".fx-minichat__unread"
+      }
+    ],
+    "accessibility": {
+      "apg": "disclosure",
+      "role": "region",
+      "keyboard": [
+        {
+          "keys": "Enter, Space (sarlavhada)",
+          "action": "Oynani yiğadi / oçadi"
+        },
+        {
+          "keys": "Esc (oyna ichida)",
+          "action": "Oynani yiğadi, fokus sarlavhaga"
+        },
+        {
+          "keys": "Tab",
+          "action": "Sarlavha → kattalaştiriş → yopiş → tana maydonlari"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-brand-solid",
+      "--fx-bg-error-solid",
+      "--fx-bg-subtle",
+      "--fx-bg-surface",
+      "--fx-border-color-default",
+      "--fx-border-color-focus",
+      "--fx-border-color-strong",
+      "--fx-border-color-surface",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-control-h-md",
+      "--fx-control-h-sm",
+      "--fx-ease-enter",
+      "--fx-ease-standard",
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-font-weight-regular",
+      "--fx-font-weight-semibold",
+      "--fx-motion-base",
+      "--fx-motion-fast",
+      "--fx-motion-shift-md",
+      "--fx-radius-badge",
+      "--fx-radius-control",
+      "--fx-radius-overlay",
+      "--fx-radius-pill",
+      "--fx-radius-surface",
+      "--fx-shadow-lg",
+      "--fx-size-icon-md",
+      "--fx-space-1",
+      "--fx-space-12",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-space-6",
+      "--fx-text-on-brand",
+      "--fx-text-on-error",
+      "--fx-text-primary",
+      "--fx-text-tertiary",
+      "--fx-z-overlay"
+    ],
+    "since": "0.29.0",
+    "updated": "0.29.0",
+    "changes": [
+      {
+        "version": "0.29.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "new",
+            "text": "Pastga qadalgan yoziş oynalari: bir neçta çat va xat oynasi, yiğiş/kattalaştiriş/yopiş, oçiqlar soni çeklanadi, Esc yiğadi (4.201)"
+          }
+        ]
+      }
+    ]
+  }
+}

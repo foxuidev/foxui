@@ -1,0 +1,76 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tma",
+  "type": "registry:style",
+  "title": "Telegram Mini App rejimi",
+  "description": "<html data-fx-tma> — sahifa Telegram Mini App ičida oçilsa: rejim (yorug'/qorong'i) va neytral ranglar Telegram'dan (data-fx-tma=\"toliq\" — tugma va havola ham), safe-area, form[data-fx-tma-main] — Telegram'ning pastki tugmasi (yaroqsiz formada nofaol, yuborilganda jarayon), data-fx-tma-back — BackButton, tebraniş (fx-tma-ok / fx-tma-xato hodisalari yoki fxTma.haptic). Telegram'dan taşqarida heç narsa özgarmaydi — şu forma saytda oddiy işlaydi. data-fx-tma-yashir — Telegram ičida yaşirin, data-fx-tma-only — faqat Telegram ičida. telegram-web-app.js ni loyiha ulaydi.",
+  "files": [
+    {
+      "path": "foxui/tma.css",
+      "type": "registry:file",
+      "target": "foxui/tma.css",
+      "content": "@layer fx.components {\n  \n  :root[data-fx-tma-on] body {\n    padding-block-start: calc(var(--tg-safe-area-inset-top, 0px) + var(--tg-content-safe-area-inset-top, 0px));\n    padding-block-end: calc(var(--tg-safe-area-inset-bottom, 0px) + var(--tg-content-safe-area-inset-bottom, 0px) + var(--fx-space-4));\n    padding-inline: calc(var(--tg-safe-area-inset-left, 0px) + var(--tg-content-safe-area-inset-left, 0px)) calc(var(--tg-safe-area-inset-right, 0px) + var(--tg-content-safe-area-inset-right, 0px));\n    background: var(--fx-bg-page);\n    overscroll-behavior-y: contain;\n  }\n  :root[data-fx-tma-on] form[data-fx-tma-main] :is(button[type=\"submit\"], button:not([type]), input[type=\"submit\"]):not([data-fx-tma-qoldir]) { display: none; }\n  :root[data-fx-tma-on] [data-fx-tma-yashir] { display: none; }\n  :root:not([data-fx-tma-on]) [data-fx-tma-only] { display: none; }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<!-- <html data-fx-tma> + <script src=\"https://telegram.org/js/telegram-web-app.js\"></script> (loyiha ulaydi) -->\n<form class=\"fx-stack\" data-fx-tma-main=\"E'lonni joylaş\">\n  <div class=\"fx-field\"><label class=\"fx-label\" for=\"tma-nom\">Nomi</label><input class=\"fx-input\" id=\"tma-nom\" name=\"nom\" required></div>\n  <button class=\"fx-btn\" data-variant=\"primary\" type=\"submit\">E'lonni joylaş</button>\n</form>\n<a class=\"fx-link\" href=\"/\" data-fx-tma-back=\"/\" data-fx-tma-yashir>Orqaga</a>",
+    "dont": [
+      "Telegram ičida formaning öz tugmasini qoldirmang — ikki «Yuboriş» bölib qoladi (data-fx-tma-qoldir faqat alohida sabab bilan).",
+      "Rangni qölda Telegram'ga moslamang — themeParams özi tokenlarga tuşadi."
+    ],
+    "a11y": "Telegram tugmalari (MainButton, BackButton) — Telegram'ning öz boşqaruvi; sahifadagi forma va havolalar Telegram'dan taşqarida oddiy holida qoladi. Xato tebranişi bilan birga brauzerning öz xato xabari (reportValidity) körinadi.",
+    "qisqa": "Sahifa Telegram Mini App içida oçilsa, ranglar va navigatsiyani unga moslaydi.",
+    "category": "layout",
+    "layer": "shell",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Bitta forma yoki sahifa Telegram bot ičida ham, saytda ham oçilganda."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Oddiy sayt, Telegram ičida oçilmaydi",
+        "use": "shell"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ":root[data-fx-tma-on]",
+        "required": true
+      },
+      {
+        "part": "main",
+        "selector": "form[data-fx-tma-main]"
+      },
+      {
+        "part": "yashir",
+        "selector": "[data-fx-tma-yashir]"
+      },
+      {
+        "part": "only",
+        "selector": "[data-fx-tma-only]"
+      }
+    ],
+    "options": {},
+    "states": [
+      {
+        "name": "on",
+        "trigger": "attribute",
+        "selector": "[data-fx-tma-on]"
+      }
+    ],
+    "accessibility": {
+      "role": null,
+      "keyboard": []
+    },
+    "tokens": [
+      "--fx-bg-page",
+      "--fx-space-4"
+    ],
+    "since": "0.1.0",
+    "updated": "0.1.0",
+    "changes": []
+  }
+}

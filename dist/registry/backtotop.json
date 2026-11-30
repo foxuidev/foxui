@@ -1,0 +1,178 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "backtotop",
+  "type": "registry:style",
+  "title": "Yuqoriga qaytiş",
+  "description": "Uzun sahifa yoki panelda bir ekrandan köp aylantirilgaç pastki burçakda çiqadigan tugma (4.151). Bosilsa boşiga qaytaradi (harakat kamaytirilsa — darhol) va fokusni sahifa boşidagi nişonga ötkazadi — klaviatura foydalanuvçisi pastda qolib ketmaydi. Yaşirin holatda inert. Variantlar: faqat ikon (standart) yoki yozuvli; joylaşuv end · start · center · inline · sticky (içki panel); data-progress — atrofida öqilgan qism halqasi.",
+  "files": [
+    {
+      "path": "foxui/backtotop.css",
+      "type": "registry:file",
+      "target": "foxui/backtotop.css",
+      "content": "@layer fx.components {\n  \n  .fx-backtotop {\n    --_s: var(--fx-control-h-lg);\n    --_p: 0;\n    position: fixed;\n    inset-block-end: calc(var(--fx-space-6) + env(safe-area-inset-bottom, 0px));\n    inset-inline-end: var(--fx-space-6);\n    z-index: var(--fx-z-sticky);\n    display: inline-flex;\n    align-items: center;\n    justify-content: center;\n    gap: var(--fx-space-2);\n    min-inline-size: var(--_s);\n    block-size: var(--_s);\n    padding: 0;\n    border: var(--fx-border-width-default) solid var(--fx-border-color-surface);\n    border-radius: var(--fx-radius-pill);\n    background: var(--fx-bg-surface);\n    color: var(--fx-text-primary);\n    box-shadow: var(--fx-elevation-3);\n    font-size: var(--fx-font-size-sm);\n    font-weight: var(--fx-font-weight-medium);\n    text-decoration: none;\n    cursor: pointer;\n    transition: opacity var(--fx-motion-base) var(--fx-ease-enter), translate var(--fx-motion-base) var(--fx-ease-enter), visibility var(--fx-motion-base) var(--fx-ease-enter), background-color var(--fx-motion-fast) var(--fx-ease-standard), scale var(--fx-motion-instant) var(--fx-ease-standard);\n  }\n  .fx-backtotop:hover { background: var(--fx-bg-subtle); }\n  .fx-backtotop:active { scale: var(--fx-motion-press); }\n  .fx-backtotop:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); }\n  .fx-backtotop__icon { flex: none; inline-size: var(--fx-size-icon-md); block-size: var(--fx-size-icon-md); fill: none; stroke: currentColor; }\n  .fx-backtotop__label { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }\n  .fx-backtotop[data-variant=\"label\"] { padding-inline: var(--fx-space-4) var(--fx-space-5); }\n  .fx-backtotop[data-variant=\"label\"] .fx-backtotop__label { position: static; inline-size: auto; block-size: auto; overflow: visible; clip-path: none; }\n  \n  .fx-backtotop[data-position=\"start\"] { inset-inline: var(--fx-space-6) auto; }\n  .fx-backtotop[data-position=\"center\"] { inset-inline: 50% auto; translate: -50% 0; }\n  .fx-backtotop[data-position=\"inline\"] { position: relative; inset: auto; z-index: auto; }\n  \n  .fx-backtotop[data-position=\"sticky\"] { position: sticky; inset: auto 0 var(--fx-space-4) auto; display: flex; inline-size: fit-content; margin-block-start: calc(var(--_s) * -1); margin-inline-start: auto; z-index: var(--fx-z-raised); }\n  \n  .fx-backtotop[data-state=\"hidden\"] { opacity: 0; visibility: hidden; translate: 0 var(--fx-motion-shift-md); transition-duration: var(--fx-motion-exit-fast); transition-timing-function: var(--fx-ease-exit); }\n  .fx-backtotop[data-position=\"center\"][data-state=\"hidden\"] { translate: -50% var(--fx-motion-shift-md); }\n  \n  .fx-backtotop[data-progress]::before {\n    content: \"\";\n    position: absolute;\n    inset: calc(var(--fx-border-width-default) * -1);\n    border-radius: inherit;\n    background: conic-gradient(var(--fx-bg-brand-solid) calc(var(--_p) * 1%), transparent 0);\n    mask: radial-gradient(farthest-side, transparent calc(100% - var(--fx-border-width-focus)), black calc(100% - var(--fx-border-width-focus) + var(--fx-border-width-default) / 2));\n    pointer-events: none;\n  }\n  @media (forced-colors: active) { .fx-backtotop { border-color: ButtonText; } }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div id=\"faollik\" style=\"max-block-size: 12rem; overflow: auto; padding: var(--fx-space-4); border: var(--fx-border-width-default) solid var(--fx-border-color-default); border-radius: var(--fx-radius-surface)\">\n  <h3 class=\"fx-heading\" data-size=\"sm\" id=\"faollik-bosh\">Mijoz faolligi — Dilnoza Rahimova</h3>\n  <ol class=\"fx-list\">\n    <li>18 oktyabr, 10:42 — Taklif yuborildi (12 500 000 söm)</li>\n    <li>17 oktyabr, 16:05 — Qönğiroq: narx böyiça savollar</li>\n    <li>17 oktyabr, 11:20 — Uçraşuv belgilandi</li>\n    <li>16 oktyabr, 09:15 — Ariza saytdan keldi</li>\n    <li>15 oktyabr, 18:30 — Yangi kontakt qöşildi</li>\n    <li>14 oktyabr, 12:00 — Telegram orqali yozdi</li>\n    <li>13 oktyabr, 14:45 — Hisob-faktura körildi</li>\n    <li>12 oktyabr, 10:10 — Demo körsatildi</li>\n    <li>11 oktyabr, 15:25 — Şartnoma loyihasi tayyorlandi</li>\n    <li>10 oktyabr, 09:00 — Birinçi aloqa</li>\n  </ol>\n  <a class=\"fx-backtotop\" href=\"#faollik-bosh\" data-fx-backtotop data-target=\"#faollik\" data-offset=\"60\" data-position=\"sticky\" data-progress>\n    <svg class=\"fx-backtotop__icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 19V5M5 12l7-7 7 7\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>\n    <span class=\"fx-backtotop__label\">Yuqoriga qaytiş</span>\n  </a>\n</div>\n<!-- Butun sahifa uchun: <a class=\"fx-backtotop\" href=\"#top\" data-fx-backtotop data-variant=\"label\">…<span class=\"fx-backtotop__label\">Yuqoriga</span></a> -->",
+    "dont": [
+      "Qisqa sahifaga qöymang — 3 ekrandan uzun bölmasa kerak emas.",
+      "FAB bilan bir burçakka qöymang — data-position=\"start\" bilan ajrating.",
+      "Ikon-tugmani nomsiz qoldirmang — .fx-backtotop__label (körinmasa ham) yoki aria-label."
+    ],
+    "a11y": "Oddiy havola (<a href=\"#…\">) — JS'siz ham işlaydi. Yaşirinlikda inert: fokus olmaydi. Bosilgaç fokus nişonga (tabindex=-1) ötadi va ekran öquvçi öşa joydan davom etadi. Halqa bezak — ma'no faqat yozuvda.",
+    "qisqa": "Uzun sahifaning pastidan bir bosişda uning boşiga qaytaradi.",
+    "category": "navigation",
+    "layer": "molecule",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Uzun röyxat, hujjat, faollik lentasi, katalog.",
+      "Içki aylanuvçi panel (data-target + data-position=\"sticky\")."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Sahifadagi bölimlarga sakraş",
+        "use": "toc"
+      },
+      {
+        "text": "Asosiy amal tugmasi",
+        "use": "fab"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-backtotop",
+        "required": true
+      },
+      {
+        "part": "icon",
+        "selector": ".fx-backtotop__icon"
+      },
+      {
+        "part": "label",
+        "selector": ".fx-backtotop__label",
+        "required": true
+      }
+    ],
+    "options": {
+      "variant": {
+        "attr": "data-variant",
+        "default": "icon",
+        "values": [
+          {
+            "value": "icon"
+          },
+          {
+            "value": "label",
+            "note": "«Yuqoriga» yozuvi körinadi"
+          }
+        ]
+      },
+      "position": {
+        "attr": "data-position",
+        "default": "end",
+        "values": [
+          {
+            "value": "end"
+          },
+          {
+            "value": "start"
+          },
+          {
+            "value": "center"
+          },
+          {
+            "value": "inline",
+            "note": "oqimda"
+          },
+          {
+            "value": "sticky",
+            "note": "içki panel pastida"
+          }
+        ]
+      },
+      "progress": {
+        "attr": "data-progress",
+        "default": "off",
+        "values": [
+          {
+            "value": "off"
+          },
+          {
+            "value": "on",
+            "selector": "[data-progress]",
+            "note": "öqilgan qism halqasi"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "hidden",
+        "trigger": "attribute",
+        "selector": "[data-state=\"hidden\"]"
+      },
+      {
+        "name": "visible",
+        "trigger": "attribute",
+        "selector": "[data-state=\"visible\"]"
+      }
+    ],
+    "accessibility": {
+      "role": "link",
+      "keyboard": [
+        {
+          "keys": "Enter",
+          "action": "Boşiga qaytaradi, fokus sahifa boşidagi nişonga"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-brand-solid",
+      "--fx-bg-subtle",
+      "--fx-bg-surface",
+      "--fx-border-color-focus",
+      "--fx-border-color-surface",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-control-h-lg",
+      "--fx-ease-enter",
+      "--fx-ease-exit",
+      "--fx-ease-standard",
+      "--fx-elevation-3",
+      "--fx-font-size-sm",
+      "--fx-font-weight-medium",
+      "--fx-motion-base",
+      "--fx-motion-exit-fast",
+      "--fx-motion-fast",
+      "--fx-motion-instant",
+      "--fx-motion-press",
+      "--fx-motion-shift-md",
+      "--fx-radius-pill",
+      "--fx-size-icon-md",
+      "--fx-space-2",
+      "--fx-space-4",
+      "--fx-space-5",
+      "--fx-space-6",
+      "--fx-text-primary",
+      "--fx-z-raised",
+      "--fx-z-sticky"
+    ],
+    "since": "0.29.0",
+    "updated": "0.29.0",
+    "changes": [
+      {
+        "version": "0.29.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "new",
+            "text": "Yuqoriga qaytiş (4.151): bir ekrandan köp aylantirilgaç çiqadi, bosilsa boşiga qaytaradi va fokusni sahifa boşiga ötkazadi; içki panel uçun sticky, öqilgan qism halqasi (data-progress)."
+          }
+        ]
+      }
+    ]
+  }
+}

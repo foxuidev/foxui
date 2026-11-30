@@ -1,0 +1,142 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "dl",
+  "type": "registry:style",
+  "title": "Ta'rif röyxati",
+  "description": "Nom — qiymat juftliklari: tafsilot varaği, profil, buyurtma ma'lumoti. Ikki ustun (standart) yoki ustma-ust (tor joyda). Variantlar: çiziqli qatorlar, ixçam, ustunli guruhlar (<div> içida dt+dd). Kengaytma: qiymat yonida .fx-dl__action yoki .fx-copy, data-columns=2|3.",
+  "files": [
+    {
+      "path": "foxui/dl.css",
+      "type": "registry:file",
+      "target": "foxui/dl.css",
+      "content": "@layer fx.components {\n  \n  .fx-dl { display: grid; grid-template-columns: minmax(0, max-content) minmax(0, 1fr); gap: var(--fx-space-3) var(--fx-space-6); margin: 0; font-size: var(--fx-font-size-sm); }\n  .fx-dl > dt { color: var(--fx-text-tertiary); }\n  .fx-dl > dd { margin: 0; color: var(--fx-text-primary); overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }\n  .fx-dl[data-layout=\"stacked\"] { grid-template-columns: minmax(0, 1fr); gap: var(--fx-space-1); }\n  .fx-dl[data-layout=\"stacked\"] > dt { margin-block-start: var(--fx-space-3); font-size: var(--fx-font-size-xs); }\n  .fx-dl[data-layout=\"stacked\"] > dt:first-child { margin-block-start: 0; }\n  \n  .fx-dl[data-variant=\"divided\"] { gap: 0 var(--fx-space-6); }\n  .fx-dl[data-variant=\"divided\"] > dt, .fx-dl[data-variant=\"divided\"] > dd { padding-block: var(--fx-space-3); border-block-start: var(--fx-border-width-default) solid var(--fx-border-color-default); }\n  .fx-dl[data-variant=\"divided\"] > :is(dt, dd):nth-child(-n + 2) { border-block-start: 0; }\n  .fx-dl[data-layout=\"stacked\"][data-variant=\"divided\"] > :is(dt, dd):nth-child(2) { border-block-start: 0; }\n  .fx-dl[data-density=\"compact\"] { gap: var(--fx-space-1) var(--fx-space-4); font-size: var(--fx-font-size-xs); }\n  .fx-dl[data-variant=\"divided\"][data-density=\"compact\"] > :is(dt, dd) { padding-block: var(--fx-space-2); }\n  .fx-dl[data-layout=\"groups\"] { grid-template-columns: repeat(auto-fit, minmax(calc(var(--fx-popover-width) * 0.5), 1fr)); gap: var(--fx-space-4) var(--fx-space-6); }\n  .fx-dl[data-layout=\"groups\"] > div { display: grid; gap: var(--fx-space-1); min-inline-size: 0; }\n  .fx-dl[data-layout=\"groups\"] > div > dd { margin: 0; color: var(--fx-text-primary); }\n  .fx-dl[data-layout=\"groups\"] > div > dt { color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); }\n  \n  .fx-dl dd:has(> :is(.fx-dl__action, .fx-copy)) { display: flex; align-items: baseline; justify-content: space-between; gap: var(--fx-space-3); }\n  .fx-dl__action { flex: none; padding: 0; border: 0; border-radius: var(--fx-radius-badge); background: none; color: var(--fx-text-brand); font: inherit; font-weight: var(--fx-font-weight-medium); text-decoration: underline; text-underline-offset: calc(var(--fx-space-1) * 0.75); cursor: pointer; }\n  .fx-dl__action:hover { text-decoration-color: transparent; }\n  .fx-dl__action:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-focus); }\n  .fx-dl[data-columns=\"2\"] { grid-template-columns: repeat(2, minmax(0, max-content) minmax(0, 1fr)); }\n  .fx-dl[data-columns=\"3\"] { grid-template-columns: repeat(3, minmax(0, max-content) minmax(0, 1fr)); }\n  @media (max-width: 599.98px) { .fx-dl:is([data-columns=\"2\"], [data-columns=\"3\"]) { grid-template-columns: minmax(0, max-content) minmax(0, 1fr); } }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<dl class=\"fx-dl\">\n  <dt>Telefon</dt><dd>+998 90 123 45 67</dd>\n  <dt>Qiziqiş</dt><dd>Obuna</dd>\n  <dt>Birinçi ariza</dt><dd>17.10.2026, 09:14</dd>\n</dl>\n<dl class=\"fx-dl\" data-variant=\"divided\" data-density=\"compact\"><dt>Holat</dt><dd>Faol</dd><dt>Reja</dt><dd>Yillik</dd></dl>\n<dl class=\"fx-dl\" data-layout=\"groups\"><div><dt>Mijoz</dt><dd>Aziz Karimov</dd></div><div><dt>Şahar</dt><dd>Toşkent</dd></div><div><dt>Summa</dt><dd>1 200 000 söm</dd></div></dl>\n<dl class=\"fx-dl\" data-columns=\"2\"><dt>Telefon</dt><dd>+998 90 123 45 67<button type=\"button\" class=\"fx-dl__action\">Özgartiriş</button></dd><dt>Şahar</dt><dd>Toşkent</dd></dl>",
+    "dont": [
+      "Jadval ma'lumotini dl bilan qilmang — köp yozuv bölsa jadval."
+    ],
+    "a11y": "<dl>/<dt>/<dd> — ekran öquvçi juftlikni öqiydi.",
+    "qisqa": "Profil yoki buyurtma tafsilotlarini nom va qiymat juftliklari sifatida körsatadi.",
+    "category": "data",
+    "layer": "molecule",
+    "implementation": "css-native",
+    "whenToUse": [
+      "Bitta yozuvning maydonlari."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Köp yozuv",
+        "use": "table"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-dl",
+        "required": true
+      },
+      {
+        "part": "action",
+        "selector": ".fx-dl__action"
+      }
+    ],
+    "options": {
+      "layout": {
+        "attr": "data-layout",
+        "default": "row",
+        "values": [
+          {
+            "value": "row"
+          },
+          {
+            "value": "stacked"
+          },
+          {
+            "value": "groups"
+          }
+        ]
+      },
+      "variant": {
+        "attr": "data-variant",
+        "default": "default",
+        "values": [
+          {
+            "value": "divided"
+          }
+        ]
+      },
+      "density": {
+        "attr": "data-density",
+        "default": "default",
+        "values": [
+          {
+            "value": "compact"
+          }
+        ]
+      },
+      "columns": {
+        "attr": "data-columns",
+        "default": null,
+        "values": [
+          {
+            "value": "2"
+          },
+          {
+            "value": "3"
+          }
+        ]
+      }
+    },
+    "states": [],
+    "accessibility": {
+      "keyboard": []
+    },
+    "tokens": [
+      "--fx-border-color-default",
+      "--fx-border-color-focus",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-font-weight-medium",
+      "--fx-popover-width",
+      "--fx-radius-badge",
+      "--fx-space-1",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-space-6",
+      "--fx-text-brand",
+      "--fx-text-primary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.14.0",
+    "updated": "0.22.0",
+    "changes": [
+      {
+        "version": "0.22.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Ta'rif röyxati: çiziqli, ixçam va guruhli"
+          }
+        ]
+      },
+      {
+        "version": "0.14.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Ta'rif röyxati — nom: qiymat, qator yoki ustma-ust"
+          }
+        ]
+      }
+    ]
+  }
+}

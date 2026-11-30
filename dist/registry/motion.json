@@ -1,0 +1,258 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "motion",
+  "type": "registry:style",
+  "title": "Harakat qatlami",
+  "description": "Zamonaviy CSS harakat qatlami. Prujina sxemasi (4.25): --fx-spring-spatial-fast|default|slow — joy/ölçam uçun (biroz oşib ketadi), --fx-spring-effects-* — rang/şaffoflik uçun (oşib ketmaydi); qiymat transition'ga tayyor juftlik, calm'da sakramaydi, expressive'da sekin prujina sakraydi; fx-spring data-spring=\"spatial|effects|both\" — tayyor ötiş. Scroll'ga boğliq kiriş (4.31): data-fx-reveal=\"up|fade|blur|scale\" — blok köriniş maydoniga kirganda paydo böladi (animation-timeline: view()), qöllanmasa darhol körinadi. Öqiş progress çiziği (4.32): fx-scroll-progress — sahifa aylantirilgani sari töladi (scroll() timeline). Aylanuvçi raqam (4.35): fx-ticker + data-fx-ticker — qiymat özgarganda raqamlar barabandek aylanadi (özbekça format: 126 400 000), birinçi aylaniş körinişda.",
+  "files": [
+    {
+      "path": "foxui/motion.css",
+      "type": "registry:file",
+      "target": "foxui/motion.css",
+      "content": "@layer fx.components {\n  \n\n  \n  :root, [data-fx-motion], [data-fx-personality], [data-fx-density] {\n    --fx-spring-spatial-fast: var(--fx-motion-fast) var(--fx-ease-spring);\n    --fx-spring-spatial-default: var(--fx-motion-slow) var(--fx-ease-spring);\n    --fx-spring-spatial-slow: var(--fx-motion-slower) var(--fx-ease-spring);\n    --fx-spring-effects-fast: var(--fx-motion-fast) var(--fx-ease-standard);\n    --fx-spring-effects-default: var(--fx-motion-base) var(--fx-ease-standard);\n    --fx-spring-effects-slow: var(--fx-motion-slow) var(--fx-ease-standard);\n  }\n  [data-fx-motion=\"calm\"] {\n    --fx-spring-spatial-fast: var(--fx-motion-fast) var(--fx-ease-emphasized);\n    --fx-spring-spatial-default: var(--fx-motion-slow) var(--fx-ease-emphasized);\n    --fx-spring-spatial-slow: var(--fx-motion-slower) var(--fx-ease-emphasized);\n  }\n  [data-fx-motion=\"expressive\"] {\n    --fx-spring-spatial-slow: var(--fx-motion-slower) var(--fx-ease-bounce);\n  }\n  \n  .fx-spring[data-spring=\"spatial\"] { transition: translate var(--fx-spring-spatial-default), scale var(--fx-spring-spatial-default), rotate var(--fx-spring-spatial-default), inline-size var(--fx-spring-spatial-default), block-size var(--fx-spring-spatial-default); }\n  .fx-spring, .fx-spring[data-spring=\"effects\"] { transition: opacity var(--fx-spring-effects-default), color var(--fx-spring-effects-default), background-color var(--fx-spring-effects-default), border-color var(--fx-spring-effects-default); }\n  .fx-spring[data-spring=\"both\"] { transition: translate var(--fx-spring-spatial-default), scale var(--fx-spring-spatial-default), rotate var(--fx-spring-spatial-default), opacity var(--fx-spring-effects-default), color var(--fx-spring-effects-default), background-color var(--fx-spring-effects-default); }\n  .fx-spring[data-speed=\"fast\"] { --fx-spring-spatial-default: var(--fx-spring-spatial-fast); --fx-spring-effects-default: var(--fx-spring-effects-fast); }\n  .fx-spring[data-speed=\"slow\"] { --fx-spring-spatial-default: var(--fx-spring-spatial-slow); --fx-spring-effects-default: var(--fx-spring-effects-slow); }\n\n  \n  @supports (animation-timeline: view()) {\n    @media (prefers-reduced-motion: no-preference) {\n      [data-fx-reveal] {\n        animation: fx-reveal-up var(--fx-ease-enter) both;\n        animation-duration: auto;\n        animation-timeline: view();\n        animation-range: entry 0% entry 70%;\n      }\n      [data-fx-reveal=\"fade\"] { animation-name: fx-reveal-fade; }\n      [data-fx-reveal=\"blur\"] { animation-name: fx-reveal-blur; }\n      [data-fx-reveal=\"scale\"] { animation-name: fx-reveal-scale; }\n      [data-fx-motion=\"none\"] [data-fx-reveal], [data-fx-reveal][data-fx-motion=\"none\"] { animation: none; }\n    }\n  }\n  @keyframes fx-reveal-up { from { opacity: 0; translate: 0 var(--fx-motion-shift-lg); } }\n  @keyframes fx-reveal-fade { from { opacity: 0; } }\n  @keyframes fx-reveal-blur { from { opacity: 0; filter: blur(var(--fx-space-2)); translate: 0 var(--fx-motion-shift-md); } }\n  @keyframes fx-reveal-scale { from { opacity: 0; scale: var(--fx-motion-scale-enter); } }\n\n  \n  .fx-scroll-progress {\n    position: fixed;\n    inset-block-start: 0;\n    inset-inline: 0;\n    z-index: var(--fx-z-sticky);\n    block-size: var(--fx-space-1);\n    background: var(--fx-bg-brand-solid);\n    transform-origin: 0 50%;\n    scale: 0 1;\n    pointer-events: none;\n    display: none;\n  }\n  .fx-scroll-progress:dir(rtl) { transform-origin: 100% 50%; }\n  .fx-scroll-progress[data-position=\"sticky\"] { position: sticky; }\n  .fx-scroll-progress[data-tone=\"accent\"] { background: var(--fx-viz-accent); }\n  .fx-scroll-progress[data-size=\"sm\"] { block-size: calc(var(--fx-space-1) / 2); }\n  @supports (animation-timeline: scroll()) {\n    .fx-scroll-progress { display: block; animation: fx-scroll-progress linear both; animation-duration: auto; animation-timeline: scroll(root block); }\n    .fx-scroll-progress[data-position=\"sticky\"] { animation-timeline: scroll(nearest block); }\n  }\n  @keyframes fx-scroll-progress { to { scale: 1 1; } }\n\n  \n  .fx-ticker { display: inline-flex; align-items: baseline; font-variant-numeric: tabular-nums; line-height: var(--fx-line-height-tight); white-space: nowrap; }\n  .fx-ticker__track { display: inline-flex; }\n  .fx-ticker__digit { display: inline-block; block-size: 1lh; overflow: hidden; }\n  .fx-ticker__reel { display: flex; flex-direction: column; translate: 0 calc(var(--_d, 0) * -10%); transition: translate calc(var(--fx-motion-slower) + var(--_i, 0) * var(--fx-duration-stagger) * var(--fx-knob-motion)) var(--fx-ease-emphasized); }\n  [data-fx-motion=\"expressive\"] .fx-ticker__reel { transition-timing-function: var(--fx-ease-spring); }\n  .fx-ticker__reel > span { block-size: 1lh; text-align: center; }\n  .fx-ticker__sym { display: inline-block; }\n  .fx-ticker[data-tone=\"up\"] { color: var(--fx-fg-success); }\n  .fx-ticker[data-tone=\"down\"] { color: var(--fx-fg-error); }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div class=\"fx-scroll-progress\" data-position=\"sticky\" aria-hidden=\"true\"></div>\n<div class=\"fx-stat\" style=\"max-inline-size: 18rem\">\n  <div class=\"fx-stat__label\">Bugungi tuşum</div>\n  <div class=\"fx-stat__value\"><span class=\"fx-ticker\" data-fx-ticker data-value=\"48750000\" data-from=\"0\" data-trend>48 750 000</span> <small>söm</small></div>\n  <div class=\"fx-stat__hint\">Har 5 daqiqada yangilanadi</div>\n</div>\n<button class=\"fx-btn\" type=\"button\" onclick=\"const t=document.querySelector('[data-fx-ticker]');t.dataset.value=+t.dataset.value+1250000\">Tölov qöşiş</button>\n<section data-fx-reveal=\"up\" style=\"margin-block-start: var(--fx-space-6)\">\n  <h3 class=\"fx-type\" data-role=\"title-lg\">Yangi mijozlar</h3>\n  <p class=\"fx-type\">Oktabr oyida 42 ta yangi mijoz qöşildi — eng köpi Samarqand filialida.</p>\n</section>\n<div class=\"fx-card fx-spring\" data-spring=\"both\" style=\"max-inline-size: 18rem\" data-fx-reveal=\"blur\">Karta xiralikdan çiqadi</div>",
+    "dont": [
+      "transition'da xom ms yoki cubic-bezier yozmang — --fx-spring-* juftligini işlating.",
+      "Rang va şaffoflikka sakrovçi (spatial) prujina bermang — u faqat joy, ölçam va buriliş uçun.",
+      "Muhim kontentni data-fx-reveal ortiga yaşirmang deb qörqmang — qöllanmasa darhol körinadi; lekin birinçi ekrandagi (LCP) blokka reveal qöymang.",
+      "Raqamni har soniyada aylantirmang — ticker qiymat haqiqatan özgarganda işlaydi."
+    ],
+    "a11y": "Hamma davomiylik knob bilan: prefers-reduced-motion va data-fx-motion=\"none\"da harakat yöq (reveal öçadi, ticker darhol almaşadi). Ticker'da ekran öquvçi yakuniy qiymatni öqiydi (lentalar aria-hidden); yangilanişni aytiş kerak bölsa ildizga aria-live=\"polite\". Progress çiziği bezak — aria-hidden.",
+    "qisqa": "Element joyi, ölçami yoki rangi özgarganda eski holatdan yangisiga asta ötkazadi.",
+    "category": "display",
+    "layer": "primitive",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Joy/ölçam özgarişi (panel oçilişi, karta kengayişi) — spatial prujina; rang/şaffoflik — effects.",
+      "Landing va hujjat sahifasida bloklarning paydo bölişi; uzun maqolada öqiş progressi.",
+      "Dashboard KPI qiymati yangilanganda (jonli tuşum, sotuvlar soni)."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Röyxat elementlarining ketma-ket kirişi",
+        "use": "list"
+      },
+      {
+        "text": "Vazifa bajariliş foizi",
+        "use": "progress"
+      },
+      {
+        "text": "Özgariş foizi belgisi",
+        "use": "delta"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "spring",
+        "selector": ".fx-spring"
+      },
+      {
+        "part": "reveal",
+        "selector": "[data-fx-reveal]"
+      },
+      {
+        "part": "scroll-progress",
+        "selector": ".fx-scroll-progress"
+      },
+      {
+        "part": "ticker",
+        "selector": ".fx-ticker",
+        "required": true
+      },
+      {
+        "part": "ticker-track",
+        "selector": ".fx-ticker__track"
+      },
+      {
+        "part": "ticker-digit",
+        "selector": ".fx-ticker__digit"
+      },
+      {
+        "part": "ticker-reel",
+        "selector": ".fx-ticker__reel"
+      },
+      {
+        "part": "ticker-symbol",
+        "selector": ".fx-ticker__sym"
+      }
+    ],
+    "options": {
+      "spring": {
+        "attr": "data-spring",
+        "default": "effects",
+        "values": [
+          {
+            "value": "effects"
+          },
+          {
+            "value": "spatial"
+          },
+          {
+            "value": "both"
+          }
+        ]
+      },
+      "speed": {
+        "attr": "data-speed",
+        "default": "default",
+        "values": [
+          {
+            "value": "fast"
+          },
+          {
+            "value": "default"
+          },
+          {
+            "value": "slow"
+          }
+        ]
+      },
+      "reveal": {
+        "attr": "data-fx-reveal",
+        "default": "up",
+        "values": [
+          {
+            "value": "up"
+          },
+          {
+            "value": "fade"
+          },
+          {
+            "value": "blur"
+          },
+          {
+            "value": "scale"
+          }
+        ]
+      },
+      "progressPosition": {
+        "attr": "data-position",
+        "default": "fixed",
+        "values": [
+          {
+            "value": "fixed",
+            "note": "sahifa tepasida"
+          },
+          {
+            "value": "sticky",
+            "note": "eng yaqin aylanuvçi blok"
+          }
+        ]
+      },
+      "progressSize": {
+        "attr": "data-size",
+        "default": "md",
+        "values": [
+          {
+            "value": "md"
+          },
+          {
+            "value": "sm"
+          }
+        ]
+      },
+      "tone": {
+        "attr": "data-tone",
+        "default": "brand",
+        "values": [
+          {
+            "value": "brand"
+          },
+          {
+            "value": "accent"
+          },
+          {
+            "value": "up",
+            "note": "ticker: ösdi"
+          },
+          {
+            "value": "down",
+            "note": "ticker: kamaydi"
+          }
+        ]
+      },
+      "decimals": {
+        "attr": "data-decimals",
+        "default": "0",
+        "values": [
+          {
+            "value": "0"
+          },
+          {
+            "value": "1",
+            "selector": ".fx-ticker"
+          },
+          {
+            "value": "2",
+            "selector": ".fx-ticker"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "updated",
+        "trigger": "attribute",
+        "selector": "[data-value]"
+      },
+      {
+        "name": "trend",
+        "trigger": "attribute",
+        "selector": "[data-tone=\"up\"], [data-tone=\"down\"]"
+      }
+    ],
+    "accessibility": {
+      "role": "none",
+      "keyboard": []
+    },
+    "tokens": [
+      "--fx-bg-brand-solid",
+      "--fx-duration-stagger",
+      "--fx-ease-bounce",
+      "--fx-ease-emphasized",
+      "--fx-ease-enter",
+      "--fx-ease-spring",
+      "--fx-ease-standard",
+      "--fx-fg-error",
+      "--fx-fg-success",
+      "--fx-knob-motion",
+      "--fx-line-height-tight",
+      "--fx-motion-base",
+      "--fx-motion-fast",
+      "--fx-motion-scale-enter",
+      "--fx-motion-shift-lg",
+      "--fx-motion-shift-md",
+      "--fx-motion-slow",
+      "--fx-motion-slower",
+      "--fx-space-1",
+      "--fx-space-2",
+      "--fx-spring-effects-default",
+      "--fx-spring-effects-fast",
+      "--fx-spring-effects-slow",
+      "--fx-spring-spatial-default",
+      "--fx-spring-spatial-fast",
+      "--fx-spring-spatial-slow",
+      "--fx-viz-accent",
+      "--fx-z-sticky"
+    ],
+    "since": "0.28.0",
+    "updated": "0.28.0",
+    "changes": [
+      {
+        "version": "0.28.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "new",
+            "text": "Prujina sxemasi (fazoviy/effekt), scroll'ga boğliq kiriş, öqiş progress çiziği, aylanuvçi raqam (fx-ticker)"
+          }
+        ]
+      }
+    ]
+  }
+}

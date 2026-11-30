@@ -1,0 +1,14 @@
+@layer fx.components {
+  
+  .fx-sortable { position: relative; display: grid; gap: var(--fx-space-2); margin: 0; padding: 0; list-style: none; }
+  .fx-sortable__item { display: flex; align-items: center; gap: var(--fx-space-3); padding: var(--fx-space-2) var(--fx-space-3); border: var(--fx-border-width-default) solid var(--fx-border-color-default); border-radius: var(--fx-radius-control); background: var(--fx-bg-surface); color: var(--fx-text-primary); font-size: var(--fx-font-size-sm); transition: box-shadow var(--fx-motion-fast) var(--fx-ease-standard), border-color var(--fx-motion-fast) var(--fx-ease-standard); }
+  .fx-sortable__label { flex: 1; min-inline-size: 0; }
+  .fx-sortable__handle { display: inline-grid; place-items: center; flex: none; inline-size: var(--fx-control-h-sm); block-size: var(--fx-control-h-sm); padding: 0; border: 0; border-radius: var(--fx-radius-badge); background: none; color: var(--fx-text-tertiary); font: inherit; font-size: var(--fx-font-size-lg); line-height: 1; cursor: grab; touch-action: none; }
+  .fx-sortable__handle:hover { background: var(--fx-bg-muted); color: var(--fx-text-primary); }
+  .fx-sortable__handle:active { background: var(--fx-bg-pressed); }
+  .fx-sortable__handle:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); }
+  .fx-sortable__handle[aria-pressed="true"] { background: var(--fx-bg-brand-subtle); color: var(--fx-text-brand); cursor: grabbing; }
+  
+  .fx-sortable__item[data-grabbed] { border-color: var(--fx-border-color-focus); box-shadow: var(--fx-shadow-md); }
+  .fx-sortable__live { position: absolute; inline-size: 0; block-size: 0; overflow: hidden; clip-path: inset(50%); }
+}

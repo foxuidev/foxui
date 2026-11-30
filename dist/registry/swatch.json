@@ -1,0 +1,155 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "swatch",
+  "type": "registry:style",
+  "title": "Rang tanlagiç",
+  "description": "Rang namunalaridan tanlaş: native radio (bitta) yoki checkbox (bir neçta), JS'siz. Rang — --fx-swatch (token); tanlangani ✓ va halqa bilan.",
+  "files": [
+    {
+      "path": "foxui/swatch.css",
+      "type": "registry:file",
+      "target": "foxui/swatch.css",
+      "content": "@layer fx.components {\n  \n  .fx-swatches { --_s: var(--fx-size-control-md); display: flex; flex-wrap: wrap; gap: var(--fx-space-2); margin: 0; padding: 0; border: 0; min-inline-size: 0; }\n  .fx-swatches[data-size=\"sm\"] { --_s: var(--fx-size-control-sm); }\n  .fx-swatches[data-size=\"lg\"] { --_s: var(--fx-size-control-lg); }\n  .fx-swatch { --fx-swatch: var(--fx-bg-muted); position: relative; display: inline-grid; place-items: center; inline-size: var(--_s); block-size: var(--_s); border-radius: calc(var(--_s) * var(--fx-radius-avatar-ratio)); background: var(--fx-swatch); cursor: pointer; transition: scale var(--fx-motion-instant) var(--fx-ease-standard), box-shadow var(--fx-motion-fast) var(--fx-ease-standard); }\n  .fx-swatch[data-shape=\"circle\"] { border-radius: var(--fx-radius-circle); }\n  .fx-swatch > input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: inherit; }\n  .fx-swatch::before { content: \"\"; position: absolute; inset: calc(var(--fx-border-width-focus) * -2); border: var(--fx-border-width-focus) solid transparent; border-radius: inherit; transition: border-color var(--fx-motion-fast) var(--fx-ease-standard); pointer-events: none; }\n  .fx-swatch::after { content: \"\"; inline-size: 50%; block-size: 50%; background: var(--fx-text-on-category); opacity: 0; scale: 0.6; mask: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E\") center / contain no-repeat; transition: opacity var(--fx-motion-fast) var(--fx-ease-standard), scale var(--fx-motion-fast) var(--fx-ease-spring); pointer-events: none; }\n  .fx-swatch:has(> input:checked)::before { border-color: var(--fx-text-primary); }\n  .fx-swatch:has(> input:checked)::after { opacity: 1; scale: 1; }\n  .fx-swatch:hover { scale: 1.06; }\n  .fx-swatch:active { scale: var(--fx-motion-press); }\n  .fx-swatch:has(> input:focus-visible) { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: calc(var(--fx-border-width-focus) * 3); }\n  .fx-swatch:has(> input:disabled) { opacity: 0.4; cursor: not-allowed; }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<fieldset class=\"fx-swatches\" aria-label=\"Teg rangi\">\n  <label class=\"fx-swatch\" style=\"--fx-swatch:var(--fx-bg-category-blue)\"><input type=\"radio\" name=\"rang\" value=\"koʻk\" aria-label=\"Kök\" checked></label>\n  <label class=\"fx-swatch\" style=\"--fx-swatch:var(--fx-bg-category-green)\"><input type=\"radio\" name=\"rang\" value=\"yashil\" aria-label=\"Yaşil\"></label>\n  <label class=\"fx-swatch\" style=\"--fx-swatch:var(--fx-bg-category-yellow)\"><input type=\"radio\" name=\"rang\" value=\"sariq\" aria-label=\"Sariq\"></label>\n  <label class=\"fx-swatch\" style=\"--fx-swatch:var(--fx-bg-category-coral)\"><input type=\"radio\" name=\"rang\" value=\"marjon\" aria-label=\"Marjon\"></label>\n  <label class=\"fx-swatch\" style=\"--fx-swatch:var(--fx-bg-category-purple)\"><input type=\"radio\" name=\"rang\" value=\"binafsha\" aria-label=\"Binafşa\"></label>\n  <label class=\"fx-swatch\" data-shape=\"circle\" style=\"--fx-swatch:var(--fx-bg-category-pink)\"><input type=\"radio\" name=\"rang\" value=\"pushti\" aria-label=\"Puşti\" disabled></label>\n</fieldset>",
+    "dont": [
+      "Har inputga rang nomi bilan aria-label bering — rang yolğiz belgi emas.",
+      "Namunaga HEX yozmang — faqat token."
+    ],
+    "a11y": "Native radio/checkbox: öqlar va Space brauzerda; fieldset aria-label. Tanlov ✓ belgisi bilan ham körinadi.",
+    "qisqa": "Tayyor rang namunalaridan keraklisini tanlaşga va tanlangan rangni körişga imkon beradi.",
+    "category": "selection",
+    "layer": "molecule",
+    "implementation": "css",
+    "whenToUse": [
+      "Teg, kategoriya yoki mavzu rangini tanlaş."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Erkin rang (HEX, palitra)",
+        "use": "input"
+      },
+      {
+        "text": "Matnli variantlar",
+        "use": "togglegroup"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "group",
+        "selector": ".fx-swatches",
+        "required": true
+      },
+      {
+        "part": "swatch",
+        "selector": ".fx-swatch",
+        "required": true
+      }
+    ],
+    "options": {
+      "size": {
+        "attr": "data-size",
+        "default": "md",
+        "selector": ".fx-swatches",
+        "values": [
+          {
+            "value": "sm"
+          },
+          {
+            "value": "md"
+          },
+          {
+            "value": "lg"
+          }
+        ]
+      },
+      "shape": {
+        "attr": "data-shape",
+        "default": "square",
+        "values": [
+          {
+            "value": "square"
+          },
+          {
+            "value": "circle"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "checked",
+        "trigger": "attribute",
+        "selector": ":has(> input:checked)"
+      },
+      {
+        "name": "focus",
+        "trigger": "interaction",
+        "selector": ":has(> input:focus-visible)"
+      },
+      {
+        "name": "disabled",
+        "trigger": "attribute",
+        "selector": ":has(> input:disabled)"
+      }
+    ],
+    "cssProperties": [
+      {
+        "name": "--fx-swatch",
+        "type": "<color>",
+        "note": "Namuna rangi — token (masalan var(--fx-bg-category-blue))"
+      }
+    ],
+    "accessibility": {
+      "apg": "radio",
+      "role": "radio",
+      "keyboard": [
+        {
+          "keys": "← → ↑ ↓",
+          "action": "Rangni almaştiradi (radio)"
+        },
+        {
+          "keys": "Space",
+          "action": "Belgilaydi (checkbox)"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-category-",
+      "--fx-bg-muted",
+      "--fx-border-color-focus",
+      "--fx-border-width-focus",
+      "--fx-ease-spring",
+      "--fx-ease-standard",
+      "--fx-motion-fast",
+      "--fx-motion-instant",
+      "--fx-motion-press",
+      "--fx-radius-avatar-ratio",
+      "--fx-radius-circle",
+      "--fx-size-control-lg",
+      "--fx-size-control-md",
+      "--fx-size-control-sm",
+      "--fx-space-2",
+      "--fx-text-on-category",
+      "--fx-text-primary"
+    ],
+    "since": "0.23.0",
+    "updated": "0.23.0",
+    "changes": [
+      {
+        "version": "0.23.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Rang tanlagiç"
+          }
+        ]
+      }
+    ]
+  }
+}

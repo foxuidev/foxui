@@ -1,0 +1,72 @@
+{
+  "name": "foxui",
+  "version": "0.209.3",
+  "description": "FoxUI — bepul yadro: tokenlar, mavzular, 289 komponent, qöriqçi va CLI. MCP — bepul komponentlar uçun. Pro (15 og'ir vidjet, tayyor ilovalar, MCP Pro) — foxui.dev.",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://foxui.dev",
+  "bin": {
+    "foxui": "bin/foxui.mjs"
+  },
+  "style": "dist/foxui.css",
+  "exports": {
+    ".": "./dist/foxui.css",
+    "./tokens.css": "./dist/tokens.css",
+    "./components.css": "./dist/components.css",
+    "./tailwind.css": "./dist/tailwind.css",
+    "./tokens.json": "./dist/tokens.json",
+    "./tokens": {
+      "types": "./dist/tokens.d.ts",
+      "default": "./dist/tokens.json"
+    },
+    "./manifest.json": "./dist/manifest.json",
+    "./guard": "./lib/guard.mjs",
+    "./theme": "./lib/theme.mjs",
+    "./color": "./lib/color.mjs",
+    "./slug": "./lib/slug.mjs",
+    "./slug.sql": "./lib/slug.sql",
+    "./yozuv": "./lib/yozuv.mjs",
+    "./sana": "./lib/sana.mjs",
+    "./blokmatn": "./lib/blokmatn.mjs",
+    "./bosqich-ikonlar": "./lib/bosqich-ikonlar.mjs",
+    "./ikon": "./lib/ikon.mjs",
+    "./emoji": "./lib/emoji.mjs",
+    "./sw": "./lib/sw.mjs",
+    "./karkas": "./lib/karkas.mjs",
+    "./avatar": "./lib/avatar.mjs",
+    "./graf": "./lib/graf.mjs",
+    "./skrol": "./lib/skrol.mjs",
+    "./skrol.css": "./lib/skrol.css",
+    "./ai-katalog": "./lib/ai-katalog.mjs",
+    "./ai-katalog.css": "./lib/ai-katalog.css",
+    "./globus": {
+      "types": "./lib/globus.d.mts",
+      "default": "./lib/globus.mjs"
+    },
+    "./theme-template.json": "./dist/theme-template.json",
+    "./package.json": "./package.json",
+    "./fonts/*": "./dist/fonts/*",
+    "./foxui.js": "./dist/foxui.js"
+  },
+  "files": [
+    "bin/",
+    "lib/",
+    "dist/",
+    "LICENSE",
+    "README.md"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "prepublishOnly": "node ../../scripts/build.mjs && node ../../scripts/check.mjs && node -e \"const f=require('fs');const t=f.readFileSync('dist/icons.json','utf8');if(t.includes('premium ikon')){console.error('XATO: paketda premium (Magnific/Flaticon) ikon bor — npm publish to\\'xtatildi. icons/LITSENZIYA.md, qaror #15');process.exit(1)}\""
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/foxuidev/foxui.git"
+  },
+  "bugs": "https://github.com/foxuidev/foxui/issues"
+}

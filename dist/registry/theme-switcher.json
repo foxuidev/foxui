@@ -1,0 +1,332 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "theme-switcher",
+  "type": "registry:style",
+  "title": "Mavzu almaştirgiç",
+  "description": "Yoruğ / Qoronği / Tizim tanlovi (#154): <html data-fx-scheme> ni örnatadi («Tizim» — atribut olib taşlanadi, qurilma sozlamasi işlaydi) va tanlovni eslab qoladi. fx-segment ustiga qurilgan. Ikon + yozuv (data-variant=\"icon-text\", Ustoz 18.11 — «mukammal versiya»: sozlamalar paneli) — eng tuşunarli; ixçam ikonli variant — tor joy uçun. Aylana oçiliş (data-reveal=\"circle\"): yangi mavzu bosilgan tugmadan aylana bölib butun ekranga yoyiladi (View Transitions + clip-path); qöllanmasa, harakat kamaytirilsa yoki data-fx-motion=\"none\"da — darhol almaşadi. Fokus (data-variant=\"focus\", Ustoz 19.11): bandlar butun enga teng, tanlangani kengayib ikon + nom, qolganlari faqat ikon. Bitta tugma (data-cycle — masalan admin qobiğı rels pastida): bosilsa yoruğ ↔ qoronği, aria-pressed = qoronği. Switch (data-variant=\"switch\", Ustoz 25.10): kun/tun — kapsula ustida quyoş va oy, tutqiç joriy rejim ostiga suriladi; bitta tugma role=\"switch\", aria-checked = qoronği. Ölçam: sm 48 × 24 · md 56 × 28 · lg 78 × 42 (katta format — sayt tepasi, sozlamalar; Ustoz 19.11). Boşlanğiç holat SSR'da aria-checked bilan beriladi; data-attr (masalan data-theme) va data-store=\"none\" — saqlaş loyihada, har almaşuvda «fx-themeswitch» hodisasi (detail.scheme). Aylana oçiliş — data-reveal=\"circle\".",
+  "files": [
+    {
+      "path": "foxui/theme-switcher.css",
+      "type": "registry:file",
+      "target": "foxui/theme-switcher.css",
+      "content": "@layer fx.components {\n  \n  .fx-theme-switcher__icon { flex: none; inline-size: var(--fx-size-icon-sm); block-size: var(--fx-size-icon-sm); }\n  .fx-theme-switcher[data-variant=\"icon\"] .fx-segment__item { padding-inline: var(--fx-space-2); }\n  \n  .fx-theme-switcher[data-variant=\"icon-text\"] .fx-segment__item { padding-inline: var(--fx-space-3); }\n  .fx-theme-switcher[data-variant=\"icon\"] .fx-theme-switcher__label { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }\n  \n  .fx-theme-switcher[data-variant=\"focus\"] { display: flex; inline-size: 100%; }\n  \n  html:root[data-fx-vt-reveal]::view-transition-old(root),\n  html:root[data-fx-vt-reveal]::view-transition-new(root) { animation: none; mix-blend-mode: normal; }\n  html:root[data-fx-vt-reveal]::view-transition-new(root) { z-index: var(--fx-z-raised); }\n  \n  .fx-theme-switcher[data-variant=\"switch\"] {\n    --_h: calc(var(--fx-space-6) + var(--fx-space-1)); --_w: calc(var(--_h) * 2); --_p: calc(var(--fx-space-1) * 0.75); --_k: calc(var(--_h) - var(--_p) * 2);\n    display: inline-flex; flex: none; padding: calc(var(--fx-space-1) * 1.5); border: 0; border-radius: var(--fx-radius-pill); background: none; color: var(--fx-text-tertiary); cursor: pointer; }\n  .fx-theme-switcher[data-variant=\"switch\"][data-size=\"sm\"] { --_h: var(--fx-space-6); }\n  \n  .fx-theme-switcher[data-variant=\"switch\"][data-size=\"lg\"] {\n    --_p: calc(var(--fx-space-1) * 0.75); --_k: max(var(--fx-size-min-target), calc(var(--fx-size-control-sm) * var(--fx-knob-density)));\n    --_h: calc(var(--_k) + var(--_p) * 2); --_w: calc(var(--_k) * 2 + var(--_p) * 2); padding: 0; }\n  .fx-theme-switcher[data-variant=\"switch\"][data-size=\"lg\"] .fx-theme-switcher__track > .fx-theme-switcher__icon { --_i: var(--fx-size-icon-md); }\n  \n  \n  .fx-theme-switcher[data-variant=\"switch\"]:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-default); }\n  .fx-theme-switcher__track { position: relative; display: block; inline-size: var(--_w); block-size: var(--_h); border-radius: var(--fx-radius-pill); background: var(--fx-bg-muted); transition: background-color var(--fx-motion-base) var(--fx-ease-standard); }\n  .fx-theme-switcher[data-variant=\"switch\"]:hover .fx-theme-switcher__track { background: var(--fx-bg-muted-hover); }\n  .fx-theme-switcher[data-variant=\"switch\"]:active .fx-theme-switcher__track { background: var(--fx-bg-pressed); }\n  \n  .fx-theme-switcher__track > .fx-theme-switcher__icon { --_i: calc(var(--_k) * 0.64); position: absolute; inset-block: var(--_p); z-index: 1; box-sizing: border-box; inline-size: var(--_i); block-size: var(--_i); margin: auto; padding: 0; transition: color var(--fx-motion-base) var(--fx-ease-standard); }\n  .fx-theme-switcher__track > .fx-theme-switcher__icon:first-of-type { inset-inline: var(--_p) calc(var(--_w) - var(--_p) - var(--_k)); }\n  .fx-theme-switcher__track > .fx-theme-switcher__icon:last-of-type { inset-inline: calc(var(--_w) - var(--_p) - var(--_k)) var(--_p); }\n  .fx-theme-switcher__knob { position: absolute; inset-block-start: var(--_p); inset-inline-start: var(--_p); inline-size: var(--_k); block-size: var(--_k); border-radius: var(--fx-radius-circle); background: var(--fx-bg-surface); box-shadow: var(--fx-shadow-sm); transition: translate var(--fx-motion-base) var(--fx-ease-standard); }\n  .fx-theme-switcher[aria-checked=\"true\"] .fx-theme-switcher__knob { translate: calc(var(--_w) - var(--_h)) 0; }\n  .fx-theme-switcher[aria-checked=\"true\"]:dir(rtl) .fx-theme-switcher__knob { translate: calc((var(--_w) - var(--_h)) * -1) 0; }\n  \n  .fx-theme-switcher[aria-checked=\"false\"] .fx-theme-switcher__icon:first-of-type,\n  .fx-theme-switcher[aria-checked=\"true\"] .fx-theme-switcher__icon:last-of-type { color: var(--fx-text-primary); }\n  \n  .fx-theme-switcher[data-fx-still] :is(.fx-theme-switcher__knob, .fx-theme-switcher__track, .fx-theme-switcher__icon, .fx-segment__item) { transition: none; }\n  @media (prefers-reduced-motion: reduce) { .fx-theme-switcher__knob, .fx-theme-switcher__track, .fx-theme-switcher__track > .fx-theme-switcher__icon { transition: none; } }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<div class=\"fx-segment fx-theme-switcher\" data-variant=\"focus\" role=\"group\" aria-label=\"Mavzu (fokus)\" data-fx-themeswitch>\n  <button class=\"fx-segment__item\" type=\"button\" data-value=\"light\" aria-pressed=\"false\"><svg class=\"fx-theme-switcher__icon\" viewBox=\"0 0 20 20\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"10\" r=\"3.2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><path d=\"M10 2.5v2M10 15.5v2M2.5 10h2M15.5 10h2M4.7 4.7l1.4 1.4M13.9 13.9l1.4 1.4M4.7 15.3l1.4-1.4M13.9 6.1l1.4-1.4\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\"/></svg><span class=\"fx-segment__label\">Yoruğ</span></button>\n  <button class=\"fx-segment__item\" type=\"button\" data-value=\"dark\" aria-pressed=\"false\"><svg class=\"fx-theme-switcher__icon\" viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M16.5 11.5A6.5 6.5 0 0 1 8.5 3.5a6.5 6.5 0 1 0 8 8z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/></svg><span class=\"fx-segment__label\">Qoronği</span></button>\n  <button class=\"fx-segment__item\" type=\"button\" data-value=\"system\" aria-pressed=\"true\"><svg class=\"fx-theme-switcher__icon\" viewBox=\"0 0 20 20\" aria-hidden=\"true\"><rect x=\"2.5\" y=\"4\" width=\"15\" height=\"10\" rx=\"2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><path d=\"M7 17h6\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\"/></svg><span class=\"fx-segment__label\">Tizim</span></button>\n</div>",
+    "dont": [
+      "Faqat ikonli variantda yorliqni olib taşlamang — .fx-theme-switcher__label ekran öquvçi uçun qoladi.",
+      "Ikki tugmali «oy/quyoş» juftligini alohida tugmalar qilib yasamang — kun/tun uçun bitta switch (data-variant=\"switch\"); «Tizim» kerak bölsa — segment.",
+      "Aylana oçilişni sahifadagi har bir almaştirgiçga qöymang — bitta asosiy (header) yetarli.",
+      "Switch ikoniga loyihaning ölçam klassini (masalan .ik, w-5 h-5) qöşmang — ölçamni komponent beradi (md/sm — tutqiçning 64 %, lg — 20 px). Toza <svg class=\"fx-theme-switcher__icon\"> yoki <use> yetarli.",
+      "Joy bor joyda faqat yozuvli yoki faqat ikonli variantni qöymang — ikon + yozuv (icon-text) tezroq tanib olinadi; faqat ikon — header kabi tor joy uçun."
+    ],
+    "a11y": "role=\"group\" + aria-label; tanlangani aria-pressed=\"true\" (rang bilan birga tanlov şakli ham farq qiladi); ikonli variantda yorliq ekran öquvçi uçun. Switch: role=\"switch\", aria-checked (true = qoronği), aria-label «Qoronği rejim»; Space va Enter almaştiradi, fokus halqasi tugmada.",
+    "qisqa": "Yoruğ yoki qoronği rejimni tanlaş yoxud körinişni qurilma sozlamasiga moslaşga imkon beradi.",
+    "category": "selection",
+    "layer": "molecule",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Sayt footer'i, sozlamalar, profil menyusi.",
+      "Menyu pasti yoki sozlamalar paneli, joy tor, lekin tanlov körinib tursin — fokus (data-variant=\"focus\"): tanlangani ikon + nom, qolganlari ikon. Loyiha öz qiymatini qöşa oladi (masalan «Gibrid» — data-value=\"hybrid\" + data-attr), e'lon qilinmagan qiymat atributga yozilmaydi.",
+      "Landing yoki sayt tepasida körinadigan kun/tun — switch data-size=\"lg\" (78 × 42): butun kapsula bitta tugma, istalgan joyini bosganda almaşadi.",
+      "Sozlamalar paneli va profil menyusi — ikon + yozuv (data-variant=\"icon-text\"), panel eniga data-fill bilan."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Mavzu rangini (brend kutubxonasi) tanlaş",
+        "use": "select"
+      },
+      {
+        "text": "Oddiy ikki holat almaştirgiçi",
+        "use": "segment"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-theme-switcher",
+        "required": true
+      },
+      {
+        "part": "icon",
+        "selector": ".fx-theme-switcher__icon"
+      },
+      {
+        "part": "label",
+        "selector": ".fx-theme-switcher__label"
+      },
+      {
+        "part": "track",
+        "selector": ".fx-theme-switcher__track"
+      },
+      {
+        "part": "knob",
+        "selector": ".fx-theme-switcher__knob"
+      }
+    ],
+    "options": {
+      "variant": {
+        "attr": "data-variant",
+        "default": "text",
+        "values": [
+          {
+            "value": "text",
+            "nom": "Yozuv",
+            "farq": "Uçala rejimning nomi yozuv bilan körinadi.",
+            "ai": "Yoruğ, Qoronği va Tizim tanlovlarini yozuv bilan bering.",
+            "demo": "<div class=\"fx-segment fx-theme-switcher\" role=\"group\" aria-label=\"Mavzu\" data-fx-themeswitch>\n  <button class=\"fx-segment__item\" type=\"button\" data-value=\"light\" aria-pressed=\"false\">Yoruğ</button>\n  <button class=\"fx-segment__item\" type=\"button\" data-value=\"dark\" aria-pressed=\"false\">Qoronği</button>\n  <button class=\"fx-segment__item\" type=\"button\" data-value=\"system\" aria-pressed=\"true\">Tizim</button>\n</div>"
+          },
+          {
+            "value": "icon-text",
+            "note": "ikon + yozuv — eng tuşunarli (sozlamalar paneli, profil menyusi); joy keng bölsa data-fill",
+            "nom": "Ikon va yozuv",
+            "farq": "Har bir rejim belgisi va nomi birga körinadi.",
+            "ai": "Rejim variantlarining har biriga ikon va yozuv qöying.",
+            "demo": "<div class=\"fx-segment fx-theme-switcher\" data-variant=\"icon-text\" role=\"group\" aria-label=\"Mavzu (ikon + yozuv)\" data-fx-themeswitch>\n  <button class=\"fx-segment__item\" type=\"button\" data-value=\"light\" aria-pressed=\"false\"><svg class=\"fx-theme-switcher__icon\" viewBox=\"0 0 20 20\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"10\" r=\"3.2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><path d=\"M10 2.5v2M10 15.5v2M2.5 10h2M15.5 10h2M4.7 4.7l1.4 1.4M13.9 13.9l1.4 1.4M4.7 15.3l1.4-1.4M13.9 6.1l1.4-1.4\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\"/></svg><span class=\"fx-theme-switcher__label\">Yoruğ</span></button>\n  <button class=\"fx-segment__item\" type=\"button\" data-value=\"dark\" aria-pressed=\"false\"><svg class=\"fx-theme-switcher__icon\" viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M16.5 11.5A6.5 6.5 0 0 1 8.5 3.5a6.5 6.5 0 1 0 8 8z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/></svg><span class=\"fx-theme-switcher__label\">Qoronği</span></button>\n  <button class=\"fx-segment__item\" type=\"button\" data-value=\"system\" aria-pressed=\"true\"><svg class=\"fx-theme-switcher__icon\" viewBox=\"0 0 20 20\" aria-hidden=\"true\"><rect x=\"2.5\" y=\"4\" width=\"15\" height=\"10\" rx=\"2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><path d=\"M7 17h6\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\"/></svg><span class=\"fx-theme-switcher__label\">Tizim</span></button>\n</div>"
+          },
+          {
+            "value": "icon",
+            "note": "ixçam, faqat ikonlar",
+            "nom": "Ikon",
+            "farq": "Har bir rejim faqat belgi bilan körinadi.",
+            "ai": "Rejim variantlarini ikon bilan körsating va ularning nomini ekran öquvçi uçun saqlang.",
+            "demo": "<div class=\"fx-segment fx-theme-switcher\" data-variant=\"icon\" role=\"group\" aria-label=\"Mavzu (ixçam)\" data-fx-themeswitch>\n  <button class=\"fx-segment__item\" type=\"button\" data-value=\"light\" aria-pressed=\"false\"><svg class=\"fx-theme-switcher__icon\" viewBox=\"0 0 20 20\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"10\" r=\"3.2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><path d=\"M10 2.5v2M10 15.5v2M2.5 10h2M15.5 10h2M4.7 4.7l1.4 1.4M13.9 13.9l1.4 1.4M4.7 15.3l1.4-1.4M13.9 6.1l1.4-1.4\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\"/></svg><span class=\"fx-theme-switcher__label\">Yoruğ</span></button>\n  <button class=\"fx-segment__item\" type=\"button\" data-value=\"dark\" aria-pressed=\"false\"><svg class=\"fx-theme-switcher__icon\" viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M16.5 11.5A6.5 6.5 0 0 1 8.5 3.5a6.5 6.5 0 1 0 8 8z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/></svg><span class=\"fx-theme-switcher__label\">Qoronği</span></button>\n  <button class=\"fx-segment__item\" type=\"button\" data-value=\"system\" aria-pressed=\"true\"><svg class=\"fx-theme-switcher__icon\" viewBox=\"0 0 20 20\" aria-hidden=\"true\"><rect x=\"2.5\" y=\"4\" width=\"15\" height=\"10\" rx=\"2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><path d=\"M7 17h6\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\"/></svg><span class=\"fx-theme-switcher__label\">Tizim</span></button>\n</div>"
+          },
+          {
+            "value": "focus",
+            "note": "fokus — bandlar enga teng, tanlangani prujina bilan kengayib ikon + nom, qolganlari faqat ikon; sozlamalar, menyu pasti (Ustoz 19.11, Talk prototipi)",
+            "nom": "Fokus",
+            "farq": "Tanlangan rejim kengayadi va uning nomi körinadi.",
+            "ai": "Tanlangan rejimda ikon bilan nomni, qolganlarida faqat ikonni körsating.",
+            "demo": "<div class=\"fx-segment fx-theme-switcher\" data-variant=\"focus\" role=\"group\" aria-label=\"Mavzu (fokus)\" data-fx-themeswitch>\n  <button class=\"fx-segment__item\" type=\"button\" data-value=\"light\" aria-pressed=\"false\"><svg class=\"fx-theme-switcher__icon\" viewBox=\"0 0 20 20\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"10\" r=\"3.2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><path d=\"M10 2.5v2M10 15.5v2M2.5 10h2M15.5 10h2M4.7 4.7l1.4 1.4M13.9 13.9l1.4 1.4M4.7 15.3l1.4-1.4M13.9 6.1l1.4-1.4\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\"/></svg><span class=\"fx-segment__label\">Yoruğ</span></button>\n  <button class=\"fx-segment__item\" type=\"button\" data-value=\"dark\" aria-pressed=\"false\"><svg class=\"fx-theme-switcher__icon\" viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M16.5 11.5A6.5 6.5 0 0 1 8.5 3.5a6.5 6.5 0 1 0 8 8z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/></svg><span class=\"fx-segment__label\">Qoronği</span></button>\n  <button class=\"fx-segment__item\" type=\"button\" data-value=\"system\" aria-pressed=\"true\"><svg class=\"fx-theme-switcher__icon\" viewBox=\"0 0 20 20\" aria-hidden=\"true\"><rect x=\"2.5\" y=\"4\" width=\"15\" height=\"10\" rx=\"2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><path d=\"M7 17h6\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\"/></svg><span class=\"fx-segment__label\">Tizim</span></button>\n</div>"
+          },
+          {
+            "value": "switch",
+            "note": "kun/tun switch — role=\"switch\" + data-cycle",
+            "nom": "Kun va tun",
+            "farq": "Bitta tugma kunduzgi va tungi rejimni almaştiradi.",
+            "ai": "Quyoş va oy tasvirlangan bitta tugma bilan yoruğ va qoronği rejimni almaştiring.",
+            "demo": "<button class=\"fx-theme-switcher\" data-variant=\"switch\" type=\"button\" role=\"switch\" aria-checked=\"false\" aria-label=\"Qoronği rejim\" data-fx-themeswitch data-cycle>\n  <span class=\"fx-theme-switcher__track\" aria-hidden=\"true\"><svg class=\"fx-theme-switcher__icon\" viewBox=\"0 0 20 20\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"10\" r=\"3.2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><path d=\"M10 2.5v2M10 15.5v2M2.5 10h2M15.5 10h2M4.7 4.7l1.4 1.4M13.9 13.9l1.4 1.4M4.7 15.3l1.4-1.4M13.9 6.1l1.4-1.4\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\"/></svg><svg class=\"fx-theme-switcher__icon\" viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M16.5 11.5A6.5 6.5 0 0 1 8.5 3.5a6.5 6.5 0 1 0 8 8z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/></svg><span class=\"fx-theme-switcher__knob\"></span></span>\n</button>"
+          }
+        ]
+      },
+      "reveal": {
+        "attr": "data-reveal",
+        "default": "none",
+        "values": [
+          {
+            "value": "none"
+          },
+          {
+            "value": "circle",
+            "selector": "html:root[data-fx-vt-reveal]",
+            "note": "tugmadan aylana oçiliş (View Transitions) — alohida köriniş emas, istalgan variantga qöşiladi"
+          }
+        ]
+      },
+      "size": {
+        "attr": "data-size",
+        "default": "md",
+        "values": [
+          {
+            "value": "md",
+            "note": "switch: 56 × 28"
+          },
+          {
+            "value": "sm",
+            "note": "switch: 48 × 24 — ziç joy"
+          },
+          {
+            "value": "lg",
+            "note": "switch: 78 × 42, tutqiç 36, ikon 20 — katta format: sayt tepasi, sozlamalar (Ustoz 19.11)"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "selected",
+        "trigger": "attribute",
+        "selector": "[aria-pressed=\"true\"]"
+      },
+      {
+        "name": "dark",
+        "trigger": "attribute",
+        "selector": "[aria-checked=\"true\"]"
+      }
+    ],
+    "accessibility": {
+      "apg": "toolbar",
+      "role": "group",
+      "keyboard": [
+        {
+          "keys": "Tab, Enter, Space",
+          "action": "Mavzuni tanlaydi"
+        },
+        {
+          "keys": "Space, Enter",
+          "action": "Switch: yoruğ ↔ qoronği"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-muted",
+      "--fx-bg-muted-hover",
+      "--fx-bg-pressed",
+      "--fx-bg-surface",
+      "--fx-border-color-focus",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-ease-standard",
+      "--fx-knob-density",
+      "--fx-motion-base",
+      "--fx-radius-circle",
+      "--fx-radius-pill",
+      "--fx-shadow-sm",
+      "--fx-size-control-sm",
+      "--fx-size-icon-md",
+      "--fx-size-icon-sm",
+      "--fx-size-min-target",
+      "--fx-space-1",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-6",
+      "--fx-text-primary",
+      "--fx-text-tertiary",
+      "--fx-z-raised"
+    ],
+    "since": "0.23.0",
+    "updated": "0.197.0",
+    "changes": [
+      {
+        "version": "0.197.0",
+        "date": "2026-11-19",
+        "items": [
+          {
+            "type": "new",
+            "text": "Fokus körinişi (data-variant=\"focus\"): bandlar butun enga teng yoyiladi, tanlangani prujina bilan kengayib ikon + nom körsatadi, qolganlari faqat ikon (nom ekran öquvçi uçun qoladi). Sozlamalar paneli va menyu pasti uçun."
+          },
+          {
+            "type": "improved",
+            "text": "Loyiha öz rejimini qöşa oladi (masalan «Gibrid» — data-value=\"hybrid\" + data-attr): faqat şu almaştirgiç tugmalarida e'lon qilingan qiymat atributga yoziladi, notanış saqlangan qiymat e'tiborsiz qoladi."
+          }
+        ]
+      },
+      {
+        "version": "0.192.1",
+        "date": "2026-11-19",
+        "items": [
+          {
+            "type": "fixed",
+            "text": "Switch ikoni endi yarmining örtasiga margin bilan joylaşadi: loyihaning öz ikon klassi ölçamni bosib ketsa ham ikon nuqtaga aylanmaydi va markazda qoladi. Ölçamlar özgarmadi (md/sm — tutqiçning 64 %, lg — 20 px)."
+          }
+        ]
+      },
+      {
+        "version": "0.192.0",
+        "date": "2026-11-19",
+        "items": [
+          {
+            "type": "new",
+            "text": "Switch'ga katta ölçam data-size=\"lg\" (78 × 42, tutqiç 36, ikon 20): landing va sayt tepasida, sozlamalarda körinadigan kun/tun. Butun kapsula bitta tugma — istalgan joyini bosganda almaşadi, tutqiç joriy rejim ostiga suriladi, klaviatura, data-reveal=\"circle\", data-attr va data-store işlaydi."
+          },
+          {
+            "type": "fixed",
+            "text": "Sahifa oçilganda tutqiç joyiga sakraydi, surilib körinmaydi: statik saytda saqlangan qoronği rejim birinçi kadrda tuzatiladi, animatsiya birinçi bosişdan qaytadi."
+          }
+        ]
+      },
+      {
+        "version": "0.191.1",
+        "date": "2026-11-18",
+        "items": [
+          {
+            "type": "fixed",
+            "text": "Namunada ikki bir xil ikonli guruh qolgan edi — ikkinçisi faqat bosilganda aylana bölib oçilişi bilan farqlanardi. Aylana oçiliş (data-reveal=\"circle\") alohida köriniş emas, endi yozuvli guruhda körsatiladi."
+          }
+        ]
+      },
+      {
+        "version": "0.191.0",
+        "date": "2026-11-18",
+        "items": [
+          {
+            "type": "new",
+            "text": "fx-theme-switcher data-variant=\"icon-text\" — quyoş, oy va ekran ikoni yozuv bilan yonma-yon (Yoruğ · Qoronği · Tizim). Sozlamalar paneli va profil menyusi uçun eng tuşunarli köriniş; panel eniga — data-fill."
+          },
+          {
+            "type": "improved",
+            "text": "Aylana oçiliş namunasida belgilar örniga çiziqli ikonlar — boşqa variantlar bilan bir xil."
+          }
+        ]
+      },
+      {
+        "version": "0.99.12",
+        "date": "2026-10-28",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Kun/tun switch konturisiz: yöl faqat fon bilan, tanlangan holat — tutqiç (Ustoz: «atrofidagi stroke ortiqcha»); klaviatura fokusida FoxUI fokus halqasi aniq beriladi."
+          }
+        ]
+      },
+      {
+        "version": "0.99.1",
+        "date": "2026-10-25",
+        "items": [
+          {
+            "type": "fixed",
+            "text": "data-attr faqat data-* nomini qabul qiladi — boşqa nom (onclick kabi) berilsa ogohlantiriş va standart data-fx-scheme işlaydi (Oqil)."
+          }
+        ]
+      },
+      {
+        "version": "0.99.0",
+        "date": "2026-10-25",
+        "items": [
+          {
+            "type": "new",
+            "text": "Mavzu almaştirgiçda switch varianti (data-variant=\"switch\"): kapsula ustida quyoş va oy, tutqiç joriy rejim ostiga suriladi; bitta tugma role=\"switch\", aria-checked = qoronği; 56 × 28, ziç joy uçun sm. Header uçun ixçam — boş sahifadagi bahaybat tugmalar örniga (Ustoz)."
+          },
+          {
+            "type": "new",
+            "text": "Bola loyihalar uçun: boşlanğiç holat SSR'dagi html atributidan, data-attr (masalan data-theme), data-store=\"none\" — saqlaş loyihada (cookie, API); har almaşuvda «fx-themeswitch» hodisasi (detail.scheme). Aylana oçiliş — data-reveal=\"circle\" (Nozim, Olim)."
+          }
+        ]
+      },
+      {
+        "version": "0.96.0",
+        "date": "2026-10-25",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Bitta tugmali rejim almaştirgiç: data-cycle — bosilsa yoruğ ↔ qoronği (rels pastida)."
+          }
+        ]
+      },
+      {
+        "version": "0.28.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Mavzu almaşinuvida tugmadan aylana bölib oçiliş (data-reveal=\"circle\")"
+          }
+        ]
+      },
+      {
+        "version": "0.23.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Mavzu almaştirgiç: Yoruğ/Qoronği/Tizim"
+          }
+        ]
+      }
+    ]
+  }
+}

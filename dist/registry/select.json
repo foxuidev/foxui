@@ -1,0 +1,210 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "select",
+  "type": "registry:style",
+  "title": "Tanlov (select)",
+  "description": "Röyxatdan bitta qiymat: native <select> maydon şaklida. OTA QOIDA (FX-SELECT-01): har fx-select oçilganda tizim uslubidagi röyxatni körsatadi — sirt, yoy, soya, hover'da muted, tanlangani brend tusida ✓ bilan, strelka oçilganda aylanadi (appearance: base-select; qöllamaydigan brauzerda native). Brauzerning standart (kök fonli) röyxati heç qayerda qolmaydi; fx-input bilan select yozilmaydi — qöriqçi uşlaydi. .fx-select-wrap içiga oling. Böş birinçi variant (value=\"\") — xira matn. Kengaytma: optgroup, ikon/avatar va tavsifli boy röyxat (data-rich), telefonda pastki varaq (data-fx-adaptive). Matn içidagi tanlov (data-variant=\"inline\", 20.10 — heroui.pro Inline Select'dan): «Narx <tanlov> böyiça saralangan» — qutisiz, brend rangida, nuqtali tagçiziq, röyxat — öşa tizim ::picker'i.",
+  "files": [
+    {
+      "path": "foxui/select.css",
+      "type": "registry:file",
+      "target": "foxui/select.css",
+      "content": "@layer fx.components {\n  \n  .fx-select {\n    --_h: var(--fx-control-h-md);\n    appearance: none;\n    inline-size: 100%;\n    block-size: var(--_h);\n    box-sizing: border-box;\n    padding-inline: var(--fx-space-4) calc(var(--fx-space-4) + var(--fx-size-icon-sm) + var(--fx-space-2));\n    font: inherit;\n    font-size: var(--fx-font-size-md);\n    color: var(--fx-text-primary);\n    background-color: var(--fx-bg-field);\n    border: var(--fx-border-width-default) solid var(--fx-border-color-field);\n    border-radius: calc(var(--fx-knob-pill) * var(--_h) / 2 + (1 - var(--fx-knob-pill)) * var(--fx-radius-control));\n    cursor: pointer;\n    transition: border-color var(--fx-motion-fast) var(--fx-ease-standard);\n  }\n  .fx-select-wrap { position: relative; display: block; }\n  .fx-select-wrap::after {\n    content: \"\";\n    position: absolute;\n    inset-block: 0;\n    inset-inline-end: var(--fx-space-4);\n    margin-block: auto;\n    inline-size: var(--fx-size-icon-sm);\n    block-size: var(--fx-size-icon-sm);\n    background: var(--fx-text-tertiary);\n    mask: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E\") center / contain no-repeat;\n    pointer-events: none;\n  }\n  .fx-select:hover { border-color: color-mix(in oklab, var(--fx-border-color-strong) calc((1 - var(--fx-knob-field-fill)) * 100%), transparent); }\n  .fx-select:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: calc(var(--fx-border-width-default) * -1); }\n  .fx-select:has(option[value=\"\"]:checked) { color: var(--fx-text-tertiary); }\n  .fx-select:disabled { background-color: var(--fx-bg-muted); color: var(--fx-text-disabled); cursor: not-allowed; }\n  .fx-select[data-size=\"sm\"] { --_h: var(--fx-control-h-sm); font-size: var(--fx-font-size-sm); }\n  .fx-field[data-invalid] .fx-select { border-color: var(--fx-border-color-error); }\n  \n  .fx-select optgroup { color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-semibold); }\n  .fx-select optgroup > option { color: var(--fx-text-primary); font-size: var(--fx-font-size-md); font-weight: var(--fx-font-weight-regular); }\n  \n  @supports (appearance: base-select) {\n    .fx-select, .fx-select::picker(select), .fx-search__scope, .fx-search__scope::picker(select) { appearance: base-select; }\n    .fx-select { display: flex; align-items: center; }\n    .fx-select-wrap:has(> .fx-select)::after { display: none; } \n    .fx-select::picker-icon { content: \"\"; position: absolute; inset-inline-end: var(--fx-space-4); inline-size: var(--fx-size-icon-sm); block-size: var(--fx-size-icon-sm); background: var(--fx-text-tertiary); mask: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E\") center / contain no-repeat; transition: rotate var(--fx-motion-fast) var(--fx-ease-standard); }\n    .fx-select { position: relative; }\n    .fx-select:open::picker-icon { rotate: 180deg; }\n    \n    .fx-search__scope::picker-icon { content: \"\"; flex: none; inline-size: var(--fx-size-icon-sm); block-size: var(--fx-size-icon-sm); margin-inline-start: var(--fx-space-1); background: currentColor; opacity: 0.7; mask: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E\") center / contain no-repeat; transition: rotate var(--fx-motion-fast) var(--fx-ease-standard); }\n    .fx-search__scope:open::picker-icon { rotate: 180deg; }\n    .fx-search__scope { display: inline-flex; align-items: center; }\n    :is(.fx-select, .fx-search__scope)::picker(select) { margin-block: var(--fx-space-1); padding: var(--fx-space-1); border: var(--fx-border-width-default) solid var(--fx-border-color-surface); border-radius: min(var(--fx-radius-overlay), var(--fx-space-4)); background: var(--fx-bg-surface); box-shadow: var(--fx-shadow-lg); color: var(--fx-text-primary); max-block-size: min(60dvh, calc(var(--fx-space-12) * 8)); overflow-y: auto; opacity: 1; transition: opacity var(--fx-motion-fast) var(--fx-ease-standard), translate var(--fx-motion-fast) var(--fx-ease-standard), display var(--fx-motion-fast) allow-discrete, overlay var(--fx-motion-fast) allow-discrete; }\n    @starting-style { :is(.fx-select, .fx-search__scope):open::picker(select) { opacity: 0; translate: 0 calc(var(--fx-space-1) * -1); } }\n    :is(.fx-select, .fx-search__scope) option { display: flex; align-items: center; gap: var(--fx-space-3); min-block-size: var(--fx-control-h-sm); padding: var(--fx-space-1) var(--fx-space-3); border-radius: min(var(--fx-radius-nav), var(--fx-space-3)); color: var(--fx-text-primary); font-size: var(--fx-font-size-sm); cursor: pointer; }\n    :is(.fx-select, .fx-search__scope) option:is(:hover, :focus-visible) { background: var(--fx-bg-muted); outline: none; }\n    :is(.fx-select, .fx-search__scope) option:checked { background: var(--fx-bg-brand-subtle); color: var(--fx-text-brand); font-weight: var(--fx-font-weight-medium); }\n    :is(.fx-select, .fx-search__scope) option::checkmark { order: 1; margin-inline-start: auto; color: var(--fx-text-brand); }\n    :is(.fx-select, .fx-search__scope) option:disabled { color: var(--fx-text-disabled); cursor: not-allowed; }\n    .fx-select optgroup { padding-block-start: var(--fx-space-2); }\n    .fx-select legend { padding: var(--fx-space-1) var(--fx-space-3); color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-semibold); }\n    \n    .fx-select[data-rich] { padding-inline: var(--fx-space-2); }\n    .fx-select[data-rich] > button { display: flex; align-items: center; inline-size: 100%; padding-inline: var(--fx-space-2); border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }\n    .fx-select[data-rich] option small { display: block; color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); }\n    .fx-select[data-rich] :is(.fx-avatar, svg) { flex: none; }\n  }\n  \n  .fx-select-wrap:has(> .fx-select[data-variant=\"inline\"]) { display: inline-block; vertical-align: baseline; }\n  .fx-select-wrap:has(> .fx-select[data-variant=\"inline\"])::after { inset-inline-end: 0; inline-size: 0.9em; block-size: 0.9em; background: currentColor; color: var(--fx-text-brand); }\n  .fx-select[data-variant=\"inline\"] { --_h: auto; display: inline-flex; inline-size: auto; block-size: auto; min-block-size: 0; padding: 0 calc(var(--fx-space-4) + var(--fx-space-1)) 0 0; border: 0; border-radius: var(--fx-radius-badge); background: transparent; color: var(--fx-text-brand); font: inherit; font-weight: var(--fx-font-weight-medium); text-decoration: underline dotted; text-decoration-thickness: calc(var(--fx-border-width-default) * 1.5); text-underline-offset: 0.2em; }\n  .fx-select[data-variant=\"inline\"]:hover { background: var(--fx-bg-brand-subtle); }\n  .fx-select[data-variant=\"inline\"]:focus-visible { outline-offset: var(--fx-border-width-default); }\n  @supports (appearance: base-select) { .fx-select[data-variant=\"inline\"]::picker-icon { inset-inline-end: 0; inline-size: 0.9em; block-size: 0.9em; background: currentColor; } }\n  @media (forced-colors: active) { .fx-select { border-color: ButtonText; } }\n}\n@layer fx.components {\n  \n  @supports (appearance: base-select) {\n    @media (max-width: 599.98px) {\n      .fx-select[data-fx-adaptive]::picker(select) { position: fixed; inset: auto 0 0 0; box-sizing: border-box; inline-size: 100%; max-block-size: 70dvh; margin: 0; padding-block-end: calc(var(--fx-space-4) + env(safe-area-inset-bottom, 0px)); border-radius: var(--fx-radius-overlay) var(--fx-radius-overlay) 0 0; position-area: none; position-try-fallbacks: none; }\n      .fx-select[data-fx-adaptive] option { min-block-size: var(--fx-size-touch-target); }\n    }\n  }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.209.3",
+    "status": "stable",
+    "example": "<label class=\"fx-field\">\n  <span class=\"fx-label\">Viloyat</span>\n  <span class=\"fx-select-wrap\"><select class=\"fx-select\">\n    <option value=\"\">Tanlang</option>\n    <option>Toşkent</option>\n    <option>Samarqand</option>\n    <option>Farğona</option>\n  </select></span>\n</label>\n<div class=\"fx-select-wrap\"><select class=\"fx-select\" aria-label=\"Şahar\"><optgroup label=\"Viloyat markazlari\"><option>Samarqand</option></optgroup><optgroup label=\"Poytaxt\"><option>Toşkent</option></optgroup></select></div>\n<!-- Moslashuvchi (4.26): boy roʻyxat telefonda pastki varaq -->\n<label class=\"fx-label\" for=\"sel-adapt\">Filial</label>\n<select class=\"fx-select\" id=\"sel-adapt\" data-rich data-fx-adaptive><option>Toşkent</option><option>Samarqand</option><option>Buxoro</option></select>\n<p style=\"margin-block-start:var(--fx-space-6)\">Mijozlar <span class=\"fx-select-wrap\"><select class=\"fx-select\" data-variant=\"inline\" aria-label=\"Saralaş\"><option>oxirgi faollik</option><option>nomi</option><option>qarz miqdori</option></select></span> böyiça, <span class=\"fx-select-wrap\"><select class=\"fx-select\" data-variant=\"inline\" aria-label=\"Davr\"><option>şu oyda</option><option>şu yilda</option><option>hamma vaqt</option></select></span> saralangan.</p>",
+    "dont": [
+      "5 tadan kam variant uçun select qilmang — radio yoki segment.",
+      "Qidiruvli katta röyxat uçun native select yetmaydi — combobox (keyinroq)."
+    ],
+    "a11y": "Native select — klaviatura va ekran öquvçi brauzerning özida. Yorliq <label> bilan boğlansin.",
+    "qisqa": "Oçiladigan röyxatdan bitta bandni tanlaşga yordam beradi va tanlanganini maydonda körsatadi.",
+    "category": "input",
+    "layer": "molecule",
+    "implementation": "css-native",
+    "whenToUse": [
+      "5–15 ta variantdan bittasini tanlaş."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "2–4 variant, hammasi körinsin",
+        "use": "check"
+      },
+      {
+        "text": "Köp variant, qidiruv kerak",
+        "use": "combobox"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "wrap",
+        "selector": ".fx-select-wrap"
+      },
+      {
+        "part": "root",
+        "selector": ".fx-select",
+        "required": true
+      }
+    ],
+    "options": {
+      "size": {
+        "attr": "data-size",
+        "default": "md",
+        "values": [
+          {
+            "value": "sm"
+          },
+          {
+            "value": "md"
+          }
+        ]
+      },
+      "rich": {
+        "attr": "data-rich",
+        "default": null,
+        "values": [
+          {
+            "value": "true",
+            "selector": "[data-rich]"
+          }
+        ]
+      },
+      "adaptive": {
+        "attr": "data-fx-adaptive",
+        "default": null,
+        "values": [
+          {
+            "value": "true",
+            "selector": "[data-fx-adaptive]",
+            "note": "telefonda pastki varaq"
+          }
+        ]
+      },
+      "variant": {
+        "attr": "data-variant",
+        "default": "field",
+        "values": [
+          {
+            "value": "inline",
+            "description": "Matn içidagi tanlov — qutisiz, brend rangida, nuqtali tagçiziq"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "hover",
+        "trigger": "interaction",
+        "selector": ":hover"
+      },
+      {
+        "name": "focus",
+        "trigger": "interaction",
+        "selector": ":focus-visible"
+      },
+      {
+        "name": "disabled",
+        "trigger": "attribute",
+        "selector": ":disabled"
+      }
+    ],
+    "accessibility": {
+      "apg": "listbox",
+      "role": "combobox",
+      "keyboard": [
+        {
+          "keys": "↑ ↓, Enter",
+          "action": "Tanlaydi (brauzer)"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-brand-subtle",
+      "--fx-bg-field",
+      "--fx-bg-muted",
+      "--fx-bg-surface",
+      "--fx-border-color-error",
+      "--fx-border-color-field",
+      "--fx-border-color-focus",
+      "--fx-border-color-strong",
+      "--fx-border-color-surface",
+      "--fx-border-width-default",
+      "--fx-border-width-focus",
+      "--fx-control-h-md",
+      "--fx-control-h-sm",
+      "--fx-ease-standard",
+      "--fx-font-size-md",
+      "--fx-font-size-sm",
+      "--fx-font-size-xs",
+      "--fx-font-weight-medium",
+      "--fx-font-weight-regular",
+      "--fx-font-weight-semibold",
+      "--fx-knob-field-fill",
+      "--fx-knob-pill",
+      "--fx-motion-fast",
+      "--fx-radius-badge",
+      "--fx-radius-control",
+      "--fx-radius-nav",
+      "--fx-radius-overlay",
+      "--fx-shadow-lg",
+      "--fx-size-icon-sm",
+      "--fx-size-touch-target",
+      "--fx-space-1",
+      "--fx-space-12",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-text-brand",
+      "--fx-text-disabled",
+      "--fx-text-primary",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.9.0",
+    "updated": "0.57.0",
+    "changes": [
+      {
+        "version": "0.57.0",
+        "date": "2026-10-20",
+        "items": [
+          {
+            "type": "new",
+            "text": "Matn içidagi tanlov: data-variant=\"inline\" — «Mijozlar <oxirgi faollik> böyiça» — qutisiz, brend rangida, nuqtali tagçiziq; röyxat — tizim ::picker'i"
+          }
+        ]
+      },
+      {
+        "version": "0.36.0",
+        "date": "2026-10-19",
+        "items": [
+          {
+            "type": "new",
+            "text": "Dropdown ota qoidasi (FX-SELECT-01): har fx-select oçilganda tizim uslubidagi röyxat — sirt, yoy, soya, tanlangani brend tusida ✓ bilan; brauzerning kök fonli standart röyxati yöq. Qöriqçi yalanğoç <select>ni build, npx foxui check va MCP validate_snippet'da uşlaydi"
+          }
+        ]
+      },
+      {
+        "version": "0.28.0",
+        "date": "2026-10-18",
+        "items": [
+          {
+            "type": "improved",
+            "text": "Boy röyxat (data-rich) data-fx-adaptive bilan telefonda pastki varaq"
+          }
+        ]
+      },
+      {
+        "version": "0.9.0",
+        "date": "2026-10-17",
+        "items": [
+          {
+            "type": "new",
+            "text": "Tanlov (select) — native, maydon şaklida, strelka bilan; böş variant xira"
+          }
+        ]
+      }
+    ]
+  }
+}

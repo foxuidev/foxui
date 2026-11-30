@@ -1,0 +1,45 @@
+@layer fx.components {
+  
+  .fx-emojipicker { --fx-emojipicker-cols: 8; --fx-emojipicker-h: calc(var(--fx-popover-width) * 0.8); box-sizing: border-box; display: flex; flex-direction: column; gap: var(--fx-space-2); inline-size: min(100%, var(--fx-popover-width)); padding: var(--fx-space-3); border: var(--fx-border-width-default) solid var(--fx-border-color-surface); border-radius: var(--fx-radius-overlay); background: var(--fx-bg-surface); box-shadow: var(--fx-shadow-md); }
+  
+  .fx-emojipicker[popover] { margin: 0; border: var(--fx-border-width-default) solid var(--fx-border-color-surface); color: var(--fx-text-primary); box-shadow: var(--fx-shadow-lg); }
+  .fx-emojipicker[popover]:not(:popover-open) { display: none; }
+  
+  [data-fx-edge="hybrid"] .fx-emojipicker[popover] { --fx-border-color-surface: var(--fx-border-color-default); }
+  .fx-emojipicker[data-variant="sheet"] { --fx-emojipicker-h: 40dvh; inline-size: 100%; border: 0; border-radius: 0; box-shadow: none; }
+  .fx-emojipicker__search { inline-size: 100%; flex: none; }
+  .fx-emojipicker__tabs { flex: none; display: flex; gap: calc(var(--fx-space-1) / 2); padding-block-end: var(--fx-space-2); border-block-end: var(--fx-border-width-default) solid var(--fx-border-color-default); }
+  .fx-emojipicker__tab {
+    position: relative; flex: 1; min-inline-size: 0; display: grid; place-items: center; block-size: var(--fx-size-control-md); padding: 0; border: 0; border-radius: var(--fx-radius-nav);
+    background: transparent; color: var(--fx-text-tertiary); cursor: pointer; transition: background var(--fx-motion-fast) var(--fx-ease-standard), color var(--fx-motion-fast) var(--fx-ease-standard);
+  }
+  .fx-emojipicker__tab svg { inline-size: var(--fx-size-icon-lg); block-size: var(--fx-size-icon-lg); fill: currentColor; }
+  .fx-emojipicker__tab:hover { background: var(--fx-bg-muted); color: var(--fx-text-primary); }
+  .fx-emojipicker__tab:active { background: var(--fx-bg-pressed); }
+  .fx-emojipicker__tab[aria-selected="true"] { background: var(--fx-bg-brand-subtle); color: var(--fx-text-brand); }
+  .fx-emojipicker__tab[aria-selected="true"]::after { content: ""; position: absolute; inset-inline: 25%; inset-block-end: calc(var(--fx-space-1) / 2); block-size: var(--fx-border-width-focus); border-radius: var(--fx-radius-circle); background: var(--fx-bg-brand-solid); }
+  .fx-emojipicker__tab:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: calc(var(--fx-border-width-focus) * -1); }
+  .fx-emojipicker__panel { position: relative; display: grid; gap: var(--fx-space-2); align-content: start; flex: 0 1 var(--fx-emojipicker-h); min-block-size: 0; overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: thin; }
+  .fx-emojipicker__section { display: grid; gap: var(--fx-space-1); }
+  .fx-emojipicker__section[hidden] { display: none; }
+  .fx-emojipicker__label { position: sticky; inset-block-start: 0; z-index: var(--fx-z-raised); padding-block: calc(var(--fx-space-1) / 2); background: var(--fx-bg-surface); color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-medium); }
+  .fx-emojipicker__grid { display: grid; grid-template-columns: repeat(var(--fx-emojipicker-cols), minmax(0, 1fr)); gap: calc(var(--fx-space-1) / 2); align-content: start; }
+  .fx-emojipicker__emoji {
+    position: relative; display: grid; place-items: center; aspect-ratio: 1; min-inline-size: 0; padding: 0; border: 0; border-radius: var(--fx-radius-nav); background: transparent; color: inherit;
+    font-size: var(--fx-font-size-xl); line-height: 1; cursor: pointer; overflow: hidden; -webkit-touch-callout: none; user-select: none; touch-action: manipulation;
+    transition: background var(--fx-motion-fast) var(--fx-ease-standard), scale var(--fx-motion-instant) var(--fx-ease-standard);
+  }
+  .fx-emojipicker__emoji .fx-emoji { inline-size: 78%; block-size: auto; aspect-ratio: 1; margin: 0; vertical-align: middle; pointer-events: none; }
+  
+  .fx-emojipicker[data-set="noto3d"] .fx-emojipicker__emoji { font-size: var(--fx-font-size-lg); }
+  .fx-emojipicker__emoji:hover { background: var(--fx-bg-muted); }
+  .fx-emojipicker__emoji:active { background: var(--fx-bg-pressed); scale: var(--fx-motion-press); }
+  .fx-emojipicker__emoji:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: calc(var(--fx-border-width-focus) * -1); }
+  
+  .fx-emojipicker__emoji[data-skin]::after { content: ""; position: absolute; inset-inline-end: calc(var(--fx-space-1) / 2); inset-block-end: calc(var(--fx-space-1) / 2); inline-size: calc(var(--fx-space-1) * 1.25); block-size: calc(var(--fx-space-1) * 1.25); background: var(--fx-text-tertiary); clip-path: polygon(100% 0, 100% 100%, 0 100%); opacity: 0.7; }
+  .fx-emojipicker__skins { position: fixed; inset: auto; margin: 0; padding: var(--fx-space-1); border: var(--fx-border-width-default) solid var(--fx-border-color-surface); border-radius: var(--fx-radius-overlay); background: var(--fx-bg-surface); color: inherit; box-shadow: var(--fx-shadow-md); gap: calc(var(--fx-space-1) / 2); }
+  .fx-emojipicker__skins:popover-open { display: flex; }
+  .fx-emojipicker__skins .fx-emojipicker__emoji { inline-size: var(--fx-size-control-md); }
+  .fx-emojipicker__skins .fx-emojipicker__emoji[aria-checked="true"] { background: var(--fx-bg-brand-subtle); }
+  .fx-emojipicker__empty { padding: var(--fx-space-6) var(--fx-space-3); color: var(--fx-text-tertiary); font-size: var(--fx-font-size-sm); text-align: center; }
+}
