@@ -1,11 +1,12 @@
 {
-  "name": "foxui",
+  "name": "foxuidev",
   "version": "0.220.0",
   "description": "FoxUI — bepul yadro: tokenlar, mavzular, 291 komponent, qöriqçi va CLI. MCP — bepul komponentlar uçun. Pro (15 og'ir vidjet, tayyor ilovalar, MCP Pro) — foxui.dev.",
   "type": "module",
   "license": "MIT",
   "homepage": "https://foxui.dev",
   "bin": {
+    "foxuidev": "bin/foxui.mjs",
     "foxui": "bin/foxui.mjs"
   },
   "style": "dist/foxui.css",

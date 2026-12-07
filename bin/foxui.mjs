@@ -21,43 +21,43 @@ const rules = readJson(join(DIST, 'rules.json'), []);
 
 const HELP = `foxui ${pkgVersion()} — FoxUI dizayn tizimi
 
-  npx foxui init [--style hard|medium|soft|round] [--theme <mavzu>] [--font <sarlavha>] [--body <matn>] [--harness claude|cursor|agents]... [--dry-run]
+  npx foxuidev init [--style hard|medium|soft|round] [--theme <mavzu>] [--font <sarlavha>] [--body <matn>] [--harness claude|cursor|agents]... [--dry-run]
       loyihani ulaydi: foxui.json (uslub va rang mavzusi), tanlangan AI muhitlariga qoidalar (standart: agents)
-  npx foxui themes               rang kutubxonasi: mavzular röyxati (+ brendlar ilhomidagi mavzular)
-  npx foxui theme --brand "#2563EB" [--name mening-brend] [--label "Brendim"] [--out foxui-theme.css] [--dry-run]
+  npx foxuidev themes               rang kutubxonasi: mavzular röyxati (+ brendlar ilhomidagi mavzular)
+  npx foxuidev theme --brand "#2563EB" [--name mening-brend] [--label "Brendim"] [--out foxui-theme.css] [--dry-run]
       brend rangingizdan töliq mavzu: neytral, brend şkalasi, pastellar, yoruğ va qoronği rejim (AA kontrast)
-  npx foxui fonts                şrift kutubxonasi: juftliklar röyxati
-  npx foxui list                 komponentlar röyxati
-  npx foxui add <nom>... [--dir foxui] [--dry-run]
+  npx foxuidev fonts                şrift kutubxonasi: juftliklar röyxati
+  npx foxuidev list                 komponentlar röyxati
+  npx foxuidev add <nom>... [--dir foxui] [--dry-run]
       komponent CSS'ini loyihaga nusxalaydi (özgartiriş uçun)
-  npx foxui build [katalog]... [--out foxui] [--include nom,…] [--exclude nom,…] [--full-tokens] [--dry-run]
+  npx foxuidev build [katalog]... [--out foxui] [--include nom,…] [--exclude nom,…] [--full-tokens] [--dry-run]
       sahifa va kodni körib, faqat işlatilgan komponentlardan bitta foxui.css va bitta foxui.js yiğadi
-  npx foxui sync [--dry-run] [--force]
+  npx foxuidev sync [--dry-run] [--force]
       foxui.json «sync» bölimi böyiça şu relizdan nusxa oladi (işlatilgan komponentlar, şablonlar, liboslar, ikonlar)
       va foxui.lock yozadi; nusxa qölda özgartirilgan bölsa töxtaydi (--force — ustidan yozadi)
-  npx foxui emoji [--out public/emoji] [--set noto3d|native] [--olcham 72,128] [--tar <fayl>]
+  npx foxuidev emoji [--out public/emoji] [--set noto3d|native] [--olcham 72,128] [--tar <fayl>]
       emoji töplami loyihaning öz papkasiga: ma'lumot (uz.json) + Noto 3D rasmlari (sha256 bilan tekşiriladi; --tar — oflayn)
-  npx foxui tanla [<komponent> <atribut>=<qiymat>…] [--olib-tashla] [--dry-run]
+  npx foxuidev tanla [<komponent> <atribut>=<qiymat>…] [--olib-tashla] [--dry-run]
       loyiha tanlagan variant körinişi (foxui.json «tanlov»): MCP get_component uni birinçi beradi;
       argumentsiz — röyxat; --olib-tashla — olib taşlaş (komponentsiz — hamma yetim yozuv)
-  npx foxui update [--dry-run]   özgarişlar röyxati + nusxalarni yangilaş (siz özgartirganiga tegilmaydi)
-  npx foxui check [yöl]...      CSS va özbekça matnni qoidalarga tekşiradi (xato bölsa çiqiş kodi 1);
+  npx foxuidev update [--dry-run]   özgarişlar röyxati + nusxalarni yangilaş (siz özgartirganiga tegilmaydi)
+  npx foxuidev check [yöl]...      CSS va özbekça matnni qoidalarga tekşiradi (xato bölsa çiqiş kodi 1);
                                  yöl berilmasa — foxui.json «check.paths», u ham bölmasa butun loyiha
-  npx foxui check --baseline     hozirgi topilmalarni foxui-baseline.json ga yozadi: keyin faqat YANGI topilma xato
+  npx foxuidev check --baseline     hozirgi topilmalarni foxui-baseline.json ga yozadi: keyin faqat YANGI topilma xato
                                  (eski kod — baseline, yangi kod — qattiq; Qarorlar 01.11, Task #790). FX-SELECT-01 baseline'ga kirmaydi.
-  npx foxui tokens [--filter radius]
-  npx foxui mcp                  AI agentlar uçun MCP server (stdio)
-  npx foxui yozuv "matn"         eski lotin → yangi alifbo (sinaş uçun); --eski, --kirill — yangi alifbodan; --kirilldan — özbek kirilldan yangiga
-  npx foxui yozuv migrate --psql "<ulanish>" --ustun jadval.ustun[:matn|:html|:json]... [--kalit id|a,b] [--kutilgan N] [--qoldir "Nom,Ibora"] [--json-kalit "days,work_hours"]
+  npx foxuidev tokens [--filter radius]
+  npx foxuidev mcp                  AI agentlar uçun MCP server (stdio)
+  npx foxuidev yozuv "matn"         eski lotin → yangi alifbo (sinaş uçun); --eski, --kirill — yangi alifbodan; --kirilldan — özbek kirilldan yangiga
+  npx foxuidev yozuv migrate --psql "<ulanish>" --ustun jadval.ustun[:matn|:html|:json]... [--kalit id|a,b] [--kutilgan N] [--qoldir "Nom,Ibora"] [--json-kalit "days,work_hours"]
       bazadagi matnni yangi alifboga: standart — quruq sinov (özgariş soni, 10 namuna, teskari farq, aralaş söz);
       --yoz --zaxira <papka> — eski qiymatlar zaxiraga (600), bitta tranzaksiya; slug/url/email/telefon ustunlari rad etiladi
       --kutilgan N — quruq sinovdagi QATOR soni («N tasi özgaradi»); boşqa son çiqsa heç narsa yozilmaydi (ROLLBACK)
-  npx foxui yozuv fayl <yöl|glob>... [--yoz] [--zaxira <papka>] [--kutilgan N] [--tutuq] [--qoldir "Nom"] [--json-kalit "a,b"]
+  npx foxuidev yozuv fayl <yöl|glob>... [--yoz] [--zaxira <papka>] [--kutilgan N] [--tutuq] [--qoldir "Nom"] [--json-kalit "a,b"]
                                  .astro .html .md .mdx .txt .json .ts .js fayllar matnini yangi alifboga; standart — quruq sinov;
                                  --kutilgan N — quruq sinovdagi SÖZ soni («…, N söz»); farq qilsa heç bir fayl yozilmaydi
-  npx foxui yozuv qaytar --psql "<ulanish>" --zaxira <fayl.json>   zaxiradan tiklaydi (jarayon yarim yolda ölgan bölsa — <fayl>.json.qoralama ham)
+  npx foxuidev yozuv qaytar --psql "<ulanish>" --zaxira <fayl.json>   zaxiradan tiklaydi (jarayon yarim yolda ölgan bölsa — <fayl>.json.qoralama ham)
 
-Ulaniş: CSS'da  @import "foxui";   HTML'da  <html data-fx-personality="medium" data-fx-theme="graphite">`;
+Ulaniş: CSS'da  @import "foxuidev";   HTML'da  <html data-fx-personality="medium" data-fx-theme="graphite">`;
 
 function report(project) {
   if (!project.changes.length) { console.log('Özgariş yöq.'); return; }
@@ -76,8 +76,8 @@ function init() {
   if (!mods.personality.contexts[style]) { console.error(`Noma'lum uslub: ${style}. Bor: ${Object.keys(mods.personality.contexts).join(', ')}`); process.exit(2); }
   const font = opt('font', p.config?.font || mods.font.default), body = opt('body', p.config?.body || mods.body.default);
   if (!mods.body.contexts[body]) { console.error(`Noma'lum matn şrifti: ${body}. Bor: ${Object.keys(mods.body.contexts).join(', ')}`); process.exit(2); }
-  if (!mods.font.contexts[font]) { console.error(`Noma'lum şrift: ${font}. Bor: ${Object.keys(mods.font.contexts).join(', ')} (npx foxui fonts)`); process.exit(2); }
-  if (!mods.theme.contexts[theme]) { console.error(`Noma'lum mavzu: ${theme}. Bor: ${Object.keys(mods.theme.contexts).join(', ')} (npx foxui themes)`); process.exit(2); }
+  if (!mods.font.contexts[font]) { console.error(`Noma'lum şrift: ${font}. Bor: ${Object.keys(mods.font.contexts).join(', ')} (npx foxuidev fonts)`); process.exit(2); }
+  if (!mods.theme.contexts[theme]) { console.error(`Noma'lum mavzu: ${theme}. Bor: ${Object.keys(mods.theme.contexts).join(', ')} (npx foxuidev themes)`); process.exit(2); }
   p.config = { $schema: `${readJson(join(DIST, 'manifest.json')).site}/schema/foxui.json`, version: pkgVersion(), personality: style, theme, font, body, harness: chosen, dir: p.config?.dir || 'foxui', components: p.config?.components || [] };
   p.write('foxui.json', JSON.stringify(p.config, null, 2) + '\n', 'loyiha sozlamasi');
   for (const h of chosen) {
@@ -89,7 +89,7 @@ function init() {
   p.changes = p.changes.filter((c, i, a) => a.findIndex(x => x.path === c.path) === i);
   p.save();
   report(p);
-  console.log(`\nKeyingi qadam: CSS'ga  @import "foxui";  qöşing va <html data-fx-personality="${style}" data-fx-theme="${theme}" data-fx-font="${font}" data-fx-body="${body}">.${mods.font.labels?.[font]?.css ? `\nSarlavha şrifti: @import "foxui/fonts/${font}.css";` : ''}${mods.body.labels?.[body]?.css ? `\nMatn şrifti: @import "foxui/fonts/body-${body}.css";` : ''}`);
+  console.log(`\nKeyingi qadam: CSS'ga  @import "foxuidev";  qöşing va <html data-fx-personality="${style}" data-fx-theme="${theme}" data-fx-font="${font}" data-fx-body="${body}">.${mods.font.labels?.[font]?.css ? `\nSarlavha şrifti: @import "foxuidev/fonts/${font}.css";` : ''}${mods.body.labels?.[body]?.css ? `\nMatn şrifti: @import "foxuidev/fonts/body-${body}.css";` : ''}`);
 }
 
 function themes() {
@@ -97,14 +97,14 @@ function themes() {
   for (const id of Object.keys(t.contexts)) console.log(`${id.padEnd(12)} ${t.labels?.[id]?.label || id}${t.labels?.[id]?.brand ? `  (brend ${t.labels[id].brand})` : ''}${id === t.default ? '  — standart' : ''}`);
   const brands = readJson(join(DIST, 'themes/index.json'), []);
   if (brands.length) { console.log('\nBrendlar ilhomida (alohida fayl: foxui/themes/<nom>.css):'); for (const b of brands) console.log(`${b.id.padEnd(12)} ${b.label}  (brend ${b.brand})`); }
-  console.log('\nTanlaş: <html data-fx-theme="…">  yoki  npx foxui init --theme …\nÖz brendingiz: npx foxui theme --brand "#hex"');
+  console.log('\nTanlaş: <html data-fx-theme="…">  yoki  npx foxuidev init --theme …\nÖz brendingiz: npx foxuidev theme --brand "#hex"');
 }
 
 // Brend rangidan mavzu (20.10, heroui.pro «Add your brand» kabi): lib/theme.mjs — build va saytdagi generator bilan bir yadro.
 async function theme() {
   const { makeTheme, themeCss } = await import('../lib/theme.mjs');
   const brand = opt('brand'), name = opt('name', 'mening-brend'), label = opt('label', 'Brendim');
-  if (!/^#?[0-9a-f]{6}$/i.test(brand || '') || !/^[a-z][a-z0-9-]*$/.test(name)) { console.error('Işlatiş: npx foxui theme --brand "#2563EB" [--name mening-brend] [--label "Brendim"] [--out foxui-theme.css]'); process.exit(2); }
+  if (!/^#?[0-9a-f]{6}$/i.test(brand || '') || !/^[a-z][a-z0-9-]*$/.test(name)) { console.error('Işlatiş: npx foxuidev theme --brand "#2563EB" [--name mening-brend] [--label "Brendim"] [--out foxui-theme.css]'); process.exit(2); }
   const t = makeTheme(brand.startsWith('#') ? brand : '#' + brand, { label });
   const css = themeCss(name, t, readJson(join(DIST, 'theme-template.json')));
   const out = opt('out', `foxui-theme-${name}.css`);
@@ -116,16 +116,16 @@ async function theme() {
 function fonts() {
   const mods = readJson(join(DIST, 'tokens.json')).modifiers;
   for (const [title, t] of [['Matn (data-fx-body) — etalonlar:', mods.body], ['\nSarlavha (data-fx-font):', mods.font]]) { console.log(title); for (const id of Object.keys(t.contexts)) { const l = t.labels?.[id]; console.log(`${id.padEnd(12)} ${l?.label || id}${l?.metrics ? `  (${[...new Set(Object.values(l.metrics).map(m => m.family))].join(' + ')})` : ''}${id === t.default ? '  — standart' : ''}`); } }
-  console.log('\nTanlaş: <html data-fx-body="…" data-fx-font="…">  yoki  npx foxui init --body … --font …');
+  console.log('\nTanlaş: <html data-fx-body="…" data-fx-font="…">  yoki  npx foxuidev init --body … --font …');
 }
 
-// npx foxui tanla — loyiha tanlagan variant (foxui.json «tanlov»; WDS Tamoyillar 27.11, Mister Fox 27.11): MCP get_component uni birinçi beradi.
+// npx foxuidev tanla — loyiha tanlagan variant (foxui.json «tanlov»; WDS Tamoyillar 27.11, Mister Fox 27.11): MCP get_component uni birinçi beradi.
 //   tanla                                  — joriy tanlov röyxati (yetimlari belgilanadi)
 //   tanla <komponent> <atribut>=<qiymat>…  — tanlaş (qiymat pasportda bölişi şart)
 //   tanla <komponent> [<atribut>] --olib-tashla — olib taşlaş; argumentsiz --olib-tashla — hamma yetim yozuvni tozalaş
 async function tanla() {
   const p = join(cwd, 'foxui.json'), cfg = readJson(p, null);
-  if (!cfg) { console.error('foxui.json yöq — avval: npx foxui init'); process.exitCode = 2; return; }
+  if (!cfg) { console.error('foxui.json yöq — avval: npx foxuidev init'); process.exitCode = 2; return; }
   const [komp, ...juft] = positional, olib = flags.has('--olib-tashla');
   const t = cfg.tanlov && typeof cfg.tanlov === 'object' && !Array.isArray(cfg.tanlov) ? cfg.tanlov : {};
   const yoz = izoh => {
@@ -137,7 +137,7 @@ async function tanla() {
   const qator = y => `  ${y.ok ? '✓' : '✗'} ${y.komponent} ${y.kalit}=${y.qiymat}${y.ok ? '' : `  — ${y.sabab}`}`;
   if (!komp && !olib) {
     const y = tanlovYozuvlar(cfg.tanlov);
-    console.log(y.length ? `Tanlov (${y.length}):\n${y.map(qator).join('\n')}` : 'Tanlov böş. Tanlaş: npx foxui tanla <komponent> <atribut>=<qiymat> (variant kartasi: foxui.dev/design-system/<komponent>/#variantlar)');
+    console.log(y.length ? `Tanlov (${y.length}):\n${y.map(qator).join('\n')}` : 'Tanlov böş. Tanlaş: npx foxuidev tanla <komponent> <atribut>=<qiymat> (variant kartasi: foxui.dev/design-system/<komponent>/#variantlar)');
     if (y.some(x => !x.ok)) process.exitCode = 1; return;
   }
   if (!komp && olib) {
@@ -158,8 +158,8 @@ async function tanla() {
   for (const a of positional) if (!a.includes('=')) guruh.push([a, []]); else guruh.at(-1)[1].push(a);
   for (const [komp, juft] of guruh) {
   const it = registryItem(komp);
-  if (!it) { console.error(`«${komp}» komponenti yöq. Röyxat: npx foxui list`); process.exitCode = 2; return; }
-  if (!juft.length) { console.error(`Atribut va qiymat kerak: npx foxui tanla ${komp} <atribut>=<qiymat>`); process.exitCode = 2; return; }
+  if (!it) { console.error(`«${komp}» komponenti yöq. Röyxat: npx foxuidev list`); process.exitCode = 2; return; }
+  if (!juft.length) { console.error(`Atribut va qiymat kerak: npx foxuidev tanla ${komp} <atribut>=<qiymat>`); process.exitCode = 2; return; }
   for (const a of juft) {
     const i = a.indexOf('='), k = a.slice(0, i), v = a.slice(i + 1), oq = i > 0 && tanlovOq(it.meta, k);
     if (!oq) { console.error(`«${komp}»da «${i > 0 ? k : a}» öqi yöq. Bor: ${Object.entries(it.meta.options || {}).map(([n, o]) => `${o.attr} (${n})`).join(', ') || '—'}`); process.exitCode = 2; return; }
@@ -221,12 +221,12 @@ function build() {
 
 function add() {
   const p = new Project(cwd, { dryRun });
-  if (!p.initialized) { console.error('Avval: npx foxui init'); process.exit(2); }
-  if (!positional.length) { console.error('Qaysi komponent? Masalan: npx foxui add button'); process.exit(2); }
+  if (!p.initialized) { console.error('Avval: npx foxuidev init'); process.exit(2); }
+  if (!positional.length) { console.error('Qaysi komponent? Masalan: npx foxuidev add button'); process.exit(2); }
   const dir = opt('dir', p.config.dir || 'foxui');
   for (const name of positional) {
     const item = registryItem(name);
-    if (!item) { const pro = readJson(join(DIST, 'pro.json'), { components: [] }).components.includes(name); console.error(pro ? `«${name}» — Pro komponent: litsenziya kaliti bilan olinadi. https://foxui.dev/narxlar/` : `«${name}» yöq. Röyxat: npx foxui list`); process.exitCode = 2; continue; }
+    if (!item) { const pro = readJson(join(DIST, 'pro.json'), { components: [] }).components.includes(name); console.error(pro ? `«${name}» — Pro komponent: litsenziya kaliti bilan olinadi. https://foxui.dev/narxlar/` : `«${name}» yöq. Röyxat: npx foxuidev list`); process.exitCode = 2; continue; }
     const r = p.writeOwnedFile(`${dir}/${name}.css`, item.files[0].content, `${item.title} v${item.meta.version}`);
     if (r === 'same') console.log(`  ${name}: allaqaçon eng sönggi`);
     if (!p.config.components.includes(name)) p.config.components.push(name);
@@ -249,7 +249,7 @@ function sync() {
 // emoji töplami: ma'lumot (uz.json) paketdan, Noto 3D rasmlari — qadalgan arxivdan (sha256), loyihaning öz papkasiga (lib/emoji-ornat.mjs)
 async function emoji() {
   const cfg = readJson(join(cwd, 'foxui.json'), {})?.emoji || {}, out = opt('out', cfg.out);
-  if (!out) { console.error('Papka kerak: npx foxui emoji --out public/emoji  (yoki foxui.json: { "emoji": { "out": "public/emoji" } })'); process.exit(2); }
+  if (!out) { console.error('Papka kerak: npx foxuidev emoji --out public/emoji  (yoki foxui.json: { "emoji": { "out": "public/emoji" } })'); process.exit(2); }
   const set = opt('set', cfg.set || 'noto3d'), olchamlar = String(opt('olcham', (cfg.olcham || [72]).join(','))).split(',').map(Number);
   if (!['noto3d', 'native'].includes(set)) { console.error('--set noto3d | native'); process.exit(2); }
   const { emojiOrnat, emojiYukla } = await import('../lib/emoji-ornat.mjs');
@@ -263,7 +263,7 @@ async function emoji() {
 
 function update() {
   const p = new Project(cwd, { dryRun });
-  if (!p.initialized) { console.error('Avval: npx foxui init'); process.exit(2); }
+  if (!p.initialized) { console.error('Avval: npx foxuidev init'); process.exit(2); }
   const from = p.config.version, to = pkgVersion();
   const newer = changelog().filter(e => cmpVer(e.version, from) > 0);
   console.log(from === to ? `Versiya: ${to} (özgarmagan)` : `Versiya: ${from} → ${to}`);
@@ -405,10 +405,10 @@ function check() {
   const BL = join(cwd, 'foxui-baseline.json'), iz = f => [f.id || f.check, String(f.file || '').replace(/\\/g, '/'), String(f.found || '').replace(/\s+/g, ' ').trim()].join('|');
   const baseOlmaydi = f => f.check === 'select-native' || f.id === 'FX-SELECT-01';
   // CI'da --baseline rad (Oqil 02.11): har yurişda joriy xatolarni muzlatib, himoyani öldirmasin — baseline faqat qölda, lokal
-  if (flags.has('--baseline') && process.env.CI) { console.error("«--baseline» CI'da ishlamaydi: CI faqat «npx foxui check». Baseline'ni lokal yarating va commit qiling."); process.exit(2); }
+  if (flags.has('--baseline') && process.env.CI) { console.error("«--baseline» CI'da ishlamaydi: CI faqat «npx foxuidev check». Baseline'ni lokal yarating va commit qiling."); process.exit(2); }
   if (flags.has('--baseline')) {
     const sanoq = {}; for (const f of xatolar(findings)) if (!baseOlmaydi(f)) sanoq[iz(f)] = (sanoq[iz(f)] || 0) + 1;
-    writeFileSync(BL, JSON.stringify({ $izoh: "npx foxui check --baseline — eski topilmalar; yangi kodda xato bölsa baribir yiqiladi. Qöl bilan qöşmang, faqat kamaytiring.", yaratilgan: new Date().toISOString().slice(0, 10), izlar: sanoq }, null, 2) + '\n');
+    writeFileSync(BL, JSON.stringify({ $izoh: "npx foxuidev check --baseline — eski topilmalar; yangi kodda xato bölsa baribir yiqiladi. Qöl bilan qöşmang, faqat kamaytiring.", yaratilgan: new Date().toISOString().slice(0, 10), izlar: sanoq }, null, 2) + '\n');
     console.error(`Baseline: ${Object.values(sanoq).reduce((a, b) => a + b, 0)} ta eski topilma → foxui-baseline.json`);
   }
   const base = readJson(BL, null)?.izlar;
@@ -417,7 +417,7 @@ function check() {
     for (const f of findings) { const k = iz(f); if (!f.ogoh && !baseOlmaydi(f) && qolgan[k] > 0) { qolgan[k]--; yashirildi++; } else yangi.push(f); }
     findings.length = 0; findings.push(...yangi);
     const eskir = Object.values(qolgan).reduce((a, b) => a + (b > 0 ? b : 0), 0);
-    (flags.has('--json') ? console.error : console.log)(`Baseline: ${yashirildi} ta eski topilma o'tkazildi${eskir ? `; ${eskir} tasi tuzatilgan — «npx foxui check --baseline» bilan ro'yxatni qisqartiring` : ''}.`);
+    (flags.has('--json') ? console.error : console.log)(`Baseline: ${yashirildi} ta eski topilma o'tkazildi${eskir ? `; ${eskir} tasi tuzatilgan — «npx foxuidev check --baseline» bilan ro'yxatni qisqartiring` : ''}.`);
   }
   if (hisob.length) (flags.has('--json') ? console.error : console.log)(hisob.map(h => `Istisno: ${h.yol} — ${h.qoida.join(', ')} — ${h.n} ta topilma o'tkazildi (sabab: ${h.sabab}; qaror: ${h.qaror})`).join('\n'));
   if (flags.has('--json')) { console.log(JSON.stringify(findings, null, 2)); }
@@ -506,7 +506,7 @@ async function yozuv() {
       const { faylMigrate } = await import('../lib/yozuv-fayl.mjs');
       const ro = s => (opt(s, '') || '').split(',').map(x => x.trim()).filter(Boolean);
       const yoz = flags.has('--yoz') && !dryRun, naqsh = positional.slice(1);
-      if (!naqsh.length) throw new Error('fayl, papka yoki glob kerak: npx foxui yozuv fayl "src/**/*.astro"');
+      if (!naqsh.length) throw new Error('fayl, papka yoki glob kerak: npx foxuidev yozuv fayl "src/**/*.astro"');
       console.log(yoz ? 'YOZIŞ' : 'QURUQ SINOV — heç narsa yozilmaydi (yoziş: --yoz, git toza bölmasa --zaxira <papka>)');
       const r = faylMigrate({ naqsh, yoz, zaxira: opt('zaxira'), tutuq: flags.has('--tutuq'), qoldir: ro('qoldir'), jsonKalit: ro('json-kalit'), kutilgan: opt('kutilgan') });
       if (yoz && r.rad.length) process.exitCode = 1;
