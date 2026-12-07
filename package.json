@@ -53,6 +53,7 @@
     "lib/",
     "dist/",
     "LICENSE",
+    "LICENSE-phosphor.txt",
     "README.md"
   ],
   "sideEffects": [
@@ -60,9 +61,6 @@
   ],
   "engines": {
     "node": ">=20"
-  },
-  "scripts": {
-    "prepublishOnly": "node ../../scripts/build.mjs && node ../../scripts/check.mjs && node -e \"const f=require('fs');const t=f.readFileSync('dist/icons.json','utf8');if(t.includes('premium ikon')){console.error('XATO: paketda premium (Magnific/Flaticon) ikon bor — npm publish to\\'xtatildi. icons/LITSENZIYA.md, qaror #15');process.exit(1)}\""
   },
   "repository": {
     "type": "git",

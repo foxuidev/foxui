@@ -15,3 +15,5 @@ npx foxui list   # bepul komponentlar röyxati
 **Pro** (foxui.dev): 15 ta og'ir vidjet (`board`, `datagrid`, `editor`, `flowchart`, `gantt`, `globe`, `globus`, `graph`, `imagecrop`, `import`, `orgchart`, `schedule`, `signature`, `treegrid`, `virtuallist`), tayyor ilovalar (CRM, admin, moliya, vazifalar, LMS…), brendlar ilhomidagi liboslar, AI agentlar uçun MCP Pro, har haftalik yangilaniş. https://foxui.dev/narxlar/
 
 Brend rangingizdan mavzu: `npx foxui theme --brand "#2563EB"`.
+
+Ikonlar: Phosphor Icons 2.1.1 (MIT — `LICENSE-phosphor.txt`).
