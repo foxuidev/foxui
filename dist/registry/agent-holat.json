@@ -1,0 +1,197 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "agent-holat",
+  "type": "registry:style",
+  "title": "Agent holati",
+  "description": "AI agent hozir nima qilayotganini aytadigan mini animatsiya: 13 holat (öylaş, reja, qidiruv, öqiş, buyruq, yoziş, sinov, tuzatiş, yuklaş, javob kutiş, tayyor, töxtatildi, xato), har birida harakat özi ma'noni bildiradi. Ikki köriniş: «zarra» — nuqtalardan qurilgan şakl, «chiziq» — bitta çiziqli geometriya. Ölçam 16, 24 va 48 px; 16 px da nuqta soni kamayadi va şakl soddalaşadi. Rang tokenlardan: asos — matn rangi, urğu — brend (xato holatida — xato rangi). Yakuniy holatlar (tayyor, töxtatildi, xato) bir marta öynab, tinç turadi. Sahifadagi hamma belgi bitta kadr siklida çiziladi; ekrandan taşqarida va yaşirin tabda töxtaydi; harakat kamaytirilgan bölsa — statik belgi.",
+  "files": [
+    {
+      "path": "foxui/agent-holat.css",
+      "type": "registry:file",
+      "target": "foxui/agent-holat.css",
+      "content": "@layer fx.components {\n  \n  .fx-agent-holat {\n    --_s: var(--fx-size-icon-lg);\n    position: relative;\n    display: inline-block;\n    flex: none;\n    inline-size: var(--_s);\n    block-size: var(--_s);\n    vertical-align: middle;\n    color: var(--fx-text-primary);\n    text-decoration-color: var(--fx-text-brand);\n  }\n  .fx-agent-holat[data-size=\"sm\"] { --_s: var(--fx-size-icon-sm); }\n  .fx-agent-holat[data-size=\"lg\"] { --_s: calc(var(--fx-size-icon-lg) * 2); }\n  \n  \n  .fx-agent-holat[data-holat=\"xato\"] { text-decoration-color: var(--fx-text-error); }\n  .fx-agent-holat[data-holat=\"toxtatildi\"] { color: var(--fx-text-secondary); }\n  \n  .fx-agent-holat__kanvas { display: block; inline-size: 100%; block-size: 100%; contain: strict; }\n  \n  .fx-agent-holat:not([data-fx-ready])::before { content: \"\"; position: absolute; inset: 36%; border-radius: var(--fx-radius-circle); background: color-mix(in oklab, currentColor 45%, transparent); }\n  \n  .fx-agent-holat-qator { display: inline-flex; align-items: center; gap: var(--fx-space-2); min-block-size: var(--fx-size-min-target); color: var(--fx-text-secondary); font-size: var(--fx-font-size-sm); }\n  @media (forced-colors: active) { .fx-agent-holat { color: CanvasText; text-decoration-color: Highlight; } }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.220.0",
+    "status": "stable",
+    "example": "<span class=\"fx-agent-holat\" data-fx-agentholat data-holat=\"oylash\" data-size=\"lg\"></span>\n<span class=\"fx-agent-holat\" data-fx-agentholat data-holat=\"qidiruv\" data-variant=\"chiziq\" data-size=\"lg\"></span>\n<span class=\"fx-agent-holat\" data-fx-agentholat data-holat=\"tayyor\"></span>\n<p class=\"fx-agent-holat-qator\" role=\"status\"><span class=\"fx-agent-holat\" data-fx-agentholat data-holat=\"yozish\" data-size=\"sm\" aria-hidden=\"true\"></span>Jony · Yozyapman…</p>",
+    "dont": [
+      "Belgini matnsiz qoldirmang — yonida holat sözi yoki aria-label bölsin.",
+      "Bir qatorda bir neçta holat belgisini yonma-yon qöymang — agent bir vaqtda bitta iş qiladi.",
+      "Oddiy yuklaniş uçun işlatmang — spinner yoki skelet."
+    ],
+    "a11y": "role=\"img\" va aria-label (holat matni) özi qöyiladi. Yonida körinadigan matn bölsa — belgiga aria-hidden=\"true\", qatorga role=\"status\".",
+    "qisqa": "Agent hozir nima qilayotganini kiçik jonli belgi va bitta söz bilan körsatadi.",
+    "category": "feedback",
+    "layer": "molecule",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Çat, vazifa yoki agent röyxatida agentning joriy işini körsatiş.",
+      "Uzoq davom etadigan AI jarayonida qadam almaşişini bildiriş."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Tuzilmasi noma'lum qisqa kutiş",
+        "use": "spinner"
+      },
+      {
+        "text": "Sahifa yoki röyxat yuklanişi",
+        "use": "skeleton"
+      },
+      {
+        "text": "Foizi ma'lum jarayon",
+        "use": "progress"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-agent-holat",
+        "required": true
+      },
+      {
+        "part": "kanvas",
+        "selector": ".fx-agent-holat__kanvas"
+      },
+      {
+        "part": "qator",
+        "selector": ".fx-agent-holat-qator"
+      }
+    ],
+    "options": {
+      "holat": {
+        "attr": "data-holat",
+        "default": "oylash",
+        "values": [
+          {
+            "value": "oylash",
+            "note": "Öylayapman"
+          },
+          {
+            "value": "reja",
+            "note": "Reja tuzyapman"
+          },
+          {
+            "value": "qidiruv",
+            "note": "Qidiryapman"
+          },
+          {
+            "value": "oqish",
+            "note": "Öqiyapman"
+          },
+          {
+            "value": "buyruq",
+            "note": "Buyruq işlatyapman"
+          },
+          {
+            "value": "yozish",
+            "note": "Yozyapman"
+          },
+          {
+            "value": "sinov",
+            "note": "Sinayapman"
+          },
+          {
+            "value": "tuzatish",
+            "note": "Tuzatyapman"
+          },
+          {
+            "value": "yuklash",
+            "note": "Yuklayapman"
+          },
+          {
+            "value": "kutish",
+            "note": "Javobingizni kutyapman"
+          },
+          {
+            "value": "tayyor",
+            "note": "Tayyor"
+          },
+          {
+            "value": "toxtatildi",
+            "note": "Töxtatildi"
+          },
+          {
+            "value": "xato",
+            "note": "Xato"
+          }
+        ]
+      },
+      "variant": {
+        "attr": "data-variant",
+        "default": "zarra",
+        "values": [
+          {
+            "value": "zarra",
+            "note": "A — nuqtalardan qurilgan şakl"
+          },
+          {
+            "value": "chiziq",
+            "note": "B — çiziqli geometriya"
+          }
+        ]
+      },
+      "size": {
+        "attr": "data-size",
+        "default": "md",
+        "values": [
+          {
+            "value": "sm",
+            "note": "16 px — çat qatori"
+          },
+          {
+            "value": "md",
+            "note": "24 px"
+          },
+          {
+            "value": "lg",
+            "note": "48 px"
+          }
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "xato",
+        "trigger": "attribute",
+        "selector": "[data-holat=\"xato\"]"
+      },
+      {
+        "name": "toxtatildi",
+        "trigger": "attribute",
+        "selector": "[data-holat=\"toxtatildi\"]"
+      }
+    ],
+    "accessibility": {
+      "role": "img",
+      "keyboard": []
+    },
+    "tokens": [
+      "--fx-font-size-sm",
+      "--fx-radius-circle",
+      "--fx-size-icon-lg",
+      "--fx-size-icon-sm",
+      "--fx-size-min-target",
+      "--fx-space-2",
+      "--fx-text-brand",
+      "--fx-text-error",
+      "--fx-text-primary",
+      "--fx-text-secondary"
+    ],
+    "since": "0.214.0",
+    "updated": "0.214.0",
+    "changes": [
+      {
+        "version": "0.214.0",
+        "date": "2026-12-03",
+        "items": [
+          {
+            "type": "new",
+            "text": "Yangi komponent fx-agent-holat: AI agent hozir nima qilayotganini körsatadigan mini animatsiya. 13 holat (öylaş, reja, qidiruv, öqiş, buyruq, yoziş, sinov, tuzatiş, yuklaş, javob kutiş, tayyor, töxtatildi, xato), ikki köriniş (nuqtali va çiziqli), uç ölçam (16, 24, 48 px). Rang libosdan olinadi, kun va tun rejimida işlaydi; harakatni kamaytiriş yoqilgan bölsa — harakatsiz rasm. Ekranda körinmasa yoki sahifa yaşirin bölsa töxtaydi."
+          }
+        ]
+      }
+    ]
+  }
+}

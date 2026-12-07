@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.209.3",
+    "version": "0.220.0",
     "status": "stable",
     "example": "<div class=\"fx-path\" data-fx-path style=\"inline-size:100%\">\n  <div class=\"fx-path__stages\" role=\"tablist\" aria-label=\"Bitim bosqiçlari\">\n    <button class=\"fx-path__stage\" type=\"button\"><span class=\"fx-path__label\">Yangi</span></button>\n    <button class=\"fx-path__stage\" type=\"button\"><span class=\"fx-path__label\">Aloqa örnatildi</span></button>\n    <button class=\"fx-path__stage\" type=\"button\" aria-current=\"step\"><span class=\"fx-path__label\">Taklif yuborildi</span></button>\n    <button class=\"fx-path__stage\" type=\"button\"><span class=\"fx-path__label\">Muzokara</span></button>\n    <button class=\"fx-path__stage\" type=\"button\"><span class=\"fx-path__label\">Yopildi</span></button>\n  </div>\n  <button class=\"fx-btn fx-path__action\" data-variant=\"primary\" data-size=\"sm\" type=\"button\">Bosqiçni yakunlaş</button>\n</div>\n<div class=\"fx-path\" data-fx-path style=\"inline-size:100%\">\n  <div class=\"fx-path__stages\" role=\"tablist\" aria-label=\"Ariza bosqiçlari\">\n    <button class=\"fx-path__stage\" type=\"button\" data-state=\"done\"><span class=\"fx-path__label\">Qabul qilindi</span></button>\n    <button class=\"fx-path__stage\" type=\"button\" data-state=\"done\"><span class=\"fx-path__label\">Körib çiqildi</span></button>\n    <button class=\"fx-path__stage\" type=\"button\" aria-current=\"step\" data-state=\"lost\"><span class=\"fx-path__label\">Rad etildi</span></button>\n  </div>\n</div>",
     "dont": [

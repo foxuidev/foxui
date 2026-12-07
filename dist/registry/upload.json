@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.209.3",
+    "version": "0.220.0",
     "status": "stable",
     "example": "<div class=\"fx-upload\" data-fx-upload data-max=\"5\" data-name=\"rasmlar\">\n  <ul class=\"fx-upload__list\" aria-label=\"Rasmlar — birinçisi muqova\"></ul>\n  <label class=\"fx-dropzone\" data-variant=\"compact\" data-fx-dropzone data-paste>\n    <input type=\"file\" multiple accept=\"image/*\">\n    <span class=\"fx-dropzone__title\">Rasm qöşiş</span>\n    <span class=\"fx-dropzone__hint\">5 tagaça · birinçisi muqova · <span class=\"fx-upload__count\">0 / 5</span></span>\n  </label>\n</div>",
     "dont": [

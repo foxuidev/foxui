@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.209.3",
+    "version": "0.220.0",
     "status": "stable",
     "example": "<label class=\"fx-field\"><span class=\"fx-label\">Telefon</span>\n  <span class=\"fx-input-group\"><span class=\"fx-input-group__addon\">+998</span><input class=\"fx-input-group__control\" name=\"telefon\" type=\"tel\" inputmode=\"tel\" placeholder=\"90 123 45 67\"></span>\n</label>\n<label class=\"fx-field\"><span class=\"fx-label\">Narx</span>\n  <span class=\"fx-input-group\" data-width=\"sm\"><input class=\"fx-input-group__control\" name=\"narx\" inputmode=\"numeric\" placeholder=\"0\"><span class=\"fx-input-group__addon\">söm</span></span>\n</label>\n<label class=\"fx-field\"><span class=\"fx-label\">Sayt</span>\n  <span class=\"fx-input-group\"><span class=\"fx-input-group__addon\">https://</span><input class=\"fx-input-group__control\" name=\"sayt\" placeholder=\"studiya.uz\"><button class=\"fx-btn\" type=\"button\" data-size=\"sm\">Tekşiriş</button></span>\n</label>",
     "dont": [

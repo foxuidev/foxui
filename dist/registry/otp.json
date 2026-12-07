@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.209.3",
+    "version": "0.220.0",
     "status": "stable",
     "example": "<span class=\"fx-label\" id=\"otp1-l\">Tasdiqlaş kodi</span>\n<div class=\"fx-otp\" data-fx-otp id=\"otp1\">\n  <div class=\"fx-otp__cells\" role=\"group\" aria-labelledby=\"otp1-l\" aria-describedby=\"otp1-m\">\n    <input class=\"fx-otp__cell\"><input class=\"fx-otp__cell\"><input class=\"fx-otp__cell\">\n    <span class=\"fx-otp__sep\" aria-hidden=\"true\"></span>\n    <input class=\"fx-otp__cell\"><input class=\"fx-otp__cell\"><input class=\"fx-otp__cell\">\n  </div>\n  <input type=\"hidden\" name=\"kod\" data-otp-value>\n  <p class=\"fx-otp__msg\" id=\"otp1-m\" aria-live=\"polite\">6 xonali kod SMS orqali yuborildi.</p>\n  <button class=\"fx-otp__resend\" type=\"button\" data-resend data-seconds=\"30\">Qayta yuboriş</button>\n</div>",
     "dont": [

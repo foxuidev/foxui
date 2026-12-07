@@ -18,9 +18,10 @@
     pointer-events: none;
     opacity: 0;
     visibility: hidden;
-    transition: opacity var(--fx-motion-fast) var(--fx-ease-standard), visibility var(--fx-motion-fast) var(--fx-ease-standard), translate var(--fx-motion-fast) var(--fx-ease-enter);
+    
+    transition: opacity var(--fx-motion-exit-fast) var(--fx-ease-exit), visibility var(--fx-motion-exit-fast) var(--fx-ease-exit), translate var(--fx-motion-exit-fast) var(--fx-ease-exit);
   }
-  .fx-tip:hover > .fx-tip__bubble, .fx-tip:focus-within > .fx-tip__bubble { opacity: 1; visibility: visible; transition-delay: var(--fx-duration-delay-tip); translate: -50% 0; }
+  .fx-tip:hover > .fx-tip__bubble, .fx-tip:focus-within > .fx-tip__bubble { opacity: 1; visibility: visible; transition-delay: var(--fx-duration-delay-tip); transition-duration: var(--fx-motion-fast); transition-timing-function: var(--fx-ease-enter); translate: -50% 0; }
   .fx-tip[data-placement="bottom"] > .fx-tip__bubble { inset-block: calc(100% + var(--fx-space-2)) auto; }
   
   .fx-tip[data-placement="start"] > .fx-tip__bubble, .fx-tip[data-placement="end"] > .fx-tip__bubble,

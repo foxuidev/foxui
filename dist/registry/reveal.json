@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.209.3",
+    "version": "0.220.0",
     "status": "stable",
     "example": "<div class=\"fx-reveal\" data-fx-reveal data-src=\"/data/namuna-raqam.json\" data-method=\"GET\" style=\"max-inline-size:22rem\"><button class=\"fx-btn\" type=\"button\" data-variant=\"primary\" data-size=\"sm\" data-reveal-btn><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-phone\"/></svg>Raqamni köriş</button></div>",
     "dont": [

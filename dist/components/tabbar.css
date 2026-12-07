@@ -82,8 +82,8 @@
 
   
   .fx-tabbar__item[data-primary] { color: var(--fx-text-primary); }
-  .fx-tabbar__item[data-primary] .fx-tabbar__icon { inline-size: var(--fx-control-h-md); block-size: var(--fx-control-h-md); border-radius: var(--fx-radius-circle); background: var(--fx-bg-brand-solid); color: var(--fx-text-on-brand); box-shadow: var(--fx-shadow-md); }
-  .fx-tabbar__item[data-primary] .fx-tabbar__icon > svg { inline-size: calc(var(--fx-control-h-md) * 0.5); block-size: calc(var(--fx-control-h-md) * 0.5); }
+  .fx-tabbar__item[data-primary] .fx-tabbar__icon { --_p: max(var(--fx-size-touch-target), var(--fx-control-h-md));  inline-size: var(--_p); block-size: var(--_p); border-radius: var(--fx-radius-circle); background: var(--fx-bg-brand-solid); color: var(--fx-text-on-brand); box-shadow: var(--fx-shadow-md); }
+  .fx-tabbar__item[data-primary] .fx-tabbar__icon > svg { inline-size: calc(var(--_p) * 0.5); block-size: calc(var(--_p) * 0.5); }
   .fx-tabbar__item[data-primary] .fx-tabbar__label { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .fx-tabbar__item[data-primary][aria-current] { background: none; outline: 0; }
 

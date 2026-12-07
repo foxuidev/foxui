@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.209.3",
+    "version": "0.220.0",
     "status": "stable",
     "example": "<div style=\"display:grid;grid-template-columns:minmax(0,11rem) minmax(0,1fr);gap:var(--fx-space-6);align-items:start;inline-size:100%\">\n<nav class=\"fx-toc\" aria-label=\"Sahifa mundarijasi\" data-fx-toc>\n  <p class=\"fx-toc__title\">Şu sahifada</p>\n  <ul class=\"fx-toc__list\">\n    <li><a class=\"fx-toc__link\" href=\"#toc-kirish\">Kiriş</a></li>\n    <li><a class=\"fx-toc__link\" href=\"#toc-ornatish\">Örnatiş</a></li>\n    <li><a class=\"fx-toc__link\" data-depth=\"3\" href=\"#toc-npm\">npm orqali</a></li>\n    <li><a class=\"fx-toc__link\" href=\"#toc-sozlash\">Sozlaş</a></li>\n  </ul>\n</nav>\n<div>\n<h2 id=\"toc-kirish\">Kiriş</h2><p>Matn.</p>\n<h2 id=\"toc-ornatish\">Örnatiş</h2><p>Matn.</p>\n<h3 id=\"toc-npm\">npm orqali</h3><p>Matn.</p>\n<h2 id=\"toc-sozlash\">Sozlaş</h2><p>Matn.</p>\n</div>\n</div>",
     "dont": [

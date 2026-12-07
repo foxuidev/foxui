@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.209.3",
+    "version": "0.220.0",
     "status": "stable",
     "example": "<form class=\"fx-card\" data-fx-savebar onsubmit=\"event.preventDefault(); this.fxSaved()\" style=\"display:grid;gap:var(--fx-space-4);max-inline-size:32rem\">\n  <h3 class=\"fx-card__title\">Mijoz: Dilnoza Rahimova</h3>\n  <label class=\"fx-field\"><span class=\"fx-label\" data-required>Ism familiya</span><input class=\"fx-input\" name=\"ism\" value=\"Dilnoza Rahimova\" required></label>\n  <label class=\"fx-field\"><span class=\"fx-label\">Telefon</span><input class=\"fx-input\" name=\"tel\" value=\"+998 93 512 40 18\"></label>\n  <label class=\"fx-field\"><span class=\"fx-label\">Bosqiç</span><span class=\"fx-select-wrap\"><select class=\"fx-select\" name=\"bosqich\"><option>Yangi ariza</option><option selected>Muzokara</option><option>Şartnoma</option><option>Yopildi</option></select></span></label>\n  <label class=\"fx-check\" data-type=\"switch\"><input type=\"checkbox\" role=\"switch\" name=\"telegram\" checked><span class=\"fx-check__box\"></span>Telegram orqali xabarnoma</label>\n  <div class=\"fx-savebar\" role=\"region\" aria-label=\"Saqlanmagan özgarişlar\">\n    <span class=\"fx-savebar__text\">Saqlanmagan özgarişlar <span class=\"fx-savebar__count\" data-savebar-count></span></span>\n    <div class=\"fx-savebar__actions\"><button class=\"fx-btn\" type=\"reset\" data-variant=\"ghost\" data-size=\"sm\">Bekor qiliş</button><button class=\"fx-btn\" type=\"submit\" data-variant=\"primary\" data-size=\"sm\">Saqlaş</button></div>\n  </div>\n</form>",
     "dont": [

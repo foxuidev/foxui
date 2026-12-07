@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.209.3",
+    "version": "0.220.0",
     "status": "stable",
     "example": "<div style=\"display:flex;flex-wrap:wrap;gap:var(--fx-space-6)\"><span class=\"fx-context-meter\" role=\"meter\" aria-label=\"Kontekst\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"48\" aria-valuetext=\"Kontekstning 48 foizi işlatildi\" style=\"--fx-meter-value: 48%\"><span class=\"fx-context-meter__ring\" aria-hidden=\"true\"></span><span class=\"fx-context-meter__value\">48 %</span></span><span class=\"fx-context-meter\" data-level=\"warn\" role=\"meter\" aria-label=\"Kontekst\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"86\" aria-valuetext=\"Kontekstning 86 foizi işlatildi\" style=\"--fx-meter-value: 86%\"><span class=\"fx-context-meter__ring\" aria-hidden=\"true\"></span><span class=\"fx-context-meter__value\">86 %</span><span class=\"fx-context-meter__note\">Kontekst tölmoqda</span></span><span class=\"fx-context-meter\" data-level=\"full\" role=\"meter\" aria-label=\"Kontekst\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"97\" aria-valuetext=\"Kontekstning 97 foizi işlatildi\" style=\"--fx-meter-value: 97%\"><span class=\"fx-context-meter__ring\" aria-hidden=\"true\"></span><span class=\"fx-context-meter__value\">97 %</span><span class=\"fx-context-meter__note\">Kontekst töldi</span></span></div>",
     "dont": [

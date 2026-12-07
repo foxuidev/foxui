@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.209.3",
+    "version": "0.220.0",
     "status": "beta",
     "example": "<div class=\"fx-uiscale\" data-fx-uiscale data-target=\"#uiscale-namuna\" data-store=\"none\" style=\"max-inline-size:22rem\">\n  <label class=\"fx-uiscale__label\" for=\"uiscale-r\">Interfeys ölçami</label>\n  <output class=\"fx-uiscale__value\" for=\"uiscale-r\">100 %</output>\n  <input class=\"fx-slider fx-uiscale__range\" id=\"uiscale-r\" type=\"range\" min=\"80\" max=\"150\" step=\"10\" value=\"100\">\n  <ol class=\"fx-uiscale__marks\" aria-hidden=\"true\"><li>80 %</li><li>150 %</li></ol>\n  <button class=\"fx-btn fx-uiscale__reset\" data-variant=\"secondary\" data-size=\"sm\" type=\"button\">Standart ölçam</button>\n</div>\n<div id=\"uiscale-namuna\" style=\"margin-block-start:var(--fx-space-4);inline-size:fit-content\">\n  <div class=\"fx-card\" style=\"display:flex;align-items:center;gap:var(--fx-space-3);padding:var(--fx-space-4)\"><span class=\"fx-avatar\" data-color=\"blue\" role=\"img\" aria-label=\"Sardor\">S</span><div><b>Sardor</b><br><span style=\"color:var(--fx-text-secondary);font-size:var(--fx-font-size-sm)\">Şu karta tanlangan ölçamda körinadi</span></div><button class=\"fx-btn\" data-size=\"sm\" type=\"button\">Yoziş</button></div>\n</div>",
     "dont": [

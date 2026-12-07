@@ -9,19 +9,19 @@
       "path": "foxui/statstrip.css",
       "type": "registry:file",
       "target": "foxui/statstrip.css",
-      "content": "@layer fx.components {\n  \n  .fx-statstrip { display: flex; flex-wrap: wrap; align-items: stretch; gap: var(--fx-space-3) var(--fx-space-8); margin: 0; padding-block: var(--fx-space-4); border-block: var(--fx-border-width-default) solid var(--fx-border-color-default); }\n  .fx-statstrip__item { display: grid; align-content: start; gap: var(--fx-space-1); min-inline-size: 0; margin: 0; }\n  .fx-statstrip__label { color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-medium); }\n  .fx-statstrip__value { margin: 0; font-family: var(--fx-font-family-numeric); font-size-adjust: var(--fx-font-adjust-numeric); font-size: var(--fx-font-size-xl); font-weight: var(--fx-font-weight-medium); font-variant-numeric: tabular-nums; line-height: 1.1; color: var(--fx-text-primary); }\n  .fx-statstrip__item[data-tone=\"error\"] .fx-statstrip__value { color: var(--fx-fg-error); }\n  .fx-statstrip__item[data-tone=\"warning\"] .fx-statstrip__value { color: var(--fx-fg-warning); }\n  .fx-statstrip__hint { color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); }\n  .fx-statstrip__aging { flex: 1 1 calc(var(--fx-popover-width) * 0.7); display: grid; align-content: start; gap: var(--fx-space-2); min-inline-size: 0; }\n}\n"
+      "content": "@layer fx.components {\n  \n  .fx-statstrip { display: flex; flex-wrap: wrap; align-items: stretch; gap: var(--fx-space-3) var(--fx-space-8); margin: 0; padding-block: var(--fx-space-4); border-block: var(--fx-border-width-default) solid var(--fx-border-color-default); }\n  \n  .fx-statstrip :is(dt, dd) { margin: 0; }\n  .fx-statstrip__item { display: grid; align-content: start; gap: var(--fx-space-1); min-inline-size: 0; margin: 0; }\n  .fx-statstrip__label { color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-medium); }\n  .fx-statstrip__value { margin: 0; font-family: var(--fx-font-family-numeric); font-size-adjust: var(--fx-font-adjust-numeric); font-size: var(--fx-font-size-xl); font-weight: var(--fx-font-weight-medium); font-variant-numeric: tabular-nums; line-height: 1.1; color: var(--fx-text-primary); }\n  .fx-statstrip__item[data-tone=\"error\"] .fx-statstrip__value { color: var(--fx-fg-error); }\n  .fx-statstrip__item[data-tone=\"warning\"] .fx-statstrip__value { color: var(--fx-fg-warning); }\n  .fx-statstrip__hint { color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); }\n  .fx-statstrip__aging { flex: 1 1 calc(var(--fx-popover-width) * 0.7); display: grid; align-content: start; gap: var(--fx-space-2); min-inline-size: 0; }\n}\n"
     }
   ],
   "meta": {
-    "version": "0.209.3",
+    "version": "0.220.0",
     "status": "stable",
-    "example": "<dl class=\"fx-statstrip\" aria-label=\"Joriy filtr böyiça xulosa\">\n  <div class=\"fx-statstrip__item\"><dt class=\"fx-statstrip__label\">Jami summa</dt><dd class=\"fx-statstrip__value\">412,6 mln</dd><span class=\"fx-statstrip__hint\">248 ta ariza</span></div>\n  <div class=\"fx-statstrip__item\" data-tone=\"error\"><dt class=\"fx-statstrip__label\">Muddati ötgan</dt><dd class=\"fx-statstrip__value\">38,2 mln</dd><span class=\"fx-statstrip__hint\">12 ta · 9 %</span></div>\n  <div class=\"fx-statstrip__item\"><dt class=\"fx-statstrip__label\">Tanlangan</dt><dd class=\"fx-statstrip__value\">0</dd><span class=\"fx-statstrip__hint\">qator belgilanmagan</span></div>\n  <div class=\"fx-statstrip__aging\">\n    <dt class=\"fx-statstrip__label\">Eskiriş</dt>\n    <dd class=\"fx-progress\" data-variant=\"stacked\" data-size=\"lg\" role=\"img\" aria-label=\"Eskiriş: 0–30 kun 62 %, 31–60 kun 25 %, 60 kundan köp 13 %\" style=\"margin:0\">\n      <span class=\"fx-progress__seg\" data-role=\"ink\" style=\"--fx-progress-value: 62%\"></span><span class=\"fx-progress__seg\" data-role=\"accent\" style=\"--fx-progress-value: 25%\"></span><span class=\"fx-progress__seg\" data-role=\"risk\" style=\"--fx-progress-value: 13%\"></span>\n    </dd>\n    <ul class=\"fx-legend\" aria-label=\"Eskiriş guruhlari\"><li class=\"fx-legend__item\"><span class=\"fx-legend__swatch\" data-role=\"ink\"></span><span class=\"fx-legend__label\">0–30 kun</span><span class=\"fx-legend__value\">62 %</span></li><li class=\"fx-legend__item\"><span class=\"fx-legend__swatch\" data-role=\"accent\"></span><span class=\"fx-legend__label\">31–60</span><span class=\"fx-legend__value\">25 %</span></li><li class=\"fx-legend__item\"><span class=\"fx-legend__swatch\" data-role=\"risk\"></span><span class=\"fx-legend__label\">60+</span><span class=\"fx-legend__value\">13 %</span></li></ul>\n  </div>\n</dl>",
+    "example": "<dl class=\"fx-statstrip\" aria-label=\"Joriy filtr böyiça xulosa\">\n  <div class=\"fx-statstrip__item\"><dt class=\"fx-statstrip__label\">Jami summa</dt><dd class=\"fx-statstrip__value\">412,6 mln</dd><dd class=\"fx-statstrip__hint\">248 ta ariza</dd></div>\n  <div class=\"fx-statstrip__item\" data-tone=\"error\"><dt class=\"fx-statstrip__label\">Muddati ötgan</dt><dd class=\"fx-statstrip__value\">38,2 mln</dd><dd class=\"fx-statstrip__hint\">12 ta · 9 %</dd></div>\n  <div class=\"fx-statstrip__item\"><dt class=\"fx-statstrip__label\">Tanlangan</dt><dd class=\"fx-statstrip__value\">0</dd><dd class=\"fx-statstrip__hint\">qator belgilanmagan</dd></div>\n  <div class=\"fx-statstrip__aging\">\n    <dt class=\"fx-statstrip__label\">Eskiriş</dt>\n    <dd><div class=\"fx-progress\" data-variant=\"stacked\" data-size=\"lg\" role=\"img\" aria-label=\"Eskiriş: 0–30 kun 62 %, 31–60 kun 25 %, 60 kundan köp 13 %\" style=\"margin:0\">\n      <span class=\"fx-progress__seg\" data-role=\"ink\" style=\"--fx-progress-value: 62%\"></span><span class=\"fx-progress__seg\" data-role=\"accent\" style=\"--fx-progress-value: 25%\"></span><span class=\"fx-progress__seg\" data-role=\"risk\" style=\"--fx-progress-value: 13%\"></span>\n    </div></dd>\n    <dd><ul class=\"fx-legend\" aria-label=\"Eskiriş guruhlari\"><li class=\"fx-legend__item\"><span class=\"fx-legend__swatch\" data-role=\"ink\"></span><span class=\"fx-legend__label\">0–30 kun</span><span class=\"fx-legend__value\">62 %</span></li><li class=\"fx-legend__item\"><span class=\"fx-legend__swatch\" data-role=\"accent\"></span><span class=\"fx-legend__label\">31–60</span><span class=\"fx-legend__value\">25 %</span></li><li class=\"fx-legend__item\"><span class=\"fx-legend__swatch\" data-role=\"risk\"></span><span class=\"fx-legend__label\">60+</span><span class=\"fx-legend__value\">13 %</span></li></ul></dd>\n  </div>\n</dl>",
     "dont": [
       "4 tadan köp raqam qöymang — bu dashboard emas, röyxat xulosasi.",
       "Pul va soni aralaş raqamda bölmasin: summa va soni alohida (qiymat + izoh).",
       "Tasmaga amal tugmasi qöymang."
     ],
-    "a11y": "<dl> (yorliq <dt>, qiymat <dd>) + aria-label; eskiriş çiziği role=\"img\" + aria-label, legenda sonlari matnda.",
+    "a11y": "<dl> (yorliq <dt>, qiymat va izoh <dd>; <div> guruh içida faqat dt/dd — axe definition-list) + aria-label; eskiriş çiziği role=\"img\" + aria-label, legenda sonlari matnda.",
     "qisqa": "Joriy filtrga mos bandlar soni va muddati ötgan yoki tanlangan bandlar hisobini körsatadi.",
     "category": "data",
     "layer": "molecule",
@@ -111,8 +111,18 @@
       "--fx-text-tertiary"
     ],
     "since": "0.23.0",
-    "updated": "0.23.0",
+    "updated": "0.220.0",
     "changes": [
+      {
+        "version": "0.220.0",
+        "date": "2026-12-05",
+        "items": [
+          {
+            "type": "fixed",
+            "text": "<dl> içida faqat dt va dd: izoh — <dd class=\"fx-statstrip__hint\">, eskiriş çiziği va legendasi — <dd> içida. Eski belgi ham avvalgidek körinadi."
+          }
+        ]
+      },
       {
         "version": "0.23.0",
         "date": "2026-10-17",

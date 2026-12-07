@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.209.3",
+    "version": "0.220.0",
     "status": "stable",
     "example": "<div class=\"fx-presence\" role=\"group\" aria-label=\"Hozir şu hujjatda\">\n  <ul class=\"fx-presence__list\">\n    <li class=\"fx-presence__user\" tabindex=\"0\" aria-label=\"Guli, tahrirlayapti\">\n      <span class=\"fx-avatar\" data-color=\"yellow\" data-status=\"active\" aria-hidden=\"true\">GU</span>\n      <span class=\"fx-presence__tip\" aria-hidden=\"true\"><b>Guli</b> tahrirlayapti</span>\n    </li>\n    <li class=\"fx-presence__user\" tabindex=\"0\" aria-label=\"Mister Fox, köryapti\">\n      <span class=\"fx-avatar\" data-color=\"purple\" aria-hidden=\"true\">MF</span>\n      <span class=\"fx-presence__tip\" aria-hidden=\"true\"><b>Mister Fox</b> köryapti</span>\n    </li>\n    <li class=\"fx-presence__user\" tabindex=\"0\" aria-label=\"Tadqiqotçi, köryapti\">\n      <span class=\"fx-avatar\" data-color=\"green\" aria-hidden=\"true\">TQ</span>\n      <span class=\"fx-presence__tip\" aria-hidden=\"true\"><b>Tadqiqotçi</b> köryapti</span>\n    </li>\n  </ul>\n  <span class=\"fx-presence__label\">3 kişi bor</span>\n</div>\n<p class=\"fx-presence__typing\" role=\"status\"><span class=\"fx-presence__dots\" aria-hidden=\"true\"><i></i><i></i><i></i></span>Guli yozmoqda…</p>\n<div style=\"position: relative; block-size: 5rem; inline-size: 100%;\">\n  <span class=\"fx-presence__cursor\" data-color=\"pink\" style=\"--x: 30%; --y: 20%\"><span class=\"fx-presence__flag\">Mister Fox</span></span>\n</div>",
     "dont": [

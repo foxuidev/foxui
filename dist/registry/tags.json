@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.209.3",
+    "version": "0.220.0",
     "status": "stable",
     "example": "<label class=\"fx-field\" for=\"tg1\"><span class=\"fx-label\">Mijoz teglari</span></label>\n<div class=\"fx-tags\" data-fx-tags data-max=\"8\">\n  <span class=\"fx-chip\" data-type=\"tag\" data-value=\"VIP\">VIP <button type=\"button\" class=\"fx-chip__remove\" aria-label=\"Olib taşlaş: VIP\">×</button></span>\n  <span class=\"fx-chip\" data-type=\"tag\" data-value=\"Ulgurji\">Ulgurji <button type=\"button\" class=\"fx-chip__remove\" aria-label=\"Olib taşlaş: Ulgurji\">×</button></span>\n  <input class=\"fx-tags__input\" id=\"tg1\" type=\"text\" autocomplete=\"off\" placeholder=\"Teg yozing, Enter bosing\" aria-describedby=\"tg1-h\">\n  <input type=\"hidden\" name=\"teglar\" value=\"VIP,Ulgurji\">\n</div>\n<p class=\"fx-hint\" id=\"tg1-h\">Enter yoki vergul — qöşadi; Backspace — oxirgisini olib taşlaydi.</p>",
     "dont": [

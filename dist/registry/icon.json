@@ -3,17 +3,17 @@
   "name": "icon",
   "type": "registry:style",
   "title": "Ikon",
-  "description": "Sprite ikoni uçun öram: ölçam (sm/md/lg/xl/em), ohang va töldirilgan holat. <svg class=\"fx-icon\"><use href=\"#id\"/></svg>; rang matndan olinadi. Optik sozlamalar (4.21): qalinlik data-weight light/regular/bold (yoki --fx-icon-stroke; ota blokda data-icon-weight) — çiziqli ikonlar uçun, viewBox'dan qat'i nazar bir xil; data-grade high/low — töldirilgan ikonni qalinlaştiradi/ingiçkalaştiradi; kontur/töldirilgan juftligi data-fill=\"auto\" — tanlangan holatda (aria-pressed, aria-selected, aria-current, aria-checked) töldirilgani körinadi.",
+  "description": "Sprite ikoni uçun öram: ölçam (sm/md/lg/xl/em), ohang va töldirilgan holat. <svg class=\"fx-icon\"><use href=\"#id\"/></svg>; rang matndan olinadi. Optik sozlamalar (4.21): qalinlik data-weight light/regular/bold (yoki --fx-icon-stroke; ota blokda data-icon-weight) — çiziqli ikonlar uçun, viewBox'dan qat'i nazar bir xil; data-grade high/low — töldirilgan ikonni qalinlaştiradi/ingiçkalaştiradi; kontur/töldirilgan juftligi data-fill=\"auto\" — tanlangan holatda (aria-pressed, aria-selected, aria-current, aria-checked) töldirilgani körinadi. Harakat (WU #1386): data-motion=\"draw|pop|shake|spin|bell|nudge\" — ikon almaşmaydi, faqat interaksiyada qimirlaydi: ota boşqaruv hover (sichqonçada) va focus-visible — CSS; tap, holat almaşişi va bildirişnoma — data-fx-iconmotion xulqi. Harakat kamaytirilsa — statik.",
   "files": [
     {
       "path": "foxui/icon.css",
       "type": "registry:file",
       "target": "foxui/icon.css",
-      "content": "@layer fx.components {\n  \n  .fx-icon { flex: none; inline-size: var(--fx-size-icon-md); block-size: var(--fx-size-icon-md); fill: none; stroke: currentColor; color: inherit; vertical-align: middle; }\n  .fx-icon[data-size=\"sm\"] { inline-size: var(--fx-size-icon-sm); block-size: var(--fx-size-icon-sm); }\n  .fx-icon[data-size=\"lg\"] { inline-size: var(--fx-size-icon-lg); block-size: var(--fx-size-icon-lg); }\n  .fx-icon[data-size=\"xl\"] { inline-size: calc(var(--fx-size-icon-lg) * 1.5); block-size: calc(var(--fx-size-icon-lg) * 1.5); }\n  .fx-icon[data-size=\"em\"] { inline-size: 1.25em; block-size: 1.25em; }\n  .fx-icon[data-tone=\"muted\"] { color: var(--fx-text-tertiary); }\n  .fx-icon[data-tone=\"secondary\"] { color: var(--fx-text-secondary); }\n  .fx-icon[data-tone=\"brand\"] { color: var(--fx-text-brand); }\n  .fx-icon[data-tone=\"info\"] { color: var(--fx-fg-info); }\n  .fx-icon[data-tone=\"success\"] { color: var(--fx-fg-success); }\n  .fx-icon[data-tone=\"warning\"] { color: var(--fx-fg-warning); }\n  .fx-icon[data-tone=\"error\"] { color: var(--fx-fg-error); }\n  \n  .fx-icon[data-filled], .fx-icon.fx-on { fill: currentColor; }\n  \n  .fx-icon[data-weight=\"light\"], [data-icon-weight=\"light\"] { --fx-icon-stroke: 5.2%; }\n  .fx-icon[data-weight=\"regular\"], [data-icon-weight=\"regular\"] { --fx-icon-stroke: 7.3%; }\n  .fx-icon[data-weight=\"bold\"], [data-icon-weight=\"bold\"] { --fx-icon-stroke: 10.4%; }\n  .fx-icon[data-weight], [data-icon-weight] .fx-icon { stroke-width: var(--fx-icon-stroke, 7.3%); }\n  .fx-icon[data-weight] :is(path, line, polyline, circle, rect, ellipse, polygon),\n  [data-icon-weight] .fx-icon :is(path, line, polyline, circle, rect, ellipse, polygon) { stroke-width: var(--fx-icon-stroke, 7.3%); }\n  .fx-icon[data-grade=\"high\"] { stroke: currentColor; stroke-width: 2.5%; stroke-linejoin: round; }\n  .fx-icon[data-grade=\"low\"] { stroke: var(--fx-bg-surface); stroke-width: 2%; stroke-linejoin: round; }\n  .fx-icon[data-fill=\"auto\"] .fx-icon__fill, .fx-icon[data-fill=\"on\"] .fx-icon__line { display: none; }\n  .fx-icon[data-fill=\"on\"] .fx-icon__fill,\n  :is([aria-pressed=\"true\"], [aria-selected=\"true\"], [aria-current]:not([aria-current=\"false\"]), [aria-checked=\"true\"], .fx-on) .fx-icon[data-fill=\"auto\"] .fx-icon__fill,\n  .fx-icon[data-fill=\"auto\"].fx-on .fx-icon__fill { display: inline; }\n  :is([aria-pressed=\"true\"], [aria-selected=\"true\"], [aria-current]:not([aria-current=\"false\"]), [aria-checked=\"true\"], .fx-on) .fx-icon[data-fill=\"auto\"] .fx-icon__line,\n  .fx-icon[data-fill=\"auto\"].fx-on .fx-icon__line { display: none; }\n  @media (forced-colors: active) { .fx-icon[data-grade=\"low\"] { stroke: none; } }\n  \n  .fx-icon:is([data-container=\"tile\"], [data-container=\"circle\"]) { box-sizing: content-box; padding: calc(var(--fx-size-icon-md) * 0.41); border-radius: var(--fx-radius-control); background: var(--fx-bg-muted); }\n  .fx-icon[data-container=\"circle\"] { border-radius: var(--fx-radius-circle); }\n  .fx-icon:is([data-container=\"tile\"], [data-container=\"circle\"])[data-size=\"sm\"] { padding: calc(var(--fx-size-icon-sm) * 0.41); }\n  .fx-icon:is([data-container=\"tile\"], [data-container=\"circle\"])[data-size=\"lg\"] { padding: calc(var(--fx-size-icon-lg) * 0.41); }\n  .fx-icon:is([data-container=\"tile\"], [data-container=\"circle\"])[data-size=\"xl\"] { padding: calc(var(--fx-size-icon-lg) * 1.5 * 0.41); }\n  .fx-icon:is([data-container=\"tile\"], [data-container=\"circle\"])[data-tone=\"brand\"] { background: var(--fx-bg-brand-subtle); }\n  .fx-icon:is([data-container=\"tile\"], [data-container=\"circle\"])[data-tone=\"info\"] { background: var(--fx-bg-info-subtle); }\n  .fx-icon:is([data-container=\"tile\"], [data-container=\"circle\"])[data-tone=\"success\"] { background: var(--fx-bg-success-subtle); }\n  .fx-icon:is([data-container=\"tile\"], [data-container=\"circle\"])[data-tone=\"warning\"] { background: var(--fx-bg-warning-subtle); }\n  .fx-icon:is([data-container=\"tile\"], [data-container=\"circle\"])[data-tone=\"error\"] { background: var(--fx-bg-error-subtle); }\n  @media (forced-colors: active) { .fx-icon:is([data-container=\"tile\"], [data-container=\"circle\"]) { border: var(--fx-border-width-default) solid CanvasText; } }\n}\n"
+      "content": "@layer fx.components {\n  \n  .fx-icon { flex: none; inline-size: var(--fx-size-icon-md); block-size: var(--fx-size-icon-md); fill: none; stroke: currentColor; color: inherit; vertical-align: middle; }\n  .fx-icon[data-size=\"sm\"] { inline-size: var(--fx-size-icon-sm); block-size: var(--fx-size-icon-sm); }\n  .fx-icon[data-size=\"lg\"] { inline-size: var(--fx-size-icon-lg); block-size: var(--fx-size-icon-lg); }\n  .fx-icon[data-size=\"xl\"] { inline-size: calc(var(--fx-size-icon-lg) * 1.5); block-size: calc(var(--fx-size-icon-lg) * 1.5); }\n  .fx-icon[data-size=\"em\"] { inline-size: 1.25em; block-size: 1.25em; }\n  .fx-icon[data-tone=\"muted\"] { color: var(--fx-text-tertiary); }\n  .fx-icon[data-tone=\"secondary\"] { color: var(--fx-text-secondary); }\n  .fx-icon[data-tone=\"brand\"] { color: var(--fx-text-brand); }\n  .fx-icon[data-tone=\"info\"] { color: var(--fx-fg-info); }\n  .fx-icon[data-tone=\"success\"] { color: var(--fx-fg-success); }\n  .fx-icon[data-tone=\"warning\"] { color: var(--fx-fg-warning); }\n  .fx-icon[data-tone=\"error\"] { color: var(--fx-fg-error); }\n  \n  .fx-icon[data-filled], .fx-icon.fx-on { fill: currentColor; }\n  \n  .fx-icon[data-weight=\"light\"], [data-icon-weight=\"light\"] { --fx-icon-stroke: 5.2%; }\n  .fx-icon[data-weight=\"regular\"], [data-icon-weight=\"regular\"] { --fx-icon-stroke: 7.3%; }\n  .fx-icon[data-weight=\"bold\"], [data-icon-weight=\"bold\"] { --fx-icon-stroke: 10.4%; }\n  .fx-icon[data-weight], [data-icon-weight] .fx-icon { stroke-width: var(--fx-icon-stroke, 7.3%); }\n  .fx-icon[data-weight] :is(path, line, polyline, circle, rect, ellipse, polygon),\n  [data-icon-weight] .fx-icon :is(path, line, polyline, circle, rect, ellipse, polygon) { stroke-width: var(--fx-icon-stroke, 7.3%); }\n  .fx-icon[data-grade=\"high\"] { stroke: currentColor; stroke-width: 2.5%; stroke-linejoin: round; }\n  .fx-icon[data-grade=\"low\"] { stroke: var(--fx-bg-surface); stroke-width: 2%; stroke-linejoin: round; }\n  .fx-icon[data-fill=\"auto\"] .fx-icon__fill, .fx-icon[data-fill=\"on\"] .fx-icon__line { display: none; }\n  .fx-icon[data-fill=\"on\"] .fx-icon__fill,\n  :is([aria-pressed=\"true\"], [aria-selected=\"true\"], [aria-current]:not([aria-current=\"false\"]), [aria-checked=\"true\"], .fx-on) .fx-icon[data-fill=\"auto\"] .fx-icon__fill,\n  .fx-icon[data-fill=\"auto\"].fx-on .fx-icon__fill { display: inline; }\n  :is([aria-pressed=\"true\"], [aria-selected=\"true\"], [aria-current]:not([aria-current=\"false\"]), [aria-checked=\"true\"], .fx-on) .fx-icon[data-fill=\"auto\"] .fx-icon__line,\n  .fx-icon[data-fill=\"auto\"].fx-on .fx-icon__line { display: none; }\n  @media (forced-colors: active) { .fx-icon[data-grade=\"low\"] { stroke: none; } }\n  \n  .fx-icon:is([data-container=\"tile\"], [data-container=\"circle\"]) { box-sizing: content-box; padding: calc(var(--fx-size-icon-md) * 0.41); border-radius: var(--fx-radius-control); background: var(--fx-bg-muted); }\n  .fx-icon[data-container=\"circle\"] { border-radius: var(--fx-radius-circle); }\n  .fx-icon:is([data-container=\"tile\"], [data-container=\"circle\"])[data-size=\"sm\"] { padding: calc(var(--fx-size-icon-sm) * 0.41); }\n  .fx-icon:is([data-container=\"tile\"], [data-container=\"circle\"])[data-size=\"lg\"] { padding: calc(var(--fx-size-icon-lg) * 0.41); }\n  .fx-icon:is([data-container=\"tile\"], [data-container=\"circle\"])[data-size=\"xl\"] { padding: calc(var(--fx-size-icon-lg) * 1.5 * 0.41); }\n  .fx-icon:is([data-container=\"tile\"], [data-container=\"circle\"])[data-tone=\"brand\"] { background: var(--fx-bg-brand-subtle); }\n  .fx-icon:is([data-container=\"tile\"], [data-container=\"circle\"])[data-tone=\"info\"] { background: var(--fx-bg-info-subtle); }\n  .fx-icon:is([data-container=\"tile\"], [data-container=\"circle\"])[data-tone=\"success\"] { background: var(--fx-bg-success-subtle); }\n  .fx-icon:is([data-container=\"tile\"], [data-container=\"circle\"])[data-tone=\"warning\"] { background: var(--fx-bg-warning-subtle); }\n  .fx-icon:is([data-container=\"tile\"], [data-container=\"circle\"])[data-tone=\"error\"] { background: var(--fx-bg-error-subtle); }\n  \n  .fx-icon[data-motion] { transform-box: fill-box; transform-origin: center; }\n  .fx-icon[data-motion=\"draw\"] { --fx-icon-draw-len: 100; --_len: var(--fx-icon-draw-len); --_anim: fx-icon-draw var(--fx-motion-slower) var(--fx-ease-enter); }\n  .fx-icon[data-motion=\"pop\"] { --_anim: fx-icon-pop var(--fx-motion-slow) var(--fx-ease-standard); }\n  .fx-icon[data-motion=\"shake\"] { --_anim: fx-icon-shake var(--fx-motion-slow) var(--fx-ease-standard); }\n  .fx-icon[data-motion=\"spin\"] { --_anim: fx-icon-spin var(--fx-motion-slower) var(--fx-ease-emphasized); }\n  .fx-icon[data-motion=\"bell\"] { transform-origin: 50% 8%; --_anim: fx-icon-bell var(--fx-motion-slower) var(--fx-ease-standard); }\n  .fx-icon[data-motion=\"nudge\"] { --_anim: fx-icon-nudge var(--fx-motion-slow) var(--fx-ease-standard); }\n  @media (prefers-reduced-motion: no-preference) {\n    .fx-icon[data-motion][data-motion-play] { animation: var(--_anim); }\n    \n    :is(a[href], button, [role=\"button\"], [role=\"tab\"], [role=\"menuitem\"], [role=\"link\"], summary):focus-visible .fx-icon[data-motion]:not([data-motion-play]) { animation: var(--_anim); animation-duration: var(--fx-motion-base); }\n    @media (hover: hover) { :is(a[href], button, [role=\"button\"], [role=\"tab\"], [role=\"menuitem\"], [role=\"link\"], summary):hover:not(:disabled, [aria-disabled=\"true\"], :focus-visible) .fx-icon[data-motion]:not([data-motion-play]) { animation: var(--_anim); animation-duration: var(--fx-motion-base); } }\n  }\n  @keyframes fx-icon-draw { from { stroke-dasharray: var(--_len); stroke-dashoffset: var(--_len); } to { stroke-dasharray: var(--_len); stroke-dashoffset: 0; } }\n  @keyframes fx-icon-pop { 40% { scale: 1.18; } }\n  @keyframes fx-icon-shake { 20% { translate: -8% 0; } 40% { translate: 8% 0; } 60% { translate: -5% 0; } 80% { translate: 3% 0; } }\n  @keyframes fx-icon-spin { from { rotate: 0deg; } to { rotate: 360deg; } }\n  @keyframes fx-icon-bell { 15% { rotate: 14deg; } 30% { rotate: -12deg; } 45% { rotate: 8deg; } 60% { rotate: -5deg; } 75% { rotate: 2deg; } }\n  @keyframes fx-icon-nudge { 45% { translate: 14% -14%; } }\n  @media (forced-colors: active) { .fx-icon:is([data-container=\"tile\"], [data-container=\"circle\"]) { border: var(--fx-border-width-default) solid CanvasText; } }\n}\n"
     }
   ],
   "meta": {
-    "version": "0.209.3",
+    "version": "0.220.0",
     "status": "stable",
     "example": "<svg class=\"fx-icon\" data-size=\"sm\" aria-hidden=\"true\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 8v5M12 16v.5\" stroke-linecap=\"round\"/></svg>\n<svg class=\"fx-icon\" data-tone=\"success\" aria-hidden=\"true\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M8 12.5l3 3 5-6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>\n<svg class=\"fx-icon\" data-size=\"lg\" data-tone=\"error\" data-filled role=\"img\" aria-label=\"Xato\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"9\"/></svg>\n<!-- Optik sozlamalar (4.21): qalinlik, grade, kontur/toʻldirilgan juftligi -->\n<div class=\"fx-cluster\" data-gap=\"3\" style=\"margin-block-start: var(--fx-space-4)\">\n  <svg class=\"fx-icon\" data-size=\"lg\" data-weight=\"light\" aria-hidden=\"true\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\" stroke-linecap=\"round\"/></svg>\n  <svg class=\"fx-icon\" data-size=\"lg\" data-weight=\"regular\" aria-hidden=\"true\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\" stroke-linecap=\"round\"/></svg>\n  <svg class=\"fx-icon\" data-size=\"lg\" data-weight=\"bold\" aria-hidden=\"true\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\" stroke-linecap=\"round\"/></svg>\n  <svg class=\"fx-icon\" data-size=\"lg\" data-grade=\"high\" aria-hidden=\"true\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"6\" fill=\"currentColor\"/></svg>\n  <button class=\"fx-btn\" data-variant=\"ghost\" type=\"button\" aria-pressed=\"true\" onclick=\"this.setAttribute('aria-pressed', this.getAttribute('aria-pressed') !== 'true')\">\n    <svg class=\"fx-icon\" data-fill=\"auto\" data-weight=\"regular\" aria-hidden=\"true\" viewBox=\"0 0 24 24\"><g class=\"fx-icon__line\"><path d=\"M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z\" stroke-linejoin=\"round\"/></g><g class=\"fx-icon__fill\"><path d=\"M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z\" fill=\"currentColor\" stroke-linejoin=\"round\"/></g></svg>\n    Sevimli mijoz\n  </button>\n</div>",
     "dont": [
@@ -25,7 +25,7 @@
     "qisqa": "Interfeysdagi ikonlar uçun yagona öram. Ölçam va rang matnga mos keladi.",
     "category": "display",
     "layer": "primitive",
-    "implementation": "css",
+    "implementation": "css+js",
     "whenToUse": [
       "Sprite (<symbol>/<use>) ikonini bir xil ölçam va rangda çiqariş."
     ],
@@ -184,6 +184,55 @@
             "ai": "Ikonni doira içiga ol: <svg class=\"fx-icon\" data-container=\"circle\" data-tone=\"brand\"> — fon ohangning oç tusi, ikon ~55 %."
           }
         ]
+      },
+      "motion": {
+        "attr": "data-motion",
+        "default": "none",
+        "values": [
+          {
+            "value": "draw",
+            "nom": "Çiziş",
+            "note": "Çiziqlar qayta çiziladi (faqat çiziqli ikon).",
+            "ai": "Tasdiq va holat belgisi: <svg class=\"fx-icon\" data-motion=\"draw\" data-fx-iconmotion> — holat özgarganda belgi çiziladi.",
+            "farq": "Çiziqlar boşidan oxirigaça qayta çiziladi — natija tuğilayotgandek."
+          },
+          {
+            "value": "pop",
+            "nom": "Zarb",
+            "note": "Bir marta kattalaşib qaytadi.",
+            "ai": "Navigatsiya va copy: <svg class=\"fx-icon\" data-motion=\"pop\"> — ota tugma hover/fokusida.",
+            "farq": "Ikon bir zarb bilan kattalaşib joyiga qaytadi — eng yengil javob."
+          },
+          {
+            "value": "shake",
+            "nom": "Silkiniş",
+            "note": "Yonga silkinadi — xato yoki rad.",
+            "farq": "Ikon yonga silkinib töxtaydi — «bölmadi» ma'nosi.",
+            "ai": "Xato yoki rad: <svg class=\"fx-icon\" data-motion=\"shake\" data-fx-iconmotion> — ota data-state=\"error\" olganda silkinadi."
+          },
+          {
+            "value": "spin",
+            "nom": "Aylaniş",
+            "note": "Bir marta töliq aylanadi — yangilaş, sozlamalar.",
+            "farq": "Ikon bir marta töliq aylanadi — jarayon yoki yangilaş.",
+            "ai": "Yangilaş, sozlamalar: <svg class=\"fx-icon\" data-motion=\"spin\"> — ota tugma hover/fokusida bir marta aylanadi."
+          },
+          {
+            "value": "bell",
+            "nom": "Qöngiroq",
+            "note": "Yuqori nuqtadan tebranadi — bildirişnoma.",
+            "ai": "Bildirişnoma: <svg class=\"fx-icon\" data-motion=\"bell\" data-fx-iconmotion> — ota içidagi .fx-count özgarsa tebranadi.",
+            "farq": "Ikon yuqori nuqtasidan qöngiroqdek tebranadi."
+          },
+          {
+            "value": "nudge",
+            "nom": "Turtki",
+            "note": "Yuqori-öngga turtiladi — yuboriş.",
+            "farq": "Ikon yuqori-öngga turtilib qaytadi — oldinga ketiş.",
+            "ai": "Yuboriş: <svg class=\"fx-icon\" data-motion=\"nudge\" data-fx-iconmotion> — ota tugma bosilganda (tap) yoki data-state özgarganda."
+          }
+        ],
+        "sahna": "<button class=\"fx-btn\" type=\"button\"><svg class=\"fx-icon\" data-karta data-fx-iconmotion aria-hidden=\"true\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M8 12.5l3 3 5-6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>Ustiga keling</button>"
       }
     },
     "states": [],
@@ -192,6 +241,11 @@
         "name": "--fx-icon-stroke",
         "type": "<length-percentage> | <number>",
         "note": "Çiziqli ikon qalinligi (foizda — viewBox'dan mustaqil; 7.3% = 24 torda 1,75)."
+      },
+      {
+        "name": "--fx-icon-draw-len",
+        "type": "<number>",
+        "note": "draw harakatida eng uzun çiziq uzunligi (standart 100; xulq özi ölçaydi, path'da pathLength=\"1\" bölsa — 1)."
       }
     ],
     "accessibility": {
@@ -207,10 +261,16 @@
       "--fx-bg-surface",
       "--fx-bg-warning-subtle",
       "--fx-border-width-default",
+      "--fx-ease-emphasized",
+      "--fx-ease-enter",
+      "--fx-ease-standard",
       "--fx-fg-error",
       "--fx-fg-info",
       "--fx-fg-success",
       "--fx-fg-warning",
+      "--fx-motion-base",
+      "--fx-motion-slow",
+      "--fx-motion-slower",
       "--fx-radius-circle",
       "--fx-radius-control",
       "--fx-size-icon-lg",
@@ -221,8 +281,22 @@
       "--fx-text-tertiary"
     ],
     "since": "0.22.0",
-    "updated": "0.29.0",
+    "updated": "0.216.0",
     "changes": [
+      {
+        "version": "0.216.0",
+        "date": "2026-12-04",
+        "items": [
+          {
+            "type": "new",
+            "text": "Ikonga ixtiyoriy harakat — data-motion=\"draw|pop|shake|spin|bell|nudge\". Ikon almaşmaydi va path bölinmaydi: çiziş — stroke-dashoffset, qolgani — transform. Ota tugma yoki havola ustiga kelganda (sichqonçada) va klaviatura fokusida bir marta qimirlaydi; vaqt va egri — motion tokenlaridan, harakat kamaytirilsa ikon joyida turadi."
+          },
+          {
+            "type": "new",
+            "text": "data-fx-iconmotion xulqi: tap (sensorli ekran), ota boşqaruv holati almaşişi (data-state, aria-pressed, aria-current…) va bildirişnoma soni özgarganda harakat. Bir vaqtda faqat bitta ikon qimirlaydi; çiziş uzunligini özi ölçaydi (--fx-icon-draw-len)."
+          }
+        ]
+      },
       {
         "version": "0.29.0",
         "date": "2026-10-18",

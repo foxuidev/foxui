@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.209.3",
+    "version": "0.220.0",
     "status": "stable",
     "example": "<div class=\"fx-quickexit\" data-fx-quickexit data-placement=\"sticky\">\n  <a class=\"fx-quickexit__btn\" href=\"https://www.google.com/search?q=ob-havo\" rel=\"nofollow noreferrer\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M8 4H4v12h4M12 6l4 4-4 4M16 10H8\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>Saytdan tez çiqiş</a>\n  <p class=\"fx-quickexit__hint\">yoki <kbd>Shift</kbd> tugmasini 3 marta bosing</p>\n</div>\n<section class=\"fx-callout\" aria-labelledby=\"yordam-t\" style=\"margin-block-start: var(--fx-space-4)\">\n  <h2 class=\"fx-callout__title\" id=\"yordam-t\">Işonç telefoni — keça-kunduz</h2>\n  <p>Oiladagi zöravonlik böyiça maslahat — bepul va maxfiy. Kimdir yoningizga kelsa — «Saytdan tez çiqiş» tugmasini bosing.</p>\n</section>",
     "dont": [

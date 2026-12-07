@@ -84,9 +84,9 @@
   .fx-strength[data-level="3"] > .fx-strength__bar:nth-child(-n+3) { background: var(--fx-fg-info); }
   .fx-strength[data-level="4"] > .fx-strength__bar:nth-child(-n+4) { background: var(--fx-fg-success); }
   
-  .fx-textarea[data-autosize] { field-sizing: content; resize: none; max-block-size: calc(var(--_h) * 2.5); overflow-y: auto; }
-  .fx-textarea[data-autosize][data-rows="3"] { max-block-size: calc(var(--_h) * 1.5); }
-  .fx-textarea[data-autosize][data-rows="8"] { max-block-size: calc(var(--_h) * 4); }
+  .fx-textarea[data-autosize] { field-sizing: content; resize: none;  max-block-size: max(calc(var(--_h) * 2.5), calc(4lh + var(--fx-space-3) * 2)); overflow-y: auto; }
+  .fx-textarea[data-autosize][data-rows="3"] { max-block-size: max(calc(var(--_h) * 1.5), calc(2lh + var(--fx-space-3) * 2)); }
+  .fx-textarea[data-autosize][data-rows="8"] { max-block-size: max(calc(var(--_h) * 4), calc(7lh + var(--fx-space-3) * 2)); }
   
   .fx-textarea[data-code] { font-family: var(--fx-font-family-mono); font-size-adjust: var(--fx-font-adjust-mono); font-size: var(--fx-font-size-sm); tab-size: 2; white-space: pre; overflow-x: auto; }
 

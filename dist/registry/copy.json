@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.209.3",
+    "version": "0.220.0",
     "status": "stable",
     "example": "<span class=\"fx-code-inline\" id=\"kalit1\">fx_live_9a2b</span>\n<button class=\"fx-copy\" type=\"button\" data-fx-copy data-copy-target=\"#kalit1\" aria-label=\"Kalitni nusxalaş\"><svg data-fx-icon=\"copy\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V6a2 2 0 0 1 2-2h9\"/></svg><svg data-fx-icon=\"check\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"M5 12l5 5 9-10\"/></svg><span class=\"fx-copy__status\" role=\"status\"></span></button>",
     "dont": [

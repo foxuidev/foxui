@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.209.3",
+    "version": "0.220.0",
     "status": "stable",
     "example": "<div class=\"fx-banner\" data-tone=\"warning\" data-fx-banner=\"obuna-oktyabr\" role=\"region\" aria-label=\"Obuna e'loni\">\n  <p class=\"fx-banner__text\">Obunangiz 3 kundan keyin tugaydi.</p>\n  <a class=\"fx-banner__action\" href=\"#\">Uzaytiriş</a>\n  <button class=\"fx-banner__close\" type=\"button\" aria-label=\"Yopiş\">×</button>\n</div>\n<div class=\"fx-banner\" data-tone=\"brand\"><p class=\"fx-banner__text\">Yangi: grafiklar oilasi çiqdi.</p><a class=\"fx-banner__action\" href=\"#\">Nima yangi</a></div>\n<!-- Şior tasmasi: saytning eng tepasi, yopilmaydi -->\n<div class=\"fx-banner\" data-variant=\"slogan\" data-tone=\"brand\" role=\"note\"><p class=\"fx-banner__text\">Hamma narsa 1$ yoki bepul — oling</p></div>",
     "dont": [

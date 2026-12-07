@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.209.3",
+    "version": "0.220.0",
     "status": "stable",
     "example": "<div data-fx-motion=\"expressive\" style=\"display:flex;flex-wrap:wrap;gap:var(--fx-space-3)\">\n  <button type=\"button\" class=\"fx-btn\" data-variant=\"primary\" data-size=\"lg\" data-fx-ripple>Bepul boşlaş</button>\n  <button type=\"button\" class=\"fx-btn\" data-size=\"lg\" data-fx-ripple>Demo köriş</button>\n  <button type=\"button\" class=\"fx-btn\" data-variant=\"ghost\" data-size=\"lg\" data-fx-ripple=\"soft\">Narxlar</button>\n</div>\n<article class=\"fx-card\" data-fx-ripple=\"always\" tabindex=\"0\" style=\"margin-block-start:var(--fx-space-4);max-inline-size:22rem;cursor:pointer\">\n  <h3 class=\"fx-card__title\">Tarif: Jamoa</h3>\n  <p class=\"fx-card__text\">5 kişigaça, çeksiz loyiha. Kartani bosing — tölqin standart rejimda ham çiqadi.</p>\n</article>",
     "dont": [

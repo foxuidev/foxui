@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.209.3",
+    "version": "0.220.0",
     "status": "stable",
     "example": "<div data-fx-emoji data-set=\"noto3d\">\n  <div class=\"fx-message\" data-variant=\"bubble\" data-dir=\"in\" data-group=\"single\">\n    <span class=\"fx-avatar\" data-color=\"coral\" role=\"img\" aria-label=\"Dilshod Rahmonov\">DR</span>\n    <div class=\"fx-message__body\">Logotip tayyor, juda yoqdi 🔥 Rahmat!</div>\n  </div>\n  <div class=\"fx-message\" data-variant=\"bubble\" data-dir=\"out\" data-group=\"single\">\n    <div class=\"fx-message__body\">👍</div>\n  </div>\n</div>",
     "dont": [

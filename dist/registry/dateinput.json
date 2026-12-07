@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.209.3",
+    "version": "0.220.0",
     "status": "stable",
     "example": "<label class=\"fx-field\">\n  <span class=\"fx-label\">Tuğilgan sana</span>\n  <span class=\"fx-input-group fx-dateinput\" data-fx-dateinput data-max=\"2026-10-17\" data-value=\"1994-03-08\"><input class=\"fx-input-group__control\" name=\"tugilgan\" aria-describedby=\"di1-h\"></span>\n  <span class=\"fx-hint\" id=\"di1-h\">KK.OO.YYYY körinişida yozing.</span>\n</label>\n<label class=\"fx-field\">\n  <span class=\"fx-label\">Yetkazib beriş sanasi</span>\n  <span class=\"fx-input-group fx-dateinput\" data-fx-dateinput data-min=\"2026-10-18\" data-off-days=\"7\" data-size=\"sm\"><input class=\"fx-input-group__control\" name=\"yetkazish\" aria-describedby=\"di2-h\"></span>\n  <span class=\"fx-hint\" id=\"di2-h\">Ertadan boşlab, yakşanbadan boşqa kun.</span>\n</label>",
     "dont": [

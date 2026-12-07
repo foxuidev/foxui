@@ -13,5 +13,8 @@
   .fx-delta[data-variant="chip"][data-tone="bad"] { background: var(--fx-bg-error-subtle); }
   .fx-delta[data-variant="chip"] .fx-delta__period { color: inherit; }
   .fx-delta[data-size="md"] { font-size: var(--fx-font-size-sm); }
+  
+  .fx-delta[data-icon]::before { content: none; }
+  .fx-delta[data-icon] > svg { flex: none; inline-size: 1.15em; block-size: 1.15em; fill: currentColor; }
   @media (forced-colors: active) { .fx-delta[data-variant="chip"] { border: var(--fx-border-width-default) solid CanvasText; } }
 }

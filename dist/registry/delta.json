@@ -9,11 +9,11 @@
       "path": "foxui/delta.css",
       "type": "registry:file",
       "target": "foxui/delta.css",
-      "content": "@layer fx.components {\n  \n  .fx-delta { display: inline-flex; align-items: center; gap: var(--fx-space-1); font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-medium); font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--fx-text-secondary); }\n  .fx-delta::before { content: \"\"; flex: none; inline-size: calc(var(--fx-size-status-dot) * 0.9); block-size: calc(var(--fx-size-status-dot) * 0.9); background: currentColor; clip-path: polygon(50% 0, 100% 100%, 0 100%); }\n  .fx-delta[data-dir=\"down\"]::before { rotate: 180deg; }\n  .fx-delta[data-dir=\"flat\"]::before { clip-path: polygon(0 40%, 100% 40%, 100% 60%, 0 60%); }\n  .fx-delta[data-tone=\"good\"] { color: var(--fx-fg-success); }\n  .fx-delta[data-tone=\"bad\"] { color: var(--fx-fg-error); }\n  .fx-delta__period { font-weight: var(--fx-font-weight-regular); color: var(--fx-text-tertiary); }\n  \n  .fx-delta[data-variant=\"chip\"] { padding: calc(var(--fx-space-1) / 2) var(--fx-space-2); border-radius: var(--fx-radius-tag); background: var(--fx-bg-muted); }\n  .fx-delta[data-variant=\"chip\"][data-tone=\"good\"] { background: var(--fx-bg-success-subtle); }\n  .fx-delta[data-variant=\"chip\"][data-tone=\"bad\"] { background: var(--fx-bg-error-subtle); }\n  .fx-delta[data-variant=\"chip\"] .fx-delta__period { color: inherit; }\n  .fx-delta[data-size=\"md\"] { font-size: var(--fx-font-size-sm); }\n  @media (forced-colors: active) { .fx-delta[data-variant=\"chip\"] { border: var(--fx-border-width-default) solid CanvasText; } }\n}\n"
+      "content": "@layer fx.components {\n  \n  .fx-delta { display: inline-flex; align-items: center; gap: var(--fx-space-1); font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-medium); font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--fx-text-secondary); }\n  .fx-delta::before { content: \"\"; flex: none; inline-size: calc(var(--fx-size-status-dot) * 0.9); block-size: calc(var(--fx-size-status-dot) * 0.9); background: currentColor; clip-path: polygon(50% 0, 100% 100%, 0 100%); }\n  .fx-delta[data-dir=\"down\"]::before { rotate: 180deg; }\n  .fx-delta[data-dir=\"flat\"]::before { clip-path: polygon(0 40%, 100% 40%, 100% 60%, 0 60%); }\n  .fx-delta[data-tone=\"good\"] { color: var(--fx-fg-success); }\n  .fx-delta[data-tone=\"bad\"] { color: var(--fx-fg-error); }\n  .fx-delta__period { font-weight: var(--fx-font-weight-regular); color: var(--fx-text-tertiary); }\n  \n  .fx-delta[data-variant=\"chip\"] { padding: calc(var(--fx-space-1) / 2) var(--fx-space-2); border-radius: var(--fx-radius-tag); background: var(--fx-bg-muted); }\n  .fx-delta[data-variant=\"chip\"][data-tone=\"good\"] { background: var(--fx-bg-success-subtle); }\n  .fx-delta[data-variant=\"chip\"][data-tone=\"bad\"] { background: var(--fx-bg-error-subtle); }\n  .fx-delta[data-variant=\"chip\"] .fx-delta__period { color: inherit; }\n  .fx-delta[data-size=\"md\"] { font-size: var(--fx-font-size-sm); }\n  \n  .fx-delta[data-icon]::before { content: none; }\n  .fx-delta[data-icon] > svg { flex: none; inline-size: 1.15em; block-size: 1.15em; fill: currentColor; }\n  @media (forced-colors: active) { .fx-delta[data-variant=\"chip\"] { border: var(--fx-border-width-default) solid CanvasText; } }\n}\n"
     }
   ],
   "meta": {
-    "version": "0.209.3",
+    "version": "0.220.0",
     "status": "stable",
     "example": "<span class=\"fx-delta\" data-dir=\"up\" data-tone=\"good\">+12,4% <span class=\"fx-delta__period\">ötgan oyga nisbatan</span></span>\n<span class=\"fx-delta\" data-dir=\"down\" data-tone=\"good\">−3,1% <span class=\"fx-delta__period\">xarajat</span></span>\n<span class=\"fx-delta\" data-dir=\"down\" data-tone=\"bad\">−8% <span class=\"fx-delta__period\">arizalar</span></span>\n<span class=\"fx-delta\" data-dir=\"flat\">0%</span>\n<span style=\"display:inline-flex;flex-wrap:wrap;gap:var(--fx-space-2)\"><span class=\"fx-delta\" data-variant=\"chip\" data-dir=\"up\" data-tone=\"good\">+3,3%</span><span class=\"fx-delta\" data-variant=\"chip\" data-dir=\"down\" data-tone=\"bad\">−2,1%</span><span class=\"fx-delta\" data-variant=\"chip\" data-dir=\"flat\">0,0%</span><span class=\"fx-delta\" data-variant=\"chip\" data-size=\"md\" data-dir=\"up\" data-tone=\"good\">+12,5% <span class=\"fx-delta__period\">oyma-oy</span></span></span>",
     "dont": [
@@ -89,6 +89,16 @@
             "description": "Kattaroq matn — KPI ostida yoki yolğiz"
           }
         ]
+      },
+      "icon": {
+        "attr": "data-icon",
+        "default": "",
+        "values": [
+          {
+            "value": "",
+            "description": "Uçburçak örniga içidagi ikon (<svg><use href=\"#fx-i-trend-up\"/></svg> yoki trend-down) — strelka emas, ikon"
+          }
+        ]
       }
     },
     "states": [],
@@ -114,8 +124,18 @@
       "--fx-text-tertiary"
     ],
     "since": "0.22.0",
-    "updated": "0.54.0",
+    "updated": "0.218.0",
     "changes": [
+      {
+        "version": "0.218.0",
+        "date": "2026-12-05",
+        "items": [
+          {
+            "type": "improved",
+            "text": "fx-delta'ga data-icon qöşildi: uçburçak örniga içidagi ikon (trend-up yoki trend-down). Standart körinişi özgarmadi."
+          }
+        ]
+      },
       {
         "version": "0.54.0",
         "date": "2026-10-20",

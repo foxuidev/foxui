@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.209.3",
+    "version": "0.220.0",
     "status": "stable",
     "example": "<nav class=\"fx-pager\" aria-label=\"Sahifalar\">\n  <a class=\"fx-pager__link\" rel=\"prev\" href=\"#\"><span class=\"fx-pager__label\">Oldingi</span><span class=\"fx-pager__title\">Örnatiş</span></a>\n  <a class=\"fx-pager__link\" rel=\"next\" href=\"#\"><span class=\"fx-pager__label\">Keyingi</span><span class=\"fx-pager__title\">Mavzularni sozlaş</span></a>\n</nav>",
     "dont": [

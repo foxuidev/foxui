@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.209.3",
+    "version": "0.220.0",
     "status": "stable",
     "example": "<p>Qidiriş: <kbd class=\"fx-kbd\">Ctrl</kbd> + <kbd class=\"fx-kbd\">K</kbd>, menyuni yiğiş: <kbd class=\"fx-kbd\">⌘</kbd> <kbd class=\"fx-kbd\">B</kbd></p>\n<span class=\"fx-kbd-combo\"><kbd class=\"fx-kbd\">Ctrl</kbd><span class=\"fx-kbd-combo__sep\" aria-hidden=\"true\">+</span><kbd class=\"fx-kbd\">K</kbd></span>",
     "dont": [

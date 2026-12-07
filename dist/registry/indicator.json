@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.209.3",
+    "version": "0.220.0",
     "status": "stable",
     "example": "<span class=\"fx-indicator\" data-placement=\"top-end\"><button class=\"fx-btn\" type=\"button\" aria-label=\"Xabarlar, 3 ta yangi\">Xabarlar</button><span class=\"fx-count\" aria-hidden=\"true\">3</span></span>\n<span class=\"fx-indicator\" data-tone=\"success\" data-placement=\"bottom-end\" data-processing><span class=\"fx-avatar\" role=\"img\" aria-label=\"Aziz, onlayn\">AZ</span><span class=\"fx-indicator__dot\"></span></span>",
     "dont": [

@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.209.3",
+    "version": "0.220.0",
     "status": "stable",
     "example": "<p>Oxirgi kiriş: <time class=\"fx-reltime\" data-fx-reltime datetime=\"2026-10-17T09:55:00+05:00\">17 oktyabr, 09:55</time></p>\n<p>Buyurtma yaratildi: <time class=\"fx-reltime\" data-fx-reltime data-format=\"auto\" datetime=\"2026-09-02T14:20:00+05:00\">2 sentabr, 14:20</time></p>\n<p>Tölov sanasi: <time class=\"fx-reltime\" data-fx-reltime data-format=\"absolute\" datetime=\"2026-10-25T10:00:00+05:00\">25 oktyabr, 10:00</time></p>\n<!-- Vaqt zonalari kartasi (4.146): hover / fokusda aniq vaqt -->\n<p>Tölov qabul qilindi: <time class=\"fx-reltime\" data-fx-reltime data-card data-zones=\"Europe/Moscow:Moskva, Europe/Istanbul:Istanbul, America/New_York:Nyu-York\" datetime=\"2026-10-17T15:42:00+05:00\">17 oktyabr, 15:42</time></p>",
     "dont": [

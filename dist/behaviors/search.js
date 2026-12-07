@@ -46,10 +46,12 @@ export function search(root) {
   const input = root.querySelector('.fx-search__input'); if (!input) return;
   const panel = document.getElementById(input.getAttribute('aria-controls') || '') || (root.nextElementSibling?.matches('.fx-search__panel') ? root.nextElementSibling : null);
   const back = root.querySelector('.fx-search__back');
-  if (panel) { input.setAttribute('aria-expanded', 'false'); if (!panel.id) panel.id = 'fxs' + Math.random().toString(36).slice(2, 7); input.setAttribute('aria-controls', panel.id); }
+  // WU #1402: maydon — oddiy searchbox (type=search). Panel na listbox (↑↓, activedescendant yöq), na dialog (fokus maydonda qoladi) —
+  // şuning uçun combobox/dialog rollari ham, searchbox'da ruxsatsiz aria-expanded ham qöyilmaydi; panel bilan bog'— aria-controls (global atribut).
+  if (panel) { if (!panel.id) panel.id = 'fxs' + Math.random().toString(36).slice(2, 7); input.setAttribute('aria-controls', panel.id); }
   const isOpen = () => root.hasAttribute('data-open');
-  const open = () => { if (isOpen()) return; root.setAttribute('data-open', ''); if (panel) { panel.hidden = false; input.setAttribute('aria-expanded', 'true'); } root.dispatchEvent(new CustomEvent('fx-search-open', { bubbles: true })); };
-  const close = () => { if (!isOpen()) return; root.removeAttribute('data-open'); if (panel) { panel.hidden = true; input.setAttribute('aria-expanded', 'false'); } root.dispatchEvent(new CustomEvent('fx-search-close', { bubbles: true })); };
+  const open = () => { if (isOpen()) return; root.setAttribute('data-open', ''); if (panel) panel.hidden = false; root.dispatchEvent(new CustomEvent('fx-search-open', { bubbles: true })); };
+  const close = () => { if (!isOpen()) return; root.removeAttribute('data-open'); if (panel) panel.hidden = true; root.dispatchEvent(new CustomEvent('fx-search-close', { bubbles: true })); };
   input.addEventListener('focus', open);
   input.addEventListener('keydown', e => { if (e.key === 'Escape') { if (input.value) { input.value = ''; input.dispatchEvent(new Event('input', { bubbles: true })); } else { close(); input.blur(); } e.preventDefault(); } });
   back?.addEventListener('click', () => { input.value = ''; close(); input.blur(); });

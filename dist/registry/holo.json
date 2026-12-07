@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.209.3",
+    "version": "0.220.0",
     "status": "stable",
     "example": "<div style=\"display:flex;flex-wrap:wrap;gap:var(--fx-space-6);align-items:center;padding:var(--fx-space-4)\">\n<article class=\"fx-holo\" data-fx-tilt data-max=\"12\" aria-label=\"Oltin a'zolik kartasi\">\n  <i class=\"fx-holo__pattern\" aria-hidden=\"true\"></i>\n  <div class=\"fx-holo__top\"><span class=\"fx-holo__brand\">Çorsu Club</span><span class=\"fx-holo__tier\">Oltin</span></div>\n  <span class=\"fx-holo__chip\" aria-hidden=\"true\"></span>\n  <div class=\"fx-holo__bottom\"><span class=\"fx-holo__owner\"><span>A'zo</span><b>Aziz Karimov</b></span><span class=\"fx-holo__number\">0427 1985</span></div>\n</article>\n<article class=\"fx-holo\" data-variant=\"dark\" data-pattern=\"lines\" data-fx-tilt data-max=\"12\" aria-label=\"Sovğa kartasi\">\n  <i class=\"fx-holo__pattern\" aria-hidden=\"true\"></i>\n  <div class=\"fx-holo__top\"><span class=\"fx-holo__brand\">Sovğa kartasi</span><span class=\"fx-holo__tier\">500 000</span></div>\n  <div class=\"fx-holo__bottom\"><span class=\"fx-holo__owner\"><span>Amal qiladi</span><b>31.12.2026</b></span><span class=\"fx-holo__number\">GC-8841</span></div>\n</article>\n<article class=\"fx-holo\" data-shape=\"tall\" data-pattern=\"dots\" data-fx-tilt data-max=\"14\" aria-label=\"Tadbir çiptasi\">\n  <i class=\"fx-holo__pattern\" aria-hidden=\"true\"></i>\n  <div class=\"fx-holo__top\"><span class=\"fx-holo__brand\">IT Park Fest</span><span class=\"fx-holo__tier\">VIP</span></div>\n  <div class=\"fx-holo__bottom\"><span class=\"fx-holo__owner\"><span>24-noyabr · 18:00</span><b>Toşkent</b></span><span class=\"fx-holo__number\">A-12</span></div>\n</article>\n</div>",
     "dont": [

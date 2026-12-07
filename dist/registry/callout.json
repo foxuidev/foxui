@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.209.3",
+    "version": "0.220.0",
     "status": "stable",
     "example": "<aside class=\"fx-callout\" data-tone=\"tip\">\n  <p class=\"fx-callout__title\">Maslahat</p>\n  <div class=\"fx-callout__body\"><p>Mavzuni <code>data-fx-theme</code> bilan almaştiring — komponentlar özgarmaydi.</p></div>\n</aside>\n<aside class=\"fx-callout\" data-tone=\"caution\">\n  <p class=\"fx-callout__title\">Ehtiyot böling</p>\n  <div class=\"fx-callout__body\"><p>Bu buyruq mijoz bazasini tozalaydi.</p></div>\n</aside>",
     "dont": [

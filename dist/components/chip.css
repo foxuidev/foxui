@@ -26,7 +26,7 @@
   }
   .fx-chip:hover { background: color-mix(in oklab, var(--fx-text-primary) 6%, var(--fx-bg-field)); color: var(--fx-text-primary); }
   .fx-chip:focus-visible { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: var(--fx-border-width-default); }
-  .fx-chip[aria-pressed="true"] { border-color: light-dark(transparent, var(--fx-border-color-strong)); background: light-dark(var(--fx-text-primary), var(--fx-bg-muted)); color: light-dark(var(--fx-bg-page), var(--fx-text-primary)); }
+  .fx-chip:is([aria-pressed="true"], [aria-current="true"]:where(a)) { border-color: light-dark(transparent, var(--fx-border-color-strong)); background: light-dark(var(--fx-text-primary), var(--fx-bg-muted)); color: light-dark(var(--fx-bg-page), var(--fx-text-primary)); }
   
   label.fx-chip { position: relative; }
   .fx-chip > input:is([type="radio"], [type="checkbox"]) { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
@@ -56,8 +56,8 @@
   
   .fx-chip[data-type="assist"] { background: var(--fx-bg-subtle); color: var(--fx-text-primary); }
   .fx-chip[data-type="assist"] > svg:first-child { color: var(--fx-text-brand); }
-  .fx-chip[data-type="suggestion"]:not([aria-pressed="true"]) { border-color: transparent; background: var(--fx-bg-brand-subtle); color: var(--fx-text-brand); }
-  .fx-chip[data-type="suggestion"]:not([aria-pressed="true"]):hover { background: var(--fx-bg-brand-subtle-hover); }
+  .fx-chip[data-type="suggestion"]:not([aria-pressed="true"], [aria-current="true"]:where(a)) { border-color: transparent; background: var(--fx-bg-brand-subtle); color: var(--fx-text-brand); }
+  .fx-chip[data-type="suggestion"]:not([aria-pressed="true"], [aria-current="true"]:where(a)):hover { background: var(--fx-bg-brand-subtle-hover); }
   
   .fx-chip-group { display: flex; flex-wrap: wrap; align-items: center; gap: var(--fx-space-2); min-inline-size: 0; }
   .fx-chip-group[data-overflow="scroll"] { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }  
@@ -74,7 +74,7 @@
   .fx-chip-group[data-max="6"] > .fx-chip:nth-child(n + 7):not([data-more]) { display: none; }
   .fx-chip[data-more] { border-style: dashed; color: var(--fx-text-tertiary); }
   @media (forced-colors: active) {
-    .fx-chip[aria-pressed="true"] { background: Highlight; color: HighlightText; forced-color-adjust: none; }
+    .fx-chip:is([aria-pressed="true"], [aria-current="true"]:where(a)) { background: Highlight; color: HighlightText; forced-color-adjust: none; }
     .fx-chip[data-type="tag"] { border-color: ButtonText; }
   }
   

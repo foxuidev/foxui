@@ -60,6 +60,8 @@
   
   .fx-btn[data-shape="icon"] { inline-size: var(--_h); padding-inline: 0; flex: none; }
   
+  @media not (pointer: coarse) { .fx-btn:not([data-shape="icon"], [data-label="collapse"]) { min-inline-size: calc(var(--_h) * 1.25); } }
+  
   .fx-btn[data-shape="icon"] > svg { inline-size: calc(var(--_h) * 0.55); block-size: calc(var(--_h) * 0.55); inline-size: round(calc(var(--_h) * 0.55), 1px); block-size: round(calc(var(--_h) * 0.55), 1px); }
   @media (max-width: 839.98px) {
     .fx-btn[data-label="collapse"] > svg { inline-size: calc(var(--_h) * 0.55); block-size: calc(var(--_h) * 0.55); inline-size: round(calc(var(--_h) * 0.55), 1px); block-size: round(calc(var(--_h) * 0.55), 1px); }

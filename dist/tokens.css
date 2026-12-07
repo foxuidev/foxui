@@ -320,9 +320,12 @@
   --fx-radius-checkbox-ratio: 0.25;
   --fx-radius-avatar-ratio: 0.28;
   --fx-radius-pill: 999px;
-  --fx-size-control-sm: 36px;
-  --fx-size-control-md: 44px;
-  --fx-size-control-lg: 52px;
+  --fx-size-control-sm: 32px;
+  --fx-size-control-md: 36px;
+  --fx-size-control-lg: 44px;
+  --fx-size-control-touch-sm: 36px;
+  --fx-size-control-touch-md: 44px;
+  --fx-size-control-touch-lg: 52px;
   --fx-size-checkbox: 20px;
   --fx-size-switch-track: 40px;
   --fx-size-min-target: 24px;
@@ -899,6 +902,7 @@
   --fx-bg-rail-selected: var(--fx-color-neutral-25);
   --fx-border-color-focus: var(--fx-color-neutral-900);
   --fx-viz-brand: var(--fx-color-neutral-500);
+  --fx-text-tertiary: var(--fx-color-neutral-500);
   --fx-text-error: var(--fx-color-red-600);
   --fx-bg-page: color-mix(in oklab, var(--fx-color-neutral-100) calc(var(--fx-knob-page-tint) * 100%), var(--fx-color-neutral-25));
   --fx-bg-surface: var(--fx-color-white);
@@ -922,7 +926,6 @@
   --fx-bg-category-slate-subtle: color-mix(in oklab, var(--fx-color-pastel-slate) 20%, var(--fx-bg-page));
   --fx-text-primary: var(--fx-color-neutral-900);
   --fx-text-secondary: var(--fx-color-neutral-600);
-  --fx-text-tertiary: var(--fx-color-neutral-500);
   --fx-fg-warning: var(--fx-color-amber-700);
   --fx-fg-error: var(--fx-color-red-700);
   --fx-fg-success: var(--fx-color-green-700);
@@ -1013,6 +1016,7 @@
     --fx-bg-rail: color-mix(in oklab, var(--fx-color-brand-900) 30%, var(--fx-color-neutral-800));
     --fx-border-color-focus: var(--fx-color-neutral-50);
     --fx-viz-brand: var(--fx-color-neutral-400);
+    --fx-text-tertiary: var(--fx-color-neutral-400);
     --fx-text-error: var(--fx-color-red-300);
     --fx-bg-page: var(--fx-color-neutral-950);
     --fx-bg-surface: var(--fx-color-neutral-900);
@@ -1036,7 +1040,6 @@
     --fx-bg-category-slate-subtle: color-mix(in oklab, var(--fx-color-pastel-slate) 18%, var(--fx-bg-page));
     --fx-text-primary: var(--fx-color-neutral-50);
     --fx-text-secondary: var(--fx-color-neutral-300);
-    --fx-text-tertiary: var(--fx-color-neutral-400);
     --fx-fg-warning: var(--fx-color-amber-300);
     --fx-fg-error: var(--fx-color-red-300);
     --fx-fg-success: var(--fx-color-green-300);
@@ -1121,6 +1124,7 @@
   --fx-bg-rail: color-mix(in oklab, var(--fx-color-brand-900) 30%, var(--fx-color-neutral-800));
   --fx-border-color-focus: var(--fx-color-neutral-50);
   --fx-viz-brand: var(--fx-color-neutral-400);
+  --fx-text-tertiary: var(--fx-color-neutral-400);
   --fx-text-error: var(--fx-color-red-300);
   --fx-bg-page: var(--fx-color-neutral-950);
   --fx-bg-surface: var(--fx-color-neutral-900);
@@ -1144,7 +1148,6 @@
   --fx-bg-category-slate-subtle: color-mix(in oklab, var(--fx-color-pastel-slate) 18%, var(--fx-bg-page));
   --fx-text-primary: var(--fx-color-neutral-50);
   --fx-text-secondary: var(--fx-color-neutral-300);
-  --fx-text-tertiary: var(--fx-color-neutral-400);
   --fx-fg-warning: var(--fx-color-amber-300);
   --fx-fg-error: var(--fx-color-red-300);
   --fx-fg-success: var(--fx-color-green-300);
@@ -1878,6 +1881,7 @@
   --fx-color-pastel-coral: #FEC0AD;
   --fx-color-pastel-green: #95E4CC;
   --fx-color-pastel-purple: #D9C6FF;
+  --fx-text-tertiary: color-mix(in oklab, var(--fx-color-neutral-500) 85%, var(--fx-color-neutral-600));
   --fx-text-on-brand: var(--fx-color-neutral-25);
   --fx-text-brand: var(--fx-color-brand-700);
   --fx-text-on-rail-selected: var(--fx-color-neutral-950);
@@ -1896,7 +1900,6 @@
   --fx-viz-brand: var(--fx-color-brand-700);
   --fx-text-primary: var(--fx-color-neutral-900);
   --fx-text-secondary: var(--fx-color-neutral-600);
-  --fx-text-tertiary: var(--fx-color-neutral-500);
   --fx-text-disabled: var(--fx-color-neutral-400);
   --fx-text-on-category: var(--fx-color-neutral-900);
   --fx-text-on-rail: var(--fx-color-neutral-300);
@@ -4503,6 +4506,7 @@
   --fx-color-pastel-coral: #FEC1AC;
   --fx-color-pastel-green: #B4DFAA;
   --fx-color-pastel-purple: #D9C6FF;
+  --fx-text-tertiary: color-mix(in oklab, var(--fx-color-neutral-500) 85%, var(--fx-color-neutral-600));
   --fx-text-on-brand: var(--fx-color-neutral-25);
   --fx-text-brand: var(--fx-color-brand-700);
   --fx-text-on-rail-selected: var(--fx-color-neutral-950);
@@ -4521,7 +4525,6 @@
   --fx-viz-brand: var(--fx-color-brand-700);
   --fx-text-primary: var(--fx-color-neutral-900);
   --fx-text-secondary: var(--fx-color-neutral-600);
-  --fx-text-tertiary: var(--fx-color-neutral-500);
   --fx-text-disabled: var(--fx-color-neutral-400);
   --fx-text-on-category: var(--fx-color-neutral-900);
   --fx-text-on-rail: var(--fx-color-neutral-300);
@@ -5005,6 +5008,9 @@
 }
 @media (pointer: coarse) {
   :root, [data-fx-scheme], [data-fx-theme], [data-fx-body], [data-fx-font], [data-fx-personality], [data-fx-edge], [data-fx-density], [data-fx-motion] {
+    --fx-size-control-sm: var(--fx-size-control-touch-sm);
+    --fx-size-control-md: var(--fx-size-control-touch-md);
+    --fx-size-control-lg: var(--fx-size-control-touch-lg);
     --fx-control-h-sm: max(var(--fx-size-touch-target), calc(var(--fx-size-control-sm) * var(--fx-knob-density)));
     --fx-control-h-md: max(var(--fx-size-touch-target), calc(var(--fx-size-control-md) * var(--fx-knob-density)));
   }

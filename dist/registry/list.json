@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.209.3",
+    "version": "0.220.0",
     "status": "stable",
     "example": "<ul class=\"fx-list\">\n  <li class=\"fx-list__item\"><a class=\"fx-list__link\" href=\"#\"><span class=\"fx-avatar\" data-size=\"sm\" data-color=\"yellow\" role=\"img\" aria-label=\"Aziz\">AZ</span><span class=\"fx-list__body\"><span class=\"fx-list__title\">Aziz Karimov</span><span class=\"fx-list__meta\">Obuna · 2 kun oldin</span></span><span class=\"fx-list__end\">250 000 söm</span></a></li>\n  <li class=\"fx-list__item\"><a class=\"fx-list__link\" href=\"#\"><span class=\"fx-avatar\" data-size=\"sm\" data-color=\"blue\" role=\"img\" aria-label=\"Bobur\">BO</span><span class=\"fx-list__body\"><span class=\"fx-list__title\">Bobur Toshmatov</span><span class=\"fx-list__meta\">Savol · bugun 09:14</span></span><span class=\"fx-list__end\"><span class=\"fx-status\" data-tone=\"pending\">Kutilmoqda</span></span></a></li>\n</ul>\n<ul class=\"fx-list\" data-variant=\"card\" data-density=\"compact\">\n  <li class=\"fx-list__item\"><label class=\"fx-check fx-list__check\"><input type=\"checkbox\" aria-label=\"Aziz Karimovni tanlaş\"><span class=\"fx-check__box\"></span></label><span class=\"fx-list__body\"><span class=\"fx-list__title\">Aziz Karimov</span><span class=\"fx-list__meta\">Obuna</span></span><span class=\"fx-list__end\"><button class=\"fx-btn\" type=\"button\">Oçiş</button></span></li>\n</ul>\n<ul class=\"fx-list\" data-divider=\"none\"><li class=\"fx-list__item\"><span class=\"fx-list__lead\" aria-hidden=\"true\">★</span><div class=\"fx-list__body\"><span class=\"fx-list__title\">Sevimli</span></div></li></ul>",
     "dont": [

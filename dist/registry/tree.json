@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.209.3",
+    "version": "0.220.0",
     "status": "stable",
     "example": "<ul class=\"fx-tree\" aria-label=\"Bilimlar\">\n  <li><details open><summary class=\"fx-tree__item\">Loyihalar</summary>\n    <ul>\n      <li><a class=\"fx-tree__item\" href=\"#\" aria-current=\"page\">FoxUI action plan</a></li>\n      <li><details><summary class=\"fx-tree__item\">Server</summary><ul><li><a class=\"fx-tree__item\" href=\"#\">Caddy</a></li></ul></details></li>\n    </ul>\n  </details></li>\n  <li><a class=\"fx-tree__item\" href=\"#\">Qarorlar</a></li>\n</ul>\n<ul class=\"fx-tree\"><li><details open><summary class=\"fx-tree__item\">src</summary><ul><li><a class=\"fx-tree__item\" href=\"#\" data-kind=\"code\">main.js</a></li><li><a class=\"fx-tree__item\" href=\"#\" data-kind=\"image\">logo.png</a></li></ul></details></li></ul>\n<!-- Sudrab koʻchirish va qayta nomlash (4.136) -->\n<ul class=\"fx-tree\" id=\"tr-dnd\" data-fx-tree data-dnd data-rename aria-label=\"Loyiha fayllari — sudrang, F2 — nomlaş\">\n  <li><details open><summary class=\"fx-tree__item\">Şartnomalar</summary><ul>\n    <li><a class=\"fx-tree__item\" href=\"#\" data-kind=\"file\">Samarqand Savdo.pdf</a></li>\n    <li><a class=\"fx-tree__item\" href=\"#\" data-kind=\"file\">Tong Maktabi.pdf</a></li>\n  </ul></details></li>\n  <li><details open><summary class=\"fx-tree__item\">Hisobotlar</summary><ul>\n    <li><a class=\"fx-tree__item\" href=\"#\" data-kind=\"file\">3-chorak.xlsx</a></li>\n  </ul></details></li>\n  <li><details><summary class=\"fx-tree__item\">Arxiv</summary><ul></ul></details></li>\n  <li><a class=\"fx-tree__item\" href=\"#\" data-kind=\"image\">logo.png</a></li>\n</ul>",
     "dont": [

@@ -8,7 +8,7 @@
     place-items: center;
     min-inline-size: var(--_h);
     block-size: var(--_h);
-    padding-inline: var(--fx-space-2);
+    padding-inline: calc(var(--fx-space-2) * 0.75); 
     box-sizing: border-box;
     border: 0;
     border-radius: calc(var(--fx-knob-pill) * var(--_h) / 2 + (1 - var(--fx-knob-pill)) * var(--fx-radius-control));

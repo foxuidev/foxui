@@ -1,0 +1,36 @@
+@layer fx.components {
+  
+  .fx-browserdialog { box-sizing: border-box; inline-size: min(94vw, calc(var(--fx-space-12) * 35)); block-size: 92vh; max-inline-size: none; max-block-size: none; margin: auto; padding: 0; border: 0; background: transparent; overflow: visible; }
+  .fx-browserdialog::backdrop { background: color-mix(in oklab, var(--fx-color-black) 55%, transparent); backdrop-filter: blur(var(--fx-space-2)); }
+  .fx-browserdialog > .fx-mockup { block-size: 100%; }
+  
+  .fx-browserdialog .fx-mockup__frame { display: flex; flex-direction: column; block-size: 100%; border: 0; background: transparent; }
+  .fx-browserdialog .fx-mockup__bar { background: var(--fx-bg-surface); }
+  .fx-browserdialog .fx-mockup__screen { flex: 1; min-block-size: 0; }
+  .fx-browserdialog .fx-mockup__screen > iframe { display: block; inline-size: 100%; block-size: 100%; border: 0; background: var(--fx-bg-page); }
+  
+  .fx-browserdialog .fx-mockup__screen { display: grid; justify-items: center; }
+  .fx-browserdialog[data-olcham]:not([data-olcham="full"]) .fx-mockup__screen { background: var(--fx-bg-subtle); }
+  .fx-browserdialog .fx-mockup__screen > iframe { inline-size: var(--_w, 100%); max-inline-size: 100%; transition: inline-size var(--fx-motion-slow) var(--fx-ease-standard); }
+  .fx-browserdialog__size { flex: none; }
+  .fx-browserdialog__label { margin-inline-end: var(--fx-space-2); color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-semibold); letter-spacing: 0.08em; text-transform: uppercase; }
+  .fx-browserdialog__scheme { position: absolute; inset-block-end: var(--fx-space-4); inset-inline-start: var(--fx-space-4); box-shadow: var(--fx-shadow-md); }
+  .fx-browserdialog [data-browserdialog-full][hidden] { display: none; }
+  
+  .fx-browserdialog > .fx-mockup:fullscreen { inline-size: 100vw; block-size: 100dvh; }
+  .fx-browserdialog > .fx-mockup:fullscreen .fx-mockup__frame { border: 0; border-radius: 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    .fx-browserdialog[open] { animation: fx-browserdialog-in var(--fx-motion-slow) var(--fx-ease-standard) both; }
+    .fx-browserdialog[open]::backdrop { animation: fx-browserdialog-fade var(--fx-motion-slow) var(--fx-ease-standard) both; }
+  }
+  @media (prefers-reduced-motion: reduce) { .fx-browserdialog .fx-mockup__screen > iframe { transition: none; } }
+  @keyframes fx-browserdialog-in { from { opacity: 0; transform: scale(0.96); } }
+  @keyframes fx-browserdialog-fade { from { opacity: 0; } }
+  @media (max-width: 839.98px) {
+    .fx-browserdialog { inline-size: 100vw; block-size: 100dvh; }
+    .fx-browserdialog .fx-mockup__frame { border-radius: 0; border: 0; }
+    .fx-browserdialog .fx-mockup__screen > iframe { inline-size: 100%; }
+    .fx-browserdialog .fx-mockup__dots, .fx-browserdialog__label, .fx-browserdialog .fx-browserdialog__size, .fx-browserdialog [data-browserdialog-reload], .fx-browserdialog [data-browserdialog-tab], .fx-browserdialog [data-browserdialog-full] { display: none; }
+    .fx-browserdialog .fx-mockup__bar { grid-template-columns: 1fr auto; padding-inline: var(--fx-space-3) var(--fx-space-2); padding-block-start: calc(var(--fx-space-2) + env(safe-area-inset-top, 0px)); }
+  }
+}

@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.209.3",
+    "version": "0.220.0",
     "status": "stable",
     "example": "<figure class=\"fx-qr\" data-fx-qr data-value=\"https://foxui.dev/tolov/214\" data-label=\"Tölov havolasi QR kodi: buyurtma №214\">\n  <div class=\"fx-qr__code\"><span class=\"fx-qr__logo\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"6\" fill=\"currentColor\"/></svg></span></div>\n  <figcaption class=\"fx-qr__caption\">Buyurtma №214 · 1 200 000 söm</figcaption>\n</figure>\n<figure class=\"fx-qr\" data-fx-qr data-size=\"sm\" data-state=\"expired\" data-value=\"https://t.me/foxui_bot?start=kirish-8841\">\n  <div class=\"fx-qr__code\"><div class=\"fx-qr__overlay\"><span>QR eskirdi</span><button class=\"fx-btn\" data-size=\"sm\" type=\"button\" data-qr-refresh>Yangilaş</button></div></div>\n  <figcaption class=\"fx-qr__caption\">Telegram orqali kiriş</figcaption>\n</figure>",
     "dont": [

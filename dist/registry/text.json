@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.209.3",
+    "version": "0.220.0",
     "status": "stable",
     "example": "<p class=\"fx-eyebrow\">Mijozlar</p>\n<p class=\"fx-text\" data-size=\"lg\" data-weight=\"medium\" data-wrap=\"balance\">Arizalar bir joyda: kim yozdi, qaçon va nima söradi.</p>\n<p class=\"fx-text\" data-tone=\"secondary\" data-clamp=\"2\">Har bir ariza saytdagi formadan keladi va darhol Discord'ga xabar bölib tuşadi. Uzun izoh ikki qatordan keyin qisqartiriladi, qolgani karta oçilganda körinadi.</p>\n<p class=\"fx-text\" data-size=\"sm\" data-tone=\"tertiary\" data-numeric>Oxirgi yangilaniş: 17.10.2026, 14:05</p>\n<p class=\"fx-muted\">Ikkinçi darajali izoh.</p>",
     "dont": [

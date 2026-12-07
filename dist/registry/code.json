@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.209.3",
+    "version": "0.220.0",
     "status": "stable",
     "example": "<div class=\"fx-code\" data-lines>\n  <div class=\"fx-code__header\"><span class=\"fx-code__name\">tailwind.config.js</span><button class=\"fx-copy\" type=\"button\" data-fx-copy data-copy-target=\"#kod1\" aria-label=\"Kodni nusxalaş\"><svg data-fx-icon=\"copy\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V6a2 2 0 0 1 2-2h9\"/></svg><svg data-fx-icon=\"check\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"M5 12l5 5 9-10\"/></svg><span class=\"fx-copy__status\" role=\"status\"></span></button></div>\n  <pre class=\"fx-code__pre\" tabindex=\"0\"><code id=\"kod1\"><span class=\"fx-code__line\">export default {</span><span class=\"fx-code__line\" data-diff=\"del\">  theme: \"eski\",</span><span class=\"fx-code__line\" data-diff=\"add\">  theme: \"yangi\",</span><span class=\"fx-code__line\" data-highlight>  prefix: \"fx-\",</span><span class=\"fx-code__line\">}</span></code></pre>\n</div>\n<div class=\"fx-code\" data-variant=\"snippet\"><pre class=\"fx-code__pre\"><code>npx foxui update</code></pre></div>\n<p>Buyruq: <code class=\"fx-code-inline\">npm test</code></p>",
     "dont": [

@@ -15,6 +15,12 @@
       "description": "Yutuq nişoni: belgi (emoji yoki ikon) + nom + sabab. Oçilgan — töliq rang, yaxlit çegara; yopiq (data-state=\"locked\") — belgi kulrang, uzuq çegara, ostida progress çiziği va «3/5» hisob; yangi oçilgan (data-state=\"new\") — brend halqasi va «Yangi» yorliği. Qoida: yopiq nişonlardan faqat eng yaqin 3 tasi körsatiladi — «uyum» emas. Röyxat — .fx-achievements töri. Manbaa'dan (③, Fox MB topşirdi, 20.10): köriniş — FoxUI, hisob va ma'lumot — loyihada."
     },
     {
+      "name": "agent-holat",
+      "title": "Agent holati",
+      "status": "stable",
+      "description": "AI agent hozir nima qilayotganini aytadigan mini animatsiya: 13 holat (öylaş, reja, qidiruv, öqiş, buyruq, yoziş, sinov, tuzatiş, yuklaş, javob kutiş, tayyor, töxtatildi, xato), har birida harakat özi ma'noni bildiradi. Ikki köriniş: «zarra» — nuqtalardan qurilgan şakl, «chiziq» — bitta çiziqli geometriya. Ölçam 16, 24 va 48 px; 16 px da nuqta soni kamayadi va şakl soddalaşadi. Rang tokenlardan: asos — matn rangi, urğu — brend (xato holatida — xato rangi). Yakuniy holatlar (tayyor, töxtatildi, xato) bir marta öynab, tinç turadi. Sahifadagi hamma belgi bitta kadr siklida çiziladi; ekrandan taşqarida va yaşirin tabda töxtaydi; harakat kamaytirilgan bölsa — statik belgi."
+    },
+    {
       "name": "alert",
       "title": "Ogohlantiriş",
       "status": "stable",
@@ -151,6 +157,12 @@
       "title": "Yöl satri",
       "status": "stable",
       "description": "Breadcrumbs: ota bölimlar xira havola, joriy sahifa asosiy rangda (aria-current), ajratgiç «/». Uzun oxirgi nom «…» bilan. Ortiqça bölimlar «…» tugmasi ostidagi menyuda (2.100); ota bölimni almaştirgiç — tugma + menyu (2.101)."
+    },
+    {
+      "name": "browserdialog",
+      "title": "Brauzer oynasi",
+      "status": "stable",
+      "description": "Sahifani (namuna, prototip, tayyor ilova) modal oynada, brauzer ramkasi içida oçiş: rangli uçta nuqta, manzil qatori, qayta yuklaş, yangi tabda oçiş, töliq ekran va yopiş tugmalari. Ramka — ota fx-mockup (data-device=\"browser\"), oyna — native dialog. Manba faqat oçilganda yuklanadi (iframe) va yopilganda olinadi. Sahifa standart holatda sandbox içida oçiladi. Rejim tugmalari (ixtiyoriy) faqat içki sahifaga ta'sir qiladi. Ekran ölçami tanlovi (ixtiyoriy, [data-browserdialog-size] içida data-width=\"full|768|390\"): iframe eni haqiqatan torayadi va sahifaning öz @media qoidalari işlaydi; < 840 px da yaşirin. Telefonda oyna butun ekranni egallaydi, ramkasiz. Atributlar: data-src — oçiladigan sahifa, data-sandbox — iframe sandbox qiymati (berilmasa standart allow-scripts; none — sandboxsiz, faqat öz işonçli sahifa uçun: rejim tugmalari şunda işlaydi), data-title — iframe nomi. JS: dialog.fxBrowserdialog.open({ src, url, scheme, olcham })."
     },
     {
       "name": "bulkbar",
@@ -684,7 +696,7 @@
       "name": "icon",
       "title": "Ikon",
       "status": "stable",
-      "description": "Sprite ikoni uçun öram: ölçam (sm/md/lg/xl/em), ohang va töldirilgan holat. <svg class=\"fx-icon\"><use href=\"#id\"/></svg>; rang matndan olinadi. Optik sozlamalar (4.21): qalinlik data-weight light/regular/bold (yoki --fx-icon-stroke; ota blokda data-icon-weight) — çiziqli ikonlar uçun, viewBox'dan qat'i nazar bir xil; data-grade high/low — töldirilgan ikonni qalinlaştiradi/ingiçkalaştiradi; kontur/töldirilgan juftligi data-fill=\"auto\" — tanlangan holatda (aria-pressed, aria-selected, aria-current, aria-checked) töldirilgani körinadi."
+      "description": "Sprite ikoni uçun öram: ölçam (sm/md/lg/xl/em), ohang va töldirilgan holat. <svg class=\"fx-icon\"><use href=\"#id\"/></svg>; rang matndan olinadi. Optik sozlamalar (4.21): qalinlik data-weight light/regular/bold (yoki --fx-icon-stroke; ota blokda data-icon-weight) — çiziqli ikonlar uçun, viewBox'dan qat'i nazar bir xil; data-grade high/low — töldirilgan ikonni qalinlaştiradi/ingiçkalaştiradi; kontur/töldirilgan juftligi data-fill=\"auto\" — tanlangan holatda (aria-pressed, aria-selected, aria-current, aria-checked) töldirilgani körinadi. Harakat (WU #1386): data-motion=\"draw|pop|shake|spin|bell|nudge\" — ikon almaşmaydi, faqat interaksiyada qimirlaydi: ota boşqaruv hover (sichqonçada) va focus-visible — CSS; tap, holat almaşişi va bildirişnoma — data-fx-iconmotion xulqi. Harakat kamaytirilsa — statik."
     },
     {
       "name": "image",
@@ -1308,7 +1320,7 @@
       "name": "segment",
       "title": "Segment",
       "status": "stable",
-      "description": "Bir xil ma'lumotning 2–4 körinişi orasida tanlaş (Oylik / Yillik, Röyxat / Jadval). Tugmalar guruhi: tanlangani aria-pressed=\"true\"; filtr havolalari bölsa aria-current=\"page\". Panelli tablar — fx-tabs. Kengaytma: data-fill (töliq en), data-icon-only, data-multi (toggle guruhi), sm ölçamda ≥24px bosiş maydoni. Forma varianti: <label class=\"fx-segment__item\"><input type=\"radio\"> — JS'siz yuboriladi, tanlangani :checked."
+      "description": "Bir xil ma'lumotning 2–4 körinişi orasida tanlaş (Oylik / Yillik, Röyxat / Jadval). Tugmalar guruhi: tanlangani aria-pressed=\"true\"; filtr havolalari bölsa aria-current=\"page\". Panelli tablar — fx-tabs. Fokus varianti (data-variant=\"focus\"): har bandda ikon doim, yozuv (.fx-segment__label) faqat tanlangan bandda silliq oçiladi — yopiq yozuv ekran öquvçi uçun DOM'da qoladi; data-fill bilan bandlar töliq enni bölişadi. Kengaytma: data-fill (töliq en), data-icon-only, data-multi (toggle guruhi), sm ölçamda ≥24px bosiş maydoni. Forma varianti: <label class=\"fx-segment__item\"><input type=\"radio\"> — JS'siz yuboriladi, tanlangani :checked. Ikki bandli guruh data-fx-segment bilan switch kabi işlaydi: qayerini bossangiz ham ikkinçisiga ötadi."
     },
     {
       "name": "select",
@@ -1530,7 +1542,7 @@
       "name": "thinking",
       "title": "Öylayapti (shimmer) va oqim kursori",
       "status": "stable",
-      "description": "Javob hali boşlanmaganda «Öylayapti…» yozuvi (mavjud .fx-shimmer-text yaltiraşi) uçqun ikon bilan; oqim matni oxirida miltillovçi kursor ▍. Yakunda kursor olib taşlanadi."
+      "description": "Javob hali boşlanmaganda «Öylayapti…» yozuvi (mavjud .fx-shimmer-text yaltiraşi) uçqun ikon bilan; oqim matni oxirida miltillovçi kursor ▍. Yakunda kursor olib taşlanadi. Oqim bölagi: ilova har kelgan sözni <span class=\"fx-thinking__chunk\"> bilan qöşadi, ota [aria-busy=\"true\"] ekan — bölak sekin paydo böladi; oqim tugagaç aria-busy=\"false\" — matn harakatsiz."
     },
     {
       "name": "tilt",
@@ -1572,7 +1584,7 @@
       "name": "toast",
       "title": "Toast",
       "status": "stable",
-      "description": "Qisqa xabar: teskari yuza, faqat sönadi. Ixtiyoriy bitta amal. Holat — data-tone success/warning/error/loading (nuqta/aylana + matndagi söz). Ikki usul: (1) popover=\"manual\" — bitta toast, showPopover(); (2) toaster hududi + window.fxToast() — andoza bitta toast, ixtiyoriy ustma-ust yiğiş (data-stack), promise (yuklanmoqda → tayyor/xato), hoverda pauza, taymer çiziği (data-timer), siljitib yopiş (data-swipe)."
+      "description": "Qisqa xabar: teskari yuza, pastdan ozgina kötarilib kiradi, sönib çiqadi (harakat kamaytirilsa — faqat sönadi). Ixtiyoriy bitta amal. Holat — data-tone success/warning/error/loading (nuqta/aylana + matndagi söz). Ikki usul: (1) popover=\"manual\" — bitta toast, showPopover(); (2) toaster hududi + window.fxToast() — andoza bitta toast, ixtiyoriy ustma-ust yiğiş (data-stack), promise (yuklanmoqda → tayyor/xato), hoverda pauza, taymer çiziği (data-timer), siljitib yopiş (data-swipe)."
     },
     {
       "name": "toc",

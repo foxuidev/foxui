@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.209.3",
+    "version": "0.220.0",
     "status": "stable",
     "example": "<span class=\"fx-badge\">Qoralama</span>\n<span class=\"fx-badge\" data-tone=\"success\">Tölangan</span>\n<span class=\"fx-badge\" data-tone=\"error\">Muddati ötgan</span>\n<span class=\"fx-badge\" data-tone=\"success\" data-marker=\"dot\">Faol</span>\n<span class=\"fx-badge\" data-type=\"count\">12</span>\n<span class=\"fx-badge\" data-color=\"purple\">RedFox</span>\n<span class=\"fx-badge\" data-color=\"blue\">WebFox</span>\n<span class=\"fx-badge\" data-tone=\"info\">Yangi</span>\n<span class=\"fx-badge\" data-tone=\"success\" data-style=\"solid\">Faol</span>\n<span class=\"fx-badge\" data-tone=\"error\" data-style=\"solid\" data-size=\"sm\">Xato</span>\n<span class=\"fx-badge\" data-tone=\"warning\" data-style=\"outline\">Kutilmoqda</span>\n<span class=\"fx-badge\" data-style=\"outline\" data-size=\"lg\">Qoralama</span>\n<!-- Stiker: rasm burçagidagi belgi («Yuvilgan, toza») -->\n<span class=\"fx-badge\" data-style=\"sticker\" data-tone=\"success\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-sparkle\"/></svg>Yuvilgan, toza</span>",
     "dont": [

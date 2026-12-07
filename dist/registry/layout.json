@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.209.3",
+    "version": "0.220.0",
     "status": "stable",
     "example": "<div class=\"fx-container\" data-size=\"md\">\n  <div class=\"fx-stack\" data-gap=\"6\">\n    <div class=\"fx-cluster\" data-justify=\"between\">\n      <h2 class=\"fx-heading\" data-size=\"h2\">Loyihalar</h2>\n      <div class=\"fx-cluster\" data-gap=\"2\"><button class=\"fx-btn\" data-size=\"sm\">Filtr</button><button class=\"fx-btn\" data-variant=\"primary\" data-size=\"sm\">Yangi loyiha</button></div>\n    </div>\n    <div class=\"fx-grid\" data-min=\"sm\" data-gap=\"4\">\n      <div class=\"fx-card\"><h3 class=\"fx-card__title\">RedFox</h3><p class=\"fx-card__text\">12 faol vazifa</p></div>\n      <div class=\"fx-card\"><h3 class=\"fx-card__title\">NomLab</h3><p class=\"fx-card__text\">5 faol vazifa</p></div>\n      <div class=\"fx-card\"><h3 class=\"fx-card__title\">Manbaa</h3><p class=\"fx-card__text\">8 faol vazifa</p></div>\n    </div>\n    <div class=\"fx-ratio\" data-ratio=\"21-9\"></div>\n  </div>\n</div>",
     "dont": [

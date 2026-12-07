@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.209.3",
+    "version": "0.220.0",
     "status": "beta",
     "example": "<div class=\"fx-wall\" data-pattern=\"girih\" style=\"block-size:14rem;border-radius:var(--fx-radius-surface);overflow:hidden\">\n  <div style=\"overflow-y:auto;padding:var(--fx-space-4)\" role=\"log\" aria-label=\"Xabarlar\" tabindex=\"0\">\n    <div class=\"fx-message\" data-variant=\"bubble\" data-dir=\"in\" data-group=\"single\"><span class=\"fx-avatar\" data-color=\"coral\" role=\"img\" aria-label=\"Dilnoza\">D</span><span class=\"fx-message__name\" data-author=\"1\">Dilnoza</span><div class=\"fx-message__body\">Maket tayyor, körib çiqasizmi?<span class=\"fx-message__time\">10:20</span></div></div>\n    <div class=\"fx-message\" data-variant=\"bubble\" data-dir=\"out\" data-group=\"single\"><div class=\"fx-message__body\">Zör, rahmat!<span class=\"fx-message__time\">10:21<span class=\"fx-message__tick\" data-s=\"read\" role=\"img\" aria-label=\"Öqildi\"></span></span></div></div>\n  </div>\n</div>",
     "dont": [

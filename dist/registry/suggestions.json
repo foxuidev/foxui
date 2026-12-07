@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.209.3",
+    "version": "0.220.0",
     "status": "stable",
     "example": "<div class=\"fx-suggestions\" id=\"sg1\" data-fx-suggestions role=\"group\" aria-label=\"Taklif etilgan savollar\">\n  <button type=\"button\" class=\"fx-suggestions__item\"><svg data-fx-icon=\"spark\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z\"/></svg>Oktabr hisobotini qisqaça yoz</button><button type=\"button\" class=\"fx-suggestions__item\"><svg data-fx-icon=\"spark\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z\"/></svg>Qaysi mijozlar faol emas?</button><button type=\"button\" class=\"fx-suggestions__item\"><svg data-fx-icon=\"spark\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z\"/></svg>Keyingi hafta rejasi</button>\n</div>\n<div class=\"fx-suggestions\" data-layout=\"stack\" data-fx-suggestions role=\"group\" aria-label=\"Boşlaş uçun\">\n  <button type=\"button\" class=\"fx-suggestions__item\"><svg data-fx-icon=\"spark\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z\"/></svg>Mijozlar röyxatini tahlil qil</button><button type=\"button\" class=\"fx-suggestions__item\"><svg data-fx-icon=\"spark\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z\"/></svg>Haftalik hisobotni tayyorla</button>\n</div>",
     "dont": [

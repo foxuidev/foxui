@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.209.3",
+    "version": "0.220.0",
     "status": "stable",
     "example": "<div class=\"fx-field\">\n  <label class=\"fx-label\" for=\"js1\">Webhook tanasi</label>\n  <div class=\"fx-jsonfield\" data-fx-jsonfield>\n    <div class=\"fx-jsonfield__box\"><ol class=\"fx-jsonfield__gutter\" aria-hidden=\"true\"></ol><textarea class=\"fx-jsonfield__input\" id=\"js1\" name=\"webhook\" rows=\"8\">{\"hodisa\":\"bitim.yopildi\",\"mijoz\":{\"ism\":\"Aziz Karimov\",\"telefon\":\"+998901234567\",\"shahar\":\"Toshkent\"},\"summa\":12500000,\"valyuta\":\"UZS\",\"teglar\":[\"vip\",\"ulgurji\"]}</textarea></div>\n    <p class=\"fx-jsonfield__error\" aria-live=\"polite\"></p>\n    <p class=\"fx-jsonfield__hint\">Fokusdan çiqqanda formatlanadi · Ctrl+Shift+F</p>\n  </div>\n</div>\n<div class=\"fx-field\">\n  <label class=\"fx-label\" for=\"js2\">Integratsiya sozlamasi</label>\n  <div class=\"fx-jsonfield\" data-fx-jsonfield data-required>\n    <div class=\"fx-jsonfield__box\"><ol class=\"fx-jsonfield__gutter\" aria-hidden=\"true\"></ol><textarea class=\"fx-jsonfield__input\" id=\"js2\" name=\"sozlama\" rows=\"6\">{\n  \"bot\": \"@savdo_bot\",\n  \"kanal\": -1001234567890,\n  \"jim_soat\": [\"22:00\", \"08:00\"],\n}</textarea></div>\n    <p class=\"fx-jsonfield__error\" aria-live=\"polite\"></p>\n    <button type=\"button\" class=\"fx-btn\" data-size=\"sm\" data-variant=\"outline\" data-json=\"format\">Formatlaş</button>\n  </div>\n</div>",
     "dont": [

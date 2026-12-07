@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.209.3",
+    "version": "0.220.0",
     "status": "stable",
     "example": "<dl class=\"fx-dl\">\n  <dt>Telefon</dt><dd>+998 90 123 45 67</dd>\n  <dt>Qiziqiş</dt><dd>Obuna</dd>\n  <dt>Birinçi ariza</dt><dd>17.10.2026, 09:14</dd>\n</dl>\n<dl class=\"fx-dl\" data-variant=\"divided\" data-density=\"compact\"><dt>Holat</dt><dd>Faol</dd><dt>Reja</dt><dd>Yillik</dd></dl>\n<dl class=\"fx-dl\" data-layout=\"groups\"><div><dt>Mijoz</dt><dd>Aziz Karimov</dd></div><div><dt>Şahar</dt><dd>Toşkent</dd></div><div><dt>Summa</dt><dd>1 200 000 söm</dd></div></dl>\n<dl class=\"fx-dl\" data-columns=\"2\"><dt>Telefon</dt><dd>+998 90 123 45 67<button type=\"button\" class=\"fx-dl__action\">Özgartiriş</button></dd><dt>Şahar</dt><dd>Toşkent</dd></dl>",
     "dont": [

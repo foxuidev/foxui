@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.209.3",
+    "version": "0.220.0",
     "status": "stable",
     "example": "<div class=\"fx-scroll-progress\" data-position=\"sticky\" aria-hidden=\"true\"></div>\n<div class=\"fx-stat\" style=\"max-inline-size: 18rem\">\n  <div class=\"fx-stat__label\">Bugungi tuşum</div>\n  <div class=\"fx-stat__value\"><span class=\"fx-ticker\" data-fx-ticker data-value=\"48750000\" data-from=\"0\" data-trend>48 750 000</span> <small>söm</small></div>\n  <div class=\"fx-stat__hint\">Har 5 daqiqada yangilanadi</div>\n</div>\n<button class=\"fx-btn\" type=\"button\" onclick=\"const t=document.querySelector('[data-fx-ticker]');t.dataset.value=+t.dataset.value+1250000\">Tölov qöşiş</button>\n<section data-fx-reveal=\"up\" style=\"margin-block-start: var(--fx-space-6)\">\n  <h3 class=\"fx-type\" data-role=\"title-lg\">Yangi mijozlar</h3>\n  <p class=\"fx-type\">Oktabr oyida 42 ta yangi mijoz qöşildi — eng köpi Samarqand filialida.</p>\n</section>\n<div class=\"fx-card fx-spring\" data-spring=\"both\" style=\"max-inline-size: 18rem\" data-fx-reveal=\"blur\">Karta xiralikdan çiqadi</div>",
     "dont": [

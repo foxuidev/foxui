@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.209.3",
+    "version": "0.220.0",
     "status": "stable",
     "example": "<ul class=\"fx-sortable\" data-fx-sortable aria-label=\"Vazifalar ustuvorligi\" style=\"max-inline-size: 22rem\">\n  <li class=\"fx-sortable__item\"><button class=\"fx-sortable__handle\" type=\"button\" aria-label=\"Tartibni özgartiriş: Narxlar jadvalini yangilaş\">⠿</button><span class=\"fx-sortable__label\">Narxlar jadvalini yangilaş</span></li>\n  <li class=\"fx-sortable__item\"><button class=\"fx-sortable__handle\" type=\"button\" aria-label=\"Tartibni özgartiriş: Mijozga taklif yuboriş\">⠿</button><span class=\"fx-sortable__label\">Mijozga taklif yuboriş</span></li>\n  <li class=\"fx-sortable__item\"><button class=\"fx-sortable__handle\" type=\"button\" aria-label=\"Tartibni özgartiriş: Ombor hisobotini tekşiriş\">⠿</button><span class=\"fx-sortable__label\">Ombor hisobotini tekşiriş</span></li>\n  <li class=\"fx-sortable__item\"><button class=\"fx-sortable__handle\" type=\"button\" aria-label=\"Tartibni özgartiriş: Yangi logotipni tasdiqlaş\">⠿</button><span class=\"fx-sortable__label\">Yangi logotipni tasdiqlaş</span></li>\n</ul>",
     "dont": [

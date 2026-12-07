@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.209.3",
+    "version": "0.220.0",
     "status": "stable",
     "example": "<div class=\"fx-assistant\" data-fx-assistant data-site=\"namuna\" data-name=\"Guli\" data-color=\"pink\" data-greet-delay=\"1500\" data-suggestions=\"Narxlar qancha?|Qancha vaqtda bitadi?|Portfolio\" data-handoff-telegram=\"@namuna_uz\" data-handoff-phone=\"+998 71 200 00 00\"></div>",
     "dont": [

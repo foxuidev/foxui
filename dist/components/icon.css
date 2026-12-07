@@ -41,5 +41,25 @@
   .fx-icon:is([data-container="tile"], [data-container="circle"])[data-tone="success"] { background: var(--fx-bg-success-subtle); }
   .fx-icon:is([data-container="tile"], [data-container="circle"])[data-tone="warning"] { background: var(--fx-bg-warning-subtle); }
   .fx-icon:is([data-container="tile"], [data-container="circle"])[data-tone="error"] { background: var(--fx-bg-error-subtle); }
+  
+  .fx-icon[data-motion] { transform-box: fill-box; transform-origin: center; }
+  .fx-icon[data-motion="draw"] { --fx-icon-draw-len: 100; --_len: var(--fx-icon-draw-len); --_anim: fx-icon-draw var(--fx-motion-slower) var(--fx-ease-enter); }
+  .fx-icon[data-motion="pop"] { --_anim: fx-icon-pop var(--fx-motion-slow) var(--fx-ease-standard); }
+  .fx-icon[data-motion="shake"] { --_anim: fx-icon-shake var(--fx-motion-slow) var(--fx-ease-standard); }
+  .fx-icon[data-motion="spin"] { --_anim: fx-icon-spin var(--fx-motion-slower) var(--fx-ease-emphasized); }
+  .fx-icon[data-motion="bell"] { transform-origin: 50% 8%; --_anim: fx-icon-bell var(--fx-motion-slower) var(--fx-ease-standard); }
+  .fx-icon[data-motion="nudge"] { --_anim: fx-icon-nudge var(--fx-motion-slow) var(--fx-ease-standard); }
+  @media (prefers-reduced-motion: no-preference) {
+    .fx-icon[data-motion][data-motion-play] { animation: var(--_anim); }
+    
+    :is(a[href], button, [role="button"], [role="tab"], [role="menuitem"], [role="link"], summary):focus-visible .fx-icon[data-motion]:not([data-motion-play]) { animation: var(--_anim); animation-duration: var(--fx-motion-base); }
+    @media (hover: hover) { :is(a[href], button, [role="button"], [role="tab"], [role="menuitem"], [role="link"], summary):hover:not(:disabled, [aria-disabled="true"], :focus-visible) .fx-icon[data-motion]:not([data-motion-play]) { animation: var(--_anim); animation-duration: var(--fx-motion-base); } }
+  }
+  @keyframes fx-icon-draw { from { stroke-dasharray: var(--_len); stroke-dashoffset: var(--_len); } to { stroke-dasharray: var(--_len); stroke-dashoffset: 0; } }
+  @keyframes fx-icon-pop { 40% { scale: 1.18; } }
+  @keyframes fx-icon-shake { 20% { translate: -8% 0; } 40% { translate: 8% 0; } 60% { translate: -5% 0; } 80% { translate: 3% 0; } }
+  @keyframes fx-icon-spin { from { rotate: 0deg; } to { rotate: 360deg; } }
+  @keyframes fx-icon-bell { 15% { rotate: 14deg; } 30% { rotate: -12deg; } 45% { rotate: 8deg; } 60% { rotate: -5deg; } 75% { rotate: 2deg; } }
+  @keyframes fx-icon-nudge { 45% { translate: 14% -14%; } }
   @media (forced-colors: active) { .fx-icon:is([data-container="tile"], [data-container="circle"]) { border: var(--fx-border-width-default) solid CanvasText; } }
 }

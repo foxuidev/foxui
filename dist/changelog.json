@@ -1,5 +1,261 @@
 [
   {
+    "version": "0.220.0",
+    "date": "2026-12-05",
+    "title": "Foydalanish qulayligi: axe topilmalari ota darajada tuzatildi",
+    "public": true,
+    "items": [
+      {
+        "type": "fixed",
+        "component": "nav",
+        "text": "Kontrast 4,5 : 1 dan past edi — guruh sarlavhasi (fx-nav__title), qidiruv tugmasi yozuvi (fx-search__label) va ish joyi izohi (fx-switcher__sub) bir pog'ona töqroq matn tokeniga ötdi. Yangi rang yöq."
+      },
+      {
+        "type": "fixed",
+        "component": "search",
+        "text": "Tepa paneldagi qidiruv tugmasi nomini körinadigan yozuvdan oladi (aria-label olindi, Ctrl K — aria-keyshortcuts). Natijalar paneli bor maydon — oddiy searchbox + aria-controls: ruxsatsiz aria-expanded olindi, panel listbox ham, dialog ham bölmagani uçun combobox/dialog roli qöyilmaydi."
+      },
+      {
+        "type": "fixed",
+        "component": "statstrip",
+        "text": "<dl> içida faqat dt va dd: izoh — <dd class=\"fx-statstrip__hint\">, eskiriş çiziği va legendasi — <dd> içida. Eski belgi ham avvalgidek körinadi."
+      },
+      {
+        "type": "fixed",
+        "component": "chip",
+        "text": "Havola-filtr çip (<a class=\"fx-chip\">) tanlanganini aria-current=\"true\" bilan bildiradi — havolada aria-pressed ruxsatsiz edi. Vazifalar şabloni şunga ötdi; köp tanlovli filtrlar (Bilim tur, CRM holat va kategoriya — standart va «qator», marketplace narx segmenti) — role=\"button\" + aria-pressed=\"true|false\" (aria-current faqat bitta joriy havolada), guruhda data-fx-chiptugma — Space ham bosadi; ota CSS ikkalasini bir xil çizadi."
+      },
+      {
+        "type": "fixed",
+        "text": "Tulki va Arça rang mavzularida yordamçi matn (text.tertiary) sahifa fonida 4,5 : 1 dan past edi — mavzu şkalasida bir oz töqroqqa surildi (secondary bilan farq saqlanadi). Kontrast qöriqçisi endi text.tertiary × bg.page juftini ham har mavzu va rejimda ölçaydi."
+      },
+      {
+        "type": "fixed",
+        "text": "Admin şabloni: hisob tugmasining ekran öquvçi nomida körinadigan bosh harflar ham bor (label-in-name)."
+      },
+      {
+        "type": "new",
+        "text": "Brauzer sinoviga axe-core qöşildi: shell, nav, search, chip, statstrip, switcher va admin/vazifa şablonlari — yoruğ va qoronğida, standart, Tulki va Kömir mavzularida. Yangi jiddiy topilma — xato, eski qarz — ogohlantiriş."
+      }
+    ]
+  },
+  {
+    "version": "0.219.0",
+    "date": "2026-12-05",
+    "title": "Yon menyu enini sudrab özgartiriş",
+    "public": true,
+    "items": [
+      {
+        "type": "new",
+        "component": "shell",
+        "text": "fx-shell data-resize — yon menyu önğ çetini sudrang: en sichqonçaga 1:1 ergaşadi, 200–400 px orasida qoladi va eslab qolinadi (data-store kaliti, \"none\" — saqlamaslik). 160 px dan tor qöyilsa ikonka qatoriga yiğiladi; ikki marta bosiş — standart en, Esc — sudraşni bekor qiladi."
+      },
+      {
+        "type": "new",
+        "component": "shell",
+        "text": "Ikki xil yorliq harakati: Cascade (standart) — tor tomonda yorliqlar tepadan pastga ketma-ket sönadi; Scrub — yorliq shaffofligi sudraşga bir harakatda boğliq. Yiğiş tugmasi ham xuddi şu harakatni öynaydi; harakat kamaytirilsa — darhol."
+      },
+      {
+        "type": "new",
+        "component": "shell",
+        "text": "Tutqiç — klaviatura bilan ham: role=\"separator\", ← / → qadam (Shift — kattaroq), Home / End, Enter — yiğiş / yoyiş. Telefonda va rail variantida tutqiç yöq. Namuna: /namuna/sidebar-kenglik/."
+      }
+    ]
+  },
+  {
+    "version": "0.218.0",
+    "date": "2026-12-05",
+    "title": "Chart-vidjetlar — kiçik dashboard kartalari JSON'dan",
+    "public": true,
+    "items": [
+      {
+        "type": "new",
+        "text": "Yangi şablon «Chart-vidjet»: bitta JSON'dan kiçik dashboard kartasi — haftalik ustunlar (örtaça çiziği, joriy hafta ajratilgan), yarim halqa (yoki çiziq), segmentli çiziq, KPI (ösiş yoki tuşiş ikon bilan), gorizontal bar (qiymat — kursor yoki fokusda) va vaqt çiziği (belgilangan oraliq). Bir funksiya sahifada HTML, serverda PNG uçun SVG beradi. Karta ekranga kirganda bir marta yumşoq jonlanadi; harakat kamaytirilgan bölsa — darhol yakuniy holat. Namuna: /namuna/chart-vidjet/."
+      },
+      {
+        "type": "improved",
+        "component": "delta",
+        "text": "fx-delta'ga data-icon qöşildi: uçburçak örniga içidagi ikon (trend-up yoki trend-down). Standart körinişi özgarmadi."
+      }
+    ]
+  },
+  {
+    "version": "0.217.0",
+    "date": "2026-12-04",
+    "title": "Lifetime tarif: bir marta tölab, kod va yangilanişlar abadiy",
+    "public": true,
+    "items": [
+      {
+        "type": "new",
+        "text": "Narxlarda törtinçi tarif — Lifetime: odatiy $149, Founders lifetime aksiyasida $49, bir marta. Pro'dagi hamma kod va yangilanişlar abadiy; MCP Pro va komponent sörovi 12 oy sovğa, keyin xohlasangiz obuna bilan."
+      },
+      {
+        "type": "improved",
+        "text": "Bosh sahifa va /narxlar/ da tariflar törtta: keng ekranda bir qatorda, ortada 2 × 2, telefonda bittadan. Aksiya bölmagan kunda Lifetime ham odatiy narxda körinadi."
+      }
+    ]
+  },
+  {
+    "version": "0.216.0",
+    "date": "2026-12-04",
+    "title": "Ikon harakati: ikon faqat muloqotda qimirlaydi",
+    "public": true,
+    "items": [
+      {
+        "type": "new",
+        "component": "icon",
+        "text": "Ikonga ixtiyoriy harakat — data-motion=\"draw|pop|shake|spin|bell|nudge\". Ikon almaşmaydi va path bölinmaydi: çiziş — stroke-dashoffset, qolgani — transform. Ota tugma yoki havola ustiga kelganda (sichqonçada) va klaviatura fokusida bir marta qimirlaydi; vaqt va egri — motion tokenlaridan, harakat kamaytirilsa ikon joyida turadi."
+      },
+      {
+        "type": "new",
+        "component": "icon",
+        "text": "data-fx-iconmotion xulqi: tap (sensorli ekran), ota boşqaruv holati almaşişi (data-state, aria-pressed, aria-current…) va bildirişnoma soni özgarganda harakat. Bir vaqtda faqat bitta ikon qimirlaydi; çiziş uzunligini özi ölçaydi (--fx-icon-draw-len)."
+      },
+      {
+        "type": "new",
+        "text": "Namuna /namuna/ikon-harakat/: navigatsiya, yuboriş, bildirişnoma, vazifa holati va copy — jonli."
+      }
+    ]
+  },
+  {
+    "version": "0.215.0",
+    "date": "2026-12-04",
+    "title": "Ötişlar: toast kötarilib kiradi, akkordeon mazmuni sönib oçiladi, oqim matni sözma-söz",
+    "public": true,
+    "items": [
+      {
+        "type": "improved",
+        "component": "toast",
+        "text": "Yolğiz toast endi pastdan ozgina kötarilib va kiçik şkaladan kiradi — toaster içidagi toast bilan bir xil; çiqişi tezroq. Harakat kamaytirilsa faqat sönadi."
+      },
+      {
+        "type": "improved",
+        "component": "tip",
+        "text": "Tooltip kutib çiqadi, kursor ketişi bilan kutişsiz va tezroq yöqoladi. Iliq guruhda (data-warm) avvalgidek darhol."
+      },
+      {
+        "type": "improved",
+        "component": "accordion",
+        "text": "Akkordeon oçilganda mazmun balandlik bilan birga sönib paydo böladi, yopilişda tezroq sönadi. Sahifa oçilganda oçiq band harakatsiz; çop etişda yopiq mazmun ham körinadi."
+      },
+      {
+        "type": "new",
+        "component": "thinking",
+        "text": "Oqim bölagi .fx-thinking__chunk: ota aria-busy=\"true\" ekan, har kelgan söz sekin paydo böladi; oqim tugagaç matn harakatsiz turadi."
+      },
+      {
+        "type": "new",
+        "text": "«Ötişlar» namunasi (/namuna/otishlar/): modal, yon varaq, toast, menyu, tab, akkordeon, raqam, oqim matni, karkas, tugma holati, xato silkiniş, tooltip, switch — hammasi jonli, «Qayta öynat» bilan."
+      }
+    ]
+  },
+  {
+    "version": "0.214.0",
+    "date": "2026-12-03",
+    "title": "Agent holati — agent hozir nima qilayotgani mini animatsiyada",
+    "public": true,
+    "items": [
+      {
+        "type": "new",
+        "component": "agent-holat",
+        "text": "Yangi komponent fx-agent-holat: AI agent hozir nima qilayotganini körsatadigan mini animatsiya. 13 holat (öylaş, reja, qidiruv, öqiş, buyruq, yoziş, sinov, tuzatiş, yuklaş, javob kutiş, tayyor, töxtatildi, xato), ikki köriniş (nuqtali va çiziqli), uç ölçam (16, 24, 48 px). Rang libosdan olinadi, kun va tun rejimida işlaydi; harakatni kamaytiriş yoqilgan bölsa — harakatsiz rasm. Ekranda körinmasa yoki sahifa yaşirin bölsa töxtaydi."
+      }
+    ]
+  },
+  {
+    "version": "0.213.0",
+    "date": "2026-12-01",
+    "title": "Fokus segmentda yozuv silliq oçiladi, brauzer oynasida ekran ölçami",
+    "public": true,
+    "items": [
+      {
+        "type": "improved",
+        "component": "segment",
+        "text": "Segmentning «Fokus» varianti (data-variant=\"focus\") ixçam holatda: tanlangan bandda ikon yoniga yozuv silliq oçiladi, yopiq band kvadrat. Yopiq bandning yozuvi ekran öquvçi uçun saqlanadi. Töliq enli (data-fill) holati özgarmadi."
+      },
+      {
+        "type": "fixed",
+        "component": "segment",
+        "text": "Ikki bandli forma segmenti (radio) data-fx-segment bilan switch kabi işlaydi — avval tanlangan bandni bosganda ötmas edi."
+      },
+      {
+        "type": "new",
+        "component": "browserdialog",
+        "text": "Brauzer oynasida ekran ölçami tanlovi: Kompyuter, Planşet · 768, Telefon · 390. Sahifa haqiqatan şu enda oçiladi, öz moslaşuvçan qoidalari bilan; en silliq özgaradi. Telefon va planşetda tanlov körinmaydi."
+      },
+      {
+        "type": "improved",
+        "text": "foxui.dev komponent sahifasida «Namuna | Kod» va kun/tun tanlovi fokus körinişiga ötdi (ikon + tanlangan bandda yozuv). Prototip va «Kattalaştirib köriş» oynasida ekran ölçamini tanlaş mumkin."
+      }
+    ]
+  },
+  {
+    "version": "0.212.0",
+    "date": "2026-12-01",
+    "title": "Footer butun en, menyu ustiga çiqmaydi",
+    "public": true,
+    "items": [
+      {
+        "type": "new",
+        "text": "Karkasga (fx-shell) yangi tanlov data-foot=\"full\": footer sahifa pastida butun en bölib turadi, çapdagi menyu sahifa bilan surilib footer boşlangan joyda tugaydi — ustiga çiqmaydi. Footer içi tepa panel bilan bir çiziqda. Tanlov ixtiyoriy: atributsiz karkas avvalgidek."
+      },
+      {
+        "type": "improved",
+        "text": "foxui.dev sahifalarida footer şu körinişga ötdi: logo çapda, havola ustunlari öngda ixçam blok — keng ekranda ham yoyilib ketmaydi. Telefonda özgariş yöq."
+      }
+    ]
+  },
+  {
+    "version": "0.211.0",
+    "date": "2026-11-30",
+    "title": "Tugmalar ixçamroq: 32 · 36 · 44",
+    "public": true,
+    "items": [
+      {
+        "type": "improved",
+        "text": "Kompyuterda boşqaruv elementlari ixçamroq: standart tugma, maydon va select 36 px (44 edi), kiçik (sm) 32 px (36 edi), katta (lg) 44 px (52 edi). Segment, chip, tab, kalendar katakçalari ham şu ölçamga ötdi."
+      },
+      {
+        "type": "improved",
+        "text": "Telefon va planşetda (sensorli ekran) heç narsa özgarmaydi: boşqaruv baribir kamida 44 px, eski ölçamlar saqlanadi (yangi --fx-size-control-touch-* tokenlari)."
+      },
+      {
+        "type": "improved",
+        "component": "close",
+        "text": "Yopiş tugmasi (X) istisno: kompyuterda 40 px qoladi — kiçik körinmasin; telefonda 44."
+      },
+      {
+        "type": "improved",
+        "text": "Loyihangizni yangilagaç kompyuterda tekşiring: --fx-size-control-* ni qölda işlatgan joylar (ikon qutisi, örnatilgan blok) ham kiçrayadi."
+      }
+    ]
+  },
+  {
+    "version": "0.210.1",
+    "date": "2026-11-30",
+    "title": "Ikki bandli segment — switch kabi",
+    "public": true,
+    "items": [
+      {
+        "type": "improved",
+        "component": "segment",
+        "text": "Ikki bandli segment data-fx-segment bilan switch kabi işlaydi: tanlangan bandni yoki guruhning böş joyini bosganda ham ikkinçisiga ötadi (masalan, kun/tun, namuna/kod)."
+      }
+    ]
+  },
+  {
+    "version": "0.210.0",
+    "date": "2026-11-30",
+    "title": "Kabinetda MCP kalitlari",
+    "public": true,
+    "items": [
+      {
+        "type": "new",
+        "text": "Kabinetda (/profil/) yangi «MCP — agentlaringiz» bölimi: hisobingizga berilgan har kalit — qaysi agent yoki qurilma, holati (faol, muddati tugagan, bekor qilingan), muddati, oxirgi işlatilgan vaqti va 24 soatlik çaqiriqlar. Kalitning özi körsatilmaydi — u faqat berilgan paytda bir marta körinadi."
+      }
+    ]
+  },
+  {
     "version": "0.209.3",
     "date": "2026-11-23",
     "title": "Kiriş sahifasi alohida, kabinet akkaunti — login va parol",

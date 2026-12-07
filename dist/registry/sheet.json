@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.209.3",
+    "version": "0.220.0",
     "status": "stable",
     "example": "<button class=\"fx-btn\" commandfor=\"s1\" command=\"show-modal\">Tafsilot</button>\n<dialog class=\"fx-sheet\" id=\"s1\" aria-labelledby=\"s1t\">\n  <div class=\"fx-sheet__head\"><h2 class=\"fx-sheet__title\" id=\"s1t\">Ariza №128</h2><form method=\"dialog\"><button class=\"fx-close\" aria-label=\"Yopiş\"></button></form></div>\n  <div class=\"fx-sheet__body\"><p>Ism, telefon, xabar va holat şu yerda.</p></div>\n  <form method=\"dialog\" class=\"fx-sheet__foot\"><button class=\"fx-btn\">Yopiş</button><button class=\"fx-btn\" data-variant=\"primary\">Saqlaş</button></form>\n</dialog>\n<dialog class=\"fx-sheet\" data-side=\"start\" data-size=\"sm\" aria-labelledby=\"sh-b2\"><div class=\"fx-sheet__head\"><h2 class=\"fx-sheet__title\" id=\"sh-b2\">Filtrlar</h2></div><div class=\"fx-sheet__body\">Çap tomondan çiqadi.</div></dialog>\n<!-- Toʻxtash nuqtalari (4.153) -->\n<button class=\"fx-btn\" commandfor=\"sh-det\" command=\"show-modal\">Buyurtma tafsiloti</button>\n<dialog class=\"fx-sheet\" id=\"sh-det\" data-side=\"bottom\" data-detents=\"half full\" data-fx-sheet aria-labelledby=\"sh-det-t\">\n  <button class=\"fx-sheet__grip\" type=\"button\" aria-label=\"Varaq balandligi\"></button>\n  <div class=\"fx-sheet__head\"><h2 class=\"fx-sheet__title\" id=\"sh-det-t\">Buyurtma №214</h2><form method=\"dialog\"><button class=\"fx-close\" aria-label=\"Yopiş\"></button></form></div>\n  <div class=\"fx-sheet__body\"><p>Mijoz: Aziz Karimov · 3 ta mahsulot · 1 200 000 söm. Yuqoriga torting — töliq tafsilot, pastga — yopiş.</p></div>\n</dialog>",
     "dont": [

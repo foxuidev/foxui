@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.209.3",
+    "version": "0.220.0",
     "status": "stable",
     "example": "<div class=\"fx-field\">\n  <label class=\"fx-label\" for=\"emoji-demo\">Xabar</label>\n  <input class=\"fx-input\" id=\"emoji-demo\" placeholder=\"Xabar yozing…\">\n</div>\n<div class=\"fx-emojipicker\" data-fx-emojipicker data-target=\"#emoji-demo\"></div>\n<div class=\"fx-emojipicker\" data-fx-emojipicker data-set=\"noto3d\" data-recent=\"0\" data-target=\"#emoji-demo\" aria-label=\"Emoji — Noto 3D\"></div>",
     "dont": [

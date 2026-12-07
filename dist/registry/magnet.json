@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.209.3",
+    "version": "0.220.0",
     "status": "stable",
     "example": "<div style=\"display:flex;flex-wrap:wrap;align-items:center;gap:var(--fx-space-8);padding:var(--fx-space-8)\">\n  <button type=\"button\" class=\"fx-btn\" data-variant=\"primary\" data-size=\"lg\" data-fx-magnet><span class=\"fx-magnet__label\">Bepul boşlaş →</span></button>\n  <a class=\"fx-btn\" href=\"#\" data-size=\"lg\" data-fx-magnet data-strength=\"0.5\"><span class=\"fx-magnet__label\">Demo köriş</span></a>\n  <button type=\"button\" class=\"fx-btn\" data-variant=\"primary\" data-fx-magnet data-shape=\"orb\" data-range=\"48\"><span class=\"fx-magnet__label\">Boğlaniş</span></button>\n</div>",
     "dont": [

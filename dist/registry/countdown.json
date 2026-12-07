@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.209.3",
+    "version": "0.220.0",
     "status": "stable",
     "example": "<div class=\"fx-countdown\" data-fx-countdown data-seconds=\"273645\" data-urgent=\"0\" data-done=\"Aksiya tugadi\">\n  <span class=\"fx-countdown__label\">Kuzgi çegirma −30 % tugaşiga</span>\n</div>\n<div class=\"fx-countdown\" data-fx-countdown data-variant=\"solid\" data-size=\"sm\" data-seconds=\"2700\" data-urgent=\"300\" data-done=\"Vaqt tugadi — javoblar yuborildi\">\n  <span class=\"fx-countdown__label\">Test: 20 savoldan 14 tasi belgilangan</span>\n</div>\n<p style=\"margin:0;font-size:var(--fx-font-size-sm)\">Kodni qayta yuboriş <span class=\"fx-countdown\" data-fx-countdown data-variant=\"inline\" data-seconds=\"59\" data-urgent=\"0\"><span class=\"fx-countdown__label fx-sr-only\">Qayta yuborişgaça</span></span> dan keyin mumkin</p>",
     "dont": [

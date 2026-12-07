@@ -3,17 +3,17 @@
   "name": "thinking",
   "type": "registry:style",
   "title": "Öylayapti (shimmer) va oqim kursori",
-  "description": "Javob hali boşlanmaganda «Öylayapti…» yozuvi (mavjud .fx-shimmer-text yaltiraşi) uçqun ikon bilan; oqim matni oxirida miltillovçi kursor ▍. Yakunda kursor olib taşlanadi.",
+  "description": "Javob hali boşlanmaganda «Öylayapti…» yozuvi (mavjud .fx-shimmer-text yaltiraşi) uçqun ikon bilan; oqim matni oxirida miltillovçi kursor ▍. Yakunda kursor olib taşlanadi. Oqim bölagi: ilova har kelgan sözni <span class=\"fx-thinking__chunk\"> bilan qöşadi, ota [aria-busy=\"true\"] ekan — bölak sekin paydo böladi; oqim tugagaç aria-busy=\"false\" — matn harakatsiz.",
   "files": [
     {
       "path": "foxui/thinking.css",
       "type": "registry:file",
       "target": "foxui/thinking.css",
-      "content": "@layer fx.components {\n  \n  .fx-thinking { display: inline-flex; align-items: center; gap: var(--fx-space-2); color: var(--fx-text-tertiary); font-size: var(--fx-font-size-sm); }\n  .fx-thinking > svg { flex: none; inline-size: var(--fx-size-icon-sm); block-size: var(--fx-size-icon-sm); fill: none; stroke: var(--fx-text-brand); stroke-width: 2; stroke-linejoin: round; animation: fx-pulse var(--fx-duration-pulse) var(--fx-ease-standard) infinite; }\n  .fx-thinking__caret { display: inline-block; inline-size: var(--fx-space-2); block-size: 1.1em; margin-inline-start: var(--fx-space-1); vertical-align: text-bottom; background: var(--fx-text-brand); animation: fx-caret-blink var(--fx-duration-pulse) steps(1, end) infinite; }\n  @keyframes fx-caret-blink { 50% { opacity: 0; } }\n  @media (prefers-reduced-motion: reduce) { .fx-thinking > svg, .fx-thinking__caret { animation: none; } }\n}\n"
+      "content": "@layer fx.components {\n  \n  .fx-thinking { display: inline-flex; align-items: center; gap: var(--fx-space-2); color: var(--fx-text-tertiary); font-size: var(--fx-font-size-sm); }\n  .fx-thinking > svg { flex: none; inline-size: var(--fx-size-icon-sm); block-size: var(--fx-size-icon-sm); fill: none; stroke: var(--fx-text-brand); stroke-width: 2; stroke-linejoin: round; animation: fx-pulse var(--fx-duration-pulse) var(--fx-ease-standard) infinite; }\n  .fx-thinking__caret { display: inline-block; inline-size: var(--fx-space-2); block-size: 1.1em; margin-inline-start: var(--fx-space-1); vertical-align: text-bottom; background: var(--fx-text-brand); animation: fx-caret-blink var(--fx-duration-pulse) steps(1, end) infinite; }\n  @keyframes fx-caret-blink { 50% { opacity: 0; } }\n  @media (prefers-reduced-motion: reduce) { .fx-thinking > svg, .fx-thinking__caret { animation: none; } }\n  \n  [aria-busy=\"true\"] .fx-thinking__chunk { animation: fx-thinking-chunk var(--fx-motion-base) var(--fx-ease-enter) both; }\n  @keyframes fx-thinking-chunk { from { opacity: 0; } }\n}\n"
     }
   ],
   "meta": {
-    "version": "0.209.3",
+    "version": "0.220.0",
     "status": "stable",
     "example": "<span class=\"fx-thinking\" role=\"status\"><svg data-fx-icon=\"spark\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z\"/></svg><span class=\"fx-shimmer-text\">Öylayapti…</span></span>\n<p>Oktabr tuşumi 1 284 500 000 söm böldi, ötgan oyga nisbatan 12,4 % ösiş<span class=\"fx-thinking__caret\" aria-hidden=\"true\"></span></p>",
     "dont": [
@@ -49,6 +49,10 @@
       {
         "part": "caret",
         "selector": ".fx-thinking__caret"
+      },
+      {
+        "part": "chunk",
+        "selector": ".fx-thinking__chunk"
       }
     ],
     "options": {},
@@ -59,8 +63,10 @@
     },
     "tokens": [
       "--fx-duration-pulse",
+      "--fx-ease-enter",
       "--fx-ease-standard",
       "--fx-font-size-sm",
+      "--fx-motion-base",
       "--fx-size-icon-sm",
       "--fx-space-1",
       "--fx-space-2",
@@ -68,8 +74,18 @@
       "--fx-text-tertiary"
     ],
     "since": "0.23.0",
-    "updated": "0.23.0",
+    "updated": "0.215.0",
     "changes": [
+      {
+        "version": "0.215.0",
+        "date": "2026-12-04",
+        "items": [
+          {
+            "type": "new",
+            "text": "Oqim bölagi .fx-thinking__chunk: ota aria-busy=\"true\" ekan, har kelgan söz sekin paydo böladi; oqim tugagaç matn harakatsiz turadi."
+          }
+        ]
+      },
       {
         "version": "0.23.0",
         "date": "2026-10-17",

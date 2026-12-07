@@ -1,6 +1,6 @@
 # FoxUI — bepul yadro
 
-Brenddan mustaqil, AI uçun qurilgan web dizayn tizimi. Bu paket — **bepul va oçiq (MIT)**: tokenlar, rang mavzulari, 289 ta komponent va ularning JS xulqlari, qöriqçi, CLI va AI agentlar uçun MCP server (`npx foxui mcp` — şu paketdagi komponentlar).
+Brenddan mustaqil, AI uçun qurilgan web dizayn tizimi. Bu paket — **bepul va oçiq (MIT)**: tokenlar, rang mavzulari, 291 ta komponent va ularning JS xulqlari, qöriqçi, CLI va AI agentlar uçun MCP server (`npx foxui mcp` — şu paketdagi komponentlar).
 
 ```bash
 npm i foxui

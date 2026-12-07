@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.209.3",
+    "version": "0.220.0",
     "status": "stable",
     "example": "<h2 class=\"fx-anchor-heading\" id=\"ornatish\">Örnatiş <a class=\"fx-anchor-heading__link\" href=\"#ornatish\" aria-label=\"Örnatiş bölimiga havola\">#</a></h2>",
     "dont": [

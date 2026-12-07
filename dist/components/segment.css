@@ -59,6 +59,8 @@
   }
   
   .fx-segment__item > input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+  
+  .fx-segment[data-switch], .fx-segment[data-switch] .fx-segment__item[aria-pressed="true"] { cursor: pointer; }
   .fx-segment__item:has(> input:focus-visible) { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); }
   
   .fx-segment[data-fill] { display: flex; inline-size: 100%; }
@@ -86,7 +88,6 @@
     transition: flex-grow var(--fx-motion-slow) var(--fx-ease-spring), background-color var(--fx-motion-fast) var(--fx-ease-standard);
   }
   .fx-segment[data-variant="focus"] > .fx-segment__item > svg { flex: none; }
-  .fx-segment[data-variant="focus"] > .fx-segment__item:is([aria-pressed="true"], [aria-current="page"], [aria-current="true"], :has(> input:checked)) { padding-inline: var(--fx-space-2); }
   .fx-segment[data-size="sm"][data-variant="focus"]:not(.fx-theme-switcher) > .fx-segment__item > svg {
     inline-size: calc(var(--_inner-h) * 0.55); block-size: calc(var(--_inner-h) * 0.55);
   }
@@ -96,12 +97,33 @@
   .fx-segment[data-variant="focus"] > .fx-segment__item > :is(.fx-segment__label, .fx-theme-switcher__label) {
     min-inline-size: 0; overflow: hidden; text-overflow: ellipsis;
   }
-  .fx-segment[data-variant="focus"] > .fx-segment__item:not([aria-pressed="true"], [aria-current="page"], [aria-current="true"], :has(> input:checked)) > :is(.fx-segment__label, .fx-theme-switcher__label) {
+  .fx-segment[data-variant="focus"]:is([data-fill], .fx-theme-switcher) > .fx-segment__item:not([aria-pressed="true"], [aria-current="page"], [aria-current="true"], :has(> input:checked)) > :is(.fx-segment__label, .fx-theme-switcher__label) {
     position: absolute; inline-size: 1px; block-size: 1px; clip-path: inset(50%);
+  }
+  
+  .fx-segment[data-variant="focus"]:not([data-fill], .fx-theme-switcher) > .fx-segment__item {
+    --_ic: var(--fx-size-icon-md);
+    display: inline-grid; grid-template-columns: auto 0fr; column-gap: 0; place-items: center start;
+    padding-inline: calc((var(--_inner-h) - var(--_ic)) / 2);
+    transition: grid-template-columns var(--fx-motion-slow) var(--fx-ease-spring), column-gap var(--fx-motion-slow) var(--fx-ease-spring),
+      padding-inline var(--fx-motion-slow) var(--fx-ease-spring), background-color var(--fx-motion-fast) var(--fx-ease-standard), scale var(--fx-motion-instant) var(--fx-ease-standard);
+  }
+  .fx-segment[data-size="sm"][data-variant="focus"]:not([data-fill], .fx-theme-switcher) > .fx-segment__item { --_ic: calc(var(--_inner-h) * 0.55); }
+  .fx-segment[data-variant="focus"]:not([data-fill], .fx-theme-switcher) > .fx-segment__item > svg { inline-size: var(--_ic); block-size: var(--_ic); }
+  .fx-segment[data-variant="focus"]:not([data-fill], .fx-theme-switcher) > .fx-segment__item > .fx-segment__label {
+    justify-self: stretch; white-space: nowrap; text-overflow: clip; opacity: 0;
+    transition: opacity var(--fx-motion-fast) var(--fx-ease-standard);
+  }
+  .fx-segment[data-variant="focus"]:not([data-fill], .fx-theme-switcher) > .fx-segment__item:is([aria-pressed="true"], [aria-current="page"], [aria-current="true"], :has(> input:checked)) {
+    grid-template-columns: auto 1fr; column-gap: var(--fx-space-2); padding-inline-end: var(--fx-space-3);
+  }
+  .fx-segment[data-variant="focus"]:not([data-fill], .fx-theme-switcher) > .fx-segment__item:is([aria-pressed="true"], [aria-current="page"], [aria-current="true"], :has(> input:checked)) > .fx-segment__label {
+    opacity: 1; transition-delay: var(--fx-motion-instant);
   }
   @media (prefers-reduced-motion: reduce) {
     .fx-segment[data-variant="focus"], .fx-segment[data-variant="focus"]::before,
-    .fx-segment[data-variant="focus"] > .fx-segment__item { transition: none; }
+    .fx-segment[data-variant="focus"] > .fx-segment__item, .fx-segment[data-variant="focus"]:not([data-fill], .fx-theme-switcher) > .fx-segment__item,
+    .fx-segment[data-variant="focus"]:not([data-fill], .fx-theme-switcher) > .fx-segment__item > .fx-segment__label { transition: none; }
   }
   @media (max-width: 599.98px) {
     .fx-segment[data-size="xl"] > .fx-segment__item { padding-inline: var(--fx-space-3); font-size: var(--fx-font-size-lg); }

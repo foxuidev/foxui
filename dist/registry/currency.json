@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.209.3",
+    "version": "0.220.0",
     "status": "stable",
     "example": "<label class=\"fx-field\" for=\"pul\"><span class=\"fx-label\">Narx</span>\n<div class=\"fx-input-group\"><input class=\"fx-input-group__control\" id=\"pul\" name=\"narx\" data-fx-currency data-align=\"end\" placeholder=\"0\" inputmode=\"numeric\" value=\"1250000\"><span class=\"fx-input-group__addon\">söm</span></div></label>\n<label class=\"fx-field\" for=\"pul2\"><span class=\"fx-label\">Çegirma (kasr bilan)</span>\n<div class=\"fx-input-group\"><input class=\"fx-input-group__control\" id=\"pul2\" name=\"chegirma\" data-fx-currency data-decimals=\"2\" placeholder=\"0,00\"><span class=\"fx-input-group__addon\">söm</span></div></label>",
     "dont": [

@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.209.3",
+    "version": "0.220.0",
     "status": "stable",
     "example": "<p class=\"fx-type\" data-role=\"label-sm\" data-case=\"upper\" data-tone=\"brand\">Yangi imkoniyat</p>\n<h1 class=\"fx-type\" data-role=\"display-md\" data-fluid=\"on\">Mijozlar bilan işlaş endi bitta oynada</h1>\n<p class=\"fx-type\" data-role=\"body-lg\" data-tone=\"secondary\">Buyurtmalar, qönğiroqlar va tölovlar — hammasi bir joyda. Jamoangiz har bir mijozning tarixini köradi.</p>\n<h2 class=\"fx-type\" data-role=\"headline-sm\">Oktabr hisoboti</h2>\n<h3 class=\"fx-type\" data-role=\"title-md\">Toşkent filiali</h3>\n<p class=\"fx-type\" data-role=\"body-md\">Ötgan oyga nisbatan sotuvlar 12 % oşdi, qaytarilgan buyurtmalar kamaydi.</p>\n<p class=\"fx-type\" data-role=\"display-sm\" data-numeric>48 750 000 söm</p>\n<span class=\"fx-type\" data-role=\"label-md\" data-tone=\"tertiary\">Yangilandi: bugun, 14:20</span>",
     "dont": [

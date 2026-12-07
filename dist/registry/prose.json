@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.209.3",
+    "version": "0.220.0",
     "status": "stable",
     "example": "<article class=\"fx-prose\">\n  <h2>Obuna qanday işlaydi</h2>\n  <p>FoxUI'ni <strong>bir marta örnatasiz</strong>, yangilanişlar esa <code>npx foxui update</code> bilan keladi. <a href=\"#\">Batafsil</a>.</p>\n  <ul><li>Yuklab olingan versiya abadiy qoladi</li><li>Yangilaniş va MCP — obuna davomida</li></ul>\n  <blockquote>Tizim bir joyda özgarsa, hamma joyda yangilanadi.</blockquote>\n  <h3>Narxlar</h3>\n  <table><thead><tr><th>Reja</th><th>Narx</th></tr></thead><tbody><tr><td>Oylik</td><td>19 $</td></tr><tr><td>Yillik</td><td>190 $</td></tr></tbody></table>\n  <hr>\n  <p>Savol bölsa yozing.</p>\n</article>",
     "dont": [

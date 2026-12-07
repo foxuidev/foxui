@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.209.3",
+    "version": "0.220.0",
     "status": "stable",
     "example": "<fieldset class=\"fx-swatches\" aria-label=\"Teg rangi\">\n  <label class=\"fx-swatch\" style=\"--fx-swatch:var(--fx-bg-category-blue)\"><input type=\"radio\" name=\"rang\" value=\"koʻk\" aria-label=\"Kök\" checked></label>\n  <label class=\"fx-swatch\" style=\"--fx-swatch:var(--fx-bg-category-green)\"><input type=\"radio\" name=\"rang\" value=\"yashil\" aria-label=\"Yaşil\"></label>\n  <label class=\"fx-swatch\" style=\"--fx-swatch:var(--fx-bg-category-yellow)\"><input type=\"radio\" name=\"rang\" value=\"sariq\" aria-label=\"Sariq\"></label>\n  <label class=\"fx-swatch\" style=\"--fx-swatch:var(--fx-bg-category-coral)\"><input type=\"radio\" name=\"rang\" value=\"marjon\" aria-label=\"Marjon\"></label>\n  <label class=\"fx-swatch\" style=\"--fx-swatch:var(--fx-bg-category-purple)\"><input type=\"radio\" name=\"rang\" value=\"binafsha\" aria-label=\"Binafşa\"></label>\n  <label class=\"fx-swatch\" data-shape=\"circle\" style=\"--fx-swatch:var(--fx-bg-category-pink)\"><input type=\"radio\" name=\"rang\" value=\"pushti\" aria-label=\"Puşti\" disabled></label>\n</fieldset>",
     "dont": [

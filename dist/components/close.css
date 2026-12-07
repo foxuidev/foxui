@@ -1,6 +1,6 @@
 @layer fx.components {
   
-  .fx-close { --_s: var(--fx-control-h-md); position: relative; display: inline-grid; place-items: center; flex: none; inline-size: var(--_s); block-size: var(--_s); padding: 0; border: 0; border-radius: var(--fx-radius-circle); background: var(--fx-bg-muted); color: var(--fx-text-tertiary); font: inherit; line-height: 1; cursor: pointer; transition: background-color var(--fx-motion-fast) var(--fx-ease-standard), color var(--fx-motion-fast) var(--fx-ease-standard), scale var(--fx-motion-instant) var(--fx-ease-standard); }
+  .fx-close { --_s: max(var(--fx-space-10), var(--fx-control-h-md));  position: relative; display: inline-grid; place-items: center; flex: none; inline-size: var(--_s); block-size: var(--_s); padding: 0; border: 0; border-radius: var(--fx-radius-circle); background: var(--fx-bg-muted); color: var(--fx-text-tertiary); font: inherit; line-height: 1; cursor: pointer; transition: background-color var(--fx-motion-fast) var(--fx-ease-standard), color var(--fx-motion-fast) var(--fx-ease-standard), scale var(--fx-motion-instant) var(--fx-ease-standard); }
   .fx-close::after { content: ""; position: absolute; inset: calc(var(--fx-space-1) * -1); }
   .fx-close:empty::before { content: "✕"; font-size: var(--fx-font-size-md); line-height: 1; }
   .fx-close > svg { inline-size: var(--fx-size-icon-md); block-size: var(--fx-size-icon-md); }

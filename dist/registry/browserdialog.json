@@ -1,0 +1,159 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "browserdialog",
+  "type": "registry:style",
+  "title": "Brauzer oynasi",
+  "description": "Sahifani (namuna, prototip, tayyor ilova) modal oynada, brauzer ramkasi içida oçiş: rangli uçta nuqta, manzil qatori, qayta yuklaş, yangi tabda oçiş, töliq ekran va yopiş tugmalari. Ramka — ota fx-mockup (data-device=\"browser\"), oyna — native dialog. Manba faqat oçilganda yuklanadi (iframe) va yopilganda olinadi. Sahifa standart holatda sandbox içida oçiladi. Rejim tugmalari (ixtiyoriy) faqat içki sahifaga ta'sir qiladi. Ekran ölçami tanlovi (ixtiyoriy, [data-browserdialog-size] içida data-width=\"full|768|390\"): iframe eni haqiqatan torayadi va sahifaning öz @media qoidalari işlaydi; < 840 px da yaşirin. Telefonda oyna butun ekranni egallaydi, ramkasiz. Atributlar: data-src — oçiladigan sahifa, data-sandbox — iframe sandbox qiymati (berilmasa standart allow-scripts; none — sandboxsiz, faqat öz işonçli sahifa uçun: rejim tugmalari şunda işlaydi), data-title — iframe nomi. JS: dialog.fxBrowserdialog.open({ src, url, scheme, olcham }).",
+  "files": [
+    {
+      "path": "foxui/browserdialog.css",
+      "type": "registry:file",
+      "target": "foxui/browserdialog.css",
+      "content": "@layer fx.components {\n  \n  .fx-browserdialog { box-sizing: border-box; inline-size: min(94vw, calc(var(--fx-space-12) * 35)); block-size: 92vh; max-inline-size: none; max-block-size: none; margin: auto; padding: 0; border: 0; background: transparent; overflow: visible; }\n  .fx-browserdialog::backdrop { background: color-mix(in oklab, var(--fx-color-black) 55%, transparent); backdrop-filter: blur(var(--fx-space-2)); }\n  .fx-browserdialog > .fx-mockup { block-size: 100%; }\n  \n  .fx-browserdialog .fx-mockup__frame { display: flex; flex-direction: column; block-size: 100%; border: 0; background: transparent; }\n  .fx-browserdialog .fx-mockup__bar { background: var(--fx-bg-surface); }\n  .fx-browserdialog .fx-mockup__screen { flex: 1; min-block-size: 0; }\n  .fx-browserdialog .fx-mockup__screen > iframe { display: block; inline-size: 100%; block-size: 100%; border: 0; background: var(--fx-bg-page); }\n  \n  .fx-browserdialog .fx-mockup__screen { display: grid; justify-items: center; }\n  .fx-browserdialog[data-olcham]:not([data-olcham=\"full\"]) .fx-mockup__screen { background: var(--fx-bg-subtle); }\n  .fx-browserdialog .fx-mockup__screen > iframe { inline-size: var(--_w, 100%); max-inline-size: 100%; transition: inline-size var(--fx-motion-slow) var(--fx-ease-standard); }\n  .fx-browserdialog__size { flex: none; }\n  .fx-browserdialog__label { margin-inline-end: var(--fx-space-2); color: var(--fx-text-tertiary); font-size: var(--fx-font-size-xs); font-weight: var(--fx-font-weight-semibold); letter-spacing: 0.08em; text-transform: uppercase; }\n  .fx-browserdialog__scheme { position: absolute; inset-block-end: var(--fx-space-4); inset-inline-start: var(--fx-space-4); box-shadow: var(--fx-shadow-md); }\n  .fx-browserdialog [data-browserdialog-full][hidden] { display: none; }\n  \n  .fx-browserdialog > .fx-mockup:fullscreen { inline-size: 100vw; block-size: 100dvh; }\n  .fx-browserdialog > .fx-mockup:fullscreen .fx-mockup__frame { border: 0; border-radius: 0; }\n  @media (prefers-reduced-motion: no-preference) {\n    .fx-browserdialog[open] { animation: fx-browserdialog-in var(--fx-motion-slow) var(--fx-ease-standard) both; }\n    .fx-browserdialog[open]::backdrop { animation: fx-browserdialog-fade var(--fx-motion-slow) var(--fx-ease-standard) both; }\n  }\n  @media (prefers-reduced-motion: reduce) { .fx-browserdialog .fx-mockup__screen > iframe { transition: none; } }\n  @keyframes fx-browserdialog-in { from { opacity: 0; transform: scale(0.96); } }\n  @keyframes fx-browserdialog-fade { from { opacity: 0; } }\n  @media (max-width: 839.98px) {\n    .fx-browserdialog { inline-size: 100vw; block-size: 100dvh; }\n    .fx-browserdialog .fx-mockup__frame { border-radius: 0; border: 0; }\n    .fx-browserdialog .fx-mockup__screen > iframe { inline-size: 100%; }\n    .fx-browserdialog .fx-mockup__dots, .fx-browserdialog__label, .fx-browserdialog .fx-browserdialog__size, .fx-browserdialog [data-browserdialog-reload], .fx-browserdialog [data-browserdialog-tab], .fx-browserdialog [data-browserdialog-full] { display: none; }\n    .fx-browserdialog .fx-mockup__bar { grid-template-columns: 1fr auto; padding-inline: var(--fx-space-3) var(--fx-space-2); padding-block-start: calc(var(--fx-space-2) + env(safe-area-inset-top, 0px)); }\n  }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.220.0",
+    "status": "stable",
+    "example": "<button class=\"fx-btn\" data-variant=\"secondary\" type=\"button\" commandfor=\"bd-vazifalar\" command=\"show-modal\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M216,48V96a8,8,0,0,1-16,0V67.31l-50.34,50.35a8,8,0,0,1-11.32-11.32L188.69,56H160a8,8,0,0,1,0-16h48A8,8,0,0,1,216,48ZM106.34,138.34,56,188.69V160a8,8,0,0,0-16,0v48a8,8,0,0,0,8,8H96a8,8,0,0,0,0-16H67.31l50.35-50.34a8,8,0,0,0-11.32-11.32Z\"/></svg>Brauzer oynasida oçiş</button>\n<dialog class=\"fx-browserdialog\" id=\"bd-vazifalar\" data-fx-browserdialog data-src=\"/namuna/vazifalar/\" data-sandbox=\"none\" aria-label=\"Vazifalar — brauzer oynasida\">\n  <figure class=\"fx-mockup\" data-device=\"browser\" data-dots=\"rang\" data-ratio=\"auto\">\n    <div class=\"fx-mockup__frame\">\n      <div class=\"fx-mockup__bar\">\n        <span class=\"fx-mockup__dots\" aria-hidden=\"true\"><i></i></span>\n        <span class=\"fx-mockup__url\" data-browserdialog-url>foxui.dev/namuna/vazifalar</span>\n        <span class=\"fx-mockup__actions\">\n          <div class=\"fx-segment fx-browserdialog__size\" data-variant=\"focus\" data-size=\"sm\" role=\"group\" aria-label=\"Ekran ölçami\" data-browserdialog-size>\n            <button class=\"fx-segment__item\" type=\"button\" data-width=\"full\" aria-pressed=\"true\" title=\"Kompyuter\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-monitor\"/></svg><span class=\"fx-segment__label\">Kompyuter</span></button>\n            <button class=\"fx-segment__item\" type=\"button\" data-width=\"768\" aria-pressed=\"false\" title=\"Planşet · 768\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-device-tablet\"/></svg><span class=\"fx-segment__label\">Planşet · 768</span></button>\n            <button class=\"fx-segment__item\" type=\"button\" data-width=\"390\" aria-pressed=\"false\" title=\"Telefon · 390\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-device-mobile\"/></svg><span class=\"fx-segment__label\">Telefon · 390</span></button>\n          </div>\n          <span class=\"fx-browserdialog__label\">Preview</span>\n          <button class=\"fx-btn\" data-variant=\"ghost\" data-shape=\"icon\" data-size=\"sm\" type=\"button\" data-browserdialog-reload aria-label=\"Qayta yuklaş\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M240,56v48a8,8,0,0,1-8,8H184a8,8,0,0,1,0-16H211.4L184.81,71.64l-.25-.24a80,80,0,1,0-1.67,114.78,8,8,0,0,1,11,11.63A95.44,95.44,0,0,1,128,224h-1.32A96,96,0,1,1,195.75,60L224,85.8V56a8,8,0,1,1,16,0Z\"/></svg></button>\n          <a class=\"fx-btn\" data-variant=\"ghost\" data-shape=\"icon\" data-size=\"sm\" href=\"/namuna/vazifalar/\" target=\"_blank\" rel=\"noopener\" data-browserdialog-tab aria-label=\"Yangi tabda oçiş\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M224,104a8,8,0,0,1-16,0V59.32l-66.33,66.34a8,8,0,0,1-11.32-11.32L196.68,48H152a8,8,0,0,1,0-16h64a8,8,0,0,1,8,8Zm-40,24a8,8,0,0,0-8,8v72H48V80h72a8,8,0,0,0,0-16H48A16,16,0,0,0,32,80V208a16,16,0,0,0,16,16H176a16,16,0,0,0,16-16V136A8,8,0,0,0,184,128Z\"/></svg></a>\n          <button class=\"fx-btn\" data-variant=\"ghost\" data-shape=\"icon\" data-size=\"sm\" type=\"button\" data-browserdialog-full aria-label=\"Töliq ekran\" aria-pressed=\"false\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M216,48V96a8,8,0,0,1-16,0V67.31l-50.34,50.35a8,8,0,0,1-11.32-11.32L188.69,56H160a8,8,0,0,1,0-16h48A8,8,0,0,1,216,48ZM106.34,138.34,56,188.69V160a8,8,0,0,0-16,0v48a8,8,0,0,0,8,8H96a8,8,0,0,0,0-16H67.31l50.35-50.34a8,8,0,0,0-11.32-11.32Z\"/></svg></button>\n          <button class=\"fx-btn\" data-variant=\"ghost\" data-shape=\"icon\" data-size=\"sm\" type=\"button\" data-browserdialog-close aria-label=\"Yopiş\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z\"/></svg></button>\n        </span>\n      </div>\n      <div class=\"fx-mockup__screen\"></div>\n    </div>\n  </figure>\n  <div class=\"fx-segment fx-browserdialog__scheme\" data-variant=\"focus\" data-size=\"sm\" role=\"group\" aria-label=\"Rejim\" data-browserdialog-scheme data-fx-segment>\n    <button class=\"fx-segment__item\" type=\"button\" data-scheme=\"light\" aria-pressed=\"true\" title=\"Yoruğ\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-sun\"/></svg><span class=\"fx-segment__label\">Yoruğ</span></button>\n    <button class=\"fx-segment__item\" type=\"button\" data-scheme=\"dark\" aria-pressed=\"false\" title=\"Qoronği\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><use href=\"#fx-i-moon\"/></svg><span class=\"fx-segment__label\">Qoronği</span></button>\n  </div>\n</dialog>",
+    "dont": [
+      "Oddiy tasdiq yoki forma uçun işlatmang — u fx-dialog.",
+      "Taşqi yoki işonçsiz manba uçun sandboxsiz oçilmaydi: data-sandbox=\"none\" faqat öz, işonçli sahifangizga; yot manbaga allow-same-origin bermang.",
+      "Brauzer ramkasini qölda qayta yasamang — har «kattalaştirib köriş» şu komponentdan."
+    ],
+    "a11y": "Oyna — native dialog (showModal): fokus içida qamaladi, Esc yopadi, fokus oçgan tugmaga qaytadi. dialog'ga aria-label şart, har ikon tugmada aria-label. Töliq ekran tugmasi aria-pressed bilan. Öz origin sahifasida fokus içkarida bölsa ham Esc oynani yopadi; sandbox'dagi sahifada — «Yopiş» tugmasi. Ekran ölçami va rejim — segment (aria-pressed), yozuv tanlangan bandda körinadi, qolganlarida ekran öquvçi uçun DOM'da.",
+    "qisqa": "Sahifani brauzer oynasiga öxşagan modal içida oçadi: manzil qatori, yangilaş, töliq ekran.",
+    "category": "overlay",
+    "layer": "compound",
+    "implementation": "css+js",
+    "whenToUse": [
+      "Komponent yoki blok namunasini töliq enda, alohida oynada köriş.",
+      "Prototip yoki tayyor ilovani sayt içida, brauzer oynasida oçiş.",
+      "Kiçik oldindan körişdan haqiqiy sahifaga ötmasdan kattalaştiriş."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "Tasdiq, forma yoki qisqa matn",
+        "use": "dialog"
+      },
+      {
+        "text": "Rasmlarni kattalaştirib köriş",
+        "use": "lightbox"
+      },
+      {
+        "text": "Videoni oynada öynatiş",
+        "use": "videodialog"
+      },
+      {
+        "text": "Sahifa içida turadigan qurilma ramkasi",
+        "use": "mockup"
+      }
+    ],
+    "anatomy": [
+      {
+        "part": "root",
+        "selector": ".fx-browserdialog",
+        "required": true
+      },
+      {
+        "part": "frame",
+        "selector": ".fx-mockup",
+        "required": true
+      },
+      {
+        "part": "screen",
+        "selector": ".fx-mockup__screen",
+        "required": true
+      },
+      {
+        "part": "label",
+        "selector": ".fx-browserdialog__label"
+      },
+      {
+        "part": "reload",
+        "selector": "[data-browserdialog-reload]"
+      },
+      {
+        "part": "tab",
+        "selector": "[data-browserdialog-tab]"
+      },
+      {
+        "part": "full",
+        "selector": "[data-browserdialog-full]"
+      },
+      {
+        "part": "scheme",
+        "selector": ".fx-browserdialog__scheme"
+      },
+      {
+        "part": "size",
+        "selector": ".fx-browserdialog__size"
+      }
+    ],
+    "options": {},
+    "states": [
+      {
+        "name": "open",
+        "trigger": "attribute",
+        "selector": ".fx-browserdialog[open]"
+      },
+      {
+        "name": "fullscreen",
+        "trigger": "pseudo",
+        "selector": ".fx-browserdialog > .fx-mockup:fullscreen"
+      },
+      {
+        "name": "olcham",
+        "trigger": "attribute",
+        "selector": ".fx-browserdialog[data-olcham]"
+      }
+    ],
+    "accessibility": {
+      "apg": "dialog-modal",
+      "keyboard": [
+        {
+          "keys": "Enter / Böş joy (tugmada)",
+          "action": "Oynani oçadi"
+        },
+        {
+          "keys": "Esc",
+          "action": "Töliq ekrandan çiqadi; yana bosilsa oynani yopadi, fokus tugmaga qaytadi"
+        },
+        {
+          "keys": "Tab",
+          "action": "Oyna içida qoladi"
+        }
+      ]
+    },
+    "tokens": [
+      "--fx-bg-page",
+      "--fx-bg-subtle",
+      "--fx-bg-surface",
+      "--fx-color-black",
+      "--fx-ease-standard",
+      "--fx-font-size-xs",
+      "--fx-font-weight-semibold",
+      "--fx-motion-slow",
+      "--fx-shadow-md",
+      "--fx-space-12",
+      "--fx-space-2",
+      "--fx-space-3",
+      "--fx-space-4",
+      "--fx-text-tertiary"
+    ],
+    "since": "0.213.0",
+    "updated": "0.213.0",
+    "changes": [
+      {
+        "version": "0.213.0",
+        "date": "2026-12-01",
+        "items": [
+          {
+            "type": "new",
+            "text": "Brauzer oynasida ekran ölçami tanlovi: Kompyuter, Planşet · 768, Telefon · 390. Sahifa haqiqatan şu enda oçiladi, öz moslaşuvçan qoidalari bilan; en silliq özgaradi. Telefon va planşetda tanlov körinmaydi."
+          }
+        ]
+      }
+    ]
+  }
+}

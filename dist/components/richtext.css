@@ -4,6 +4,8 @@
   .fx-richtext:focus-within { outline: var(--fx-border-width-focus) solid var(--fx-border-color-focus); outline-offset: calc(var(--fx-border-width-default) * -1); }
   .fx-richtext__bar { border: 0; border-block-end: var(--fx-border-width-default) solid var(--fx-border-color-default); border-radius: 0; background: var(--fx-bg-subtle); }
   .fx-richtext__bar .fx-btn { min-inline-size: var(--fx-control-h-sm); font-weight: var(--fx-font-weight-semibold); }
+  
+  @media not (pointer: coarse) { .fx-richtext__bar .fx-btn { min-inline-size: calc(var(--fx-control-h-sm) * 1.25); } }
   .fx-richtext__bar .fx-btn[aria-pressed="true"] { background: var(--fx-bg-brand-subtle); color: var(--fx-text-brand); }
   .fx-richtext__bar [data-cmd="italic"] { font-style: italic; }
   .fx-richtext__bar [data-cmd="underline"] { text-decoration: underline; }

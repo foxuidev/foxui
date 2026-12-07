@@ -1,0 +1,27 @@
+@layer fx.components {
+  
+  .fx-agent-holat {
+    --_s: var(--fx-size-icon-lg);
+    position: relative;
+    display: inline-block;
+    flex: none;
+    inline-size: var(--_s);
+    block-size: var(--_s);
+    vertical-align: middle;
+    color: var(--fx-text-primary);
+    text-decoration-color: var(--fx-text-brand);
+  }
+  .fx-agent-holat[data-size="sm"] { --_s: var(--fx-size-icon-sm); }
+  .fx-agent-holat[data-size="lg"] { --_s: calc(var(--fx-size-icon-lg) * 2); }
+  
+  
+  .fx-agent-holat[data-holat="xato"] { text-decoration-color: var(--fx-text-error); }
+  .fx-agent-holat[data-holat="toxtatildi"] { color: var(--fx-text-secondary); }
+  
+  .fx-agent-holat__kanvas { display: block; inline-size: 100%; block-size: 100%; contain: strict; }
+  
+  .fx-agent-holat:not([data-fx-ready])::before { content: ""; position: absolute; inset: 36%; border-radius: var(--fx-radius-circle); background: color-mix(in oklab, currentColor 45%, transparent); }
+  
+  .fx-agent-holat-qator { display: inline-flex; align-items: center; gap: var(--fx-space-2); min-block-size: var(--fx-size-min-target); color: var(--fx-text-secondary); font-size: var(--fx-font-size-sm); }
+  @media (forced-colors: active) { .fx-agent-holat { color: CanvasText; text-decoration-color: Highlight; } }
+}

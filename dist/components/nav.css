@@ -3,7 +3,7 @@
   .fx-nav { display: flex; flex: 1 1 auto; flex-direction: column; gap: var(--fx-space-1); inline-size: var(--fx-nav-width); padding: var(--fx-space-3); box-sizing: border-box; }
   .fx-nav__group { display: grid; gap: calc(var(--fx-space-1) / 2); min-inline-size: 0; }
   .fx-nav__group + .fx-nav__group { margin-block-start: var(--fx-space-4); }
-  .fx-nav__title { padding: 0 var(--fx-space-3) var(--fx-space-1); color: var(--fx-text-tertiary); font-size: calc(var(--fx-font-size-xs) * 0.92); font-weight: var(--fx-font-weight-semibold); letter-spacing: 0.06em; text-transform: uppercase; }
+  .fx-nav__title { padding: 0 var(--fx-space-3) var(--fx-space-1); color: var(--fx-text-secondary);  font-size: calc(var(--fx-font-size-xs) * 0.92); font-weight: var(--fx-font-weight-semibold); letter-spacing: 0.06em; text-transform: uppercase; }
   .fx-nav__item {
     --_h: var(--fx-nav-item-height);
     display: flex;

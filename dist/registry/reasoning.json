@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.209.3",
+    "version": "0.220.0",
     "status": "stable",
     "example": "<details class=\"fx-reasoning\" id=\"rs1\" data-fx-reasoning data-state=\"thinking\" open>\n  <summary><svg data-fx-icon=\"spark\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z\"/></svg><span class=\"fx-reasoning__label\">Öylayapti…</span><svg data-fx-icon=\"chev\" class=\"fx-reasoning__chev\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M9 6l6 6-6 6\"/></svg></summary>\n  <div class=\"fx-reasoning__body\"><p>Mijozlar jadvalida 12 ta yozuv 2 yildan beri özgarmagan. Avval ularni arxivga köçiriş, keyin hisobotni qayta hisoblaş kerak. Öçirişdan oldin ruxsat sörayman.</p></div>\n</details>\n<details class=\"fx-reasoning\" data-fx-reasoning data-state=\"done\">\n  <summary><svg data-fx-icon=\"spark\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z\"/></svg><span class=\"fx-reasoning__label\">12 soniya öyladi</span><svg data-fx-icon=\"chev\" class=\"fx-reasoning__chev\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M9 6l6 6-6 6\"/></svg></summary>\n  <div class=\"fx-reasoning__body\"><p>Mijozlar jadvalida 12 ta yozuv 2 yildan beri özgarmagan. Avval ularni arxivga köçiriş, keyin hisobotni qayta hisoblaş kerak. Öçirişdan oldin ruxsat sörayman.</p></div>\n</details>",
     "dont": [

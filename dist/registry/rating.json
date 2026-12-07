@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.209.3",
+    "version": "0.220.0",
     "status": "stable",
     "example": "<div class=\"fx-field\"><span class=\"fx-label\" id=\"rt-l\">Xizmatni baholang</span>\n<div class=\"fx-rating\" data-fx-rating data-value=\"3\" aria-labelledby=\"rt-l\"><span class=\"fx-rating__stars\"></span><span class=\"fx-rating__fill\"></span></div></div>\n<div><div class=\"fx-rating\" data-fx-rating data-readonly data-step=\"0.5\" data-value=\"4.5\" data-size=\"sm\" aria-label=\"Örtaça baho\"><span class=\"fx-rating__stars\"></span><span class=\"fx-rating__fill\"></span></div><span class=\"fx-rating-text\">4,5 · 128 ta şarh</span></div>\n<div class=\"fx-rating\" data-fx-rating data-step=\"0.5\" data-value=\"2.5\" aria-label=\"Yarim qadamli baho\"><span class=\"fx-rating__stars\"></span><span class=\"fx-rating__fill\"></span></div>\n<!-- Yurak va emoji (4.108) -->\n<div class=\"fx-field\"><span class=\"fx-label\" id=\"rt-m\">Qabul sizga qanday yoqdi?</span>\n<div style=\"display:flex;align-items:center;gap:var(--fx-space-3)\"><div class=\"fx-rating\" id=\"rt-mood\" data-fx-rating data-shape=\"emoji\" data-value=\"4\" aria-labelledby=\"rt-m\"></div><span class=\"fx-rating-text fx-rating__word\" data-fx-rating-word=\"rt-mood\" aria-hidden=\"true\"></span></div></div>\n<div><div class=\"fx-rating\" data-fx-rating data-shape=\"heart\" data-value=\"3\" data-size=\"sm\" aria-label=\"Mahsulotga muhabbat\"><span class=\"fx-rating__stars\"></span><span class=\"fx-rating__fill\"></span></div></div>",
     "dont": [

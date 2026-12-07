@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.209.3",
+    "version": "0.220.0",
     "status": "stable",
     "example": "<div class=\"fx-audioplayer\" data-fx-audioplayer data-peaks=\"30,55,80,45,60,90,70,35,50,75,95,60,40,55,85,65,30,45,70,50,35,60,80,55\">\n  <audio preload=\"metadata\" src=\"https://interactive-examples.mdn.mozilla.net/media/cc0-audio/t-rex-roar.mp3\"></audio>\n  <div class=\"fx-audioplayer__meta\"><span class=\"fx-audioplayer__title\">Mijoz bilan qönğiroq</span><span class=\"fx-audioplayer__sub\">Guli · 12 oktyabr</span></div>\n</div>",
     "dont": [

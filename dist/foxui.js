@@ -1,4 +1,365 @@
 // FoxUI (bepul) xulq qatlami — avtomatik yaratilgan. Ulaniş: <script type="module" src="foxui/foxui.js"></script>
+// Agent holati mini animatsiyasi (Ustoz 03.12 musobaqasi ğolibi):
+// <span class="fx-agent-holat" data-fx-agentholat data-holat="oylash" data-variant="zarra|chiziq" data-size="sm|md|lg"></span>
+// 13 holat × 2 variant: «zarra» — nuqtalardan qurilgan şakl, «chiziq» — bitta çiziqli geometriya. Har harakat holat ma'nosini aytadi.
+// Yengillik: sahifadagi hamma belgi BITTA requestAnimationFrame siklida çiziladi; ekrandan taşqaridagi (IntersectionObserver),
+// yaşirin tabdagi va yakuniy holatga yetgan (tayyor, toxtatildi, xato — bir marta öynaydi) belgi kadr olmaydi; hammasi tinsa — sikl töxtaydi.
+// Rang CSS'dan: asos — `color`, urğu — `text-decoration-color` (ikkalasi token; kun/tun va mavzu almaşsa qayta öqiladi).
+// Harakat kamaytirilgan yoki data-fx-motion="none|calm" — bitta statik kadr. data-holat özgarsa — yangi sahna 0 dan boşlanadi.
+// role="img" va aria-label (holat matni) — özi qöyiladi, qölda yozilgani saqlanadi.
+// @lib-boshi ulan
+var fxUlanLib = fxUlanLib || (() => {
+// Sahifa almaşuviga xavfsiz ulaniş (Qarorlar 05.11 #14 — «Uzum texnologiyasi»: Astro ClientRouter, sahifa qayta yuklanmaydi).
+// Muammo: ClientRouter <body>ni almaştiradi, document va window esa öşa qoladi. Xulq öz elementi uçun document/window'ga
+// qöygan tinglovçi, setInterval va MutationObserver eski (uzilgan) element bilan işlayveradi — xotira oqadi, eski dialog
+// yangi sahifadagi tugmaga javob beradi, animatsiya köz körmas kanvasda CPU yeydi.
+// Yeçim: ega element (root) uzilsa (isConnected === false), tinglovçi / taymer / kuzatuvçi birinçi imkoniyatda özini öçiradi.
+// transition:persist bilan köçirilgan element ulangan qoladi — uning tinglovçilari işlayveradi.
+// Ulaniş: xulq faylida «// @lib ulan», keyin fxUlanLib.tingla(root, document, 'click', fn) va h.k.
+
+/** root ulangan ekan — target'dagi hodisani tinglaydi; root uzilgaç birinçi hodisada özini oladi. Qaytaradi: oliş funksiyasi. */
+function tingla(root, target, type, fn, opts) {
+  const w = e => { if (!root.isConnected) { target.removeEventListener(type, w, opts); return; } fn(e); };
+  target.addEventListener(type, w, opts);
+  return () => target.removeEventListener(type, w, opts);
+}
+
+/** setInterval — root uzilgaç keyingi qadamda töxtaydi. Qaytaradi: interval id (clearInterval bilan ham töxtatsa böladi). */
+function takror(root, fn, ms) {
+  const id = setInterval(() => { if (!root.isConnected) { clearInterval(id); return; } fn(); }, ms);
+  return id;
+}
+
+/** MutationObserver — root uzilgaç uzib qöyiladi. */
+function kuzat(root, target, cb, opts) {
+  const mo = new MutationObserver((l, o) => { if (!root.isConnected) { o.disconnect(); return; } cb(l, o); });
+  mo.observe(target, opts);
+  return mo;
+}
+
+/** requestAnimationFrame — root uzilgan bölsa kadr çizilmaydi (sikl özi töxtaydi). */
+function kadr(root, fn) {
+  return requestAnimationFrame(t => { if (root.isConnected) fn(t); });
+}
+
+return { tingla, takror, kuzat, kadr };
+})();
+// @lib-oxiri ulan
+const fxAgentHolat = (() => {
+  const { sin, cos, PI, min, floor, exp, hypot, sqrt } = Math, TAU = PI * 2;
+  const cl = x => x < 0 ? 0 : x > 1 ? 1 : x;
+  const seg = (t, a, b) => cl((t - a) / (b - a));
+  const eo = x => 1 - (1 - x) ** 3;
+  const eio = x => x < .5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2;
+  const back = x => 1 + 2.4 * (x - 1) ** 3 + 1.4 * (x - 1) ** 2;
+  const rnd = i => { const v = sin(i * 127.1 + 311.7) * 43758.5453; return v - floor(v); };
+  const mix = (a, b, k) => a + (b - a) * k;
+  const NOM = { oylash: 'Öylayapman', reja: 'Reja tuzyapman', qidiruv: 'Qidiryapman', oqish: 'Öqiyapman', buyruq: 'Buyruq işlatyapman', yozish: 'Yozyapman', sinov: 'Sinayapman', tuzatish: 'Tuzatyapman', yuklash: 'Yuklayapman', kutish: 'Javobingizni kutyapman', tayyor: 'Tayyor', toxtatildi: 'Töxtatildi', xato: 'Xato' };
+
+  // ---- çiziş yordamçilari: birlik — belgi yarim eni (markaz 0,0; çet ±1); g.px — bir CSS piksel şu birlikda ----
+  // Nuqtalar darhol çizilmaydi: şaffoflik (16 pog'ona) va rang böyiça savatga yiğiladi, sahna oxirida har savat BITTA fill bilan çiziladi —
+  // 44 nuqtali şar 44 ta emas, 6–8 ta çiziş amali (CPU ~3 baravar kam). Nuqtalar çiziqlar ustida qoladi.
+  const SAVAT = Array.from({ length: 34 }, () => []);
+  const d = (g, x, y, r, a, ac) => { if (a <= .03) return; const q = Math.round((a > 1 ? 1 : a) * 16); if (q) SAVAT[(ac ? 17 : 0) + q].push(x, y, r * g.px); };
+  const tok = g => { const c = g.c; for (let i = 1; i < 34; i++) { const s = SAVAT[i], n = s.length; if (!n) continue; c.globalAlpha = (i > 17 ? i - 17 : i) / 16; c.fillStyle = i > 17 ? g.acc : g.base; c.beginPath(); for (let j = 0; j < n; j += 3) { c.moveTo(s[j] + s[j + 2], s[j + 1]); c.arc(s[j], s[j + 1], s[j + 2], 0, TAU); } c.fill(); s.length = 0; } };
+  const d2 = (g, x, y, r, a, k) => { if (k < .99) d(g, x, y, r, a * (1 - k * k), 0); if (k > .01) d(g, x, y, r, a * k, 1); };   // asos → urğu silliq
+  const st = (g, a, ac, w) => { const c = g.c; c.globalAlpha = cl(a); c.strokeStyle = ac ? g.acc : g.base; c.lineWidth = (w || g.w) * g.px; c.beginPath(); return c; };
+  const poly = (c, pts, p) => {                            // siniq çiziqning p (0…1) qismi
+    let L = 0; const ls = []; for (let i = 1; i < pts.length; i++) { const l = hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); ls.push(l); L += l; }
+    let rest = L * cl(p); if (rest <= 0) return null; c.moveTo(pts[0][0], pts[0][1]); let end = pts[0];
+    for (let i = 1; i < pts.length; i++) { const l = ls[i - 1], k = min(1, rest / l); end = [mix(pts[i - 1][0], pts[i][0], k), mix(pts[i - 1][1], pts[i][1], k)]; c.lineTo(end[0], end[1]); rest -= l; if (rest <= 0) break; }
+    return end;
+  };
+  const rr = (c, x0, y0, x1, y1, r) => { c.moveTo(x0 + r, y0); c.arcTo(x1, y0, x1, y1, r); c.arcTo(x1, y1, x0, y1, r); c.arcTo(x0, y1, x0, y0, r); c.arcTo(x0, y0, x1, y0, r); c.closePath(); };
+  const silkin = t => t > 0 ? .17 * sin(t * TAU * 5) * exp(-t * 7) : 0;   // bir marta silkiniş, özi sönadi
+
+  // ================= A · «zarra» — nuqtalardan =================
+  const A = {
+    // Hajmli şar: zarralar 3D aylanadi — oldindagilari yirik va yoruğ, orqadagilari mayda va xira; bir neçtasi urğu («fikr uçquni»)
+    oylash: { p: 1.2, f(g, t) {
+      const L = g.lod, n = [12, 30, 64][L], R = L ? .8 : .82, ry = t * .65, ct = cos(.42), sn = sin(.42);
+      for (let i = 0; i < n; i++) {
+        const y0 = 1 - (i + .5) * 2 / n, q = sqrt(1 - y0 * y0), th = i * 2.39996 + ry, x = cos(th) * q, z0 = sin(th) * q;
+        const y = y0 * ct - z0 * sn, k = (y0 * sn + z0 * ct + 1) / 2, ac = L ? i % 17 === 4 : i === 3;
+        d(g, x * R, y * R, g.r * (L ? .45 + .85 * k : .7 + .45 * k), ac ? .45 + .55 * k : .16 + .84 * k * k, ac);
+      }
+    } },
+    // Sochilgan nuqtalar tartibli reja qatorlariga tizilyapti: tugun + qadamlar
+    reja: { p: 2.4, f(g, t) {
+      const T = 4.4, u = t % T, m = [[2, 1, 2], [3, 2, 4], [4, 3, 5]][g.lod], sp = [.5, .3, .27][g.lod], x0 = [-.62, -.62, -.66][g.lod];
+      const out = eio(seg(u, 3.3, 4.1)); let faol = 0; for (let k = 0; k < 3; k++) if (u >= .2 + k * .5) faol = k;
+      // nuqtalar heç qaçon yöqolmaydi: soçilgan holda xira turadi, qatorga tizilganda yorişadi — birinçi kadr ham böş emas
+      for (let k = 0, id = 0; k < 3; k++) for (let j = 0; j <= m[k]; j++, id++) {
+        const s = .2 + k * .5 + j * .07, w = eo(seg(u, s, s + .5)) * (1 - out), sx = rnd(id) * 1.3 - .65, sy = rnd(id + 40) * 1.3 - .65, tx = x0 + j * sp, ty = (k - 1) * .5;
+        d(g, mix(sx, tx, w), mix(sy, ty, w), g.r * (j ? .95 : mix(.95, 1.45, w)), mix(.45, j ? .75 : 1, w), !j && k === faol && u >= .2 && u < 3.3);
+      }
+    } },
+    // Nuqtalar töri ustida linza kezadi: yaqinidagilar yorişadi, topilgani — urğu
+    qidiruv: { p: .9, f(g, t) {
+      const n = [3, 4, 5][g.lod], S = [.6, .63, .66][g.lod], RL = [.7, .64, .6][g.lod], lx = .44 * sin(t * 1.1 + .3), ly = .44 * sin(t * 1.7);
+      const nishon = floor(rnd(floor(t / 3.6) + 7) * n * n);
+      for (let i = 0; i < n * n; i++) {
+        const x = mix(-S, S, (i % n) / (n - 1)), y = mix(-S, S, floor(i / n) / (n - 1)), k = cl(1 - hypot(x - lx, y - ly) / RL) ** 1.5;
+        d2(g, x, y, g.r * (g.lod ? .8 + .8 * k : .9 + .5 * k), .45 + .55 * k, i === nishon ? cl(k * 2.2) : 0);
+      }
+    } },
+    // Matn qatorlari: öqilgan nuqtalar yorişadi, köz — urğu nuqta
+    oqish: { p: 1.6, f(g, t) {
+      const rows = [[3, 3, 2], [6, 5, 6, 3], [8, 6, 8, 7, 4]][g.lod], sp = [.6, .26, .2][g.lod], x0 = [-.6, -.65, -.7][g.lod], sy = [.5, .36, .3][g.lod], v = [4.5, 7, 10][g.lod];
+      const N = rows.reduce((a, b) => a + b, 0), pa = v * .9, p = (t * v) % (N + pa), q = p >= N ? eio((p - N) / pa * 1.6) : 0;
+      for (let r = 0, i = 0; r < rows.length; r++) for (let j = 0; j < rows[r]; j++, i++) {
+        const x = x0 + j * sp, y = (r - (rows.length - 1) / 2) * sy, bosh = p < N && i === floor(p);
+        d(g, x, y, g.r * (bosh ? 1.4 : 1), p >= N ? mix(1, .45, cl(q)) : i < p ? 1 : .45, bosh);
+      }
+    } },
+    // Terminal: «>» belgisi, buyruq nuqtalari teriladi, kursor — urğu; «Enter» — buyruq uçib ketadi, pastda natija qatori
+    buyruq: { p: 1.2, f(g, t) {
+      const T = 3.1, u = t % T, L = g.lod, y0 = L ? -.2 : 0, m = [1, 3, 5][L], sp = [.4, .24, .2][L], tx0 = [.08, -.14, -.16][L];
+      const ch = L ? [[-.74, -.3], [-.6, -.15], [-.46, 0], [-.6, .15], [-.74, .3]] : [[-.72, -.34], [-.38, 0], [-.72, .34]];
+      const te = .25 + m * .2, rs = te + .4, run = seg(u, rs, rs + .45), e = eo(run), shown = u < rs + .45 ? min(m, floor((u - .25) / .2 + 1)) : 0;
+      for (const [x, y] of ch) d(g, x + .06 * sin(PI * run), y + y0, g.r, .95, 0);
+      for (let j = 0; j < shown; j++) d(g, tx0 + j * sp + .5 * e, y0, g.r, 1 - e, 0);
+      const cx = tx0 + (run > 0 ? 0 : (shown > 0 ? shown : 0)) * sp, yon = (u > .25 && u < te + .05) || (t * 1.7 % 1) < .55, h = g.r * 1.25 * g.px;
+      const c = g.c; c.globalAlpha = yon ? 1 : .22; c.fillStyle = g.acc; c.fillRect(cx - h, y0 - h, h * 2, h * 2);
+      if (L) { const n = L === 1 ? 6 : 8; for (let j = 0; j < n - 2 * (L === 1); j++) { const s = rs + .1 + j * .045; d(g, -.74 + j * (L === 1 ? .27 : .21), .44, g.r * .9, .5 * eo(seg(u, s, s + .2)) * (1 - seg(u, T - .5, T - .1)), 0); } }
+    } },
+    // Yozuv: nuqtalar birin-ketin paydo böladi (qöl yozuvidek biroz tölqinli), oldinda urğu «qalam uçi»; tölgaç — yuqoriga surilib ketadi
+    yozish: { p: 1.5, f(g, t) {
+      const L = g.lod, rows = [[4, 3], [5, 6, 3], [7, 8, 5]][L], sp = [.42, .27, .2][L], x0 = [-.63, -.68, -.7][L], sy = [.6, .44, .42][L], v = [3.4, 6, 8][L];
+      const N = rows.reduce((a, b) => a + b, 0), tw = N / v, T = tw + 1.1, u = t % T, q = eio(seg(u, tw + .5, T)), bosh = floor(u * v);
+      let i = 0, lx = 0, ly = 0;
+      for (let r = 0; r < rows.length; r++) for (let j = 0; j < rows[r]; j++, i++) {
+        const x = x0 + j * sp, y = (r - (rows.length - 1) / 2) * sy + (L ? .05 * sin(j * 1.9 + r * 2) : 0) - .4 * q, k = seg(u, i / v, i / v + .18);
+        if (u < tw && i === bosh) d(g, x, y, g.r * 1.4, 1, 1); else d(g, x, y, g.r * back(k), k * (1 - q), 0);
+        lx = x + sp; ly = y;
+      }
+      if (u >= tw) d(g, lx, ly, g.r * 1.4, ((t * 1.6 % 1) < .55 ? 1 : .25) * (1 - q), 1);
+    } },
+    // Sinov: «kutilgan» va «haqiqiy» qatorlar juft-juft solishtiriladi — mos kelgan juft bir-biriga tortilib yorişadi, orasida boğ paydo böladi
+    sinov: { p: 9, f(g, t) {
+      const m = [3, 4, 6][g.lod], sp = [.56, .42, .27][g.lod], gy = [.34, .32, .3][g.lod], te = .2 + m * .42, T = te + 1.1, u = t % T, q = eio(seg(u, te + .5, te + .95));
+      for (let i = 0; i < m; i++) {
+        const x = (i - (m - 1) / 2) * sp, ti = .2 + i * .42, k = seg(u, ti, ti + .32), pull = .12 * sin(PI * k), a = mix(k >= 1 ? 1 : .45 + .55 * k, .45, q), ac = k > 0 && k < 1;
+        d(g, x, -gy + pull, g.r * (ac ? 1.3 : 1), a, ac); d(g, x, gy - pull, g.r * (ac ? 1.3 : 1), a, ac);
+        if (g.lod) d(g, x, 0, g.r * .6, .55 * seg(u, ti + .26, ti + .42) * (1 - q), 0);
+      }
+    } },
+    // Tuzatiş: soçilib ketgan zarralar birma-bir (urğu bölib) öz joyiga qaytadi va olti burçakli «gayka» bölib yiğiladi
+    tuzatish: { p: 2.3, f(g, t) {
+      const per = [1, 2, 3][g.lod], N = 6 * per, R = .72, T = 4, c = floor(t / T), u = t % T, out = eo(seg(u, 0, .35));
+      for (let i = 0; i < N; i++) {
+        const sd = floor(i / per), f = (i % per) / per, a0 = sd * TAU / 6 - PI / 2, a1 = a0 + TAU / 6, tx = mix(cos(a0), cos(a1), f) * R, ty = mix(sin(a0), sin(a1), f) * R;
+        const sa = rnd(i + c * 7) * TAU, sr = .2 + .62 * rnd(i * 3 + c), tj = .6 + ((i * 5) % N) * (1.9 / N), w = out * (1 - back(seg(u, tj, tj + .45))), yur = u > tj - .15 && u < tj + .45, j = w > .5 ? .025 : 0;
+        d(g, mix(tx, cos(sa) * sr, w) + j * sin(t * 5 + i), mix(ty, sin(sa) * sr, w) + j * cos(t * 4 + i * 2), g.r * (yur ? 1.4 : 1.1), yur ? 1 : mix(1, .5, cl(w)), yur);
+      }
+    } },
+    // Yuklaş: zarralar girdob bölib aylanib yuqoriga çiqadi (3D: oldindagisi yirik, orqadagisi xira), tepada torayib erib ketadi
+    yuklash: { p: .8, f(g, t) {
+      const L = g.lod, n = [8, 20, 36][L], W = L ? .6 : .52;
+      for (let i = 0; i < n; i++) {
+        const u = (t * .3 + rnd(i + 3)) % 1, th = i * 2.39996 + t * 1.3 + u * 3, k = (sin(th) + 1) / 2, env = sin(PI * u) ** .7;
+        d(g, cos(th) * W * (1 - .3 * u), .86 - 1.72 * u, g.r * (L ? .5 + .8 * k : .75 + .4 * k) * (.6 + .4 * env), (.22 + .78 * k) * env, L ? i % 11 === 3 : i === 2);
+      }
+    } },
+    // Kutiş: markazda urğu nuqta sokin nafas oladi, atrofida qiya orbita(lar) sekin aylanadi — oldingi zarralar yirik, orqadagilari xira
+    kutish: { p: .6, f(g, t) {
+      const L = g.lod, n = [8, 14, 18][L], s = .5 + .5 * sin(t * TAU / 2.4), R = .76;
+      d(g, 0, 0, g.r * (1.6 + .5 * s), .6 + .4 * s, 1);
+      for (let r = 0; r < (L === 2 ? 2 : 1); r++) { const tl = r ? -1.08 : 1.08, ph = r ? -.62 : .62, cp = cos(ph), sp = sin(ph);
+        for (let i = 0; i < n; i++) { const a = i * TAU / n + t * .45 * (r ? -1 : 1), x = cos(a) * R, y0 = sin(a) * R, y = y0 * cos(tl), k = (sin(a) * sin(tl) + 1) / 2;
+          d(g, x * cp - y * sp, x * sp + y * cp, g.r * (L ? .5 + .8 * k : .75 + .4 * k), .22 + .78 * k, !i); } }
+    } },
+    // Tayyor: sochilgan nuqtalar yiğilib «✓» böladi, ustidan urğu tölqini ötib — belgi urğu rangida qoladi
+    tayyor: { once: 1.3, f(g, t) {
+      const N = [5, 7, 10][g.lod], n1 = [1, 2, 3][g.lod], P = [[-.54, .04], [-.17, .42], [.56, -.4]];
+      for (let i = 0; i < N; i++) {
+        const tx = i <= n1 ? mix(P[0][0], P[1][0], i / n1) : mix(P[1][0], P[2][0], (i - n1) / (N - 1 - n1)), ty = i <= n1 ? mix(P[0][1], P[1][1], i / n1) : mix(P[1][1], P[2][1], (i - n1) / (N - 1 - n1));
+        const a0 = rnd(i + 5) * TAU, k = eo(seg(t, i * .05, i * .05 + .55)), ak = seg(t, .6 + i * .04, .82 + i * .04);
+        d2(g, mix(cos(a0) * .82, tx, k), mix(sin(a0) * .82, ty, k), g.r * 1.25 * (1 + .5 * sin(PI * ak)), .5 + .5 * k, ak);
+      }
+    } },
+    // Töxtatildi: aylanayotgan halqa sekinlaşib, ikki ustunli «pauza» belgisiga tizilib qotadi
+    toxtatildi: { once: 1.1, f(g, t) {
+      const n = [3, 4, 5][g.lod], tau = min(t, .7), rot = 4.2 * (tau - tau * tau / 1.4) - 4.2 * .35, m = eio(seg(t, .35, 1)), X = .3, Hh = .54;
+      for (let sd = 0; sd < 2; sd++) for (let k = 0; k < n; k++) { const a = (sd ? -PI / 2 : PI / 2) + PI * (k + .5) / n + rot, ty = (sd ? 1 : -1) * mix(-Hh, Hh, k / (n - 1));
+        d(g, mix(cos(a) * .68, sd ? X : -X, m), mix(sin(a) * .68, ty, m), g.r * 1.25, .95, 0); }
+    } },
+    // Xato: nuqtalar «×» bölib yiğiladi, bir marta silkinadi va töxtaydi (urğu — xato rangi)
+    xato: { once: 1.05, f(g, t) {
+      const q = g.lod === 2 ? [.22, .44, .66] : g.lod ? [.3, .6] : [.52], pts = [[0, 0]]; for (const v of q) pts.push([v, v], [-v, v], [v, -v], [-v, -v]);
+      const dx = silkin(t - .42);
+      pts.forEach(([x, y], i) => { const a0 = rnd(i + 2) * TAU, k = eo(seg(t, i * .015, i * .015 + .36)); d(g, mix(cos(a0) * .85, x, k) + dx, mix(sin(a0) * .85, y, k), g.r * 1.2, .5 + .5 * k, 1); });
+    } },
+  };
+
+  // ================= B · «chiziq» — çiziqli geometriya =================
+  const B = {
+    // Fikr halqasi: «∞» izi böylab yoruğ dum yuguradi, uçida urğu nuqta
+    oylash: { p: 1, f(g, t) {
+      const a = .86, ky = g.lod ? 1.5 : 1.75, P = th => { const q = 1 + sin(th) ** 2; return [a * cos(th) / q, ky * a * sin(th) * cos(th) / q]; };
+      let c = st(g, .16, 0); const n = g.lod ? 56 : 36; for (let i = 0; i <= n; i++) { const p = P(i * TAU / n); i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]); } c.stroke();
+      const h = t * TAU / 2.6, m = 14; g.c.lineCap = 'butt';
+      for (let i = 0; i < m; i++) { c = st(g, ((i + 1) / m) ** 1.6, 0); for (let s = 0; s <= 3; s++) { const p = P(h - 1.9 * (1 - (i + s / 3) / m)); s ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]); } c.stroke(); }
+      g.c.lineCap = 'round'; const p = P(h); d(g, p[0], p[1], g.w * 1.25, 1, 1);
+    } },
+    // Reja: uç qadam ketma-ket çiziladi (tugun + çiziq), joriy qadam — urğu
+    reja: { p: 2.4, f(g, t) {
+      const T = 4.2, u = t % T, L = g.lod, nx = L ? -.64 : -.7, lx = L ? -.36 : -.34, ends = [.74, .38, .58]; let faol = 0; for (let k = 0; k < 3; k++) if (u >= .15 + k * .45) faol = k;
+      for (let k = 0; k < 3; k++) { const y = (k - 1) * (L ? .5 : .54), c = st(g, .35, 0); c.moveTo(lx, y); c.lineTo(ends[k], y); c.stroke(); d(g, nx, y, g.w * .7, .4, 0); }   // xira karkas — birinçi kadr böş emas
+      for (let k = 0; k < 3; k++) {
+        const s = .15 + k * .45, y = (k - 1) * (L ? .5 : .54), n = back(seg(u, s, s + .28)), ln = eo(seg(u, s + .1, s + .5)), e = eio(seg(u, 3.2 + k * .08, 3.6 + k * .08)), ac = k === faol && u < 3.2;
+        if (L && k) { const c = st(g, .32 * seg(u, s - .1, s + .15) * (1 - e), 0); c.moveTo(nx, y - .36); c.lineTo(nx, y - .14); c.stroke(); }
+        if (n > 0 && e < 1) { if (L) { const c = st(g, (1 - e) * .95, ac); c.arc(nx, y, .095 * n, 0, TAU); c.stroke(); } else d(g, nx, y, g.r * 1.4 * n, 1 - e, ac); }
+        if (ln > 0 && e < 1) { const c = st(g, ac ? .95 : .55, 0); c.moveTo(lx, y); c.lineTo(mix(lx, ends[k], ln * (1 - e)), y); c.stroke(); }
+      }
+    } },
+    // Radar: nur doira böylab aylanib skanerlaydi, topilgan joy urğu bölib yonadi
+    qidiruv: { p: 1.1, f(g, t) {
+      const R = .76, sa = t * TAU / 2.2, n = [4, 7, 10][g.lod]; let c = st(g, .3, 0); c.arc(0, 0, R, 0, TAU); c.stroke();
+      g.c.lineCap = 'butt'; for (let k = n; k >= 0; k--) { c = st(g, k ? .5 * (1 - k / (n + 1)) ** 2 : .95, 0); c.moveTo(0, 0); c.lineTo(cos(sa - k * .075) * (R - .08), sin(sa - k * .075) * (R - .08)); c.stroke(); } g.c.lineCap = 'round';
+      const cy = floor((sa + 1) / (2 * TAU)), ba = rnd(cy + 3) * TAU, br = .3 + .28 * rnd(cy + 9), df = (((sa - ba) % TAU) + TAU) % TAU / TAU * 2.2;
+      d(g, cos(ba) * br, sin(ba) * br, g.w * (1 + .5 * exp(-df * 6)), exp(-df * 1.5), 1); d(g, 0, 0, g.w * .75, 1, 0);
+    } },
+    // Hujjat: qatorlar birma-bir «öqiladi» — yoruğ qism çapdan öngga ösadi, köz — urğu nuqta
+    oqish: { p: 1.5, f(g, t) {
+      const L = g.lod, ys = L ? [-.42, -.14, .14, .42] : [-.5, 0, .5], x0 = L ? -.3 : -.72, x1 = L ? .3 : .72, xl = L ? .04 : .16, n = ys.length, per = .55, T = n * per + .8, u = t % T, q = eio(seg(u, n * per + .3, T - .05));
+      if (L) { const c = st(g, .42, 0); rr(c, -.56, -.76, .56, .76, .15); c.stroke(); }
+      ys.forEach((y, i) => { const e = i === n - 1 ? xl : x1, p = eio(seg(u, i * per, i * per + per * .9)); let c = st(g, .4, 0); c.moveTo(x0, y); c.lineTo(e, y); c.stroke();
+        if (p > 0) { c = st(g, mix(.95, 0, q), 0); c.moveTo(x0, y); c.lineTo(mix(x0, e, p), y); c.stroke(); if (p < 1) d(g, mix(x0, e, p), y, g.w * 1.05, 1, 1); } });
+    } },
+    // Terminal: «>» va urğu kursor; buyruq teriladi, «Enter» — qator yuqoriga uçib ketadi, belgi turtki oladi
+    buyruq: { p: 1, f(g, t) {
+      const T = 2.9, u = t % T, e = eo(seg(u, 1.5, 1.9)), run = seg(u, 1.5, 1.9), tx = u < 1.9 ? .38 * floor(seg(u, .2, 1.1) * 4) / 4 : 0, nx = .1 * sin(PI * run), y = .4;
+      let c = st(g, .95, 0); c.lineJoin = 'round'; c.moveTo(-.68 + nx, -.4); c.lineTo(-.26 + nx, 0); c.lineTo(-.68 + nx, .4); c.stroke();
+      if (tx > 0 && e < 1) { c = st(g, .7 * (1 - e), 0); c.moveTo(.02, y - .3 * e); c.lineTo(.02 + tx, y - .3 * e); c.stroke(); }
+      const cx = .02 + (run > 0 ? 0 : tx) + (tx && !run ? .08 : 0), yon = (u > .2 && u < 1.15) || (t * 1.7 % 1) < .55; c = st(g, yon ? 1 : .2, 1, g.w * 1.15); c.moveTo(cx, y); c.lineTo(cx + .24, y); c.stroke();
+    } },
+    // Qöl yozuvi: tölqinli çiziq qalam ostidan çiqib boradi, uçida urğu nuqta
+    yozish: { p: 1.9, f(g, t) {
+      const L = g.lod, rows = L ? [[-.3, .76, .13, 10], [.32, .26, .13, 10]] : [[0, .76, .27, 7.4]], len = rows.reduce((a, r) => a + r[1] + .76, 0), tw = len / 1.45, T = tw + 1, u = t % T, q = eio(seg(u, tw + .5, T));
+      let done = u * 1.45, tip = null;
+      for (const [y0, x1, amp, kf] of rows) { const l = x1 + .76, p = cl(done / l); done -= l; if (p <= 0) break;
+        const c = st(g, .95 * (1 - q), 0), xe = mix(-.76, x1, p); let x = -.76, y;
+        for (; ; x = min(x + .025, xe)) { y = y0 + amp * sin((x + .76) * kf) * min(1, (x + .76) * 5); x === -.76 ? c.moveTo(x, y) : c.lineTo(x, y); if (x >= xe) break; }
+        c.stroke(); tip = [x, y]; }
+      if (!tip) tip = [-.76, rows[0][0]];
+      if (tip) d(g, tip[0], tip[1], g.w * 1.15, (u < tw ? 1 : (t * 1.6 % 1) < .55 ? 1 : .25) * (1 - q), 1);
+    } },
+    // Sinov: quti içini skaner çizigi tekşiradi, keyin urğu «✓» çiziladi — har ölçamda bir xil ğoya
+    sinov: { p: .72, f(g, t) {
+      const v = t % 1.05, h = g.lod ? .62 : .66, s = h / .52;
+      let c = st(g, .55, 0); rr(c, -h, -h, h, h, .17 * s); c.stroke();
+      const k = seg(v, 0, .4), a = .6 * sin(PI * k); if (a > .01) { c = st(g, a, 0); const y = mix(-h + .14, h - .14, eio(k)); c.moveTo(-h + .16, y); c.lineTo(h - .16, y); c.stroke(); }
+      const p = eo(seg(v, .38, .66)); if (p > 0) { c = st(g, 1 - seg(v, .88, 1.02), 1, g.w * 1.1); c.lineJoin = 'round'; poly(c, [[-.27 * s, .02 * s], [-.07 * s, .22 * s], [.29 * s, -.2 * s]], p); c.stroke(); }
+    } },
+    // Tuzatiş: uzilib, uçlari ikki yoqqa qayrilgan çiziq — uçlari (urğu) bir-biriga tortilib ulanadi va töğrilanadi; ulangan joyda uçqun
+    tuzatish: { p: 1.5, f(g, t) {
+      const T = 3.4, cyc = floor(t / T), u = t % T, sg = (cyc + (u > 2.9 ? 1 : 0)) % 2 ? -1 : 1, dd = u < 2.9 ? 1 - back(seg(u, .95, 1.45)) : eo(seg(u, 2.9, 3.15)), ad = dd < 0 ? -dd : dd, j = ad > .5 ? .02 * sin(t * 9) : 0;
+      const lx = -.13 * ad, ly = -sg * dd * .36 + j, rx = .13 * ad, ry = sg * dd * .36 - j;
+      let c = st(g, .95, 0); c.moveTo(-.8, 0); c.lineTo(-.42, 0); c.lineTo(lx, ly); c.moveTo(rx, ry); c.lineTo(.42, 0); c.lineTo(.8, 0); c.stroke();
+      d(g, lx, ly, g.w * .95, cl(ad * 2), 1); d(g, rx, ry, g.w * .95, cl(ad * 2), 1);
+      const k = seg(u, 1.38, 1.9); if (k > 0 && k < 1) { c = st(g, 1 - k, 1); c.arc(0, 0, .08 + .32 * eo(k), 0, TAU); c.stroke(); }
+    } },
+    // Yuklaş: burçaklar yuqoriga oqadi (birinçisi — urğu), pastda manba çizigi
+    yuklash: { p: .5, f(g, t) {
+      const L = g.lod, n = L ? 3 : 2, w = .46, hh = .25;
+      if (L) { const c = st(g, .4, 0); c.moveTo(-w, .86); c.lineTo(w, .86); c.stroke(); }
+      for (let k = 0; k < n; k++) { const u = (t * .55 + k / n) % 1, y = (L ? .52 : .62) - (L ? 1.12 : 1.24) * u, c = st(g, sin(PI * u) ** .8, !k); c.lineJoin = 'round'; c.moveTo(-w, y + hh); c.lineTo(0, y - hh); c.lineTo(w, y + hh); c.stroke(); }
+    } },
+    // Kutiş: xabar pufagi sokin nafas oladi, içida urğu kursor — «navbat sizda»
+    kutish: { p: 0, f(g, t) {
+      const x0 = -.78, x1 = .78, y0 = -.64, y1 = .36, r = .27; let c = st(g, .62 + .2 * sin(t * TAU / 2.4), 0); c.lineJoin = 'round';
+      c.moveTo(x0 + r, y0); c.arcTo(x1, y0, x1, y1, r); c.arcTo(x1, y1, x0, y1, r); c.lineTo(-.18, y1); c.lineTo(-.52, .72); c.lineTo(-.5, y1); c.arcTo(x0, y1, x0, y0, r * .8); c.arcTo(x0, y0, x1, y0, r); c.closePath(); c.stroke();
+      c = st(g, cl(.5 + .95 * cos(t * TAU / 1.2)), 1, g.w * 1.15); c.moveTo(-.34, -.4); c.lineTo(-.34, .1); c.stroke();
+    } },
+    // Tayyor: doira yopiladi, içida urğu «✓» çiziladi, yengil «nafas» bilan qotadi
+    tayyor: { once: 1.05, f(g, t) {
+      const c0 = g.c, s = 1 + .07 * sin(PI * seg(t, .7, 1.05)); c0.save(); c0.scale(s, s);
+      let c = st(g, .35, 0); c.arc(0, 0, .76, 0, TAU); c.stroke();
+      c = st(g, .9, 0); c.arc(0, 0, .76, -PI / 2, -PI / 2 + TAU * eio(seg(t, 0, .5)) + .001); c.stroke();
+      const p = eo(seg(t, .38, .74)); if (p > 0) { c = st(g, 1, 1, g.w * 1.15); c.lineJoin = 'round'; poly(c, [[-.34, .03], [-.09, .28], [.37, -.24]], p); c.stroke(); }
+      c0.restore();
+    } },
+    // Töxtatildi: aylanayotgan yoy sekinlaşib doiraga yopiladi, içida «stop» kvadrati paydo böladi
+    toxtatildi: { once: .95, f(g, t) {
+      const tau = min(t, .7), a0 = -PI / 2 + 5 * (tau - tau * tau / 1.4) - 5 * .35, sw = mix(1.4, TAU, eio(seg(t, .12, .7)));
+      let c = st(g, mix(.9, .5, seg(t, .4, .8)), 0); c.arc(0, 0, .76, a0, a0 + sw); c.stroke();
+      const k = seg(t, .4, .75); if (k > 0) { const h = .27 * mix(.6, 1, back(k)); c = g.c; c.globalAlpha = .95 * seg(t, .4, .6); c.fillStyle = g.base; c.beginPath(); rr(c, -h, -h, h, h, h * .28); c.fill(); }
+    } },
+    // Xato: doira va «!» xato rangida çiziladi, bir marta silkinadi va töxtaydi
+    xato: { once: 1.05, f(g, t) {
+      const dx = silkin(t - .5); let c = st(g, .35, 1); c.arc(dx, 0, .76, 0, TAU); c.stroke();
+      c = st(g, .92, 1); c.arc(dx, 0, .76, -PI / 2, -PI / 2 + TAU * eo(seg(t, 0, .34)) + .001); c.stroke();
+      const p = eo(seg(t, .2, .46)); if (p > 0) { c = st(g, 1, 1, g.w * 1.2); c.moveTo(dx, -.38); c.lineTo(dx, mix(-.38, .1, p)); c.stroke(); }
+      const k = seg(t, .4, .62); if (k > 0) d(g, dx, .37, g.w * .78 * back(k), 1, 1);
+    } },
+  };
+  const SAHNA = { zarra: A, chiziq: B };
+
+  // ---- umumiy sikl ----
+  const hamma = new Set(), mq = typeof matchMedia === 'function' ? matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+  let raf = 0, io = null;
+  const chiz = it => {
+    const S = it.S || (it.S = it.root.clientWidth || 24), dpr = min(window.devicePixelRatio || 1, 3), px = Math.round(S * dpr), cv = it.cv;
+    if (cv.width !== px) { cv.width = cv.height = px; }
+    const c = it.c, sc = it.sahna, t = it.tinch ? (sc.once || sc.p) : sc.once ? min(it.t, sc.once) : it.t;
+    c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, px, px); c.setTransform(px / 2, 0, 0, px / 2, px / 2, px / 2);
+    c.lineCap = 'round'; c.lineJoin = 'round';
+    const lod = S < 20 ? 0 : S < 36 ? 1 : 2, g = { c, px: 2 / S, lod, base: it.base, acc: it.acc, r: [1.1, 1.05, 1.3][lod], w: [1.3, 1.5, 1.6][lod] };
+    sc.f(g, t); tok(g);
+    if (!it.tinch && it.t < .16) { c.globalCompositeOperation = 'destination-in'; c.globalAlpha = .75 + .25 * eo(it.t / .16); c.fillStyle = '#000'; c.fillRect(-1, -1, 2, 2); c.globalCompositeOperation = 'source-over'; }   // yangi holat 160 ms da yumşoq kiradi; birinçi kadr ham körinadi (böş kadr yöq)
+    c.globalAlpha = 1; it.iflos = false;
+    if (sc.once && it.t >= sc.once) it.tugadi = true;
+  };
+  const yurar = it => it.kor && !it.tinch && !it.tugadi;
+  const sikl = now => {
+    raf = 0; let jonli = 0;
+    for (const it of hamma) {
+      if (!it.root.isConnected) { hamma.delete(it); io && io.unobserve(it.root); continue; }
+      if (yurar(it)) { if (it.oxirgi) it.t += min(now - it.oxirgi, 64) / 1000; it.oxirgi = now; chiz(it); if (yurar(it)) jonli++; }
+      else { it.oxirgi = 0; if (it.iflos && it.kor) chiz(it); }
+    }
+    // Kadr byudjeti: har kadr brauzerga butun sahifa siklini yurgizadi (bu sahifa ağirligiga boğliq, belgiga emas), şuning uçun 60 kadr/s
+    // kiçik belgi uçun isrof. 12 tagaça jonli belgi — ~30 kadr/s; undan köp (demo töri kabi) — ~20 kadr/s (60 Hz ekranda 24 bölmaydi):
+    // 26 ta belgi bilan ham asosiy oqim ~7 % atrofida qoladi (ölçov — jurnal 03.12).
+    if (jonli && !document.hidden) raf = setTimeout(() => { raf = requestAnimationFrame(sikl); }, jonli > 12 ? 34 : 24);
+  };
+  const turt = () => { if (!raf && !document.hidden) raf = requestAnimationFrame(sikl); };
+
+  const ula = root => {
+    const cv = document.createElement('canvas'); cv.className = 'fx-agent-holat__kanvas'; cv.setAttribute('aria-hidden', 'true'); root.append(cv);
+    const it = { root, cv, c: cv.getContext('2d'), t: 0, oxirgi: 0, kor: !('IntersectionObserver' in window), tinch: false, tugadi: false, iflos: true, S: 0, base: '#888', acc: '#888', sahna: A.oylash };
+    let avto = !root.hasAttribute('aria-label') && !root.hasAttribute('aria-hidden');
+    if (!root.hasAttribute('role') && !root.hasAttribute('aria-hidden')) root.setAttribute('role', 'img');
+    const rang = () => { const cs = getComputedStyle(root); it.base = cs.color; it.acc = cs.textDecorationColor || cs.color; it.iflos = true; };
+    const tinchmi = () => { it.tinch = mq.matches || !!root.closest('[data-fx-motion="none"], [data-fx-motion="calm"]'); it.iflos = true; };
+    const holat = () => {
+      const h = root.dataset.holat, set = SAHNA[root.dataset.variant] || A; it.sahna = set[h] || set.oylash; it.t = 0; it.oxirgi = 0; it.tugadi = false; it.iflos = true;
+      if (avto) root.setAttribute('aria-label', NOM[h] || NOM.oylash);
+    };
+    holat(); rang(); tinchmi(); hamma.add(it);
+    new MutationObserver(() => { holat(); rang(); turt(); }).observe(root, { attributes: true, attributeFilter: ['data-holat', 'data-variant'] });
+    new ResizeObserver(() => { it.S = 0; it.iflos = true; turt(); }).observe(root);
+    if ('IntersectionObserver' in window) { io = io || new IntersectionObserver(es => { for (const e of es) if (e.target.fxAgentHolat) e.target.fxAgentHolat.kor = e.isIntersecting; turt(); }); root.fxAgentHolat = it; io.observe(root); }
+    // Mavzu/rejim almaşdi: joriy kadr darhol yangi rangda çiziladi (vaqt siljimaydi — navbatdagi kadrni kutmaydi);
+    // rang CSS ötişi bilan kelsa — ötiş tugagaç yana bir bor öqiladi
+    const yangila = () => {
+      rang(); tinchmi(); if (it.kor) chiz(it); turt();
+      setTimeout(() => { if (!root.isConnected) return; const b = it.base, a = it.acc; rang(); if (b !== it.base || a !== it.acc) { if (it.kor) chiz(it); turt(); } }, 400);
+    };
+    fxUlanLib.tingla(root, document, 'visibilitychange', turt);
+    fxUlanLib.kuzat(root, document.documentElement, yangila, { attributes: true, attributeFilter: ['data-fx-scheme', 'data-fx-theme', 'data-fx-motion', 'class', 'style'] });
+    if (mq.addEventListener) { fxUlanLib.tingla(root, mq, 'change', yangila); fxUlanLib.tingla(root, matchMedia('(prefers-color-scheme: dark)'), 'change', yangila); }
+    turt();
+  };
+  return { ula, NOM };
+})();
+
+function agentholat(root) {
+  if (root.querySelector(':scope > .fx-agent-holat__kanvas')) return;
+  fxAgentHolat.ula(root);
+}
+
 // API kalitlari (4.188): <section class="fx-apikeys" data-fx-apikeys> — «Yangi kalit» dialogi (<dialog> ichida form.fx-apikeys__form:
 // name, muddat select [name="expires"] (kun; 0 — muddatsiz), ruxsat radio [name="scope"]), bir martalik panel .fx-apikeys__reveal
 // (.fx-apikeys__key + fx-copy + [data-apikeys-done]), jadval tbody'da .fx-apikeys__row. Yaratish: «fx-apikey-create» (cancelable, detail
@@ -792,6 +1153,87 @@ function bg(root) {
     host.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const r = root.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; if (still()) draw(); else go(); }, { passive: true });
     host.addEventListener('pointerleave', () => { mx = my = -1e4; if (still()) draw(); });
   }
+}
+
+// Brauzer oynasi (Ustoz 29–30.11): <dialog class="fx-browserdialog" data-fx-browserdialog data-src="/sahifa/" [data-sandbox="allow-scripts"] [data-title="…"]>
+//   <figure class="fx-mockup" data-device="browser" data-dots="rang" data-ratio="auto"> … .fx-mockup__bar (manzil va tugmalar) + .fx-mockup__screen (böş)
+// Oçiş: <button commandfor="id" command="show-modal"> yoki dialog.fxBrowserdialog.open({ src, url, scheme, olcham }). Manba faqat oçilganda yuklanadi (iframe),
+// yopilganda olinadi (resurs böşaydi), fokus oçgan elementga qaytadi. Qismlar (hammasi ixtiyoriy): [data-browserdialog-url] — manzil matni,
+// [data-browserdialog-reload], [data-browserdialog-tab] (havola — manzili manbaga tenglaşadi), [data-browserdialog-full] (Fullscreen API; yöq bölsa yaşiriladi),
+// [data-browserdialog-close], [data-browserdialog-scheme] içida [data-scheme="light|dark"] — rejim faqat iframe hujjatiga (öz origin bölsa) qöyiladi.
+// [data-browserdialog-size] içida [data-width="full|768|390"] — ekran ölçami (Ustoz 01.12): iframe eni şu px'ga torayadi (src qayta yuklanmaydi), dialog'da data-olcham.
+// Sandbox — standart xavfsiz (Oqil 30.11): data-sandbox berilmasa iframe «allow-scripts» bilan oçiladi (hujjati yopiq: rejim qöyilmaydi, içkaridagi Esc
+// ushlanmaydi); boşqa qiymat — aynan şu; sandboxsiz oçiş faqat aniq data-sandbox="none" bilan (faqat öz, işonçli sahifa uçun). Fon bosilsa yopiladi.
+// Hodisalar (dialog'da, kötariladi): fx-browserdialog:open, :load {frame}, :scheme {scheme}, :olcham {olcham}, :close. Global tinglovçi yöq (FX-SWAP-01).
+function browserdialog(root) {
+  if (typeof root.showModal !== 'function') return;
+  const screen = root.querySelector('.fx-mockup__screen'); if (!screen) return;
+  const q = s => root.querySelector(s), doc = root.ownerDocument, oyna = q('.fx-mockup') || screen;   // töliq ekranga ramka çiqadi: <dialog>ning özi Fullscreen API'da taqiqlangan
+  const urlEl = q('[data-browserdialog-url]'), olchamEl = q('[data-browserdialog-size]'), tab = q('[data-browserdialog-tab]'), full = q('[data-browserdialog-full]'), rejim = q('[data-browserdialog-scheme]');
+  const emit = (n, detail) => root.dispatchEvent(new CustomEvent('fx-browserdialog:' + n, { bubbles: true, detail }));
+  const frame = () => screen.querySelector(':scope > iframe');
+  let scheme = null, opener = null;
+  const olcham = w => {
+    const px = /^\d{3,4}$/.test(w) ? +w : 0; w = px ? String(px) : 'full';
+    root.dataset.olcham = w;
+    if (px) root.style.setProperty('--_w', px + 'px'); else root.style.removeProperty('--_w');
+    if (olchamEl) for (const b of olchamEl.querySelectorAll('[data-width]')) b.setAttribute('aria-pressed', String(b.dataset.width === w));
+    return w;
+  };
+  if (olchamEl) olcham(olchamEl.querySelector('[data-width][aria-pressed="true"]')?.dataset.width || 'full');
+  const sync = () => {
+    if (rejim) for (const b of rejim.querySelectorAll('[data-scheme]')) b.setAttribute('aria-pressed', String(b.dataset.scheme === scheme));
+    const f = frame(); if (!f || !scheme) return;
+    f.dataset.fxScheme = scheme;
+    try { const h = f.contentDocument?.documentElement; if (h) h.setAttribute('data-fx-scheme', scheme); } catch {}
+  };
+  const mount = () => {
+    if (frame() || !root.dataset.src) return;
+    const src = new URL(root.dataset.src, doc.baseURI).href;
+    if (!/^(https?|file):/.test(src)) return;   // javascript:, data: — yöq
+    if (tab) tab.href = src;
+    const f = doc.createElement('iframe');
+    if (root.dataset.sandbox !== 'none') f.setAttribute('sandbox', root.dataset.sandbox ?? 'allow-scripts');   // src'dan oldin — birinçi yuklanişdayoq sandbox'da; atribut yöq — standart
+    Object.assign(f, { src, title: root.dataset.title || root.getAttribute('aria-label') || 'Sahifa' });
+    f.addEventListener('load', () => {
+      sync();
+      // Fokus iframe içida bölsa Esc ota dialog'ga yetmaydi (ayniqsa WebKit) — öz origin hujjatida ushlab yopamiz; içkarida öz dialog/popover oçiq bölsa — avval u
+      try { const w = f.contentWindow, d = w.document; w.addEventListener('keydown', e => { if (e.key === 'Escape' && !e.defaultPrevented && !doc.fullscreenElement && !d.querySelector('dialog[open], :popover-open')) { e.preventDefault(); root.close(); } }); } catch {}
+      emit('load', { frame: f });
+    });
+    screen.replaceChildren(f); sync(); emit('open', { frame: f });
+  };
+  const unmount = () => {
+    if (doc.fullscreenElement === oyna) doc.exitFullscreen?.().catch(() => {});
+    screen.replaceChildren();
+    const o = opener; opener = null;
+    if (o?.isConnected) o.focus();   // Safari'da bosilgan tugma fokus olmasligi mumkin — aniq qaytaramiz
+    emit('close');
+  };
+  const open = (o = {}) => {
+    if (o.src) root.dataset.src = o.src;
+    if (o.url != null && urlEl) urlEl.textContent = o.url;
+    if (o.scheme) scheme = o.scheme;
+    if (o.olcham) olcham(String(o.olcham));
+    if (!root.open) { opener = o.opener || doc.activeElement; root.showModal(); }
+    else { screen.replaceChildren(); mount(); }
+  };
+  new MutationObserver(() => { if (root.open) { const a = doc.activeElement; if (!opener && a && a !== doc.body && !root.contains(a)) opener = a; mount(); } else unmount(); }).observe(root, { attributes: true, attributeFilter: ['open'] });
+  root.addEventListener('click', e => {
+    if (e.target === root) return root.close();   // fon (backdrop)
+    const b = e.target.closest('button'); if (!b || !root.contains(b)) return;
+    if (b.matches('[data-browserdialog-close]')) root.close();
+    else if (b.matches('[data-browserdialog-reload]')) { const f = frame(); if (f) f.src = f.src; }
+    else if (b.matches('[data-browserdialog-full]')) { if (doc.fullscreenElement === oyna) doc.exitFullscreen(); else oyna.requestFullscreen?.().catch(() => {}); }
+    else if (b.dataset.scheme && rejim?.contains(b)) { scheme = b.dataset.scheme; sync(); emit('scheme', { scheme }); }
+    else if (b.dataset.width && olchamEl?.contains(b)) emit('olcham', { olcham: olcham(b.dataset.width) });
+  });
+  if (full) {
+    full.hidden = !doc.fullscreenEnabled || typeof oyna.requestFullscreen !== 'function';
+    oyna.addEventListener('fullscreenchange', () => full.setAttribute('aria-pressed', String(doc.fullscreenElement === oyna)));
+  }
+  root.fxBrowserdialog = { open, close: () => root.close(), reload: () => { const f = frame(); if (f) f.src = f.src; }, get frame() { return frame(); }, get scheme() { return scheme; }, olcham: w => olcham(String(w)) };
+  if (root.open) mount();
 }
 
 // Ommaviy panel xulqi: data-fx-bulkbar="#roʻyxat" — roʻyxatdagi belgilangan checkbox'larni sanaydi, panelni koʻrsatadi/yashiradi;
@@ -2210,6 +2652,35 @@ function chart(root) {
   render();
 }
 
+// «Hammasini belgilash» guruhi: input[data-all] boshliq — bandlar holatini yigʻadi (hammasi / qisman / hech biri).
+// Boshliq bosilsa: hammasi belgilanadi yoki (hammasi belgilangan boʻlsa) hammasi yechiladi. Oʻchiq (disabled) bandlarga tegilmaydi.
+// Ulanish: <div class="fx-checkgroup" role="group" aria-labelledby="…" data-fx-checkall> <label class="fx-check"><input type="checkbox" data-all>…</label>
+//   <div class="fx-checkgroup__items"> <label class="fx-check"><input type="checkbox">…</label> … </div> [<span data-all-count aria-live="polite">]
+function checkall(root) {
+  const all = root.querySelector('input[data-all]');
+  if (!all) return;
+  const items = () => [...root.querySelectorAll('input[type="checkbox"]:not([data-all])')].filter(i => i.closest('[data-fx-checkall]') === root);
+  const cnt = root.querySelector('[data-all-count]');
+  let uid = 0;
+  const ensureIds = () => items().forEach(i => { if (!i.id) i.id = `fx-ca-${Math.random().toString(36).slice(2, 8)}-${uid++}`; });
+  const sync = () => {
+    const its = items(), on = its.filter(i => i.checked).length, usable = its.filter(i => !i.disabled);
+    all.checked = its.length > 0 && on === its.length;
+    all.indeterminate = on > 0 && on < its.length;
+    all.disabled = !usable.length;
+    if (cnt) cnt.textContent = `${on} / ${its.length} tanlandi`;
+  };
+  ensureIds();
+  all.setAttribute('aria-controls', items().map(i => i.id).join(' '));
+  all.addEventListener('change', () => {
+    const want = all.checked;
+    for (const i of items()) if (!i.disabled && i.checked !== want) { i.checked = want; i.dispatchEvent(new Event('change', { bubbles: true })); }
+    sync();
+  });
+  root.addEventListener('change', e => { if (e.target !== all && e.target.matches?.('input[type="checkbox"]')) sync(); });
+  sync();
+}
+
 // Boshlash roʻyxati xulqi: qadam belgisi (button role="checkbox") bosilsa qadam bajarildi/bajarilmadi boʻladi; birinchi bajarilmagan
 // qadam "current" (kengayadi), jarayon chizigʻi va «N / M» yangilanadi; hammasi tugasa data-complete (tabrik matni koʻrinadi).
 // [data-checklist="dismiss"] — roʻyxatni yashiradi (localStorage'da eslab qoladi, data-fx-checklist-key bilan). Qadamdagi amal tugmasi
@@ -2271,6 +2742,36 @@ function checkpoint(root) {
     root.dataset.state = 'restored'; btn.textContent = 'Qaytarişni bekor qiliş'; btn.setAttribute('aria-pressed', 'true');
     live.textContent = `Şu nuqtaga qaytildi: keyingi ${list.length} ta yozuv bekor qilindi`;
   });
+}
+
+// Jonli soat (20.10, Fox MB «Hozir» paneli ⑤): <time class="fx-now__value" data-fx-clock data-tz="Europe/Paris" [data-format="hm"]>22:39:59</time>
+// Matn — JS'siz zaxira (server vaqti); JS har soniyada yangilaydi. Vaqt mintaqasi — IANA nomi (Intl), notoʻgʻri boʻlsa — brauzer vaqti.
+// Bitta umumiy taymer, sahifa yashirin boʻlsa yangilamaydi; elementlar DOM'dan chiqsa — roʻyxatdan oʻchadi. Ekran oʻquvchiga har soniya aytilmaydi.
+const FXC_SET = new Set();
+let fxcTimer = 0;
+// Soniyalar alohida <span class="fx-clock__s">:47</span> (Ustoz 29.10: «soniyalar asabga tegmasin» — rang --fx-clock-seconds); DOM bir marta quriladi, keyin faqat matn
+function fxcYoz(el, now) {
+  if (!el.fxcSek) { el.textContent = el.fxcFmt.format(now); return; }
+  const p = el.fxcFmt.formatToParts(now), i = p.findIndex(x => x.type === 'second');
+  if (i < 1) { el.textContent = el.fxcFmt.format(now); return; }
+  const asos = p.slice(0, i - 1).map(x => x.value).join(''), sek = p.slice(i - 1).map(x => x.value).join('');
+  if (!el.fxcA?.isConnected) { el.textContent = ''; el.fxcA = document.createTextNode(''); el.fxcS = Object.assign(document.createElement('span'), { className: 'fx-clock__s' }); el.append(el.fxcA, el.fxcS); }
+  if (el.fxcA.data !== asos) el.fxcA.data = asos;
+  el.fxcS.textContent = sek;
+}
+function fxcTick() {
+  const now = new Date();
+  for (const el of FXC_SET) { if (!el.isConnected) { FXC_SET.delete(el); continue; } fxcYoz(el, now); }
+  if (!FXC_SET.size) { clearInterval(fxcTimer); fxcTimer = 0; }
+}
+function clock(el) {
+  const opts = { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' };
+  if (el.dataset.format !== 'hm') opts.second = '2-digit';
+  el.fxcSek = !!opts.second;
+  if (el.dataset.tz) opts.timeZone = el.dataset.tz;
+  try { el.fxcFmt = new Intl.DateTimeFormat('uz', opts); } catch { delete opts.timeZone; el.fxcFmt = new Intl.DateTimeFormat('uz', opts); }
+  FXC_SET.add(el); fxcTick();
+  if (!fxcTimer) fxcTimer = setInterval(() => { if (!document.hidden) fxcTick(); }, 1000); // swap-ok: bitta umumiy taymer, uzilgan soat setdan oçadi
 }
 
 // Rang tanlagich: maydon (role="slider": ← → toʻyinganlik, ↑ ↓ yorqinlik, Shift — 10 qadam, Home/End), ton chizigʻi (input range), HEX va RGB maydonlari,
@@ -2733,6 +3234,25 @@ function command(root) {
   root.addEventListener('pointerdown', e => {
     if (e.target !== root) return; const r = root.getBoundingClientRect();
     if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) root.close();
+  });
+}
+
+// Invoker polyfill (Oqil, Qaror 22.10 #11): <button commandfor="id" command="show-modal|close|request-close|toggle-popover|show-popover|hide-popover" data-fx-commandfor>
+// Brauzer commandfor'ni bilsa — hech narsa qilmaydi (native ishlaydi). Bilmasa — bosilganda nishonga oʻsha amalni qiladi.
+// Inline onclick oʻrniga: id HTML'da faqat atribut qiymati (esc bilan), JS matniga kirmaydi — qochirish xatosi boʻlmaydi.
+function commandfor(root) {
+  if ('commandForElement' in HTMLButtonElement.prototype) return;
+  root.addEventListener('click', () => {
+    const t = root.ownerDocument.getElementById(root.getAttribute('commandfor') || ''); if (!t) return;
+    const c = (root.getAttribute('command') || '').toLowerCase();
+    try {
+      if (c === 'show-modal') { if (!t.open) t.showModal?.(); }
+      else if (c === 'close') t.close?.(root.value || undefined);
+      else if (c === 'request-close') (t.requestClose || t.close)?.call(t, root.value || undefined);
+      else if (c === 'toggle-popover') t.togglePopover?.();
+      else if (c === 'show-popover') t.showPopover?.();
+      else if (c === 'hide-popover') t.hidePopover?.();
+    } catch { /* holat allaqachon shunday (ochiq/yopiq) */ }
   });
 }
 
@@ -4595,6 +5115,33 @@ function emojipicker(root) {
   if (panel.clientWidth || typeof ResizeObserver !== 'function') boshla();
 }
 
+// Xatolar xulosasi: ko'rinadigan bo'lganda (hidden olinsa yoki sahifa shu holda kelsa) fokus blokka ketadi;
+// havola bosilsa tegishli maydonga fokus (label emas, input'ning o'ziga) va u ko'rinishga keltiriladi.
+// Dasturiy to'ldirish: el.fxErrors([{ id: 'email', text: 'Email yozing' }, …]) — ro'yxat qayta quriladi va ko'rsatiladi.
+// Ulanish: <div class="fx-errors" data-fx-errsummary role="alert" tabindex="-1" hidden> <h2 class="fx-errors__title"> <ul class="fx-errors__list"> <li><a href="#id">
+function errsummary(root) {
+  if (!root.hasAttribute('tabindex')) root.tabIndex = -1;
+  const list = root.querySelector('.fx-errors__list');
+  const show = () => { root.hidden = false; root.focus({ preventScroll: false }); };
+  const target = id => { const el = document.getElementById(id); if (!el) return null; return el.matches('input,select,textarea,button,[tabindex]') ? el : el.querySelector('input,select,textarea,button') || el; };
+  root.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    const el = target(decodeURIComponent(a.getAttribute('href').slice(1)));
+    if (!el) return;
+    e.preventDefault();
+    el.focus({ preventScroll: true });
+    el.scrollIntoView({ block: 'center' });
+  });
+  new MutationObserver(() => { if (!root.hidden) root.focus(); }).observe(root, { attributes: true, attributeFilter: ['hidden'] });
+  root.fxErrors = items => {
+    if (!list) return;
+    list.replaceChildren(...items.map(it => { const li = document.createElement('li'), a = document.createElement('a'); a.href = `#${it.id}`; a.textContent = it.text; li.append(a); return li; }));
+    items.length ? show() : (root.hidden = true);
+  };
+  if (!root.hidden) queueMicrotask(() => root.focus());
+}
+
 // FAB va speed dial (4.150): <div class="fx-fab" data-fx-fab> <ul class="fx-fab__actions" role="menu" id hidden> li > button.fx-fab__action[role=menuitem] …
 // <button class="fx-fab__btn" aria-haspopup="menu" aria-controls aria-expanded="false"> (APG «Menu Button»). Bosish / Enter / Boʻsh joy / ↑ — ochadi va
 // birinchi (eng pastdagi) amalga fokus; ↑ ↓ Home End — amallar, Esc yoki tashqariga bosish — yopadi (fokus asosiy tugmaga), amal tanlansa yopiladi.
@@ -4778,6 +5325,83 @@ function facets(root) {
     (root.querySelector('.fx-facets__legend') || root).focus();
   });
   sync();
+}
+
+// Maydon xulqi: parolni koʻrsatish/yashirish, Caps Lock ogohlantirishi, parol kuchliligi, tozalash tugmasi, belgilar hisoblagichi,
+// textarea avto-oʻsishi (field-sizing yoʻq brauzerda). Barchasi markazdagi atributlar bilan yoqiladi:
+//   [data-reveal] tugma · [data-caps] izoh · [data-strength] .fx-strength · [data-clear] tugma · [data-count] hisoblagich.
+// Ulanish: <div class="fx-field" data-fx-field> (yoki bevosita <textarea data-autosize data-fx-field>).
+function field(root) {
+  const q = s => root.querySelector(s);
+  const ctl = root.matches('input,textarea') ? root : q('.fx-input-group__control, .fx-input, .fx-textarea');
+  if (!ctl) return;
+  const live = (el, msg) => { if (el && el.textContent !== msg) el.textContent = msg; };
+
+  // Parolni koʻrsatish: tugma aria-pressed, input turi password <-> text; fokus va kursor joyida qoladi
+  const reveal = q('[data-reveal]');
+  reveal?.addEventListener('click', () => {
+    const show = ctl.type === 'password', a = ctl.selectionStart, b = ctl.selectionEnd;
+    ctl.type = show ? 'text' : 'password';
+    reveal.setAttribute('aria-pressed', String(show));
+    ctl.focus(); try { ctl.setSelectionRange(a, b); } catch (_) { /* ba'zi turlarda yo'q */ }
+  });
+  // Maydondan chiqqanda parol yana yashirinmaydi (foydalanuvchi tanlovi) — lekin yuborishda yashiriladi
+  ctl.form?.addEventListener('submit', () => { if (reveal && ctl.type === 'text') { ctl.type = 'password'; reveal.setAttribute('aria-pressed', 'false'); } });
+
+  // Caps Lock: klavishdan holat olinadi
+  const caps = q('[data-caps]');
+  if (caps) {
+    caps.hidden = true;
+    const chk = e => { caps.hidden = !(e.getModifierState && e.getModifierState('CapsLock')); };
+    ctl.addEventListener('keydown', chk); ctl.addEventListener('keyup', chk);
+    ctl.addEventListener('blur', () => { caps.hidden = true; });
+  }
+
+  // Kuchlilik: uzunlik + belgi xillari; sr-only holat faqat daraja oʻzgarganda yangilanadi
+  const str = q('[data-strength]');
+  if (str) {
+    const names = ['', 'Zaif', 'Örtaça', 'Yaxşi', 'Kuçli'], lab = str.querySelector('.fx-strength__label');
+    const score = v => { if (!v) return 0; let n = [/[a-zʻ]/, /[A-Z]/, /\d/, /[^\w\s]/].filter(r => r.test(v)).length + (v.length >= 12 ? 1 : 0);
+      return v.length < 8 ? 1 : Math.min(4, Math.max(1, n - (v.length < 10 ? 1 : 0))); };
+    const upd = () => { const l = score(ctl.value); if (str.dataset.level !== String(l)) { str.dataset.level = l; live(lab, names[l]); } };
+    str.setAttribute('role', 'status');
+    ctl.addEventListener('input', upd); upd();
+  }
+
+  // Tozalash: qiymat boʻlsa koʻrinadi; Esc ham tozalaydi (qiymat boʻlsa)
+  const clr = q('[data-clear]');
+  if (clr) {
+    const sync = () => { clr.hidden = !ctl.value || ctl.readOnly || ctl.disabled; };
+    const wipe = () => { ctl.value = ''; ctl.dispatchEvent(new Event('input', { bubbles: true })); ctl.focus(); };
+    clr.addEventListener('click', wipe);
+    ctl.addEventListener('input', sync);
+    ctl.addEventListener('keydown', e => { if (e.key === 'Escape' && ctl.value) { e.preventDefault(); wipe(); } });
+    ctl.form?.addEventListener('reset', () => setTimeout(sync));
+    sync();
+  }
+
+  // Hisoblagich: «42/280». Koʻrinadigan matn aria-hidden; ekran oʻquvchiga faqat 90% va limitdan oshganda xabar beriladi
+  const cnt = q('[data-count]');
+  if (cnt) {
+    const max = +(ctl.maxLength > 0 ? ctl.maxLength : (cnt.dataset.max || 0));
+    const say = root.querySelector('[data-count-live]') || (() => { const s = document.createElement('span'); s.className = 'fx-sr-only'; s.setAttribute('role', 'status'); s.dataset.countLive = ''; cnt.after(s); return s; })();
+    cnt.setAttribute('aria-hidden', 'true');
+    let last = '';
+    const upd = () => {
+      const n = [...ctl.value].length;
+      cnt.textContent = max ? `${n}/${max}` : String(n);
+      const st = !max ? '' : n > max ? 'over' : n >= max * 0.9 ? 'near' : '';
+      st ? cnt.dataset.state = st : cnt.removeAttribute('data-state');
+      if (st !== last) { last = st; live(say, st === 'over' ? `Limitdan ${n - max} belgi oşdi` : st === 'near' ? `${max - n} belgi qoldi` : ''); }
+    };
+    ctl.addEventListener('input', upd); ctl.form?.addEventListener('reset', () => setTimeout(upd)); upd();
+  }
+
+  // Avto-oʻsish (zaxira): CSS field-sizing bor boʻlsa kerak emas
+  if (ctl.matches('textarea[data-autosize]') && !(globalThis.CSS && CSS.supports('field-sizing', 'content'))) {
+    const fit = () => { ctl.style.blockSize = 'auto'; ctl.style.blockSize = `${ctl.scrollHeight + ctl.offsetHeight - ctl.clientHeight}px`; };
+    ctl.addEventListener('input', fit); fit();
+  }
 }
 
 // Filtr qatori xulqi (data-fx-filterbar): faol filtr tegidagi × (.fx-chip__remove) tegni olib tashlaydi, [data-clear-all] hammasini tozalaydi;
@@ -4967,6 +5591,17 @@ function floatwin(root) {
   bar?.addEventListener('dblclick', e => { if (colBtn && !e.target.closest('button')) setCollapsed(!root.hasAttribute('data-collapsed')); });
   fxUlanLib.tingla(root, window, 'resize', () => { if (!root.hidden) apply(x, y); });
   root.fxFloatwin = { open: () => open(null), close, moveTo: (nx, ny) => apply(nx, ny), collapse: on => setCollapsed(on ?? !root.hasAttribute('data-collapsed')) };
+}
+
+// Sayt pastki qismi (fx-site-footer, data-fx-footer): ustun guruhlari (<details class="fx-site-footer__group">) kengda doim ochiq va yopilmaydi,
+// telefonda (< 640 px) yigʻiladigan qator — boshida yopiq (Ustoz 20.10, Hostinger kabi). Ekran oʻlchami oʻzgarsa holat moslashadi.
+function footer(root) {
+  const mq = matchMedia('(max-width: 599.98px)');
+  const groups = () => root.querySelectorAll('.fx-site-footer__group');
+  const sync = () => { for (const g of groups()) g.open = !mq.matches; };
+  root.addEventListener('click', e => { if (!mq.matches && e.target.closest('.fx-site-footer__group > summary')) e.preventDefault(); });
+  mq.addEventListener('change', sync);
+  sync();
 }
 
 // Formatlash yordamchisi (4-toʻlqin 4.23): son, pul (soʻm), foiz, bayt, birlik, ixcham son, sana va nisbiy vaqt — bitta funksiya, oʻzbekcha.
@@ -5360,6 +5995,83 @@ function hovercard(trigger) {
   fxUlanLib.tingla(trigger, window, 'scroll', () => { if (card.matches(':popover-open')) place(); }, { passive: true, capture: true });
 }
 
+// Ikon harakati — CSS yetmaydigan uç holat uçun (WU #1386). Ulaniş: <svg class="fx-icon" data-motion="bell" data-fx-iconmotion>.
+// Hover va focus-visible — CSS'da (icon.css). Xulq qöşadi: 1) tap — sensorli ekranda (hover yöq) ota boşqaruvni bosganda;
+// 2) holat almaşişi — ota boşqaruvda data-state / aria-pressed / aria-checked / aria-selected / aria-current / aria-expanded
+//    yangi qiymat olganda (bekor qilinişi — "false", olib taşlaş — harakatsiz); 3) bildirişnoma — ota içidagi matn (masalan .fx-count) özgarsa.
+// data-motion-on="tap state text" — qaysilari (standart: hammasi). Bir vaqtda bitta: yangi harakat boşlansa oldingisi töxtaydi.
+// draw uçun eng uzun çiziq uzunligi ölçanadi (--fx-icon-draw-len), path'da pathLength="1" bölsa — 1. Harakat kamaytirilsa — CSS statik qiladi.
+// @lib-boshi ulan
+var fxUlanLib = fxUlanLib || (() => {
+// Sahifa almaşuviga xavfsiz ulaniş (Qarorlar 05.11 #14 — «Uzum texnologiyasi»: Astro ClientRouter, sahifa qayta yuklanmaydi).
+// Muammo: ClientRouter <body>ni almaştiradi, document va window esa öşa qoladi. Xulq öz elementi uçun document/window'ga
+// qöygan tinglovçi, setInterval va MutationObserver eski (uzilgan) element bilan işlayveradi — xotira oqadi, eski dialog
+// yangi sahifadagi tugmaga javob beradi, animatsiya köz körmas kanvasda CPU yeydi.
+// Yeçim: ega element (root) uzilsa (isConnected === false), tinglovçi / taymer / kuzatuvçi birinçi imkoniyatda özini öçiradi.
+// transition:persist bilan köçirilgan element ulangan qoladi — uning tinglovçilari işlayveradi.
+// Ulaniş: xulq faylida «// @lib ulan», keyin fxUlanLib.tingla(root, document, 'click', fn) va h.k.
+
+/** root ulangan ekan — target'dagi hodisani tinglaydi; root uzilgaç birinçi hodisada özini oladi. Qaytaradi: oliş funksiyasi. */
+function tingla(root, target, type, fn, opts) {
+  const w = e => { if (!root.isConnected) { target.removeEventListener(type, w, opts); return; } fn(e); };
+  target.addEventListener(type, w, opts);
+  return () => target.removeEventListener(type, w, opts);
+}
+
+/** setInterval — root uzilgaç keyingi qadamda töxtaydi. Qaytaradi: interval id (clearInterval bilan ham töxtatsa böladi). */
+function takror(root, fn, ms) {
+  const id = setInterval(() => { if (!root.isConnected) { clearInterval(id); return; } fn(); }, ms);
+  return id;
+}
+
+/** MutationObserver — root uzilgaç uzib qöyiladi. */
+function kuzat(root, target, cb, opts) {
+  const mo = new MutationObserver((l, o) => { if (!root.isConnected) { o.disconnect(); return; } cb(l, o); });
+  mo.observe(target, opts);
+  return mo;
+}
+
+/** requestAnimationFrame — root uzilgan bölsa kadr çizilmaydi (sikl özi töxtaydi). */
+function kadr(root, fn) {
+  return requestAnimationFrame(t => { if (root.isConnected) fn(t); });
+}
+
+return { tingla, takror, kuzat, kadr };
+})();
+// @lib-oxiri ulan
+let fxIconMotionJoriy = null;
+function iconmotion(root) {
+  const ota = root.closest('a[href], button, [role="button"], [role="tab"], [role="menuitem"], [role="link"], summary, label') || root.parentElement;
+  const on = (root.dataset.motionOn || 'tap state text').split(/\s+/);
+  const oyna = () => { if (root.hasAttribute('data-motion-play')) root.removeAttribute('data-motion-play'); };
+  const play = () => {
+    if (fxIconMotionJoriy && fxIconMotionJoriy !== root) fxIconMotionJoriy.removeAttribute('data-motion-play');
+    root.removeAttribute('data-motion-play'); void root.getBoundingClientRect(); root.setAttribute('data-motion-play', '');
+    fxIconMotionJoriy = root;
+  };
+  root.addEventListener('animationend', oyna); root.addEventListener('animationcancel', oyna);
+  if (root.dataset.motion === 'draw' && !root.style.getPropertyValue('--fx-icon-draw-len')) {
+    const id = (root.querySelector('use')?.getAttribute('href') || '').replace(/^#/, '');
+    const manba = (id && document.getElementById(id)) || root;
+    const yollar = [...manba.querySelectorAll('path, line, polyline, polygon, circle, ellipse, rect')];
+    if (yollar.length && yollar.every(p => p.getAttribute('pathLength') === '1')) root.style.setProperty('--fx-icon-draw-len', '1');
+    else { const L = Math.max(0, ...yollar.map(p => { try { return p.getTotalLength(); } catch { return 0; } })); if (L) root.style.setProperty('--fx-icon-draw-len', String(Math.ceil(L) + 1)); }
+  }
+  if (!ota) return;
+  if (on.includes('tap')) ota.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' && !ota.matches(':disabled, [aria-disabled="true"]')) play(); });
+  const ATTR = ['data-state', 'aria-pressed', 'aria-checked', 'aria-selected', 'aria-current', 'aria-expanded'];
+  if (on.includes('state') || on.includes('text')) fxUlanLib.kuzat(root, ota, list => {
+    for (const m of list) {
+      if (m.type === 'attributes' && on.includes('state') && m.target === ota) { const v = ota.getAttribute(m.attributeName); if (v !== null && v !== 'false' && v !== m.oldValue) return play(); }
+      if (!on.includes('text') || root.contains(m.target)) continue;
+      if (m.type === 'characterData') return play();
+      // childList: ota içidagi element yoki otaga bevosita yozilgan matn tuguni almaşdi (ikonning özi emas)
+      if (m.type === 'childList' && [...m.addedNodes, ...m.removedNodes].some(x => x !== root && !(x.contains && x.contains(root)) && (x.nodeType === 3 || m.target !== ota))) return play();
+    }
+  }, { ...(on.includes('state') ? { attributes: true, attributeFilter: ATTR, attributeOldValue: true } : {}),   // attributeFilter attributes:false bilan — TypeError
+    ...(on.includes('text') ? { subtree: true, childList: true, characterData: true } : {}) });
+}
+
 // Rasm xulqi: yuklanish holatini ildizga yozadi — data-state="loading|loaded|error" (blur xira joy va zaxira holat shunga tayanadi).
 // Ulanish: <figure class="fx-image" data-fx-image> ichida <img>. Rasm keyin qoʻshilsa ham (lazy) load/error eshitiladi.
 function image(root) {
@@ -5417,6 +6129,26 @@ function inbox(root) {
   });
   new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-filter'] });
   sync();
+}
+
+// Joyida tahrir: ko'rinish tugmasi bosilsa/Enter — maydon; Enter yoki fokus ketishi saqlaydi, Esc bekor qiladi.
+// Ulanish: <span class="fx-inline-edit" data-fx-inlineedit> <button type="button" class="fx-inline-edit__view">Matn</button> <input class="fx-input fx-inline-edit__input" hidden>.
+function inlineedit(root) {
+  const view = root.querySelector('.fx-inline-edit__view'), input = root.querySelector('.fx-inline-edit__input'); if (!view || !input) return;
+  const empty = root.dataset.placeholder || 'Qöşiş';
+  const paint = () => { const t = input.value.trim(); view.textContent = t || empty; view.toggleAttribute('data-empty', !t); };
+  if (!input.value) input.value = view.hasAttribute('data-empty') ? '' : view.textContent.trim(); paint();
+  let before = '', done = false;
+  const open = () => { before = input.value; done = false; view.hidden = true; input.hidden = false; input.focus(); input.select(); };
+  const close = (save, refocus) => {
+    if (done) return; done = true;
+    if (!save) input.value = before; else if (input.required && !input.value.trim()) input.value = before;
+    paint(); input.hidden = true; view.hidden = false; if (refocus) view.focus();
+    if (save && input.value !== before) { root.setAttribute('data-saved', ''); setTimeout(() => root.removeAttribute('data-saved'), 900); root.dispatchEvent(new CustomEvent('fx-inline-edit-save', { bubbles: true, detail: { value: input.value } })); }
+  };
+  view.addEventListener('click', open);
+  input.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); close(true, true); } else if (e.key === "Escape") { e.preventDefault(); close(false, true); } });
+  input.addEventListener('blur', () => close(true));
 }
 
 // «Ilovani örnating» kartasi (Olim — Manbaa, FoxOS; Ustoz 30.10: «Android va iOS uçun yuklab oliş qayerda?»).
@@ -8019,6 +8751,24 @@ function rail(root) {
   apply();
 }
 
+// Rels pinlari (data-fx-railpins, .fx-rail__pins; Ustoz 21.10): sudrab tartiblash (HTML drag & drop) va Alt + ↑/↓;
+// har oʻzgarishda «fx-railpins-order» hodisasi (detail.hrefs — yangi tartib) — ilova saqlaydi (FoxOS: serverda, har a'zoniki).
+function railpins(root) {
+  const items = () => [...root.querySelectorAll(':scope > .fx-rail__item')];
+  const emit = () => root.dispatchEvent(new CustomEvent('fx-railpins-order', { bubbles: true, detail: { hrefs: items().map(a => a.getAttribute('href')) } }));
+  for (const a of items()) { a.draggable = true; if (!a.title) a.title = a.querySelector('.fx-rail__label')?.textContent.trim() || ''; }
+  let drag = null;
+  root.addEventListener('dragstart', e => { drag = e.target.closest('.fx-rail__item'); if (!drag) return; drag.setAttribute('data-dragging', ''); e.dataTransfer.effectAllowed = 'move'; });
+  root.addEventListener('dragover', e => { if (!drag) return; e.preventDefault(); const t = e.target.closest('.fx-rail__item'); for (const x of items()) x.toggleAttribute('data-drop-before', x === t && t !== drag); });
+  root.addEventListener('drop', e => { if (!drag) return; e.preventDefault(); const t = e.target.closest('.fx-rail__item'); if (t && t !== drag) root.insertBefore(drag, t); else if (!t) root.append(drag); emit(); });
+  root.addEventListener('dragend', () => { drag?.removeAttribute('data-dragging'); for (const x of items()) x.removeAttribute('data-drop-before'); drag = null; });
+  root.addEventListener('keydown', e => {
+    const a = e.target.closest('.fx-rail__item'); if (!a || !e.altKey || (e.key !== 'ArrowUp' && e.key !== 'ArrowDown')) return;
+    e.preventDefault(); const sib = e.key === 'ArrowUp' ? a.previousElementSibling : a.nextElementSibling?.nextElementSibling;
+    if (e.key === 'ArrowUp' && !sib) return; root.insertBefore(a, sib || null); a.focus(); emit();
+  });
+}
+
 // Reyting: role="slider" (o'zgaruvchan) yoki role="img" (data-readonly). Bosish (yarim qadam — data-step="0.5": yulduzning chap yarmi),
 // ← → ↑ ↓ qadam, Home 0, End maksimum. Ulanish: <div class="fx-rating" data-fx-rating data-max="5" data-value="3.5" aria-label="Baho"><span class="fx-rating__stars"></span><span class="fx-rating__fill"></span></div>.
 // Forma: <fieldset class="fx-rating-field"><legend>…</legend><div class="fx-rating-field__radios">radio 0–5</div><div class="fx-rating" data-fx-rating data-clearable></div></fieldset>.
@@ -8556,10 +9306,12 @@ function search(root) {
   const input = root.querySelector('.fx-search__input'); if (!input) return;
   const panel = document.getElementById(input.getAttribute('aria-controls') || '') || (root.nextElementSibling?.matches('.fx-search__panel') ? root.nextElementSibling : null);
   const back = root.querySelector('.fx-search__back');
-  if (panel) { input.setAttribute('aria-expanded', 'false'); if (!panel.id) panel.id = 'fxs' + Math.random().toString(36).slice(2, 7); input.setAttribute('aria-controls', panel.id); }
+  // WU #1402: maydon — oddiy searchbox (type=search). Panel na listbox (↑↓, activedescendant yöq), na dialog (fokus maydonda qoladi) —
+  // şuning uçun combobox/dialog rollari ham, searchbox'da ruxsatsiz aria-expanded ham qöyilmaydi; panel bilan bog'— aria-controls (global atribut).
+  if (panel) { if (!panel.id) panel.id = 'fxs' + Math.random().toString(36).slice(2, 7); input.setAttribute('aria-controls', panel.id); }
   const isOpen = () => root.hasAttribute('data-open');
-  const open = () => { if (isOpen()) return; root.setAttribute('data-open', ''); if (panel) { panel.hidden = false; input.setAttribute('aria-expanded', 'true'); } root.dispatchEvent(new CustomEvent('fx-search-open', { bubbles: true })); };
-  const close = () => { if (!isOpen()) return; root.removeAttribute('data-open'); if (panel) { panel.hidden = true; input.setAttribute('aria-expanded', 'false'); } root.dispatchEvent(new CustomEvent('fx-search-close', { bubbles: true })); };
+  const open = () => { if (isOpen()) return; root.setAttribute('data-open', ''); if (panel) panel.hidden = false; root.dispatchEvent(new CustomEvent('fx-search-open', { bubbles: true })); };
+  const close = () => { if (!isOpen()) return; root.removeAttribute('data-open'); if (panel) panel.hidden = true; root.dispatchEvent(new CustomEvent('fx-search-close', { bubbles: true })); };
   input.addEventListener('focus', open);
   input.addEventListener('keydown', e => { if (e.key === 'Escape') { if (input.value) { input.value = ''; input.dispatchEvent(new Event('input', { bubbles: true })); } else { close(); input.blur(); } e.preventDefault(); } });
   back?.addEventListener('click', () => { input.value = ''; close(); input.blur(); });
@@ -8570,6 +9322,46 @@ function search(root) {
   panel?.addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); input.focus(); } });
   fxUlanLib.tingla(root, document, 'pointerdown', e => { if (isOpen() && !inside(e.target)) close(); });
   if (panel && document.activeElement !== input) panel.hidden = true;
+}
+
+// Qidiruv misollari (fx-search__hints, data-fx-searchhint; Fox MB 21.10): ichidagi [data-value] tugma bosilsa — qidiruv maydoni shu matn bilan
+// toʻladi, input hodisasi chiqadi, fokus maydonga oʻtadi; data-submit boʻlsa — forma darhol yuboriladi. Maydon: data-for="<id>" yoki
+// oldingi qoʻshni .fx-search ichidagi .fx-search__input.
+function searchhint(root) {
+  const field = () => (root.dataset.for && document.getElementById(root.dataset.for)) || root.previousElementSibling?.querySelector?.('.fx-search__input');
+  root.addEventListener('click', e => {
+    const b = e.target.closest('[data-value]'); const inp = b && field(); if (!inp) return;
+    inp.value = b.dataset.value; inp.dispatchEvent(new Event('input', { bubbles: true })); inp.focus();
+    if (root.hasAttribute('data-submit')) inp.form?.requestSubmit();
+  });
+}
+
+// Segment — ikki bandli guruh switch kabi (Ustoz 30.11: «sviç'ga öxşab işlaşi kerak edi, ya'ni klik bosganda qayerga bosişidan
+// qat'iy nazar 2 tasi örtasida yurişi kerak»): data-fx-segment bilan, faqat 2 ta band va data-multi'siz. Tanlangan bandni yoki
+// guruhning böş joyini bosiş — ikkinçi bandni bosiş bilan teng (öşa bandning öz click işlovçisi işlaydi). 3+ bandda — oddiy segment.
+// Ulaniş: <div class="fx-segment" role="group" data-fx-segment>…2 ta .fx-segment__item…</div>
+function segment(root) {
+  const items = () => [...root.querySelectorAll(':scope > .fx-segment__item')].filter(b => !b.disabled && !b.hasAttribute('aria-disabled'));
+  if (root.hasAttribute('data-multi') || items().length !== 2) return;
+  root.dataset.switch = '';
+  const tanlangan = x => x.getAttribute('aria-pressed') === 'true' || x.getAttribute('aria-selected') === 'true' || x.querySelector('input:checked');
+  // Forma varianti (radio): brauzer checked'ni click hodisasidan OLDIN özgartiradi — qaysi band tanlangan edi, change'dan eslab qolamiz (01.12)
+  let joriy = items().find(tanlangan);
+  root.addEventListener('change', () => { joriy = items().find(tanlangan); });
+  root.addEventListener('click', e => {
+    const l = items(); if (l.length !== 2) return;
+    const b = e.target.closest('.fx-segment__item');
+    if (e.target.matches?.('input')) {               // radio bosildi: yangi band — brauzerniki; tanlangan edi — click tugagaç ikkinçisini tanlaymiz
+      const boshqa = b === joriy && l.find(x => x !== b);
+      if (boshqa) queueMicrotask(() => boshqa.querySelector('input')?.click());
+      return;
+    }
+    if (b && !tanlangan(b)) return;                    // tanlanmagan band — öz işlovçisi bilan, aralaşmaymiz
+    const boshqa = l.find(x => x !== b && !tanlangan(x)) || l.find(x => x !== b); if (!boshqa) return;
+    e.preventDefault(); e.stopPropagation();
+    (boshqa.querySelector('input') || boshqa).click();
+    boshqa.focus?.({ preventScroll: true });
+  }, true);
 }
 
 // Sessiya tugashi ogohlantirishi (4.197, GOV.UK «Timeout warning»): <dialog class="fx-dialog fx-sessionwarn" data-fx-sessionwarn
@@ -8746,6 +9538,12 @@ function sheet(root) {
 // Karkas xulqi: [data-fx-shell-toggle] tugmasi yoki Ctrl/⌘+B — kengda menyu yigʻiladi/yoyiladi (tanlov localStorage'da,
 // <html data-fx-nav-collapsed> — boʻyashdan oldin tiklash uchun), torda (< 840 px) yon menyu varaq boʻlib ochiladi (popover).
 // Oʻng panel: .fx-shell__aside + [data-fx-shell-aside-toggle].
+// Sudrab kenglik (0.219.0, opt-in data-resize — rels variantida yoʻq): menyu oʻng chetidagi tutqich (.fx-shell__resize, boʻlmasa xulq qoʻyadi)
+// tortilsa eni barmoqqa 1:1 ergashadi; snap chegarasidan (160) tor qoʻyib yuborilsa — ikonka qatori (data-collapsed), aks holda min…max.
+// Yorliqlar: data-resize (Cascade) — chegaradan pastda tepadan pastga ketma-ket soʻnadi; data-resize="scrub" — shaffofligi enga bogʻliq.
+// Yigʻish tugmasi va Ctrl/⌘+B ham shu harakatni oʻynaydi. Tutqich — WAI-ARIA «Window Splitter»: ← → qadam (Shift — katta), Home — yigʻ,
+// End — eng keng, Enter — yigʻ/och, ikki marta bosish — standart en. En va yigʻilish faqat aniq data-store="kalit" bilan saqlanadi (yoʻq yoki "none" — saqlanmaydi; Esc — sudrashni bekor);
+// [data-fx-shell-reset] — standart enga qaytaradi. Harakat kamaytirilsa — darhol holat.
 // Ulanish: <div class="fx-shell" data-fx-shell> … <aside class="fx-shell__side" popover="auto" id="…"> <nav class="fx-nav">.
 // @lib-boshi ulan
 var fxUlanLib = fxUlanLib || (() => {
@@ -8786,10 +9584,15 @@ return { tingla, takror, kuzat, kadr };
 })();
 // @lib-oxiri ulan
 function shell(root) {
-  const side = root.querySelector('.fx-shell__side'), nav = side?.querySelector('.fx-nav'), KEY = 'fx-nav-collapsed';
+  const side = root.querySelector('.fx-shell__side'), nav = side?.querySelector('.fx-nav');
   const narrow = () => matchMedia('(max-width: 839.98px)').matches;
-  const store = { get: () => { try { return localStorage.getItem(KEY) === '1'; } catch { return false; } }, set: v => { try { localStorage.setItem(KEY, v ? '1' : '0'); } catch {} } };
+  // data-resize: holat faqat aniq data-store kalitida (en — kalit, yigʻilish — kalit-yigilgan); atributsiz yoki "none" — hech narsa saqlanmaydi
+  const resizable = root.hasAttribute('data-resize') && root.dataset.variant !== 'rail' && !!side && !!nav;
+  const rkey = resizable && root.dataset.store && root.dataset.store !== 'none' ? root.dataset.store : '';
+  const KEY = resizable ? rkey && rkey + '-yigilgan' : 'fx-nav-collapsed';
+  const store = { get: () => { try { return !!KEY && localStorage.getItem(KEY) === '1'; } catch { return false; } }, set: v => { try { KEY && localStorage.setItem(KEY, v ? '1' : '0'); } catch {} } };
   const apply = on => {
+    if (!root.isConnected) return; // uzilgan qobiq (sahifa almashgan) jonli hujjatga yozmaydi
     // rels variantida panel butunlay yashiriladi (S3), nav o'zi yig'ilmaydi
     if (root.dataset.variant !== 'rail') nav?.toggleAttribute('data-collapsed', on);
     root.toggleAttribute('data-collapsed', on);
@@ -8797,7 +9600,8 @@ function shell(root) {
     for (const b of root.querySelectorAll('[data-fx-shell-toggle]')) b.setAttribute('aria-expanded', String(!on));
     for (const a of nav?.querySelectorAll('.fx-nav__item') || []) { const l = a.querySelector('.fx-nav__label')?.textContent.trim(); if (l) { if (on) { a.setAttribute('aria-label', l); a.title = l; } else { a.removeAttribute('aria-label'); a.removeAttribute('title'); } } }
   };
-  const toggle = () => { if (narrow()) side?.togglePopover?.(); else { const on = !root.hasAttribute('data-collapsed'); apply(on); store.set(on); } };
+  const rz = resizable ? resizer(root, side, nav, apply, store, narrow, rkey) : null;
+  const toggle = () => { if (narrow()) side?.togglePopover?.(); else if (rz) rz.toggle(); else { const on = !root.hasAttribute('data-collapsed'); apply(on); store.set(on); } };
   root.addEventListener('click', e => { if (e.target.closest('[data-fx-shell-toggle]')) toggle(); });
   fxUlanLib.tingla(root, window, 'keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'b' && !e.target.closest('input, textarea, [contenteditable]')) { e.preventDefault(); toggle(); } });
   // Oʻng panel (2.139): [data-fx-shell-aside-toggle] — .fx-shell__aside[hidden] almashadi, Esc torda yopadi
@@ -8809,6 +9613,99 @@ function shell(root) {
     asideSync();
   }
   apply(!narrow() && store.get());
+  rz?.init();
+}
+
+function resizer(root, side, nav, apply, store, narrow, key) {
+  const px = n => parseFloat(getComputedStyle(root).getPropertyValue(n)) || 0;
+  const COLL = px('--fx-nav-width-collapsed') || 60, DEF = px('--fx-nav-width') || 256;
+  let h = root.querySelector(':scope > .fx-shell__resize');
+  if (!h) { h = document.createElement('div'); h.className = 'fx-shell__resize'; side.after(h); }
+  const MIN = +h.dataset.min || 200, MAX = +h.dataset.max || 400, SNAP = +h.dataset.snap || 160, STEP = 16;
+  side.id ||= 'fxsh-' + Math.random().toString(36).slice(2, 7);
+  h.setAttribute('role', 'separator'); h.tabIndex = 0; h.setAttribute('aria-orientation', 'vertical'); h.setAttribute('aria-controls', side.id);
+  if (!h.hasAttribute('aria-label')) h.setAttribute('aria-label', 'Yon menyu eni');
+  h.setAttribute('aria-valuemin', String(COLL)); h.setAttribute('aria-valuemax', String(MAX));
+  const scrub = root.dataset.resize === 'scrub';
+  const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches, rtl = () => getComputedStyle(root).direction === 'rtl';
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  let w = DEF; try { const s = key && +localStorage.getItem(key); if (s >= MIN && s <= MAX) w = s; } catch {}
+  // Cascade qadami: tepadan pastga, koʻpi bilan 8 qadam (duration.stagger — «≤ 8 element»)
+  [...side.querySelectorAll('.fx-nav__label, .fx-nav__title')].forEach((el, i) => el.style.setProperty('--_i', String(Math.min(i, 8))));
+  // mo'ljal holati — bitta joyda: o'tish tugamagan bo'lsa ham keyingi amal shundan qaror qiladi
+  let want = root.hasAttribute('data-collapsed');
+  const setW = v => root.style.setProperty('--_shell-w', v + 'px');
+  const squeeze = on => root.toggleAttribute('data-squeeze', on);
+  const instant = fn => { root.setAttribute('data-resizing', ''); fn(); void nav.offsetWidth; root.removeAttribute('data-resizing'); };
+  const sync = () => { h.setAttribute('aria-valuenow', String(want ? COLL : w)); h.setAttribute('aria-valuetext', want ? 'Yiğilgan' : w + ' px'); };
+  const save = () => { try { key && localStorage.setItem(key, String(w)); } catch {} store.set(want); };
+  // yigʻilish harakati tugagach (transitionend; kelmasa — 800 ms zaxira). cancel — tashlab ketish, flush — darhol yakunlash
+  let pending = null;
+  const cancel = () => pending?.(false), flush = () => pending?.(true);
+  const after = fn => {
+    cancel();
+    const t = setTimeout(() => stop(true), 800);
+    function te(e) { if ((e.target === nav || e.target === side || e.target === root) && /width|inline-size|grid-template-columns/.test(e.propertyName)) stop(true); }
+    function stop(run) { clearTimeout(t); root.removeEventListener('transitionend', te); pending = null; if (run && root.isConnected) fn(); }
+    root.addEventListener('transitionend', te); pending = stop;
+  };
+  const close = () => {
+    cancel(); want = true; squeeze(true); sync(); save();
+    const fin = () => instant(() => { apply(true); setW(w); });
+    if (calm() || nav.getBoundingClientRect().width <= COLL + 1) return fin();
+    setW(COLL); after(fin);
+  };
+  const open = (to = w) => {
+    cancel(); want = false; w = clamp(to, MIN, MAX);
+    if (root.hasAttribute('data-collapsed')) instant(() => { setW(COLL); apply(false); squeeze(true); });
+    setW(w); squeeze(false); sync(); save();
+  };
+  const resize = v => open(v);
+  const reset = () => { open(DEF); try { key && localStorage.removeItem(key); } catch {} };
+  // sudrash — faqat boshlagan pointer; saqlash faqat pointerup'da, bekor/capture yoʻqolsa — oldingi holat
+  let d = null;
+  h.addEventListener('pointerdown', e => {
+    if (e.button || narrow() || d) return;
+    e.preventDefault(); flush(); try { h.setPointerCapture(e.pointerId); } catch {} h.focus({ preventScroll: true });
+    const c = want, w0 = c ? COLL : nav.getBoundingClientRect().width;
+    root.setAttribute('data-resizing', '');
+    if (c) { setW(COLL); apply(false); squeeze(true); }
+    d = { x: e.clientX, w0, cur: w0, c, moved: false, id: e.pointerId };
+  });
+  h.addEventListener('pointermove', e => {
+    if (!d || e.pointerId !== d.id) return;
+    const v = clamp(d.w0 + (rtl() ? -1 : 1) * (e.clientX - d.x), COLL, MAX);
+    if (!d.moved && Math.abs(e.clientX - d.x) < 3) return;
+    d.moved = true; d.cur = v; setW(v);
+    if (scrub) root.style.setProperty('--_p', String(clamp((v - COLL) / (MIN - COLL), 0, 1))); else squeeze(v < SNAP);
+  });
+  const end = (e, ok) => {
+    if (!d || (e && e.pointerId !== d.id)) return;
+    const { cur: v, moved, c, id } = d; d = null;
+    try { if (h.hasPointerCapture(id)) h.releasePointerCapture(id); } catch {}
+    root.style.removeProperty('--_p');
+    if (!ok || !moved) { instant(() => { if (c) apply(true); setW(w); squeeze(c); }); root.removeAttribute('data-resizing'); return; }
+    root.removeAttribute('data-resizing');
+    if (v < SNAP) close(); else open(v);
+  };
+  h.addEventListener('pointerup', e => end(e, true));
+  h.addEventListener('pointercancel', e => end(e, false));
+  h.addEventListener('lostpointercapture', e => end(e, false));
+  h.addEventListener('dblclick', () => reset());
+  h.addEventListener('keydown', e => {
+    if (d) { if (e.key === 'Escape') { e.preventDefault(); end(null, false); } return; }
+    const s = e.shiftKey ? STEP * 4 : STEP, dec = rtl() ? 'ArrowRight' : 'ArrowLeft', inc = rtl() ? 'ArrowLeft' : 'ArrowRight';
+    if (e.key === inc) resize(want ? w : w + s);
+    else if (e.key === dec) { if (want) return e.preventDefault(); if (w <= MIN) close(); else resize(w - s); }
+    else if (e.key === 'Home') { if (!want) close(); }
+    else if (e.key === 'End') resize(MAX);
+    else if (e.key === 'Enter') want ? open() : close();
+    else return;
+    e.preventDefault();
+  });
+  root.addEventListener('click', e => { if (e.target.closest('[data-fx-shell-reset]')) reset(); });
+  return { toggle: () => { if (!d) want ? open() : close(); }, // sudrash paytida yigʻish tugmasi / Ctrl+B eʼtiborsiz — holat ikkiga boʻlinmaydi
+    init: () => { want = root.hasAttribute('data-collapsed'); instant(() => { setW(w); squeeze(want); }); sync(); } };
 }
 
 // Klaviatura yorliqlari oynasi: «?» (Shift+/) ochadi — yozish maydonida, ochiq dialogda va Ctrl/⌘/Alt bilan emas;
@@ -8913,6 +9810,147 @@ function shortcuts(root) {
     e.preventDefault(); open();
   });
   fxUlanLib.tingla(root, document, 'click', e => { if (root.id && e.target.closest(`[data-fx-shortcuts-open="${root.id}"]`)) open(); });
+}
+
+// Telefon menyusi xulqi: havola bosilsa varaq yopiladi, fonga (backdrop) bosilsa yopiladi, ekran kengayganda (> 840 px) yopiladi.
+// Ochish/yopish va Esc — native <dialog> + commandfor/command (yoki popover) da.
+// Ulanish: <dialog class="fx-site-drawer" id="…" data-fx-sitedrawer>.
+// @lib-boshi ulan
+var fxUlanLib = fxUlanLib || (() => {
+// Sahifa almaşuviga xavfsiz ulaniş (Qarorlar 05.11 #14 — «Uzum texnologiyasi»: Astro ClientRouter, sahifa qayta yuklanmaydi).
+// Muammo: ClientRouter <body>ni almaştiradi, document va window esa öşa qoladi. Xulq öz elementi uçun document/window'ga
+// qöygan tinglovçi, setInterval va MutationObserver eski (uzilgan) element bilan işlayveradi — xotira oqadi, eski dialog
+// yangi sahifadagi tugmaga javob beradi, animatsiya köz körmas kanvasda CPU yeydi.
+// Yeçim: ega element (root) uzilsa (isConnected === false), tinglovçi / taymer / kuzatuvçi birinçi imkoniyatda özini öçiradi.
+// transition:persist bilan köçirilgan element ulangan qoladi — uning tinglovçilari işlayveradi.
+// Ulaniş: xulq faylida «// @lib ulan», keyin fxUlanLib.tingla(root, document, 'click', fn) va h.k.
+
+/** root ulangan ekan — target'dagi hodisani tinglaydi; root uzilgaç birinçi hodisada özini oladi. Qaytaradi: oliş funksiyasi. */
+function tingla(root, target, type, fn, opts) {
+  const w = e => { if (!root.isConnected) { target.removeEventListener(type, w, opts); return; } fn(e); };
+  target.addEventListener(type, w, opts);
+  return () => target.removeEventListener(type, w, opts);
+}
+
+/** setInterval — root uzilgaç keyingi qadamda töxtaydi. Qaytaradi: interval id (clearInterval bilan ham töxtatsa böladi). */
+function takror(root, fn, ms) {
+  const id = setInterval(() => { if (!root.isConnected) { clearInterval(id); return; } fn(); }, ms);
+  return id;
+}
+
+/** MutationObserver — root uzilgaç uzib qöyiladi. */
+function kuzat(root, target, cb, opts) {
+  const mo = new MutationObserver((l, o) => { if (!root.isConnected) { o.disconnect(); return; } cb(l, o); });
+  mo.observe(target, opts);
+  return mo;
+}
+
+/** requestAnimationFrame — root uzilgan bölsa kadr çizilmaydi (sikl özi töxtaydi). */
+function kadr(root, fn) {
+  return requestAnimationFrame(t => { if (root.isConnected) fn(t); });
+}
+
+return { tingla, takror, kuzat, kadr };
+})();
+// @lib-oxiri ulan
+function sitedrawer(root) {
+  root.addEventListener('click', e => {
+    if (e.target === root || e.target.closest('a[href]')) root.close?.();
+  });
+  fxUlanLib.tingla(root, matchMedia('(min-width: 840px)'), 'change', m => { if (m.matches && root.open) root.close(); });
+}
+
+// Sayt sarlavhasi xulqi (APG «Disclosure» navigatsiya): mega panel tugma bosilganda yoki sichqoncha ustiga kelganda ochiladi
+// (hover faqat sichqonchali qurilmada, kichik kechikish bilan), bir vaqtda bitta panel. Esc yopadi va fokusni tugmaga qaytaradi,
+// tashqariga bosish/fokus ketishi yopadi, ↓ panelga kiradi, ← → yuqori daraja bandlari orasida.
+// Ulanish: <header class="fx-site-header" data-fx-siteheader> … <button class="fx-site-header__trigger" aria-expanded aria-controls="id"> + <div class="fx-site-header__mega" id hidden>.
+// @lib-boshi ulan
+var fxUlanLib = fxUlanLib || (() => {
+// Sahifa almaşuviga xavfsiz ulaniş (Qarorlar 05.11 #14 — «Uzum texnologiyasi»: Astro ClientRouter, sahifa qayta yuklanmaydi).
+// Muammo: ClientRouter <body>ni almaştiradi, document va window esa öşa qoladi. Xulq öz elementi uçun document/window'ga
+// qöygan tinglovçi, setInterval va MutationObserver eski (uzilgan) element bilan işlayveradi — xotira oqadi, eski dialog
+// yangi sahifadagi tugmaga javob beradi, animatsiya köz körmas kanvasda CPU yeydi.
+// Yeçim: ega element (root) uzilsa (isConnected === false), tinglovçi / taymer / kuzatuvçi birinçi imkoniyatda özini öçiradi.
+// transition:persist bilan köçirilgan element ulangan qoladi — uning tinglovçilari işlayveradi.
+// Ulaniş: xulq faylida «// @lib ulan», keyin fxUlanLib.tingla(root, document, 'click', fn) va h.k.
+
+/** root ulangan ekan — target'dagi hodisani tinglaydi; root uzilgaç birinçi hodisada özini oladi. Qaytaradi: oliş funksiyasi. */
+function tingla(root, target, type, fn, opts) {
+  const w = e => { if (!root.isConnected) { target.removeEventListener(type, w, opts); return; } fn(e); };
+  target.addEventListener(type, w, opts);
+  return () => target.removeEventListener(type, w, opts);
+}
+
+/** setInterval — root uzilgaç keyingi qadamda töxtaydi. Qaytaradi: interval id (clearInterval bilan ham töxtatsa böladi). */
+function takror(root, fn, ms) {
+  const id = setInterval(() => { if (!root.isConnected) { clearInterval(id); return; } fn(); }, ms);
+  return id;
+}
+
+/** MutationObserver — root uzilgaç uzib qöyiladi. */
+function kuzat(root, target, cb, opts) {
+  const mo = new MutationObserver((l, o) => { if (!root.isConnected) { o.disconnect(); return; } cb(l, o); });
+  mo.observe(target, opts);
+  return mo;
+}
+
+/** requestAnimationFrame — root uzilgan bölsa kadr çizilmaydi (sikl özi töxtaydi). */
+function kadr(root, fn) {
+  return requestAnimationFrame(t => { if (root.isConnected) fn(t); });
+}
+
+return { tingla, takror, kuzat, kadr };
+})();
+// @lib-oxiri ulan
+function siteheader(root) {
+  const triggers = () => [...root.querySelectorAll('.fx-site-header__trigger')];
+  const panel = t => document.getElementById(t.getAttribute('aria-controls'));
+  const hoverOk = matchMedia('(hover: hover) and (pointer: fine)');
+  let timer;
+  const set = (t, open) => { t.setAttribute('aria-expanded', String(open)); const p = panel(t); if (p) p.hidden = !open; };
+  const closeAll = except => { for (const t of triggers()) if (t !== except) set(t, false); };
+  const open = t => { clearTimeout(timer); closeAll(t); set(t, true); };
+  const later = (fn, ms) => { clearTimeout(timer); timer = setTimeout(fn, ms); };
+  for (const t of triggers()) {
+    t.addEventListener('click', () => (t.getAttribute('aria-expanded') === 'true' ? set(t, false) : open(t)));
+    const item = t.closest('.fx-site-header__item') || t.parentElement;
+    item.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && hoverOk.matches) later(() => open(t), 80); });
+    item.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && hoverOk.matches) later(() => set(t, false), 160); });
+    set(t, false);
+  }
+  root.addEventListener('keydown', e => {
+    const open_ = triggers().find(t => t.getAttribute('aria-expanded') === 'true');
+    if (e.key === 'Escape' && open_) { e.preventDefault(); const inPanel = panel(open_)?.contains(document.activeElement); set(open_, false); if (inPanel || document.activeElement === open_) open_.focus(); return; }
+    const cur = document.activeElement;
+    if (e.key === 'ArrowDown' && cur?.classList.contains('fx-site-header__trigger')) {
+      e.preventDefault(); open(cur); panel(cur)?.querySelector('a, button')?.focus(); return;
+    }
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+      const tops = [...root.querySelectorAll('.fx-site-header__list > li > :is(a, button)')], i = tops.indexOf(cur);
+      if (i < 0) return;
+      e.preventDefault();
+      const rtl = getComputedStyle(root).direction === 'rtl', d = (e.key === 'ArrowRight') !== rtl ? 1 : -1;
+      tops[(i + d + tops.length) % tops.length].focus();
+    }
+  });
+  root.addEventListener('focusout', e => { if (!e.relatedTarget || root.contains(e.relatedTarget)) return; closeAll(); });
+  fxUlanLib.tingla(root, document, 'pointerdown', e => { if (!root.contains(e.target)) closeAll(); });
+  // Scroll xulqi (4.156): data-scroll="hide|shrink|float" — data-scrolled (tepadan ketdi) va data-hidden (hide: pastga scroll).
+  // Fokus ichida yoki mega panel ochiq boʻlsa yashirinmaydi; kichik titrash (6px) e'tiborsiz. scroll hodisasi brauzerda kadrga bir marta keladi.
+  if (!root.dataset.scroll) return;
+  let lastY = scrollY;
+  const onScroll = () => {
+    const y = Math.max(0, scrollY), dy = y - lastY;
+    root.toggleAttribute('data-scrolled', y > 8);
+    if (root.dataset.scroll === 'hide' && Math.abs(dy) > 6) {
+      const busy = root.contains(document.activeElement) || triggers().some(t => t.getAttribute('aria-expanded') === 'true');
+      root.toggleAttribute('data-hidden', dy > 0 && y > root.offsetHeight && !busy);
+    }
+    if (Math.abs(dy) > 6) lastY = y;
+  };
+  fxUlanLib.tingla(root, window, 'scroll', onScroll, { passive: true });
+  root.addEventListener('focusin', () => root.removeAttribute('data-hidden'));
+  onScroll();
 }
 
 // Slider: to'lgan qism foizini --fx-slider-value ga yozadi (input va boshida). Ulanish: <input type="range" class="fx-slider" data-fx-slider>.
@@ -9700,6 +10738,153 @@ function textfx(root) {
   }
 }
 
+// Mavzu almashtirgich xulqi: Yorug' / Qorong'i / Tizim. <html data-fx-scheme="light|dark"> o'rnatiladi, «Tizim»da atribut olib tashlanadi
+// (qurilma sozlamasi ishlaydi). Tanlov localStorage'da "data-fx-scheme" kaliti ostida (sayt almashtirgichi bilan bir xil), boshqa
+// almashtirgichlar bilan sinxron. Bitta tugma (data-cycle, masalan rels pastida — admin qobiği): bosilsa yoruğ ↔ qoronği, aria-pressed = qoronği.
+// almashtirgichlar bilan sinxron. data-reveal="circle" — yangi mavzu tugmadan aylana boʻlib ochiladi. Ulanish: <div class="fx-segment fx-theme-switcher" data-fx-themeswitch> <button data-value="light|dark|system" aria-pressed>.
+// Switch (Ustoz 25.10, RS namunasi; Nozim, Olim): <button role="switch" aria-checked data-cycle data-variant="switch"> — kun/tun, aria-checked = qoronği.
+// Bola loyiha uçun (Olim): data-attr — html atributi (standart data-fx-scheme; masalan data-theme), data-store — localStorage kaliti
+// (standart = atribut nomi; "none" — öqimaydi ham, yozmaydi ham: saqlaş loyihada, cookie yoki API). Boşlanğiç holat SSR'dagi html atributidan;
+// har almaşuvda root'dan «fx-themeswitch» hodisasi çiqadi (bubbles, detail.scheme) — loyiha şunga saqlaydi.
+// @lib-boshi ulan
+var fxUlanLib = fxUlanLib || (() => {
+// Sahifa almaşuviga xavfsiz ulaniş (Qarorlar 05.11 #14 — «Uzum texnologiyasi»: Astro ClientRouter, sahifa qayta yuklanmaydi).
+// Muammo: ClientRouter <body>ni almaştiradi, document va window esa öşa qoladi. Xulq öz elementi uçun document/window'ga
+// qöygan tinglovçi, setInterval va MutationObserver eski (uzilgan) element bilan işlayveradi — xotira oqadi, eski dialog
+// yangi sahifadagi tugmaga javob beradi, animatsiya köz körmas kanvasda CPU yeydi.
+// Yeçim: ega element (root) uzilsa (isConnected === false), tinglovçi / taymer / kuzatuvçi birinçi imkoniyatda özini öçiradi.
+// transition:persist bilan köçirilgan element ulangan qoladi — uning tinglovçilari işlayveradi.
+// Ulaniş: xulq faylida «// @lib ulan», keyin fxUlanLib.tingla(root, document, 'click', fn) va h.k.
+
+/** root ulangan ekan — target'dagi hodisani tinglaydi; root uzilgaç birinçi hodisada özini oladi. Qaytaradi: oliş funksiyasi. */
+function tingla(root, target, type, fn, opts) {
+  const w = e => { if (!root.isConnected) { target.removeEventListener(type, w, opts); return; } fn(e); };
+  target.addEventListener(type, w, opts);
+  return () => target.removeEventListener(type, w, opts);
+}
+
+/** setInterval — root uzilgaç keyingi qadamda töxtaydi. Qaytaradi: interval id (clearInterval bilan ham töxtatsa böladi). */
+function takror(root, fn, ms) {
+  const id = setInterval(() => { if (!root.isConnected) { clearInterval(id); return; } fn(); }, ms);
+  return id;
+}
+
+/** MutationObserver — root uzilgaç uzib qöyiladi. */
+function kuzat(root, target, cb, opts) {
+  const mo = new MutationObserver((l, o) => { if (!root.isConnected) { o.disconnect(); return; } cb(l, o); });
+  mo.observe(target, opts);
+  return mo;
+}
+
+/** requestAnimationFrame — root uzilgan bölsa kadr çizilmaydi (sikl özi töxtaydi). */
+function kadr(root, fn) {
+  return requestAnimationFrame(t => { if (root.isConnected) fn(t); });
+}
+
+return { tingla, takror, kuzat, kadr };
+})();
+// @lib-oxiri ulan
+function themeswitch(root) {
+  // data-attr faqat data-* (Oqil 25.10): on* nomi html'da JS bölib bajarilmasin; class — html klasslarini öçirib yuboradi
+  const ATTR_OK = /^data-[a-z0-9-]+$/, attr = root.dataset.attr;
+  if (attr && !ATTR_OK.test(attr)) console.warn(`foxui themeswitch: data-attr="${attr}" qabul qilinmaydi (faqat data-*), data-fx-scheme işlatiladi`);
+  const KEY = attr && ATTR_OK.test(attr) ? attr : 'data-fx-scheme', STORE = root.dataset.store || KEY, html = document.documentElement;
+  const get = () => { if (STORE === 'none') return null; try { return localStorage.getItem(STORE); } catch { return null; } };
+  const current = () => html.getAttribute(KEY) || 'system';
+  const dark = () => current() === 'dark' || (current() === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+  const sync = () => { if (root.hasAttribute('data-cycle')) return root.setAttribute(root.getAttribute('role') === 'switch' ? 'aria-checked' : 'aria-pressed', String(dark()));
+    for (const b of root.querySelectorAll('[data-value]')) b.setAttribute('aria-pressed', String(b.dataset.value === current())); };
+  // qiymatlar: light | dark | system + şu almaştirgiç tugmalarida e'lon qilingan loyiha qiymati (masalan Talk «hybrid», Ustoz 19.11) —
+  // e'lon qilinmagan qiymat (eski localStorage, boşqa sahifa) atributga yozilmaydi
+  const VAL = new Set(['light', 'dark', 'system', ...[...root.querySelectorAll('[data-value]')].map(b => b.dataset.value).filter(x => /^[a-z][a-z0-9-]{0,23}$/.test(x || ''))]);
+  const apply = v => {
+    if (v !== 'system' && VAL.has(v)) html.setAttribute(KEY, v); else html.removeAttribute(KEY);
+    if (STORE !== 'none') try { localStorage.setItem(STORE, v); } catch {}
+    root.dispatchEvent(new CustomEvent('fx-themeswitch', { bubbles: true, detail: { scheme: v } }));
+    document.dispatchEvent(new CustomEvent('fx-scheme', { detail: v }));
+  };
+  const saved = get();
+  if (VAL.has(saved)) { if (saved === 'system') html.removeAttribute(KEY); else html.setAttribute(KEY, saved); }
+  // Aylana ochilish (4.30, data-reveal="circle"): yangi mavzu bosilgan tugmadan aylana boʻlib yoyiladi (View Transitions + clip-path)
+  const reveal = (v, b) => {
+    const cs = getComputedStyle(html), knob = parseFloat(cs.getPropertyValue('--fx-knob-motion')) || 0;
+    const ms = parseFloat(cs.getPropertyValue('--fx-duration-slower')) * knob;
+    if (root.dataset.reveal !== 'circle' || !document.startViewTransition || !ms || matchMedia('(prefers-reduced-motion: reduce)').matches || v === current()) return apply(v);
+    const r = b.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+    const R = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    html.setAttribute('data-fx-vt-reveal', '');
+    const t = document.startViewTransition(() => apply(v));
+    t.ready.then(() => html.animate({ clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${R}px at ${x}px ${y}px)`] },
+      { duration: ms, easing: cs.getPropertyValue('--fx-ease-emphasized').trim() || 'ease-out', pseudoElement: '::view-transition-new(root)' })).catch(() => {});
+    t.finished.finally(() => html.removeAttribute('data-fx-vt-reveal'));
+  };
+  const jonli = () => root.removeAttribute('data-fx-still');
+  root.addEventListener('click', e => {
+    jonli();
+    if (root.hasAttribute('data-cycle')) return reveal(dark() ? 'light' : 'dark', root);
+    const b = e.target.closest('[data-value]'); if (b && root.contains(b)) reveal(b.dataset.value, b);
+  });
+  fxUlanLib.tingla(root, document, 'fx-scheme', () => { jonli(); sync(); });
+  // birinçi holat animatsiyasiz (19.11): statik saytda SSR qoronğini bilmaydi — tutqiç sahifa oçilişida joyiga sakraydi,
+  // surilmaydi; animatsiya birinçi bosiş yoki boşqa almaştirgiçdan kelgan almaşuvda qaytadi
+  root.setAttribute('data-fx-still', ''); sync();
+}
+
+// Aylanuvchi raqam (4-toʻlqin 4.35): qiymat oʻzgarganda raqamlar barabandek aylanadi (stat, count, currency).
+// <span class="fx-ticker" data-fx-ticker data-value="126400000" [data-decimals="1"] [data-locale="ru-RU"] [data-from="0"]>126 400 000</span>
+// Yangi qiymat: el.dataset.value = 131200000 (yoki el.setAttribute). Birinchi aylanish — element koʻrinish maydoniga kirganda.
+// Ekran oʻquvchi faqat yakuniy qiymatni oʻqiydi (lentalar aria-hidden); harakat kamaytirilsa — raqam darhol almashadi.
+function ticker(root) {
+  const dec = Math.max(0, Math.min(6, parseInt(root.dataset.decimals || '0', 10) || 0));
+  // Standart — oʻzbekcha format (126 400 000,5) qoʻlda: brauzer ICU'siz boʻlsa ham bir xil; data-locale berilsa — Intl
+  const loc = root.dataset.locale;
+  let nf = null;
+  if (loc) try { nf = new Intl.NumberFormat(loc, { minimumFractionDigits: dec, maximumFractionDigits: dec }); } catch {}
+  const uz = v => { const [i, f] = Math.abs(v).toFixed(dec).split('.'); return (v < 0 ? '−' : '') + i.replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0') + (f ? ',' + f : ''); };
+  const parse = s => { const v = parseFloat(String(s ?? '').replace(/[\s  ]/g, '').replace('−', '-').replace(',', '.')); return Number.isFinite(v) ? v : null; };
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  let value = parse(root.dataset.value) ?? parse(root.textContent) ?? 0;
+  const sr = document.createElement('span'); sr.className = 'fx-sr-only';
+  const track = document.createElement('span'); track.className = 'fx-ticker__track'; track.setAttribute('aria-hidden', 'true');
+  root.replaceChildren(sr, track);
+  let cols = []; // oʻngdan chapga: { el, reel, digit }
+  const make = ch => {
+    if (!/\d/.test(ch)) { const el = document.createElement('span'); el.className = 'fx-ticker__sym'; el.textContent = ch; return { el, ch }; }
+    const el = document.createElement('span'); el.className = 'fx-ticker__digit';
+    const reel = document.createElement('span'); reel.className = 'fx-ticker__reel';
+    for (let d = 0; d <= 9; d++) { const s = document.createElement('span'); s.textContent = d; reel.append(s); }
+    el.append(reel); return { el, reel, digit: true };
+  };
+  const draw = (str, roll) => {
+    const chars = [...str].reverse();
+    const next = chars.map((ch, i) => { const c = cols[i], d = /\d/.test(ch); return c && (d ? c.digit : c.ch === ch) ? c : make(ch); });
+    track.replaceChildren(...next.slice().reverse().map(c => c.el));
+    const set = () => next.forEach((c, i) => { if (c.digit) { c.el.style.setProperty('--_i', i); c.reel.style.setProperty('--_d', chars[i]); } });
+    // yangi ustun 0 dan boshlab aylanishi uchun: avval chiziladi, keyingi kadrda qiymat qoʻyiladi
+    if (roll && !still.matches) { track.getBoundingClientRect(); requestAnimationFrame(set); } else set();
+    cols = next;
+  };
+  const text = v => nf ? nf.format(v).replace('-', '−') : uz(v);
+  const show = (v, roll) => { sr.textContent = text(v); draw(text(v), roll); };
+  const from = parse(root.dataset.from);
+  let started = false;
+  const start = () => { if (started) return; started = true; if (from != null && !still.matches) { draw(text(from), false); requestAnimationFrame(() => show(value, true)); } else show(value, true); };
+  sr.textContent = text(value);
+  if (from != null && typeof IntersectionObserver !== 'undefined' && !still.matches) {
+    draw(text(from), false);
+    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); start(); } });
+    io.observe(root);
+  } else { started = true; show(value, false); }
+  new MutationObserver(() => {
+    const v = parse(root.dataset.value);
+    if (v == null || v === value) return;
+    const up = v > value; value = v;
+    if (root.hasAttribute('data-trend')) root.dataset.tone = up ? 'up' : 'down';
+    if (!started) { sr.textContent = text(v); return; }
+    show(v, true);
+  }).observe(root, { attributes: true, attributeFilter: ['data-value'] });
+}
+
 // 3D egilish (4.53): <article class="fx-card" data-fx-tilt> — kursor kartaning qaysi qismida boʻlsa, oʻsha tomon pastga egiladi.
 // data-max — eng katta burchak (gradus, standart 10). Hisob kirishda bir marta olingan oʻlcham bilan, har harakatda sinxron
 // (rAF'siz — eng yengil: ikki CSS oʻzgaruvchi). Faqat sichqoncha (pointerType=mouse; asosiy koʻrsatkich coarse boʻlsa oʻchiq); harakat kamaytirilsa,
@@ -10030,6 +11215,106 @@ function tma(root) {
   const back = document.querySelector('[data-fx-tma-back]'), BB = W.BackButton;
   if (back && BB) { const yol = back.getAttribute('data-fx-tma-back'); BB.show(); BB.onClick(() => { if (yol && /^\/(?!\/)/.test(yol) && !yol.includes('\\')) location.assign(yol); else history.back(); }); }
   window.fxTma = { haptic, W };
+}
+
+// Toaster (2.82–2.86): toast hududi. Andoza — bitta toast (yangisi eskisini almashtiradi, WDS qoidasi); data-stack — ustma-ust yigʻiladi
+// (ko‘pi bilan data-max, andoza 3), data-timer — qolgan vaqt chizigʻi, data-swipe — yon tomonga siljitib yopish. Hover/fokusda taymer toʻxtaydi.
+// API: fxToast({ text, tone: success|warning|error|loading, action: { label, onClick }, duration }) → { dismiss(), update(opts) };
+//      fxToast.promise(promise, { loading, success, error }); fxToast.dismiss(); duration 0 — oʻzi yopilmaydi.
+// Ulanish: <div class="fx-toaster" data-fx-toaster data-stack data-timer data-swipe data-placement="bottom-end"></div> (boʻlmasa, birinchi chaqiruvda yaratiladi).
+function toaster(root) {
+  if (root._fxToaster) return root._fxToaster;
+  const has = a => root.hasAttribute(a), stack = has('data-stack'), swipe = has('data-swipe'), timer = has('data-timer');
+  const max = Number(root.dataset.max) || 3, base = Number(root.dataset.duration) || 5000;
+  root.popover = 'manual';
+  root.setAttribute('role', 'region');
+  root.setAttribute('aria-label', root.getAttribute('aria-label') || 'Xabarlar');
+  root.setAttribute('aria-live', 'polite');
+  const live = () => [...root.children].filter(t => t.dataset.state !== 'leaving');
+  const reindex = () => { live().forEach((t, i) => t.style.setProperty('--_i', i)); if (!live().length && root.matches(':popover-open')) root.hidePopover(); };
+  const remove = (el, now) => {
+    clearTimeout(el._t);
+    if (el.dataset.state === 'leaving') return;
+    el.dataset.state = 'leaving';
+    reindex();
+    const done = () => { el.remove(); reindex(); };
+    now ? done() : (el.addEventListener('transitionend', done, { once: true }), setTimeout(done, 400));
+  };
+  const arm = (el, ms) => {
+    clearTimeout(el._t);
+    el._left = ms; el._at = Date.now();
+    el.querySelector('.fx-toast__timer')?.remove();
+    if (!ms) return;
+    el._t = setTimeout(() => remove(el), ms);
+    if (timer) { const bar = document.createElement('span'); bar.className = 'fx-toast__timer'; bar.style.setProperty('--_ms', ms + 'ms'); bar.setAttribute('aria-hidden', 'true'); el.append(bar); }
+  };
+  const pauseAll = () => { for (const el of live()) if (el._left && el._t) { clearTimeout(el._t); el._t = 0; el._left -= Date.now() - el._at; el.dataset.paused = ''; } };
+  const resumeAll = () => { for (const el of live()) if (el._left && !el._t) { delete el.dataset.paused; el._at = Date.now(); el._t = setTimeout(() => remove(el), Math.max(el._left, 1000)); } };
+  root.addEventListener('pointerenter', pauseAll);
+  root.addEventListener('pointerleave', resumeAll);
+  root.addEventListener('focusin', pauseAll);
+  root.addEventListener('focusout', e => { if (!root.contains(e.relatedTarget)) resumeAll(); });
+
+  const render = (el, o) => {
+    delete el.dataset.tone;
+    if (o.tone) el.dataset.tone = o.tone;
+    el.setAttribute('role', o.tone === 'error' ? 'alert' : 'status');
+    el.replaceChildren();
+    const text = document.createElement('span'); text.className = 'fx-toast__text'; text.textContent = o.text ?? ''; el.append(text);
+    if (o.action?.label) {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'fx-toast__action'; b.textContent = o.action.label;
+      b.addEventListener('click', () => { o.action.onClick?.(); remove(el); });
+      el.append(b);
+    }
+  };
+  const duration = o => o.duration ?? (o.tone === 'loading' ? 0 : o.action ? Math.max(base, 8000) : base);
+
+  function add(o) {
+    o = typeof o === 'string' ? { text: o } : { ...o };
+    if (!stack) for (const t of live()) remove(t, true);
+    const el = document.createElement('div');
+    el.className = 'fx-toast';
+    render(el, o);
+    root.prepend(el);
+    if (stack) for (const t of live().slice(max)) remove(t);
+    reindex();
+    if (!root.matches(':popover-open')) root.showPopover();
+    arm(el, duration(o));
+    if (swipe) enableSwipe(el);
+    return { el, dismiss: () => remove(el), update(n) { n = { ...o, ...(typeof n === 'string' ? { text: n } : n) }; o = n; render(el, n); arm(el, duration(n)); } };
+  }
+  function enableSwipe(el) {
+    let x0 = null;
+    el.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; x0 = e.clientX; el.setPointerCapture(e.pointerId); el.dataset.dragging = ''; });
+    el.addEventListener('pointermove', e => { if (x0 !== null) el.style.setProperty('--_dx', (e.clientX - x0) + 'px'); });
+    const end = e => {
+      if (x0 === null) return;
+      const dx = e.clientX - x0; x0 = null; delete el.dataset.dragging;
+      if (Math.abs(dx) > el.offsetWidth * 0.35) { el.style.setProperty('--_dx', (dx > 0 ? 1 : -1) * el.offsetWidth + 'px'); remove(el); }
+      else el.style.removeProperty('--_dx');
+    };
+    el.addEventListener('pointerup', end);
+    el.addEventListener('pointercancel', end);
+  }
+  root.addEventListener('keydown', e => { if (e.key === 'Escape') for (const t of live()) remove(t); });
+  return (root._fxToaster = { add, clear: () => live().forEach(t => remove(t)) });
+}
+
+function fxToasterRoot() {
+  let r = document.querySelector('[data-fx-toaster]');
+  if (!r) { r = document.createElement('div'); r.className = 'fx-toaster'; r.setAttribute('data-fx-toaster', ''); document.body.append(r); }
+  if (!(r.dataset.fxReady || '').split(' ').includes('toaster')) r.dataset.fxReady = ((r.dataset.fxReady || '') + ' toaster').trim();   // har çaqiruvda qayta qöşilmasin
+  return toaster(r);
+}
+if (typeof window !== 'undefined' && !window.fxToast) {
+  const fn = o => fxToasterRoot().add(o);
+  fn.dismiss = () => fxToasterRoot().clear();
+  fn.promise = (p, m) => {
+    const t = fn({ text: m.loading, tone: 'loading' }), pick = (v, x) => (typeof v === 'function' ? v(x) : v);
+    Promise.resolve(p).then(v => t.update({ text: pick(m.success, v), tone: 'success' }), err => t.update({ text: pick(m.error, err), tone: 'error' }));
+    return p;
+  };
+  window.fxToast = fn;
 }
 
 // Mundarija xulqi (scroll-spy): havolalar ko'rsatgan sarlavhalar IntersectionObserver bilan kuzatiladi; ekran tepasiga eng yaqin
@@ -11349,7 +12634,7 @@ function yozuv(root) {
   if (!S.swap) { S.swap = true; document.addEventListener('astro:after-swap', () => { S.sarlavha = null; S.lang = html.getAttribute('lang') || S.lang; qol(S.joriy); }); } // swap-ok: bir marta (S.swap)
 }
 
-const FX = { apikeys, approval, assistant, attachment, audioplayer, auth, backtotop, banner, beam, bg, bulkbar, burst, calendar, canvas, captcha, cardstack, carousel, cart, cascader, chart, checklist, checkpoint, colorpicker, combobox, command, comments, compare, composer, consent, context, contextmenu, conversation, copy, countdown, coupon, currency, cursor, dateinput, datepicker, daterange, daystrip, dialog, drag, dropzone, effects, emoji, emojipicker, fab, facets, filterbar, floatwin, format, gradientpicker, gridlist, heatmap, helpful, hovercard, image, inbox, install, integrations, jsonfield, knob, landmarks, langswitch, legend, lens, letter, lightbox, magnet, markdown, marquee, mask, members, mention, menu, menubar, minichat, msgactions, multiselect, nav, notifprefs, notify, number, offline, orb, orbit, otp, overflow, particles, path, peek, phone, pin, product, qr, questionnaire, quickexit, quote, rail, rating, reactbar, reasoning, reltime, reveal, richtext, ripple, savebar, scrollarea, scrollstory, search, sessionwarn, share, sheet, shell, shortcuts, slider, sortable, split, stat, steps, suggestions, switcher, table, tabs, tags, terminal, textfx, tilt, timefield, tip, tma, toc, togglegroup, toolbar, tour, tracker, transfer, tree, treeselect, truncate, uiscale, upload, videodialog, videoplayer, vt, watermark, wizard, yozuv };
+const FX = { agentholat, apikeys, approval, assistant, attachment, audioplayer, auth, backtotop, banner, beam, bg, browserdialog, bulkbar, burst, calendar, canvas, captcha, cardstack, carousel, cart, cascader, chart, checkall, checklist, checkpoint, clock, colorpicker, combobox, command, commandfor, comments, compare, composer, consent, context, contextmenu, conversation, copy, countdown, coupon, currency, cursor, dateinput, datepicker, daterange, daystrip, dialog, drag, dropzone, effects, emoji, emojipicker, errsummary, fab, facets, field, filterbar, floatwin, footer, format, gradientpicker, gridlist, heatmap, helpful, hovercard, iconmotion, image, inbox, inlineedit, install, integrations, jsonfield, knob, landmarks, langswitch, legend, lens, letter, lightbox, magnet, markdown, marquee, mask, members, mention, menu, menubar, minichat, msgactions, multiselect, nav, notifprefs, notify, number, offline, orb, orbit, otp, overflow, particles, path, peek, phone, pin, product, qr, questionnaire, quickexit, quote, rail, railpins, rating, reactbar, reasoning, reltime, reveal, richtext, ripple, savebar, scrollarea, scrollstory, search, searchhint, segment, sessionwarn, share, sheet, shell, shortcuts, sitedrawer, siteheader, slider, sortable, split, stat, steps, suggestions, switcher, table, tabs, tags, terminal, textfx, themeswitch, ticker, tilt, timefield, tip, tma, toaster, toc, togglegroup, toolbar, tour, tracker, transfer, tree, treeselect, truncate, uiscale, upload, videodialog, videoplayer, vt, watermark, wizard, yozuv };
 export function init(scope = document) { for (const [n, fn] of Object.entries(FX)) for (const el of scope.querySelectorAll(`[data-fx-${n}]:not([data-fx-ready~="${n}"])`)) { fn(el); el.dataset.fxReady = ((el.dataset.fxReady || '') + ' ' + n).trim(); } }
-export { apikeys, approval, assistant, attachment, audioplayer, auth, backtotop, banner, beam, bg, bulkbar, burst, calendar, canvas, captcha, cardstack, carousel, cart, cascader, chart, checklist, checkpoint, colorpicker, combobox, command, comments, compare, composer, consent, context, contextmenu, conversation, copy, countdown, coupon, currency, cursor, dateinput, datepicker, daterange, daystrip, dialog, drag, dropzone, effects, emoji, emojipicker, fab, facets, filterbar, floatwin, format, gradientpicker, gridlist, heatmap, helpful, hovercard, image, inbox, install, integrations, jsonfield, knob, landmarks, langswitch, legend, lens, letter, lightbox, magnet, markdown, marquee, mask, members, mention, menu, menubar, minichat, msgactions, multiselect, nav, notifprefs, notify, number, offline, orb, orbit, otp, overflow, particles, path, peek, phone, pin, product, qr, questionnaire, quickexit, quote, rail, rating, reactbar, reasoning, reltime, reveal, richtext, ripple, savebar, scrollarea, scrollstory, search, sessionwarn, share, sheet, shell, shortcuts, slider, sortable, split, stat, steps, suggestions, switcher, table, tabs, tags, terminal, textfx, tilt, timefield, tip, tma, toc, togglegroup, toolbar, tour, tracker, transfer, tree, treeselect, truncate, uiscale, upload, videodialog, videoplayer, vt, watermark, wizard, yozuv };
+export { agentholat, apikeys, approval, assistant, attachment, audioplayer, auth, backtotop, banner, beam, bg, browserdialog, bulkbar, burst, calendar, canvas, captcha, cardstack, carousel, cart, cascader, chart, checkall, checklist, checkpoint, clock, colorpicker, combobox, command, commandfor, comments, compare, composer, consent, context, contextmenu, conversation, copy, countdown, coupon, currency, cursor, dateinput, datepicker, daterange, daystrip, dialog, drag, dropzone, effects, emoji, emojipicker, errsummary, fab, facets, field, filterbar, floatwin, footer, format, gradientpicker, gridlist, heatmap, helpful, hovercard, iconmotion, image, inbox, inlineedit, install, integrations, jsonfield, knob, landmarks, langswitch, legend, lens, letter, lightbox, magnet, markdown, marquee, mask, members, mention, menu, menubar, minichat, msgactions, multiselect, nav, notifprefs, notify, number, offline, orb, orbit, otp, overflow, particles, path, peek, phone, pin, product, qr, questionnaire, quickexit, quote, rail, railpins, rating, reactbar, reasoning, reltime, reveal, richtext, ripple, savebar, scrollarea, scrollstory, search, searchhint, segment, sessionwarn, share, sheet, shell, shortcuts, sitedrawer, siteheader, slider, sortable, split, stat, steps, suggestions, switcher, table, tabs, tags, terminal, textfx, themeswitch, ticker, tilt, timefield, tip, tma, toaster, toc, togglegroup, toolbar, tour, tracker, transfer, tree, treeselect, truncate, uiscale, upload, videodialog, videoplayer, vt, watermark, wizard, yozuv };
 if (typeof document !== 'undefined') { document.addEventListener('fx-init', e => init(e.target)); document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', () => init()) : init(); }

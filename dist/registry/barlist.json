@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.209.3",
+    "version": "0.220.0",
     "status": "stable",
     "example": "<ul class=\"fx-barlist\" aria-label=\"Trafik manbalari\">\n  <li class=\"fx-barlist__item\" style=\"--fx-barlist-value: 100%\"><div class=\"fx-barlist__bar\"><a class=\"fx-barlist__label\" href=\"#\">Telegram</a></div><span class=\"fx-barlist__value\">4 820</span></li>\n  <li class=\"fx-barlist__item\" style=\"--fx-barlist-value: 64%\"><div class=\"fx-barlist__bar\"><a class=\"fx-barlist__label\" href=\"#\">Qidiruv</a></div><span class=\"fx-barlist__value\">3 090</span></li>\n  <li class=\"fx-barlist__item\" style=\"--fx-barlist-value: 38%\"><div class=\"fx-barlist__bar\"><a class=\"fx-barlist__label\" href=\"#\">Instagram</a></div><span class=\"fx-barlist__value\">1 830</span></li>\n  <li class=\"fx-barlist__item\" style=\"--fx-barlist-value: 12%\" data-role=\"context\"><div class=\"fx-barlist__bar\"><span class=\"fx-barlist__label\">Boşqa</span></div><span class=\"fx-barlist__value\">576</span></li>\n</ul>\n<ul class=\"fx-barlist\" data-variant=\"track\" aria-label=\"Viloyatlar böyiça buyurtmalar\">\n  <li class=\"fx-barlist__item\" style=\"--fx-barlist-value: 100%\"><div class=\"fx-barlist__bar\"><span class=\"fx-barlist__label\">Toşkent</span></div><span class=\"fx-barlist__value\">312</span></li>\n  <li class=\"fx-barlist__item\" style=\"--fx-barlist-value: 54%\"><div class=\"fx-barlist__bar\"><span class=\"fx-barlist__label\">Samarqand</span></div><span class=\"fx-barlist__value\">168</span></li>\n</ul>",
     "dont": [
