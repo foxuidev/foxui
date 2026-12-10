@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.220.0",
+    "version": "0.220.1",
     "status": "stable",
     "example": "<div class=\"fx-alert\" data-tone=\"warning\" role=\"status\">\n  <p class=\"fx-alert__title\">Obuna 3 kundan keyin tugaydi</p>\n  <p class=\"fx-alert__text\">Yangilanişlar va MCP töxtaydi; yuklab olingan versiyalar qoladi.</p>\n  <a class=\"fx-alert__action\" href=\"#\">Uzaytiriş</a>\n  <button class=\"fx-alert__close\" type=\"button\" aria-label=\"Yopiş\">×</button>\n</div>\n<div class=\"fx-alert\" data-tone=\"info\" data-layout=\"compact\"><p class=\"fx-alert__title\">Yangi versiya bor: 0.10.0</p></div>\n<div class=\"fx-alert\" data-tone=\"info\" role=\"status\"><svg class=\"fx-alert__icon\" viewBox=\"0 0 20 20\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"10\" r=\"8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><path d=\"M10 9v5M10 6.2v.1\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"/></svg><p class=\"fx-alert__title\">Yangilaniş tayyor</p><p class=\"fx-alert__text\">Sahifani yangilang.</p></div>",
     "dont": [

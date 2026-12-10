@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.220.0",
+    "version": "0.220.1",
     "status": "stable",
     "example": "<div class=\"fx-field\">\n  <span class=\"fx-label\" id=\"tf1-l\">Iş boşlanişi</span>\n  <div class=\"fx-timefield\" data-fx-timefield data-name=\"boshlanish\" data-value=\"09:30\" data-step=\"5\" role=\"group\" aria-labelledby=\"tf1-l\"></div>\n</div>\n<div class=\"fx-field\">\n  <span class=\"fx-label\" id=\"tf2-l\">Tanaffus (soniyagaça)</span>\n  <div class=\"fx-timefield\" data-fx-timefield data-name=\"tanaffus\" data-seconds data-size=\"sm\" role=\"group\" aria-labelledby=\"tf2-l\"></div>\n</div>\n<!-- Siferblat va roʻyxat (4.103) -->\n<div class=\"fx-field\">\n  <span class=\"fx-label\" id=\"tf3-l\">Uçraşuv vaqti (röyxat, 15 daqiqa)</span>\n  <div class=\"fx-timefield\" id=\"tf3\" data-fx-timefield data-variant=\"list\" data-name=\"uchrashuv\" data-value=\"10:30\" data-from=\"09:00\" data-to=\"18:00\" data-step=\"15\" role=\"group\" aria-labelledby=\"tf3-l\"></div>\n</div>\n<div class=\"fx-field\">\n  <span class=\"fx-label\" id=\"tf4-l\">Yetkazib beriş vaqti (siferblat)</span>\n  <div class=\"fx-timefield\" id=\"tf4\" data-fx-timefield data-variant=\"dial\" data-name=\"yetkazish\" data-value=\"14:20\" data-step=\"5\" role=\"group\" aria-labelledby=\"tf4-l\"></div>\n</div>",
     "dont": [

@@ -1,19 +1,37 @@
-# FoxUI — bepul yadro
+English | [O'zbekcha](README.uz.md)
 
-Brenddan mustaqil, AI uçun qurilgan web dizayn tizimi. Bu paket — **bepul va oçiq (MIT)**: tokenlar, rang mavzulari, 291 ta komponent va ularning JS xulqlari, qöriqçi, CLI va AI agentlar uçun MCP server (`npx -y foxuidev mcp` — şu paketdagi komponentlar).
+# FoxUI — Free Core
+
+Brand-agnostic web design system built for AI agents and modern web apps. This package is **free and open-source (MIT)**: design tokens, light/dark color themes, 291 components with zero-dependency JS behaviors, guard CLI, and a local MCP server (`npx -y foxuidev mcp` — includes all free components in this package).
+
+## Quick Start
 
 ```bash
 npm i foxuidev
 npx foxuidev init
-npx foxuidev list   # bepul komponentlar röyxati
+npx foxuidev list   # list free components
 ```
 
 ```css
 @import "foxuidev";
 ```
 
-**Pro** (foxui.dev): 15 ta og'ir vidjet (`board`, `datagrid`, `editor`, `flowchart`, `gantt`, `globe`, `globus`, `graph`, `imagecrop`, `import`, `orgchart`, `schedule`, `signature`, `treegrid`, `virtuallist`), tayyor ilovalar (CRM, admin, moliya, vazifalar, LMS…), brendlar ilhomidagi liboslar, AI agentlar uçun MCP Pro, har haftalik yangilaniş. https://foxui.dev/narxlar/
+Generate a full theme (neutral + brand scale + pastels + light/dark AA contrast) from your brand color:
 
-Brend rangingizdan mavzu: `npx foxuidev theme --brand "#2563EB"`.
+```bash
+npx foxuidev theme --brand "#2563EB"
+```
 
-Ikonlar: Phosphor Icons 2.1.1 (MIT — `LICENSE-phosphor.txt`).
+## Local MCP Server (Free Core)
+
+Connect any MCP-compatible AI client (Claude, Cursor, VS Code, Windsurf, Codex, Gemini CLI):
+
+```bash
+npx -y foxuidev mcp
+```
+
+## Pro (foxui.dev)
+
+**Pro** adds 15 complex data & workspace widgets (`board`, `datagrid`, `editor`, `flowchart`, `gantt`, `globe`, `globus`, `graph`, `imagecrop`, `import`, `orgchart`, `schedule`, `signature`, `treegrid`, `virtuallist`), ready-made application templates (CRM, admin, finance, tasks, LMS), brand-inspired themes, hosted Pro MCP, and weekly updates: https://foxui.dev/narxlar/
+
+Icons: Phosphor Icons 2.1.1 (MIT — `LICENSE-phosphor.txt`).

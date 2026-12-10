@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.220.0",
+    "version": "0.220.1",
     "status": "stable",
     "example": "<span class=\"fx-status\" data-tone=\"success\">Tölangan</span>\n<span class=\"fx-status\" data-tone=\"warning\">Muddati yaqin</span>\n<span class=\"fx-status\" data-tone=\"error\">Muddati ötgan</span>\n<span class=\"fx-status\" data-tone=\"pending\">Kutilmoqda</span>\n<span class=\"fx-status\" data-tone=\"neutral\">Qoralama</span>\n<span class=\"fx-status\" data-tone=\"success\" data-pulse>Jonli efir</span> <span class=\"fx-status\" data-tone=\"pending\" data-pulse data-size=\"sm\">Sinxronlanmoqda</span>",
     "dont": [

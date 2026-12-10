@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.220.0",
+    "version": "0.220.1",
     "status": "stable",
     "example": "<p>Hisobingiz bormi?</p>\n<hr class=\"fx-divider\">\n<div class=\"fx-divider\" role=\"separator\">yoki</div>\n<div style=\"display:flex;gap:1rem;align-items:center\"><a class=\"fx-link\" href=\"#\">Profil</a><span class=\"fx-divider\" data-orientation=\"vertical\" role=\"separator\" aria-orientation=\"vertical\"></span><a class=\"fx-link\" href=\"#\">Çiqiş</a></div>",
     "dont": [

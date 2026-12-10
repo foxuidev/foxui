@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.220.0",
+    "version": "0.220.1",
     "status": "stable",
     "example": "<label class=\"fx-dropzone\" data-fx-dropzone>\n  <input type=\"file\" multiple accept=\"image/*,.pdf\">\n  <span class=\"fx-dropzone__title\">Faylni şu yerga taşlang yoki tanlang</span>\n  <span class=\"fx-dropzone__hint\">PNG, JPG yoki PDF, 10 MB gaça</span>\n  <span class=\"fx-dropzone__files\" data-files aria-live=\"polite\"></span>\n</label>\n<ul class=\"fx-dropzone__list\"><li class=\"fx-dropzone__file\" data-state=\"error\"><span class=\"fx-dropzone__name\">hisobot.pdf</span><span class=\"fx-dropzone__meta\">Hajmi 10 MB dan oşdi</span><button type=\"button\" class=\"fx-dropzone__retry\">Qayta uriniş</button></li></ul>\n<label class=\"fx-dropzone\" data-fx-dropzone data-paste>\n  <input type=\"file\" multiple accept=\"image/*,.pdf,.docx\">\n  <span class=\"fx-dropzone__title\">Hujjatlarni taşlang, tanlang yoki joylang</span>\n  <span class=\"fx-dropzone__paste\">Skrinşot: <kbd>Ctrl</kbd>+<kbd>V</kbd></span>\n  <span class=\"fx-dropzone__hint\">Butun papkani ham taşlaş mumkin · <button type=\"button\" class=\"fx-dropzone__folder\" data-folder>Papka tanlaş</button></span>\n  <span class=\"fx-dropzone__files\" data-files aria-live=\"polite\"></span>\n</label>",
     "dont": [

@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.220.0",
+    "version": "0.220.1",
     "status": "stable",
     "example": "<ul class=\"fx-listbox\" role=\"listbox\" aria-label=\"Viloyatlar\">\n  <li class=\"fx-listbox__group\" role=\"presentation\">Viloyatlar</li>\n  <li class=\"fx-option\" role=\"option\" id=\"o1\" data-active>Toşkent</li>\n  <li class=\"fx-option\" role=\"option\" id=\"o2\" aria-selected=\"true\">Samarqand</li>\n  <li class=\"fx-option\" role=\"option\" id=\"o3\">Farğona <span class=\"fx-option__hint\">vodiy</span></li>\n</ul>\n<ul class=\"fx-listbox\" role=\"listbox\" aria-multiselectable=\"true\" aria-label=\"Mas'ullar\">\n  <li class=\"fx-option fx-option--lg\" role=\"option\" id=\"p1\" aria-selected=\"true\"><span class=\"fx-avatar\" data-size=\"sm\" data-color=\"yellow\" aria-hidden=\"true\">AK</span><span class=\"fx-option__body\">Aziz Karimov<span class=\"fx-option__desc\">aziz@namuna.uz</span></span></li>\n  <li class=\"fx-option fx-option--lg\" role=\"option\" id=\"p2\"><span class=\"fx-avatar\" data-size=\"sm\" data-color=\"green\" aria-hidden=\"true\">BT</span><span class=\"fx-option__body\">Bobur Toshmatov<span class=\"fx-option__desc\">bobur@namuna.uz</span></span></li>\n</ul>",
     "dont": [

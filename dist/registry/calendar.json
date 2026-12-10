@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.220.0",
+    "version": "0.220.1",
     "status": "stable",
     "example": "<div class=\"fx-calendar\" data-fx-calendar data-value=\"2026-10-17\" data-min=\"2026-10-05\" data-disabled=\"2026-10-21\" data-off-days=\"7\" aria-label=\"Uçraşuv sanasi\"></div>\n<div class=\"fx-calendar\" data-fx-calendar data-mode=\"range\" data-months=\"2\" data-start=\"2026-10-12\" data-end=\"2026-10-19\" aria-label=\"Hisobot davri\"></div>\n<div class=\"fx-calendar\" data-fx-calendar data-mode=\"month\" data-value=\"2026-10\" aria-label=\"Hisobot oyi\"></div>\n<div class=\"fx-calendar\" data-fx-calendar data-mode=\"multiple\" data-value=\"2026-11-02,2026-11-03,2026-11-09,2026-11-16\" data-footer=\"clear\" aria-label=\"Smena kunlari, noyabr\"></div>\n<!-- Hafta raqamlari (4.98) -->\n<div class=\"fx-calendar\" data-fx-calendar data-weeknums data-value=\"2026-10-21\" aria-label=\"Sprint rejasi — hafta raqamlari bilan\"></div>\n<!-- Yil (4.100): faqat yil -->\n<div class=\"fx-calendar\" data-fx-calendar data-mode=\"year\" data-value=\"2024\" data-max=\"2026-12-31\" data-footer=\"today\" aria-label=\"Moliyaviy yil\"></div>\n<!-- Oʻn yilliklardan boshlab: tugʻilgan sana -->\n<div class=\"fx-calendar\" data-fx-calendar data-level=\"decade\" data-value=\"1994-05-12\" data-max=\"2008-12-31\" aria-label=\"Tuğilgan sana\"></div>",
     "dont": [

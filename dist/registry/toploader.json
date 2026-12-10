@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.220.0",
+    "version": "0.220.1",
     "status": "stable",
     "example": "<div class=\"fx-toploader\" role=\"progressbar\" aria-label=\"Sahifa yuklanmoqda\"><span class=\"fx-toploader__bar\"></span></div>\n<div class=\"fx-toploader\" data-state=\"determinate\" role=\"progressbar\" aria-label=\"Yuklanmoqda\" aria-valuenow=\"60\" aria-valuemin=\"0\" aria-valuemax=\"100\" style=\"--_value: 60%; inset-block-start: 8px\"><span class=\"fx-toploader__bar\"></span></div>",
     "dont": [

@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.220.0",
+    "version": "0.220.1",
     "status": "stable",
     "example": "<span class=\"fx-agent-holat\" data-fx-agentholat data-holat=\"oylash\" data-size=\"lg\"></span>\n<span class=\"fx-agent-holat\" data-fx-agentholat data-holat=\"qidiruv\" data-variant=\"chiziq\" data-size=\"lg\"></span>\n<span class=\"fx-agent-holat\" data-fx-agentholat data-holat=\"tayyor\"></span>\n<p class=\"fx-agent-holat-qator\" role=\"status\"><span class=\"fx-agent-holat\" data-fx-agentholat data-holat=\"yozish\" data-size=\"sm\" aria-hidden=\"true\"></span>Jony · Yozyapman…</p>",
     "dont": [

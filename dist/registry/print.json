@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.220.0",
+    "version": "0.220.1",
     "status": "stable",
     "example": "<article class=\"fx-print\" aria-labelledby=\"hf-t\">\n  <header class=\"fx-print__head\">\n    <div>\n      <h1 class=\"fx-print__title\" id=\"hf-t\">Hisob-faktura № 2026-0412</h1>\n      <p class=\"fx-print__meta\">18 oktyabr 2026 · Tölov muddati: 25 oktyabr 2026</p>\n    </div>\n    <div class=\"fx-print__actions\">\n      <button class=\"fx-btn\" data-variant=\"outline\" type=\"button\">PDF yuklab oliş</button>\n      <button class=\"fx-btn\" data-variant=\"primary\" type=\"button\" onclick=\"print()\">Çop etiş</button>\n    </div>\n  </header>\n  <dl class=\"fx-dl\" data-print=\"avoid\">\n    <dt>Sotuvçi</dt><dd>«Çorsu Savdo» MChJ, STIR 305 112 448</dd>\n    <dt>Xaridor</dt><dd>«Ğallaorol Agro» fermer xöjaligi</dd>\n  </dl>\n  <table class=\"fx-table\">\n    <thead><tr><th>Xizmat</th><th>Soni</th><th>Narxi</th><th>Jami</th></tr></thead>\n    <tbody>\n      <tr><td>CRM obunasi (oylik)</td><td>5 kişi</td><td>120 000 söm</td><td>600 000 söm</td></tr>\n      <tr><td>Ma'lumot köçiriş</td><td>1 marta</td><td>450 000 söm</td><td>450 000 söm</td></tr>\n    </tbody>\n    <tfoot><tr><th colspan=\"3\">Jami</th><th>1 050 000 söm</th></tr></tfoot>\n  </table>\n  <p data-print=\"urls\">Tölov tartibi: <a class=\"fx-link\" href=\"https://misol.uz/tolov\">tölov sahifasi</a>.</p>\n  <p data-print=\"only\">Rahbar: ____________ Dilnoza Rahimova  ·  M.Ö.</p>\n  <footer class=\"fx-print__foot\"><span>Savollar: +998 90 123 45 67</span><span>1 / 1</span></footer>\n</article>",
     "dont": [

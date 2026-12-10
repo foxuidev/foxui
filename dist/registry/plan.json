@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.220.0",
+    "version": "0.220.1",
     "status": "stable",
     "example": "<details class=\"fx-plan\" open>\n  <summary class=\"fx-plan__head\"><span class=\"fx-plan__title\">Oktabr hisoboti rejasi</span><span class=\"fx-plan__count\">3/6 <svg data-fx-icon=\"chev\" class=\"fx-plan__chev\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M9 6l6 6-6 6\"/></svg></span><progress class=\"fx-plan__bar\" max=\"6\" value=\"3\" aria-label=\"Reja bajarilişi\"></progress></summary>\n  <ol class=\"fx-plan__list\">\n    <li class=\"fx-plan__item\" data-state=\"done\"><span><span class=\"fx-sr-only\">Bajarildi: </span>Mijozlar jadvalini öqiş</span></li>\n    <li class=\"fx-plan__item\" data-state=\"done\"><span><span class=\"fx-sr-only\">Bajarildi: </span>Nofaol yozuvlarni topiş</span></li>\n    <li class=\"fx-plan__item\" data-state=\"done\"><span><span class=\"fx-sr-only\">Bajarildi: </span>Ruxsat söraş</span></li>\n    <li class=\"fx-plan__item\" data-state=\"active\" aria-current=\"step\"><span><span class=\"fx-sr-only\">Hozir bajarilmoqda: </span>Arxivga köçiriş</span></li>\n    <li class=\"fx-plan__item\" data-state=\"pending\"><span><span class=\"fx-sr-only\">Kutmoqda: </span>Hisobotni qayta hisoblaş</span></li>\n    <li class=\"fx-plan__item\" data-state=\"skipped\"><span><span class=\"fx-sr-only\">Ötkazib yuborildi: </span>Telegramga xabar yuboriş</span></li>\n  </ol>\n</details>",
     "dont": [

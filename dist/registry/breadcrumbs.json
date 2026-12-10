@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.220.0",
+    "version": "0.220.1",
     "status": "stable",
     "example": "<nav aria-label=\"Yöl\"><ol class=\"fx-breadcrumbs\">\n  <li><a href=\"#\">Mijozlar</a></li>\n  <li><a href=\"#\">Obunaçilar</a></li>\n  <li><span aria-current=\"page\">Aziz Karimov</span></li>\n</ol></nav>\n\n<nav aria-label=\"Yöl (qisqartirilgan)\"><ol class=\"fx-breadcrumbs\">\n  <li><a href=\"#\">Boş sahifa</a></li>\n  <li><button class=\"fx-breadcrumbs__more\" popovertarget=\"bc-more\" aria-haspopup=\"menu\" aria-label=\"Yaşirin bölimlar\">…</button>\n    <div class=\"fx-menu\" id=\"bc-more\" role=\"menu\" popover data-fx-menu>\n      <a class=\"fx-menu__item\" role=\"menuitem\" href=\"#\">Mijozlar</a>\n      <a class=\"fx-menu__item\" role=\"menuitem\" href=\"#\">Obunaçilar</a>\n    </div></li>\n  <li><a href=\"#\">2026</a></li>\n  <li><button class=\"fx-breadcrumbs__switch\" popovertarget=\"bc-sw\" aria-haspopup=\"menu\">Arizalar <svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"m4 6 4 4 4-4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button>\n    <div class=\"fx-menu\" id=\"bc-sw\" role=\"menu\" popover data-fx-menu>\n      <a class=\"fx-menu__item\" role=\"menuitem\" href=\"#\">Arizalar</a>\n      <a class=\"fx-menu__item\" role=\"menuitem\" href=\"#\">Buyurtmalar</a>\n      <a class=\"fx-menu__item\" role=\"menuitem\" href=\"#\">Tölovlar</a>\n    </div></li>\n  <li><span aria-current=\"page\">Aziz Karimov</span></li>\n</ol></nav>",
     "dont": [

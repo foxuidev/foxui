@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.220.0",
+    "version": "0.220.1",
     "status": "stable",
     "example": "<div class=\"fx-toast\" id=\"t1\" popover=\"manual\" role=\"status\" data-tone=\"success\">\n  Saqlandi\n  <button class=\"fx-toast__action\" type=\"button\">Qaytariş</button>\n</div>\n<button class=\"fx-btn\" popovertarget=\"t1\" popovertargetaction=\"show\">Körsatiş</button>\n<div class=\"fx-toaster\" data-fx-toaster data-timer data-placement=\"bottom-end\"></div>\n<button class=\"fx-btn\" onclick=\"fxToast({text:'Ariza saqlandi', tone:'success', action:{label:'Qaytariş'}})\">Toast çiqariş</button>\n<button class=\"fx-btn\" onclick=\"fxToast.promise(new Promise(r=>setTimeout(r,1500)),{loading:'Yuborilmoqda…',success:'Yuborildi',error:'Yuborib bölmadi'})\">Promise</button>",
     "dont": [

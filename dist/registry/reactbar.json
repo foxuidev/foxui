@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.220.0",
+    "version": "0.220.1",
     "status": "stable",
     "example": "<div class=\"fx-reactbar\" role=\"group\" aria-label=\"Reaksiyalar\" data-fx-reactbar>\n  <button class=\"fx-reactbar__item\" type=\"button\" aria-pressed=\"true\" data-label=\"Yoqdi\"><span class=\"fx-reactbar__emoji\" aria-hidden=\"true\">👍</span><span class=\"fx-reactbar__count\">12</span></button>\n  <button class=\"fx-reactbar__item\" type=\"button\" aria-pressed=\"false\" data-label=\"Tabriklayman\"><span class=\"fx-reactbar__emoji\" aria-hidden=\"true\">🎉</span><span class=\"fx-reactbar__count\">4</span></button>\n  <button class=\"fx-reactbar__item\" type=\"button\" aria-pressed=\"false\" data-label=\"Körib çiqaman\"><span class=\"fx-reactbar__emoji\" aria-hidden=\"true\">👀</span><span class=\"fx-reactbar__count\">2</span></button>\n</div>",
     "dont": [

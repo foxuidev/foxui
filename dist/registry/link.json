@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.220.0",
+    "version": "0.220.1",
     "status": "stable",
     "example": "<p>Batafsil: <a class=\"fx-link\" href=\"#\">foydalaniş şartlari</a>.</p>\n<p><a class=\"fx-link\" data-tone=\"muted\" href=\"#\">Yordam markazi</a></p>\n<a class=\"fx-link\" href=\"https://example.uz\" target=\"_blank\" rel=\"noopener\">Hujjatlar<span class=\"fx-sr-only\"> (yangi oynada)</span></a> <a class=\"fx-link\" data-variant=\"more\" href=\"#\">Hammasi</a>\n<nav aria-label=\"Pastki menyu\" style=\"display:flex;flex-wrap:wrap;gap:var(--fx-space-5);margin-block-start:var(--fx-space-4)\"><a class=\"fx-link\" data-underline=\"grow\" data-tone=\"muted\" href=\"#\">Narxlar</a><a class=\"fx-link\" data-underline=\"grow\" data-tone=\"muted\" href=\"#\">Hujjatlar</a><a class=\"fx-link\" data-underline=\"grow\" data-tone=\"muted\" href=\"#\">Nima yangi</a><a class=\"fx-link\" data-underline=\"grow\" data-weight=\"bold\" href=\"#\">Boğlaniş</a></nav>",
     "dont": [

@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.220.0",
+    "version": "0.220.1",
     "status": "stable",
     "example": "<span class=\"fx-delta\" data-dir=\"up\" data-tone=\"good\">+12,4% <span class=\"fx-delta__period\">ötgan oyga nisbatan</span></span>\n<span class=\"fx-delta\" data-dir=\"down\" data-tone=\"good\">−3,1% <span class=\"fx-delta__period\">xarajat</span></span>\n<span class=\"fx-delta\" data-dir=\"down\" data-tone=\"bad\">−8% <span class=\"fx-delta__period\">arizalar</span></span>\n<span class=\"fx-delta\" data-dir=\"flat\">0%</span>\n<span style=\"display:inline-flex;flex-wrap:wrap;gap:var(--fx-space-2)\"><span class=\"fx-delta\" data-variant=\"chip\" data-dir=\"up\" data-tone=\"good\">+3,3%</span><span class=\"fx-delta\" data-variant=\"chip\" data-dir=\"down\" data-tone=\"bad\">−2,1%</span><span class=\"fx-delta\" data-variant=\"chip\" data-dir=\"flat\">0,0%</span><span class=\"fx-delta\" data-variant=\"chip\" data-size=\"md\" data-dir=\"up\" data-tone=\"good\">+12,5% <span class=\"fx-delta__period\">oyma-oy</span></span></span>",
     "dont": [

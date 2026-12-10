@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.220.0",
+    "version": "0.220.1",
     "status": "stable",
     "example": "<div class=\"fx-terminal\" data-fx-terminal data-fx-scheme=\"dark\" data-dots=\"color\" role=\"figure\" aria-label=\"FoxUI'ni örnatiş\">\n  <div class=\"fx-terminal__bar\">\n    <span class=\"fx-terminal__dots\" aria-hidden=\"true\"><i></i><i></i><i></i></span>\n    <p class=\"fx-terminal__title\">~/loyiha</p>\n    <button class=\"fx-btn\" data-variant=\"ghost\" data-size=\"xs\" type=\"button\" data-terminal=\"replay\">Qayta</button>\n  </div>\n  <pre class=\"fx-terminal__body\"><span class=\"fx-terminal__line\" data-kind=\"cmd\">npx foxui init</span><span class=\"fx-terminal__line\" data-kind=\"out\">Mavzu: amethyst · Uslub: Aylana · Shrift: Inter</span><span class=\"fx-terminal__line\" data-kind=\"ok\">foxui.css, foxui.js va AGENTS.md qoʻshildi</span><span class=\"fx-terminal__line\" data-kind=\"cmd\">npx foxui add pricing hero faq</span><span class=\"fx-terminal__line\" data-kind=\"out\">3 ta naqsh · 0 ta bogʻliqlik</span><span class=\"fx-terminal__line\" data-kind=\"ok\">Tayyor — npm run dev</span></pre>\n</div>",
     "dont": [

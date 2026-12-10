@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.220.0",
+    "version": "0.220.1",
     "status": "stable",
     "example": "<div class=\"fx-views\" role=\"group\" aria-label=\"Saqlangan körinişlar\">\n  <button class=\"fx-views__item\" type=\"button\" aria-pressed=\"true\">Hammasi <span class=\"fx-views__count\">248</span></button>\n  <button class=\"fx-views__item\" type=\"button\" aria-pressed=\"false\">Muddati ötgan <span class=\"fx-views__count\" data-tone=\"error\">12</span></button>\n  <button class=\"fx-views__item\" type=\"button\" aria-pressed=\"false\">Mening arizalarim <span class=\"fx-views__count\">31</span></button>\n  <button class=\"fx-views__item\" type=\"button\" aria-pressed=\"false\">Tölanmagan <span class=\"fx-views__count\">47</span></button>\n  <button class=\"fx-btn fx-views__add\" data-variant=\"ghost\" data-size=\"sm\" type=\"button\">+ Köriniş saqlaş</button>\n</div>",
     "dont": [

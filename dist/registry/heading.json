@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.220.0",
+    "version": "0.220.1",
     "status": "stable",
     "example": "<h1 class=\"fx-heading\" data-size=\"display\">Mijozlar bazasi</h1>\n<h2 class=\"fx-heading\" data-size=\"h2\">Bugungi arizalar</h2>\n<h2 class=\"fx-heading\" data-size=\"h4\" data-tone=\"secondary\">Keça (semantik h2, vizual h4)</h2>\n<h3 class=\"fx-heading\" data-size=\"h3\" data-truncate style=\"max-inline-size:16rem\">Juda uzun sarlavha bir qatorga qisqartiriladi</h3>",
     "dont": [

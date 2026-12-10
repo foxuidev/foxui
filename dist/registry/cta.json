@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.220.0",
+    "version": "0.220.1",
     "status": "stable",
     "example": "<section class=\"fx-cta\" aria-labelledby=\"cta-t\">\n  <div class=\"fx-bg\" data-pattern=\"grid\" data-on=\"brand\" data-fade=\"top\" aria-hidden=\"true\"></div>\n  <h2 class=\"fx-cta__title\" id=\"cta-t\">Keyingi saytingizni FoxUI bilan quring</h2>\n  <p class=\"fx-cta__text\">Oçiq yadroni bugun örnating — obuna kerak bölganda yangilaniş va MCP ulanadi.</p>\n  <div class=\"fx-cta__actions\"><a class=\"fx-btn\" data-variant=\"primary\" data-size=\"lg\" href=\"#\">Bepul boşlaş</a><a class=\"fx-btn\" data-size=\"lg\" href=\"#\">Narxlarni köriş</a></div>\n</section>\n<section class=\"fx-cta\" data-tone=\"subtle\" data-layout=\"split\" aria-labelledby=\"cta-n\" style=\"margin-block-start:var(--fx-space-6)\">\n  <h2 class=\"fx-cta__title\" id=\"cta-n\">«Nima yangi» xatini oling</h2>\n  <p class=\"fx-cta__text\">Har relizda bitta qisqa xat: yangi komponentlar va özgarişlar. Spam yöq.</p>\n  <form class=\"fx-cta__form\" action=\"#\" onsubmit=\"event.preventDefault(); const s=this.closest('.fx-cta'); s.dataset.state='success'; s.querySelector('.fx-cta__status').textContent='Rahmat! Tasdiqlash xati pochtangizga yuborildi.';\">\n    <label class=\"fx-sr-only\" for=\"cta-email\">Email manzil</label>\n    <input class=\"fx-input\" id=\"cta-email\" type=\"email\" required autocomplete=\"email\" placeholder=\"siz@misol.uz\">\n    <button class=\"fx-btn\" data-variant=\"primary\" type=\"submit\">Obuna böliş</button>\n  </form>\n  <p class=\"fx-cta__hint\">Istalgan payt bitta havola bilan bekor qilasiz.</p>\n  <p class=\"fx-cta__status\" role=\"status\"></p>\n</section>",
     "dont": [

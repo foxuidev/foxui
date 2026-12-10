@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.220.0",
+    "version": "0.220.1",
     "status": "stable",
     "example": "<div class=\"fx-persona\">\n  <span class=\"fx-avatar\" data-color=\"yellow\" data-status=\"active\" role=\"img\" aria-label=\"Aziz Karimov\">AK</span>\n  <span class=\"fx-persona__text\"><span class=\"fx-persona__name\">Aziz Karimov</span><span class=\"fx-persona__meta\">Savdo menejeri · onlayn</span></span>\n  <span class=\"fx-persona__end\"><button class=\"fx-btn\" type=\"button\">Yoziş</button></span>\n</div>\n<div class=\"fx-persona\" data-size=\"sm\"><span class=\"fx-persona__text\"><span class=\"fx-persona__name\">Bobur Toshmatov</span><span class=\"fx-persona__meta\">bobur@namuna.uz</span></span></div>",
     "dont": [

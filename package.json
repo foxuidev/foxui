@@ -1,7 +1,7 @@
 {
   "name": "foxuidev",
-  "version": "0.220.0",
-  "description": "FoxUI — bepul yadro: tokenlar, mavzular, 291 komponent, qöriqçi va CLI. MCP — bepul komponentlar uçun. Pro (15 og'ir vidjet, tayyor ilovalar, MCP Pro) — foxui.dev.",
+  "version": "0.220.1",
+  "description": "FoxUI — free open-source web design system (MIT): design tokens, themes, 291 components, guard CLI, and local MCP server. Pro (15 complex widgets, ready apps, Pro MCP) at https://foxui.dev",
   "type": "module",
   "license": "MIT",
   "homepage": "https://foxui.dev",
@@ -55,7 +55,8 @@
     "dist/",
     "LICENSE",
     "LICENSE-phosphor.txt",
-    "README.md"
+    "README.md",
+    "README.uz.md"
   ],
   "sideEffects": [
     "*.css"
@@ -63,6 +64,18 @@
   "engines": {
     "node": ">=20"
   },
+  "keywords": [
+    "design-system",
+    "ui-components",
+    "css",
+    "design-tokens",
+    "web-components",
+    "mcp",
+    "ai",
+    "themes",
+    "zero-dependency",
+    "mit"
+  ],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/foxuidev/foxui.git"

@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.220.0",
+    "version": "0.220.1",
     "status": "stable",
     "example": "<div style=\"display:flex;flex-wrap:wrap;gap:var(--fx-space-8);align-items:end\">\n  <label class=\"fx-knob-field\"><div class=\"fx-knob\" data-fx-knob data-min=\"0\" data-max=\"100\" data-value=\"65\" data-unit=\"%\" data-name=\"ovoz\" aria-label=\"Qönğiroq ovozi\"></div>Qönğiroq ovozi</label>\n  <label class=\"fx-knob-field\"><div class=\"fx-knob\" data-fx-knob data-min=\"16\" data-max=\"30\" data-step=\"0.5\" data-value=\"22.5\" data-unit=\"°C\" aria-label=\"Ofis harorati\"></div>Ofis harorati</label>\n  <label class=\"fx-knob-field\"><div class=\"fx-knob\" data-fx-knob data-type=\"angle\" data-value=\"135\" data-name=\"burchak\" aria-label=\"Gradient burçagi\"></div>Gradient burçagi</label>\n  <label class=\"fx-knob-field\"><div class=\"fx-knob\" data-fx-knob data-size=\"sm\" data-value=\"30\" data-unit=\"%\" aria-label=\"Şaffoflik\"></div>Şaffoflik</label>\n</div>",
     "dont": [

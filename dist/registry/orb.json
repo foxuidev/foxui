@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.220.0",
+    "version": "0.220.1",
     "status": "stable",
     "example": "<span class=\"fx-orb\" data-fx-orb data-size=\"xl\" role=\"img\" aria-label=\"Guli, tinç\"><span class=\"fx-orb__wave\"></span><span class=\"fx-orb__wave\"></span><span class=\"fx-orb__wave\"></span></span>\n<span class=\"fx-orb\" data-fx-orb data-size=\"xl\" data-state=\"thinking\" role=\"img\" aria-label=\"Guli öylayapti\"><span class=\"fx-orb__wave\"></span><span class=\"fx-orb__wave\"></span><span class=\"fx-orb__wave\"></span></span>\n<span class=\"fx-orb\" data-fx-orb data-size=\"lg\" data-color=\"coral\" role=\"img\" aria-label=\"Guli, koral rangda\"><span class=\"fx-orb__wave\"></span><span class=\"fx-orb__wave\"></span><span class=\"fx-orb__wave\"></span></span>\n<span class=\"fx-orb\" data-fx-orb role=\"img\" aria-label=\"Guli\"><span class=\"fx-orb__wave\"></span><span class=\"fx-orb__wave\"></span><span class=\"fx-orb__wave\"></span></span>\n<span class=\"fx-orb\" data-fx-orb data-size=\"sm\" role=\"img\" aria-label=\"Guli\"><span class=\"fx-orb__wave\"></span><span class=\"fx-orb__wave\"></span><span class=\"fx-orb__wave\"></span></span>",
     "dont": [

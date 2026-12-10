@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.220.0",
+    "version": "0.220.1",
     "status": "stable",
     "example": "<h3 class=\"fx-heading\" style=\"margin:0\"><span class=\"fx-inline-edit\" data-fx-inlineedit data-placeholder=\"Nom qöşing\">\n  <button type=\"button\" class=\"fx-inline-edit__view\" aria-label=\"Loyiha nomini tahrirlaş\">Çorsu Market — yangi sayt</button>\n  <input class=\"fx-input fx-inline-edit__input\" aria-label=\"Loyiha nomi\" value=\"Chorsu Market — yangi sayt\" required hidden>\n</span></h3>\n<p><span class=\"fx-inline-edit\" data-fx-inlineedit data-placeholder=\"Izoh qöşing\"><button type=\"button\" class=\"fx-inline-edit__view\" data-empty aria-label=\"Izohni tahrirlaş\">Izoh qöşing</button><input class=\"fx-input fx-inline-edit__input\" aria-label=\"Izoh\" hidden></span></p>",
     "dont": [

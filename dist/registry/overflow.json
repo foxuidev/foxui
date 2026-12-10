@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.220.0",
+    "version": "0.220.1",
     "status": "stable",
     "example": "<div class=\"fx-overflow\" data-fx-overflow style=\"max-inline-size:16rem\">\n  <span class=\"fx-chip\" data-type=\"tag\">Toşkent</span><span class=\"fx-chip\" data-type=\"tag\">Obuna</span><span class=\"fx-chip\" data-type=\"tag\">Korxona</span><span class=\"fx-chip\" data-type=\"tag\">VIP</span><span class=\"fx-chip\" data-type=\"tag\">Qaytgan</span>\n  <button class=\"fx-overflow__more\" type=\"button\" hidden></button>\n</div>",
     "dont": [

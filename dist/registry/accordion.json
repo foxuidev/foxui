@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.220.0",
+    "version": "0.220.1",
     "status": "stable",
     "example": "<div class=\"fx-accordion\">\n  <details class=\"fx-accordion__item\" name=\"faq\" open>\n    <summary class=\"fx-accordion__summary\">Obuna tugasa nima böladi?</summary>\n    <div class=\"fx-accordion__body\">Yuklab olingan versiyalar sizda abadiy qoladi; yangilaniş va MCP töxtaydi.</div>\n  </details>\n  <details class=\"fx-accordion__item\" name=\"faq\">\n    <summary class=\"fx-accordion__summary\">Neçta qurilmada işlaydi?</summary>\n    <div class=\"fx-accordion__body\">Bitta litsenziya — bitta odam, 3 ta qurilma.</div>\n  </details>\n</div>\n<div class=\"fx-accordion\" data-variant=\"separated\"><details class=\"fx-accordion__item\" name=\"b2\"><summary class=\"fx-accordion__summary\">Tölov<span class=\"fx-accordion__meta\">3 ta</span></summary><div class=\"fx-accordion__body\">Tafsilot.</div></details></div>",
     "dont": [

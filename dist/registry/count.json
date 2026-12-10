@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.220.0",
+    "version": "0.220.1",
     "status": "stable",
     "example": "<button class=\"fx-btn\" data-shape=\"icon\" aria-label=\"Xabarlar, 3 ta yangi\" style=\"position: relative\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 6h16v12H4z\"/><path d=\"m4 7 8 6 8-6\"/></svg><span class=\"fx-count\" aria-hidden=\"true\">3</span></button>\n<button class=\"fx-btn\" data-shape=\"icon\" aria-label=\"Bildirişnomalar, yangisi bor\" style=\"position: relative\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15z\"/><path d=\"M10 21h4\"/></svg><span class=\"fx-count\" data-shape=\"dot\" aria-hidden=\"true\"></span></button>\n<span class=\"fx-count\" data-inline data-tone=\"neutral\">12</span>",
     "dont": [

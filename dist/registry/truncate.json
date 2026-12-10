@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.220.0",
+    "version": "0.220.1",
     "status": "stable",
     "example": "<div class=\"fx-truncate\" data-fx-truncate data-lines=\"2\" style=\"max-inline-size:20rem\">\n  <p class=\"fx-truncate__text\">Mijoz yangi tarif haqida söradi: yillik obuna narxi, qurilmalar soni va yangilanişlar qanday işlaşi. Javobni ertaga ertalab yuboriş kerak.</p>\n  <button class=\"fx-truncate__toggle\" type=\"button\" aria-expanded=\"false\">Köproq</button>\n</div>\n<div class=\"fx-truncate\" data-fx-truncate data-mode=\"middle\" style=\"max-inline-size:14rem\"><span class=\"fx-truncate__start\">loyiha/hujjatlar/şartnomalar/2026/oktabr/</span><span class=\"fx-truncate__end\">shartnoma.pdf</span></div>",
     "dont": [

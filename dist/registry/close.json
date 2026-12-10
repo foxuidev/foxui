@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.220.0",
+    "version": "0.220.1",
     "status": "stable",
     "example": "<button class=\"fx-close\" type=\"button\" aria-label=\"Yopiş\"></button>\n<button class=\"fx-close\" type=\"button\" data-size=\"sm\" aria-label=\"Bildirişnomani yopiş\"></button>\n<button class=\"fx-close\" type=\"button\" data-size=\"lg\" aria-label=\"Oynani yopiş\"></button>\n<button class=\"fx-close\" type=\"button\" data-variant=\"ghost\" aria-label=\"Yopiş\"></button>",
     "dont": [

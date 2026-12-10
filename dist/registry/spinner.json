@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.220.0",
+    "version": "0.220.1",
     "status": "stable",
     "example": "<span class=\"fx-spinner\" role=\"status\" aria-label=\"Yuklanmoqda\"></span>\n<span class=\"fx-spinner\" data-size=\"lg\" role=\"status\" aria-label=\"Hisobot tayyorlanmoqda\"></span>\n<span class=\"fx-spinner-text\" role=\"status\"><span class=\"fx-spinner\" data-variant=\"dots\" aria-hidden=\"true\"></span>Saqlanmoqda…</span>\n<span class=\"fx-spinner-text\" role=\"status\" style=\"margin-block-start:var(--fx-space-4)\"><span class=\"fx-spinner\" data-variant=\"morph\" aria-hidden=\"true\"></span>Hisobot yiğilmoqda…</span>\n<span class=\"fx-spinner-shell\" role=\"status\" aria-label=\"AI javob tayyorlamoqda\"><span class=\"fx-spinner\" data-variant=\"morph\" data-size=\"lg\" aria-hidden=\"true\"></span></span>",
     "dont": [

@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.220.0",
+    "version": "0.220.1",
     "status": "stable",
     "example": "<ol class=\"fx-steps\" aria-label=\"Obuna böliş\" style=\"inline-size:100%\">\n  <li class=\"fx-steps__item\" data-state=\"done\"><span class=\"fx-steps__label\">Tarif</span></li>\n  <li class=\"fx-steps__item\" aria-current=\"step\"><span class=\"fx-steps__label\">Tölov</span></li>\n  <li class=\"fx-steps__item\"><span class=\"fx-steps__label\">Tasdiq</span></li>\n</ol>\n<ol class=\"fx-steps\" data-orientation=\"vertical\"><li class=\"fx-steps__item\" data-state=\"done\"><a href=\"#a\"><span class=\"fx-steps__text\"><span class=\"fx-steps__label\">Hisob</span><span class=\"fx-steps__desc\">Poçta tasdiqlandi</span></span></a></li><li class=\"fx-steps__item\" aria-current=\"step\"><span class=\"fx-steps__text\"><span class=\"fx-steps__label\">Tölov</span><span class=\"fx-steps__desc\">Karta ma'lumotlari</span></span></li><li class=\"fx-steps__item\"><span class=\"fx-steps__label\">Tayyor</span></li></ol>\n<!-- Bosiladigan qadamlar (4.141): oʻtilganiga qaytish -->\n<ol class=\"fx-steps\" data-fx-steps data-clickable data-orientation=\"auto\" aria-label=\"Buyurtma rasmiylaştiriş\" style=\"inline-size:100%\">\n  <li class=\"fx-steps__item\" data-state=\"done\"><span class=\"fx-steps__label\">Savat</span></li>\n  <li class=\"fx-steps__item\" data-state=\"done\"><span class=\"fx-steps__label\">Yetkaziş manzili</span></li>\n  <li class=\"fx-steps__item\" aria-current=\"step\"><span class=\"fx-steps__label\">Tölov</span></li>\n  <li class=\"fx-steps__item\"><span class=\"fx-steps__label\">Tasdiq</span></li>\n</ol>",
     "dont": [

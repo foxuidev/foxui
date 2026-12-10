@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.220.0",
+    "version": "0.220.1",
     "status": "stable",
     "example": "<div class=\"fx-scrollarea\" data-fx-scrollarea aria-label=\"Oxirgi buyurtmalar\" role=\"region\" style=\"max-block-size: 9rem; max-inline-size: 22rem\">\n  <p>Buyurtma #1040 — yetkazib berilmoqda.</p>\n  <p>Buyurtma #1041 — tayyorlanmoqda.</p>\n  <p>Buyurtma #1042 — tölov kutilmoqda.</p>\n  <p>Buyurtma #1043 — yakunlandi.</p>\n  <p>Buyurtma #1044 — yetkazib berilmoqda.</p>\n  <p>Buyurtma #1045 — tayyorlanmoqda.</p>\n  <p>Buyurtma #1046 — tölov kutilmoqda.</p>\n  <p>Buyurtma #1047 — yakunlandi.</p>\n  <p>Buyurtma #1048 — yetkazib berilmoqda.</p>\n  <p>Buyurtma #1049 — tayyorlanmoqda.</p>\n</div>\n<div class=\"fx-scrollarea\" data-fx-scrollarea data-edge=\"blur\" aria-label=\"Bugungi vazifalar\" role=\"region\" style=\"max-block-size: 9rem; max-inline-size: 22rem; margin-block-start: var(--fx-space-4)\">\n  <p>09:00 — Jasur Qodirovga qönğiroq.</p>\n  <p>10:30 — «Baraka» MChJ bilan uçraşuv.</p>\n  <p>12:00 — Hisob-faktura yuboriş.</p>\n  <p>14:00 — Yangi mijozlar röyxatini tekşiriş.</p>\n  <p>15:30 — Ğolib Ergashevga taklif.</p>\n  <p>17:00 — Kunlik hisobot.</p>\n</div>",
     "dont": [

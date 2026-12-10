@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.220.0",
+    "version": "0.220.1",
     "status": "stable",
     "example": "<div class=\"fx-cursor\" data-fx-cursor data-native=\"hide\" style=\"display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:var(--fx-space-4);padding:var(--fx-space-6);border-radius:var(--fx-radius-surface);background:var(--fx-bg-subtle)\">\n  <a class=\"fx-card\" href=\"#\" style=\"text-decoration:none;color:inherit\"><h3 class=\"fx-card__title\">Samarqand Grand</h3><p class=\"fx-card__text\">Mehmonxona sayti · 2026</p></a>\n  <a class=\"fx-card\" href=\"#\" style=\"text-decoration:none;color:inherit\"><h3 class=\"fx-card__title\">Tong maktabi</h3><p class=\"fx-card__text\">LMS · 2026</p></a>\n  <span class=\"fx-cursor__pointer\" data-variant=\"bubble\"><span class=\"fx-cursor__label\">Loyihani köriş →</span></span>\n</div>\n<div class=\"fx-cursor\" data-fx-cursor data-native=\"hide\" style=\"margin-block-start:var(--fx-space-4);block-size:12rem;border:var(--fx-border-width-default) dashed var(--fx-border-color-default);border-radius:var(--fx-radius-surface);display:grid;place-items:center;color:var(--fx-text-secondary)\">\n  <p style=\"margin:0\">Jamoaviy doska: kursorni şu yerga olib keling</p>\n  <span class=\"fx-cursor__pointer\" data-color=\"pink\"><svg class=\"fx-cursor__arrow\" viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M3 2l14 6.5-6 1.8L8.2 16.5z\"/></svg><span class=\"fx-cursor__label\">Dilnoza</span></span>\n</div>",
     "dont": [

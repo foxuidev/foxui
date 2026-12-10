@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.220.0",
+    "version": "0.220.1",
     "status": "stable",
     "example": "<article class=\"fx-card fx-watermark\" data-fx-watermark data-text=\"Maxfiy · Dilnoza Yusupova · 18.10.2026 14:05\" style=\"padding:var(--fx-space-6);max-inline-size:40rem\">\n  <h3>Oktyabr çoragi — moliyaviy hisobot</h3>\n  <p>Umumiy tuşum: <strong>1 850 000 000 söm</strong> (+12 % ötgan çorakka nisbatan). Eng katta bitim — «Samarqand Savdo» bilan, 245 000 000 söm.</p>\n  <p>Debitorlik qarzi: 312 000 000 söm, şundan muddati ötgani — 48 000 000 söm (7 mijoz).</p>\n  <p>Hujjat faqat rahbariyat uçun. Tarqatiş taqiqlanadi.</p>\n</article>\n<div class=\"fx-watermark\" data-fx-watermark data-density=\"high\" data-tone=\"danger\" data-text=\"NAMUNA\" style=\"margin-block-start:var(--fx-space-4);padding:var(--fx-space-6);border:var(--fx-border-width-default) dashed var(--fx-border-color-strong);border-radius:var(--fx-radius-surface);max-inline-size:40rem\">\n  <p><strong>Hisob-faktura №HF-0451</strong> · «Tong Maktabi» MChJ · 4 200 000 söm</p>\n  <p>Demo rejimda yaratilgan — haqiqiy hujjat emas.</p>\n</div>",
     "dont": [

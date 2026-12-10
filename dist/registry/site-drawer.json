@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.220.0",
+    "version": "0.220.1",
     "status": "stable",
     "example": "<button class=\"fx-btn\" commandfor=\"site-drawer\" command=\"show-modal\" aria-label=\"Menyu\">Menyu</button>\n<dialog class=\"fx-site-drawer\" id=\"site-drawer\" aria-label=\"Asosiy menyu\" data-fx-sitedrawer>\n  <div class=\"fx-site-drawer__head\"><span>Çorsu</span><button class=\"fx-close\" type=\"button\" commandfor=\"site-drawer\" command=\"close\" aria-label=\"Yopiş\"></button></div>\n  <nav class=\"fx-site-drawer__body\" aria-label=\"Asosiy\">\n    <details class=\"fx-site-drawer__group\">\n      <summary>Mahsulot</summary>\n      <div class=\"fx-site-drawer__sub\">\n        <a class=\"fx-site-drawer__link\" href=\"#\">Onlayn dökon</a>\n        <a class=\"fx-site-drawer__link\" href=\"#\">CRM</a>\n      </div>\n    </details>\n    <a class=\"fx-site-drawer__link\" href=\"#\" aria-current=\"page\">Narxlar</a>\n    <a class=\"fx-site-drawer__link\" href=\"#\">Hujjatlar</a>\n  </nav>\n  <div class=\"fx-site-drawer__foot\"><a class=\"fx-btn\" href=\"#\">Kiriş</a><a class=\"fx-btn\" data-variant=\"primary\" href=\"#\">Boşlaş</a></div>\n</dialog>",
     "dont": [

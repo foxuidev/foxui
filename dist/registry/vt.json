@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.220.0",
+    "version": "0.220.1",
     "status": "stable",
     "example": "<!-- har ikki sahifada: <html lang=\"uz\" data-fx-vt=\"axis\"> -->\n<header class=\"fx-vt-static\" style=\"padding: var(--fx-space-3) 0\"><strong>Mijozlar</strong></header>\n<div class=\"fx-grid\" data-min=\"sm\" data-gap=\"4\">\n  <a class=\"fx-card\" href=\"#bitim-12\" data-fx-vt data-vt-name=\"bitim-12\" style=\"color: inherit; text-decoration: none\">\n    <h3 class=\"fx-card__title\">«Ofis mebeli» bitimi</h3>\n    <p class=\"fx-card__text\">18 400 000 söm · muzokara</p>\n  </a>\n  <a class=\"fx-card\" href=\"#bitim-13\" data-fx-vt data-vt-name=\"bitim-13\" style=\"color: inherit; text-decoration: none\">\n    <h3 class=\"fx-card__title\">«Server ijarasi» bitimi</h3>\n    <p class=\"fx-card__text\">6 200 000 söm · taklif yuborildi</p>\n  </a>\n</div>\n<button class=\"fx-btn\" type=\"button\" onclick=\"fxTransition(() => document.querySelector('.fx-grid').classList.toggle('fx-stack'), { type: 'forward' })\">Körinişni almaştiriş</button>",
     "dont": [

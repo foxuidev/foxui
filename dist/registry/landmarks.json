@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.220.0",
+    "version": "0.220.1",
     "status": "stable",
     "example": "<div class=\"fx-landmarks\" data-fx-landmarks style=\"display: grid; gap: var(--fx-space-3)\">\n  <header style=\"display: flex; gap: var(--fx-space-3); align-items: center\">\n    <strong>Mijozlar bazasi</strong>\n    <search><input class=\"fx-input\" type=\"search\" placeholder=\"Mijoz qidiriş\" aria-label=\"Mijoz qidiriş\"></search>\n  </header>\n  <nav aria-label=\"Bölimlar\"><a class=\"fx-link\" href=\"#\">Arizalar</a> · <a class=\"fx-link\" href=\"#\" aria-current=\"page\">Mijozlar</a> · <a class=\"fx-link\" href=\"#\">Hisobotlar</a></nav>\n  <main>\n    <h2 class=\"fx-heading\" data-size=\"sm\">Faol mijozlar</h2>\n    <button class=\"fx-btn\" type=\"button\">Dilnoza Rahimova</button>\n    <button class=\"fx-btn\" type=\"button\">Sardor Toʻxtayev</button>\n  </main>\n  <aside aria-label=\"Tafsilot\"><button class=\"fx-btn\" data-variant=\"ghost\" type=\"button\">Izoh qöşiş</button></aside>\n  <footer><p class=\"fx-text\" data-tone=\"tertiary\">F6 — keyingi hudud, Shift+F6 — oldingisi</p></footer>\n</div>",
     "dont": [

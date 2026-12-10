@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.220.0",
+    "version": "0.220.1",
     "status": "stable",
     "example": "<ol class=\"fx-trace\" aria-label=\"Mister Fox qadamlari\">\n  <li class=\"fx-trace__step\" data-state=\"done\"><span class=\"fx-trace__title\"> inventarizatsiyasi</span><time class=\"fx-trace__time\">8 daq</time></li>\n  <li class=\"fx-trace__step\" data-state=\"done\"><span class=\"fx-trace__title\">0.15.0 build va sinovlar</span><time class=\"fx-trace__time\">2 daq</time>\n    <details class=\"fx-trace__detail\"><summary>Tafsilot</summary><pre>build: 43 komponent\\ncheck: toza</pre></details></li>\n  <li class=\"fx-trace__step\" data-state=\"running\"><span class=\"fx-trace__title\">Sayt yönalişlari</span><time class=\"fx-trace__time\">hozir</time></li>\n  <li class=\"fx-trace__step\" data-state=\"waiting\"><span class=\"fx-trace__title\">Ustoz tanlovi</span></li>\n</ol>\n<details class=\"fx-trace-group\"><summary class=\"fx-trace-group__summary\">3 qadam · 12 s</summary><ol class=\"fx-trace\"><li class=\"fx-trace__step\"><span class=\"fx-trace__title\">Qidiriş</span><span class=\"fx-trace__time\">4 s</span></li></ol></details>",
     "dont": [

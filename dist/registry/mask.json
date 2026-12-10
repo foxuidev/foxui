@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.220.0",
+    "version": "0.220.1",
     "status": "stable",
     "example": "<label class=\"fx-field\" for=\"tel\"><span class=\"fx-label\">Telefon</span>\n<input class=\"fx-input\" id=\"tel\" type=\"tel\" name=\"telefon\" data-fx-mask=\"+998 (##) ###-##-##\" placeholder=\"+998 (90) 123-45-67\" autocomplete=\"tel\"></label>\n<label class=\"fx-field\" for=\"kart\"><span class=\"fx-label\">Karta raqami</span>\n<input class=\"fx-input\" id=\"kart\" name=\"karta\" data-fx-mask=\"#### #### #### ####\" placeholder=\"8600 0000 0000 0000\" autocomplete=\"cc-number\"></label>",
     "dont": [

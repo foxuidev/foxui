@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.220.0",
+    "version": "0.220.1",
     "status": "stable",
     "example": "<span class=\"fx-thinking\" role=\"status\"><svg data-fx-icon=\"spark\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z\"/></svg><span class=\"fx-shimmer-text\">Öylayapti…</span></span>\n<p>Oktabr tuşumi 1 284 500 000 söm böldi, ötgan oyga nisbatan 12,4 % ösiş<span class=\"fx-thinking__caret\" aria-hidden=\"true\"></span></p>",
     "dont": [

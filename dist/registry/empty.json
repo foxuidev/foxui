@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.220.0",
+    "version": "0.220.1",
     "status": "stable",
     "example": "<div class=\"fx-empty\">\n  <div class=\"fx-empty__art\" aria-hidden=\"true\">∅</div>\n  <p class=\"fx-empty__title\">Hali ariza yöq</p>\n  <p class=\"fx-empty__text\">Saytdagi forma orqali kelgan arizalar şu yerda körinadi.</p>\n  <div class=\"fx-empty__actions\"><a class=\"fx-btn\" href=\"#\">Formani oçiş</a></div>\n</div>\n<div class=\"fx-empty\" data-state=\"error\" data-size=\"compact\">\n  <div class=\"fx-empty__art\" aria-hidden=\"true\">!</div>\n  <p class=\"fx-empty__title\">Yuklab bölmadi</p>\n  <p class=\"fx-empty__text\">Internetni tekşirib, qayta urinib köring.</p>\n  <div class=\"fx-empty__actions\"><button class=\"fx-btn\" data-size=\"sm\">Qayta uriniş</button></div>\n</div>\n<div class=\"fx-empty\" data-state=\"search\"><div class=\"fx-empty__art\" data-size=\"lg\" aria-hidden=\"true\">?</div><h3 class=\"fx-empty__title\">Heç narsa topilmadi</h3><p class=\"fx-empty__text\">Boşqa söz bilan qidiring.</p><a class=\"fx-empty__link\" href=\"#\">Filtrlarni tozalaş</a></div>",
     "dont": [

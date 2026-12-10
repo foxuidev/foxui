@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.220.0",
+    "version": "0.220.1",
     "status": "stable",
     "example": "<div class=\"fx-coupon\" data-fx-coupon data-codes='{\"KUZ30\":{\"value\":\"−385 200 söm\"},\"YANGI10\":{\"value\":\"−10 %\"}}' style=\"max-inline-size:24rem\">\n  <label class=\"fx-label\" for=\"cp1\">Promo-kod</label>\n  <div class=\"fx-coupon__form\"><input class=\"fx-input fx-coupon__input\" id=\"cp1\" name=\"promo\" placeholder=\"Masalan, KUZ30\"><button class=\"fx-btn\" data-coupon-apply>Qöllaş</button></div>\n  <p class=\"fx-coupon__msg\">Bitta buyurtmaga bitta promo-kod.</p>\n</div>\n<details class=\"fx-coupon\" data-fx-coupon data-codes='{\"KUZ30\":{\"value\":\"−385 200 söm\"}}' style=\"max-inline-size:24rem\">\n  <summary class=\"fx-coupon__toggle\">Promo-kodingiz bormi?</summary>\n  <div class=\"fx-coupon__form\"><input class=\"fx-input fx-coupon__input\" data-size=\"sm\" name=\"promo2\" aria-label=\"Promo-kod\"><button class=\"fx-btn\" data-size=\"sm\" data-coupon-apply>Qöllaş</button></div>\n</details>",
     "dont": [

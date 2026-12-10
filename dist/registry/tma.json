@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.220.0",
+    "version": "0.220.1",
     "status": "stable",
     "example": "<!-- <html data-fx-tma> + <script src=\"https://telegram.org/js/telegram-web-app.js\"></script> (loyiha ulaydi) -->\n<form class=\"fx-stack\" data-fx-tma-main=\"E'lonni joylaş\">\n  <div class=\"fx-field\"><label class=\"fx-label\" for=\"tma-nom\">Nomi</label><input class=\"fx-input\" id=\"tma-nom\" name=\"nom\" required></div>\n  <button class=\"fx-btn\" data-variant=\"primary\" type=\"submit\">E'lonni joylaş</button>\n</form>\n<a class=\"fx-link\" href=\"/\" data-fx-tma-back=\"/\" data-fx-tma-yashir>Orqaga</a>",
     "dont": [

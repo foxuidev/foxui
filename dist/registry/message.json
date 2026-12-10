@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.220.0",
+    "version": "0.220.1",
     "status": "stable",
     "example": "<div class=\"fx-message\">\n  <span class=\"fx-avatar\" data-color=\"purple\" role=\"img\" aria-label=\"Mister Fox\">MF</span>\n  <div class=\"fx-message__meta\"><span class=\"fx-message__name\">Mister Fox</span><span class=\"fx-ai-label\">AI</span><time>09:14</time></div>\n  <div class=\"fx-message__body\"><p>FoxUI 0.15.0 çiqdi: buyruqlar oynasi va combobox. Sinovlar ötdi.</p></div>\n</div>\n<div class=\"fx-message\" data-role=\"user\">\n  <div class=\"fx-message__body\">Qolganlarni ham bajar.</div>\n</div>\n<div class=\"fx-message\">\n  <span class=\"fx-avatar\" data-color=\"purple\" role=\"img\" aria-label=\"Mister Fox\">MF</span>\n  <div class=\"fx-message__meta\"><span class=\"fx-message__name\">Mister Fox</span></div>\n  <div class=\"fx-message__body\"><span class=\"fx-typing\" role=\"status\" aria-label=\"Yozmoqda\"><i></i><i></i><i></i></span></div>\n</div>\n<div class=\"fx-message\" data-group=\"cont\"><div class=\"fx-message__body\">Ikkinçi xabar.<pre><code>npm i foxui</code></pre></div></div>",
     "dont": [

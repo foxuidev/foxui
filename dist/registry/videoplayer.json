@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.220.0",
+    "version": "0.220.1",
     "status": "stable",
     "example": "<div class=\"fx-videoplayer\" data-fx-videoplayer aria-label=\"FoxUI tanişuv videosi\">\n  <video class=\"fx-videoplayer__video\" preload=\"metadata\" playsinline src=\"https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.webm\">\n    <track kind=\"captions\" srclang=\"uz\" label=\"Özbekça\" src=\"data:text/vtt;charset=utf-8,WEBVTT%0A%0A00:00.000%20--%3E%2000:03.000%0AGul%20ochilmoqda\">\n  </video>\n</div>",
     "dont": [

@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.220.0",
+    "version": "0.220.1",
     "status": "stable",
     "example": "<dl class=\"fx-dl\">\n  <dt>Şartnoma summasi</dt><dd><data class=\"fx-format\" data-fx-format data-type=\"currency\" value=\"12500000\">12500000</data></dd>\n  <dt>Tölangan</dt><dd><data class=\"fx-format\" data-fx-format data-type=\"percent\" value=\"0.64\">0.64</data></dd>\n  <dt>Oylik ösiş</dt><dd><data class=\"fx-format\" data-fx-format data-type=\"percent\" data-sign value=\"0.034\">0.034</data></dd>\n  <dt>Biriktirilgan fayl</dt><dd><data class=\"fx-format\" data-fx-format data-type=\"bytes\" value=\"1258291\">1258291</data></dd>\n  <dt>Ombordagi qoldiq</dt><dd><data class=\"fx-format\" data-fx-format data-type=\"unit\" data-unit=\"dona\" value=\"1240\">1240</data></dd>\n  <dt>Yillik aylanma</dt><dd><data class=\"fx-format\" data-fx-format data-type=\"compact\" value=\"4380000000\">4380000000</data></dd>\n  <dt>Şartnoma sanasi</dt><dd><time class=\"fx-format\" data-fx-format data-type=\"date\" datetime=\"2026-10-17T10:00:00+05:00\">17.10.2026</time></dd>\n  <dt>Oxirgi faollik</dt><dd><time class=\"fx-format\" data-fx-format data-type=\"relative\" datetime=\"2026-10-18T09:30:00+05:00\">18.10.2026</time></dd>\n</dl>",
     "dont": [

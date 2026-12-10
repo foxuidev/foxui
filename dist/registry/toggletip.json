@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.220.0",
+    "version": "0.220.1",
     "status": "stable",
     "example": "<span class=\"fx-toggletip\">\n  <button class=\"fx-toggletip__btn\" type=\"button\" popovertarget=\"tt1\" aria-label=\"Izoh: narx\"></button>\n  <div class=\"fx-popover fx-toggletip__content\" id=\"tt1\" popover data-arrow>\n    Narx har oy yangilanadi. <a href=\"#\">Batafsil</a>\n  </div>\n</span>\n<span class=\"fx-toggletip\" data-kind=\"help\">\n  <button class=\"fx-toggletip__btn\" type=\"button\" popovertarget=\"tt2\" aria-label=\"Yordam\"></button>\n  <div class=\"fx-popover fx-toggletip__content\" id=\"tt2\" popover data-arrow>Maydon boş qolsa, standart qiymat olinadi.</div>\n</span>",
     "dont": [

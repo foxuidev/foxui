@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.220.0",
+    "version": "0.220.1",
     "status": "stable",
     "example": "<div style=\"display:flex;flex-wrap:wrap;gap:var(--fx-space-6);padding:var(--fx-space-6);box-sizing:border-box;max-inline-size:100%\">\n  <article class=\"fx-card\" data-fx-tilt style=\"inline-size:18rem\">\n    <span class=\"fx-badge\" data-tone=\"brand\" data-depth style=\"justify-self:start\">Yangi</span>\n    <h3 class=\"fx-card__title\" data-depth=\"2\">FoxUI Pro</h3>\n    <p class=\"fx-card__text\" data-depth>212 komponent, 8 mavzu va MCP orqali AI agent — bitta obunada.</p>\n    <div data-depth=\"3\" style=\"block-size:8rem;border-radius:var(--fx-radius-control);background:linear-gradient(135deg, var(--fx-bg-category-blue), var(--fx-bg-category-purple))\"></div>\n    <a class=\"fx-btn\" data-variant=\"primary\" href=\"#\" data-depth=\"2\" style=\"justify-self:start\">Batafsil</a>\n  </article>\n  <article class=\"fx-card\" data-fx-tilt=\"glare\" data-max=\"14\" style=\"inline-size:18rem;background:linear-gradient(160deg, var(--fx-bg-category-coral), var(--fx-bg-category-pink));color:var(--fx-text-on-category)\">\n    <p class=\"fx-card__text\" data-depth style=\"color:inherit\">Sovğa kartasi</p>\n    <h3 class=\"fx-card__title\" data-depth=\"3\" style=\"font-size:var(--fx-font-size-display-sm);color:inherit\">500 000 söm</h3>\n    <p class=\"fx-card__text\" data-depth=\"2\" style=\"color:inherit\">Boğ kafe · 2026-yil oxirigaça</p>\n  </article>\n</div>",
     "dont": [

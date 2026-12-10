@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.220.0",
+    "version": "0.220.1",
     "status": "stable",
     "example": "<div class=\"fx-split\" data-fx-split style=\"block-size: 14rem; border: 1px solid var(--fx-border-color-default)\">\n  <div class=\"fx-split__pane\" id=\"sp-list\" tabindex=\"0\" role=\"region\" aria-label=\"Arizalar röyxati\">\n    <ul class=\"fx-list\" style=\"padding-inline: var(--fx-space-4)\">\n      <li class=\"fx-list__item\"><div class=\"fx-list__body\"><span class=\"fx-list__title\">Aziz Karimov</span><span class=\"fx-list__meta\">Sayt buyurtmasi</span></div></li>\n      <li class=\"fx-list__item\"><div class=\"fx-list__body\"><span class=\"fx-list__title\">Madina Yusupova</span><span class=\"fx-list__meta\">Mobil ilova</span></div></li>\n      <li class=\"fx-list__item\"><div class=\"fx-list__body\"><span class=\"fx-list__title\">Bobur Toş</span><span class=\"fx-list__meta\">Dizayn tizimi</span></div></li>\n    </ul>\n  </div>\n  <div class=\"fx-split__handle\" role=\"separator\" tabindex=\"0\" aria-label=\"Röyxat eni\" aria-controls=\"sp-list\" aria-valuenow=\"35\" aria-valuemin=\"20\" aria-valuemax=\"70\"></div>\n  <div class=\"fx-split__pane\" role=\"region\" aria-label=\"Ariza tafsiloti\" tabindex=\"0\"><div style=\"padding: var(--fx-space-4)\"><strong>Aziz Karimov</strong><p class=\"fx-hint\">Sayt buyurtmasi · 12-oktyabr</p></div></div>\n</div>",
     "dont": [

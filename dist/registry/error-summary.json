@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.220.0",
+    "version": "0.220.1",
     "status": "stable",
     "example": "<div class=\"fx-errors\" data-fx-errsummary role=\"alert\" tabindex=\"-1\" aria-labelledby=\"xx-t\">\n  <h2 class=\"fx-errors__title\" id=\"xx-t\">Quyidagilarni tuzating</h2>\n  <ul class=\"fx-errors__list\">\n    <li><a href=\"#xx-ism\">Ismni yozing</a></li>\n    <li><a href=\"#xx-tel\">Telefon raqami 9 ta raqamdan iborat bölsin</a></li>\n  </ul>\n</div>\n<div class=\"fx-field\" data-invalid>\n  <label class=\"fx-label\" for=\"xx-ism\">Ism</label>\n  <input class=\"fx-input\" id=\"xx-ism\" aria-invalid=\"true\" aria-describedby=\"xx-ism-h\">\n  <span class=\"fx-hint\" id=\"xx-ism-h\">Ismni yozing.</span>\n</div>",
     "dont": [

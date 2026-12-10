@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.220.0",
+    "version": "0.220.1",
     "status": "stable",
     "example": "<div class=\"fx-gradientpicker\" data-fx-gradientpicker data-name=\"banner_fon\" data-type=\"linear\" data-angle=\"135\" data-stops=\"#e8590c 0, #f59f00 45, #7048e8 100\">\n  <div class=\"fx-gradientpicker__preview\" role=\"img\" aria-label=\"Gradient körinişi\"></div>\n  <div class=\"fx-gradientpicker__track\" role=\"group\" aria-label=\"Töxtaş nuqtalari — yölakni bosib yangisini qöşing\"></div>\n  <div class=\"fx-gradientpicker__row\">\n    <label class=\"fx-gradientpicker__label\">Rang<input type=\"color\" class=\"fx-gradientpicker__color\" aria-label=\"Tanlangan nuqta rangi\"></label>\n    <label class=\"fx-gradientpicker__label\">Örni, %<input class=\"fx-input fx-gradientpicker__pos\" data-size=\"sm\" type=\"number\" min=\"0\" max=\"100\" inputmode=\"numeric\" aria-label=\"Tanlangan nuqta örni, foiz\"></label>\n    <div class=\"fx-segment\" data-size=\"sm\" role=\"group\" aria-label=\"Gradient turi\"><button type=\"button\" class=\"fx-segment__item\" data-gtype=\"linear\">Çiziqli</button><button type=\"button\" class=\"fx-segment__item\" data-gtype=\"radial\">Radial</button></div>\n    <div class=\"fx-gradientpicker__angle\"><div class=\"fx-knob\" data-fx-knob data-size=\"sm\" aria-label=\"Gradient burçagi\"></div></div>\n  </div>\n  <input class=\"fx-input fx-gradientpicker__css\" data-size=\"sm\" readonly aria-label=\"CSS qiymati\">\n  <p class=\"fx-gradientpicker__hint\">Nuqta: sudrang yoki ← →, Delete — öçiriş (kamida 2 ta).</p>\n</div>",
     "dont": [

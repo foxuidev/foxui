@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.220.0",
+    "version": "0.220.1",
     "status": "stable",
     "example": "<div class=\"fx-loading\" aria-busy=\"true\">\n  <div class=\"fx-loading__content\" inert>\n    <div class=\"fx-card\"><p class=\"fx-card__title\">Haftalik hisobot</p><p class=\"fx-card__text\">24 ta yangi ariza, 6 ta yopilgan bitim.</p></div>\n  </div>\n  <div class=\"fx-loading__overlay\">\n    <span class=\"fx-spinner\" aria-hidden=\"true\"></span>\n    <p class=\"fx-loading__text\" role=\"status\">Yangilanmoqda…</p>\n  </div>\n</div>",
     "dont": [

@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.220.0",
+    "version": "0.220.1",
     "status": "stable",
     "example": "<section style=\"position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;align-content:center;gap:var(--fx-space-3);min-block-size:20rem;padding:var(--fx-space-8);border:var(--fx-border-width-default) solid var(--fx-border-color-default);border-radius:var(--fx-radius-surface);text-align:center\">\n  <div class=\"fx-particles\" data-fx-particles data-links data-fade aria-hidden=\"true\"></div>\n  <span class=\"fx-badge\" data-color=\"blue\">Integratsiyalar</span>\n  <h2 style=\"margin:0;font-size:var(--fx-font-size-2xl)\">CRM, Telegram va 1C — bitta oqimda</h2>\n  <p style=\"margin:0;color:var(--fx-text-secondary)\">Arizalar sayt, bot va dökondan avtomatik tuşadi.</p>\n  <a class=\"fx-btn\" data-variant=\"primary\" href=\"#\">Ulaşni boşlaş</a>\n</section>\n<section style=\"position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;min-block-size:12rem;margin-block-start:var(--fx-space-4);border-radius:var(--fx-radius-surface);padding:var(--fx-space-4);text-align:center;background:var(--fx-bg-brand-solid);color:var(--fx-text-on-brand)\">\n  <div class=\"fx-particles\" data-fx-particles data-on=\"brand\" data-count=\"60\" aria-hidden=\"true\"></div>\n  <strong style=\"font-size:var(--fx-font-size-xl)\">Obuna — 1-noyabrdan</strong>\n</section>",
     "dont": [

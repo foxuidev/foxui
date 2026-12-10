@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.220.0",
+    "version": "0.220.1",
     "status": "stable",
     "example": "<div class=\"fx-phase\" data-phase=\"beta\" role=\"region\" aria-label=\"Sayt bosqiçi\">\n  <strong class=\"fx-phase__tag\">Beta</strong>\n  <p class=\"fx-phase__text\">FoxUI oçiq quriladi — har versiya qanday qurilayotgani körinib turadi. <a href=\"#\">Fikr bildiring</a></p>\n  <span class=\"fx-phase__meta\">v0.27 · 18.10.2026</span>\n</div>\n<div class=\"fx-phase\" data-phase=\"alpha\" style=\"margin-block-start:var(--fx-space-3)\"><strong class=\"fx-phase__tag\">Alfa</strong><p class=\"fx-phase__text\">Mijozlar kabineti ilk sinovda — xatolar bölişi mumkin. <a href=\"#\">Xato haqida yozing</a></p></div>\n<div style=\"display:grid;justify-items:center;margin-block-start:var(--fx-space-6)\"><div class=\"fx-phase\" data-phase=\"preview\" data-variant=\"pill\"><strong class=\"fx-phase__tag\">Yangi</strong><p class=\"fx-phase__text\">Effektlar qatlami çiqdi — <a href=\"#\">nima yangi</a></p></div></div>",
     "dont": [

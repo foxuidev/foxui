@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.220.0",
+    "version": "0.220.1",
     "status": "stable",
     "example": "<p>Mas'ul: <a class=\"fx-link\" href=\"#\" data-fx-hovercard=\"hc-aziz\">Aziz Karimov</a> · bitim №214</p>\n<div class=\"fx-hovercard\" id=\"hc-aziz\" popover=\"manual\">\n  <div class=\"fx-hovercard__head\"><span class=\"fx-avatar\" data-color=\"blue\" role=\"img\" aria-label=\"Aziz Karimov\">AK</span><div><p class=\"fx-hovercard__title\">Aziz Karimov</p><span class=\"fx-hovercard__sub\">Savdo menejeri · Toşkent filiali</span></div></div>\n  <p class=\"fx-hovercard__body\">Faol bitimlar: 12 ta, bu oy yopilgan — 5 ta. Oxirgi qönğiroq bugun 11:20 da.</p>\n  <div class=\"fx-hovercard__foot\"><span>+998 90 123 45 67</span><span>aziz@savdo.uz</span></div>\n</div>",
     "dont": [

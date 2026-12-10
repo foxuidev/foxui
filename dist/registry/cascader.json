@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.220.0",
+    "version": "0.220.1",
     "status": "stable",
     "example": "<div class=\"fx-cascader\" data-fx-cascader>\n  <button type=\"button\" class=\"fx-cascader__trigger\" aria-label=\"Hudud tanlaş\"><span class=\"fx-cascader__value\" data-empty>Hududni tanlang</span></button>\n  <input type=\"hidden\" name=\"hudud\">\n  <div class=\"fx-cascader__popup\">\n    <ul class=\"fx-cascader__list\">\n      <li role=\"none\"><button class=\"fx-cascader__item\" data-value=\"tk\">Toşkent</button>\n        <ul class=\"fx-cascader__list\"><li role=\"none\"><button class=\"fx-cascader__item\" data-value=\"tk-ch\">Çilonzor</button></li><li role=\"none\"><button class=\"fx-cascader__item\" data-value=\"tk-yu\">Yunusobod</button></li><li role=\"none\"><button class=\"fx-cascader__item\" data-value=\"tk-mi\">Mirzo Ulugʻbek</button></li></ul></li>\n      <li role=\"none\"><button class=\"fx-cascader__item\" data-value=\"sm\">Samarqand</button>\n        <ul class=\"fx-cascader__list\"><li role=\"none\"><button class=\"fx-cascader__item\" data-value=\"sm-sh\">Samarqand şahri</button></li><li role=\"none\"><button class=\"fx-cascader__item\" data-value=\"sm-ur\">Urgut</button>\n          <ul class=\"fx-cascader__list\"><li role=\"none\"><button class=\"fx-cascader__item\" data-value=\"sm-ur-1\">Dahbed</button></li><li role=\"none\"><button class=\"fx-cascader__item\" data-value=\"sm-ur-2\">Qoraboğ</button></li></ul></li></ul></li>\n      <li role=\"none\"><button class=\"fx-cascader__item\" data-value=\"bx\">Buxoro</button></li>\n    </ul>\n  </div>\n</div>",
     "dont": [

@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.220.0",
+    "version": "0.220.1",
     "status": "stable",
     "example": "<section class=\"fx-card\" style=\"padding:var(--fx-space-4);display:grid;gap:var(--fx-space-3);max-inline-size:36rem\">\n  <h3 style=\"margin:0\">Stomatologiya qabuli — «Mehr Klinikasi», Yunusobod</h3>\n  <div class=\"fx-daystrip\" data-fx-daystrip data-name=\"sana\" data-value=\"2026-10-21\" data-min=\"2026-10-01\" data-marks=\"2026-10-22,2026-10-24\" data-disabled=\"2026-10-23\" data-off-days=\"7\" aria-label=\"Qabul sanasi\"></div>\n  <p style=\"margin:0;color:var(--fx-text-secondary);font-size:var(--fx-font-size-sm)\">Nuqta — böş vaqt kam qolgan kun. Yakşanba — dam oliş.</p>\n</section>\n<div class=\"fx-daystrip\" data-fx-daystrip data-size=\"sm\" data-align=\"today\" aria-label=\"Yetkazib beriş kuni\" style=\"margin-block-start:var(--fx-space-4)\"></div>",
     "dont": [

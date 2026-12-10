@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.220.0",
+    "version": "0.220.1",
     "status": "stable",
     "example": "<section class=\"fx-chartcard\" aria-labelledby=\"cc1\">\n  <div class=\"fx-chartcard__head\">\n    <div class=\"fx-chartcard__titles\"><h3 class=\"fx-chartcard__title\" id=\"cc1\">Tuşum</h3><span class=\"fx-chartcard__sub\">mln söm · sönggi 6 oy</span></div>\n    <div class=\"fx-chartcard__actions\"><div class=\"fx-segment\" data-size=\"sm\" role=\"group\" aria-label=\"Davr\"><button class=\"fx-segment__item\" type=\"button\" aria-pressed=\"false\">3 oy</button><button class=\"fx-segment__item\" type=\"button\" aria-pressed=\"true\">6 oy</button></div></div>\n  </div>\n  <div class=\"fx-chartcard__body\">\n    <figure class=\"fx-chart\" data-fx-chart data-type=\"bar\" data-unit=\"mln söm\">\n      <figcaption class=\"fx-sr-only\">Oylik tuşum</figcaption>\n      <table class=\"fx-chart__data\"><thead><tr><th>Oy</th><th>Tuşum</th></tr></thead><tbody><tr><th>May</th><td>62</td></tr><tr><th>Iyun</th><td>71</td></tr><tr><th>Iyul</th><td>58</td></tr><tr><th>Avg</th><td>80</td></tr><tr><th>Sen</th><td>94</td></tr><tr><th>Okt</th><td data-role=\"accent\">111</td></tr></tbody></table>\n    </figure>\n  </div>\n  <div class=\"fx-chartcard__foot\"><ul class=\"fx-legend\" aria-label=\"Rollar\"><li class=\"fx-legend__item\"><span class=\"fx-legend__swatch\" data-role=\"brand\"></span><span class=\"fx-legend__label\">Oldingi oylar</span></li><li class=\"fx-legend__item\"><span class=\"fx-legend__swatch\" data-role=\"accent\"></span><span class=\"fx-legend__label\">Joriy oy</span></li></ul><span>Manba: CRM</span></div>\n</section>",
     "dont": [

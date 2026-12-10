@@ -1,4 +1,4 @@
-## FoxUI qoidalari (v0.220.0)
+## FoxUI qoidalari (v0.220.1)
 
 Bu loyiha FoxUI dizayn tizimidan foydalanadi. UI yozişdan oldin mavjud komponentni tekşiring (`npx foxui list` yoki MCP `search_components`); öylab topmang.
 

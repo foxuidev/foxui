@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.220.0",
+    "version": "0.220.1",
     "status": "stable",
     "example": "<div role=\"group\" aria-label=\"Holat\" style=\"display:flex;gap:8px;flex-wrap:wrap\">\n  <button class=\"fx-chip\" aria-pressed=\"true\">Hammasi <span class=\"fx-chip__count\">248</span></button>\n  <button class=\"fx-chip\" aria-pressed=\"false\">Yangi <span class=\"fx-chip__count\">12</span></button>\n  <button class=\"fx-chip\" aria-pressed=\"false\">Obunaçi</button>\n</div>\n<nav class=\"fx-chip-group\" aria-label=\"Turi\"><a class=\"fx-chip\" href=\"?tur=hammasi\" aria-current=\"true\">Hammasi</a><a class=\"fx-chip\" href=\"?tur=logo\">Logo</a><a class=\"fx-chip\" href=\"?tur=sayt\">Sayt</a></nav>\n<span class=\"fx-chip\" data-type=\"tag\">Toşkent <button class=\"fx-chip__remove\" aria-label=\"Olib taşlaş: Toşkent\">×</button></span>\n<div class=\"fx-chip-group\" data-max=\"3\"><button type=\"button\" class=\"fx-chip\" aria-haspopup=\"true\" aria-expanded=\"false\">Holat</button><button type=\"button\" class=\"fx-chip\" data-type=\"suggestion\">Bugungi vazifalar</button><span class=\"fx-chip\" data-type=\"tag\"><span class=\"fx-avatar\" data-color=\"coral\" aria-hidden=\"true\">SR</span>Sardor</span><button type=\"button\" class=\"fx-chip\" data-type=\"assist\">Jadvalga qöşiş</button><button type=\"button\" class=\"fx-chip\" data-more aria-label=\"Yana 2 ta chipni körsatiş\">+2</button></div>",
     "dont": [

@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.220.0",
+    "version": "0.220.1",
     "status": "stable",
     "example": "<header class=\"fx-section-head\" data-divider>\n  <div class=\"fx-section-head__text\"><h2 class=\"fx-section-head__title\">Jamoa a'zolari</h2><p class=\"fx-section-head__desc\">Kim nima qila olişini boşqaring.</p></div>\n  <div class=\"fx-section-head__actions\"><button class=\"fx-btn\" type=\"button\">Taklif qiliş</button></div>\n</header>",
     "dont": [

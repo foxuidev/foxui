@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.220.0",
+    "version": "0.220.1",
     "status": "stable",
     "example": "<div class=\"fx-cluster\" data-gap=\"3\">\n  <button class=\"fx-btn fx-focus-ring\">Taşqi halqa</button>\n  <button class=\"fx-btn fx-focus-ring\" data-ring=\"inset\">Içki halqa</button>\n  <button class=\"fx-btn fx-focus-ring\" data-ring=\"halo\" data-variant=\"primary\">Halo</button>\n</div>\n<div class=\"fx-focus-scope\" data-ring=\"contrast\" style=\"margin-block-start: var(--fx-space-4); padding: var(--fx-space-4); border-radius: var(--fx-radius-surface); background: var(--fx-bg-brand-solid); color: var(--fx-text-on-brand)\">\n  Tarifingiz 3 kundan keyin tugaydi. <a href=\"#\" style=\"color: inherit\">Uzaytiriş</a>\n</div>\n<ul class=\"fx-list\" style=\"margin-block-start: var(--fx-space-4)\">\n  <li><a class=\"fx-list__link fx-state\" href=\"#\">Dilnoza Rahimova — 3 ta oçiq bitim</a></li>\n  <li><a class=\"fx-list__link fx-state\" href=\"#\" aria-current=\"page\">Sardor Toʻxtayev — qönğiroq kutilmoqda</a></li>\n  <li><a class=\"fx-list__link fx-state\" href=\"#\" data-state-layer=\"brand\">Ğayrat Olimov — yangi mijoz</a></li>\n</ul>\n<section data-fx-contrast=\"more\" style=\"margin-block-start: var(--fx-space-4)\">\n  <p class=\"fx-text\" data-tone=\"tertiary\">Yuqori kontrast: xira matn töqlaşgan, <a class=\"fx-link\" href=\"#\">havola</a> tagiga çizilgan.</p>\n  <input class=\"fx-input\" placeholder=\"Mijoz ismi\" aria-label=\"Mijoz ismi\">\n</section>",
     "dont": [

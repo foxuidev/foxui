@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.220.0",
+    "version": "0.220.1",
     "status": "stable",
     "example": "<label class=\"fx-field\" for=\"mn\"><span class=\"fx-label\">Izoh</span></label>\n<div class=\"fx-mention\" data-fx-mention>\n  <textarea class=\"fx-textarea\" id=\"mn\" role=\"combobox\" aria-expanded=\"false\" aria-controls=\"mn-list\" aria-autocomplete=\"list\" placeholder=\"Fikringiz… (@ bilan odamni eslang)\"></textarea>\n  <div class=\"fx-mention__popup\" hidden>\n    <ul class=\"fx-listbox\" role=\"listbox\" id=\"mn-list\" aria-label=\"Odamlar\">\n      <li class=\"fx-option fx-option--lg\" role=\"option\" id=\"mn1\" data-value=\"aziz\"><span class=\"fx-avatar\" data-size=\"sm\" data-color=\"yellow\" aria-hidden=\"true\">AK</span><span class=\"fx-option__body\">Aziz Karimov<span class=\"fx-option__desc\">Savdo menejeri</span></span></li>\n      <li class=\"fx-option fx-option--lg\" role=\"option\" id=\"mn2\" data-value=\"bobur\"><span class=\"fx-avatar\" data-size=\"sm\" data-color=\"green\" aria-hidden=\"true\">BT</span><span class=\"fx-option__body\">Bobur Toshmatov<span class=\"fx-option__desc\">Dasturçi</span></span></li>\n      <li class=\"fx-option fx-option--lg\" role=\"option\" id=\"mn3\" data-value=\"dilnoza\"><span class=\"fx-avatar\" data-size=\"sm\" data-color=\"pink\" aria-hidden=\"true\">DR</span><span class=\"fx-option__body\">Dilnoza Rahimova<span class=\"fx-option__desc\">Dizayner</span></span></li>\n      <li class=\"fx-listbox__empty\" hidden>Topilmadi</li>\n    </ul>\n  </div>\n</div>",
     "dont": [

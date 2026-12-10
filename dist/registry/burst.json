@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.220.0",
+    "version": "0.220.1",
     "status": "stable",
     "example": "<div style=\"display:flex;flex-wrap:wrap;align-items:center;gap:var(--fx-space-3)\">\n  <button type=\"button\" class=\"fx-btn\" data-fx-burst data-toggle aria-pressed=\"false\" aria-label=\"Yoqdi\"><span class=\"fx-burst__icon\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z\"/></svg></span><span data-count>128</span></button>\n  <div class=\"fx-reactbar\" role=\"group\" aria-label=\"Reaksiyalar\" data-fx-reactbar data-fx-burst>\n    <button class=\"fx-reactbar__item\" type=\"button\" aria-pressed=\"false\" data-label=\"Yoqdi\"><span class=\"fx-reactbar__emoji\" aria-hidden=\"true\">👍</span><span class=\"fx-reactbar__count\">12</span></button>\n    <button class=\"fx-reactbar__item\" type=\"button\" aria-pressed=\"false\" data-label=\"Tabriklayman\"><span class=\"fx-reactbar__emoji\" aria-hidden=\"true\">🎉</span><span class=\"fx-reactbar__count\">4</span></button>\n  </div>\n</div>\n<div class=\"fx-card\" style=\"margin-block-start:var(--fx-space-4);max-inline-size:24rem\">\n  <h3 class=\"fx-card__title\">Birinçi loyihangiz tayyor!</h3>\n  <p class=\"fx-card__text\">«Samarqand Grand» sayti e'lon qilindi. Jamoangizga xabar bering.</p>\n  <button type=\"button\" class=\"fx-btn\" data-variant=\"primary\" data-fx-burst=\"confetti\" style=\"justify-self:start\">Nişonlaş</button>\n</div>",
     "dont": [

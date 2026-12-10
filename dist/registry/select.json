@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.220.0",
+    "version": "0.220.1",
     "status": "stable",
     "example": "<label class=\"fx-field\">\n  <span class=\"fx-label\">Viloyat</span>\n  <span class=\"fx-select-wrap\"><select class=\"fx-select\">\n    <option value=\"\">Tanlang</option>\n    <option>Toşkent</option>\n    <option>Samarqand</option>\n    <option>Farğona</option>\n  </select></span>\n</label>\n<div class=\"fx-select-wrap\"><select class=\"fx-select\" aria-label=\"Şahar\"><optgroup label=\"Viloyat markazlari\"><option>Samarqand</option></optgroup><optgroup label=\"Poytaxt\"><option>Toşkent</option></optgroup></select></div>\n<!-- Moslashuvchi (4.26): boy roʻyxat telefonda pastki varaq -->\n<label class=\"fx-label\" for=\"sel-adapt\">Filial</label>\n<select class=\"fx-select\" id=\"sel-adapt\" data-rich data-fx-adaptive><option>Toşkent</option><option>Samarqand</option><option>Buxoro</option></select>\n<p style=\"margin-block-start:var(--fx-space-6)\">Mijozlar <span class=\"fx-select-wrap\"><select class=\"fx-select\" data-variant=\"inline\" aria-label=\"Saralaş\"><option>oxirgi faollik</option><option>nomi</option><option>qarz miqdori</option></select></span> böyiça, <span class=\"fx-select-wrap\"><select class=\"fx-select\" data-variant=\"inline\" aria-label=\"Davr\"><option>şu oyda</option><option>şu yilda</option><option>hamma vaqt</option></select></span> saralangan.</p>",
     "dont": [

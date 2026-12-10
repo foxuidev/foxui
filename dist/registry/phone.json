@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.220.0",
+    "version": "0.220.1",
     "status": "stable",
     "example": "<div class=\"fx-field\">\n  <label class=\"fx-label\" for=\"ph1\" data-required>Telefon raqam</label>\n  <div class=\"fx-phone\" data-fx-phone data-country=\"UZ\">\n    <button class=\"fx-phone__country\" type=\"button\" popovertarget=\"ph1-pop\"></button>\n    <input class=\"fx-phone__input\" id=\"ph1\" name=\"telefon\" required aria-describedby=\"ph1-h\">\n    <div class=\"fx-popover fx-phone__pop\" popover id=\"ph1-pop\"></div>\n  </div>\n  <p class=\"fx-hint\" id=\"ph1-h\">Tasdiqlaş kodi SMS orqali şu raqamga yuboriladi.</p>\n</div>\n<div class=\"fx-field\">\n  <label class=\"fx-label\" for=\"ph2\">Qöşimça raqam</label>\n  <div class=\"fx-phone\" data-fx-phone data-size=\"sm\" data-countries=\"UZ KZ KG TJ RU\">\n    <button class=\"fx-phone__country\" type=\"button\" popovertarget=\"ph2-pop\"></button>\n    <input class=\"fx-phone__input\" id=\"ph2\" name=\"telefon2\" value=\"+7 701 555 12 34\">\n    <div class=\"fx-popover fx-phone__pop\" popover id=\"ph2-pop\"></div>\n  </div>\n</div>",
     "dont": [

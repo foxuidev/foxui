@@ -1,5 +1,21 @@
 [
   {
+    "version": "0.220.1",
+    "date": "2026-12-10",
+    "title": "Oçiq paket: inglizça README va tokensiz OIDC reliz",
+    "public": true,
+    "items": [
+      {
+        "type": "improved",
+        "text": "Oçiq npm paketi va ommaviy GitHub reposida (foxuidev) asosiy README.md, paket tavsifi va keywords xalqaro standart böyiça ingliz tiliga ötkazildi; tepasidagi til havolasi orqali özbekça README.uz.md ulandi."
+      },
+      {
+        "type": "new",
+        "text": "Ommaviy repo uçun .github/workflows/npm-publish.yml (GitHub Actions OIDC Trusted Publishing + Provenance) qöşildi: v* tegida tokensiz va muddatsiz npm publish qilinadi."
+      }
+    ]
+  },
+  {
     "version": "0.220.0",
     "date": "2026-12-05",
     "title": "Foydalanish qulayligi: axe topilmalari ota darajada tuzatildi",

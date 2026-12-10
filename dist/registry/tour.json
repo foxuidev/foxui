@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.220.0",
+    "version": "0.220.1",
     "status": "stable",
     "example": "<button class=\"fx-btn\" data-variant=\"primary\" id=\"tur-nishon-1\">Yangi mijoz</button>\n<button class=\"fx-btn\" data-variant=\"outline\" id=\"tur-nishon-2\">Filtr</button>\n<button class=\"fx-btn\" data-variant=\"ghost\" data-fx-tour-start=\"tur1\">Turni boşlaş</button>\n<div class=\"fx-tour\" id=\"tur1\" data-fx-tour hidden aria-label=\"Mijozlar sahifasi bilan tanişuv\">\n  <ol class=\"fx-tour__steps\">\n    <li data-target=\"#tur-nishon-1\"><h3>Yangi mijoz</h3><p>Şu tugma bilan mijozni qölda qöşasiz.</p></li>\n    <li data-target=\"#tur-nishon-2\"><h3>Filtr</h3><p>Röyxatni holat va menejer böyiça toraytiring.</p></li>\n    <li><h3>Tayyor</h3><p>Boşqa maslahatlar kerak bölsa, yordam markazini oçing.</p></li>\n  </ol>\n</div>\n<!-- Puls nuqta (4.161): yangi funksiya yonida; bosilsa tur 2-qadamdan boshlanadi -->\n<span style=\"position: relative; display: inline-block; margin-block-start: var(--fx-space-6)\">\n  <button class=\"fx-btn\" data-variant=\"outline\" type=\"button\">Hisobotlar</button>\n  <button class=\"fx-tour__beacon\" type=\"button\" data-placement=\"corner\" data-fx-tour-start=\"tur1\" data-tour-step=\"2\" aria-label=\"Yangi: filtr — tanişuvni boşlaş\"></button>\n</span>",
     "dont": [

@@ -13,7 +13,7 @@
     }
   ],
   "meta": {
-    "version": "0.220.0",
+    "version": "0.220.1",
     "status": "stable",
     "example": "<div class=\"fx-treeselect\" data-fx-treeselect>\n  <input class=\"fx-input\" role=\"combobox\" aria-label=\"Bölim\" placeholder=\"Bölimni tanlang\" autocomplete=\"off\" aria-controls=\"ts-1\">\n  <input type=\"hidden\" name=\"bolim\">\n  <div class=\"fx-treeselect__popup\">\n    <ul class=\"fx-treeselect__tree\" role=\"tree\" id=\"ts-1\" aria-label=\"Bölimlar\">\n      <li role=\"treeitem\" data-value=\"sotuv\" aria-expanded=\"true\"><div class=\"fx-treeselect__row\"><span class=\"fx-treeselect__twisty\"></span>Sotuv</div><ul role=\"group\"><li role=\"treeitem\" data-value=\"sotuv-b2b\"><div class=\"fx-treeselect__row\"><span class=\"fx-treeselect__twisty\"></span>Korporativ</div></li><li role=\"treeitem\" data-value=\"sotuv-b2c\"><div class=\"fx-treeselect__row\"><span class=\"fx-treeselect__twisty\"></span>Çakana</div></li></ul></li>\n      <li role=\"treeitem\" data-value=\"it\" aria-expanded=\"false\"><div class=\"fx-treeselect__row\"><span class=\"fx-treeselect__twisty\"></span>IT</div><ul role=\"group\"><li role=\"treeitem\" data-value=\"it-dev\"><div class=\"fx-treeselect__row\"><span class=\"fx-treeselect__twisty\"></span>Dasturlaş</div></li><li role=\"treeitem\" data-value=\"it-ops\"><div class=\"fx-treeselect__row\"><span class=\"fx-treeselect__twisty\"></span>Server va xavfsizlik</div></li></ul></li>\n      <li role=\"treeitem\" data-value=\"buxg\"><div class=\"fx-treeselect__row\"><span class=\"fx-treeselect__twisty\"></span>Buxgalteriya</div></li>\n    </ul>\n  </div>\n</div>",
     "dont": [
